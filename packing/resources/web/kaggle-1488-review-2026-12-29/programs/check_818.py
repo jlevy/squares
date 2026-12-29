@@ -11,8 +11,11 @@ import hashlib
 import json
 import sys
 import time
+from pathlib import Path
 
-sys.path.insert(0, "/home/user/wt-1229-az/packing")
+# The packing root: the nearest directory above this file that holds devtools/.
+PACKING = next(p for p in Path(__file__).resolve().parents if (p / "devtools").is_dir())
+sys.path.insert(0, str(PACKING))
 
 from devtools import evand_arrangement_reports as kernel  # noqa: E402
 from devtools import upper_bound_reports as ubr  # noqa: E402

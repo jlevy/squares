@@ -23,6 +23,16 @@ Significance S5: Registers as reported, under owner decision A3, Joost de Winter
 
 Issues, PRs and supporting records: [Issue \#1462](https://github.com/jlevy/squares/issues/1462) · [Issue \#1485](https://github.com/jlevy/squares/issues/1485) · [Issue \#1486](https://github.com/jlevy/squares/issues/1486) · [Issue \#1488](https://github.com/jlevy/squares/issues/1488) · [Issue \#1489](https://github.com/jlevy/squares/issues/1489) · [Issue \#1490](https://github.com/jlevy/squares/issues/1490) · [Issue \#1494](https://github.com/jlevy/squares/issues/1494) · [PR \#1495](https://github.com/jlevy/squares/pull/1495) · [The exact value at 41 (T-580)](https://squaremath.org/result/t-580.html) · [The exact value at 952 (T-579)](https://squaremath.org/result/t-579.html) · [Karakuş’s 229 lower bounds (T-585)](https://squaremath.org/result/t-585.html) · [The retained selector tables at 58, 93 and 217](packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md).
 
+<a id="changelog-entry-intake-2026-12-29-de-winter-s1590"></a>
+
+#### Reported exact value at 1590 (T-590)
+
+Significance S4: Registers Joost de Winter’s reported cell-and-segment proof, after asa.jp’s method and checker, of s(1590) = 40 (T-590, S4), which with T-587 and T-555 would give s(k^2 - 10) = k for every k of at least 40. It is unaudited, at V0/C0 under owner decision A3.
+
+A reported proof by [Joost de Winter](packing/contributors/people/joost-de-winter.md) of $s(1590) = 40$ (`T-590`). It puts a weight table on cells of side 1/24 and on grid-line segments of the $40 \times 40$ square, with exact mass $1589.988\ldots$ below 1590; the source's program, whose part before `main` is byte for byte that of the checker of $s(1671) = 41$ (`T-587`), reports the covering. With `T-587` and asa.jp’s reported proof for $k \ge 42$ (`T-555`) it would extend $s(k^2 - 10) = k$ to every $k \ge 40$. It is registered at `V0/C0` under decision A3; the audit and replay are pending (`think-6uza`).
+
+Issues, PRs and supporting records: [Issue \#1500](https://github.com/jlevy/squares/issues/1500) · [PR \#1503](https://github.com/jlevy/squares/pull/1503) · [The exact value at 1590 (T-590)](https://squaremath.org/result/t-590.html) · [The retained table and checker at 1590](packing/resources/web/de-winter-s1590-exact-2026-12-29/README.md).
+
 <a id="changelog-entry-intake-2026-12-29-de-winter-s775-s832"></a>
 
 #### Reported exact values at 775 and 832 (T-588, T-589)

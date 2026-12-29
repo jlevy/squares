@@ -58,8 +58,8 @@ The rational fact was then decided by `devtools.evand_arrangement_reports.run_ca
 both maintained exact routes, `sqpack.witness.exact_verify` with the GMP backend and
 `devtools.check_rational_witness_independent`.
 
-[`programs/kaggle_exact.py`](programs/kaggle_exact.py) is the driver as run, from
-`packing/` with the project interpreter and `-I`:
+[`programs/kaggle_exact.py`](programs/kaggle_exact.py) is the driver as run, but for its
+`sys.path` line, from `packing/` with the project interpreter and `-I`:
 
 ```bash
 .venv/bin/python -I resources/web/kaggle-1488-review-2026-12-29/programs/kaggle_exact.py \
@@ -68,7 +68,10 @@ both maintained exact routes, `sqpack.witness.exact_verify` with the GMP backend
 
 It prints one JSON line per job; `out/runs/n<N>.jsonl` holds what it printed for each
 count. [`programs/summarize.py`](programs/summarize.py) collects them into
-`out/summary.json`. The driver's `sys.path` line names the worktree it ran in.
+`out/summary.json`. The driver's `sys.path` line named the worktree it ran in; since
+PR 1504's review it takes the packing root from the file's own path, the nearest
+directory above it that holds `devtools/`, so the command runs in any checkout.
+That line, a comment above it and the import of `Path` it needs are the only changes.
 
 ## Results
 
@@ -107,8 +110,8 @@ versions up to 335.
 Nothing of them is retained.
 
 [`programs/check_818.py`](programs/check_818.py) is this check's driver, run from
-`packing/` with the project interpreter and `-I`, its `sys.path` line naming the
-worktree it ran in:
+`packing/` with the project interpreter and `-I`; its `sys.path` line, which named the
+worktree it ran in, now takes the packing root as `kaggle_exact.py`'s does:
 
 ```bash
 .venv/bin/python -I resources/web/kaggle-1488-review-2026-12-29/programs/check_818.py \
@@ -118,7 +121,8 @@ worktree it ran in:
 
 It reads the named lines under the file's header through the same adapter, and decides
 them on the same two routes with the GMP backend; `out/n818-v330.jsonl` is what it
-printed.
+printed. Run again as changed, with `-I` from a directory outside the checkout on the
+same file, it printed the same four lines but for their `cpu` and `wall` fields.
 
 - **The named lines are exactly the file's 818 rows**: 818 rows in the span and in the
   file, the first at line 334155 and the last at line 334972.
@@ -138,9 +142,9 @@ and the dataset's own contact polish, and gives jazivxt in its `origin` column.
 
 | File | What it is |
 | --- | --- |
-| `programs/kaggle_exact.py` | the driver, as run |
+| `programs/kaggle_exact.py` | the driver, as run but for its `sys.path` line |
 | `programs/summarize.py` | writes `out/summary.json` from the runs |
-| `programs/check_818.py` | the driver of the 818 check of 29 December, as run |
+| `programs/check_818.py` | the driver of the 818 check of 29 December, as run but for its `sys.path` line |
 | `out/runs/n<N>.jsonl` | each count's job lines |
 | `out/summary.json` | per count: source, rows' digest, ceiling, both routes, controls, credit columns |
 | `out/n818-v330.jsonl` | the 818 check's job lines |
