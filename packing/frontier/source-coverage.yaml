@@ -19168,7 +19168,7 @@ sources:
   - frontier/results.yaml
   evidence:
   - E-karakus-1494-simple-bound-report
-  notes: 'T-615 (V0/C0, S3, jlevy/squares#1494): registered immediately under A3 pending review (think-t61q)
+  notes: 'T-612 (V0/C0, S3, jlevy/squares#1494): registered immediately under A3 pending review (think-t61q)
     and a clean-room finite-step recomputation (think-qhng); compared with the record in resources/web/karakus-1494-1446-intake-2026-12-29/.'
 - id: karakus-1494-229-lower-2026-12-28
   title: Hakan Karakuş’s reported 229 lower bounds from 315 to 1014 by tapered interpolation (issue 1494)
@@ -19415,7 +19415,7 @@ sources:
   - frontier/results.yaml
   evidence:
   - E-karakus-1494-229-lower-report
-  notes: 'T-616 (V0/C0, S4, jlevy/squares#1494): registered immediately under A3 pending review (think-t61q)
+  notes: 'T-613 (V0/C0, S4, jlevy/squares#1494): registered immediately under A3 pending review (think-t61q)
     and clean-room recomputation (think-qhng); in-horizon n-315.md stays at its lanes until a replay.'
 selected_overrides:
 - n: 29

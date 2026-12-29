@@ -74495,225 +74495,6 @@ results:
     notes: Adopted and regularized as house at n = 304 in Wave 6 PR 4 (think-764l, think-752p).
     next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
   - id: T-612
-    kind: optimality
-    registered: '2026-12-29'
-    landed: '2026-12-29'
-    headline: Karakuş reports `W(k + r) = 2 min{kr, A(1 − r)^{2/5} k^{3/5}} + o(k^{3/5})`, in Lean
-    claim: |
-      Hakan Karakuş (28 December 2026, Hakkush-07/square-packing, Apache-2.0 Lean, CC BY 4.0 papers, issue 1491; ChatGPT for the mathematical arguments and Codex for the Lean formalization disclosed) reports a Lean 4.36.0 proof that, as k -> infinity, uniformly for 0 <= r <= 1 and even when r depends on k, W(k + r) = 2 min{kr, A(1 - r)^{2/5} k^{3/5}} + o(k^{3/5}) with A = 10/3^{3/5} = 5.1728185797..., where W(L) = L^2 - P(L) and P(L) is the largest number of unit squares in a square of side L (SquarePacking.WastedSpace.uniform_row_waste in SquarePacking/WastedSpace/Row.lean, which also states it for at most four orientations).
-
-      Consequences the issue states: for fixed 0 < r < 1, W(k + r)/k^{3/5} -> 2A(1 - r)^{2/5}, at r = 1/2 the limit (10/3)(6 sqrt 2)^{2/5} = 7.8405268168... (Q-006); W(k + c k^{-2/5})/k^{3/5} -> 2 min{c, A}, so P(k + r) = k^2 for 0 <= r <= c k^{-2/5} with c < A and s(k^2 + 1) - k ~ A k^{-2/5}; W(k + 1 - delta) ~ 2A delta^{2/5} k^{3/5} when delta -> 0 and delta k^{3/7} -> infinity; the subsequential limits of W(L)/L^{3/5} are exactly [0, 2A]; four orientations attain the sharp coefficient at each fixed 0 < r < 1 and three do not; and s(n) = sqrt n + A rho(n)^{2/5} n^{-1/5} + o(n^{-1/5}) with rho(n) = ceil(sqrt n) - sqrt n, so for large k the step from k^2 to k^2 + 1 is the largest increase of s(n) below (k + 1)^2.
-
-      Nothing here has built a module or read the proof; T-612 stands at V0/C0.
-    scope:
-      asymptotic: true
-      quantity: W
-    verification: V0
-    confirmation: C0
-    significance:
-      score: 5
-      rationale: >-
-        S5, movement on a central open question: if correct, it gives the exact leading
-        term of W between consecutive integers, uniformly, answering Q-006 and sharpening
-        the Theta(k^{3/5}) order the record holds (Bui's T-499 above, Karakuş's #1117
-        below) to a constant, with the sharp above-integer coefficient as a corollary.
-      scored: '2026-12-29'
-      by: lane-aq-1229 registration for #1491 (V0/C0 under owner decision A3), for the stage 4 review (think-5u5y) to confirm or change
-    novelty: previously-published
-    attribution:
-      source_keys:
-      - '[Karakuş sharp waste Lean 2026-12-28]'
-      published: '2026-12-28'
-    composition: >-
-      One cited entry, the source's report (E-karakus-1491-sharp-waste-report,
-      reported_method: proof-assistant-checked), which claims both halves of the leading
-      term. By epistemics.md's predicates V3 needs a retained build with a passing replay,
-      and none is retained, so V0; no review has read the proof, so C0.
-    evidence:
-    - E-karakus-1491-sharp-waste-report
-    artifacts:
-    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/Row.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/sharp-waste-at-a-fixed-fractional-part.tex
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/a-four-orientation-upper-bound-for-square-packing.tex
-    unfinished_confirmations:
-    - what: >-
-        Stage 4 mathematical review of the statements and the proof, in particular the
-        lower-bound step that mixing the grid with tilted bands cannot improve the leading
-        term (think-5u5y).
-      rung: C1
-      link: think-5u5y
-    - what: >-
-        Build and kernel replay of the Lean library at 67b915fc4a47 with the axiom and
-        signature checks (think-hxer); held above the intake lane's cap.
-      rung: C3
-      link: think-hxer
-      estimated_cost:
-        cpu_hours: 5
-        cpu_hours_high: 6
-        basis: >-
-          Scaled from the #1117 review's build of 94 modules of this library (about 15
-          CPU-minutes with the Mathlib cache) to the 2,218 Lean files at this pin, with
-          replay.sh about as much again; an estimate, the producer's CI timing being
-          unread.
-        priced: '2026-12-29'
-    notes: >-
-      Registered on 29 December 2026 for jlevy/squares#1491 (Hakan Karakuş, packet
-      karakus-1491-1494-2026-12-28) at V0/C0 with S5 drafted, under owner
-      decision A3 (think-752p) and the asymptotic scope of epistemics.md, by lane-aq-1229
-      (think-63jp, think-sy2r). Tracked on the asymptotics page as pending intake A-047.
-      No case record changes. It would strictly dominate Bui's T-499 and McClenagan's
-      O(x^{3/5}) and Karakuş's #1117 order bound, which this entry does not supersede
-      while it stands at V0.
-    next_rung: >-
-      A stage 4 review reading the proof and the Lean statements would lift T-612 to C1; a
-      retained build and kernel replay with the axiom audit (about 5 CPU-hours, estimated)
-      would advance it toward V3/C3; a human oversight record would reach V4/C4.
-  - id: T-613
-    kind: case-exclusion
-    registered: '2026-12-29'
-    landed: '2026-12-29'
-    headline: Karakuş reports that large noninteger optima need three orientations, in Lean
-    claim: |
-      Hakan Karakuş (28 December 2026, Hakkush-07/square-packing, Apache-2.0 Lean, CC BY 4.0 papers, issue 1492; ChatGPT for the mathematical arguments and Codex for the Lean formalization disclosed) reports Lean 4.36.0 proofs that for all sufficiently large n the least side with at most two orientations equals the least side exactly when that side is an integer, and that every sufficiently large noninteger optimum uses at least three distinct inclinations (absolute tilts from the nearest grid direction), which excludes upright squares with both signs of one tilt (SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean line 49, Exceptions.lean line 110, Comparison.lean line 104): an asymptotic form of Evan Daniel's single-tilt conjecture for noninteger optima, whose proposed cutoff 209 stays open.
-
-      With it the issue reports sharp orders by the number j of orientations as k -> infinity: W^{(j)}(k + r) of order k^{2/3}, k^{3/5}, k^{3/5} and the side increase for one extra square of order k^{-1/3}, k^{-2/5}, k^{-2/5} for j = 2, 3, at least 4, the deletions for strict compression of a k x k grid of order k^{1/2}, k^{2/5}, k^{3/8}, and W^{(1)}(k + r) = Theta_r(k); counts k^2 - m with 18000 k^{3/8} <= m <= c k^{2/5} whose optima need four inclinations; any fixed finite list of orientations beaten at large noninteger sides by upright tiles and one free tilt; and explicit bounds W^{(2)}(L) <= 5 L^{2/3} for every L >= 0 and W(L) <= W^{(3)}(L) <= 1800 L^{3/5} for L >= 2000^5, so W(L) <= 1800 L^{3/5} for every L > 0 (Q-005).
-
-      Nothing here has built a module or read the proof; T-613 stands at V0/C0.
-    scope:
-      asymptotic: true
-      quantity: general
-    verification: V0
-    confirmation: C0
-    significance:
-      score: 4
-      rationale: >-
-        S4, a structural theorem on optimal packings at large counts: if correct, it
-        settles asymptotically how many orientations noninteger optima need beyond two,
-        gives the sharp exponent for every fixed number of orientations (Q-021), and an
-        explicit constant for the 3/5 upper bound valid at every side (Q-005).
-      scored: '2026-12-29'
-      by: lane-aq-1229 registration for #1492 (V0/C0 under owner decision A3), for the stage 4 review (think-9mpy) to confirm or change
-    novelty: previously-published
-    attribution:
-      source_keys:
-      - '[Karakuş orientations Lean 2026-12-28]'
-      published: '2026-12-28'
-    composition: >-
-      One cited entry, the source's report (E-karakus-1492-orientations-report,
-      reported_method: proof-assistant-checked). V0 because no build is retained here; C0
-      because no review has read it.
-    evidence:
-    - E-karakus-1492-orientations-report
-    artifacts:
-    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/NonintegerOptima/Exceptions.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/NonintegerOptima/Comparison.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/three-orientations-are-necessary-at-large-noninteger-optima.tex
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/docs/orientations.md
-    unfinished_confirmations:
-    - what: >-
-        Stage 4 mathematical review of the statements and proofs (think-9mpy), which also
-        decides A-045 and A-046 (think-c2ve), held at earlier pins of the same modules.
-      rung: C1
-      link: think-9mpy
-    - what: >-
-        Build and kernel replay of the Lean library at 67b915fc4a47 with the axiom and
-        signature checks (think-hxer); held above the intake lane's cap.
-      rung: C3
-      link: think-hxer
-      estimated_cost:
-        cpu_hours: 5
-        cpu_hours_high: 6
-        basis: >-
-          The same library build as T-612's, priced once: scaled from the #1117 review's
-          94-module build to the 2,218 Lean files at this pin, with replay.sh.
-        priced: '2026-12-29'
-    notes: >-
-      Registered on 29 December 2026 for jlevy/squares#1492 (Hakan Karakuş, packet
-      karakus-1491-1494-2026-12-28) at V0/C0 with S4 drafted, under owner decision A3, by lane-aq-1229
-      (think-xmo2, think-sy2r). Tracked on the asymptotics page as pending intake A-048
-      beside A-045 and A-046, which it supersedes in part at a later pin. No case record
-      changes: the theorem is about sufficiently large n and states no threshold.
-    next_rung: >-
-      A stage 4 review would lift T-613 to C1; a retained build and kernel replay would
-      advance it toward V3/C3; a human oversight record would reach V4/C4.
-  - id: T-614
-    kind: optimality
-    registered: '2026-12-29'
-    landed: '2026-12-29'
-    headline: Karakuş reports `s(k² + 1) − k = Θ(k^{−2/5})` with both bounds unconditional, in Lean
-    claim: |
-      Hakan Karakuş (28 December 2026, Hakkush-07/square-packing, Apache-2.0 Lean, CC BY 4.0 papers, issue 1493, his follow-up to #1245 for the separate review that finding F5 of the 14 December review asks; ChatGPT for the mathematical arguments and Codex for the Lean formalization and the issue disclosed) reports Lean 4.36.0 proofs, both bounds unconditional, that delta_k = s(k^2 + 1) - k = Theta(k^{-2/5}) (Q-015); that for an absolute c > 0, every k >= 1 and 0 <= t < c k^{-2/5}, P(k + t) = k^2 and W(k + t) = 2kt + t^2; that a packing of n > k^2 squares at side k + epsilon leaves area at least c_0 epsilon^{-3/2}; and that uniformly for 1 <= m <= k, s(k^2 + m) - k = Theta(k^{-2/5} + m/k) (GridThreshold.lean lines 39-66, GridThreshold/SideBounds.lean, OrientationThreshold.lean, the upper bound by #1492's three-orientation construction).
-
-      For fixed 0 < eta < 2 and 1 <= m <= (2 - eta) k it reports s(k^2 + m) = sqrt(k^2 + m) + Theta_eta(k^{-2/5}) (Finite/UniformGap.lean lines 156-164), extending A-046's additive gap; and with A = 10/3^{3/5} as in #1491, for every m = o(k), s(k^2 + m) = sqrt(k^2 + m) + (A + o(1)) k^{-2/5}, so k^{2/5}(s(k^2 + m) - k) -> A + b/2 when m/k^{3/5} -> b, equal to A for m = 1 and for m = floor(sqrt k) (Transition.lean lines 108-144).
-
-      Nothing here has built a module or read the proof; T-614 stands at V0/C0.
-    scope:
-      asymptotic: true
-      quantity: delta_n
-    verification: V0
-    confirmation: C0
-    significance:
-      score: 4
-      rationale: >-
-        S4: if correct, it settles the exponent of the above-integer excess (Q-015) with
-        both bounds unconditional, the grid's exact plateau, and the uniform gap above the
-        area bound; the sharp coefficient rests on #1491's T-612.
-      scored: '2026-12-29'
-      by: lane-aq-1229 registration for #1493 (V0/C0 under owner decision A3), for the stage 4 review (think-hd1g) to confirm or change
-    novelty: previously-published
-    attribution:
-      source_keys:
-      - '[Karakuş first extra square Lean 2026-12-28]'
-      published: '2026-12-28'
-    composition: >-
-      One cited entry, the source's report (E-karakus-1493-above-integer-report,
-      reported_method: proof-assistant-checked), which claims both bounds. V0 because no
-      build is retained here; C0 because no review has read it; the F5 review of the
-      14 December review is this entry's stage 4 review.
-    evidence:
-    - E-karakus-1493-above-integer-report
-    artifacts:
-    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/GridThreshold.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/OrientationThreshold.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/Finite/UniformGap.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/Transition.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/docs/adding-squares.md
-    unfinished_confirmations:
-    - what: >-
-        Stage 4 mathematical review (think-hd1g): the statements, whether the upper bound
-        is now unconditional (finding F5 of the 14 December review), and the modified
-        periodic weight with its phase and Fourier estimates.
-      rung: C1
-      link: think-hd1g
-    - what: >-
-        Build and kernel replay of the Lean library at 67b915fc4a47 (think-hxer); the
-        issue's own targets OrientationThreshold, Finite.UniformGap and Transition may fit
-        under one CPU-hour, unmeasured.
-      rung: C3
-      link: think-hxer
-      estimated_cost:
-        cpu_hours: 5
-        cpu_hours_high: 6
-        basis: >-
-          The same library build as T-612's, priced once: scaled from the #1117 review's
-          94-module build to the 2,218 Lean files at this pin, with replay.sh.
-        priced: '2026-12-29'
-    notes: >-
-      Registered on 29 December 2026 for jlevy/squares#1493 (Hakan Karakuş, packet
-      karakus-1491-1494-2026-12-28) at V0/C0 with S4 drafted, under owner decision A3, by lane-aq-1229
-      (think-6jqc, think-sy2r). It is the claim the asymptotics page tracks as pending
-      intake A-032 (think-unl7, from a 14 December commit where the upper bound assumed the
-      O(x^{3/5}) waste estimate), now stated with both bounds unconditional at a later pin. No case
-      record changes.
-    next_rung: >-
-      A stage 4 review would lift T-614 to C1 and answer F5; a retained build and kernel
-      replay would advance it toward V3/C3; a human oversight record would reach V4/C4.
-  - id: T-615
     kind: lower-bound
     registered: '2026-12-29'
     landed: '2026-12-29'
@@ -74723,7 +74504,7 @@ results:
 
       The proof (papers/a-simple-lower-bound-for-square-packing.tex, three pages) combines the grid theorem for 6 <= k <= 9, de Winter's T-454 and earlier bounds s(n)^2 > n + 49/8 for 10 <= k <= 20, s(K^2 - 6) = K, the unregistered five-unit bound (waste above 5 for k >= 610) and a perimeter estimate from the unregistered growing area correction, which leave 423 pairs 21 <= k < 120, 2 <= m < k/3, (k - 8)(2k - 8) < 464m; de Winter's 21.1936 periodic cover of #1461 (T-550, V0/C0), extended by whole periods and by tapered interpolation, excludes all 423. SquarePacking/Finite/Simple.lean line 100 states the bound in Lean conditional on these explicit inputs.
 
-      Here, B(n) was evaluated exactly at every nonsquare 36 <= n <= 1024 against the record's lower bounds (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): it is at least the T-180 floor at all 950 nonsquares from 49 to 1024 (875 strict, 75 ties at gaps 1, 2 and 3, as stated), and it exceeds every lower bound the record holds at 40 counts from 442 to 1016, all beyond the case corpus, from s(442) >= 21.0293863659 (4 + sqrt 290) to s(1016) >= 31.9530906173 (sqrt 1021), rounded down. The scope is the 962 nonsquare counts from 37 to 1023, the record's horizon: at a perfect square B(k^2) = k is the area bound. Nothing here has read the proof or run the source's programs; T-615 stands at V0/C0.
+      Here, B(n) was evaluated exactly at every nonsquare 36 <= n <= 1024 against the record's lower bounds (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): it is at least the T-180 floor at all 950 nonsquares from 49 to 1024 (875 strict, 75 ties at gaps 1, 2 and 3, as stated), and it exceeds every lower bound the record holds at 40 counts from 442 to 1016, all beyond the case corpus, from s(442) >= 21.0293863659 (4 + sqrt 290) to s(1016) >= 31.9530906173 (sqrt 1021), rounded down. The scope is the 962 nonsquare counts from 37 to 1023, the record's horizon: at a perfect square B(k^2) = k is the area bound. Nothing here has read the proof or run the source's programs; T-612 stands at V0/C0.
     scope:
       n_values:
       - 37
@@ -75745,10 +75526,10 @@ results:
       the 325..1024 partition derives its floors without reading results.yaml
       (think-6k5p) and is not changed.
     next_rung: >-
-      A stage 4 review of the proof and its inputs would lift T-615 to C1; a clean-room
+      A stage 4 review of the proof and its inputs would lift T-612 to C1; a clean-room
       recomputation of the finite step, with its inputs replayed, would advance it toward
       V3/C3.
-  - id: T-616
+  - id: T-613
     kind: lower-bound
     registered: '2026-12-29'
     landed: '2026-12-29'
@@ -75756,7 +75537,7 @@ results:
     claim: |
       Hakan Karakuş (29 December 2026, Hakkush-07/square-packing, verification/external/interpolation/, Apache-2.0 code with Joost de Winter's MIT witnesses, issue 1494; ChatGPT for the mathematical arguments and Codex for the computations and the issue disclosed) reports 229 weak unrestricted lower bounds, one count in the case corpus and 228 in 325..1014, from s(315) >= 17.9474575694 to s(1014) >= 31.9484028893, the largest gain s(680) >= 26.1933690604 over de Winter's 26.17, each rounded down to ten places. Each extends one of de Winter's 62 periodic covers of #1461 (59 used) by whole periods and reduces the density deep inside the board; 228 then shorten the board by tapered interpolation (papers/tapered-interpolation.tex) and one, s(924) >= 30.5108, needs no shortening.
 
-      The source's calculator bound.py computes them in exact rationals. Here each of the 229 values was compared exactly with the largest lower bound the record holds at its count (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): all 229 exceed it, at 216 over the value the issue names and at 13 over a smaller one, the issue having compared with #1290's unregistered values, a consequence of T-454 at 628 and #1461's whole-period extension. Nothing here has run the calculator or checked a cover; T-616 stands at V0/C0.
+      The source's calculator bound.py computes them in exact rationals. Here each of the 229 values was compared exactly with the largest lower bound the record holds at its count (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): all 229 exceed it, at 216 over the value the issue names and at 13 over a smaller one, the issue having compared with #1290's unregistered values, a consequence of T-454 at 628 and #1461's whole-period extension. Nothing here has run the calculator or checked a cover; T-613 stands at V0/C0.
     scope:
       n_values:
       - 315
@@ -76033,10 +75814,10 @@ results:
       karakus-1491-1494-2026-12-28) at V0/C0 with S4 drafted, under owner decision A3, by lane-aq-1229
       (think-p7to, think-sy2r). As for T-550, whose covers it extends, the in-horizon case
       record packing/frontier/n-315.md stays at its lanes (T-535, 73467/4096) until a
-      replay; T-616 is pending adoption there. The values rest on T-550 (V0/C0) for the
+      replay; T-613 is pending adoption there. The values rest on T-550 (V0/C0) for the
       covers' soundness.
     next_rung: >-
-      A stage 4 review of the method would lift T-616 to C1; a clean-room recomputation of
+      A stage 4 review of the method would lift T-613 to C1; a clean-room recomputation of
       the 229 values with T-550's covers replayed would advance it toward V3/C3.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's

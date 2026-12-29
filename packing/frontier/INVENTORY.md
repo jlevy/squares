@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1446** evidence records. **830** are formal; **788** of those were established here. **29** are samples, counted separately.
-- **606** rest on an argument made elsewhere, of which **14** have been read by nobody here.
+- **1443** evidence records. **830** are formal; **788** of those were established here. **29** are samples, counted separately.
+- **603** rest on an argument made elsewhere, of which **14** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **22** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1464,18 +1464,15 @@ results, it is a statement about what this repository has itself examined.
 | `E-de-winter-1449-n295-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: All 295 squares and 43,365 unordered pairs decided exactly over Q(sqrt(2)) on two independent routes with negative controls. | `V-sqpack-verify`, `V-check-algebraic-witness-independent` |
 | `E-nevska-1443-n304-report` | 1 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-nevska-1443-n304-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | `V-sqpack-verify`, `V-r1318-exact-cleanroom` |
-| `E-karakus-1491-sharp-waste-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
-| `E-karakus-1492-orientations-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
-| `E-karakus-1493-above-integer-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-karakus-1494-simple-bound-report` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-karakus-1494-229-lower-report` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 579, verified 855
-- **method**: exact-algebraic 515, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 579
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1377
-- **relationship to the producer's code**: generator 9, independent-implementation 522, not-applicable 95, same-implementation 731, shared-components 68, unknown-historical 21
+- **assurance**: numerically-checked 12, reported 576, verified 855
+- **method**: exact-algebraic 515, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 576
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1374
+- **relationship to the producer's code**: generator 9, independent-implementation 522, not-applicable 95, same-implementation 728, shared-components 68, unknown-historical 21
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

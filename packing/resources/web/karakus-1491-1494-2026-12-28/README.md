@@ -17,22 +17,22 @@ was the head.
 
 As the issues state them; nothing here has been reviewed or built.
 
-- **#1491 (T-612).** Uniformly for $0 \le r \le 1$,
+- **#1491 (A-047).** Uniformly for $0 \le r \le 1$,
   $W(k+r) = 2\min\lbrace kr, A(1-r)^{2/5}k^{3/5}\rbrace + o(k^{3/5})$ with
   $A = 10/3^{3/5}$, and consequences: fixed-fraction limits,
   $s(k^2+1)-k \sim Ak^{-2/5}$, the limit set $[0, 2A]$ of $W(L)/L^{3/5}$, four
   orientations needed for the sharp coefficient, and
   $s(n) = \sqrt n + A\rho(n)^{2/5}n^{-1/5} + o(n^{-1/5})$.
   `SquarePacking/WastedSpace/Row.lean` and `SquarePacking/WastedSpace.lean`.
-- **#1492 (T-613).** For large $n$, two orientations suffice for an optimum if and only
+- **#1492 (A-048).** For large $n$, two orientations suffice for an optimum if and only
   if $s(n)$ is an integer, and a large noninteger optimum needs three distinct
   inclinations; sharp orders by orientation count and explicit Q-005 bounds.
   `SquarePacking/WastedSpace/NonintegerOptima/` and the orientation modules.
-- **#1493 (T-614).** $s(k^2+1)-k = \Theta(k^{-2/5})$, the grid count on
+- **#1493 (A-032).** $s(k^2+1)-k = \Theta(k^{-2/5})$, the grid count on
   $[k, k+ck^{-2/5})$, $s(k^2+m)-k = \Theta(k^{-2/5}+m/k)$ for $1 \le m \le k$, and the
   coefficient $A$ for $m = o(k)$. `GridThreshold.lean`, `OrientationThreshold.lean`,
   `Finite/UniformGap.lean`, `Transition.lean`.
-- **#1494 (T-615, T-616).**
+- **#1494 (T-612, T-613).**
   $s(n) \ge \min\lbrace k+1, \sqrt{n+5}, 4+\sqrt{(k-4)^2+m}\rbrace$ for every
   $n \ge 36$, and 229 lower bounds from $n = 315$ to $1014$ by tapered interpolation of
   Joost de Winter’s periodic covers.

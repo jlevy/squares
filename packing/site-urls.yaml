@@ -42074,89 +42074,6 @@ urls:
   lastmod: '2026-12-29'
   status: live
   identity:
-    kind: optimality
-    scope:
-      asymptotic: true
-      quantity: W
-    established: null
-    attribution:
-      source_keys:
-      - '[Karakuş sharp waste Lean 2026-12-28]'
-      published: '2026-12-28'
-    builds_on: null
-    evidence:
-    - E-karakus-1491-sharp-waste-report
-    artifacts:
-    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/Row.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/sharp-waste-at-a-fixed-fractional-part.tex
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/a-four-orientation-upper-bound-for-square-packing.tex
-- path: result/t-613.html
-  canonical: result/t-613.html
-  kind: result
-  generator: devtools.render_overview:result_fragments
-  producer: overview
-  first_published: '2026-12-29'
-  lastmod: '2026-12-29'
-  status: live
-  identity:
-    kind: case-exclusion
-    scope:
-      asymptotic: true
-      quantity: general
-    established: null
-    attribution:
-      source_keys:
-      - '[Karakuş orientations Lean 2026-12-28]'
-      published: '2026-12-28'
-    builds_on: null
-    evidence:
-    - E-karakus-1492-orientations-report
-    artifacts:
-    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/NonintegerOptima/Exceptions.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/NonintegerOptima/Comparison.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/three-orientations-are-necessary-at-large-noninteger-optima.tex
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/docs/orientations.md
-- path: result/t-614.html
-  canonical: result/t-614.html
-  kind: result
-  generator: devtools.render_overview:result_fragments
-  producer: overview
-  first_published: '2026-12-29'
-  lastmod: '2026-12-29'
-  status: live
-  identity:
-    kind: optimality
-    scope:
-      asymptotic: true
-      quantity: delta_n
-    established: null
-    attribution:
-      source_keys:
-      - '[Karakuş first extra square Lean 2026-12-28]'
-      published: '2026-12-28'
-    builds_on: null
-    evidence:
-    - E-karakus-1493-above-integer-report
-    artifacts:
-    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/GridThreshold.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/OrientationThreshold.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/Finite/UniformGap.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/Transition.lean
-    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/docs/adding-squares.md
-- path: result/t-615.html
-  canonical: result/t-615.html
-  kind: result
-  generator: devtools.render_overview:result_fragments
-  producer: overview
-  first_published: '2026-12-29'
-  lastmod: '2026-12-29'
-  status: live
-  identity:
     kind: lower-bound
     scope:
       n_values:
@@ -43137,8 +43054,8 @@ urls:
     - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/Finite/Simple/Comparison.lean
     - packing/resources/web/karakus-1494-1446-intake-2026-12-29/README.md
     - packing/resources/web/karakus-1494-1446-intake-2026-12-29/out/compare-1494.json
-- path: result/t-616.html
-  canonical: result/t-616.html
+- path: result/t-613.html
+  canonical: result/t-613.html
   kind: result
   generator: devtools.render_overview:result_fragments
   producer: overview

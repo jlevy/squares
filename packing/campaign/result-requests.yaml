@@ -64150,8 +64150,8 @@ issues:
     the fixed-fraction limits (Q-006), the first extra square s(k² + 1) − k ~ A k^{−2/5},
     the limit set [0, 2A] of W(L)/L^{3/5}, four orientations for the sharp coefficient, and
     s(n) = √n + Aρ(n)^{2/5} n^{−1/5} + o(n^{−1/5}), at Hakkush-07/square-packing
-    67b915fc4a47e7d2af7c763e2f30c10cb22c62d8. Registered as reported (T-612, V0/C0); the
-    review and the build are owed.
+    67b915fc4a47e7d2af7c763e2f30c10cb22c62d8. Retained and held as pending intake A-047,
+    not registered; the review and the build are owed.
   read_through: '2026-12-28T23:07:05Z'
   results:
   - key: sharp-leading-waste
@@ -64160,25 +64160,27 @@ issues:
       A = 10/3^{3/5}, with the consequences the issue lists, in Lean
       (SquarePacking.WastedSpace.uniform_row_waste and SquarePacking/WastedSpace.lean).
     source: body
-    register:
-    - T-612
-    evidence:
-    - E-karakus-1491-sharp-waste-report
-    validation:
-    - think-5u5y
-    - think-hxer
+    not_registered: >-
+      An asymptotic theorem with no finite threshold, so no finite case the register holds;
+      the record keeps such theorems as rows of asymptotic-waste-bounds.yaml, and this one is
+      pending intake A-047 on the asymptotics page (with Q-006). Whether modern asymptotic theorems also enter results.yaml is the owner's
+      (think-kqi1 keeps results.yaml and evidence.yaml finite). Its review is think-5u5y and the
+      build of its Lean library think-hxer.
+    queued: true
+    bead: think-63jp
   beads: [think-63jp, think-5u5y, think-hxer]
   answer_bead: think-63jp
   replies: []
-  close_when: The import reply names T-612 at V0/C0 and the beads that own its review and build.
+  close_when: The acknowledgement names A-047 and the beads that own the review, the build and the registration decision.
   notes: >-
-    Entered and registered on 29 December 2026 by lane-aq-1229 (think-63jp, under
+    Entered on 29 December 2026 by lane-aq-1229 (think-63jp, under
     think-sy2r); the issue had no comment and no label when read on 29 December 2026. The source is
     retained at the pin in packing/resources/web/karakus-1491-1494-2026-12-28/ (statements,
-    papers' LaTeX, guides; the Lean tree pinned by the commit). Registered at V0/C0 under
-    owner decision A3 with the asymptotic scope of epistemics.md; the record's earlier
-    Karakuş asymptotic theorems (#1117, A-032, A-033, A-045, A-046) are held as A-rows
-    only, which this lane's report raises with the owner. Asymptotics page: A-047, Q-006.
+    papers' LaTeX, guides; the Lean tree pinned by the commit). Not registered: like the
+    record's earlier Karakuş asymptotic theorems (#1117, A-032, A-033, A-045, A-046) it is
+    held as an A-row, since results.yaml, evidence.yaml and source-coverage.yaml hold
+    finite scopes only (think-kqi1) and check_source_coverage refuses a recent source a
+    register entry cites without a finite coverage entry. Asymptotics page: A-047, Q-006.
 - number: 1492
   title: Number of orientations an optimal square packing needs
   author: Hakkush-07
@@ -64191,8 +64193,8 @@ issues:
     for an optimum iff s(n) is an integer and every large noninteger optimum needs three
     inclinations, with sharp orders of waste, extra-square cost and compression deletions
     by orientation count, intervals needing four inclinations, and W(L) ≤ 1800 L^{3/5} for
-    every L > 0 (Q-005, Q-021), at Hakkush-07/square-packing 67b915fc4a47. Registered as
-    reported (T-613, V0/C0); the review and the build are owed.
+    every L > 0 (Q-005, Q-021), at Hakkush-07/square-packing 67b915fc4a47. Retained and
+    held as pending intake A-048, not registered; the review and the build are owed.
   read_through: '2026-12-28T23:22:39Z'
   results:
   - key: orientations-at-large-optima
@@ -64203,20 +64205,22 @@ issues:
       intervals 18000 k^{3/8} ≤ m ≤ c k^{2/5}, W^{(1)}(k + r) = Θ_r(k), the fixed-list
       repacking, W^{(2)}(L) ≤ 5 L^{2/3} and W(L) ≤ W^{(3)}(L) ≤ 1800 L^{3/5} for L ≥ 2000^5.
     source: body
-    register:
-    - T-613
-    evidence:
-    - E-karakus-1492-orientations-report
-    validation:
-    - think-9mpy
-    - think-hxer
+    not_registered: >-
+      An asymptotic theorem with no finite threshold, so no finite case the register holds;
+      the record keeps such theorems as rows of asymptotic-waste-bounds.yaml, and this one is
+      pending intake A-048 on the asymptotics page, beside A-045 and A-046. Whether modern asymptotic theorems also enter results.yaml is the owner's
+      (think-kqi1 keeps results.yaml and evidence.yaml finite). Its review is think-9mpy and the
+      build of its Lean library think-hxer.
+    queued: true
+    bead: think-xmo2
   beads: [think-xmo2, think-9mpy, think-hxer]
   answer_bead: think-xmo2
   replies: []
-  close_when: The import reply names T-613 at V0/C0 and the beads that own its review and build.
+  close_when: The acknowledgement names A-048 and the beads that own the review, the build and the registration decision.
   notes: >-
-    Entered and registered on 29 December 2026 by lane-aq-1229 (think-xmo2, under
-    think-sy2r); no comment and no label when read. Same packet as #1491. It restates
+    Entered on 29 December 2026 by lane-aq-1229 (think-xmo2, under think-sy2r); no
+    comment and no label when read. Same packet as #1491, and held as an A-row for the
+    same reason. It restates
     modules that the watch reads of 23 and 24 December hold on think-c2ve (A-045, A-046)
     at a later pin; whether think-c2ve closes into think-9mpy is the owner's. The
     single-tilt cutoff 209 the issue mentions stays open. Asymptotics page: A-048, Q-005,
@@ -64234,8 +64238,8 @@ issues:
     − k = Θ(k^{−2/5} + m/k) for 1 ≤ m ≤ k with a uniform gap above the area bound, and the
     coefficient A for m = o(k), so ⌊√k⌋ extra squares cost asymptotically what one does;
     the follow-up to #1245 that finding F5 of the 14 December review sets for separate
-    review (A-032). Registered as reported (T-614, V0/C0); the review and the build are
-    owed.
+    review (A-032). Retained and held on A-032, not registered; the review and the build
+    are owed.
   read_through: '2026-12-28T23:32:19Z'
   results:
   - key: first-extra-square-exponent
@@ -64245,20 +64249,22 @@ issues:
       Θ(k^{−2/5} + m/k) uniformly for 1 ≤ m ≤ k; s(k² + m) = √(k² + m) + Θ_η(k^{−2/5})
       for 1 ≤ m ≤ (2 − η)k; and s(k² + m) − √(k² + m) = (A + o(1)) k^{−2/5} for m = o(k).
     source: body
-    register:
-    - T-614
-    evidence:
-    - E-karakus-1493-above-integer-report
-    validation:
-    - think-hd1g
-    - think-hxer
+    not_registered: >-
+      An asymptotic theorem with no finite threshold, so no finite case the register holds;
+      the record keeps such theorems as rows of asymptotic-waste-bounds.yaml, and this one is
+      pending intake A-032 on the asymptotics page (with Q-015), whose row now names this revision. Whether modern asymptotic theorems also enter results.yaml is the owner's
+      (think-kqi1 keeps results.yaml and evidence.yaml finite). Its review is think-hd1g and the
+      build of its Lean library think-hxer.
+    queued: true
+    bead: think-6jqc
   beads: [think-6jqc, think-hd1g, think-hxer]
   answer_bead: think-6jqc
   replies: []
-  close_when: The import reply names T-614 at V0/C0 and the beads that own its review and build.
+  close_when: The acknowledgement names A-032 and the beads that own the review, the build and the registration decision.
   notes: >-
-    Entered and registered on 29 December 2026 by lane-aq-1229 (think-6jqc, under
-    think-sy2r); no comment and no label when read. Same packet as #1491. It is the claim
+    Entered on 29 December 2026 by lane-aq-1229 (think-6jqc, under think-sy2r); no
+    comment and no label when read. Same packet as #1491, and held as an A-row for the
+    same reason. It is the claim
     A-032 tracks on think-unl7 (8be3389, from #1245's comment 1), now at 67b915fc4a47
     with an unconditional upper bound; whether think-unl7 closes into think-hd1g is the
     owner's. #1245's entry is unchanged. Asymptotics page: A-032, Q-015.
@@ -64273,7 +64279,7 @@ issues:
     Hakan Karakuş reports s(n) ≥ B(n) = min{k + 1, √(n + 5), 4 + √((k − 4)² + m)} for
     every n ≥ 36, dominating Hosono's T-180, and 229 lower bounds from n = 315 to 1014 by
     whole-period extension and tapered interpolation of de Winter's covers of #1461, at
-    Hakkush-07/square-packing 67b915fc4a47. Both registered as reported (T-615, T-616,
+    Hakkush-07/square-packing 67b915fc4a47. Both registered as reported (T-612, T-613,
     V0/C0) after an exact comparison here with the record's lower bounds; the review and a
     clean-room recomputation are owed.
   read_through: '2026-12-29T00:08:34Z'
@@ -64285,7 +64291,7 @@ issues:
       nonsquare n ≥ 49, with equality exactly when (k + 1)² − n ∈ {1, 2, 3}.
     source: body
     register:
-    - T-615
+    - T-612
     evidence:
     - E-karakus-1494-simple-bound-report
     validation:
@@ -64298,7 +64304,7 @@ issues:
       whole-period extension, density reduction and (228 of them) tapered interpolation.
     source: body
     register:
-    - T-616
+    - T-613
     evidence:
     - E-karakus-1494-229-lower-report
     validation:
@@ -64307,7 +64313,7 @@ issues:
   beads: [think-p7to, think-t61q, think-qhng, think-hxer]
   answer_bead: think-p7to
   replies: []
-  close_when: The import reply names T-615 and T-616 at V0/C0 and the beads that own their review and recomputation.
+  close_when: The import reply names T-612 and T-613 at V0/C0 and the beads that own their review and recomputation.
   notes: >-
     Entered and registered on 29 December 2026 by lane-aq-1229 (think-p7to, under
     think-sy2r); no comment and no label when read. Same packet as #1491; the lane's

@@ -5784,12 +5784,13 @@ repositories:
       One commit past the 5debee2 read: the head 67b915f (22:39:27Z on 28 December 2026,
       "wasted space leading order term and many more important findings"), 1,488 files,
       155,791 lines added and 2,709 removed; 1,418 files are new, 976 of them under
-      SquarePacking/WastedSpace/SharpWaste/. Four issues of the same night pin it and are
-      imported from the packet karakus-1491-1494-2026-12-28, which retains part of it:
-      #1491 (sharp leading term of W, T-612), #1492 (orientations at large optima, T-613),
-      #1493 (one extra square, T-614) and #1494 (the general lower bound and 229 counts,
-      T-615 and T-616); and #1446's comment of 29 December pins it for the Göbel cutoff
-      586 and the 688-square certificate, read into #1446's entry. What no issue reports
+      SquarePacking/WastedSpace/SharpWaste/. Four issues of the same night pin it, and the
+      packet karakus-1491-1494-2026-12-28 retains what they cite: #1491 (sharp leading
+      term of W, pending intake A-047), #1492 (orientations at large optima, A-048), #1493
+      (one extra square, A-032) and #1494 (the general lower bound and 229 counts,
+      registered as T-612 and T-613); and #1446's comment of 29 December pins it for the
+      Göbel cutoff 586 and the 688-square certificate, read into #1446's entry. What no
+      issue reports
       is held on think-mbrl for the owner: fixed-deletion thresholds K(d) of order d^(8/3),
       bounded savings for square covering measures, s^(2)(N) < sqrt N + 1/2 for N >= 1948
       (verification/external/goebel/half-unit/), and two papers that #1494's proof uses
