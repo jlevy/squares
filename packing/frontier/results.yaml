@@ -77848,7 +77848,7 @@ results:
 
 
       Each side is below the earlier registered side at its count where one exists: T-152 at 379,
-      T-172 at 379, T-181 at 379 and T-182 at 379.
+      T-181 at 379 and T-182 at 379.
     scope:
       n_values:
       - 328

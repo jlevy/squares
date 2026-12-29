@@ -49246,8 +49246,8 @@ issues:
     docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md, with evidence
     E-kaggle-1271-upper-report and E-kaggle-1271-exact-feasibility, as the author's comment of 29
     December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump,
-    stays on think-31o1. At 379 T-595's side is below the earlier registered sides of T-152, T-172,
-    T-181 and T-182. Credit is the original public Kaggle authors', as the author asks.
+    stays on think-31o1. At 379 T-595's side is below the earlier registered sides of T-152, T-181
+    and T-182. Credit is the original public Kaggle authors', as the author asks.
 - number: 1277
   title: Smaller certified upper bounds for n = 127, 232, 271, 304, 306 and 308
   author: JoostdeWinter
