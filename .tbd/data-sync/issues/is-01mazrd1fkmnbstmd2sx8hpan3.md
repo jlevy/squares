@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(58) = 8 by a directional-selector table with p
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: lane-am-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:54.099Z
-updated_at: 2026-12-29T02:16:02.487Z
+updated_at: 2026-12-29T02:53:24.890Z
 started_at: 2026-12-29T02:00:12.325Z
 ---
 JoostdeWinter's computer-assisted proof that s(58) = 8, the last open case of s(k^2-6) = k (k >= 6), folder s58_proof of JoostdeWinter/square-packing.
@@ -38,3 +38,10 @@ Issue: opened 08:31:28Z on 28 December 2026 by JoostdeWinter; no comment and no 
 5. Disposition: stages 2 and 3 in this pass, as the runbook's stage 3 and owner decision A3 of 27 December (think-752p: register un-audited C and Lean claims at V0/C0 or V0/C1) give, as T-547 was registered: a packet at c1e86ec, and the result registered as reported at V0/C0 with the review, replay and W7 checker in the validation bead. For the owner, not decided here: whether a result resting on an unaudited C++ checker is registered before the audit (A3 says yes; the earlier framing of think-qpaz and think-6vw5 was audit first), the family statement s(k^2 - 6) = k for k >= 6 as an entry of its own, and the credit (Joost de Winter, with Claude Opus 5.6 disclosed as doing the work).
 
 Acknowledgement draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1485.md.
+## Stages 2 and 3, 2026-12-29 (lane-am-1229, branch lane-am-1229 in /home/user/wt-am, not pushed)
+
+Registered immediately at V0/C0 under owner decision A3 of 27 December (think-752p) and stage 3 of result-import.md, in a separate commit so the coordinator can drop the registration and keep the packet. Registration before any audit is held for the owner to confirm, as T-546 to T-550 were.
+- Commits on lane-am-1229: 599bc52232 (stage 1 records), 0445769382 (packets), 15c416aed7 (registration, droppable). Validation: packing-validate --records exit 0 (54 of 112 steps, the records tier), 528 affected tests passed (48 skipped), check_release_impact clean with two no-public-change records (2026-12-29-lane-am-1229-de-winter-packets, 2026-12-29-lane-am-1229-register-t576-t579).
+- Packet: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/ (shared with think-pae0), by devtools.acquire_source at c1e86ec56c124257a32ed5da6a04dd1cafee2b07, git tree 936eda4290cf; 27 files in the manifest, 23 retained (1,015,885 bytes; data93.txt and data217.txt as deterministic gzip), pinned only: tree58.bin, tree93.bin, tree217.bin (OR-18; a wrong tree fails the check) and s58_proof/PROOF.pdf. acquire_source --check: PACKET_MATCHES_ITS_CONTRACT. check_added_blobs --base origin/main --staged: PASS, 1,855,767 bytes as a thin pack.
+- Record: T-576 (s(58) = 8, optimality, V0/C0, S5, landed 2026-12-29), evidence E-de-winter-1485-s58-report, bibliography key [de Winter selectors 58 93 217 2026-12-28] (credit "de Winter after Karakus, Vachharajani", provisional, owner's), source-coverage de-winter-1485-1486-selectors-2026-12-28, n-058.md reported lane to 8 (reported_status proved, status open, verified lane T-441 unchanged), requests entry #1485 at triage done, watch read of JoostdeWinter/square-packing through 591f56d. unfinished_confirmations: C2 on think-x5cg (0.005 to 0.07 CPU-h by the source's receipts), C3 on think-x5cg (W7 checker, about 0.5 CPU-h estimated).
+- Ack draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1485.md (names T-576 at V0/C0).

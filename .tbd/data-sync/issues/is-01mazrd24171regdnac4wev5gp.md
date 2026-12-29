@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(93) = 10 and s(217) = 15 by directional-select
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: lane-am-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:54.753Z
-updated_at: 2026-12-29T02:16:03.957Z
+updated_at: 2026-12-29T02:53:27.196Z
 started_at: 2026-12-29T02:00:12.696Z
 ---
 JoostdeWinter's computer-assisted proofs of s(93) = 10 (k = 10 of s(k^2-7) = k) and s(217) = 15 (k = 15 of s(k^2-8) = k), with the program of #1485.
@@ -38,3 +38,10 @@ Issue: opened 08:31:45Z on 28 December 2026 by JoostdeWinter; no comment and no 
 5. Disposition: as #1485, stages 2 and 3 in this pass under the runbook's stage 3 and A3 (think-752p), one packet with #1485's at c1e86ec, two entries at V0/C0, the review, replay and W7 checker in the validation bead shared with #1485. For the owner: registration before the audit, the two family statements as entries, and the credit.
 
 Acknowledgement draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1486.md.
+## Stages 2 and 3, 2026-12-29 (lane-am-1229, branch lane-am-1229 in /home/user/wt-am, not pushed)
+
+Registered immediately at V0/C0 under owner decision A3 of 27 December (think-752p) and stage 3 of result-import.md, in a separate commit so the coordinator can drop the registration and keep the packet. Registration before any audit is held for the owner to confirm, as T-546 to T-550 were.
+- Commits on lane-am-1229: 599bc52232 (stage 1 records), 0445769382 (packets), 15c416aed7 (registration, droppable). Validation: packing-validate --records exit 0 (54 of 112 steps, the records tier), 528 affected tests passed (48 skipped), check_release_impact clean with two no-public-change records (2026-12-29-lane-am-1229-de-winter-packets, 2026-12-29-lane-am-1229-register-t576-t579).
+- Packet: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/ (shared with think-v6py), at c1e86ec56c124257a32ed5da6a04dd1cafee2b07; data93.txt and data217.txt retained as gzip, tree93.bin and tree217.bin pinned by digest (OR-18). acquire_source --check: PACKET_MATCHES_ITS_CONTRACT.
+- Record: T-577 (s(93) = 10) and T-578 (s(217) = 15), optimality, V0/C0, S5, landed 2026-12-29; evidence E-de-winter-1486-s93-report and E-de-winter-1486-s217-report; n-093.md and n-217.md reported lanes to 10 and 15 (verified lanes T-438 and T-441 unchanged); requests entry #1486 at triage done. unfinished_confirmations: C2 on think-x5cg (0.08 to 1.0 and 0.06 to 0.7 CPU-h), C3 on think-x5cg (1 to 10 CPU-h estimated). T-577's claim names the T-549 consistency control at (k, c) = (10, 7).
+- Ack draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1486.md (names T-577 and T-578 at V0/C0).

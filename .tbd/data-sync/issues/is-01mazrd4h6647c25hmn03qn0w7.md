@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(952) = 31, so s(k^2-9) = k for every k >= 31, 
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: lane-am-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:57.221Z
-updated_at: 2026-12-29T02:16:06.151Z
+updated_at: 2026-12-29T02:53:29.600Z
 started_at: 2026-12-29T02:00:13.073Z
 ---
 JoostdeWinter's computer-assisted proof that s(952) = 31 (total weight 2299914148327/2415919104 < 952), which with asa.jp's #1450 gives s(k^2-9) = k for k >= 31.
@@ -38,3 +38,10 @@ Issue: opened 21:50:11Z on 28 December 2026 by JoostdeWinter; no comment and no 
 5. Disposition: stages 2 and 3 in this pass under the runbook's stage 3 and A3 (think-752p), as T-546 and T-550 were registered: a packet at 591f56d and an entry at V0/C0, with the review, replay and W7 checker in the validation bead. For the owner: registration before the audit, the family statement for k >= 31 (resting on T-548), the credit (Joost de Winter, with GPT-6.3 Astra doing the work, asa.jp's method, side-32 table and checker named, and Claude Opus 5.6's runs disclosed).
 
 Acknowledgement draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1490.md.
+## Stages 2 and 3, 2026-12-29 (lane-am-1229, branch lane-am-1229 in /home/user/wt-am, not pushed)
+
+Registered immediately at V0/C0 under owner decision A3 of 27 December (think-752p) and stage 3 of result-import.md, in a separate commit so the coordinator can drop the registration and keep the packet. Registration before any audit is held for the owner to confirm, as T-546 to T-550 were.
+- Commits on lane-am-1229: 599bc52232 (stage 1 records), 0445769382 (packets), 15c416aed7 (registration, droppable). Validation: packing-validate --records exit 0 (54 of 112 steps, the records tier), 528 affected tests passed (48 skipped), check_release_impact clean with two no-public-change records (2026-12-29-lane-am-1229-de-winter-packets, 2026-12-29-lane-am-1229-register-t576-t579).
+- Packet: packing/resources/web/de-winter-s952-exact-2026-12-28/, by devtools.acquire_source at 591f56ddbdb416f62257b5b25cbd105a5f668aa9 (this lane's pin; the issue links tree/main), git tree 5695030d230916626ffe38141b4f1c73cbe54c74; scope the root LICENSE and s952_proof/, 18 files, 17 retained (1,179,898 bytes), SquareMath-952-Exact.pdf pinned by digest. acquire_source --check: PACKET_MATCHES_ITS_CONTRACT.
+- Record: T-579 (s(952) = 31, optimality, V0/C0, S5, landed 2026-12-29), evidence E-de-winter-1490-s952-report, bibliography key [de Winter s952 exact 2026-12-28] (credit "de Winter after asa.jp", provisional, owner's), source-coverage de-winter-1490-s952-exact-2026-12-28, requests entry #1490 at triage done. Beyond the case corpus (1..324), so no case record. T-543 (30.959440, V3/C2) and T-550 (30.96, V0/C0) unchanged. unfinished_confirmations: C2 on think-6y7b (0.37 to 0.53 CPU-h by the source's receipts), C3 on think-6y7b (1 to 10 CPU-h estimated).
+- Ack draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1490.md (names T-579 at V0/C0).
