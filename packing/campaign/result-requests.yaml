@@ -49246,8 +49246,8 @@ issues:
     docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md, with evidence
     E-kaggle-1271-upper-report and E-kaggle-1271-exact-feasibility, as the author's comment of 29
     December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump,
-    stays on think-31o1. At 379 T-595's side is below the earlier registered sides of T-152, T-172
-    and T-181. Credit is the original public Kaggle authors', as the author asks.
+    stays on think-31o1. At 379 T-595's side is below the earlier registered sides of T-152, T-172,
+    T-181 and T-182. Credit is the original public Kaggle authors', as the author asks.
 - number: 1277
   title: Smaller certified upper bounds for n = 127, 232, 271, 304, 306 and 308
   author: JoostdeWinter
@@ -49656,8 +49656,11 @@ issues:
   blocked:
     type: owner-decision
     reason: >-
-      The owner's decision on the credit line at the eight pinwheel counts, which T-596 carries as
-      the author's comment of 23 December gives it (think-8f45).
+      The owner's decisions on think-8f45: the credit line at the eight pinwheel counts, which T-596
+      carries as the author's comment of 23 December gives it; the kind of each of the eight results
+      under the exact-sides rule, whether a refinement, a new arrangement or a re-certification; the
+      licence and retention of the Kaggle-derived inputs; and report order at 735, 912 and 978, with
+      whether any earlier version at the eight counts is recorded.
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body; it had no comment. The
@@ -50048,12 +50051,14 @@ issues:
     in his comment of 29 December on #1269, and shorter packings are registered at those counts
     (T-558 at 735, T-561 and T-601 at 912, T-601 at 978); their three results are no longer queued.
     At 707 and 999 the register holds shorter packings, T-564's 26.991645109444 (#1390) and T-565's
-    31.992688923495 (#1395), so T-596 is superseded there; at 343 its side is below T-141's. T-596's
-    lineage sentence is the author's comment of 23 December, as he asked on 26 December; which
-    credit line stands is the owner's, still open on think-8f45, so the block stays with that reason
-    alone and the issue does not close on this record. The Kaggle comparison is noted in T-596's
-    prose under A2. The claim blocks the eight witness files lack (the review's F1, F10, F17 and
-    F23) matter to the partition publish on think-31o1, not to the register.
+    31.992688923495 (#1395), so T-596 is superseded there; at 343 its side is below T-135's and
+    T-141's. T-596's lineage sentence is the author's comment of 23 December, as he asked on 26
+    December; which credit line stands is the owner's, still open on think-8f45 with the kind of
+    each result, the licence and retention of the Kaggle-derived inputs and report order, so the
+    block names all four (review G of PR 1504, G1) and the issue does not close on this record. The
+    Kaggle comparison is noted in T-596's prose under A2. The claim blocks the eight witness files
+    lack (the review's F1, F10, F17 and F23) matter to the partition publish on think-31o1, not to
+    the register.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -50311,8 +50316,11 @@ issues:
   blocked:
     type: owner-decision
     reason: >-
-      The owner's decision on think-6502: the kind of each of the three results under the
-      exact-sides rule, whether a refinement, a new arrangement or a re-certification.
+      The owner's decisions on think-6502: the kind of each of the three results under the
+      exact-sides rule, whether a refinement, a new arrangement or a re-certification; the per-count
+      credit strings, which T-597 gives as those of goodpjw2008's per_n.csv; the licence and
+      retention of the Kaggle-derived layouts, which the author says keep their original terms; and
+      report order at the three counts.
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body; it had no comment. The
@@ -50426,8 +50434,10 @@ issues:
     the second archive's 31.770534967350. At 911 the register holds a shorter packing, T-561's
     30.661172113762 (#1369, 22 December), so T-597 is superseded there. The review's receipts and
     its second route's program are retained outside Git, so T-597 names the review's Controls table
-    as its control record and only sqpack.witness.exact_verify as a registered verifier. The
-    per-count credit strings and the other questions on think-6502 are not decided here.
+    as its control record and only sqpack.witness.exact_verify as a registered verifier. The kind of
+    each result, the per-count credit strings, the licence and retention of the Kaggle-derived
+    layouts and report order at the three counts stay on think-6502, not decided here, and the block
+    names all four (review G of PR 1504, G1).
 - number: 1286
   title: 's(38) > 6.580002039 by near-axis refinement and shrinking, with a restricted Göbel staircase
     theorem: registration request'
@@ -54144,7 +54154,8 @@ issues:
     #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump, stays on
     think-31o1. At 14 of the 43 counts the register holds a shorter packing published later, so
     T-601 is superseded there, as its claim lists: 334, 413, 602, 605, 762, 795, 801, 802, 861, 912,
-    929, 970, 975 and 987. Its sides at 912 and 978 are below #1278''s, which are left out.'
+    929, 970, 975 and 987. At 375 its side is below the earlier registered sides of T-152 and T-161.
+    Its sides at 912 and 978 are below #1278''s, which are left out.'
 - number: 1363
   title: 's(29) > 5849/1000 = 5.849: a computer-assisted lower bound'
   author: JoostdeWinter

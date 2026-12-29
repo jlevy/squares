@@ -77690,9 +77690,11 @@ results:
       (12-place rational ceilings): s(497) <= 22.780287243615, s(592) <= 24.796759942813.
 
 
-      From JoostdeWinter/square-packing (n497_n592/, MIT licence, jlevy/squares#1269; 497 refines
-      prvsiyan’s packing and 592 combines tilted sections from areebbb and avazaku; GPT-6.3 Astra
-      disclosed, and the two commits carry Co-Authored-By: Claude Opus 5.5 trailers).
+      From JoostdeWinter/square-packing (n497_n592/, MIT licence with Evan Daniel’s MIT notice and
+      the Kaggle notebooks’ Apache 2.0 licence, jlevy/squares#1269; 497 refines prvsiyan’s packing
+      and 592 combines tilted sections from areebbb and avazaku, the starting coordinates of both
+      from Evan Daniel’s atlas; GPT-6.3 Astra disclosed, and the two commits carry Co-Authored-By:
+      Claude Opus 5.5 trailers).
 
 
       Stage 4 (docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md)
@@ -77846,7 +77848,7 @@ results:
 
 
       Each side is below the earlier registered side at its count where one exists: T-152 at 379,
-      T-172 at 379 and T-181 at 379.
+      T-172 at 379, T-181 at 379 and T-182 at 379.
     scope:
       n_values:
       - 328
@@ -77938,9 +77940,10 @@ results:
       is below the standing published witness of the n = 325 to 1024 partition at the review.
 
 
-      Each side is below the earlier registered side at its count where one exists: T-141 at 343. At
-      2 of the 8 counts the register holds a shorter packing, published later, so this entry is
-      superseded there: 707 (T-564’s 26.991645109444) and 999 (T-565’s 31.992688923495).
+      Each side is below the earlier registered side at its count where one exists: T-135 at 343 and
+      T-141 at 343. At 2 of the 8 counts the register holds a shorter packing, published later, so
+      this entry is superseded there: 707 (T-564’s 26.991645109444) and 999 (T-565’s
+      31.992688923495).
     scope:
       n_values:
       - 343
@@ -78023,17 +78026,19 @@ results:
       The packings are light refinements of public Kaggle layouts whose per-count credits are those
       of goodpjw2008’s Squares in Squares Union and Register Packings (per_n.csv, given verbatim in
       SquareMath-1281-credits.txt); Joost de Winter attached them to jlevy/squares#1281, asks no
-      credit, and states that both archives are under the MIT licence (his comment of 19 December);
-      GPT-6.3 Astra disclosed. The sides at 805 and 911 are those of SquareMath-1281-805-911-980.zip
-      (19 December), and the side at 980 that of three-refinements.2.zip (16 December), the smaller
-      at each count.
+      credit, and states that his own refinements and verification code in both archives are under
+      the MIT licence and that the original layouts keep their authors’ terms (his comment of 19
+      December); GPT-6.3 Astra disclosed. The sides at 805 and 911 are those of
+      SquareMath-1281-805-911-980.zip (19 December), and the side at 980 that of
+      three-refinements.2.zip (attached on 18 December; the body of 16 December gives its digest),
+      the smaller at each count.
 
 
       Stage 4 (docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md) verified
       all 3/3 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (a
-      clean-room GMP separating-axis verifier) with all negative controls rejected, establishing
-      V3/C3; each side is below the standing published witness of the n = 325 to 1024 partition at
-      the review.
+      clean-room GMP separating-axis verifier) with all negative controls rejected (run on the first
+      archive’s witnesses), establishing V3/C3; each side is below the standing published witness of
+      the n = 325 to 1024 partition at the review.
 
 
       At 1 of the 3 counts the register holds a shorter packing, published later, so this entry is
@@ -78289,6 +78294,21 @@ results:
       source_keys:
       - '[goodpjw2008 Union Register v234 via issue 1358 2026-12-20]'
       published: '2026-12-20'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Not stated in the review, a Stage 4 verification that says it is not a human
+        oversight record
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: >-
+        Dual-route exact rational verification and negative controls for all 3/3 packings of
+        jlevy/squares#1358.
+      verdict: accepted
+      covers:
+      - T-600
     evidence:
     - E-kaggle-1358-goodpjw2008-v234-upper-report
     - E-kaggle-1358-goodpjw2008-v234-exact-feasibility
@@ -78342,13 +78362,14 @@ results:
       witness of the n = 325 to 1024 partition at the review.
 
 
-      At 14 of the 43 counts the register holds a shorter packing, published later, so this entry is
-      superseded there: 334 (T-567’s 18.784042342659), 413 (T-570’s 20.813406576193), 602 (T-571’s
-      24.964324311014), 605 (T-565’s 24.999659985713), 762 (T-561’s 27.996091747009 and T-564’s
-      27.995594884205), 795 (T-581’s 28.686933607283), 801 (T-561’s 28.778968181870), 802 (T-571’s
-      28.787912603866), 861 (T-560’s 29.795414630711), 912 (T-561’s 30.687510516320), 929 (T-567’s
-      30.900110760235), 970 (T-566’s 31.633924391608 and T-581’s 31.633769104357), 975 (T-566’s
-      31.701723298754) and 987 (T-582’s 31.854477989113).
+      Each side is below the earlier registered side at its count where one exists: T-152 at 375 and
+      T-161 at 375. At 14 of the 43 counts the register holds a shorter packing, published later, so
+      this entry is superseded there: 334 (T-567’s 18.784042342659), 413 (T-570’s 20.813406576193),
+      602 (T-571’s 24.964324311014), 605 (T-565’s 24.999659985713), 762 (T-561’s 27.996091747009 and
+      T-564’s 27.995594884205), 795 (T-581’s 28.686933607283), 801 (T-561’s 28.778968181870), 802
+      (T-571’s 28.787912603866), 861 (T-560’s 29.795414630711), 912 (T-561’s 30.687510516320), 929
+      (T-567’s 30.900110760235), 970 (T-566’s 31.633924391608 and T-581’s 31.633769104357), 975
+      (T-566’s 31.701723298754) and 987 (T-582’s 31.854477989113).
     scope:
       n_values:
       - 327
@@ -78408,6 +78429,21 @@ results:
       source_keys:
       - '[goodpjw2008 Union Register v245 via issue 1362 2026-12-21]'
       published: '2026-12-21'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Not stated in the review, a Stage 4 verification that says it is not a human
+        oversight record
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-23'
+      scope: >-
+        Dual-route exact rational verification and negative controls for all 43/43 packings of
+        jlevy/squares#1362.
+      verdict: accepted
+      covers:
+      - T-601
     evidence:
     - E-kaggle-1362-goodpjw2008-v245-upper-report
     - E-kaggle-1362-goodpjw2008-v245-exact-feasibility

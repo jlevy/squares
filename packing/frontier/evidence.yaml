@@ -86304,7 +86304,7 @@ evidence:
     limitations: >-
       The report of jlevy/squares#1278: JoostdeWinter/square-packing, directory pinwheels_dec16/, at
       4d837b7774be62fbf86707f1e17df99a9ce4fee7; the versions the four passes decided are 52aabe5
-      (343 and 556), 84c3620 (707 and 1000), 8a6dbbf (421, 937 and 999) and 4d837b7 (876), as the
+      (343 and 556), 84c3620 (707 and 1000), 8a6dbbf (421 and 999) and 4d837b7 (876 and 937), as the
       review pins them. The exact verification is E-de-winter-1278-exact-feasibility.
   - id: E-de-winter-1278-exact-feasibility
     claim: upper-bound
@@ -86411,8 +86411,8 @@ evidence:
       Exact rational verification in
       docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md: all 3/3 packings
       passed Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis
-      verifier), with exact agreement on the side and all negative controls rejected. Bulk
-      beyond-horizon coordinate files stay outside Git under OR-18.
+      verifier), with exact agreement on the side and all negative controls rejected (run on the
+      first archive’s witnesses). Bulk beyond-horizon coordinate files stay outside Git under OR-18.
     replay_status: passed
     verifiers:
     - V-sqpack-verify

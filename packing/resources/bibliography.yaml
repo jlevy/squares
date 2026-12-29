@@ -9355,9 +9355,11 @@ sources:
     lineage: independent
     note: >-
       Joost de Winter, JoostdeWinter/square-packing at 56662d3998ed55f216c1bca5cd948a8f9b0f4e1a
-      (n497_n592/, added at 4d72ad16, MIT licence, jlevy/squares#1269; 497 refines prvsiyan’s
-      packing and 592 combines tilted sections from areebbb and avazaku; GPT-6.3 Astra disclosed):
-      exact rational packings at n = 497 and 592, dual-route verified at V3/C3 (T-593).
+      (n497_n592/, added at 4d72ad16, MIT licence with Evan Daniel’s MIT notice and the Kaggle
+      notebooks’ Apache 2.0 licence, jlevy/squares#1269; 497 refines prvsiyan’s packing and 592
+      combines tilted sections from areebbb and avazaku, the starting coordinates of both from Evan
+      Daniel’s atlas; GPT-6.3 Astra disclosed): exact rational packings at n = 497 and 592,
+      dual-route verified at V3/C3 (T-593).
   - key: '[de Winter issue 1270 n636 2026-12-15]'
     authors:
     - de Winter
@@ -9416,10 +9418,12 @@ sources:
     note: >-
       Public Kaggle layouts whose per-count credits are those of goodpjw2008’s Squares in Squares
       Union and Register Packings (per_n.csv), lightly refined by Joost de Winter, who asks no
-      credit, and attached to jlevy/squares#1281 as three-refinements.2.zip (16 December 2026) and
-      SquareMath-1281-805-911-980.zip (19 December 2026, both under the MIT licence as the author
-      states; GPT-6.3 Astra disclosed): exact rational packings at n = 805, 911 and 980, dual-route
-      verified at V3/C3 (T-597). Receipts outside Git.
+      credit, and attached to jlevy/squares#1281 as three-refinements.2.zip (attached on 18 December
+      2026; the body of 16 December gives its digest) and SquareMath-1281-805-911-980.zip (19
+      December 2026; his own refinements and verification code in both archives are under the MIT
+      licence as he states, and the original layouts keep their authors’ terms; GPT-6.3 Astra
+      disclosed): exact rational packings at n = 805, 911 and 980, dual-route verified at V3/C3
+      (T-597). Receipts outside Git.
   - key: '[de Winter issue 1302 n373 2026-12-16]'
     authors:
     - de Winter

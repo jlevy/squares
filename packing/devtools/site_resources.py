@@ -1018,8 +1018,9 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "goodpjw2008",
         (
             "Light exact rational refinements of public layouts, with the per-count credits of"
-            " goodpjw2008\u2019s Union and Register Packings and the MIT licence; verified here"
-            " at V3/C3 (T-597), superseded at 911."
+            " goodpjw2008\u2019s Union and Register Packings; his refinements are MIT, the"
+            " layouts keep their authors\u2019 terms. Verified here at V3/C3 (T-597),"
+            " superseded at 911."
         ),
     ),
     (
