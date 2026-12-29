@@ -3,16 +3,20 @@ type: is
 id: is-01mazt43encgy5qt8z935337xa
 title: "Stage 4 review of #1492 (Karakuş): two orientations suffice for a large optimum iff s(n) is an integer, three inclinations needed at large noninteger optima, sharp orders by orientation count and explicit Q-005 bounds, in Lean (67b915fc4a47; T-613)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 2
+version: 4
+delegate: coord-1225
 labels:
   - intake
   - review
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-29T02:29:58.356Z
-updated_at: 2026-12-29T03:14:18.415Z
+updated_at: 2026-12-29T08:27:43.311Z
+started_at: 2026-12-29T08:27:21.163Z
 ---
 Stage 4 mathematical review owed for jlevy/squares#1492 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-613.
 
@@ -25,3 +29,5 @@ Done when: a review record gives a verdict and T-613's rung follows it, with A-0
 ## Notes
 
 Correction, lane-aq-1229, 2026-12-29 (after the first records run). The ids above are superseded. check_source_coverage refuses a recent source a register entry cites without a finite coverage entry, and results.yaml, evidence.yaml and source-coverage.yaml hold finite scopes only (think-kqi1's two-register contract: A-rows hold theorem-wide statements, T-rows their finite projections). So the three asymptotic theorems are not registered: #1491 is pending intake A-047, #1492 is A-048, #1493 is A-032 (whose status note names the new revision); their evidence entries are withdrawn and result-requests.yaml marks each result not_registered, queued on its item bead (think-63jp, think-xmo2, think-6jqc). #1494's two finite results are registered as T-612 (general bound B(n), scoped to the 962 nonsquares 37..1023, formerly drafted as T-615) and T-613 (229 lower bounds, formerly T-616), V0/C0, evidence E-karakus-1494-simple-bound-report and E-karakus-1494-229-lower-report. Owner decision added: whether modern asymptotic theorems such as these get results.yaml entries at all (it needs think-kqi1's universal-scope design and a coverage representation for asymptotic sources). Lane head 21b4341dc4 plus the disposition commit; T-614, T-615 and T-616 are unused.
+
+2026-12-29 (coord-1225, integration of PR 1495, merged to main as dcbc2b22db): the ids above are the lanes'. On main, T-612 (general bound B(n), drafted as T-615) is T-584, and T-613 (the 229 lower bounds, drafted as T-616) is T-585; T-612 to T-616 are not on main. #1491, #1492 and #1493 are not registered: their theorems are pending intake as A-047, A-048 and A-032. Every reply and record cites the main ids.
