@@ -869,6 +869,10 @@ citing its evidence (think-g6d5), and `devtools.check_results` an entry whose sc
 evidence does not cover, or a recent case bound, upper or lower, that no entry covers
 (think-506q).
 
+A result dated into a past week changes the homepage activity chart’s pinned weeks, so
+run `tests/test_news_highlights.py` too: T-595, T-597 and T-600, dated into the week of
+14 December, failed it in hosted CI on 29 December (review F of PR 1504, F1).
+
 ## Stage 4: Validate
 
 Stage 4 is one W2 phase with two lanes that share no context: a replay of the

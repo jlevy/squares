@@ -158,7 +158,10 @@ def _part(tag: str, attrs: Mapping[str, str | None], inherited: str) -> str:
 
 
 class _Row(HTMLParser):
-    """One row's bytes, given to the innermost part that holds each, and by attribute."""
+    """One row's bytes, given to the innermost part that holds each, and by attribute. A
+    comment, a declaration or a processing instruction counts in the part it sits in, in
+    the shape written (`<!--…-->`, `<!…>`, `<?…>`); one written otherwise fails the sum
+    `row_parts` checks."""
 
     def __init__(self, markup: str) -> None:
         super().__init__(convert_charrefs=False)
@@ -212,6 +215,15 @@ class _Row(HTMLParser):
     def handle_charref(self, name: str) -> None:
         self._text(f"&#{name};")
 
+    def handle_comment(self, data: str) -> None:
+        self._text(f"<!--{data}-->")
+
+    def handle_decl(self, decl: str) -> None:
+        self._text(f"<!{decl}>")
+
+    def handle_pi(self, data: str) -> None:
+        self._text(f"<?{data}>")
+
 
 def row_parts(row: str) -> tuple[Counter[str], Counter[str]]:
     """A row's bytes by part and by attribute name. The parts sum to the row's bytes."""
@@ -224,6 +236,11 @@ def row_parts(row: str) -> tuple[Counter[str], Counter[str]]:
             f"parts of a row sum to {total:,}, not its {len(row.encode()):,} bytes"
         )
     return parser.parts, parser.attributes
+
+
+def _gzip_bytes(data: bytes) -> int:
+    # `measure_news_page.gzip_bytes`, copied so that `bytes` never imports that module's brotli.
+    return len(gzip.compress(data, compresslevel=6, mtime=0))
 
 
 def p90(sizes: Sequence[int]) -> int:
@@ -260,8 +277,9 @@ class Measurement:
     attributes: list[Share] = field(default_factory=list[Share])
 
     def room(self, limit: int) -> int:
-        """Rows at the P90 cost that still fit under `limit`."""
-        return max(limit - self.page_bytes, 0) // self.p90_row if self.p90_row else 0
+        """Rows at the P90 cost that still fit under `limit`, as the room test admits
+        them: the most rows whose bytes added to the page's stay strictly below it."""
+        return max(limit - self.page_bytes - 1, 0) // self.p90_row if self.p90_row else 0
 
 
 def _shares(per_row: Sequence[Mapping[str, int]]) -> list[Share]:
@@ -298,7 +316,7 @@ def measure(page: str, *, ceiling: int | None = None) -> Measurement:
     data = page.encode()
     return Measurement(
         page_bytes=len(data),
-        gzip_bytes=len(gzip.compress(data, compresslevel=6, mtime=0)),
+        gzip_bytes=_gzip_bytes(data),
         rows=len(rows),
         row_bytes=sum(sizes),
         other_bytes=len(data) - sum(sizes),
@@ -447,6 +465,7 @@ def interactions(browser: Any, url: str, *, runs: int) -> list[dict[str, Any]]:
 
 
 def _median_counters(samples: Sequence[Mapping[str, float]]) -> dict[str, float]:
+    # `measure_news_page._median_counters`, copied since that one is private to its module.
     return {key: statistics.median(sample[key] for sample in samples) for key in samples[0]}
 
 
@@ -462,7 +481,7 @@ def measure_directory(directory: Path, *, runs: int) -> dict[str, Any]:
     report: dict[str, Any] = {
         "directory": str(directory),
         "raw_bytes": len(data),
-        "gzip_bytes": len(gzip.compress(data, compresslevel=6, mtime=0)),
+        "gzip_bytes": _gzip_bytes(data),
         "host_before": measure_news_page.host(),
     }
     checked = measure_news_page.rendering(directory, runs, page=PAGE)
@@ -602,16 +621,16 @@ def pooled(reports: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     for found in reports:
         rounds.setdefault(found["directory"], []).append(found)
 
-    def middle(values: Sequence[float]) -> float:
-        return round(statistics.median(values), 1)
+    def middle(values: Sequence[float], digits: int = 1) -> float:
+        return round(statistics.median(values), digits)
 
     rows = []
     for directory, taken in rounds.items():
         scenarios = [found["check_site_rendering"]["scenarios"] for found in taken]
         row: dict[str, Any] = {"directory": directory, "rounds": len(taken)}
-        for key in ("lcpMs", "longestTaskMs", "blockingMs"):
+        for key in ("cls", "lcpMs", "longestTaskMs", "blockingMs"):
             row[key] = max(
-                middle([round_[index][key] for round_ in scenarios])
+                middle([round_[index][key] for round_ in scenarios], 3 if key == "cls" else 1)
                 for index in range(len(scenarios[0]))
             )
         for key in ("dcl_ms", "load_ms", "fcp_ms"):
@@ -640,14 +659,14 @@ def pooled_markdown(reports: Sequence[dict[str, Any]]) -> str:
     rows = pooled(reports)
     actions = list(rows[0]["actions"]) if rows else []
     lines = [
-        "| Directory | Rounds | LCP ms | Longest task ms | Blocking ms | DCL ms (1280) "
-        "| Load ms (1280) | Task ms (1280) | Style ms (1280) | "
+        "| Directory | Rounds | CLS | LCP ms | Longest task ms | Blocking ms "
+        "| DCL ms (1280) | Load ms (1280) | Task ms (1280) | Style ms (1280) | "
         + " | ".join(f"{name} ms" for name in actions)
         + " |",
-        "| --- | ---: |" + " ---: |" * (7 + len(actions)),
+        "| --- | ---: |" + " ---: |" * (8 + len(actions)),
     ]
     lines += [
-        f"| {row['directory']} | {row['rounds']} | {row['lcpMs']:.0f} "
+        f"| {row['directory']} | {row['rounds']} | {row['cls']:.3f} | {row['lcpMs']:.0f} "
         f"| {row['longestTaskMs']:.0f} | {row['blockingMs']:.0f} | {row['dcl_ms']:.0f} "
         f"| {row['load_ms']:.0f} | {row['task_ms']:.0f} | {row['style_ms']:.0f} | "
         + " | ".join(f"{row['actions'][name]:.0f}" for name in actions)

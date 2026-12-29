@@ -6568,10 +6568,11 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: leaving room through 596 results. The table's lightening is think-onf6.
 #: On 29 December 2026 (think-onf6), each significance meter's five classed bars become
 #: bare `<i></i>` that `site.css` fills from the meter's `data-level`, which reduces the
-#: 601-result page (`T-593..T-601`) from 2,004,306 to 1,837,786 bytes (P90 row 4,460
-#: bytes; `devtools.measure_results_page`); the measured ceiling tightens to 1,900,000
-#: bytes (matching `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 614 results
-#: and through 637 to `HARD_HTML_LIMIT`.
+#: 601-result page (`T-593..T-601`) from 2,004,306 to 1,837,786 bytes at ac4a4fda55 (P90
+#: row 4,460 bytes; `devtools.measure_results_page`; 1,838,594 bytes at 10e8d03bee); the
+#: measured ceiling tightens to 1,900,000 bytes (matching
+#: `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 614 results and through 637
+#: to `HARD_HTML_LIMIT`.
 PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_900_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
@@ -6605,10 +6606,11 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_900_00
 #: found that main held 585 results against a room count of 583 while it stayed green,
 #: because the projection adds no rows once the register passes the count. After the 29
 #: December 2026 lightening (think-onf6), at 1,900,000 bytes, 601 results (1,837,786
-#: bytes) and 13 more through 614 (4,460 bytes each, in the 62,214 bytes left, 4,234 to
-#: spare), timing re-measured (`devtools.measure_results_page load`); the intake that
-#: passes 614 may move the ceiling one measured step to `HARD_HTML_LIMIT`, which holds
-#: 36 such rows, through 637, and past that the table is lightened again.
+#: bytes at ac4a4fda55) and 13 more through 614 (4,460 bytes each, in the 62,214 bytes
+#: left, 4,234 to spare; at 10e8d03bee, 61,406 left and 3,426 to spare), timing
+#: re-measured (`devtools.measure_results_page load`); the intake that passes 614 may
+#: move the ceiling one measured step to `HARD_HTML_LIMIT`, which holds 36 such rows,
+#: through 637, and past that the table is lightened again.
 RESULTS_ROOM_THROUGH = 614
 
 
