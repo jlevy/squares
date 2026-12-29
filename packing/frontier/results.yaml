@@ -76730,6 +76730,124 @@ results:
       Auditing verify.c's changes, as for T-588, and replaying side29.txt with controls would
       promote T-589 to V3/C3; an independent checker of the cell-and-segment format would add
       a second route.
+  - id: T-590
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(1590) = 40`
+    claim: >-
+      Joost de Winter reports the exact optimality value s(1590) = 40, the case k = 40 of
+      s(k^2 - 10) = k (29 December 2026, JoostdeWinter/square-packing, s1590_proof/, MIT
+      licence, jlevy/squares#1500), by a table of nonnegative weights on cells of side 1/24
+      and on segments of the lines x = j and y = j of total mass
+      54631577338267/34359738368 = 1589.98816 < 1590, giving every closed unit square
+      strictly inside the open 40 x 40 square mass at least 1, decided over 6,220,800
+      starting boxes by verify.c, whose part from #include <stdint.h> to #ifndef NO_MAIN
+      equals that of T-586's checker byte for byte. With T-587 and T-555 the source states
+      s(k^2 - 10) = k for every k >= 40.
+
+
+      GPT-6.3 Astra is disclosed as doing the new search and the first verification under
+      his direction, and Claude Opus 5.6 as repeating the full check with the same counts
+      and testing the table with a separately written program, with asa.jp credited for the
+      covering method and the original checker, the finite-table refinements of #1496 as
+      the starting point, and the side-40 table stated as new.
+
+
+      Checked here in exact arithmetic from the retained table: its format and its mass, and
+      the checker's identity with T-586's over the range the issue names. Nothing here has
+      audited verify.c or replayed the table; registered immediately at V0/C0 under owner
+      decision A3 beside T-543 (s(1590) > 39.953073).
+    scope:
+      n_values:
+      - 1590
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: >-
+        S4: if verified, settles s(1590) = 40 and, with T-587 and T-555, would extend the
+        deficit-ten family s(k^2 - 10) = k to every k >= 40, one case below T-587; scored as
+        T-587 is, since T-555, the family it extends, is S4, where T-588 and T-589 are S5 for
+        extending T-548's S5 family.
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-9c2z, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s1590 exact 2026-12-29]'
+      published: '2026-12-29'
+    evidence:
+    - E-de-winter-1500-s1590-report
+    artifacts:
+    - packing/resources/web/de-winter-s1590-exact-2026-12-29/README.md
+    - packing/resources/web/de-winter-s1590-exact-2026-12-29/checks/mass.txt
+    - packing/resources/web/de-winter-s1590-exact-2026-12-29/checks/checker-diffs.txt
+    - packing/resources/web/de-winter-s1590-exact-2026-12-29/checks/neighbours.txt
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 audit of verify.c, which repeats T-586's checker byte for byte from #include
+        <stdint.h> to #ifndef NO_MAIN and differs outside that range in two statements of
+        main, the side it accepts and the deficit's floor, so the audit of T-586's changes
+        against verify31.c and asa.jp's verify_exact.c with extend/SmallTilt.md,
+        AllTilts.md, Arithmetic.md and CHECK24.md, and a local replay of side40.txt with the
+        source's packaged program and controls, which no log records, since the logged run
+        used a more permissive input guard (think-6uza).
+      rung: C3
+      link: think-6uza
+      estimated_cost:
+        cpu_hours: 0.35
+        cpu_hours_high: 0.84
+        basis: >-
+          The source's statements, not measured here: the README's 21-minute repeat on one
+          core, of which no log is retained, and the issue's 20 to 50 minutes of processor
+          time. search-replay.log's shell timing gives the first run 2,833.33 CPU-s (user
+          47m1.626s and sys 0m11.703s, summed over the threads) in 2,341.59 wall-s (real
+          39m1.588s); its column rows give only whole wall-clock seconds, 2,341 at the last.
+        priced: '2026-12-29'
+    - what: >-
+        A second route beside C3, the maintained independent checker of asa.jp's
+        cell-and-segment format that think-6y7b owes for T-579, a W7 slice (think-6uza).
+      rung: C3
+      link: think-6uza
+      estimated_cost:
+        cpu_hours: 1.7
+        cpu_hours_high: 16.6
+        basis: >-
+          Estimated, not measured: think-6y7b's 1 to 10 CPU-hours at side 31, scaled by the
+          board's area to side 40.
+        priced: '2026-12-29'
+    notes: >-
+      Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner
+      decision A3 (think-9c2z, think-6uza); beyond the case corpus, so no case record
+      changes. Counts above 1024 are tracked with no ceiling and recorded as reported (D1 on
+      think-f2io), as T-548, T-555 and T-587 are. No register scope held 1590. The general
+      entries give there G-001's 39.885911 (T-083), T-180's a(1590) = 39.913203 (V3/C3),
+      T-584's sqrt 1595 = 39.937451 (V0/C0), T-458's 39.942942 and T-462's 39.943177 (V3/C2),
+      and T-543's 39.953073, the largest (V3/C2), the last three strict
+      (checks/neighbours.txt); T-550's range ends at 1000.
+
+
+      The source's derived statements are not registered apart. By monotonicity (G-006)
+      s(n) = 40 for 1590 <= n <= 1600, and the record already holds each of 1591 to 1600
+      exact: 1591 by T-548 (V0/C0), 1592 by T-540 (V3/C2), 1593 by T-443, 1594 by T-427,
+      1595 by T-298 and 1596 by T-081 (both V0/C1) and by T-427 with G-006, 1597 by T-064,
+      1598 by T-086, 1599 by T-084 and 1600 by the area bound; T-540 with G-006 and the grid
+      alone gives 1592 to 1600. The family for every k >= 40 would rest on T-590 and T-587
+      (V0/C0) and T-555 (V0/C1).
+
+
+      G-007's border step takes s(1590) = 40 down to s(1513) = 39, s(1438) = 38, s(1365) =
+      37, s(1294) = 36 and s(1225) = 35, the deficit-eight, -six, -four and -two families and
+      the area bound, all held (T-540, T-427, T-081 and T-086), and up only to s(1671) <= 41,
+      which the grid gives. By Changes.md the run of search-replay.log used a more permissive
+      input guard for a range of sides than the packaged verify.c, with the same geometric
+      core.
+    next_rung: >-
+      Auditing verify.c's changes, which T-586's audit covers but for the two statements
+      outside the shared range, and replaying side40.txt with the packaged program and
+      controls would promote T-590 to V3/C3; an independent checker of the cell-and-segment
+      format would add a second route.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

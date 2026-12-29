@@ -65469,7 +65469,7 @@ issues:
   opened: '2026-12-29'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     Joost de Winter reports s(1590) = 40, the case k = 40 of s(k² − 10) = k, by a table of
     nonnegative weights on cells of side 1/24 and on segments of the lines x = j and y = j
@@ -65481,8 +65481,9 @@ issues:
     the new work, and Claude Opus 5.6 as repeating the full check with the same counts and
     testing the table with a separately written program. Main holds s(1590) >
     39.953073 (T-543's general bound, V3/C2) and no exact value at 1590; every count from
-    1591 to 1600 is already exact in the record. Retained here; nothing is run or
-    registered.
+    1591 to 1600 is already exact in the record. Retained in
+    de-winter-s1590-exact-2026-12-29 and registered at V0/C0 under owner decision A3 as
+    T-590; nothing here has audited or run it.
   read_through: '2026-12-29T13:36:52Z'
   results:
   - key: n1590-exact-value-cell-segment-table
@@ -65497,12 +65498,12 @@ issues:
       for 1590 <= n <= 1600, and with #1496's s(1671) = 41 and asa.jp's result for k >=
       42 (T-555), s(k² − 10) = k for every k >= 40.
     source: body
-    not_registered: >-
-      Retained in de-winter-s1590-exact-2026-12-29 and not yet registered (think-9c2z);
-      nothing has been audited or run here; the review and the replay are owed on
-      think-6uza with #1496's and #1498's.
-    queued: true
-    bead: think-9c2z
+    register:
+    - T-590
+    evidence:
+    - E-de-winter-1500-s1590-report
+    validation:
+    - think-6uza
   beads:
   - think-9c2z
   - think-6uza
