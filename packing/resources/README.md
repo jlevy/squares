@@ -3154,6 +3154,15 @@ review.
   un-audited here. Retained in
   [web/de-winter-s775-s832-exact-2026-12-29/](web/de-winter-s775-s832-exact-2026-12-29/README.md).
 
+- **[de Winter s1590 exact 2026-12-29]** — Joost de Winter,
+  JoostdeWinter/square-packing@07982abaf876930b0223a467ea08da125f794533 (s1590_proof/,
+  MIT licence, jlevy/squares#1500; GPT-6.3 Astra and Claude Opus 5.6 disclosed): a
+  cell-and-segment covering table proving s(1590) = 40, checked by verify.c, whose part
+  from `#include <stdint.h>` to `#ifndef NO_MAIN` is byte-identical to the checker of
+  [de Winter s891 s1671 exact 2026-12-29]; reported, un-audited here.
+  Retained in
+  [web/de-winter-s1590-exact-2026-12-29/](web/de-winter-s1590-exact-2026-12-29/README.md).
+
 - **[goodpjw2008 Union Register v324 2026-12-28]** pins goodpjw2008’s Kaggle dataset
   Squares in Squares Union and Register Packings, version 324 (CC BY 4.0), by its
   versioned address and the SHA-256 digests of `submission.csv` and `per_n.csv`, which
