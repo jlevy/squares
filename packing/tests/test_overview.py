@@ -6652,9 +6652,9 @@ def test_the_results_page_has_room_through_its_room_count(results: str) -> None:
     assert len(found) <= RESULTS_ROOM_THROUGH, (
         f"results.html holds {len(found)} results, past RESULTS_ROOM_THROUGH = "
         f"{RESULTS_ROOM_THROUGH}: the intake that passes the count re-measures the page, "
-        "its timing included, and lightens the table or moves the ceiling as a measured "
-        "choice before it moves the count, as the comment above RESULTS_ROOM_THROUGH "
-        "says (the table's lightening is think-onf6)"
+        "its timing included, and lightens the table (think-onf6) before it moves the "
+        "count, as the comment above RESULTS_ROOM_THROUGH says; the ceiling is "
+        "HARD_HTML_LIMIT and does not move"
     )
     more = RESULTS_ROOM_THROUGH - len(found)
     projected = size + more * row

@@ -65288,8 +65288,8 @@ issues:
     1dd41886ad8a6249396958e79bc7ecb7f724f611, MIT). GPT-6.3 Astra is disclosed as doing
     the work, and Claude Opus 5.6 as repeating both full checks and searching with a
     separate program for squares with weight below 1. Main holds s(891) > 29.954990
-    (T-543, V3/C2) and s(891) ≥ 29.96 (T-550, V0/C0); no entry's scope holds 1671.
-    Retained in de-winter-s891-s1671-exact-2026-12-29 and
+    (T-543, V3/C2) and s(891) ≥ 29.96 (T-550, V0/C0); no entry's scope held 1671 before
+    T-587. Retained in de-winter-s891-s1671-exact-2026-12-29 and
     registered at V0/C0 under owner decision A3 as T-586 and T-587; nothing here has
     audited or run them.
   read_through: '2026-12-29T07:36:07Z'
