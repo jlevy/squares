@@ -1,0 +1,46 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-29T10:55Z",
+  "git_scope": "A bare clone of JoostdeWinter/square-packing made at 2026-12-29T10:55Z, checked out at 2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4 (committed 2026-12-29T09:48:23Z, 'Add proofs of s(775) = 28 and s(832) = 29', with a Co-Authored-By trailer naming Claude Opus 5.6), the head and main by git ls-remote at 10:55Z and the only commit that touches s775_s832_proof/, found by git log with that path. jlevy/squares#1498 links tree/main/s775_s832_proof and names no commit, so the pin is this packet's. The scope is the root LICENSE and the folder s775_s832_proof/. SquareMath-775-832.pdf is pinned by digest only and the root LICENSE is pinned identical to the copy the packet de-winter-s952-exact-2026-12-28 retains; everything else is retained byte-identical. No source program was built or run in writing this packet.",
+  "sources": [
+    {
+      "id": "joostdewinter-square-packing",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4",
+      "source_commit": "2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4",
+      "committed_utc": "2026-12-29T09:48:23Z",
+      "git_tree": "a3e52cad7e76b640a3cc81fbac30ebeb1c8e62de",
+      "archived_path": "packing/resources/web/de-winter-s775-s832-exact-2026-12-29/square-packing",
+      "subtree_manifest": "packing/resources/web/de-winter-s775-s832-exact-2026-12-29/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "s775_s832_proof"
+      ],
+      "subtree_file_count": 41,
+      "subtree_total_bytes": 3026249,
+      "retained_file_count": 39,
+      "retained_total_bytes": 2509735,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "LICENSE",
+          "bytes": 1072,
+          "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+          "reason": "Retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/LICENSE"
+        },
+        {
+          "path": "s775_s832_proof/SquareMath-775-832.pdf",
+          "bytes": 515442,
+          "sha256": "8e939af7cb3876c651440d0e0194b62d4d4046fc60f799bc50b9ebd68300c8d2",
+          "reason": "A 515,442-byte PDF rendering of the five-page proof note, not retained (no source text of it is published); README.md, Changes.md, Replay.md, Search.md and the four notes under extend/ are retained."
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by the root LICENSE (the folder has none of its own). verify.c is an adaptation of asa.jp's checker and retains asa.jp's MIT notice, which rigorous/LICENSE-asa.txt repeats with a package attribution added after it; rigorous/CORE-PROOF.md is asa.jp's PROOF.md of asa20261224/squares-k2-minus-9 at fe374ed, as the packet de-winter-s952-exact-2026-12-28 retains it, with a four-line attribution note put before it, under asa.jp's MIT licence. The author submitted the folder to jlevy/squares in #1498.",
+      "claims": [
+        "s775_s832_proof/README.md and SquareMath-775-832.pdf: s(775) = 28 and s(832) = 29, the cases k = 28 and k = 29 of s(k^2 - 9) = k. Removing nine squares from the 28 x 28 and 29 x 29 grids gives the upper bounds. For the lower bounds, side28.txt and side29.txt (FINITE K 24 4294967296, ending in the line '# GPT-6.3 Astra') give nonnegative integer densities over 2^32 on cells of side 1/24 and on segments of length 1/24 of the lines x = j and y = j inside the open K x K square, of total mass 479297586320905/618475290624 (K^2 less 9.0335727441, rounded down) and 128631264080093/154618822656 (K^2 less 9.0749997283), and every closed unit square in it, at every position and angle, has mass at least 1. verify.c decides that in integers over 3,048,192 and 3,499,200 starting boxes, with 0 unresolved: on the AVX-512 path with four threads 156,030,296 and 161,979,626 bound evaluations, 79,386,245 and 82,461,065 accepted boxes, 305,998 and 556,696 outside the quarter, smallest accepted bounds 22,089 and 10,426 ticks of 1/(576 x 2^44), 694.91 and 817.40 CPU-s and 205.97 and 264.16 wall-s by the README (the logs hold wall seconds only); the scalar path 951.94 and 1,104.53 CPU-s.",
+        "s775_s832_proof/README.md, Replay.md and Changes.md: by monotonicity s(n) = 28 for 775 <= n <= 784 and s(n) = 29 for 832 <= n <= 841; with s891_s1671_proof/, s952_proof/ and asa.jp's work, s(k^2 - 9) = k for every k >= 28. The geometric bounds, arithmetic constants, subdivision and acceptance test of s891_s1671_proof/verify.c (SHA-256 d14e0de2...) are unchanged; new are the two tables, the restriction to K = 28 or 29 with deficit floor 9, the table's attribution line, and an optional guided build (Q24_GUIDED, guidance.h) that follows recorded subdivision directions, which are not in the folder. asa.jp's unmodified k^2 - 10 checker accepted only the last start column of each board (logs/upstream28.log, upstream29.log). No Lean proof. GPT-6.3 Astra performed the numerical search, produced the two certificates, adapted the verifier and prepared the proof under Joost de Winter's direction; the covering method and original starting data are asa.jp's; Claude Opus 5.6 (Anthropic) repeated both full calculations on one core each and ran two floating-point tests with a separately written program."
+      ]
+    }
+  ]
+}

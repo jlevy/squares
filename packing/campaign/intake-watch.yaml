@@ -5897,3 +5897,18 @@ repositories:
       de-winter-s891-s1671-exact-2026-12-29 retains at that commit (think-tqpp). The root
       README.md's two added lines describe the folder and hold nothing to import of their
       own.
+  # The intake pass of 29 December 2026, lane AS (lane-as-1229, coord-1225, under the epic
+  # think-sy2r): JoostdeWinter/square-packing at 2b8a0ac8d28a, one commit past the 1dd4188
+  # read, by `git ls-remote` at 10:55Z on 29 December, read from a bare clone by `git log`,
+  # `git show --stat` and `git ls-tree`; nothing built or run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4
+    read_on: '2026-12-29'
+    note: >-
+      One commit past the 1dd4188 read, authored and committed by Joost de Winter: 2b8a0ac
+      (09:48:23Z on 29 December 2026, "Add proofs of s(775) = 28 and s(832) = 29", with a
+      Co-Authored-By trailer naming Claude Opus 5.6), the head, 41 files and 4,550 lines
+      added. It adds s775_s832_proof/, the proofs of s(775) = 28 and s(832) = 29 that
+      jlevy/squares#1498 reports, which the packet de-winter-s775-s832-exact-2026-12-29
+      retains at that commit (think-mpqw). The root README.md's two added lines describe
+      the folder and hold nothing to import of their own.

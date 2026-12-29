@@ -1,0 +1,37 @@
+old: verify.c, sha256 d14e0de214b4c6f019802d814ed7ea4fb773ae60a4fb65d913737a7e98f62e3a, 645 lines; range lines 42..598 (557 lines)
+new: verify.c, sha256 56af76d5e2cce90458cbe3502572787f597287cc9150d137eaedf8e40ab3ec13, 670 lines; range lines 46..602 (557 lines)
+range identical byte for byte: True (34,809 bytes, sha256 11edeab82e1b99324e50137580a4233ed5b22c1d6951194e9c3e9aa15a66283b)
+control, one character changed on range line 324 of new: detected: True
+whole files: 7 removed + 32 added = 39 changed
+before the range (header comment): 4 removed + 8 added = 12 changed
+from #ifndef NO_MAIN to the end (main): 3 removed + 24 added = 27 changed
+outside the range, comments stripped, ordinary build: 2 runs of statements differ
+    - if ( strcmp ( tag , "FINITE" ) || ( a != 30 && a != 41 ) ) die ( "only FINITE with K=30 or K=41, grid 24" ) ;
+    + if ( strcmp ( tag , "FINITE" ) || ( a != 28 && a != 29 ) ) die ( "only FINITE with K=28 or K=29, grid 24" ) ;
+    --
+    - if ( c < ( N == 30 ? 9 : 10 ) ) die ( "insufficient deficit" ) ;
+    + if ( c != 9 ) die ( "insufficient deficit" ) ;
+    + char credit [ 32 ] ;
+    + if ( fscanf ( f , " %31[^\r\n]" , credit ) != 1 || strcmp ( credit , "# GPT-6.3 Astra" ) ) die ( "incorrect table credit" ) ;
+    --
+outside the range, comments stripped, guided build: 7 runs of statements differ
+    + # include "guidance.h"
+    --
+    - if ( strcmp ( tag , "FINITE" ) || ( a != 30 && a != 41 ) ) die ( "only FINITE with K=30 or K=41, grid 24" ) ;
+    + if ( strcmp ( tag , "FINITE" ) || ( a != 28 && a != 29 ) ) die ( "only FINITE with K=28 or K=29, grid 24" ) ;
+    --
+    - if ( c < ( N == 30 ? 9 : 10 ) ) die ( "insufficient deficit" ) ;
+    + if ( c != 9 ) die ( "insufficient deficit" ) ;
+    + char credit [ 32 ] ;
+    + if ( fscanf ( f , " %31[^\r\n]" , credit ) != 1 || strcmp ( credit , "# GPT-6.3 Astra" ) ) die ( "incorrect table credit" ) ;
+    --
+    + if ( argc != 2 ) die ( "guided run needs every column" ) ;
+    + begin_guide ( ) ;
+    --
+    + read_trees ( NJ * q * q * NU ) ;
+    --
+    - search ( b , & s ) ;
+    + guided_search ( b , & s , k ) ;
+    --
+    + finish_guide ( ) ;
+    --

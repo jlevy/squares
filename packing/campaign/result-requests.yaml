@@ -65322,3 +65322,81 @@ issues:
     triage (the packet's checks/) recompute both totals exactly from the tables, check
     the transcripts against the prose, and measure verify.c's changes: 370 lines against
     verify31.c, 548 against the checker the #1405 and #1416 reviews audited.
+- number: 1498
+  title: 's(775) = 28 and s(832) = 29, so s(k² − 9) = k for every k ≥ 28'
+  author: JoostdeWinter
+  opened: '2026-12-29'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports s(775) = 28 and s(832) = 29, the cases k = 28 and k = 29 of
+    s(k² − 9) = k, each by a table of nonnegative weights on cells of side 1/24 and on
+    segments of the lines x = j and y = j in the open K by K square, of total weight
+    774.966427 and 831.925000, giving every closed unit square weight at least 1, decided
+    over 3,048,192 and 3,499,200 starting boxes by verify.c, whose part from #include
+    <stdint.h> to #ifndef NO_MAIN is #1496's checker byte for byte, in folder
+    s775_s832_proof of JoostdeWinter/square-packing (pinned here at
+    2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4, MIT). GPT-6.3 Astra is disclosed as doing
+    the work, and Claude Opus 5.6 as repeating both full checks and testing the checker
+    with a separately written program. Main holds s(775) > 27.936310 and s(832) >
+    28.948510 (T-543, V3/C2), T-550's reported s(775) >= 27.96 and s(832) >= 28.96
+    (V0/C0), and no exact value at either count. Retained here; nothing is run or
+    registered.
+  read_through: '2026-12-29T09:59:52Z'
+  results:
+  - key: n775-exact-value-cell-segment-table
+    claim: >-
+      s(775) = 28: removing nine squares from the 28 × 28 grid gives the packing; a table
+      (side28.txt) of nonnegative weights on cells of side 1/24 and on segments of the
+      interior lines x = j and y = j gives every closed unit square in the open 28 × 28
+      square, for every position and orientation, weight at least 1, with total weight
+      774.966427 (479297586320905/618475290624), strictly below 775, so 775 squares do not
+      fit in a smaller side. The check covers 3,048,192 starting boxes and leaves none
+      unresolved, in about 10 minutes on one core. By monotonicity s(n) = 28 for 775 <= n
+      <= 784, and with #1496, #1490 and asa.jp's result for k >= 32, s(k² − 9) = k for
+      every k >= 28.
+    source: body
+    not_registered: >-
+      Retained in de-winter-s775-s832-exact-2026-12-29 and not yet registered
+      (think-mpqw); nothing has been audited or run here; the review and the replay are
+      owed on think-6uza with #1496's.
+    queued: true
+    bead: think-mpqw
+  - key: n832-exact-value-cell-segment-table
+    claim: >-
+      s(832) = 29: removing nine squares from the 29 × 29 grid gives the packing; a table
+      (side29.txt) of the same kind in the open 29 × 29 square gives every closed unit
+      square weight at least 1, with total weight 831.925000
+      (128631264080093/154618822656), strictly below 832, so 832 squares do not fit in a
+      smaller side. The check covers 3,499,200 starting boxes and leaves none unresolved,
+      in about 10 minutes on one core. By monotonicity s(n) = 29 for 832 <= n <= 841.
+    source: body
+    not_registered: >-
+      Retained in de-winter-s775-s832-exact-2026-12-29 and not yet registered
+      (think-mpqw); nothing has been audited or run here; the review and the replay are
+      owed on think-6uza with #1496's.
+    queued: true
+    bead: think-mpqw
+  beads:
+  - think-mpqw
+  - think-6uza
+  answer_bead: think-mpqw
+  replies: []
+  close_when: The record registers both results or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 29 December 2026 from the issue body (think-mpqw, lane-as-1229,
+    under think-sy2r and coord-1225); the issue had no comment when read at 10:54Z and at
+    11:09Z, and the intake label. It links tree/main/s775_s832_proof, a branch and no
+    commit; the pin is this lane's, 2b8a0ac (09:48:23Z on 29 December 2026, with a
+    Co-Authored-By trailer naming Claude Opus 5.6), the head by git ls-remote at 10:55Z
+    and the only commit that touches the folder. All 39 lines of the folder's SHA256SUMS
+    hold. Programs written at triage (the packet's checks/) recompute both totals
+    exactly from the tables with #1496's and #1490's tables as controls, check the twelve
+    run logs against the prose (they hold wall-clock seconds; the CPU seconds are the
+    README's), and confirm the issue's claim about the checker: lines 46 to 602 of
+    verify.c equal lines 42 to 598 of #1496's verify.c byte for byte, and outside them
+    the ordinary build differs in the sides it accepts, the deficit's floor required to
+    be 9 and the read of the tables' attribution line, with an optional guided build
+    besides. By the source's logs asa.jp's unmodified checker accepted only the last
+    start column of each board.

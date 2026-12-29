@@ -1,0 +1,18 @@
+# GPT-6.3 Astra
+K^2 - total mass = 22348166113244 / 2473901162496 = 9.033572744149650..., so c = 9
+start column  0 done: bounds 5059700, accepted boxes 5059700, special 10019, open 0, 3 s
+start column  1 done: bounds 10130780, accepted boxes 10130780, special 20359, open 0, 6 s
+start column  2 done: bounds 15838959, accepted boxes 15838959, special 30953, open 0, 9 s
+start column  3 done: bounds 21994247, accepted boxes 21994247, special 42201, open 0, 13 s
+start column  4 done: bounds 28138231, accepted boxes 28138231, special 53669, open 0, 16 s
+start column  5 done: bounds 34339671, accepted boxes 34339671, special 65145, open 0, 20 s
+start column  6 done: bounds 40680456, accepted boxes 40680456, special 76705, open 0, 24 s
+start column  7 done: bounds 46987723, accepted boxes 46987723, special 88382, open 0, 28 s
+start column  8 done: bounds 53473367, accepted boxes 53473367, special 100321, open 0, 33 s
+start column  9 done: bounds 59829711, accepted boxes 59829711, special 112202, open 0, 36 s
+start column 10 done: bounds 66165323, accepted boxes 66165323, special 124003, open 0, 40 s
+start column 11 done: bounds 72360371, accepted boxes 72360371, special 135549, open 0, 44 s
+start column 12 done: bounds 78027914, accepted boxes 78027914, special 146462, open 0, 47 s
+start column 13 done: bounds 79386245, accepted boxes 79386245, special 305998, open 0, 48 s
+smallest accepted bound: 22089 ticks of 1/(576*2^44)
+PROVED: s(28^2-9) = s(775) = 28
