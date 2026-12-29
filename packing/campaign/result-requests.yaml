@@ -64666,6 +64666,12 @@ issues:
       confirmation: C3
       status: confirmed
       position: current
+    - result: kaggle-17-goodpjw2008-v324
+      id: E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+      status: confirmed
+    - result: kaggle-6-miranda-v4
+      id: E-kaggle-1488-miranda-v4-exact-feasibility
+      status: confirmed
     - result: donutlol720-n818
     beads:
     - think-pu2m
@@ -64729,9 +64735,10 @@ issues:
     owner''s open items from think-pu2m (the credit, Miranda''s lineage, what CC BY 4.0 lets the record
     retain, the order against the queued pointers, and 818), with adoption on think-m4ot after
     think-31o1''s upload. It states T-581 and T-582 at V3/C3, confirmed and current, gives the 818
-    pointer as not fetched, and names think-pu2m, think-m4ot and think-31o1. It does not name the two
-    evidence entries the draft names, E-kaggle-1488-goodpjw2008-v324-exact-feasibility and
-    E-kaggle-1488-miranda-v4-exact-feasibility, so check_requests still owes a reply naming them.'
+    pointer as not fetched, and names think-pu2m, think-m4ot and think-31o1. As posted it did not name
+    the two evidence entries the draft names, so coord-1225 edited the comment at 09:05:36Z, before any
+    answer, adding one sentence to its checks paragraph that names E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+    and E-kaggle-1488-miranda-v4-exact-feasibility, both confirmed; nothing else in it changed.'
 - number: 1489
   title: Exact value s(41) = 6.926693094468802…
   author: JoostdeWinter
