@@ -74830,11 +74830,11 @@ results:
       here by reading the files: the 21 cases are among the 37 and include the nine. The
       rungs do not move.
     next_rung: The review (think-sqlc) with no blocking finding and a complete replay with the producer's
-      code (think-rojb) would promote T-580 to V3/C3. The source's second program, reported since 29
-      December 2026 and not run here, is its own ordinary-case checker on a board of side 6.9266931,
-      just above the exact side, and by the source's account excludes 21 of the 37 exceptional classes;
-      the other 16, which include the known packing's, need an exact program at the exact side, and an
-      independent route needs one written apart from the producer's programs.
+      code (think-rojb) would promote T-580 to V3/C3. Since 29 December 2026 the source reports, not run here,
+      that its ordinary-case checker, on a board of side 6.9266931 just above the exact side, excludes 21 of
+      the 37 exceptional classes. The other 16 rest on the programs in `gpt/` alone, and those the known
+      packing belongs to cannot be excluded on any board above the exact side, so they need an exact program
+      at the exact side. An independent route needs programs written apart from the producer's.
   - id: T-581
     kind: upper-bound
     registered: '2026-12-29'
