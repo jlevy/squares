@@ -86032,3 +86032,809 @@ evidence:
       each below n, were recomputed exactly here, decided by #1290's geometric engine,
       byte-identical to the copy #1290 released, whose source no review here has read, and
       three border steps; un-audited and un-replayed locally under A3 (think-cq12).
+  - id: E-de-winter-1269-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 497
+      - 592
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1269 upper bounds 2026-12-15]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/route1-sqpack.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The report of jlevy/squares#1269: JoostdeWinter/square-packing at
+      56662d3998ed55f216c1bca5cd948a8f9b0f4e1a, directory n497_n592/ (added at 4d72ad16), as the
+      review pins it. The exact verification is E-de-winter-1269-exact-feasibility.
+  - id: E-de-winter-1269-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 497
+      - 592
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1269 upper bounds 2026-12-15]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/route1-sqpack.json
+    replay: >-
+      Exact rational verification in
+      docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md: all 2/2 packings
+      passed Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py),
+      with exact agreement on the side and all negative controls rejected. Bulk beyond-horizon
+      coordinate files stay outside Git under OR-18.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1269-1270-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: >-
+          Blind Stage 4 review lane for #1269 and #1270, Route 1 sqpack.witness.exact_verify and
+          Route 2 clean-room r1269_1270_exact.py.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: >-
+          All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+          r1269_1270_exact.py), with negative controls.
+        checked: 2
+        of: 2
+    limitations: >-
+      Exact rational feasibility proved on two routes; the bulk beyond-horizon witnesses stay
+      outside Git under OR-18.
+  - id: E-de-winter-1270-n636-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 636
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1270 n636 2026-12-15]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/route1-sqpack.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The report of jlevy/squares#1270: JoostdeWinter/square-packing at
+      56662d3998ed55f216c1bca5cd948a8f9b0f4e1a, directory n636/, as the review pins it. The exact
+      verification is E-de-winter-1270-exact-feasibility.
+  - id: E-de-winter-1270-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 636
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1270 n636 2026-12-15]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/route1-sqpack.json
+    replay: >-
+      Exact rational verification in
+      docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md: the packing
+      passed Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py),
+      with exact agreement on the side and all negative controls rejected. Bulk beyond-horizon
+      coordinate files stay outside Git under OR-18.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1269-1270-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: >-
+          Blind Stage 4 review lane for #1269 and #1270, Route 1 sqpack.witness.exact_verify and
+          Route 2 clean-room r1269_1270_exact.py.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: >-
+          The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+          r1269_1270_exact.py), with negative controls.
+        checked: 1
+        of: 1
+    limitations: >-
+      Exact rational feasibility proved on two routes; the bulk beyond-horizon witnesses stay
+      outside Git under OR-18.
+  - id: E-kaggle-1271-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 328
+      - 335
+      - 374
+      - 379
+      - 423
+      - 737
+      - 908
+      - 971
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Kaggle layouts refined in issue 1271 2026-12-15]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1271-review-2026-12-15/out/route1-sqpack.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The report of jlevy/squares#1271: eight-refinements.zip, 755,446 bytes, SHA-256
+      6e5ebf1394c342d3b0c778e20e92619374afe2474c9adeccc4983e1d57fef245, as the review pins it. The
+      exact verification is E-kaggle-1271-exact-feasibility.
+  - id: E-kaggle-1271-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 328
+      - 335
+      - 374
+      - 379
+      - 423
+      - 737
+      - 908
+      - 971
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Kaggle layouts refined in issue 1271 2026-12-15]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1271-review-2026-12-15/out/route1-sqpack.json
+    replay: >-
+      Exact rational verification in
+      docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md: all 8/8 packings
+      passed Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      verify_cleanroom_1271.py), with exact agreement on the side and all negative controls
+      rejected. Bulk beyond-horizon coordinate files stay outside Git under OR-18.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1271-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: >-
+          Antigravity Stage 4 review lane for #1271, Route 2 clean-room verify_cleanroom_1271.py.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: >-
+          All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+          verify_cleanroom_1271.py), with negative controls.
+        checked: 8
+        of: 8
+    limitations: >-
+      Exact rational feasibility proved on two routes; the bulk beyond-horizon witnesses stay
+      outside Git under OR-18.
+  - id: E-de-winter-1278-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 343
+      - 421
+      - 556
+      - 707
+      - 876
+      - 937
+      - 999
+      - 1000
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1278 pinwheels 2026-12-16]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1278-review-2026-12-16/out/route1-sqpack.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The report of jlevy/squares#1278: JoostdeWinter/square-packing, directory pinwheels_dec16/, at
+      4d837b7774be62fbf86707f1e17df99a9ce4fee7; the versions the four passes decided are 52aabe5
+      (343 and 556), 84c3620 (707 and 1000), 8a6dbbf (421, 937 and 999) and 4d837b7 (876), as the
+      review pins them. The exact verification is E-de-winter-1278-exact-feasibility.
+  - id: E-de-winter-1278-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 343
+      - 421
+      - 556
+      - 707
+      - 876
+      - 937
+      - 999
+      - 1000
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1278 pinwheels 2026-12-16]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1278-review-2026-12-16/out/route1-sqpack.json
+    replay: >-
+      Exact rational verification in
+      docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md: all 8/8 packings
+      passed Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with
+      exact agreement on the side and all negative controls rejected. Bulk beyond-horizon coordinate
+      files stay outside Git under OR-18.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1278-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          Blind Stage 4 review lane lane-r1278 (think-uq5s), Route 2 clean-room r1278_exact.py, in
+          four passes through 4d837b77.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: >-
+          All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+          r1278_exact.py), with negative controls.
+        checked: 8
+        of: 8
+    limitations: >-
+      Exact rational feasibility proved on two routes; the bulk beyond-horizon witnesses stay
+      outside Git under OR-18.
+  - id: E-kaggle-1281-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 805
+      - 911
+      - 980
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Kaggle layouts refined in issue 1281 2026-12-19]'
+    source_reviewed: '2026-12-29'
+    certificate: docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The report of jlevy/squares#1281: SquareMath-1281-805-911-980.zip (159,473 bytes, SHA-256
+      9ccb8a6a3e2376dd7867760496ffe681797daea66d3568126135a498e056d92c) for 805 and 911, and
+      three-refinements.2.zip (109,090 bytes, SHA-256
+      afacc03b2d90239d2ec65b76843f517e72605d28088318d18247893219e698c0) for 980, as the review pins
+      them. The exact verification is E-kaggle-1281-exact-feasibility.
+  - id: E-kaggle-1281-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 805
+      - 911
+      - 980
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Kaggle layouts refined in issue 1281 2026-12-19]'
+    source_reviewed: '2026-12-29'
+    certificate: docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
+    replay: >-
+      Exact rational verification in
+      docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md: all 3/3 packings
+      passed Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis
+      verifier), with exact agreement on the side and all negative controls rejected. Bulk
+      beyond-horizon coordinate files stay outside Git under OR-18.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    independence_record: docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
+    independence:
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          The project’s maintained exact route sqpack.witness.exact_verify, as
+          E-de-winter-1326-n211-exact-feasibility records the maintained routes for the same Lane E
+          sweep (ub-sweep-dec19); the sweep’s clean-room GMP separating-axis route corroborates it,
+          with its program outside Git.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The maintained route predates jlevy/squares#1281 and executes no source program; the
+          review's clean-room GMP separating-axis route decided the same witnesses.
+      coverage:
+        extent: full
+        unit: >-
+          All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a
+          clean-room GMP separating-axis verifier), with negative controls.
+        checked: 3
+        of: 3
+    limitations: >-
+      Exact rational feasibility proved on two routes; the bulk beyond-horizon witnesses stay
+      outside Git under OR-18. The review's receipts and its second route's program are retained
+      outside Git, as the review states, so only Route 1 is named as a verifier and nothing of the
+      replay can be rerun from the repository.
+  - id: E-de-winter-1302-n373-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 373
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1302 n373 2026-12-16]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1302-review-2026-12-16/out/route1-sqpack.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The report of jlevy/squares#1302: JoostdeWinter/square-packing at
+      da4722b87cb17e8c2f1f2cb7bebf682a71f50589, directory n373_dec16/, as the review pins it. The
+      exact verification is E-de-winter-1302-exact-feasibility.
+  - id: E-de-winter-1302-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 373
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1302 n373 2026-12-16]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1302-review-2026-12-16/out/route1-sqpack.json
+    replay: >-
+      Exact rational verification in
+      docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md: the packing passed Route
+      1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with exact agreement
+      on the side and all negative controls rejected. Bulk beyond-horizon coordinate files stay
+      outside Git under OR-18.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1278-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          Blind Stage 4 review lane lane-r1302 (think-zym8), Route 2 the clean-room r1278_exact.py
+          of the #1278 packet.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: >-
+          The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+          r1278_exact.py), with negative controls.
+        checked: 1
+        of: 1
+    limitations: >-
+      Exact rational feasibility proved on two routes; the bulk beyond-horizon witnesses stay
+      outside Git under OR-18.
+  - id: E-de-winter-1332-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 678
+      - 731
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1332 upper bounds 2026-12-19]'
+    source_reviewed: '2026-12-29'
+    certificate: docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The report of jlevy/squares#1332: JoostdeWinter/square-packing at
+      d0c696d31dfbc6cf2961de4282b0e471ceb8e809, directory n678_n731/, as the review pins it. The
+      exact verification is E-de-winter-1332-exact-feasibility.
+  - id: E-de-winter-1332-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 678
+      - 731
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1332 upper bounds 2026-12-19]'
+    source_reviewed: '2026-12-29'
+    certificate: docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+    replay: >-
+      Exact rational verification in
+      docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md: all 2/2 packings
+      passed Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis
+      verifier), with exact agreement on the side and all negative controls rejected. Bulk
+      beyond-horizon coordinate files stay outside Git under OR-18.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    independence_record: docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+    independence:
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          The project’s maintained exact route sqpack.witness.exact_verify, as
+          E-de-winter-1326-n211-exact-feasibility records the maintained routes for the same Lane E
+          sweep (ub-sweep-dec19); the sweep’s clean-room GMP separating-axis route corroborates it,
+          with its program outside Git.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The maintained route predates jlevy/squares#1332 and executes no source program; the
+          review's clean-room GMP separating-axis route decided the same witnesses.
+      coverage:
+        extent: full
+        unit: >-
+          All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a
+          clean-room GMP separating-axis verifier), with negative controls.
+        checked: 2
+        of: 2
+    limitations: >-
+      Exact rational feasibility proved on two routes; the bulk beyond-horizon witnesses stay
+      outside Git under OR-18. The review's receipts and its second route's program are retained
+      outside Git, as the review states, so only Route 1 is named as a verifier and nothing of the
+      replay can be rerun from the repository.
+  - id: E-kaggle-1358-goodpjw2008-v234-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 934
+      - 982
+      - 993
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[goodpjw2008 Union Register v234 via issue 1358 2026-12-20]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/SUMMARY.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The report of jlevy/squares#1358: Squares-1358.zip, 255,299 bytes, SHA-256
+      63dad161bfaf4b9c09c38951c1af7056aa863c1bd3446346f1560cd187370218, as the review pins it. The
+      exact verification is E-kaggle-1358-goodpjw2008-v234-exact-feasibility.
+  - id: E-kaggle-1358-goodpjw2008-v234-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 934
+      - 982
+      - 993
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[goodpjw2008 Union Register v234 via issue 1358 2026-12-20]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/SUMMARY.json
+    replay: >-
+      Exact rational verification in
+      docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md: all 3/3
+      packings passed Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py,
+      on both the Witness/v2 file and the integer JSON certificate), with exact agreement on the
+      side and all negative controls rejected. Bulk beyond-horizon coordinate files stay outside Git
+      under OR-18.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          Route 2 is r1318_exact.py, as V-r1318-exact-cleanroom records its authorship, reused
+          unchanged.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: >-
+          All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+          r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with
+          negative controls.
+        checked: 3
+        of: 3
+    limitations: >-
+      Exact rational feasibility proved on two routes; the bulk beyond-horizon witnesses stay
+      outside Git under OR-18.
+  - id: E-kaggle-1362-goodpjw2008-v245-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 327
+      - 330
+      - 334
+      - 375
+      - 413
+      - 420
+      - 448
+      - 454
+      - 455
+      - 456
+      - 465
+      - 537
+      - 555
+      - 589
+      - 602
+      - 605
+      - 634
+      - 650
+      - 685
+      - 738
+      - 740
+      - 747
+      - 762
+      - 795
+      - 801
+      - 802
+      - 814
+      - 853
+      - 861
+      - 863
+      - 873
+      - 877
+      - 912
+      - 916
+      - 920
+      - 929
+      - 967
+      - 968
+      - 970
+      - 975
+      - 978
+      - 981
+      - 987
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[goodpjw2008 Union Register v245 via issue 1362 2026-12-21]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/SUMMARY.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The report of jlevy/squares#1362: Squares-43.1.zip, 3,072,812 bytes, SHA-256
+      b015227c6d9c19e180219beadac7bd3466141762b951e0018bdda63e514be92d, as the review pins it. The
+      exact verification is E-kaggle-1362-goodpjw2008-v245-exact-feasibility.
+  - id: E-kaggle-1362-goodpjw2008-v245-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 327
+      - 330
+      - 334
+      - 375
+      - 413
+      - 420
+      - 448
+      - 454
+      - 455
+      - 456
+      - 465
+      - 537
+      - 555
+      - 589
+      - 602
+      - 605
+      - 634
+      - 650
+      - 685
+      - 738
+      - 740
+      - 747
+      - 762
+      - 795
+      - 801
+      - 802
+      - 814
+      - 853
+      - 861
+      - 863
+      - 873
+      - 877
+      - 912
+      - 916
+      - 920
+      - 929
+      - 967
+      - 968
+      - 970
+      - 975
+      - 978
+      - 981
+      - 987
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[goodpjw2008 Union Register v245 via issue 1362 2026-12-21]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/SUMMARY.json
+    replay: >-
+      Exact rational verification in
+      docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md: all
+      43/43 packings passed Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with exact
+      agreement on the side and all negative controls rejected. Bulk beyond-horizon coordinate files
+      stay outside Git under OR-18.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-r1318-exact-cleanroom
+    independence_record: docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          Route 2 is r1318_exact.py, as V-r1318-exact-cleanroom records its authorship, reused
+          unchanged.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Both verification routes are independent of producer code and share no implementation with
+          the submitted packings.
+      coverage:
+        extent: full
+        unit: >-
+          All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2
+          (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate),
+          with negative controls.
+        checked: 43
+        of: 43
+    limitations: >-
+      Exact rational feasibility proved on two routes; the bulk beyond-horizon witnesses stay
+      outside Git under OR-18.

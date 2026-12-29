@@ -40889,6 +40889,246 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1269 upper bounds 2026-12-15]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1269 upper bounds 2026-12-15]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1270 n636 2026-12-15]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1270 n636 2026-12-15]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kaggle layouts refined in issue 1271 2026-12-15]'
+    field: /authors/0
+  expected_text: Chilton
+  start: 0
+  end: 7
+  label: Chilton
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kaggle layouts refined in issue 1271 2026-12-15]'
+    field: /authors/1
+  expected_text: Dvorkin
+  start: 0
+  end: 7
+  label: Dvorkin
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kaggle layouts refined in issue 1271 2026-12-15]'
+    field: /credit
+  expected_text: Chilton and Dvorkin
+  start: 0
+  end: 7
+  label: Chilton
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kaggle layouts refined in issue 1271 2026-12-15]'
+    field: /credit
+  expected_text: Chilton and Dvorkin
+  start: 12
+  end: 19
+  label: Dvorkin
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1278 pinwheels 2026-12-16]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1278 pinwheels 2026-12-16]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kaggle layouts refined in issue 1281 2026-12-19]'
+    field: /authors/0
+  expected_text: goodpjw2008
+  start: 0
+  end: 11
+  label: goodpjw2008
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Kaggle layouts refined in issue 1281 2026-12-19]'
+    field: /credit
+  expected_text: goodpjw2008
+  start: 0
+  end: 11
+  label: goodpjw2008
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1302 n373 2026-12-16]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1302 n373 2026-12-16]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1332 upper bounds 2026-12-19]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1332 upper bounds 2026-12-19]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[goodpjw2008 Union Register v234 via issue 1358 2026-12-20]'
+    field: /authors/0
+  expected_text: goodpjw2008
+  start: 0
+  end: 11
+  label: goodpjw2008
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[goodpjw2008 Union Register v234 via issue 1358 2026-12-20]'
+    field: /credit
+  expected_text: goodpjw2008
+  start: 0
+  end: 11
+  label: goodpjw2008
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[goodpjw2008 Union Register v245 via issue 1362 2026-12-21]'
+    field: /authors/0
+  expected_text: goodpjw2008
+  start: 0
+  end: 11
+  label: goodpjw2008
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[goodpjw2008 Union Register v245 via issue 1362 2026-12-21]'
+    field: /credit
+  expected_text: goodpjw2008
+  start: 0
+  end: 11
+  label: goodpjw2008
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending
