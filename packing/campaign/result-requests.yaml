@@ -64328,7 +64328,7 @@ issues:
     Claude Opus 5.6 disclosed as doing the work. Main held 7.98035 <= s(58) <= 8 (T-441).
     Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under
     owner decision A3 as T-576; nothing here has audited or run it.
-  read_through: '2026-12-29T08:40:40Z'
+  read_through: '2026-12-29T15:59:32Z'
   results:
   - key: n58-exact-value-selector-table
     claim: >-
@@ -64388,6 +64388,29 @@ issues:
     think-x5cg owns without a target rung; and adds a question, for information and holding
     nothing open, on what the correction of Step 5 in 3b869ec fixed and whether a test or a
     reading found it. It states T-576 at V0/C0, recorded and current, and names think-x5cg.
+
+    The author's comment of 29 December 2026 (15:47:36Z, edited 15:59:32Z,
+    issuecomment-8191061227), read that day (think-cokq, lane-ax-1229); read_through moves
+    to its edit time. The text read is the edited one; GitHub's REST answer gives no earlier
+    text. It answers that question: the error was found by reading the argument, and no test
+    had failed. Step 5 bounds a whole range of slopes from the values at its two ends, which
+    works for a concave function; some functions in the proof bend slightly the wrong way,
+    so cδ²/8 is subtracted at the ends, and the old text justified this by an inequality in
+    the wrong direction. The new text replaces g(t) by g(t) − c(t − m)²/2, m the middle of
+    the range, which is concave, never larger than g, and equal to g − cδ²/8 at both ends.
+    "The program already subtracted exactly this amount. So verify.cpp, the table and the
+    list of boxes did not change." It closes: "Claude Opus 5.6 wrote this answer and checked
+    it against the commit." Checked here from the source's history, on a clone without blobs
+    at 8323c89: `git diff --stat 3b869ec^ 3b869ec` changes s58_proof/PROOF.md (10 lines),
+    PROOF.pdf, README.md and SHA256SUMS and s93_s217_proof/README.md and SHA256SUMS, and
+    nothing else; verify.cpp, data58.txt and tree58.bin have one Git blob each before the
+    commit, after it, at the pin c1e86ec and at 8323c89, the blobs of the retained copies
+    and, for tree58.bin, the SHA-256 the packet's manifest records. Read and not run,
+    verify.cpp's three corrections (lines 118, 119 to 121 and 143) take off cδ²/8 with the
+    bounds c that PROOF.md lists, with rounding units added. The packet's README records
+    both. So the correction is to PROOF.md's justification, and T-576's claim, ratings and
+    notes, which say of the proof text only that nothing here has audited it, are
+    unchanged. The question is answered, and nothing is asked back.
 - number: 1486
   title: Exact values s(93) = 10 and s(217) = 15
   author: JoostdeWinter
@@ -64407,7 +64430,7 @@ issues:
     held 9.975 <= s(93) <= 10 (T-438) and 14.96 <= s(217) <= 15 (T-441). Retained in
     de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under owner decision
     A3 as T-577 and T-578; nothing here has audited or run them.
-  read_through: '2026-12-29T08:40:40Z'
+  read_through: '2026-12-29T16:00:08Z'
   results:
   - key: n93-exact-value-selector-table
     claim: >-
@@ -64490,6 +64513,27 @@ issues:
     statement is registered; and adds a question, for information, on whether the method was
     run at 42, 57 or 74. It states T-577 and T-578 at V0/C0, recorded and current, and names
     think-x5cg.
+
+    The author's comment of 29 December 2026 (16:00:08Z, issuecomment-8191419596), read that
+    day (think-cokq, lane-ax-1229); read_through moves to it. It answers both points. On
+    T-549: "T-549 says that weights on points cannot prove s(93) = 10. My table puts weights
+    on selectors, and most of these have a shift, so they are not points. If both results
+    are right, asa.jp's weighted squares must claim some selector of my table with a total
+    weight above 1." Evaluated at the middle of each of the 5,227 rows of data93.txt with
+    asa.jp's packing_k10.txt, the 177 rows without a shift, ordinary points, have largest
+    total 0.9953, below 1 as T-549 requires, and 3,743 of the 5,050 rows with a shift have a
+    total above 1, the largest 1.160 at row 2064 (X = 1.975, h = 2.05): "This calculation
+    used a separate program with ordinary floating-point numbers." On 42, 57 and 74: the
+    method was not tried at 42 or 74; at 57 there is only the search for 58, both on a board
+    of side 8, whose lowest total, about 57.8, did not reach the 57 a proof would need, and
+    "This does not prove that the method never can." It closes: "Claude Opus 5.6 did these
+    calculations." Checked here on the retained table (the packet's checks/rows93.py): 5,227
+    rows, 177 with all 14 shift values 0 and 5,050 without, total weight
+    15585483337/167772160 = 92.896719795..., and row 2064, counted from 1, at X = 1.975,
+    h = 2.05 with a shift. The totals by packing_k10.txt are reported and not checked: no
+    copy of that file is retained here, and the comment attaches neither it nor the
+    program. T-577's notes now record the reconciliation as reported, and the consistency
+    control against T-549 stays on think-x5cg. Nothing is asked back.
 - number: 1487
   title: 'Lean 4 upper-bound proofs and exact witnesses tightening 27 verified upper bounds: registration
     request'
@@ -64867,6 +64911,26 @@ issues:
     model; and adds a question, for information, on whether any other program has checked
     some of the 37 exceptional classes. It states T-580 at V0/C0, recorded and current, and
     names think-sqlc and think-rojb.
+
+    Source commit 79b8aca (16:00:27Z on 29 December 2026, "Add a second check of 21 of the
+    37 exceptional cases for 41 squares", with a Co-Authored-By trailer naming Claude Opus
+    5.6), read that day (think-cokq, lane-ax-1229). No comment on this issue follows the
+    final reply, so read_through is unchanged. It bears on that reply's question: it adds
+    s41_proof/second_check/ (README.md, check.py, trees.txt) and changes README.md,
+    ARGUMENT.md and SHA256SUMS to say that 21 of the 37 exceptional cases are checked again
+    by the checker of the 37,489 ordinary cases, written separately from the programs in
+    gpt/, run on a board of side 6.9266931, above L*, with 320 angle steps; that for the
+    other 16 that program found no proof on that board, the known packing belonging to some
+    of them; and that those 16 and the exact side still rest on gpt/ alone.
+    second_check/README.md says "Claude Opus 5.6 made this check on 29 December 2026,
+    directed by Joost de Winter." The packet de-winter-1489-s41-second-check-2026-12-29
+    retains the six files the commit adds or changes. Checked here by reading (its
+    checks/second41.py): trees.txt lists 21 cases, each exceptional.txt's at its index and
+    21 distinct classes among the 37, and the nine single cases of gpt/S41-Exact-Hard/nine/
+    are all among them, as the README says, which leaves 12 of the other 28 and 16 cases not
+    named. The run is reported and not made here: no source program was built or run.
+    T-580's notes, next rung and evidence now say so; its rungs do not move, and the review
+    (think-sqlc) and the replay (think-rojb) stay open. Nothing is asked back.
 - number: 1490
   title: 's(952) = 31, so s(k² − 9) = k for every k ≥ 31: registration request'
   author: JoostdeWinter
@@ -65391,6 +65455,15 @@ issues:
     It puts no informational question: the one question about this checker had been
     asked on #1490 and was answered there at 10:06:10Z. It states T-586 and T-587 at
     V0/C0, recorded and current, and names think-6uza and think-6y7b.
+
+    No comment on this issue follows the final reply, so read_through is unchanged. The
+    author's comment on #1498 of 29 December 2026 (17:05:21Z, issuecomment-8193301717)
+    links pdf_sources/ at 8323c89, which holds make_proof.py, a script for this folder's
+    Proof.pdf written afterwards, since the original could not be found; the packet
+    de-winter-pdf-sources-2026-12-29 retains it (think-cokq, lane-ax-1229), and #1498's
+    entry records what was checked. At 8323c89 this folder's SHA256SUMS still gives
+    Proof.pdf the SHA-256 of the copy this record retains, and its README gains one
+    sentence linking the source. T-586 and T-587 do not move.
 - number: 1498
   title: 's(775) = 28 and s(832) = 29, so s(k² − 9) = k for every k ≥ 28'
   author: JoostdeWinter
@@ -65414,7 +65487,7 @@ issues:
     (V0/C0), and no exact value at either count. Retained in
     de-winter-s775-s832-exact-2026-12-29 and registered at V0/C0 under owner decision A3
     as T-588 and T-589; nothing here has audited or run them.
-  read_through: '2026-12-29T16:32:46Z'
+  read_through: '2026-12-29T17:05:21Z'
   results:
   - key: n775-exact-value-cell-segment-table
     claim: >-
@@ -65516,6 +65589,29 @@ issues:
     of asa.jp's exact/verify_exact.c fetched at c393827 (SHA-256 b6b4fd2e…, 381 lines,
     not retained). Its paragraph on #1498 also named only two of the three changes in
     main; the third is the read of the tables' attribution line.
+
+    The author's comment of 29 December 2026 (17:05:21Z, issuecomment-8193301717), read that
+    day (think-cokq, lane-ax-1229); read_through moves to it. It answers the question: the
+    source text of both PDFs is online, in pdf_sources/ of JoostdeWinter/square-packing at
+    8323c89 (17:01:11Z). There is no TeX: both PDFs were made with Python and the ReportLab
+    library. note.py and refs.py are the original source files of SquareMath-775-832.pdf;
+    for #1496's Proof.pdf the original script could not be found, and make_proof.py was
+    written afterwards to give the same PDF. `python build.py` makes both again, and
+    "Compared with the published PDFs, the text is the same and every page looks
+    identical"; the tables, the logs and verify.c did not change. It closes: "GPT-6.3
+    Astra wrote the notes and the scripts. Claude Opus 5.6 prepared the folder and compared
+    the PDFs." The packet de-winter-pdf-sources-2026-12-29 retains pdf_sources/ at that
+    commit, but for its eleven font files (3.4 MB, pinned by digest), with the two proof
+    folders' README.md and SHA256SUMS as the commit changes them. Checked here (its
+    checks/pdf_sources.py): the SHA-256 each SHA256SUMS states at 8323c89 for
+    SquareMath-775-832.pdf and Proof.pdf is that of the copy this record retains, in
+    de-winter-s775-s832-exact-2026-12-29 and de-winter-s891-s1671-exact-2026-12-29; each
+    SHA256SUMS changes its README's line only, so the tables, the logs and verify.c keep
+    their digests; and each README gains the sentence "Its source is in
+    [pdf_sources](../pdf_sources)." and nothing else. That the scripts make the published
+    PDFs is the source's statement and is not checked, since no source program was run.
+    Both PDF packets' READMEs now say where the sources are. No id, rung or status moves,
+    and nothing is asked back.
 - number: 1500
   title: 's(1590) = 40: 1590 unit squares do not fit in a square with side below 40'
   author: JoostdeWinter

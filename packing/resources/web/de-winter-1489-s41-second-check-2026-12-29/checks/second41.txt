@@ -1,0 +1,26 @@
+# .venv/bin/python -I resources/web/de-winter-1489-s41-second-check-2026-12-29/checks/second41.py resources/web/de-winter-1489-s41-exact-2026-12-28/source/s41_proof/gpt/S41-Exact-Hard/m41.txt resources/web/de-winter-1489-s41-exact-2026-12-28/source/s41_proof/exceptional.txt resources/web/de-winter-1489-s41-second-check-2026-12-29/square-packing/s41_proof/second_check/trees.txt NINE_DATA
+# NINE_DATA: s41_proof/gpt/S41-Exact-Hard/nine/seven/data.txt, pinned only in de-winter-1489-s41-exact-2026-12-28, fetched at 79b8aca (unchanged since 8acb498) with that manifest's SHA-256; Python 3.14.7, 2026-12-29
+input m41.txt a768f437b57ef2555333267e8ece54a5a32d48a889554455dcaf482b71dcb42c
+input exceptional.txt 2c0cb4b7ffac999852374b2fbccce51fe0375575babbc4cbbf641efd9e602c89
+input trees.txt 0664a68b25fbd6a4c219a3bbcc8e84f2a734e33bf7e519e9c1545b85825313dc
+input nine-seven-data.txt 83c6f25f6366d1bb7ba98d0448008a525cf933a38a8dad083fb3a4688e040621
+cases: 37
+case classes: 37
+four marks each: True
+tree lines: 21
+distinct indices: 21
+lines end with ;: True
+each set is exceptional.txt's at its index: True
+tree classes: 21
+tree classes among the 37: True
+HARD sets: 7
+single classes: 9
+single classes among the 37: True
+single classes among the trees: True
+other tree classes: 12
+cases left: 16
+left: 4005100 4009100 4009200 400d000 4101100 4109000 4401100 4401200 4405000 4501000 8005100 800d000 8101100 8109000 8405000 8501000
+HARD sets of nine/seven/data.txt: 1002080200 110021000 4025000 4040104000 44044000 a0104000 c021000; the two binary trees: 4005080 40010440
+control, a tree line with another case's index: refused True
+control, a nine-case set 4005100 the trees do not name: refused True
+PASSED

@@ -1,0 +1,111 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-29T17:16Z",
+  "git_scope": "A clone without blobs of JoostdeWinter/square-packing made at 2026-12-29T17:16Z, with a sparse checkout of pdf_sources/, s775_s832_proof/ and s891_s1671_proof/ at 8323c89818e0e86e75db62065306ac96e7745492 (committed 2026-12-29T17:01:11Z, 'Add the sources of the proof notes on 775, 832, 891 and 1671 squares', authored by Joost de Winter with a Co-Authored-By trailer naming Claude Opus 5.6), the head and main by git ls-remote at 17:16:20Z and the only commit that touches pdf_sources/. The author's comment on jlevy/squares#1498 of 17:05:21Z (issuecomment-8193301717) links pdf_sources/ at that commit, so the pin is the comment's. For the intake of that comment (bead think-cokq, lane-ax-1229 of the intake pass of 29 December 2026, epic think-sy2r). The scope is the root LICENSE, the folder pdf_sources/, and README.md and SHA256SUMS of s775_s832_proof/ and of s891_s1671_proof/, the other four files the commit changes. The root LICENSE is pinned identical to the copy the packet de-winter-s952-exact-2026-12-28 retains, and the eleven files of pdf_sources/fonts/ are pinned by digest only; everything else is retained byte-identical. No source program was built or run in writing this packet.",
+  "sources": [
+    {
+      "id": "joostdewinter-square-packing",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "8323c89818e0e86e75db62065306ac96e7745492",
+      "source_commit": "8323c89818e0e86e75db62065306ac96e7745492",
+      "committed_utc": "2026-12-29T17:01:11Z",
+      "git_tree": "cc6e860a7990868b3f155ec025e051dc73395cc2",
+      "archived_path": "packing/resources/web/de-winter-pdf-sources-2026-12-29/square-packing",
+      "subtree_manifest": "packing/resources/web/de-winter-pdf-sources-2026-12-29/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "pdf_sources",
+        "s775_s832_proof/README.md",
+        "s775_s832_proof/SHA256SUMS",
+        "s891_s1671_proof/README.md",
+        "s891_s1671_proof/SHA256SUMS"
+      ],
+      "subtree_file_count": 26,
+      "subtree_total_bytes": 3453359,
+      "retained_file_count": 14,
+      "retained_total_bytes": 70212,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "LICENSE",
+          "bytes": 1072,
+          "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+          "reason": "Retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/LICENSE"
+        },
+        {
+          "path": "pdf_sources/fonts/DejaVu-license.txt",
+          "bytes": 3859,
+          "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/DejaVuSans-Bold.ttf",
+          "bytes": 708920,
+          "sha256": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/DejaVuSans.ttf",
+          "bytes": 759720,
+          "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/DejaVuSansMono.ttf",
+          "bytes": 343140,
+          "sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/DejaVuSerif-Bold.ttf",
+          "bytes": 356668,
+          "sha256": "aac3f559445d23f0f567a243f91f3f6ad6cb4b5cafa1521a3479fffe0637f0bd",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/DejaVuSerif.ttf",
+          "bytes": 380660,
+          "sha256": "8cb29f7db250ebb2551a6ce2c1e0bfd5a0eb520e9e233370db0493e82e1f36f7",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/Inter-OFL.txt",
+          "bytes": 4377,
+          "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/Inter_400Regular.ttf",
+          "bytes": 342408,
+          "sha256": "a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/Inter_700Bold.ttf",
+          "bytes": 344072,
+          "sha256": "fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/Lora-OFL.txt",
+          "bytes": 4423,
+          "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        },
+        {
+          "path": "pdf_sources/fonts/Lora_700Bold.ttf",
+          "bytes": 133828,
+          "sha256": "7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87",
+          "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by the root LICENSE; pdf_sources/ has no licence file of its own. The fonts under pdf_sources/fonts/, pinned here and not retained, carry their own licences there: DejaVu-license.txt for the five DejaVu fonts (the Bitstream Vera licence, DejaVu's changes in the public domain), Inter-OFL.txt and Lora-OFL.txt for the three Inter and Lora fonts (SIL Open Font License 1.1). The author submitted the folder to jlevy/squares in #1498 (issuecomment-8193301717).",
+      "claims": [
+        "pdf_sources/README.md and the comment on jlevy/squares#1498 of 17:05:21Z: both proof notes were made with Python and the ReportLab library, so there is no TeX. note.py, with its helper refs.py, is the original source of s775_s832_proof/SquareMath-775-832.pdf (775 and 832 unit squares); the original script of s891_s1671_proof/Proof.pdf (891 and 1671 unit squares, jlevy/squares#1496) could not be found, and make_proof.py was written afterwards to give the same PDF. build.py makes both PDFs again from the tables and logs of the two proof folders and does not repeat the proofs; requirements.txt names numpy>=1.24, Pillow>=10 and reportlab==4.4.10; plain28.json, plain29.json, guided28.json and guided29.json hold the measured times note.py prints.",
+        "pdf_sources/README.md: on 29 December 2026 both PDFs were made again with these files, and compared with the PDFs in the proof folders the text is the same and every page is the same picture at 150 dots per inch. The comment adds that the tables, the logs and the program verify.c did not change. GPT-6.3 Astra wrote the notes and these scripts under the direction of Joost de Winter; Claude Opus 5.6 wrote build.py, adapted make_proof.py to this folder and compared the PDFs (the README); 'GPT-6.3 Astra wrote the notes and the scripts. Claude Opus 5.6 prepared the folder and compared the PDFs' (the comment).",
+        "s775_s832_proof/README.md and s891_s1671_proof/README.md: each now says, after its link to the PDF, 'Its source is in [pdf_sources](../pdf_sources).', and each folder's SHA256SUMS changes the README's line only."
+      ]
+    }
+  ]
+}

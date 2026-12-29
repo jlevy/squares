@@ -74607,8 +74607,21 @@ results:
         basis: Estimated, not measured, for a plainer bound than the source's corner bound, which needs
           more boxes.
         priced: '2026-12-29'
-    notes: Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner decision
-      A3 (think-pae0, think-x5cg); n-093.md stays open on the verified lane at T-438.
+    notes: >-
+      Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner
+      decision A3 (think-pae0, think-x5cg); n-093.md stays open on the verified lane at T-438.
+
+
+      On T-549 the author reports (jlevy/squares#1486, 29 December 2026, 16:00:08Z) that the
+      two claims agree: T-549 bounds weights on points, and most selectors of data93.txt
+      carry a shift, so are not points. Evaluated in floating point at the middle of each row
+      with asa.jp's packing_k10.txt, by a program not attached, the 177 rows without a shift
+      have largest total 0.9953, below 1 as T-549 requires, and 3,743 of the 5,050 rows with
+      a shift exceed 1, the largest 1.160 at row 2064 (X = 1.975, h = 2.05). Checked here on
+      the retained table (the packet's checks/rows93.py): the 5,227 rows split 177 and 5,050,
+      and row 2064 lies at that point with a shift. The totals are reported and not checked,
+      since packing_k10.txt is not retained here; the consistency control against T-549
+      stays on think-x5cg.
     next_rung: Auditing the argument and replaying data93.txt with controls would promote T-577 to V3/C3;
       an independent checker of selector tables would add a second route.
   - id: T-578
@@ -74793,11 +74806,22 @@ results:
         basis: The source's README, 28 December 2026 (273 s on 16 processes; 1,720 s on 2 processes),
           before compilation and the tests.
         priced: '2026-12-29'
-    notes: Registered as reported at V0/C0 under owner decision A3 (think-pwx9, coord-1225); n-041.md
-      stays open on the verified lane.
+    notes: >-
+      Registered as reported at V0/C0 under owner decision A3 (think-pwx9, coord-1225);
+      n-041.md stays open on the verified lane.
+
+
+      Since 29 December 2026 (16:00:27Z; s41_proof/second_check/, retained in the packet
+      de-winter-1489-s41-second-check-2026-12-29, think-cokq) the folder reports a second,
+      separately written check of 21 of the 37 exceptional cases, all nine single
+      cases among them: the checker of the ordinary cases, on a board of side 6.9266931,
+      above L*, with 320 angle steps. It was not run here. The other 16 cases and the exact
+      side still rest on the programs in gpt/ alone. Checked here by reading the files: the
+      21 cases are among the 37 and include the nine. The rungs do not move.
     next_rung: The review (think-sqlc) with no blocking finding and a complete replay with the producer's
-      code (think-rojb) would promote T-580 to V3/C3; a second program for the 37 exceptional classes
-      would give an independent route.
+      code (think-rojb) would promote T-580 to V3/C3; a second program for the 37 exceptional classes,
+      reported since 29 December 2026 for 21 of them and not run here, would give an independent route
+      once it also covers the other 16 and the exact side.
   - id: T-581
     kind: upper-bound
     registered: '2026-12-29'
