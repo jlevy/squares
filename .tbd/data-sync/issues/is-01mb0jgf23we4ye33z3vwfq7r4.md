@@ -1,17 +1,17 @@
 ---
 type: is
 id: is-01mb0jgf23we4ye33z3vwfq7r4
-title: "Owner decisions left by PR 1495's five closed issues: registration before audit, four family statements, credit at 58/93/217/952/41 and for T-585, T-584's scope past 1024, the replay cap at 41"
+title: "Owner decisions left by PR 1495's five closed issues: registration before audit, the family statements, credit (T-576 to T-580, T-584, T-585), T-584's scope, the replay at 41 and the adoption at 315"
 kind: task
 status: open
 priority: 2
-version: 2
+version: 3
 labels:
   - intake
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 created_at: 2026-12-29T09:36:09.283Z
-updated_at: 2026-12-29T10:00:55.811Z
+updated_at: 2026-12-29T10:19:23.888Z
 ---
 The owner's open items from PR 1495's five closed issues (#1485, #1486, #1489, #1490, #1494), moved here on 29 December 2026 by coord-1225 (review A of PR 1497, finding A3) from the notes of their answer beads think-v6py, think-pae0, think-pwx9, think-4qxq and think-p7to, which close once PR 1497 merges. None is decided; none holds an issue open, since none of them moves an id, rung, status or position the closing comments stated.
 
