@@ -3,10 +3,10 @@ type: is
 id: is-01mazs97rdyrj6t6jq4d0w2994
 title: "Validate de Winter's s(952) = 31 (#1490), verify31.c and table.txt at 591f56d: stage 4 audit of the diff against asa.jp's checker and of Crossing.md, replay (0.37 to 0.53 CPU-h), then a W7 independent cell-and-segment checker for C3"
 kind: task
-status: in_progress
+status: open
 priority: 2
-version: 5
-delegate: lane-am-1229
+version: 7
+delegate: coord-1225
 labels:
   - intake
   - validation
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:15:18.029Z
-updated_at: 2026-12-29T11:15:00.234Z
+updated_at: 2026-12-29T12:41:54.051Z
 started_at: 2026-12-29T02:15:24.953Z
 ---
 Validation of Joost de Winter's s(952) = 31 (jlevy/squares#1490, import bead think-4qxq), a cell-and-segment covering table decided by verify31.c, an adaptation of asa.jp's exact checker, at JoostdeWinter/square-packing 591f56ddbdb416f62257b5b25cbd105a5f668aa9, s952_proof/. Opened by lane-am-1229 in the intake pass of 29 December 2026 (epic think-sy2r). The register entry this serves lists it under `unfinished_confirmations`.
@@ -27,7 +27,7 @@ Validation of Joost de Winter's s(952) = 31 (jlevy/squares#1490, import bead thi
 - Budget status: (1) and (2) runnable with no compute cap set (under one CPU-hour); (4) gated on a W7 session.
 - Possible subset under the cap: (1), (2) and (3) together.
 - Depends on: none for (1) to (3); (4) is its own slice.
-- Done when: a review record under docs/project/reviews/ with receipts raises T-579 to V3/C2 (reproduced with the producer's code) or records a defect; the W7 checker's receipts raise it to C3.
+- Done when: a review record under docs/project/reviews/ with receipts raises T-579 to V3/C3, the next_rung T-579 gives (auditing verify31.c's changes and replaying table.txt with controls; epistemics.md: C3 is a passing machine replay of exact, certificate-bearing evidence), or records a defect; the W7 checker of the cell-and-segment format adds a second route. (Corrected 2026-12-29 by coord-1225 after reviews A, A9, and C, C3 of PR 1499: this line said V3/C2.)
 - Machine note: OpenMP over 16 start columns; about 22 minutes on one core, 8 minutes on nine threads; keep the overflow traps on; do not share the machine with a gate.
 
 ## Notes
