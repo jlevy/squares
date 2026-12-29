@@ -9,6 +9,20 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-29"></a>
+
+### 2026-12-29
+
+<a id="changelog-entry-intake-2026-12-29-de-winter-karakus-reported"></a>
+
+#### Reported exact values at 41, 58, 93, 217 and 952, with 229 raised lower bounds and 23 verified packings (T-576 to T-585)
+
+Significance S5: Registers as reported, under owner decision A3, Joost de Winter’s computer-assisted proofs of s(58) = 8, s(93) = 10, s(217) = 15 and s(952) = 31 (T-576 to T-579, S5) and that the known packing of 41 is optimal (T-580, S5), with Hakan Karakuş’s 229 raised lower bounds (T-585, S4) and general lower bound (T-584, S3), and FFMeat’s uniqueness proof at 40 (T-583, S3). It also registers 23 Kaggle packings verified exactly at V3/C3 under owner decision A2 (T-581, T-582, S2).
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md) reports $s(58) = 8$, $s(93) = 10$, $s(217) = 15$ and $s(952) = 31$, and that the known packing of 41 is optimal; [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) reports 229 raised lower bounds. All are registered at `V0/C0` pending audits and replays; 23 public Kaggle packings are verified exactly at `V3/C3`.
+
+Issues, PRs and supporting records: [Issue \#1462](https://github.com/jlevy/squares/issues/1462) · [Issue \#1485](https://github.com/jlevy/squares/issues/1485) · [Issue \#1486](https://github.com/jlevy/squares/issues/1486) · [Issue \#1488](https://github.com/jlevy/squares/issues/1488) · [Issue \#1489](https://github.com/jlevy/squares/issues/1489) · [Issue \#1490](https://github.com/jlevy/squares/issues/1490) · [Issue \#1494](https://github.com/jlevy/squares/issues/1494) · [PR \#1495](https://github.com/jlevy/squares/pull/1495) · [The exact value at 41 (T-580)](https://squaremath.org/result/t-580.html) · [The exact value at 952 (T-579)](https://squaremath.org/result/t-579.html) · [Karakuş’s 229 lower bounds (T-585)](https://squaremath.org/result/t-585.html) · [The retained selector tables at 58, 93 and 217](packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md).
+
 <a id="changelog-date-2026-12-28"></a>
 
 ### 2026-12-28

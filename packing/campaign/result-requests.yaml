@@ -49351,7 +49351,7 @@ issues:
     23 December, and that only the latest version at each count be recorded. His comment
     of 28 December asks the owner whether a date is planned for the joint upload and
     lists the open points as the owner's to decide.
-  read_through: '2026-12-28T20:22:01Z'
+  read_through: '2026-12-29T08:40:44Z'
   results:
   - key: n343-upper
     claim: >-
@@ -49673,6 +49673,23 @@ issues:
     beads: [think-31o1, think-8f45]
   - url: https://github.com/jlevy/squares/issues/1278#issuecomment-8114417744
     date: '2026-12-27'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n343-upper
+    - result: n421-upper
+    - result: n556-upper
+    - result: n707-upper
+    - result: n735-upper
+    - result: n876-upper
+    - result: n912-upper
+    - result: n937-upper
+    - result: n978-upper
+    - result: n999-upper
+    - result: n1000-upper
+    beads: [think-31o1, think-8f45]
+  - url: https://github.com/jlevy/squares/issues/1278#issuecomment-8179765268
+    date: '2026-12-29'
     by: jlevy
     kind: follow-up
     reported:
@@ -50052,6 +50069,26 @@ issues:
     that carries this read merges, since the comment was read on a later day than the
     last reply; think-8f45 carries it. The issue does not yet carry the label
     blocked:owner-decision that the block names.
+
+    The project's follow-up of 29 December 2026 (08:40:44Z, issuecomment-8179765268), owed
+    for the author's comment of 28 December as the paragraph above says, posted from the
+    jlevy account by coord-1225 (think-sy2r) after the deploy of dcbc2b22db, the merge of
+    pull request 1495 (Pages deployment 8925331900, live at 08:07:02Z; check_published_site
+    11,473 of 11,473); read_through moves to it. That follow-up is no longer owed. Its text
+    started from `check_requests --draft 1278` as rendered on main at dcbc2b22db and was
+    rewritten by hand as a short answer to the comment, checked against main: no date is
+    recorded for the joint upload, and think-31o1 has not run (published-partitions.yaml
+    still pins corpus/n-325-1024/witnesses/v1), when it runs being the owner's; the points
+    the comment lists, and the kind of each result, are the owner's and none is decided,
+    held on think-8f45, with the issue labelled blocked:owner-decision; the record holds no
+    question for the author; and the eleven counts stand where the follow-up of 27 December
+    left them, none registered, with the later reports of smaller sides at 707, 735, 912,
+    978 and 999. It leaves out the draft's reason at each count ("Beyond the n <= 324
+    register ... not a register entry"), which the poster flagged as possibly stale beside
+    owner decision A2 of 27 December on think-31o1; the not_registered texts are unchanged
+    here. It states no rung, so the rungs the confirmation of 17 December stated stand. The
+    blocked:owner-decision label was added at 07:59:27Z on 29 December, so the issue now
+    carries the label its block names.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -60035,7 +60072,7 @@ issues:
     author's comment of 29 December pins 67b915fc4a47, where the Lean theorem states the
     cutoff 586 and the 688 packing is in the source tree; both are retained, and the 688
     packing passes both exact routes here. Nothing is registered.
-  read_through: '2026-12-29T00:16:57Z'
+  read_through: '2026-12-29T08:40:45Z'
   results:
   - key: goebel-families-improvable-above-586
     claim: >-
@@ -60066,6 +60103,13 @@ issues:
     reported:
     - result: goebel-families-improvable-above-586
     beads: [think-shig]
+  - url: https://github.com/jlevy/squares/issues/1446#issuecomment-8179765544
+    date: '2026-12-29'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: goebel-families-improvable-above-586
+    beads: [think-shig, think-5f97]
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 25 December 2026 from the issue body (think-shig, lane-f-1225,
@@ -60233,6 +60277,23 @@ issues:
     nothing; the owner's questions above are unchanged, and the receipts serve
     think-5f97 at 688. No follow-up reply is owed by this comment: the acknowledgement of
     25 December stands, and the next reply is the disposition.
+
+    The project's follow-up of 29 December 2026 (08:40:45Z, issuecomment-8179765544), posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of dcbc2b22db, the
+    merge of pull request 1495 (Pages deployment 8925331900, live at 08:07:02Z;
+    check_published_site 11,473 of 11,473); read_through moves to it.
+    `check_requests --report` marked no reply due, and the paragraph above says the comment
+    owes none; it is posted under stage 7's rule that a pass touches an issue when it reads
+    one of the issue's comments into the record, as the pass of 29 December read the comment
+    of 00:16:57Z. The draft as rendered on main at dcbc2b22db still said the claims were not
+    yet mapped, so the text was written by hand from it and checked against main: the pin
+    67b915fc4a47 and what of it is retained; Family.cutoffs stating the cutoff 586 with
+    CutoffChecks as a hypothesis; n688.pin's digest equal to the opening post's; the 688
+    packing decided on both exact routes, both refusing the controls; that bound as #1432's
+    report, open on think-5f97 and not registered from this issue; and the family theorem
+    not registered, triage pending, with its kind, novelty, credit and review the owner's on
+    think-shig. It leaves out the paragraph above's statement that Cutoffs.lean changes only
+    688 to 586, since main retains no earlier version to compare. It states no id or rung.
 - number: 1447
   title: 'Exact value: s(k^2-8)=k for k=17, 18'
   author: Hakkush-07
@@ -62669,7 +62730,7 @@ issues:
     produced the argument, code, checks and text under FFMeat''s direction. Triage is pending: nothing
     is retained, built or registered. A comment of 28 December 2026 adds version 1.1 (tag v1.1, a0a9abc0),
     which also claims that the packing is the only one.'
-  read_through: '2026-12-28T22:51:28Z'
+  read_through: '2026-12-29T08:40:43Z'
   results:
   - key: n40-exact-value
     claim: 's(40) = 4 + 2√2 = 6.8284271247...: Frits Göbel''s 1979 packing of 40 unit squares is optimal,
@@ -62719,6 +62780,24 @@ issues:
       confirmation: C0
       status: recorded
       position: current
+    beads:
+    - think-ccbc
+  - url: https://github.com/jlevy/squares/issues/1462#issuecomment-8179764998
+    date: '2026-12-29'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n40-exact-value
+      id: T-551
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n40-uniqueness-v1-1
+      id: T-583
+      verification: V0
+      confirmation: C0
+      status: recorded
     beads:
     - think-ccbc
   close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -62833,7 +62912,21 @@ issues:
     217 to 255 processor hours, the owner''s budget on think-ccbc. No Lean project was built. Open for the
     owner in think-ccbc: the rung and kind as registered, a statement audit, the replay budget and retention.
     A follow-up reply is owed on the closed issue; it is drafted on think-ccbc and follows the merge of the
-    pull request that carries this change (stage 7).'
+    pull request that carries this change (stage 7).
+
+    The follow-up reply of 29 December 2026 (08:40:43Z, issuecomment-8179764998), posted from the jlevy
+    account by coord-1225 (think-sy2r) on the closed issue after the deploy of dcbc2b22db, the merge of
+    pull request 1495 (Pages deployment 8925331900, live at 08:07:02Z; check_published_site 11,473 of
+    11,473); read_through moves to it, and the follow-up the paragraph above owes is posted. Its text
+    started from `check_requests --draft 1462` as rendered on main at dcbc2b22db and was edited by hand
+    to the house style and checked against main: it gives version 1.1 as pinned at a0a9abc0 and not
+    retained, with the record''s wording for the unchanged files (the same Git object ids as at version
+    1.0) and the source''s disclosure as the source states it; T-583 registered as reported at V0/C0,
+    the case record for 40 keeping its rigidity undetermined (T-013, this project''s own exact analysis:
+    seven first-order flexes, each refused at second order) until the uniqueness proof is replayed; the
+    statement audit and local build of uniqueness/ as a diagnostic, not a replay, as T-583''s next_rung
+    says; and T-551 unchanged at V0/C0 and current. It names think-ccbc for the rung and kind as
+    registered, the replay budget and retention, the owner''s. The issue stays closed.'
 - number: 1463
   title: 's(29) = 5.93383346267692…, Lean 4 proof that the known packing is optimal: registration request'
   author: FFMeat
@@ -64220,7 +64313,8 @@ issues:
   title: Exact value s(58) = 8
   author: JoostdeWinter
   opened: '2026-12-28'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -64234,7 +64328,7 @@ issues:
     Claude Opus 5.6 disclosed as doing the work. Main held 7.98035 <= s(58) <= 8 (T-441).
     Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under
     owner decision A3 as T-576; nothing here has audited or run it.
-  read_through: '2026-12-28T08:31:28Z'
+  read_through: '2026-12-29T08:40:40Z'
   results:
   - key: n58-exact-value-selector-table
     claim: >-
@@ -64258,18 +64352,48 @@ issues:
   - think-v6py
   - think-x5cg
   answer_bead: think-v6py
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1485#issuecomment-8179763561
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n58-exact-value-selector-table
+      id: T-576
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-x5cg
   close_when: The record registers the result or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-v6py, lane-am-1229,
     under think-sy2r and coord-1225); the issue had no comment and no label when read at
     02:04Z. The pin is the commit the issue names; s58_proof/ is unchanged at the head
     591f56ddbdb4, and the three digests the issue states match the files.
+
+    The project's final comment of 29 December 2026 (08:40:40Z, issuecomment-8179763561),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of dcbc2b22db,
+    the merge of pull request 1495 (Pages deployment 8925331900, live at 08:07:02Z;
+    check_published_site 11,473 of 11,473); read_through moves to it. The issue was closed
+    as completed at 08:40:55Z, after it, and the entry's state follows. think-v6py, the
+    answer bead, closes only once the pull request that records this close has merged;
+    think-x5cg stays open for the review and replay. Its text started from
+    `check_requests --draft 1485` as rendered on main at dcbc2b22db and was edited by hand
+    to the house style and checked against main: it adds the case record's lanes at 58
+    (s(58) = 8 on the reported lower lane, on T-576; the verified lower bound 159607/20000
+    kept, T-441); says the statement s(k² − 6) = k for every k >= 6 is not registered and
+    rests in part on T-530, also registered as reported; gives the read and the replay
+    think-x5cg owns without a target rung; and adds a question, for information and holding
+    nothing open, on what the correction of Step 5 in 3b869ec fixed and whether a test or a
+    reading found it. It states T-576 at V0/C0, recorded and current, and names think-x5cg.
 - number: 1486
   title: Exact values s(93) = 10 and s(217) = 15
   author: JoostdeWinter
   opened: '2026-12-28'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -64283,7 +64407,7 @@ issues:
     held 9.975 <= s(93) <= 10 (T-438) and 14.96 <= s(217) <= 15 (T-441). Retained in
     de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under owner decision
     A3 as T-577 and T-578; nothing here has audited or run them.
-  read_through: '2026-12-28T08:31:45Z'
+  read_through: '2026-12-29T08:40:40Z'
   results:
   - key: n93-exact-value-selector-table
     claim: >-
@@ -64319,7 +64443,26 @@ issues:
   - think-pae0
   - think-x5cg
   answer_bead: think-pae0
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1486#issuecomment-8179763811
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n93-exact-value-selector-table
+      id: T-577
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n217-exact-value-selector-table
+      id: T-578
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-x5cg
   close_when: The record registers both results or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-pae0, lane-am-1229,
@@ -64329,6 +64472,24 @@ issues:
     T-549 (asa.jp, #1450) reports that no single covering measure on the 10 by 10 board has
     mass below 93; a selector table is not such a measure, and the review checks the two
     claims against each other (think-x5cg).
+
+    The project's final comment of 29 December 2026 (08:40:40Z, issuecomment-8179763811),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of dcbc2b22db,
+    the merge of pull request 1495 (Pages deployment 8925331900, live at 08:07:02Z;
+    check_published_site 11,473 of 11,473); read_through moves to it. The issue was closed
+    as completed at 08:40:56Z, after it, and the entry's state follows. think-pae0, the
+    answer bead, closes only once the pull request that records this close has merged;
+    think-x5cg stays open for the review and replay. Its text started from
+    `check_requests --draft 1486` as rendered on main at dcbc2b22db and was edited by hand
+    to the house style and checked against main: it adds the case records' lanes at 93 (10
+    reported, on T-577; 399/40 verified, T-438) and 217 (15 reported, on T-578; 374/25
+    verified, T-441); words the relation to T-549 as the register and think-x5cg do
+    (asa.jp's dual witness at (10, 7) must claim some selector of data93.txt with total
+    weight above 1, or one of the two claims is wrong); names T-531, T-546 and T-547,
+    registered as reported, under the statement for k² − 8, and says neither family
+    statement is registered; and adds a question, for information, on whether the method was
+    run at 42, 57 or 74. It states T-577 and T-578 at V0/C0, recorded and current, and names
+    think-x5cg.
 - number: 1487
   title: 'Lean 4 upper-bound proofs and exact witnesses tightening 27 verified upper bounds: registration
     request'
@@ -64349,7 +64510,7 @@ issues:
     owner; nothing is retained or registered, the receipts of those exact-route runs included,
     which stayed in the lane's scratch: stage 2 of think-r6gt reruns both routes on retained
     files once the owner has decided (the Lean build is think-d306).
-  read_through: '2026-12-28T13:28:26Z'
+  read_through: '2026-12-29T08:40:46Z'
   results:
   - key: exact-sides
     claim: >-
@@ -64385,7 +64546,17 @@ issues:
   - think-r6gt
   - think-d306
   answer_bead: think-r6gt
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1487#issuecomment-8179765810
+    date: '2026-12-29'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: exact-sides
+    - result: tightened-rationals
+    beads:
+    - think-r6gt
+    - think-d306
   blocked:
     type: owner-decision
     reason: >-
@@ -64404,6 +64575,25 @@ issues:
     controls; each Lean side equals its file's side; each beats_verified_upper bound equals the
     record's verified exact form; and no printed 14-place verified value would change. In this
     pass #1489 claims s(41) = L* below #1487's 41 side, and #1487 came first.
+
+    The project's acknowledgement of 29 December 2026 (08:40:46Z, issuecomment-8179765810),
+    its first reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of dcbc2b22db, the merge of pull request 1495 (Pages deployment
+    8925331900, live at 08:07:02Z; check_published_site 11,473 of 11,473); read_through
+    moves to it. Its text started from `check_requests --draft 1487` as rendered on main at
+    dcbc2b22db and was edited by hand to the house style and checked against main and
+    think-r6gt: it lists the Witness/v2 schema refusals the adapter replaced; states the
+    controls as think-r6gt records them, both routes refusing the side lowered 1e-30 past
+    contact, a duplicated square and a square moved outside at the 14 rational counts, and
+    at the 13 Q(√2) counts only the first route given them, the second verifying the files,
+    which is narrower than the triage paragraph above's "refuse the gross and sharp
+    controls"; groups the other ten counts as the bead does (a rational just above the
+    closed form at 53, 107 and 151, or above the 14-place print at 28, 39, 41, 55, 71, 205
+    and 235); says the triage receipts are not retained and are rerun from the files once
+    retained at import, the Lean build being think-d306; and gives the owner's decision (O1
+    to O3, the credit included) on think-r6gt in one sentence, with the issue labelled
+    blocked:owner-decision. It states no id or rung. The label was added at 07:59:28Z on 29
+    December, matching the block.
 - number: 1488
   title: 'Pointer: shorter public Kaggle packings at 23 counts'
   author: JoostdeWinter
@@ -64421,7 +64611,7 @@ issues:
     version 4, both CC BY 4.0. It also points to a shorter packing of 818 (side 28.993788) in Donutlol720/squaresinsquares,
     left out of the archive because no licence file was found there. It says packing-witness verify passed
     on all 23 files at ac303ae4 and that Claude Opus 5.6 made the comparison and the certificates.'
-  read_through: '2026-12-28T20:04:40Z'
+  read_through: '2026-12-29T08:40:46Z'
   results:
   - key: kaggle-17-goodpjw2008-v324
     claim: 'Public packings in goodpjw2008''s Kaggle dataset Squares in Squares Union and Register Packings,
@@ -64458,7 +64648,35 @@ issues:
   - think-pu2m
   - think-m4ot
   answer_bead: think-pu2m
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1488#issuecomment-8179766073
+    date: '2026-12-29'
+    by: jlevy
+    kind: import
+    reported:
+    - result: kaggle-17-goodpjw2008-v324
+      id: T-581
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: kaggle-6-miranda-v4
+      id: T-582
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: kaggle-17-goodpjw2008-v324
+      id: E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+      status: confirmed
+    - result: kaggle-6-miranda-v4
+      id: E-kaggle-1488-miranda-v4-exact-feasibility
+      status: confirmed
+    - result: donutlol720-n818
+    beads:
+    - think-pu2m
+    - think-m4ot
+    - think-31o1
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 29 December 2026 from the issue body (think-pu2m, lane-ap-1229, under think-sy2r);
     the issue had no comment when read. The account JoostdeWinter is Joost de Winter, as on his earlier
@@ -64501,12 +64719,32 @@ issues:
     should be retained; the order of this batch against the queued pointers #1279, #1358, #1362, #1422, #1432
     and #1473; and the 818 pointer. The adoption into the partition, with its regularization, is priced
     on think-m4ot and waits on the partition bump of think-31o1. The acknowledgement is drafted on think-pu2m
-    and follows the merge of the pull request that carries this entry (stage 7).'
+    and follows the merge of the pull request that carries this entry (stage 7).
+
+    The project''s import reply of 29 December 2026 (08:40:46Z, issuecomment-8179766073), its first
+    reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
+    dcbc2b22db, the merge of pull request 1495 (Pages deployment 8925331900, live at 08:07:02Z;
+    check_published_site 11,473 of 11,473); read_through moves to it. Its text started from
+    `check_requests --draft 1488` as rendered on main at dcbc2b22db and was edited by hand to the house
+    style and checked against main: it says the attachment could not be fetched here and gives the two
+    datasets, at the versions the issue names, with their digests; names the programs (the Kaggle CSV
+    adapter of devtools.upper_bound_reports, sqpack.witness.exact_verify and
+    devtools.check_rational_witness_independent, driven by devtools.evand_arrangement_reports) and
+    describes the confirmation as one whose conversion and routes share components; gives the controls
+    as the paragraphs above record them and "at least 0.0003 below" as the issue''s table; and lists the
+    owner''s open items from think-pu2m (the credit, Miranda''s lineage, what CC BY 4.0 lets the record
+    retain, the order against the queued pointers, and 818), with adoption on think-m4ot after
+    think-31o1''s upload. It states T-581 and T-582 at V3/C3, confirmed and current, gives the 818
+    pointer as not fetched, and names think-pu2m, think-m4ot and think-31o1. As posted it did not name
+    the two evidence entries the draft names, so coord-1225 edited the comment at 09:05:36Z, before any
+    answer, adding one sentence to its checks paragraph that names E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+    and E-kaggle-1488-miranda-v4-exact-feasibility, both confirmed; nothing else in it changed.'
 - number: 1489
   title: Exact value s(41) = 6.926693094468802…
   author: JoostdeWinter
   opened: '2026-12-28'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -64525,7 +64763,7 @@ issues:
     FFMeat's #1463 and #1462, and says AI models made the proof under his direction: GPT-6.3
     Astra completed it, building on Claude Opus 5.6 and Gemini Neon. Registered as reported
     at V0/C0 (T-580).
-  read_through: '2026-12-28T20:36:51Z'
+  read_through: '2026-12-29T08:40:41Z'
   results:
   - key: n41-exact-value
     claim: >-
@@ -64548,7 +64786,21 @@ issues:
   - think-sqlc
   - think-rojb
   answer_bead: think-pwx9
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1489#issuecomment-8179764117
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n41-exact-value
+      id: T-580
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-sqlc
+    - think-rojb
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-pwx9, lane-an-1229,
@@ -64595,11 +64847,32 @@ issues:
     program exists for the 37 exceptional classes, and the ordinary checker works in single
     precision with a rounding allowance, so the review decides what a confirmation needs.
     The draft acknowledgement is in think-pwx9.
+
+    The project's final comment of 29 December 2026 (08:40:41Z, issuecomment-8179764117),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of dcbc2b22db,
+    the merge of pull request 1495 (Pages deployment 8925331900, live at 08:07:02Z;
+    check_published_site 11,473 of 11,473); read_through moves to it. The issue was closed
+    as completed at 08:40:57Z, after it, and the entry's state follows. think-pwx9, the
+    answer bead, closes only once the pull request that records this close has merged;
+    think-sqlc and think-rojb stay open for the review and the replay. Its text started from
+    `check_requests --draft 1489` as rendered on main at dcbc2b22db and was edited by hand
+    to the house style and checked against main: it gives the packet as 33 files retained
+    and 849 files, 52.2 MB, pinned by digest until a hosted data release; reports the
+    triage's checks of the polynomial, of T-155's margin and of the 37,526 classes as
+    deciding two premises and nothing about the bound; adds the case record's lanes at 41
+    (L* reported, on T-580; 6.80391455904 verified, T-440); says the replay (think-rojb)
+    waits for the hosted data release and the review (think-sqlc); quotes the folder's
+    disclosure that the proof is "all of it by AI models, directed by Joost de Winter", with
+    no second program for the 37 exceptional classes and no person's review, and names no
+    model; and adds a question, for information, on whether any other program has checked
+    some of the 37 exceptional classes. It states T-580 at V0/C0, recorded and current, and
+    names think-sqlc and think-rojb.
 - number: 1490
   title: 's(952) = 31, so s(k² − 9) = k for every k ≥ 31: registration request'
   author: JoostdeWinter
   opened: '2026-12-28'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -64614,7 +64887,7 @@ issues:
     s(952) > 30.959440 (T-543) and s(952) >= 30.96 (T-550). Retained in
     de-winter-s952-exact-2026-12-28 and registered at V0/C0 under owner decision A3 as
     T-579; nothing here has audited or run it.
-  read_through: '2026-12-28T21:50:11Z'
+  read_through: '2026-12-29T08:40:42Z'
   results:
   - key: n952-exact-value-cell-segment-table
     claim: >-
@@ -64638,7 +64911,21 @@ issues:
   - think-4qxq
   - think-6y7b
   answer_bead: think-4qxq
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1490#issuecomment-8179764375
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n952-exact-value-cell-segment-table
+      id: T-579
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-6y7b
+    - think-o9hf
   close_when: The record registers the result or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-4qxq, lane-am-1229,
@@ -64649,6 +64936,26 @@ issues:
     touches the folder. verify31.c is a modified copy of exact/verify_exact.c of
     asa20261224/squares-k2-minus-9 at fe374ed, and rigorous/CORE-PROOF.md is that
     repository's PROOF.md, byte for byte.
+
+    The project's final comment of 29 December 2026 (08:40:42Z, issuecomment-8179764375),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of dcbc2b22db,
+    the merge of pull request 1495 (Pages deployment 8925331900, live at 08:07:02Z;
+    check_published_site 11,473 of 11,473); read_through moves to it. The issue was closed
+    as completed at 08:40:58Z, after it, and the entry's state follows. think-4qxq, the
+    answer bead, closes only once the pull request that records this close has merged;
+    think-6y7b stays open for the read and the replay. Its text started from
+    `check_requests --draft 1490` as rendered on main at dcbc2b22db and was edited by hand
+    to the house style and checked against main: it gives what verify31.c changes in
+    asa.jp's checker as 307 lines of diff output; keeps the lower bounds held at 952 (T-543
+    and T-550) and says 952 has no case record; names T-548, registered as reported, with
+    think-o9hf under the family statement, which is not registered; and gives the read, the
+    replay with its controls and the independent checker think-6y7b plans, without a target
+    rung. It was edited by hand once more before posting: its question, on side 30 and
+    s(891) = 30, was replaced by a paragraph naming #1496, the author's new issue of
+    07:36:07Z on 29 December reporting s(891) = 30 and s(1671) = 41, which gets its own
+    intake and reply, and a question, for information, on whether #1496's sharper estimates
+    along the edges are verify31.c's crossings() estimate or a further change to it. It
+    states T-579 at V0/C0, recorded and current, and names think-6y7b and think-o9hf.
 - number: 1491
   title: Leading order behavior of wasted space
   author: Hakkush-07
@@ -64664,7 +64971,7 @@ issues:
     s(n) = √n + Aρ(n)^{2/5} n^{−1/5} + o(n^{−1/5}), at Hakkush-07/square-packing
     67b915fc4a47e7d2af7c763e2f30c10cb22c62d8. Retained and held as pending intake A-047,
     not registered; the review and the build are owed.
-  read_through: '2026-12-28T23:07:05Z'
+  read_through: '2026-12-29T08:40:47Z'
   results:
   - key: sharp-leading-waste
     claim: >-
@@ -64682,7 +64989,14 @@ issues:
     bead: think-63jp
   beads: [think-63jp, think-5u5y, think-hxer]
   answer_bead: think-63jp
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1491#issuecomment-8179766339
+    date: '2026-12-29'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: sharp-leading-waste
+    beads: [think-5u5y, think-hxer, think-kqi1]
   close_when: The acknowledgement names A-047 and the beads that own the review, the build and the registration decision.
   notes: >-
     Entered on 29 December 2026 by lane-aq-1229 (think-63jp, under
@@ -64693,6 +65007,18 @@ issues:
     held as an A-row, since results.yaml, evidence.yaml and source-coverage.yaml hold
     finite scopes only (think-kqi1) and check_source_coverage refuses a recent source a
     register entry cites without a finite coverage entry. Asymptotics page: A-047, Q-006.
+
+    The project's acknowledgement of 29 December 2026 (08:40:47Z, issuecomment-8179766339),
+    its first reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of dcbc2b22db, the merge of pull request 1495 (Pages deployment
+    8925331900, live at 08:07:02Z; check_published_site 11,473 of 11,473); read_through
+    moves to it. Its text started from `check_requests --draft 1491` as rendered on main at
+    dcbc2b22db and was edited by hand to the house style and checked against main and the
+    beads: it gives what is retained at the pin, A-047 with a link to its anchor on the
+    asymptotics page and Q-006, the question of register entries as the owner's decision
+    recorded on think-5u5y, which needs think-kqi1's universal-scope design, the review on
+    think-5u5y, and the build on think-hxer, estimated there at 4 to 6 CPU-hours, above this
+    pass's cap, waiting for the owner or a later pass. It states no id or rung.
 - number: 1492
   title: Number of orientations an optimal square packing needs
   author: Hakkush-07
@@ -64707,7 +65033,7 @@ issues:
     by orientation count, intervals needing four inclinations, and W(L) ≤ 1800 L^{3/5} for
     every L > 0 (Q-005, Q-021), at Hakkush-07/square-packing 67b915fc4a47. Retained and
     held as pending intake A-048, not registered; the review and the build are owed.
-  read_through: '2026-12-28T23:22:39Z'
+  read_through: '2026-12-29T08:40:48Z'
   results:
   - key: orientations-at-large-optima
     claim: >-
@@ -64727,7 +65053,14 @@ issues:
     bead: think-xmo2
   beads: [think-xmo2, think-9mpy, think-hxer]
   answer_bead: think-xmo2
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1492#issuecomment-8179766633
+    date: '2026-12-29'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: orientations-at-large-optima
+    beads: [think-9mpy, think-hxer]
   close_when: The acknowledgement names A-048 and the beads that own the review, the build and the registration decision.
   notes: >-
     Entered on 29 December 2026 by lane-aq-1229 (think-xmo2, under think-sy2r); no
@@ -64737,6 +65070,17 @@ issues:
     at a later pin; whether think-c2ve closes into think-9mpy is the owner's. The
     single-tilt cutoff 209 the issue mentions stays open. Asymptotics page: A-048, Q-005,
     Q-021.
+
+    The project's acknowledgement of 29 December 2026 (08:40:48Z, issuecomment-8179766633),
+    its first reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of dcbc2b22db, the merge of pull request 1495 (Pages deployment
+    8925331900, live at 08:07:02Z; check_published_site 11,473 of 11,473); read_through
+    moves to it. Its text started from `check_requests --draft 1492` as rendered on main at
+    dcbc2b22db and was edited by hand to the house style and checked against main and the
+    beads, as #1491's was: it gives A-048 and A-045, which holds an earlier version of these
+    modules, with links to their anchors on the asymptotics page and Q-005, the question of
+    register entries as the owner's decision recorded on think-9mpy, the review on
+    think-9mpy, and the build on think-hxer, above this pass's cap. It states no id or rung.
 - number: 1493
   title: Adding squares to an integer grid
   author: Hakkush-07
@@ -64752,7 +65096,7 @@ issues:
     the follow-up to #1245 that finding F5 of the 14 December review sets for separate
     review (A-032). Retained and held on A-032, not registered; the review and the build
     are owed.
-  read_through: '2026-12-28T23:32:19Z'
+  read_through: '2026-12-29T08:40:48Z'
   results:
   - key: first-extra-square-exponent
     claim: >-
@@ -64771,7 +65115,14 @@ issues:
     bead: think-6jqc
   beads: [think-6jqc, think-hd1g, think-hxer]
   answer_bead: think-6jqc
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1493#issuecomment-8179766938
+    date: '2026-12-29'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: first-extra-square-exponent
+    beads: [think-hd1g, think-hxer]
   close_when: The acknowledgement names A-032 and the beads that own the review, the build and the registration decision.
   notes: >-
     Entered on 29 December 2026 by lane-aq-1229 (think-6jqc, under think-sy2r); no
@@ -64780,11 +65131,24 @@ issues:
     A-032 tracks on think-unl7 (8be3389, from #1245's comment 1), now at 67b915fc4a47
     with an unconditional upper bound; whether think-unl7 closes into think-hd1g is the
     owner's. #1245's entry is unchanged. Asymptotics page: A-032, Q-015.
+
+    The project's acknowledgement of 29 December 2026 (08:40:48Z, issuecomment-8179766938),
+    its first reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of dcbc2b22db, the merge of pull request 1495 (Pages deployment
+    8925331900, live at 08:07:02Z; check_published_site 11,473 of 11,473); read_through
+    moves to it. Its text started from `check_requests --draft 1493` as rendered on main at
+    dcbc2b22db and was edited by hand to the house style and checked against main and the
+    beads, as #1491's was: it gives A-032, which now names this revision, with a link to its
+    anchor on the asymptotics page, and Q-015; the question of register entries as the
+    owner's decision recorded on think-hd1g; the review on think-hd1g as the separate review
+    finding F5 of the review of 14 December asks for, linked on main; and the build on
+    think-hxer, above this pass's cap. It states no id or rung.
 - number: 1494
   title: General lower bound for s(n) and 229 improvements for n ≤ 1024
   author: Hakkush-07
   opened: '2026-12-29'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -64794,7 +65158,7 @@ issues:
     Hakkush-07/square-packing 67b915fc4a47. Both registered as reported (T-584, T-585,
     V0/C0) after an exact comparison here with the record's lower bounds; the review and a
     clean-room recomputation are owed.
-  read_through: '2026-12-29T00:08:34Z'
+  read_through: '2026-12-29T08:40:43Z'
   results:
   - key: simple-general-lower-bound
     claim: >-
@@ -64824,7 +65188,29 @@ issues:
     - think-qhng
   beads: [think-p7to, think-t61q, think-qhng, think-hxer]
   answer_bead: think-p7to
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1494#issuecomment-8179764653
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: simple-general-lower-bound
+      id: T-584
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: superseded
+    - result: lower-bounds-229-counts-315-to-1014
+      id: T-585
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: pending adoption
+    beads:
+    - think-t61q
+    - think-qhng
+    - think-mbrl
+    - think-hxer
   close_when: The import reply names T-584 and T-585 at V0/C0 and the beads that own their review and recomputation.
   notes: >-
     Entered and registered on 29 December 2026 by lane-aq-1229 (think-p7to, under
@@ -64839,3 +65225,24 @@ issues:
     and 731 hold more at 531, 578, 579, 627 and 678 by G-007's border step, review D). The
     proof rests on T-550 (V0/C0) and two unregistered papers of the same commit
     (think-mbrl). n-315.md is unchanged until a replay, as for T-550.
+
+    The project's final comment of 29 December 2026 (08:40:43Z, issuecomment-8179764653),
+    posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of dcbc2b22db,
+    the merge of pull request 1495 (Pages deployment 8925331900, live at 08:07:02Z;
+    check_published_site 11,473 of 11,473); read_through moves to it. The issue was closed
+    as completed at 08:40:59Z, after it, and the entry's state follows. think-p7to, the
+    answer bead, closes only once the pull request that records this close has merged;
+    think-t61q and think-qhng stay open for the review and the recomputation. Its text
+    started from `check_requests --draft 1494` as rendered on main at dcbc2b22db and was
+    edited by hand to the house style and checked against main: it gives the positions
+    (T-584 superseded, no case record gaining; T-585 pending adoption at 315, where n-315.md
+    stays at T-535 until a replay); reports the exact comparison of the paragraph above as
+    the project's arithmetic on the formula and the table, not on the author's programs,
+    with the ten further counts as above every bound stated at the count itself while the
+    record holds more there (T-540; T-550, carried up; T-454, by the border step); names
+    think-mbrl, the owner's, for the two unregistered papers and think-hxer for the Lean
+    build; and adds a question, for information, on whether the author will discharge
+    Simple.lean's finite inputs in Lean, which would give think-qhng's recomputation a
+    second route. It states T-584 at V0/C0, recorded and superseded, and T-585 at V0/C0,
+    recorded and pending adoption, and names think-t61q, think-qhng, think-mbrl and
+    think-hxer.
