@@ -77677,6 +77677,752 @@ results:
     next_rung: >-
       A stage 4 review of the area engine would lift T-592 to C1; a replay of the 19 tables
       with controls and an independent decision would advance it toward V3/C3.
+  - id: T-593
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter proves exact rational upper bounds at `n = 497` and `n = 592`
+    claim: >-
+      de Winter establishes 2 exact rational upper bounds for unrestricted unit-square packing
+      (12-place rational ceilings): s(497) <= 22.780287243615, s(592) <= 24.796759942813.
+
+
+      From JoostdeWinter/square-packing (n497_n592/, MIT licence, jlevy/squares#1269; 497 refines
+      prvsiyan’s packing and 592 combines tilted sections from areebbb and avazaku; GPT-6.3 Astra
+      disclosed, and the two commits carry Co-Authored-By: Claude Opus 5.5 trailers).
+
+
+      Stage 4 (docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md)
+      verified all 2/2 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2
+      (clean-room r1269_1270_exact.py) with all negative controls rejected, establishing V3/C3; each
+      side is below the standing published witness of the n = 325 to 1024 partition at the review.
+    scope:
+      n_values:
+      - 497
+      - 592
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        S2: verified beyond-horizon exact rational upper bounds from jlevy/squares#1269 across 2
+        counts in n = 325..1024.
+      scored: '2026-12-29'
+      by: lane-ay-1229 Stage 3 registration under owner decision A2 (think-hcun, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1269 upper bounds 2026-12-15]'
+      published: '2026-12-15'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+      kind: adversarial
+      reviewer: >-
+        Gemini, as the review states, run as a blind Stage 4 review lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-15'
+      scope: >-
+        Dual-route exact rational verification and negative controls for all 2/2 packings of
+        jlevy/squares#1269.
+      verdict: accepted
+      covers:
+      - T-593
+    evidence:
+    - E-de-winter-1269-upper-report
+    - E-de-winter-1269-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/custody.json
+    controls:
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/selftest.json
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/controls.json
+    notes: >-
+      Registered at V3/C3 by lane-ay-1229 under owner decision A2 for jlevy/squares#1269
+      (think-hcun, think-752p), as Joost de Winter’s comment of 29 December 2026 on #1269 asks.
+      Adoption into the n = 325 to 1024 partition, with the partition bump, stays on think-31o1.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-594
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter proves an exact rational upper bound at `n = 636`, below Göbel’s 1979 bound
+    claim: >-
+      de Winter establishes 1 exact rational upper bound for unrestricted unit-square packing
+      (12-place rational ceilings): s(636) <= 25.727422603429.
+
+
+      From JoostdeWinter/square-packing (n636/, MIT licence, jlevy/squares#1270; a four-block
+      partition 22 + 408 + 126 + 80 = 636, with the construction credits the record preserves to
+      samanyu1808, goodpjw2008, Alex Chilton, Sergio Fernández Rubio and Evan Daniel; GPT-6.3 Astra
+      disclosed). The exact side 502488722723207230897/19531250000000000000 is below Frits Göbel’s
+      1979 bound 13 + 9*sqrt(2) by 0.000499458.
+
+
+      Stage 4 (docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md)
+      verified the packing independently on Route 1 (sqpack.witness.exact_verify) and Route 2
+      (clean-room r1269_1270_exact.py) with all negative controls rejected, establishing V3/C3; each
+      side is below the standing published witness of the n = 325 to 1024 partition at the review.
+
+
+      The register holds a shorter packing at 636, T-561’s 25.727251868562, published later, so this
+      bound is superseded there.
+    scope:
+      n_values:
+      - 636
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        S2: verified beyond-horizon exact rational upper bound from jlevy/squares#1270 across 1
+        count in n = 325..1024.
+      scored: '2026-12-29'
+      by: lane-ay-1229 Stage 3 registration under owner decision A2 (think-hcun, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1270 n636 2026-12-15]'
+      published: '2026-12-15'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+      kind: adversarial
+      reviewer: >-
+        Gemini, as the review states, run as a blind Stage 4 review lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-15'
+      scope: >-
+        Dual-route exact rational verification and negative controls for the packing of
+        jlevy/squares#1270.
+      verdict: accepted
+      covers:
+      - T-594
+    evidence:
+    - E-de-winter-1270-n636-report
+    - E-de-winter-1270-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/standing-deltas.json
+    controls:
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/selftest.json
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/controls.json
+    notes: >-
+      Registered at V3/C3 by lane-ay-1229 under owner decision A2 for jlevy/squares#1270
+      (think-hcun, think-752p), as Joost de Winter’s comment of 29 December 2026 on #1269 asks.
+      Adoption into the n = 325 to 1024 partition, with the partition bump, stays on think-31o1.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-595
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Eight public Kaggle layouts, lightly refined and exactly certified (`n = 328..971`)
+    claim: >-
+      Public Kaggle layouts establish 8 exact rational upper bounds for unrestricted unit-square
+      packing (12-place rational ceilings): s(328) <= 18.599535464706, s(335) <= 18.794815920090,
+      s(374) <= 19.825475474573, s(379) <= 19.929312281196, s(423) <= 20.993713390956, s(737) <=
+      27.638828568400, s(908) <= 30.605884508462, s(971) <= 31.636789314450.
+
+
+      The packings refine public Kaggle layouts from Alex Chilton’s Squares in Squares Starter Kit,
+      version 193 (328, 335, 374, 379, 423 and 908), and Evgen Dvorkin’s Packing Atlas, version 55
+      (737 and 971); Joost de Winter attached the refined exact rational files as
+      eight-refinements.zip to jlevy/squares#1271, asks no credit for the light refinements and
+      credits the original public authors; GPT-6.3 Astra disclosed. The review measured 374 and 423
+      as new arrangements against the standing witnesses and 335 and 379 as close to the standing
+      prvsiyan and malyshevdanil arrangements.
+
+
+      Stage 4 (docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md) verified
+      all 8/8 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2
+      (clean-room verify_cleanroom_1271.py) with all negative controls rejected, establishing V3/C3;
+      each side is below the standing published witness of the n = 325 to 1024 partition at the
+      review.
+
+
+      Each side is below the earlier registered side at its count where one exists: T-152 at 379,
+      T-172 at 379 and T-181 at 379.
+    scope:
+      n_values:
+      - 328
+      - 335
+      - 374
+      - 379
+      - 423
+      - 737
+      - 908
+      - 971
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        S2: verified beyond-horizon exact rational upper bounds from jlevy/squares#1271 across 8
+        counts in n = 325..1024.
+      scored: '2026-12-29'
+      by: lane-ay-1229 Stage 3 registration under owner decision A2 (think-hcun, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kaggle layouts refined in issue 1271 2026-12-15]'
+      published: '2026-12-15'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Gemini, as the review states (Antigravity Stage 4 review lane)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-15'
+      scope: >-
+        Dual-route exact rational verification and negative controls for all 8/8 packings of
+        jlevy/squares#1271.
+      verdict: accepted
+      covers:
+      - T-595
+    evidence:
+    - E-kaggle-1271-upper-report
+    - E-kaggle-1271-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md
+    - packing/resources/web/de-winter-1271-review-2026-12-15/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1271-review-2026-12-15/out/route2-cleanroom.json
+    - packing/resources/web/de-winter-1271-review-2026-12-15/out/summary-comparison.json
+    controls:
+    - packing/resources/web/de-winter-1271-review-2026-12-15/out/controls.json
+    notes: >-
+      Registered at V3/C3 by lane-ay-1229 under owner decision A2 for jlevy/squares#1271
+      (think-hcun, think-752p), as Joost de Winter’s comment of 29 December 2026 on #1269 asks.
+      Adoption into the n = 325 to 1024 partition, with the partition bump, stays on think-31o1.
+
+
+      The review also ran the author’s check.py offline as a third route
+      (out/route3-author-check.log), which this entry does not count.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-596
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter proves eight exact rational pinwheel upper bounds (`n = 343..1000`)
+    claim: >-
+      de Winter establishes 8 exact rational upper bounds for unrestricted unit-square packing
+      (12-place rational ceilings): s(343) <= 18.973352742316, s(421) <= 20.967154020948, s(556) <=
+      23.991916564342, s(707) <= 26.993277762041, s(876) <= 29.989254462592, s(937) <=
+      30.993108152723, s(999) <= 31.993784086525, s(1000) <= 31.996790888867.
+
+
+      From JoostdeWinter/square-packing (pinwheels_dec16/, MIT licence with Evan Daniel’s MIT
+      notice, jlevy/squares#1278; GPT-6.3 Astra disclosed, and the commits carry Co-Authored-By:
+      Claude Opus 5.5 trailers): eight pinwheels, each a tilted core with four arms of aligned
+      squares. Each side is the latest and smallest version at its count, as the author’s comment of
+      26 December asks: the first version at 343 and 556, the second at 707 and 1000, the third at
+      421, 937 and 999 and the fourth at 876.
+
+
+      The author’s comment of 23 December corrects the issue’s lineage sentence: by it, the first
+      pinwheel of this type is Guilherme Dias da Fonseca’s 109-square packing on Kaggle of 6
+      November 2026, Samanyu-dev published a slightly shorter one on 7 November, the author’s 157 of
+      #958 grew from Samanyu-dev’s, and Evan Daniel’s pinwheels, such as 308, followed in December;
+      that statement was not checked here. The issue’s 735, 912 and 978 are left out, as the author
+      asked on 26 December.
+
+
+      Stage 4 (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md)
+      verified all 8/8 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2
+      (clean-room r1278_exact.py) with all negative controls rejected, establishing V3/C3; each side
+      is below the standing published witness of the n = 325 to 1024 partition at the review.
+
+
+      Each side is below the earlier registered side at its count where one exists: T-141 at 343. At
+      2 of the 8 counts the register holds a shorter packing, published later, so this entry is
+      superseded there: 707 (T-564’s 26.991645109444) and 999 (T-565’s 31.992688923495).
+    scope:
+      n_values:
+      - 343
+      - 421
+      - 556
+      - 707
+      - 876
+      - 937
+      - 999
+      - 1000
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        S2: verified beyond-horizon exact rational upper bounds from jlevy/squares#1278 across 8
+        counts in n = 325..1024.
+      scored: '2026-12-29'
+      by: lane-ay-1229 Stage 3 registration under owner decision A2 (think-hcun, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1278 pinwheels 2026-12-16]'
+      published: '2026-12-16'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Claude, as the review states, run as the blind Stage 4 review lane lane-r1278 (think-uq5s)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-16'
+      scope: >-
+        Dual-route exact rational verification and negative controls for all 8/8 packings of
+        jlevy/squares#1278.
+      verdict: accepted
+      covers:
+      - T-596
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/pass2/route1-sqpack.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/pass3/route1-sqpack.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/pass4/route1-sqpack.json
+    controls:
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/selftest.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/controls.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/pass2/controls.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/pass3/controls.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/pass4/controls.json
+    notes: >-
+      Registered at V3/C3 by lane-ay-1229 under owner decision A2 for jlevy/squares#1278
+      (think-hcun, think-752p), as Joost de Winter’s comment of 29 December 2026 on #1269 asks.
+      Adoption into the n = 325 to 1024 partition, with the partition bump, stays on think-31o1.
+
+
+      The issue says Kaggle teams report shorter sides at six of the counts without public
+      coordinates, and that its sides at 876, 937 and 1000 are shorter than the best Kaggle team
+      score of 15 December; no leaderboard was read here, and under owner decision A2 unverified
+      Kaggle scores do not block registration.
+
+
+      The eight witness files carry no claim block (the review’s F1, F10, F17 and F23); the review
+      added one in memory and touched no coordinate.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-597
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Three public Kaggle layouts, lightly refined and exactly certified (`n = 805, 911, 980`)
+    claim: >-
+      Public Kaggle layouts establish 3 exact rational upper bounds for unrestricted unit-square
+      packing (12-place rational ceilings): s(805) <= 28.829039919205, s(911) <= 30.661173443856,
+      s(980) <= 31.770534967040.
+
+
+      The packings are light refinements of public Kaggle layouts whose per-count credits are those
+      of goodpjw2008’s Squares in Squares Union and Register Packings (per_n.csv, given verbatim in
+      SquareMath-1281-credits.txt); Joost de Winter attached them to jlevy/squares#1281, asks no
+      credit, and states that both archives are under the MIT licence (his comment of 19 December);
+      GPT-6.3 Astra disclosed. The sides at 805 and 911 are those of SquareMath-1281-805-911-980.zip
+      (19 December), and the side at 980 that of three-refinements.2.zip (16 December), the smaller
+      at each count.
+
+
+      Stage 4 (docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md) verified
+      all 3/3 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (a
+      clean-room GMP separating-axis verifier) with all negative controls rejected, establishing
+      V3/C3; each side is below the standing published witness of the n = 325 to 1024 partition at
+      the review.
+
+
+      At 1 of the 3 counts the register holds a shorter packing, published later, so this entry is
+      superseded there: 911 (T-561’s 30.661172113762).
+    scope:
+      n_values:
+      - 805
+      - 911
+      - 980
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        S2: verified beyond-horizon exact rational upper bounds from jlevy/squares#1281 across 3
+        counts in n = 325..1024.
+      scored: '2026-12-29'
+      by: lane-ay-1229 Stage 3 registration under owner decision A2 (think-hcun, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Kaggle layouts refined in issue 1281 2026-12-19]'
+      published: '2026-12-19'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
+      kind: adversarial
+      reviewer: >-
+        Stage 4 verification sweep (Lane E, ub-sweep-dec19), as the review states
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-19'
+      scope: >-
+        Dual-route exact rational verification and negative controls for all 3/3 packings of
+        jlevy/squares#1281.
+      verdict: accepted
+      covers:
+      - T-597
+    evidence:
+    - E-kaggle-1281-upper-report
+    - E-kaggle-1281-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
+    controls:
+    - docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
+    notes: >-
+      Registered at V3/C3 by lane-ay-1229 under owner decision A2 for jlevy/squares#1281
+      (think-hcun, think-752p), as Joost de Winter’s comment of 29 December 2026 on #1269 asks.
+      Adoption into the n = 325 to 1024 partition, with the partition bump, stays on think-31o1.
+
+
+      The issue gives shorter Kaggle leaderboard sides at 805 and 911, without public coordinates,
+      and calls 980 a tie within 7e-10; no leaderboard was read here, and under owner decision A2
+      unverified Kaggle scores do not block registration.
+
+
+      The review’s receipts and its Route 2 program are retained outside Git (OR-18); its Controls
+      table, which records 15 tamper controls refused by both routes on the witnesses of the first
+      archive, is the control record this entry names, and its Pass 2 addendum decided the second
+      archive’s witnesses on the same two routes.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-598
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter proves an exact rational upper bound at `n = 373`
+    claim: >-
+      de Winter establishes 1 exact rational upper bound for unrestricted unit-square packing
+      (12-place rational ceilings): s(373) <= 19.800019930720.
+
+
+      From JoostdeWinter/square-packing (n373_dec16/, MIT licence, jlevy/squares#1302; GPT-6.3 Astra
+      disclosed, and the commit carries a Co-Authored-By: Claude Opus 5.5 trailer): two tilted
+      groups whose 84-square blocks started, as the issue states, as crops of the 498-square packing
+      in pablodiegoo’s CC0 Kaggle dataset, which the issue asks to credit. The exact side has common
+      denominator 10^124.
+
+
+      Stage 4 (docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md) verified the
+      packing independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
+      r1278_exact.py) with all negative controls rejected, establishing V3/C3; each side is below
+      the standing published witness of the n = 325 to 1024 partition at the review.
+    scope:
+      n_values:
+      - 373
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        S2: verified beyond-horizon exact rational upper bound from jlevy/squares#1302 across 1
+        count in n = 325..1024.
+      scored: '2026-12-29'
+      by: lane-ay-1229 Stage 3 registration under owner decision A2 (think-hcun, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1302 n373 2026-12-16]'
+      published: '2026-12-16'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md
+      kind: adversarial
+      reviewer: >-
+        Claude, as the review states, run as the blind Stage 4 review lane lane-r1302 (think-zym8)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-16'
+      scope: >-
+        Dual-route exact rational verification and negative controls for the packing of
+        jlevy/squares#1302.
+      verdict: accepted
+      covers:
+      - T-598
+    evidence:
+    - E-de-winter-1302-n373-report
+    - E-de-winter-1302-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md
+    - packing/resources/web/de-winter-1302-review-2026-12-16/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1302-review-2026-12-16/out/route2-cleanroom.json
+    - packing/resources/web/de-winter-1302-review-2026-12-16/out/figures.json
+    controls:
+    - packing/resources/web/de-winter-1302-review-2026-12-16/out/selftest.json
+    - packing/resources/web/de-winter-1302-review-2026-12-16/out/controls.json
+    notes: >-
+      Registered at V3/C3 by lane-ay-1229 under owner decision A2 for jlevy/squares#1302
+      (think-hcun, think-752p), as Joost de Winter’s comment of 29 December 2026 on #1269 asks.
+      Adoption into the n = 325 to 1024 partition, with the partition bump, stays on think-31o1.
+
+
+      The issue says the Kaggle team Nevska reports the same side to all 50 printed decimals with
+      coordinates that are not public and were not used; no leaderboard was read here, and under
+      owner decision A2 unverified Kaggle scores do not block registration.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-599
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter proves exact rational upper bounds at `n = 678` and `n = 731`
+    claim: >-
+      de Winter establishes 2 exact rational upper bounds for unrestricted unit-square packing
+      (12-place rational ceilings): s(678) <= 26.523859950518, s(731) <= 27.523850947699.
+
+
+      From JoostdeWinter/square-packing (n678_n731/, MIT licence, jlevy/squares#1332; GPT-6.3 Astra
+      disclosed): both start from the public 731-square layout in goodpjw2008’s Kaggle Union
+      Register, credited there to JoeGun (jonathan1506), Malyshev Danil and Alessandro Daldossi,
+      with three columns moved and a second rotated cluster seeded across the oblique band; 678
+      drops a row of 22 squares and one column. The exact sides are 13261929975259/500000000000 and
+      27523850947699/1000000000000.
+
+
+      Stage 4 (docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md) verified
+      all 2/2 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2 (a
+      clean-room GMP separating-axis verifier) with all negative controls rejected, establishing
+      V3/C3; each side is below the standing published witness of the n = 325 to 1024 partition at
+      the review.
+    scope:
+      n_values:
+      - 678
+      - 731
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        S2: verified beyond-horizon exact rational upper bounds from jlevy/squares#1332 across 2
+        counts in n = 325..1024.
+      scored: '2026-12-29'
+      by: lane-ay-1229 Stage 3 registration under owner decision A2 (think-hcun, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1332 upper bounds 2026-12-19]'
+      published: '2026-12-19'
+    reviews:
+    - path: docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+      kind: adversarial
+      reviewer: >-
+        Stage 4 verification sweep (Lane E, ub-sweep-dec19), as the review states
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-19'
+      scope: >-
+        Dual-route exact rational verification and negative controls for all 2/2 packings of
+        jlevy/squares#1332.
+      verdict: accepted
+      covers:
+      - T-599
+    evidence:
+    - E-de-winter-1332-upper-report
+    - E-de-winter-1332-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+    controls:
+    - docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+    notes: >-
+      Registered at V3/C3 by lane-ay-1229 under owner decision A2 for jlevy/squares#1332
+      (think-hcun, think-752p), as Joost de Winter’s comment of 29 December 2026 on #1269 asks.
+      Adoption into the n = 325 to 1024 partition, with the partition bump, stays on think-31o1.
+
+
+      The issue gives the Kaggle per-puzzle best scores as 27.523850947759 (Cats and boxes) at 731
+      and 26.523859950527 at 678, with coordinates that are not public and were not used; no
+      leaderboard was read here, and under owner decision A2 unverified Kaggle scores do not block
+      registration.
+
+
+      The review’s receipts and its Route 2 program are retained outside Git (OR-18); its Controls
+      table, which records 10 tamper controls refused by both routes, is the control record this
+      entry names.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-600
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Three public Kaggle packings in goodpjw2008’s Union Register, certified (`n = 934, 982, 993`)
+    claim: >-
+      Public Kaggle packings establish 3 exact rational upper bounds for unrestricted unit-square
+      packing (12-place rational ceilings): s(934) <= 30.957739279031, s(982) <= 31.793106496169,
+      s(993) <= 31.919167479864.
+
+
+      The coordinates are those of goodpjw2008’s Kaggle dataset Squares in Squares Union and
+      Register Packings, version 234 of 20 December 2026 (CC BY 4.0 as the issue gives it), whose
+      credits name each count’s authors. Joost de Winter pointed to them in jlevy/squares#1358, asks
+      no credit, and attached exact rational certificates as Squares-1358.zip; GPT-6.3 Astra is
+      disclosed as assisting the conversion and verification. At 982 the side is the exact ceiling
+      of the certificate, one unit in the twelfth place below the 31.793106496170 the issue body
+      states.
+
+
+      Stage 4 (docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md)
+      verified all 3/3 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2
+      (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate) with
+      all negative controls rejected, establishing V3/C3; each side is below the standing published
+      witness of the n = 325 to 1024 partition at the review.
+    scope:
+      n_values:
+      - 934
+      - 982
+      - 993
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        S2: verified beyond-horizon exact rational upper bounds from jlevy/squares#1358 across 3
+        counts in n = 325..1024.
+      scored: '2026-12-29'
+      by: lane-ay-1229 Stage 3 registration under owner decision A2 (think-hcun, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[goodpjw2008 Union Register v234 via issue 1358 2026-12-20]'
+      published: '2026-12-20'
+    evidence:
+    - E-kaggle-1358-goodpjw2008-v234-upper-report
+    - E-kaggle-1358-goodpjw2008-v234-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/README.md
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/custody.json
+    controls:
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/replay_receipts.json
+    notes: >-
+      Registered at V3/C3 by lane-ay-1229 under owner decision A2 for jlevy/squares#1358
+      (think-hcun, think-752p), as Joost de Winter’s comment of 29 December 2026 on #1269 asks.
+      Adoption into the n = 325 to 1024 partition, with the partition bump, stays on think-31o1.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-601
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Forty-three public Kaggle packings in goodpjw2008’s Union Register, certified (`n = 327..987`)
+    claim: >-
+      Public Kaggle packings establish 43 exact rational upper bounds for unrestricted unit-square
+      packing (12-place rational ceilings): s(327) <= 18.583291474398, s(330) <= 18.683795337474,
+      s(334) <= 18.784456694426, s(375) <= 19.855620713437, s(413) <= 20.816847316331, s(420) <=
+      20.956277868079, s(448) <= 21.683795337474, s(454) <= 21.793808079424, s(455) <=
+      21.816826531987, s(456) <= 21.834708528701, s(465) <= 21.990520618452, s(537) <=
+      23.684143606360, s(555) <= 23.983800781355, s(589) <= 24.764756832970, s(602) <=
+      24.970896014229, s(605) <= 24.999837519730, s(634) <= 25.683795337474, s(650) <=
+      25.926736401966, s(685) <= 26.683795337474, s(738) <= 27.671404250907, s(740) <=
+      27.699616083947, s(747) <= 27.793899263269, s(762) <= 27.999312454409, s(795) <=
+      28.687497497291, s(801) <= 28.780132790271, s(802) <= 28.787913287067, s(814) <=
+      28.943234136948, s(853) <= 29.696918907649, s(861) <= 29.795880922706, s(863) <=
+      29.830333112866, s(873) <= 29.951748165636, s(877) <= 29.998865135044, s(912) <=
+      30.687609589453, s(916) <= 30.747386633912, s(920) <= 30.792516284499, s(929) <=
+      30.900112027113, s(967) <= 31.590219409297, s(968) <= 31.598801627959, s(970) <=
+      31.634827397836, s(975) <= 31.701977889029, s(978) <= 31.748891296977, s(981) <=
+      31.781027351107, s(987) <= 31.854732232984.
+
+
+      The coordinates are those of goodpjw2008’s Kaggle dataset Squares in Squares Union and
+      Register Packings, version 245 of 21 December 2026 (CC BY 4.0 as the issue gives it); the
+      archive’s credits.csv credits each count’s packing. Joost de Winter converted them to exact
+      rational Witness/v2 files, attached as Squares-43.1.zip to jlevy/squares#1362, and asks no
+      credit; GPT-6.3 Astra is disclosed as doing the work.
+
+
+      Stage 4 (docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md)
+      verified all 43/43 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2
+      (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate) with
+      all negative controls rejected, establishing V3/C3; each side is below the standing published
+      witness of the n = 325 to 1024 partition at the review.
+
+
+      At 14 of the 43 counts the register holds a shorter packing, published later, so this entry is
+      superseded there: 334 (T-567’s 18.784042342659), 413 (T-570’s 20.813406576193), 602 (T-571’s
+      24.964324311014), 605 (T-565’s 24.999659985713), 762 (T-561’s 27.996091747009 and T-564’s
+      27.995594884205), 795 (T-581’s 28.686933607283), 801 (T-561’s 28.778968181870), 802 (T-571’s
+      28.787912603866), 861 (T-560’s 29.795414630711), 912 (T-561’s 30.687510516320), 929 (T-567’s
+      30.900110760235), 970 (T-566’s 31.633924391608 and T-581’s 31.633769104357), 975 (T-566’s
+      31.701723298754) and 987 (T-582’s 31.854477989113).
+    scope:
+      n_values:
+      - 327
+      - 330
+      - 334
+      - 375
+      - 413
+      - 420
+      - 448
+      - 454
+      - 455
+      - 456
+      - 465
+      - 537
+      - 555
+      - 589
+      - 602
+      - 605
+      - 634
+      - 650
+      - 685
+      - 738
+      - 740
+      - 747
+      - 762
+      - 795
+      - 801
+      - 802
+      - 814
+      - 853
+      - 861
+      - 863
+      - 873
+      - 877
+      - 912
+      - 916
+      - 920
+      - 929
+      - 967
+      - 968
+      - 970
+      - 975
+      - 978
+      - 981
+      - 987
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        S2: verified beyond-horizon exact rational upper bounds from jlevy/squares#1362 across 43
+        counts in n = 325..1024.
+      scored: '2026-12-29'
+      by: lane-ay-1229 Stage 3 registration under owner decision A2 (think-hcun, think-752p)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[goodpjw2008 Union Register v245 via issue 1362 2026-12-21]'
+      published: '2026-12-21'
+    evidence:
+    - E-kaggle-1362-goodpjw2008-v245-upper-report
+    - E-kaggle-1362-goodpjw2008-v245-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/README.md
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/custody.json
+    controls:
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/replay_receipts.json
+    notes: >-
+      Registered at V3/C3 by lane-ay-1229 under owner decision A2 for jlevy/squares#1362
+      (think-hcun, think-752p), as Joost de Winter’s comment of 29 December 2026 on #1269 asks.
+      Adoption into the n = 325 to 1024 partition, with the partition bump, stays on think-31o1.
+
+
+      At 605, 762 and 877 the sides are below the standing integer grids of side 25, 28 and 30.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:

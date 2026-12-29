@@ -16974,3 +16974,107 @@ verifiers:
         separate_prompt: true
         separate_code: true
         note: Independent algebraic witness implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+  - id: V-r1269-1270-exact-cleanroom
+    program: Clean-room exact-rational packing verifier r1269_1270_exact.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Clean-room exact rational unit-square packing feasibility verifier written from the Witness/v2
+      schema before any source code was read, with synthetic self-tests, run as Route 2 beside
+      V-sqpack-verify in the Stage 4 review of #1269 and #1270 (T-593, T-594).
+    source:
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_exact.py
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_selftest.py
+    independence_record: docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: >-
+          Blind Stage 4 review lane for #1269 and #1270, as the review states.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Independent clean-room implementation sharing no code with producer scripts or
+          sqpack.witness.exact_verify.
+  - id: V-r1271-exact-cleanroom
+    program: Clean-room exact-rational packing verifier verify_cleanroom_1271.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Clean-room standard-library exact rational unit-square packing verifier with synthetic
+      self-tests, run as Route 2 beside V-sqpack-verify in the Stage 4 review of #1271 (T-595).
+    source:
+    - packing/resources/web/de-winter-1271-review-2026-12-15/programs/verify_cleanroom_1271.py
+    independence_record: docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: >-
+          Antigravity Stage 4 review lane for #1271, as the review states.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Independent clean-room implementation sharing no code with producer scripts or
+          sqpack.witness.exact_verify.
+  - id: V-r1278-exact-cleanroom
+    program: Clean-room exact-rational packing verifier r1278_exact.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Clean-room Fraction unit-square packing verifier that imports nothing of sqpack, devtools or
+      the source and decides each pair twice (separating axes and exact Sutherland-Hodgman
+      clipping), run as Route 2 beside V-sqpack-verify in the Stage 4 reviews of #1278 (four passes,
+      T-596) and #1302 (T-598).
+    source:
+    - packing/resources/web/de-winter-1278-review-2026-12-16/programs/r1278_exact.py
+    independence_record: docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md
+    independence:
+      read:
+      - mathematics
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          Blind Stage 4 review lane lane-r1278 (think-uq5s), reused unchanged for #1302 (lane-r1302,
+          think-zym8), as the reviews state.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Independent clean-room implementation sharing no code with producer scripts or
+          sqpack.witness.exact_verify.

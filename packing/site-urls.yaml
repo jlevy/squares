@@ -44295,6 +44295,304 @@ urls:
     - packing/resources/web/de-winter-five-units-2026-12-29/checks/transcripts.txt
     - packing/resources/web/de-winter-five-units-2026-12-29/checks/checker-diffs.txt
     - packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.txt
+- path: result/t-593.html
+  canonical: result/t-593.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 497
+      - 592
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1269 upper bounds 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-de-winter-1269-upper-report
+    - E-de-winter-1269-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/custody.json
+- path: result/t-594.html
+  canonical: result/t-594.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 636
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1270 n636 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-de-winter-1270-n636-report
+    - E-de-winter-1270-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1269-1270-review-2026-12-15/out/standing-deltas.json
+- path: result/t-595.html
+  canonical: result/t-595.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 328
+      - 335
+      - 374
+      - 379
+      - 423
+      - 737
+      - 908
+      - 971
+    established: null
+    attribution:
+      source_keys:
+      - '[Kaggle layouts refined in issue 1271 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-kaggle-1271-upper-report
+    - E-kaggle-1271-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md
+    - packing/resources/web/de-winter-1271-review-2026-12-15/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1271-review-2026-12-15/out/route2-cleanroom.json
+    - packing/resources/web/de-winter-1271-review-2026-12-15/out/summary-comparison.json
+- path: result/t-596.html
+  canonical: result/t-596.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 343
+      - 421
+      - 556
+      - 707
+      - 876
+      - 937
+      - 999
+      - 1000
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1278 pinwheels 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/pass2/route1-sqpack.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/pass3/route1-sqpack.json
+    - packing/resources/web/de-winter-1278-review-2026-12-16/out/pass4/route1-sqpack.json
+- path: result/t-597.html
+  canonical: result/t-597.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 805
+      - 911
+      - 980
+    established: null
+    attribution:
+      source_keys:
+      - '[Kaggle layouts refined in issue 1281 2026-12-19]'
+      published: '2026-12-19'
+    builds_on: null
+    evidence:
+    - E-kaggle-1281-upper-report
+    - E-kaggle-1281-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
+- path: result/t-598.html
+  canonical: result/t-598.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 373
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1302 n373 2026-12-16]'
+      published: '2026-12-16'
+    builds_on: null
+    evidence:
+    - E-de-winter-1302-n373-report
+    - E-de-winter-1302-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md
+    - packing/resources/web/de-winter-1302-review-2026-12-16/out/route1-sqpack.json
+    - packing/resources/web/de-winter-1302-review-2026-12-16/out/route2-cleanroom.json
+    - packing/resources/web/de-winter-1302-review-2026-12-16/out/figures.json
+- path: result/t-599.html
+  canonical: result/t-599.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 678
+      - 731
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1332 upper bounds 2026-12-19]'
+      published: '2026-12-19'
+    builds_on: null
+    evidence:
+    - E-de-winter-1332-upper-report
+    - E-de-winter-1332-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+- path: result/t-600.html
+  canonical: result/t-600.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 934
+      - 982
+      - 993
+    established: null
+    attribution:
+      source_keys:
+      - '[goodpjw2008 Union Register v234 via issue 1358 2026-12-20]'
+      published: '2026-12-20'
+    builds_on: null
+    evidence:
+    - E-kaggle-1358-goodpjw2008-v234-upper-report
+    - E-kaggle-1358-goodpjw2008-v234-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/README.md
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/custody.json
+- path: result/t-601.html
+  canonical: result/t-601.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 327
+      - 330
+      - 334
+      - 375
+      - 413
+      - 420
+      - 448
+      - 454
+      - 455
+      - 456
+      - 465
+      - 537
+      - 555
+      - 589
+      - 602
+      - 605
+      - 634
+      - 650
+      - 685
+      - 738
+      - 740
+      - 747
+      - 762
+      - 795
+      - 801
+      - 802
+      - 814
+      - 853
+      - 861
+      - 863
+      - 873
+      - 877
+      - 912
+      - 916
+      - 920
+      - 929
+      - 967
+      - 968
+      - 970
+      - 975
+      - 978
+      - 981
+      - 987
+    established: null
+    attribution:
+      source_keys:
+      - '[goodpjw2008 Union Register v245 via issue 1362 2026-12-21]'
+      published: '2026-12-21'
+    builds_on: null
+    evidence:
+    - E-kaggle-1362-goodpjw2008-v245-upper-report
+    - E-kaggle-1362-goodpjw2008-v245-exact-feasibility
+    artifacts:
+    - docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/README.md
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/SUMMARY.json
+    - packing/resources/web/de-winter-1358-1362-review-2026-12-23/out/custody.json
 - path: results.html
   canonical: results.html
   kind: page
