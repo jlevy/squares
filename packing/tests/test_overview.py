@@ -6598,7 +6598,10 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_00
 #: (`HARD_HTML_LIMIT`), 587 results (1,955,316 bytes) and 9 more through 596 (4,761 +
 #: 0 bytes each, the seven days' arrivals costing the page nothing since they moved to
 #: their own page, in the 44,684 bytes left, 1,835 to spare), timing not re-measured; no
-#: later intake can move it again, and the table's lightening is think-onf6.
+#: later intake can move it again, and the table's lightening is think-onf6. The test
+#: asserts the count itself since 29 December 2026: review A of PR 1499 (finding A2)
+#: found that main held 585 results against a room count of 583 while it stayed green,
+#: because the projection adds no rows once the register passes the count.
 RESULTS_ROOM_THROUGH = 596
 
 
@@ -6639,13 +6642,21 @@ def test_no_page_carries_a_result_overview(
 def test_the_results_page_has_room_through_its_room_count(results: str) -> None:
     """The archive keeps its existing ceiling through `RESULTS_ROOM_THROUGH` results,
     at the current 90th-percentile row cost. Recent arrivals live on their own page, so
-    they no longer consume archive runway. The target remains a fixed result count."""
+    they no longer consume archive runway. The target remains a fixed result count, and
+    the test fails once the register passes it."""
     table = results[results.index("site-table site-results") : results.index("</table>")]
     found = re.findall(r'<tr id="t-\d+".*?</tr>', table, re.DOTALL)
     rows = sorted(len(row.encode()) for row in found)
     row = rows[int(len(rows) * 0.9)]
     size = len(results.encode("utf-8"))
-    more = max(0, RESULTS_ROOM_THROUGH - len(found))
+    assert len(found) <= RESULTS_ROOM_THROUGH, (
+        f"results.html holds {len(found)} results, past RESULTS_ROOM_THROUGH = "
+        f"{RESULTS_ROOM_THROUGH}: the intake that passes the count re-measures the page, "
+        "its timing included, and lightens the table or moves the ceiling as a measured "
+        "choice before it moves the count, as the comment above RESULTS_ROOM_THROUGH "
+        "says (the table's lightening is think-onf6)"
+    )
+    more = RESULTS_ROOM_THROUGH - len(found)
     projected = size + more * row
     print(
         f"results.html: {size:,} bytes at {len(found)} results + {more} x {row:,} "
