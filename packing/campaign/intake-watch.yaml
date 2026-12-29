@@ -5774,3 +5774,32 @@ repositories:
       none of the four commits carries a report from outside the project that the record
       lacks. Nothing to import. Read by `git log` and `git diff
       --stat` from cd7d18918c to cd97d3b5ae.
+  # The daily intake pass of 29 December 2026, lane AM (lane-am-1229, coord-1225, under the
+  # epic think-sy2r): JoostdeWinter/square-packing at 591f56ddbdb4, six commits of 28
+  # December past the 5aa5ddde read, by `git ls-remote` at 02:05Z on 29 December, read from
+  # a bare clone by `git log`, `git show --stat`, `git diff` and `git ls-tree`; nothing
+  # built or run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 591f56ddbdb416f62257b5b25cbd105a5f668aa9
+    read_on: '2026-12-29'
+    bead: think-pwx9
+    note: >-
+      Six commits of 28 December past the 5aa5ddde read, each authored and committed by
+      Joost de Winter. ce10ef4 (06:41:26Z, "Add proofs of s(58) = 8, s(93) = 10 and s(217)
+      = 15", 28 files, 15,086 lines added) adds s58_proof/ and s93_s217_proof/; 3b869ec
+      (08:15:10Z) corrects Step 5 and clarifies Steps 4, 6 and 7 of s58_proof/PROOF.md;
+      fa7d921 (08:26:09Z) changes one sentence of s58_proof/README.md and a comment of
+      search/find_tree.cpp; c1e86ec (08:30:34Z) updates both READMEs. c1e86ec is the pin
+      of jlevy/squares#1485 and #1486, and the packet
+      de-winter-s58-s93-s217-selectors-2026-12-28 retains both folders at it (think-v6py,
+      think-pae0). 8acb498 (20:30:00Z, "Add a candidate proof of the exact side for 41
+      unit squares", 883 files, 54,348 lines added, eight Windows executables under
+      s41_proof/windows/ among them) adds s41_proof/, the candidate proof that s(41) =
+      6.926693094468802…, by 45 marks, which jlevy/squares#1489 reports; no packet
+      retains it, and think-pwx9, the import of #1489, owns it until one does. 591f56d
+      (21:41:15Z, "Add a candidate proof that 952 unit squares need side 31", the only one
+      of the six with a Co-Authored-By trailer, naming Claude Opus 5.6), the head, adds
+      s952_proof/, the proof of s(952) = 31 that jlevy/squares#1490 reports, which the
+      packet de-winter-s952-exact-2026-12-28 retains at that commit (think-4qxq). The root
+      README.md lines of ce10ef4 (ten), 8acb498 (four) and 591f56d (two) describe the
+      three folders and hold nothing to import of their own.

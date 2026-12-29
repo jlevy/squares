@@ -19151,6 +19151,54 @@ sources:
   - E-nevska-1443-n304-exact-feasibility
   notes: 'T-575 (V3/C3, S3, jlevy/squares#1443): dedicated in-corpus entry for n = 304 adopted as house
     on 2026-12-28 (no claims_record).'
+- id: de-winter-1485-1486-selectors-2026-12-28
+  title: Joost de Winter’s directional-selector proofs of s(58) = 8, s(93) = 10 and s(217) = 15 (issues
+    1485 and 1486)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c1e86ec56c124257a32ed5da6a04dd1cafee2b07
+  local: resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/
+  source_key: '[de Winter selectors 58 93 217 2026-12-28]'
+  scope:
+    n_values:
+    - 58
+    - 93
+    - 217
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-058.md
+  - frontier/n-093.md
+  - frontier/n-217.md
+  - resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+  evidence:
+  - E-de-winter-1485-s58-report
+  - E-de-winter-1486-s93-report
+  - E-de-winter-1486-s217-report
+  notes: 'T-576, T-577 and T-578 (V0/C0, S5): registered immediately under owner decision A3 pending
+    the local audit, replay and independent checker of think-x5cg.'
+- id: de-winter-1490-s952-exact-2026-12-28
+  title: Joost de Winter’s cell-and-segment proof of s(952) = 31 (issue 1490)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/591f56ddbdb416f62257b5b25cbd105a5f668aa9/s952_proof
+  local: resources/web/de-winter-s952-exact-2026-12-28/
+  source_key: '[de Winter s952 exact 2026-12-28]'
+  scope:
+    n_values:
+    - 952
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-s952-exact-2026-12-28/README.md
+  evidence:
+  - E-de-winter-1490-s952-report
+  notes: 'T-579 (V0/C0, S5): registered immediately under owner decision A3 pending the local audit of
+    verify31.c, its replay and the independent checker of think-6y7b.'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

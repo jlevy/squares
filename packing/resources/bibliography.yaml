@@ -9122,6 +9122,30 @@ sources:
       Kaggle dataset nevska/squares-in-squares-explorer-files v22, CC BY 4.0 / Apache-2.0, jlevy/squares#1443):
       exact 60-digit rational packing of 304 unit squares at side 17.9180054728258519... (12-place ceiling
       17.918005472826), beating T-369 by 2.938621e-3.'
+  - key: '[de Winter selectors 58 93 217 2026-12-28]'
+    authors:
+    - de Winter
+    credit: de Winter after Karakus, Vachharajani
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Joost de Winter, JoostdeWinter/square-packing@c1e86ec56c124257a32ed5da6a04dd1cafee2b07 (s58_proof/
+      and s93_s217_proof/, MIT licence, jlevy/squares#1485 and #1486; Claude Opus 5.6 disclosed): directional-selector
+      tables with free shifts proving s(58) = 8, s(93) = 10 and s(217) = 15, checked by verify.cpp in integer
+      arithmetic; reported, un-audited here.'
+  - key: '[de Winter s952 exact 2026-12-28]'
+    authors:
+    - de Winter
+    credit: de Winter after asa.jp
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-28'
+    lineage: independent
+    note: 'Joost de Winter, JoostdeWinter/square-packing@591f56ddbdb416f62257b5b25cbd105a5f668aa9 (s952_proof/,
+      MIT licence, jlevy/squares#1490; GPT-6.3 Astra and Claude Opus 5.6 disclosed): cell-and-segment covering
+      table proving s(952) = 31, checked by verify31.c, a modified copy of asa.jp''s exact C checker; reported,
+      un-audited here.'
 
 credited_names:
   Joshua Levy: Levy

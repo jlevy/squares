@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-28'
+last_reviewed: '2026-12-29'
 issues:
 - number: 420
   title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -64105,6 +64105,119 @@ issues:
   close_when: Stage 7 reply posts T-573 (V3/C3, S2) and closes the issue.
   notes: Entered and registered at V3/C3 (T-573) in Wave 6 PR 3 from review-2026-12-27-upper-bounds-1443-to-1474.md
     (think-ms09, think-752p).
+- number: 1485
+  title: Exact value s(58) = 8
+  author: JoostdeWinter
+  opened: '2026-12-28'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(58) = 8 for freely rotated unit squares, the case k = 8 of
+    s(k² − 6) = k and the last of that family he found open: the 8 by 8 grid less six
+    squares above, and below a table of 843 rows of weights on directional selectors whose
+    every piece of every line has its own shift (14 numbers), chosen with the weights by a
+    linear program, total 57.876430 against 58 × 0.998015276 = 57.884886, decided over
+    1,959,237 boxes by verify.cpp in integer arithmetic, in folder s58_proof of
+    JoostdeWinter/square-packing at c1e86ec56c124257a32ed5da6a04dd1cafee2b07 (MIT), with
+    Claude Opus 5.6 disclosed as doing the work. Main held 7.98035 <= s(58) <= 8 (T-441).
+    Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under
+    owner decision A3 as T-576; nothing here has audited or run it.
+  read_through: '2026-12-28T08:31:28Z'
+  results:
+  - key: n58-exact-value-selector-table
+    claim: >-
+      s(58) = 8 for freely rotated unit squares with contact allowed: the 8 × 8 grid with six
+      squares left out gives the upper bound; a table of 843 rows (data58.txt) puts weight on
+      directional selectors, a point (X, h) on a piece of a line with a shift given by its
+      values at 14 vectors, extended by the 8 symmetries of the board, of total weight
+      57.876430 rounded up; two disjoint tiles never claim one selector, and every tilted
+      closed unit square in the open board (0, 8)² claims at least 0.998015276, so 58 squares
+      would claim at least 57.884886. verify.cpp (360 lines) covers every position and angle
+      with 1,959,237 boxes (tree58.bin), all bounds in whole numbers, none failing, in 18
+      seconds on one core. With other reports, s(k² − 6) = k for every k >= 6.
+    source: body
+    register:
+    - T-576
+    evidence:
+    - E-de-winter-1485-s58-report
+    validation:
+    - think-x5cg
+  beads:
+  - think-v6py
+  - think-x5cg
+  answer_bead: think-v6py
+  replies: []
+  close_when: The record registers the result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 29 December 2026 from the issue body (think-v6py, lane-am-1229,
+    under think-sy2r and coord-1225); the issue had no comment and no label when read at
+    02:04Z. The pin is the commit the issue names; s58_proof/ is unchanged at the head
+    591f56ddbdb4, and the three digests the issue states match the files.
+- number: 1486
+  title: Exact values s(93) = 10 and s(217) = 15
+  author: JoostdeWinter
+  opened: '2026-12-28'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(93) = 10, the case k = 10 of s(k² − 7) = k, and s(217) = 15,
+    the case k = 15 of s(k² − 8) = k, by the argument and program of #1485 with one
+    directional-selector table for each (5,227 rows of total weight 92.896720 against 93 ×
+    0.998902 = 92.897886; 7,462 rows of total weight 216.507803 against 217 × 0.997851638 =
+    216.533805), decided by s58_proof/verify.cpp over 6,825,024 and 7,524,164 boxes, in
+    folder s93_s217_proof of JoostdeWinter/square-packing at
+    c1e86ec56c124257a32ed5da6a04dd1cafee2b07 (MIT), with Claude Opus 5.6 disclosed. Main
+    held 9.975 <= s(93) <= 10 (T-438) and 14.96 <= s(217) <= 15 (T-441). Retained in
+    de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under owner decision
+    A3 as T-577 and T-578; nothing here has audited or run them.
+  read_through: '2026-12-28T08:31:45Z'
+  results:
+  - key: n93-exact-value-selector-table
+    claim: >-
+      s(93) = 10, the case k = 10 of s(k² − 7) = k: the 10 × 10 grid with seven squares left
+      out above; below, a directional-selector table of 5,227 rows (data93.txt) of total
+      weight 92.896720 rounded up, every tilted unit square in the open 10 × 10 board
+      claiming at least 0.998902, so 93 squares would claim at least 92.897886; verify.cpp
+      over 6,825,024 boxes (tree93.bin), none failing, 293 seconds on one core. With other
+      reports, s(k² − 7) = k for every k >= 10.
+    source: body
+    register:
+    - T-577
+    evidence:
+    - E-de-winter-1486-s93-report
+    validation:
+    - think-x5cg
+  - key: n217-exact-value-selector-table
+    claim: >-
+      s(217) = 15, the case k = 15 of s(k² − 8) = k: the 15 × 15 grid with eight squares left
+      out above; below, a directional-selector table of 7,462 rows (data217.txt) of total
+      weight 216.507803 rounded up, every tilted unit square in the open 15 × 15 board
+      claiming at least 0.997851638, so 217 squares would claim at least 216.533805;
+      verify.cpp over 7,524,164 boxes (tree217.bin), none failing, 202 seconds on one core.
+      With other reports, s(k² − 8) = k for every k >= 15.
+    source: body
+    register:
+    - T-578
+    evidence:
+    - E-de-winter-1486-s217-report
+    validation:
+    - think-x5cg
+  beads:
+  - think-pae0
+  - think-x5cg
+  answer_bead: think-pae0
+  replies: []
+  close_when: The record registers both results or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 29 December 2026 from the issue body (think-pae0, lane-am-1229,
+    under think-sy2r and coord-1225); the issue had no comment and no label when read at
+    02:04Z. The pin is the commit the issue names and #1485's; s93_s217_proof/ is unchanged
+    at the head 591f56ddbdb4, and the five digests the issue states match the files. At 93,
+    T-549 (asa.jp, #1450) reports that no single covering measure on the 10 by 10 board has
+    mass below 93; a selector table is not such a measure, and the review checks the two
+    claims against each other (think-x5cg).
 - number: 1487
   title: 'Lean 4 upper-bound proofs and exact witnesses tightening 27 verified upper bounds: registration
     request'
@@ -64178,3 +64291,57 @@ issues:
     controls; each Lean side equals its file's side; each beats_verified_upper bound equals the
     record's verified exact form; and no printed 14-place verified value would change. In this
     pass #1489 claims s(41) = L* below #1487's 41 side, and #1487 came first.
+- number: 1490
+  title: 's(952) = 31, so s(k² − 9) = k for every k ≥ 31: registration request'
+  author: JoostdeWinter
+  opened: '2026-12-28'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(952) = 31, the case k = 31 of s(k² − 9) = k, by a table of
+    nonnegative weights on cells of side 1/24 and on segments of the lines x = j and y = j
+    in the open 31 by 31 square, of total weight 2299914148327/2415919104 < 952, giving
+    every closed unit square weight at least 1, decided over 3,981,312 starting boxes by
+    verify31.c, an adaptation of asa.jp's exact checker, in folder s952_proof of
+    JoostdeWinter/square-packing (pinned here at 591f56ddbdb416f62257b5b25cbd105a5f668aa9,
+    MIT); with asa.jp's #1450 it gives s(k² − 9) = k for every k >= 31. GPT-6.3 Astra is
+    disclosed as doing the work, and Claude Opus 5.6 as repeating the run. Main holds
+    s(952) > 30.959440 (T-543) and s(952) >= 30.96 (T-550). Retained in
+    de-winter-s952-exact-2026-12-28 and registered at V0/C0 under owner decision A3 as
+    T-579; nothing here has audited or run it.
+  read_through: '2026-12-28T21:50:11Z'
+  results:
+  - key: n952-exact-value-cell-segment-table
+    claim: >-
+      s(952) = 31, the case k = 31 of s(k² − 9) = k: removing nine squares from the 31 × 31
+      grid gives the upper bound; a table (table.txt) of nonnegative weights on cells of side
+      1/24 and on segments of the lines x = j and y = j inside the open 31 × 31 square gives
+      every closed unit square in it, in every position and direction, weight at least 1,
+      with total weight 2299914148327/2415919104, about 951.9831, so 952 unit squares do not
+      fit in a square of side below 31. verify31.c covers all positions and angles with
+      3,981,312 starting boxes in integers, leaving no box open (8 minutes on nine threads,
+      22 minutes on one core). With asa.jp's #1450, s(k² − 9) = k for every k >= 31, and
+      s(n) = 31 for 952 <= n <= 961.
+    source: body
+    register:
+    - T-579
+    evidence:
+    - E-de-winter-1490-s952-report
+    validation:
+    - think-6y7b
+  beads:
+  - think-4qxq
+  - think-6y7b
+  answer_bead: think-4qxq
+  replies: []
+  close_when: The record registers the result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 29 December 2026 from the issue body (think-4qxq, lane-am-1229,
+    under think-sy2r and coord-1225); the issue had no comment and no label when read at
+    02:04Z. It links tree/main/s952_proof, a branch and no commit; the pin is this lane's,
+    591f56d (21:41:15Z on 28 December 2026, with a Co-Authored-By trailer naming Claude
+    Opus 5.6), the head by git ls-remote at 02:05Z on 29 December and the only commit that
+    touches the folder. verify31.c is a modified copy of exact/verify_exact.c of
+    asa20261224/squares-k2-minus-9 at fe374ed, and rigorous/CORE-PROOF.md is that
+    repository's PROOF.md, byte for byte.

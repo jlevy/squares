@@ -1,0 +1,5 @@
+Reference transcript parsed. Six incomplete or altered transcripts rejected.
+Exact mass confirmed. Python and C both rejected nine malformed tables.
+12,500 rational points checked by vertical integration.
+Available lower bounds by method [12500, 8364] minimum gaps in ticks [1048567, 1048589]
+Diagnostics passed. Run replay.py for the full covering test.

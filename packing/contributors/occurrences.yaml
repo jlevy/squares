@@ -18584,10 +18584,10 @@ occurrences:
     path: packing/frontier/n-093.md
     record_key: '93'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Karakuş
+  expected_text: de Winter
   start: 0
-  end: 7
-  label: Karakuş
+  end: 9
+  label: de Winter
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -40250,6 +40250,90 @@ occurrences:
   end: 25
   label: Nevska (Jeoffrey Dewever)
   role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter selectors 58 93 217 2026-12-28]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter selectors 58 93 217 2026-12-28]'
+    field: /credit
+  expected_text: de Winter after Karakus, Vachharajani
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter selectors 58 93 217 2026-12-28]'
+    field: /credit
+  expected_text: de Winter after Karakus, Vachharajani
+  start: 16
+  end: 23
+  label: Karakus
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter selectors 58 93 217 2026-12-28]'
+    field: /credit
+  expected_text: de Winter after Karakus, Vachharajani
+  start: 25
+  end: 37
+  label: Vachharajani
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s952 exact 2026-12-28]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s952 exact 2026-12-28]'
+    field: /credit
+  expected_text: de Winter after asa.jp
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s952 exact 2026-12-28]'
+    field: /credit
+  expected_text: de Winter after asa.jp
+  start: 16
+  end: 22
+  label: asa.jp
+  role: prerequisite
   disposition: unresolved
   evidence: []
   note: Identity review pending.

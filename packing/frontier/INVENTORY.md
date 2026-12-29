@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1441** evidence records. **830** are formal; **788** of those were established here. **29** are samples, counted separately.
-- **601** rest on an argument made elsewhere, of which **14** have been read by nobody here.
+- **1445** evidence records. **830** are formal; **788** of those were established here. **29** are samples, counted separately.
+- **605** rest on an argument made elsewhere, of which **14** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **22** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1274,13 +1274,13 @@ results, it is a statement about what this repository has itself examined.
 | `E-n019-strydom-1329-optimality-replay` | 1 | exact-value | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 22,602 of 22,602: All 22,602 bulk runs (284,622,617 records, 121 leaf dumps) replayed locally with the audited zero-warning UBSan/ASan-tested check/sqcheck.c, plus independent verification of the Q(sqrt(2)) upper bound, 25-cell tiling, 22,475-orbit Burnside census, angle partitions, all 39 captured leaves in 150-bit interval arithmetic, all 3 capacity proofs, and a 142,722-record positive W trace. | `V-strydom-1329-source-sqcheck`, `V-strydom-1329-review-endgame` |
 | `E-karakus-1333-k2m7-optimality-report` | 4 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-karakus-1333-k2m7-optimality-replay` | 4 | exact-value | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 4 of 4: All 4 exact boards (n = 114, 137, 162, 189) replayed locally under signed-overflow sanitization (plus full UBSan on 114/local.cpp and 137/direct.cpp) matching every margin to the tick, plus clean-room verification of all budgets and the complete n = 114 96-vertex / 108-edge triangle-free compensation graph and 36 residual groups, with 3/3 negative mutants rejected. | `V-karakus-1333-source-verify`, `V-karakus-1333-review-exact` |
-| `E-karakus-1333-lower-report` | 3 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-karakus-1333-lower-report` | 2 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-karakus-1333-lower-replay` | 4 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 4 of 4: All 4 strict lower-bound boards (n = 42, 57, 74, 93) replayed locally under GCC 14.2.0 with signed-overflow sanitization (diff-0 against reference/), exact clean-room budget recomputation, full mathematical audit of the n = 93 strict perturbation proof (0 disks/point masses), and mutant control rejection. | `V-karakus-1333-source-verify`, `V-karakus-1333-review-exact` |
 | `E-de-winter-1325-k2m7-optimality-report` | 4 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1325-k2m7-optimality-replay` | 4 | exact-value | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 4 of 4: All 4 exact counts (n = 218, 249, 282, 317) passed both audited C++17 checkers (charges.cpp and replay.cpp --cross) under full UBSan, clean-room recomputation of all 724 SHA256SUMS digests and exact integer charge budgets, and 2/2 charge mutant rejections. | `V-de-winter-1325-source-verify`, `V-de-winter-1325-review-exact` |
 | `E-de-winter-1325-lower-report` | 168 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1325-lower-replay` | 171 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 205 of 205: All 205 lower-bound claims (202 strict area proofs visiting 534,005,566 leaves and 3 weak charge proofs) plus both unused-area corollaries replayed locally in full from audited source, with UBSan spot checks on n = 58 and n = 271, clean-room 724-file manifest and budget verification, and 3/3 mutant rejections. | `V-de-winter-1325-source-verify`, `V-de-winter-1325-review-exact` |
-| `E-de-winter-1330-lower-report` | 2 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1330-lower-report` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1330-lower-replay` | 6 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 25 of 25: All 25 lower-bound certificates (2 strict area, 2 non-strict selector, 12 repeating-grid, 9 shortened-grid) replayed offline from audited source (0 failures, exact roots and max depths), with accounting cross-checks, 40,000 UBSan unit tests, and 5/5 UBSan negative mutants rejected. | `V-de-winter-1330-source-check40`, `V-de-winter-1330-review-replay` |
 | `E-de-winter-1330-k2m7-optimality-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1330-k2m7-optimality-replay` | 0 | exact-value | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 15 of 15: All 15 exact-value line-charge certificates (19 <= k <= 33, n = 354..1082) replayed offline from audited source (0 failures, exact roots and max depths, strict integer margin > 0), with 40,000 UBSan unit tests and 5/5 UBSan mutants rejected. | `V-de-winter-1330-source-check40`, `V-de-winter-1330-review-replay` |
@@ -1464,13 +1464,17 @@ results, it is a statement about what this repository has itself examined.
 | `E-de-winter-1449-n295-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: All 295 squares and 43,365 unordered pairs decided exactly over Q(sqrt(2)) on two independent routes with negative controls. | `V-sqpack-verify`, `V-check-algebraic-witness-independent` |
 | `E-nevska-1443-n304-report` | 1 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-nevska-1443-n304-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | `V-sqpack-verify`, `V-r1318-exact-cleanroom` |
+| `E-de-winter-1485-s58-report` | 1 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1486-s93-report` | 1 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1486-s217-report` | 1 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1490-s952-report` | 0 | exact-value | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 574, verified 855
-- **method**: exact-algebraic 515, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 574
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1372
-- **relationship to the producer's code**: generator 9, independent-implementation 522, not-applicable 95, same-implementation 726, shared-components 68, unknown-historical 21
+- **assurance**: numerically-checked 12, reported 578, verified 855
+- **method**: exact-algebraic 515, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 578
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1376
+- **relationship to the producer's code**: generator 9, independent-implementation 522, not-applicable 95, same-implementation 730, shared-components 68, unknown-historical 21
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 
