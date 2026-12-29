@@ -941,8 +941,10 @@ CATALOGUE_SITES: tuple[tuple[str, str, str, str], ...] = (
 #: source-coverage register's three sources off GitHub that are not a catalogue,
 #: UnitSquare's release and Wang and Li's and Fang's Zenodo records, and the two posts behind
 #: Burns's and Massaccesi's n = 17 bound, whose key the register credits with T-015 and
-#: T-016 and the case records cite, among others; the two Kaggle datasets of #1488
-#: (T-581, T-582) are cited at the versions read. A test holds every source the coverage
+#: T-016 and the case records cite, among others. An archive attached to an issue is cited
+#: at the issue's address (#686, #1271), and a comment at its own; the Kaggle datasets are
+#: cited at the versions read, #1488's two (T-581, T-582) and goodpjw2008's versions 234
+#: and 245 of #1358 and #1362 (T-600, T-601). A test holds every source the coverage
 #: register reviews to a card, here or in `OTHER_PROJECTS`, and every address here and in
 #: `CATALOGUE_SITES` to one the record cites.
 OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
@@ -977,6 +979,16 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         ),
     ),
     (
+        "https://github.com/jlevy/squares/issues/1271",
+        "Issue #1271: eight refined Kaggle layouts, 328 to 971",
+        "Alex Chilton and Evgen Dvorkin",
+        (
+            "Public layouts from Chilton\u2019s Squares in Squares Starter Kit and"
+            " Dvorkin\u2019s Packing Atlas, lightly refined to exact rational upper bounds in"
+            " an archive attached to the issue; verified here at V3/C3 (T-595)."
+        ),
+    ),
+    (
         "https://github.com/jlevy/squares/issues/804",
         "Exact Sides of Five Record Packings",
         "Hyukdong Kim",
@@ -999,6 +1011,16 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Rational Refinement at 90 Squares",
         "Joost de Winter",
         "An exact rational refinement of jazivxt's packing at 90 (T-338).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1281#issuecomment-7871217841",
+        "Issue #1281: refined Kaggle layouts at 805, 911 and 980",
+        "goodpjw2008",
+        (
+            "Light exact rational refinements of public layouts, with the per-count credits of"
+            " goodpjw2008\u2019s Union and Register Packings and the MIT licence; verified here"
+            " at V3/C3 (T-597), superseded at 911."
+        ),
     ),
     (
         "https://github.com/jlevy/squares/issues/959#issuecomment-7050119161",
@@ -1378,6 +1400,26 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             "Public packings credited count by count to the authors whose files had the "
             "layout first; 17 beyond-horizon exact upper bounds from 362 to 970, verified "
             "here at V3/C3 (T-581)."
+        ),
+    ),
+    (
+        "https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/234",
+        "Squares in Squares Union and Register Packings, Kaggle version 234",
+        "goodpjw2008",
+        (
+            "Public packings whose credits name each count\u2019s authors; three "
+            "beyond-horizon exact upper bounds at 934, 982 and 993, verified here at V3/C3 "
+            "(T-600)."
+        ),
+    ),
+    (
+        "https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/245",
+        "Squares in Squares Union and Register Packings, Kaggle version 245",
+        "goodpjw2008",
+        (
+            "Public packings credited count by count in the dataset\u2019s credits.csv; 43 "
+            "beyond-horizon exact upper bounds from 327 to 987, verified here at V3/C3 "
+            "(T-601), 14 of them since superseded."
         ),
     ),
     (

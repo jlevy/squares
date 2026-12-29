@@ -19742,7 +19742,7 @@ sources:
 - id: kaggle-1271-refined-layouts-2026-12-15
   title: Eight public Kaggle layouts lightly refined by Joost de Winter, 328..971 (issue 1271)
   role: first-party-release
-  url: https://github.com/user-attachments/files/36405298/eight-refinements.zip
+  url: https://github.com/jlevy/squares/issues/1271
   local: resources/web/de-winter-1271-review-2026-12-15/
   source_key: '[Kaggle layouts refined in issue 1271 2026-12-15]'
   scope:
@@ -19767,7 +19767,9 @@ sources:
   - E-kaggle-1271-exact-feasibility
   notes: >-
     T-595 (V3/C3, S2, jlevy/squares#1271): 8 beyond-horizon exact rational upper bounds verified on
-    two routes.
+    two routes. The source is the issue's attachment eight-refinements.zip, cited at the issue's
+    address as issue 686's is; the packet pins the attachment's address, size and SHA-256
+    (out/archive-digests.json).
 - id: de-winter-1278-pinwheels-2026-12-16
   title: Joost de Winter’s eight exact rational pinwheel upper bounds, 343..1000 (issue 1278)
   role: first-party-release
