@@ -49016,8 +49016,7 @@ issues:
   title: 's(497) ≤ 22.780287243615 and s(592) ≤ 24.796759942813: smaller certified upper bounds'
   author: JoostdeWinter
   opened: '2026-12-15'
-  state: closed
-  closed: '2026-12-29'
+  state: open
   kind: result-report
   triage: done
   summary: >-
@@ -49119,8 +49118,7 @@ issues:
   title: "s(636) ≤ 25.727422603429: packing below Göbel's bound"
   author: JoostdeWinter
   opened: '2026-12-15'
-  state: closed
-  closed: '2026-12-29'
+  state: open
   kind: result-report
   triage: done
   summary: >-
@@ -49186,8 +49184,7 @@ issues:
     908 and 971'
   author: JoostdeWinter
   opened: '2026-12-15'
-  state: closed
-  closed: '2026-12-29'
+  state: open
   kind: result-report
   triage: done
   summary: >-
@@ -50234,8 +50231,7 @@ issues:
     refinements at 805, 911 and 980'
   author: JoostdeWinter
   opened: '2026-12-16'
-  state: closed
-  closed: '2026-12-29'
+  state: open
   kind: result-report
   triage: done
   summary: >-
@@ -50312,6 +50308,11 @@ issues:
     - result: n805-upper
     - result: n911-upper
     - result: n980-upper
+  blocked:
+    type: owner-decision
+    reason: >-
+      The owner's decision on think-6502: the kind of each of the three results under the
+      exact-sides rule, whether a refinement, a new arrangement or a re-certification.
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body; it had no comment. The
@@ -51104,8 +51105,7 @@ issues:
   title: 's(373) ≤ 19.800019930720: smaller certified upper bound'
   author: JoostdeWinter
   opened: '2026-12-16'
-  state: closed
-  closed: '2026-12-29'
+  state: open
   kind: result-report
   triage: done
   summary: >-
@@ -51147,6 +51147,13 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  blocked:
+    type: owner-decision
+    reason: >-
+      The owner's decisions on think-505i: the credit line (the finder's statement, and how
+      pablodiegoo's CC0 dataset and the finder of its 498-square packing are credited), the
+      dataset's licence and retention, the kind under the exact-sides rule, and report order at
+      373.
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body (think-k6tb); it had no
@@ -52540,8 +52547,7 @@ issues:
   title: 's(731) ≤ 27.523850947699 and s(678) ≤ 26.523859950518: smaller certified upper bounds'
   author: JoostdeWinter
   opened: '2026-12-19'
-  state: closed
-  closed: '2026-12-29'
+  state: open
   kind: result-report
   triage: done
   summary: Joost de Winter submits MIT-licensed exact rational packings for n = 678 (<= 
@@ -53477,8 +53483,7 @@ issues:
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
   opened: '2026-12-21'
-  state: closed
-  closed: '2026-12-29'
+  state: open
   kind: result-report
   triage: done
   summary: 'Joost de Winter points, following #1279, to three more counts, 934, 982 and 993, where a public
@@ -54040,8 +54045,7 @@ issues:
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 43 more counts'
   author: JoostdeWinter
   opened: '2026-12-21'
-  state: closed
-  closed: '2026-12-29'
+  state: open
   kind: result-report
   triage: done
   summary: 'Joost de Winter attaches an archive of exact rational Witness/v2 files for 43 public packings
