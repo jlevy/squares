@@ -37,15 +37,18 @@ The third run read neither, so T-454's bounds at 628 and 731 went unread at 531,
 627 and 678 (review D of PR 1495, finding D1). The record is now the closure of the
 per-count values under monotonicity and the border step, iterated to a fixpoint.
 
-Four more were checked and are not read (review E of PR 1495, findings E2 and E3). G-008's
+Reviews E and F of PR 1495 checked three more that are not read. G-008's
 s(n) >= s(q^2 n) / q, with the best bound the record holds at q^2 n for q = 2 to 5 (the
 universal floors, the families and G-003 beyond 1024, the closed record below it), raises
 no count here. The general forms of the verified contraction rows of T-458, T-462 and
-T-543, beyond the counts they state, reach at most 11 below (k + 1)^2 for k <= 33, so none
-of 1002 to 1013, and change no count. Green's s(k^2 + 1) family (T-485) would exceed B(n)
-at the eleven counts k^2 + 1 from 442 to 962 and leave 12, but it is V0/C1, its scope ends
-at 324, and the record's audit of 2 October 2026 found its printed pattern fails for every
-k >= 4. El Moumni's G-004 is literature with no registered result. This is the corrected
+T-543, beyond the counts they state, reach at most 10 below 1024, down to 1014, so none of
+1002 to 1013; carried down the border step from beyond 1024 they stay below B(n) there,
+and they change no count. Green's s(k^2 + 1) family (T-485) would exceed the record at the
+eleven counts k^2 + 1 from 442 to 962 and leave 12. Reported results are read here
+(T-548, T-555 and T-550 among them), so its status is not the reason it is not: its
+registered scope ends at 324, and the record's audit of 2 October 2026 found its printed
+pattern fails for every k >= 4, so the record does not hold it as a family beyond its
+scope. El Moumni's G-004 is literature with no registered result. This is the corrected
 program, re-run the same day.
 
 Usage, from packing/ of a checkout:
