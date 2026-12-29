@@ -1,0 +1,31 @@
+---
+type: is
+id: is-01mazs97rdyrj6t6jq4d0w2994
+title: "Validate de Winter's s(952) = 31 (#1490), verify31.c and table.txt at 591f56d: stage 4 audit of the diff against asa.jp's checker and of Crossing.md, replay (0.37 to 0.53 CPU-h), then a W7 independent cell-and-segment checker for C3"
+kind: task
+status: in_progress
+priority: 2
+version: 2
+delegate: lane-am-1229
+labels:
+  - intake
+  - validation
+dependencies: []
+parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
+created_at: 2026-12-29T02:15:18.029Z
+updated_at: 2026-12-29T02:15:24.953Z
+started_at: 2026-12-29T02:15:24.953Z
+---
+Validation of Joost de Winter's s(952) = 31 (jlevy/squares#1490, import bead think-4qxq), a cell-and-segment covering table decided by verify31.c, an adaptation of asa.jp's exact checker, at JoostdeWinter/square-packing 591f56ddbdb416f62257b5b25cbd105a5f668aa9, s952_proof/. Opened by lane-am-1229 in the intake pass of 29 December 2026 (epic think-sy2r). The register entry this serves lists it under `unfinished_confirmations`.
+
+## Validation
+- Claim: s(952) = 31: table.txt (FINITE 31 24 16777216; 138,384 area and 5,580 line coefficients, nonnegative integers over 2^24) has total mass 2299914148327/2415919104 < 952 and gives every closed unit square in (0, 31)^2 mass at least 1, decided by verify31.c (465 lines, integer only, OpenMP) over 3,981,312 starting boxes, with the argument in SquareMath-952-Exact.tex, rigorous/CORE-PROOF.md (asa.jp's PROOF.md, byte-identical), extend/CHECK24.md and extend/Crossing.md. Retained in packing/resources/web/de-winter-s952-exact-2026-12-28/.
+- Run: (1) Stage 4 review: audit the diff of verify31.c against asa.jp's exact/verify_exact.c at asa20261224/squares-k2-minus-9 fe374ed (307 changed lines: q = 24, the crossings() estimate and the W term, SLACK 2^20 ticks, paired-line constants 6u, first_tilt), prove or refute Crossing.md's integrated bound for the density change along a moving edge and CHECK24.md's allowances (281,088 ticks under 2^20) and final half-angle interval; the unchanged parts rest on the 24 December audit of asa.jp's checker (reviews of #1405 and #1416), whose version against fe374ed's should be confirmed. (2) Replay with the source's code after the audit: `gcc -O3 -march=native -fopenmp -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error verify31.c -o verify31` and `./verify31 table.txt`, comparing the 16 column lines and the counts of logs/full.log (493,135,696 bounds, 154,583,528 accepted, 650,626 special, 0 open, minimum 87,006 ticks); exact mass by an independent reader. (3) Controls: a table with one heavy weight lowered and one with mass at least 952 must fail; a check that the start boxes cover the whole quarter domain. (4) W7 slice for C3: a maintained independent checker of asa.jp's FINITE cell-and-segment format, consumers T-579 and T-541, T-542, T-546 and T-550: exact mass, the mass of a closed unit square from its intersection with cells and segments, a rigorous bound over boxes of (x, y, angle) by its own method and subdivision, and the controls of (3).
+- Cost: (2) 1,347 CPU-s on one core (Claude Opus 5.6's run) and 1,923 CPU-s on nine threads (the source's second run), so 0.37 to 0.53 CPU-hour by the source's receipts; (1) reasoning, no CPU; (4) one to two working days to write and test and an estimated 1 to 10 CPU-hours to run at side 31; estimates, not measured.
+- Budget status: (1) and (2) runnable with no compute cap set (under one CPU-hour); (4) gated on a W7 session.
+- Possible subset under the cap: (1), (2) and (3) together.
+- Depends on: none for (1) to (3); (4) is its own slice.
+- Done when: a review record under docs/project/reviews/ with receipts raises T-579 to V3/C2 (reproduced with the producer's code) or records a defect; the W7 checker's receipts raise it to C3.
+- Machine note: OpenMP over 16 start columns; about 22 minutes on one core, 8 minutes on nine threads; keep the overflow traps on; do not share the machine with a gate.
