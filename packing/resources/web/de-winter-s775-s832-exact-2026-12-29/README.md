@@ -161,11 +161,13 @@ source. They decide the premises below and nothing about the covering.
   identical byte for byte. The lines before the range (1 to 41 of #1496’s file, 1 to 45
   of this one) hold nothing but comments and whitespace, which the program checks with
   comments blanked: no preprocessor directive, no other code and no line continued by a
-  backslash, so nothing before the range changes how it compiles. Its control is a copy
-  of this `verify.c` with `#define SQPACK_CONTROL 1` inserted before
-  `#include <stdint.h>`. The copy’s range is still identical byte for byte, so only the
-  check of the lines before it can tell the two apart; the program reports the copy as a
-  change that affects the range’s compilation, and exits 1 if it does not. Outside the
+  backslash, so nothing before the range changes how it compiles. Its two controls are
+  copies of this `verify.c` with one line inserted before `#include <stdint.h>`: the
+  directive `#define SQPACK_CONTROL 1`, and the comment `// SQPACK_CONTROL \`, whose
+  final backslash continues it onto the include line, which only the count of continued
+  lines can see. Each copy’s range is still identical byte for byte, so only the check
+  of the lines before it can tell it apart; the program reports each as a prefix the
+  check must refuse, and refused, and exits 1 if it does not refuse both. Outside the
   range GNU `diff` counts 7 lines removed and 32 added (12 changed lines in the header
   comment, 27 in `main`). With comments stripped, the ordinary build makes three
   changes in `main`: the sides accepted (28 and 29 in place of 30 and 41), the deficit

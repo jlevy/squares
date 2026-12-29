@@ -11,15 +11,18 @@ preprocessor and the compiler see when they reach it, so it also reads each file
 prefix, the lines before the range, with comments blanked: it counts the preprocessor
 directives there, the lines holding anything but comments and whitespace, and the lines
 continued by a final backslash, and calls the range's compilation unchanged only when
-the ranges are identical and all three counts are zero in both files. Its control is a
-copy of the new file with ``#define SQPACK_CONTROL 1`` inserted before ``#include
-<stdint.h>``, whose range is still identical byte for byte, and which the program must
-report as a change that affects the range's compilation; it exits 1 if it does not.
-It then counts the lines GNU ``diff`` removes and adds over the whole files and over
-the parts outside the range. For the parts outside the range it strips C comments,
-resolves ``#ifdef Q24_GUIDED`` as undefined (the ordinary build, which every full run
-of ``logs/side*.log``, ``plain*.log`` and ``scalar*.log`` used) and as defined (the
-guided build), and prints each run of C statements that differs, so the nature of
+the ranges are identical and all three counts are zero in both files. It has two
+controls, copies of the new file with one line inserted before ``#include <stdint.h>``,
+whose ranges are still identical byte for byte, so that only the check of the prefix
+can refuse them: the directive ``#define SQPACK_CONTROL 1``, and the comment ``//
+SQPACK_CONTROL`` ending in a backslash, which continues it onto the include line and
+which only the count of continued lines can see. Each is a prefix the check must
+refuse, and the program exits 1 if it does not refuse both. It then counts the lines
+GNU ``diff`` removes and adds over the whole files and over the parts outside the
+range. For the parts outside the range it strips C comments, resolves ``#ifdef
+Q24_GUIDED`` as undefined (the ordinary build, which every full run of
+``logs/side*.log``, ``plain*.log`` and ``scalar*.log`` used) and as defined (the guided
+build), and prints each run of C statements that differs, so the nature of
 every difference is on the receipt.
 
 Usage, from ``packing/``::
@@ -46,7 +49,12 @@ COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
 LEXEME = re.compile(
     rb"\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|/\*.*?\*/|//[^\n]*", re.DOTALL
 )
-CONTROL = b"#define SQPACK_CONTROL 1\n"
+#: The two controls: lines inserted before the range that the prefix check must refuse,
+#: one a directive and one a comment continued by a final backslash onto the next line.
+CONTROLS = (
+    ("a directive", b"#define SQPACK_CONTROL 1\n"),
+    ("a continued comment", b"// SQPACK_CONTROL \\\n"),
+)
 
 
 def split(data: bytes) -> tuple[list[bytes], int, int]:
@@ -204,19 +212,23 @@ def main(argv: list[str]) -> int:
         "the range compiles as in old (identical range, nothing but comments and"
         f" whitespace before it in either file): {alike}"
     )
-    control_parts = split(b"".join([*nl[:ns], CONTROL, *nl[ns:]]))
-    copy_same = b"".join(control_parts[0][control_parts[1] : control_parts[2]]) == old_range
-    copy_alike, copy_notes = compiles_alike(parts[0], control_parts)
-    control = copy_same and not copy_alike
-    out.append(
-        f"control, new with {CONTROL.decode().strip()!r} inserted as line {ns + 1}, before"
-        f" {START.decode()}: range identical byte for byte: {copy_same};"
-        f" {copy_notes[1].removeprefix('new ')}"
-    )
-    out.append(
-        "control: a change that affects the range's compilation:"
-        f" {not copy_alike}; detected: {control}"
-    )
+    control = True
+    for kind, inserted in CONTROLS:
+        control_parts = split(b"".join([*nl[:ns], inserted, *nl[ns:]]))
+        copy_same = b"".join(control_parts[0][control_parts[1] : control_parts[2]]) == old_range
+        copy_alike, copy_notes = compiles_alike(parts[0], control_parts)
+        text = inserted.decode().rstrip("\n")
+        must = text.lstrip().startswith("#") or text.endswith("\\")
+        refused = not copy_alike
+        control = control and copy_same and must and refused
+        out.append(
+            f"control, {kind}: new with '{text}' inserted as line {ns + 1}, before"
+            f" {START.decode()}: range identical byte for byte: {copy_same};"
+            f" {copy_notes[1].removeprefix('new ')}"
+        )
+        out.append(
+            f"control, {kind}: a prefix the check must refuse: {must}; refused: {refused}"
+        )
     removed, added = gnu_diff(datas[0], datas[1])
     out.append(f"whole files: {removed} removed + {added} added = {removed + added} changed")
     old_before, new_before = b"".join(ol[:os_]), b"".join(nl[:ns])
