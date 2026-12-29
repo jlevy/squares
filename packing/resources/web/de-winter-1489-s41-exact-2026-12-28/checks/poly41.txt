@@ -1,0 +1,12 @@
+# python -I checks/poly41.py n-041.md (main ac303ae4af) source/s41_proof/gpt/S41-Exact-Hard/coefficients.txt; sympy 1.14.0, Python 3.14.7, 2026-12-29
+input n-041-main.md f27db581fbef3e89b8298cdd02a3cd56f6744fe929d341d7453ea5965aec4a52
+input coefficients.txt 190d48f64155de2a50dd2004ce00e89b31dd73a804bc8a742e3af4a5c1efded7
+record degree 42 leading 144
+source degree 42 leading 144
+identical after s = 7 - z: True ; proportional: True
+content of source poly 1 primitive True
+roots in (0.073306,0.073307): 1
+L* in [ 6.926693094468802231581078913560208948681 , 6.926693094468802231581078913560208948681 ]
+verified upper exact side 6.926693094468802231581078913560208950430
+verified side - L* in [ 1.7481e-36 , 1.7481e-36 ]
+irreducible over GF(7): True degree mod 7 42

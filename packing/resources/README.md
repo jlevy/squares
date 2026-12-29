@@ -3106,6 +3106,16 @@ review.
   jlevy/squares#1449): exact Q(sqrt(2)) packing of 295 unit squares at side (17 +
   13*sqrt(2))/2 = 17.6923881554251178 …, beating T-370 by 5.654774e-3.
 
+- **[de Winter s41 exact 2026-12-28]** — Joost de Winter,
+  JoostdeWinter/square-packing@8acb4985 (`s41_proof/`, MIT licence, jlevy/squares#1489):
+  a candidate computer-assisted proof that $s(41) = 6.92669309446880223158\ldots$, the
+  side of Thomas Schadt’s packing as David Ellsworth refined and optimized it, by 45
+  marks with four left empty in 37,526 classes, after FFMeat’s mark proofs for 29 and
+  40; AI models (Claude Opus 5.6, Gemini Neon, GPT-6.3 Astra) did the work under his
+  direction, as the folder states.
+  Retained in part, the rest pinned by digest, in
+  [web/de-winter-1489-s41-exact-2026-12-28/](web/de-winter-1489-s41-exact-2026-12-28/README.md).
+
 - **[Nevska issue 1443 n304 2026-12-24]** — Jeoffrey Dewever (Nevska; submitted by Joost
   de Winter in Nevska-Seven-Refined.zip, upstream Kaggle dataset
   nevska/squares-in-squares-explorer-files v22, CC BY 4.0 / Apache-2.0,

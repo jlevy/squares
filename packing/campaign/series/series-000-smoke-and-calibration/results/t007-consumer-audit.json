@@ -1810,8 +1810,8 @@
       "n": 41,
       "nagamochi": {"basis":"nagamochi-theorem-2","decimal":"6.477225575051","exact":"1 + sqrt(30)","exact_case":false},
       "operative_lower_bound": {"cites_t007":false,"evidence":["E-de-winter-1325-lower-replay"],"exact_form":"21262232997/3125000000","results":["T-440"],"t007_scope_covers_n":true,"value":"6.80391455904"},
-      "reported_lower_bound": {"cites_t007":false,"evidence":["E-bailey-1466-s41-s42-report"],"value":"6.90"},
-      "reported_status": "open",
+      "reported_lower_bound": {"cites_t007":false,"evidence":["E-de-winter-1489-s41-report"],"value":"6.92669309446880"},
+      "reported_status": "proved",
       "status": "open",
       "support": {
         "area_bound": {"basis":"area","decimal":"6.403124237432","exact":"sqrt(41)","nagamochi_excess":"0.074101337618"},
@@ -1835,9 +1835,10 @@
           {"confirmation":"C3","id":"T-440","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C1","id":"T-468","kind":"lower-bound","verification":"V0"},
           {"confirmation":"C1","id":"T-485","kind":"lower-bound","verification":"V0"},
-          {"confirmation":"C0","id":"T-553","kind":"lower-bound","verification":"V0"}
+          {"confirmation":"C0","id":"T-553","kind":"lower-bound","verification":"V0"},
+          {"confirmation":"C0","id":"T-584","kind":"optimality","verification":"V0"}
         ],
-        "registered_reported": {"basis":"exact-form","decimal":"6.900000000000","exact":"69/10","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.422774424949","sources":[{"evidence":["E-bailey-1466-s41-s42-report"],"n":41,"proved_by":["Bailey"],"results":["T-553"],"via":"direct"}]},
+        "registered_reported": {"basis":"display-decimal-as-printed","decimal":"6.926693094468","exact":"4329183184043/625000000000","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.449467519418","sources":[{"evidence":["E-de-winter-1489-s41-report"],"n":41,"proved_by":["de Winter"],"results":["T-584"],"via":"direct"}]},
         "registered_verified": {"basis":"exact-form","decimal":"6.803914559040","exact":"21262232997/3125000000","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.326688983989","sources":[{"evidence":["E-de-winter-1325-lower-replay"],"n":41,"results":["T-440"],"via":"direct"}]}
       },
       "weakened_to": null,

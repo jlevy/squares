@@ -5007,6 +5007,23 @@ repositories:
       preprint list (index.html) and mirror-decagon.pdf of the previous read are
       unchanged. Nothing to import, and no bead: no read of this repository in this
       file names one.
+  # The daily intake pass of 29 December 2026, lane AN (lane-an-1229, coord-1225, under the
+  # epic think-sy2r): the next read of joostdewinter.github.io, kept beside the one above.
+  - url: https://github.com/JoostdeWinter/joostdewinter.github.io
+    read_through: 3f198ac332e134872adac866c344a885be9dd15b
+    read_on: '2026-12-29'
+    note: >-
+      One commit past the 3eb1b22 read: the head 3f198ac (22:28:51Z on 28 December 2026,
+      "Update homepage"), authored by Joost de Winter with a Co-Authored-By trailer naming
+      Claude Opus 5.6, the head by `git ls-remote` at 02:12:59Z on 29 December. It changes
+      one file, index.html, one line added and two removed: a line of the educational
+      background is shortened, and the list item linking to a search of the author's
+      contributions to the OEIS is removed. The link to his profile on this project's
+      site stays. No changed line names a packing, a count, a side, a credit, Kaggle or
+      an issue, and no page or attachment that the record cites changes, so the commit
+      bears on no entry of result-requests.yaml and holds no result. Read from a bare
+      clone made without a checkout by `git log` and `git show`; nothing retained, built
+      or run. Nothing to import, and no bead.
   - url: https://github.com/jlevy/squares
     read_through: c8d397bdcb7d69a1c3d1474d3cb7aa0188217b57
     read_on: '2026-12-24'

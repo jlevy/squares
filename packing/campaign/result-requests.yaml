@@ -49348,8 +49348,10 @@ issues:
     stated sides, in the same folder at later commits. His comment of 26 December asks
     that 735, 912 and 978 be left out of the joint upload, shorter packings being in
     #1365, #1369 and #1362, that the eight pinwheels carry the credits of his comment of
-    23 December, and that only the latest version at each count be recorded.
-  read_through: '2026-12-27T07:02:36Z'
+    23 December, and that only the latest version at each count be recorded. His comment
+    of 28 December asks the owner whether a date is planned for the joint upload and
+    lists the open points as the owner's to decide.
+  read_through: '2026-12-28T20:22:01Z'
   results:
   - key: n343-upper
     claim: >-
@@ -49686,6 +49688,13 @@ issues:
     - result: n999-upper
     - result: n1000-upper
     beads: [think-31o1, think-8f45]
+  blocked:
+    type: owner-decision
+    reason: >-
+      The owner's decisions on the eleven counts before think-31o1's joint upload, which the
+      author's comment of 28 December lists as his to make: the credit, the Kaggle
+      comparison, the licence of the inputs and the three requests of 26 December
+      (think-8f45), and the date of the upload (think-31o1).
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body; it had no comment. The
@@ -50016,6 +50025,33 @@ issues:
     question with nothing decided. It states no rung, so the rungs the confirmation of
     17 December stated stand. No earlier reply is marked outdated, and it names none in
     `corrects`.
+
+    The author's comment of 28 December 2026 (20:22:01Z, issuecomment-8163171729), read
+    on 29 December 2026 (think-8f45, lane-an-1229, under think-sy2r and coord-1225);
+    read_through moves to it. It reads in full: "@jlevy All eleven packings here were
+    accepted on 17 December and wait for the joint upload (think-31o1), as do several of
+    my other issues. Is there a planned date for that upload? The open points are yours
+    to decide: the credits, the Kaggle comparison, the licence of the inputs, and my
+    three requests of 26 December. If you need anything from me for these, please let me
+    know." It reports no result, states no side and carries no attachment. Its question
+    is addressed to the owner and is held for him: when think-31o1's publish runs is the
+    owner's to say, and no date is recorded anywhere in the record or the tracker. As
+    facts on 29 December: think-31o1 is open, claimed by no one and last updated on 27
+    December; packing/storage/published-partitions.yaml still pins
+    corpus/n-325-1024/witnesses/v1, so the publish has not run. The points the comment
+    lists are the owner's decisions, none decided, and are now recorded as this entry's
+    block (owner-decision): the credit at the eleven counts, with the correction of 23
+    December (question (a) above); the Kaggle comparison (c); the retention and licence
+    of the Kaggle-derived inputs (d); and the three requests of 26 December, the queued
+    asks above (leaving out 735, 912 and 978, the credits of 23 December for the eight
+    pinwheels, and recording only the latest version at each count). The kind of each
+    result (b) is open as well, which a measurement here can settle. The comment asks
+    nothing new of the record, so it adds no ask; like the comment of 25 December, which
+    asked about the state of the publish, it is answered by a reply. No result, side,
+    verification or triage state changes. A follow-up is owed after the pull request
+    that carries this read merges, since the comment was read on a later day than the
+    last reply; think-8f45 carries it. The issue does not yet carry the label
+    blocked:owner-decision that the block names.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -64291,6 +64327,99 @@ issues:
     controls; each Lean side equals its file's side; each beats_verified_upper bound equals the
     record's verified exact form; and no printed 14-place verified value would change. In this
     pass #1489 claims s(41) = L* below #1487's 41 side, and #1487 came first.
+- number: 1489
+  title: Exact value s(41) = 6.926693094468802…
+  author: JoostdeWinter
+  opened: '2026-12-28'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports a candidate computer-assisted proof that s(41) =
+    6.92669309446880223158..., the side of the known packing of 41 unit squares (Thomas
+    Schadt's, as David Ellsworth refined and optimized it), so that the packing is optimal,
+    with 7 - s(41) a root of an irreducible integer polynomial of degree 42, in folder
+    s41_proof of JoostdeWinter/square-packing at 8acb498597456e5b0737f10d877e762ef8a56e73
+    (MIT): 45 fixed marks such that every unit square on the board contains one, so 41
+    squares leave four empty, in 37,526 classes; 37,489 ordinary classes excluded on side
+    6.9267 and 37 exceptional ones below the exact side, 9 on one set of marks and 28 on the
+    marks and the marks turned by 90 degrees (1,268 pairs), with exact arithmetic for the
+    last four regions. It states that one command checks it all in 273 s on a 16-process
+    laptop, that the exceptional cases have been checked with one set of programs only, that
+    there is no Lean proof and that no person has reviewed it, credits the approach to
+    FFMeat's #1463 and #1462, and says AI models made the proof under his direction: GPT-6.3
+    Astra completed it, building on Claude Opus 5.6 and Gemini Neon. Registered as reported
+    at V0/C0 (T-580).
+  read_through: '2026-12-28T20:36:51Z'
+  results:
+  - key: n41-exact-value
+    claim: >-
+      s(41) = L* = 6.92669309446880223158..., where 7 - L* is the root in (0.073306,
+      0.073307) of the irreducible degree-42 polynomial gpt/S41-Exact-Hard/coefficients.txt:
+      the known packing with side L* exists, the 45 marks meet every unit square and leave
+      four empty in 37,526 classes, 37,489 ordinary classes are impossible on side 6.9267,
+      the 9 exceptional single cases on side 6.92669309446881, and the other 28, paired with
+      the marks turned by 90 degrees into 1,268 pairs, on every side below L*.
+    source: body
+    register:
+    - T-580
+    evidence:
+    - E-de-winter-1489-s41-report
+    validation:
+    - think-sqlc
+    - think-rojb
+  beads:
+  - think-pwx9
+  - think-sqlc
+  - think-rojb
+  answer_bead: think-pwx9
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 29 December 2026 from the issue body (think-pwx9, lane-an-1229,
+    under think-sy2r and coord-1225). The issue had no comment and no label when read at
+    about 02:10Z; this lane adds no label, and the intake label is the coordinator's to add.
+    By development.md's label rule an optimality claim under review gives 41 a case label,
+    n-41; whether one exists was not checked here, and making and adding it is the
+    coordinator's. The account JoostdeWinter (user id 31475448, author
+    association NONE) gives the credit name Joost de Winter. The pin is the commit the
+    issue names, 8acb498 (20:30:00Z on 28 December, no co-author trailer), the folder's only
+    commit; the head at 02:06:24Z on 29 December, 591f56d (the proof for 952, #1490), changes
+    nothing under s41_proof/. All 880 lines of the folder's SHA256SUMS hold. The packet
+    packing/resources/web/de-winter-1489-s41-exact-2026-12-28/ retains 33 files (the prose,
+    the scripts, the ordinary checker and its tests, the GPT archive's prose, polynomial and
+    marks) and pins the other 849, 52.2 MB, by digest under OR-18 until a hosted data
+    release (think-rojb). Nothing of the source was built or run.
+
+    Against main at ac303ae4af, as facts. The upper half is already held: the case record's
+    reported upper lane is the Kingbird print 6.92669309446880 with its degree-42 minimal
+    polynomial, and the verified upper lane T-155's exact rational side, 1.748e-36 above
+    L*. A program written at triage (the packet's checks/poly41.py) finds the source's
+    polynomial, under s = 7 - z, identical to the record's minimal polynomial, with one root
+    in the stated interval and degree 42 (irreducible modulo 7); checks/classes41.py finds
+    37,526 classes of the 45 marks by enumeration and by Burnside's lemma. The lower half is
+    new: at 41 the verified lower lane is T-440's 6.80391455904, and the reported ones were
+    Yubin Kim's s(41) > 6.85 (T-468, #1373, 23 December, 45 marks with four omitted in
+    37,526 classes, V0/C1) and Ender Bailey's s(41) >= 6.90 (T-553, #1466, 26 December,
+    the same 45-mark structure, V0/C0). Reported in that order, each above the last, and
+    none claims the exact value, so T-580 registers it as an optimality entry, as T-551
+    and T-552 registered FFMeat's at 40 and 29, under owner decision A3, and the case's
+    reported lower lane moves to L*. The marks differ from Bailey's (his rows 0.866 apart
+    with marks 1.0 apart on a board of side 7; these on side 6.9267); Kim's repository has no
+    licence and its marks were not compared. The folder credits FFMeat's #1462 and #1463
+    for the approach and names neither Kim nor Bailey; Bailey's checker and cover script
+    are, by their headers, adapted from de Winter's earlier s31 and s30 programs, and
+    nothing read here shows this folder building on Bailey's. Whether the lineage names
+    Kim's and Bailey's 45-mark bounds is left open, as is the record's credit for the
+    packing at 41, which names Thomas Schadt alone (improved_by is empty) where the Kingbird
+    catalogue retained since 22 August 2026 and the issue add David Ellsworth's refinement
+    and optimization.
+
+    The price. The replay with the producer's code is about 1 CPU-hour by the source's
+    figures, held for a cap (think-rojb); the stage 4 review is think-sqlc. No second
+    program exists for the 37 exceptional classes, and the ordinary checker works in single
+    precision with a rounding allowance, so the review decides what a confirmation needs.
+    The draft acknowledgement is in think-pwx9.
 - number: 1490
   title: 's(952) = 31, so s(k² − 9) = k for every k ≥ 31: registration request'
   author: JoostdeWinter

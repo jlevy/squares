@@ -85368,3 +85368,31 @@ evidence:
       Astra and Claude Opus 5.6 disclosed) of s(952) = 31 by a cell-and-segment table of mass 2299914148327/2415919104
       and verify31.c, a modified copy of asa.jp's verify_exact.c whose changes the audits of 24 December
       2026 do not cover; un-audited and un-replayed locally under A3 (think-6y7b).
+  - id: E-de-winter-1489-s41-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 41
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s41 exact 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Reported in jlevy/squares#1489 (JoostdeWinter/square-packing@8acb4985, s41_proof/, MIT;
+      packet packing/resources/web/de-winter-1489-s41-exact-2026-12-28/, which retains the
+      prose, the scripts and the ordinary checker and pins the other 849 files by digest).
+      The lower half is a case analysis: a 45-mark cover checked in floating point, 37,489
+      ordinary classes closed in single precision with a stated rounding allowance by one
+      program in the package (a second, by another model, is stated and not included), and
+      37 exceptional classes closed by the GPT archive's programs alone, with exact
+      arithmetic in the last steps. Nothing of it is read, audited or replayed here: the
+      review is think-sqlc and the replay, about 1 CPU-hour by the source, think-rojb.
+      Checked at triage, by programs written here (the packet's checks/): the record's
+      minimal polynomial at 41 under s = 7 - z equals the source's coefficients.txt, with one
+      root in (0.073306, 0.073307) and degree 42; the marks give 37,526 classes.

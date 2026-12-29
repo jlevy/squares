@@ -89,11 +89,13 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # 2026-12-27 (Wave 6 PR 2, A3): T-552 (n = 29), T-551 (n = 40), and T-547 (n = 281, 316)
 # at V0/C0 close four counts in this lane only (+2 in 1..100 and 1..200, +4 in 1..324
 # and 1..1024).
+# 2026-12-29 (intake lane AN, A3): T-580 (n = 41) at V0/C0 closes one count in this lane
+# only (+1 in every corpus).
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (65, 35),
-    "n=1..200": (97, 103),
-    "n=1..324": (132, 192),
-    "n=1..1024": (216, 808),
+    "n=1..100": (66, 34),
+    "n=1..200": (98, 102),
+    "n=1..324": (133, 191),
+    "n=1..1024": (217, 807),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"
