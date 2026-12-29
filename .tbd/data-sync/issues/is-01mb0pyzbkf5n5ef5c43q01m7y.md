@@ -3,9 +3,9 @@ type: is
 id: is-01mb0pyzbkf5n5ef5c43q01m7y
 title: "Import de Winter: s(775) = 28 and s(832) = 29 by cell-and-segment weight tables and the #1496 checker (#1498)"
 kind: task
-status: in_progress
+status: closed
 priority: 1
-version: 10
+version: 11
 delegate: lane-as-1229
 labels:
   - intake
@@ -15,8 +15,12 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T10:53:59.027Z
-updated_at: 2026-12-29T17:02:27.316Z
+updated_at: 2026-12-29T19:12:53.511Z
 started_at: 2026-12-29T10:54:06.429Z
+closed_at: 2026-12-29T19:12:53.511Z
+close_reason: "Stage 7 done: PR 1502 merged (695291a0c0); deploy checked; #1498's final reply posted (issuecomment-8192362846) and the issue closed; the reply record, T-588 and T-589's News item and the release record landed on main with PR 1503 (e73b9c946a)."
+resolution: null
+duplicate_of: null
 ---
 Issue #1498 by JoostdeWinter, opened 2026-12-29T09:59:52Z: two exact values by cell-and-segment weight tables of side 1/24 (totals 774.966427 at side 28 and 831.925000 at side 29; 3,048,192 and 3,499,200 starting boxes, 0 unresolved), checked by a verify.c the author says is identical in its mathematical part to #1496's (from '#include <stdint.h>' to the line before '#ifndef NO_MAIN'). Files: JoostdeWinter/square-packing tree/main/s775_s832_proof. Builds on PR 1499 (T-586, T-587, #1496); stages 1-3 (triage, packet, registration as reported under owner decision A3) on a branch from PR 1499's head, opened as its own PR once PR 1499 merges. The audit of verify.c is shared with think-6uza.
 
