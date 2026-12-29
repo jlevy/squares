@@ -65463,3 +65463,91 @@ issues:
     be 9 and the read of the tables' attribution line, with an optional guided build
     besides. By the source's logs asa.jp's unmodified checker accepted only the last
     start column of each board.
+- number: 1501
+  title: 'A square of side up to √(k² + 6) holds at most k² unit squares, for k = 6 to 31'
+  author: JoostdeWinter
+  opened: '2026-12-29'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(n)² ≥ min{(k + 1)², n + 5} for every 6 ≤ k ≤ 31 and
+    k² < n < (k + 1)², with s(n)² > n + 5 wherever s(n) < k + 1, so P(√(k² + 6)) = k²;
+    Karakuş's unregistered Five units above the area bound gives k ≤ 20, and for
+    21 ≤ k ≤ 31 earlier reported bounds and 19 new area tables settle every count. The
+    tables, of total mass below n and decided by #1290's engine unchanged, raise 22 lower
+    bounds from s(442) > 21.149 to s(965) > 31.145, in folder five_units_dec29 of
+    JoostdeWinter/square-packing (pinned here at c94cd7679ba1e71d93152e3f64fc8ed097516d4b,
+    MIT). GPT-6.3 Astra is disclosed as doing the new work, and Claude Opus 5.6 as
+    repeating the check of all 19 tables and testing them with a separately written
+    program. All 22 exceed the record's lower bounds there (T-584's B(n), T-585 and
+    T-454 by the border step). Retained in de-winter-five-units-2026-12-29 and registered
+    at V0/C0 under owner decision A3 as T-591 (rows 21 to 31) and T-592; nothing here has
+    audited the engine or run the source's programs.
+  read_through: '2026-12-29T13:38:03Z'
+  results:
+  - key: five-units-rows-21-to-31
+    claim: >-
+      For 21 ≤ k ≤ 31 and k² < n < (k + 1)², s(n)² ≥ min{(k + 1)², n + 5}, and s(n)² >
+      n + 5 if s(n) < k + 1, so P(√(k² + 6)) = k²: by PROOF.md's case split, recorded
+      count by count in family.csv, over s(K² − 8) = K (#1399, #1405, #1416), #1461's
+      periodic covers with whole periods and the border rule, #1290, #1344 and #1494 at
+      twelve counts, and the 19 new tables.
+    source: body
+    register:
+    - T-591
+    evidence:
+    - E-de-winter-1501-five-units-report
+    validation:
+    - think-cq12
+  - key: lower-bounds-22-counts-442-to-965
+    claim: >-
+      22 strict lower bounds from s(442) > 21.149 to s(965) > 31.145: 19 area tables of
+      total mass below n, each giving every unit square on its board mass at least 1 by
+      #1290's engine over 84 angle roots per centre window, 6,132 roots in all, and one
+      border step from 578, 730 and 963 to 531, 677 and 902.
+    source: body
+    register:
+    - T-592
+    evidence:
+    - E-de-winter-1501-22-lower-report
+    validation:
+    - think-cq12
+  - key: five-units-rows-6-to-20
+    claim: >-
+      The same statement for 6 ≤ k ≤ 20, by Karakuş's Five units above the area bound,
+      Corollary 2, and earlier results.
+    source: body
+    not_registered: >-
+      Karakuş's result, which the issue cites and does not prove; his paper is
+      unregistered, and think-mbrl, the owner's, decides its import.
+    queued: false
+  - key: capacity-k-plus-one-tenth
+    claim: >-
+      P(k + 0.10) = k² for 1 ≤ k ≤ 31, from the table at 962 by 31 − k border steps.
+    source: body
+    not_registered: >-
+      A consequence of T-592 by G-007's border step; the record closed with T-592's tables
+      under G-006 and G-007 raises no count beyond T-592's 22, so it adds no bound.
+    queued: false
+  beads:
+  - think-r58e
+  - think-cq12
+  answer_bead: think-r58e
+  replies: []
+  close_when: The import reply names T-591 and T-592 at V0/C0 and the bead that owns their review and replay.
+  notes: >-
+    Entered and registered on 29 December 2026 from the issue body (think-r58e,
+    lane-au-1229, under think-sy2r and coord-1225); the issue had no comment and no label
+    when read. It links tree/main/five_units_dec29, a branch and no commit; the pin is this
+    lane's, c94cd76 (13:25:37Z, with a Co-Authored-By trailer), the only commit that
+    touches the folder, with the head at 07982ab by git ls-remote at 14:27Z changing only
+    s1590_proof/README.md. All 151 lines of the folder's SHA256SUMS hold. Programs written
+    at triage (the packet's checks/) rebuild all 19 totals exactly with two of #1290's grids
+    as controls, read the 19 logs (wall seconds; no CPU time is logged), find the 14 engine
+    files byte-identical to #1290's and #1461's, and compare with the record: all 22 bounds
+    raise it, at 17 counts the issue's earlier value is #1290's unregistered one (#1434),
+    T-584's formula alone leaves 301 of the 572 counts in rows 21 to 31, not 24, and the
+    record before #1501 leaves 24 without the strict form, the issue's 24 less 627, 678
+    and 731 (T-454) plus 1002, 1008 and 1013, where family.csv extends #1461's covers by 15
+    whole periods beyond T-550's scope.

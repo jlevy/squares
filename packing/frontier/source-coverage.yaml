@@ -19611,6 +19611,68 @@ sources:
   notes: 'T-588 (V0/C0, S5) and T-589 (V0/C0, S5): registered immediately under owner decision A3 pending
     the local audit of verify.c, shared with T-586 by the checker''s identity over the range the issue names,
     its replay and the independent checker of think-6uza.'
+- id: de-winter-1501-five-units-2026-12-29
+  title: Joost de Winter’s five-unit statement s(n)^2 >= min{(k + 1)^2, n + 5} for 6 <= k <= 31 (issue 1501)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c94cd7679ba1e71d93152e3f64fc8ed097516d4b/five_units_dec29
+  local: resources/web/de-winter-five-units-2026-12-29/
+  source_key: '[de Winter five units 2026-12-29]'
+  scope:
+    n_min: 442
+    n_max: 1023
+  reviewed: '2026-12-29'
+  source_date: '2026-12-29'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-five-units-2026-12-29/README.md
+  evidence:
+  - E-de-winter-1501-five-units-report
+  notes: 'T-591 (V0/C0, S3): rows 21 to 31 registered immediately under owner decision A3 pending the review
+    of the case split and the area engine and the replay of T-592''s tables (think-cq12); rows 6 to 20 rest
+    on Karakuş''s unregistered paper (think-mbrl).'
+- id: de-winter-1501-22-lower-2026-12-29
+  title: Joost de Winter’s 22 raised lower bounds from 442 to 965 by area tables (issue 1501)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/c94cd7679ba1e71d93152e3f64fc8ed097516d4b/five_units_dec29/area
+  local: resources/web/de-winter-five-units-2026-12-29/
+  source_key: '[de Winter 22 lower bounds 2026-12-29]'
+  scope:
+    n_values:
+    - 442
+    - 485
+    - 530
+    - 531
+    - 577
+    - 578
+    - 626
+    - 677
+    - 730
+    - 785
+    - 786
+    - 787
+    - 842
+    - 843
+    - 844
+    - 901
+    - 902
+    - 903
+    - 962
+    - 963
+    - 964
+    - 965
+  reviewed: '2026-12-29'
+  source_date: '2026-12-29'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-five-units-2026-12-29/README.md
+  evidence:
+  - E-de-winter-1501-22-lower-report
+  notes: 'T-592 (V0/C0, S3): registered immediately under owner decision A3 pending the audit of #1290''s area
+    engine, the replay of the 19 tables and an independent decision of them (think-cq12).'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15
