@@ -5,7 +5,7 @@ title: "Adopt #1488's 23 public Kaggle packings (T-581, T-582) into the n = 325.
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-ap-1229
 labels:
   - intake
@@ -16,7 +16,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:36:41.576Z
-updated_at: 2026-12-29T03:22:35.002Z
+updated_at: 2026-12-29T18:31:43.619Z
 started_at: 2026-12-29T02:36:49.333Z
 ---
 Adoption of the 23 public Kaggle packings that jlevy/squares#1488 points to, registered by lane-ap-1229 on 29 December 2026 as T-581 (17 counts, goodpjw2008's Union and Register dataset, version 324) and T-582 (6 counts, Emanuele Miranda's Verified Packings, version 4), both V3/C3, into the published n = 325 to 1024 partition, with the regularization that a new witness owes (packing/campaign/result-import.md, Adopt a House, Then Regularize It). Import bead: think-pu2m. Not run in the pass of 29 December 2026: the brief prices it and leaves it.
@@ -32,3 +32,12 @@ Adoption of the 23 public Kaggle packings that jlevy/squares#1488 points to, reg
 - Machine note: the runs are single-process and can share the machine with a gate; the bump needs network to GCS and the owner's credentials.
 
 2026-12-29 (coord-1225, integration): renumbered T-600 and T-601 to T-581 and T-582 so the register stays contiguous.
+
+## Notes
+
+2026-12-29 (coord-1225, from lane AZ, lane-az-1229, not yet on main):
+
+2026-12-29 lane-az-1229 (think-eihn): if the owner registers #1488's 818 packing at
+version 330 (think-pu2m), 818 joins this batch. That is one count more, 5 to 25
+CPU-minutes of regularization by the runbook's basis, under the same think-31o1 bump.
+Nothing changes until then.
