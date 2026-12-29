@@ -8211,7 +8211,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-27'
+  lastmod: '2026-12-29'
   status: live
 - path: cases/400.html
   canonical: cases/400.html
@@ -8299,7 +8299,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-27'
+  lastmod: '2026-12-29'
   status: live
 - path: cases/410.html
   canonical: cases/410.html
@@ -42157,6 +42157,123 @@ urls:
     - E-de-winter-1490-s952-report
     artifacts:
     - packing/resources/web/de-winter-s952-exact-2026-12-28/README.md
+- path: result/t-580.html
+  canonical: result/t-580.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 41
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter s41 exact 2026-12-28]'
+      published: '2026-12-28'
+    builds_on: null
+    evidence:
+    - E-de-winter-1489-s41-report
+    artifacts:
+    - packing/resources/web/de-winter-1489-s41-exact-2026-12-28/README.md
+- path: result/t-581.html
+  canonical: result/t-581.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 362
+      - 366
+      - 530
+      - 539
+      - 542
+      - 577
+      - 578
+      - 627
+      - 786
+      - 795
+      - 816
+      - 842
+      - 852
+      - 859
+      - 901
+      - 919
+      - 970
+    established: null
+    attribution:
+      source_keys:
+      - '[goodpjw2008 Union Register v324 2026-12-28]'
+      published: '2026-12-28'
+    builds_on: null
+    evidence:
+    - E-kaggle-1488-goodpjw2008-v324-upper-report
+    - E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+    artifacts:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+- path: result/t-582.html
+  canonical: result/t-582.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 588
+      - 696
+      - 794
+      - 962
+      - 987
+      - 990
+    established: null
+    attribution:
+      source_keys:
+      - '[Miranda Kaggle verified packings v4 2026-12-28]'
+      published: '2026-12-28'
+    builds_on: null
+    evidence:
+    - E-kaggle-1488-miranda-v4-upper-report
+    - E-kaggle-1488-miranda-v4-exact-feasibility
+    artifacts:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+- path: result/t-583.html
+  canonical: result/t-583.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: uniqueness
+    scope:
+      n_values:
+      - 40
+    established: null
+    attribution:
+      source_keys:
+      - '[FFMeat s40 uniqueness Lean 2026-12-28]'
+      published: '2026-12-28'
+    builds_on: null
+    evidence:
+    - E-ffmeat-1462-s40-uniqueness-lean-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
 - path: results.html
   canonical: results.html
   kind: page
