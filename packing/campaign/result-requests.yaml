@@ -483,7 +483,7 @@ issues:
   summary: The owner’s global n17 research tracker requests a composed proof and explainer. 
     Exact endpoint feasibility and local ingredients are established separately; complete global
     exclusion and capture remain unresolved.
-  read_through: '2026-10-09T04:50:29Z'
+  read_through: '2026-12-29T10:58:37Z'
   results:
   - key: global-program
     claim: Establish global optimality of the Bidwell/Hämäläinen endpoint family for17 
@@ -707,7 +707,16 @@ issues:
     item and claims no global optimality. On 10 October Evan Daniel asked on #375 (https://github.com/jlevy/squares/issues/375#issuecomment-6101883016)
     that the n = 17 object be the exact form of #419 at evand/square-packing 8c47162, an upper bound
     only, and that its bookkeeping sit on #419 and here; it is held on #375 with the n = 17 intake
-    under think-x4v4.'
+    under think-x4v4.
+
+    Joost de Winter''s comment of 29 December 2026 (10:58:37Z, issuecomment-8183209540), read that
+    day (think-eihn, lane-az-1229, under think-sy2r); read_through moves to it. It asks the owner
+    whether the n = 17 intake hold on #358, #367, #375, #400, #405, #413, #494, #495 and #523 can be
+    lifted, or some of them closed, now that T-417 (V3/C3, 15 December) settles s(17) and
+    Overbeck''s Lean proof is T-537 (V3/C3, #1464). Checked here: those nine entries are the ones
+    this hold blocks; T-417 and T-537 read V3/C3; T-153 still reads V0/C1; and T-537 was reviewed
+    under a narrow exception that left the hold in place (think-v5er). Lifting it is the owner''s,
+    on think-x4v4; nothing here changes.'
 - number: 413
   title: 'n17: work status of 38 sub-pattern exclusions, to avoid duplicate work'
   author: wand125
@@ -53016,7 +53025,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-28T02:59:29Z'
+  read_through: '2026-12-29T14:39:41Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -53060,6 +53069,23 @@ issues:
     - T-465
     evidence:
     - E-n028-ffmeat-1357-lean-full-replay
+  - key: kernel-proof-v1-2-2026-12-29
+    claim: 'Version 1.2 (tag v1.2) proves the same minimum criterion as v1.1, equality included,
+      replacing all 27 native evaluations with certificates checked by the Lean kernel, and `#print
+      axioms Sq28.squares_in_squares_28` reports exactly [propext, Classical.choice, Quot.sound].
+      The submitting project reports a clean build from the release''s 27 input files of all 9,786
+      proof modules and two downstream checks, each passing a named `leanchecker -v` replay, with
+      the original statement accepted and the strict-inequality version rejected. Uniqueness of the
+      packing and quantitative stability still use v1.1.'
+    source: https://github.com/jlevy/squares/issues/1357#issuecomment-8189079377
+    not_registered: 'Not replayed here. Read from tag v1.2 (a7455e43) without building: its
+      kernel/README.md and VERIFICATION.md put the build at 117.70 CPU-hours with six workers (20 h
+      51 min), a 30.9 GiB process and 10,443,929,558 bytes of inputs, and claim no independent
+      replay. If it replays, T-465''s minimum would no longer rest on compiled evaluations, which
+      its next_rung names as what C3 needs; the uniqueness and stability half would not change. The
+      replay, and whether T-465 moves or splits, are the owner''s (think-94pq).'
+    queued: true
+    bead: think-94pq
   beads:
   - think-94pq
   - think-9s5t
@@ -53448,7 +53474,16 @@ issues:
 
     2026-12-27 (Wave 6 PR 1, think-752p, owner decision A3): promoted T-465 from V0/C1 to V3/C2 after
     recording PR #1409’s complete 27/27 decide +native replay (E-n028-ffmeat-1357-lean-full-replay), disclosing
-    Lean 4.36.0 compiler trust in composition.'
+    Lean 4.36.0 compiler trust in composition.
+
+    FFMeat''s comment of 29 December 2026 (14:39:41Z, issuecomment-8189079377), read that day
+    (think-eihn, lane-az-1229, under think-sy2r); read_through moves to it, mapped as
+    kernel-proof-v1-2-2026-12-29 and queued on think-94pq. Checked here from a blobless clone,
+    building and running nothing: tag v1.2 is a7455e430393cc564d8d11afdd629f1585c0f0f7 (12:39:35Z),
+    one commit after v1.1, which adds kernel/ (21 files, its 27 input parts being release assets not
+    fetched here) and changes README.md and SHA256SUMS alone; the theorem''s statement text in
+    kernel/CoreGoal159.lean is v1.1''s. T-465 carries a dated note that v1.2 reports no native
+    evaluation, unreplayed. Nothing is retained, as for v1.1, and no rung moves.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -59356,7 +59391,7 @@ issues:
     a note on its implication for s(7), or where else. Main holds s(5) and the local rigidity of Göbel''s
     packing at fixed side, and says global uniqueness is not established. Triage is pending: both PDFs
     were refused, and nothing is retained, checked or registered.'
-  read_through: '2026-12-28T03:00:34Z'
+  read_through: '2026-12-29T15:25:44Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: 'Up to the symmetries of the container, the only optimal packing of five unit squares is Göbel''s:
@@ -59393,6 +59428,25 @@ issues:
       not raise the record''s lower bound on s(7). It is recorded here, out of scope, with that implication;
       nothing is queued and nothing was checked.'
     queued: false
+  - key: n5-lean-formalization-2026-12-29
+    claim: 'A Lean 4 formalization of the main claims of Karimi''s preprint, submitted to support
+      registration at V3/C3: github.com/crnlicp/squares, where the translation was run, and the fork
+      github.com/mohsensbu-jpg/squares, which Karimi maintains. As the comment states its
+      provenance: the proof, the central-disk theorem, the quadrant-pigeonhole lower bound and the
+      uniqueness classification are Karimi''s own work; "The Lean 4 translation was generated by
+      Claude Opus, prompted by my friend Alireza Mehrsina (`crnlicp`) at my request", and he claims
+      no co-authorship of the mathematics.'
+    source: https://github.com/jlevy/squares/issues/1440#issuecomment-8190411202
+    not_registered: 'Not built here. Read at 9b7bd4e9, both repositories'' head, from a blobless
+      clone: nine Lean files under lean/ for Lean 4.37.1 and Mathlib v4.37.1, none containing sorry,
+      admit, a declared axiom or native_decide, and an AxiomCheck.lean that requires the three
+      standard axioms for ten theorems. Its top-level statements are s(5) = 2 + 1/√2
+      (five_squares_optimal, isLeast_side_five), uniqueness up to relabelling at that side
+      (five_squares_unique) and the central-disk theorem for every r > 0 (central_disk), by the
+      route of the one-page proof Joost de Winter attached, its Plan.md says, not the preprint''s.
+      Whether it is built, and what it does for T-539, are the owner''s (think-52j2).'
+    queued: true
+    bead: think-52j2
   beads:
   - think-52j2
   answer_bead: think-52j2
@@ -59664,7 +59718,16 @@ issues:
 
     2026-12-27 (Wave 6 PR 1, think-752p): fetched both attached PDFs locally and audited Karimi’s 12-page
     preprint and the 1-page companion proof Squares-1440.2.pdf line by line; registered global uniqueness
-    at n = 5 as T-539 (V3/C2, S3).'
+    at n = 5 as T-539 (V3/C2, S3).
+
+    Karimi''s comment of 29 December 2026 (15:25:44Z, issuecomment-8190411202), read that day
+    (think-eihn, lane-az-1229, under think-sy2r); read_through moves to it, mapped as
+    n5-lean-formalization-2026-12-29 and queued on think-52j2. It submits a Lean 4 formalization
+    with the provenance and disclosure that result quotes, and offers build output, axiom checks or
+    a lemma-to-theorem mapping if needed. Checked here: by git ls-remote at 17:46Z, crnlicp/squares
+    and mohsensbu-jpg/squares both stand at 9b7bd4e93fde8b83794a3906445954b7fcb403ca (14:41:33Z, the
+    last of five commits from 14:25:13Z), read without building. T-539 (V3/C2) names such a
+    formalization as what C3 needs; nothing is registered or retained, and no rung moves.'
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -64655,7 +64718,7 @@ issues:
     version 4, both CC BY 4.0. It also points to a shorter packing of 818 (side 28.993788) in Donutlol720/squaresinsquares,
     left out of the archive because no licence file was found there. It says packing-witness verify passed
     on all 23 files at ac303ae4 and that Claude Opus 5.6 made the comparison and the certificates.'
-  read_through: '2026-12-29T08:40:46Z'
+  read_through: '2026-12-29T13:26:49Z'
   results:
   - key: kaggle-17-goodpjw2008-v324
     claim: 'Public packings in goodpjw2008''s Kaggle dataset Squares in Squares Union and Register Packings,
@@ -64685,7 +64748,26 @@ issues:
     not_registered: 'Not fetched or read in the pass of 29 December 2026: the issue gives no revision, and
       whether to import a public packing whose repository has no licence file, as T-335 did at 109 on the
       owner''s word, is the owner''s. The standing witness at 818 is GeiserX''s, side 28.995452477293878,
-      and no other report states an upper bound there.'
+      and no other report stated an upper bound there before the author''s comment of 29 December
+      2026, which asks that the version 330 packing (goodpjw2008-v330-n818) be used in this one''s
+      place; whether this pointer is then dropped is the owner''s too.'
+    queued: true
+    bead: think-pu2m
+  - key: goodpjw2008-v330-n818
+    claim: 'For 818, goodpjw2008''s Kaggle dataset Squares in Squares Union and Register Packings,
+      version 330 (CC BY 4.0), submission.csv lines 334155 to 334972, gives s(818) <=
+      28.993775260254, rounded up, shorter than the Donutlol720 packing, which the author asks this
+      one to replace. He requests no credit, says the credits are in per_n.csv, and states: "GPT-6.3
+      Astra made an exact rational version, and Claude Opus 5.6 checked it with separate code."'
+    source: https://github.com/jlevy/squares/issues/1488#issuecomment-8187036718
+    not_registered: 'Checked here, not registered. Version 330 was fetched from the Kaggle API on 29
+      December 2026: submission.csv, 26,328,650 bytes, SHA-256
+      83c21673e5b36249e60c2ec0cd2e335c9d96963c3b05248ba23c4aeb2b782526, whose lines 334155 to 334972
+      are exactly its 818 rows. Read by the kaggle-csv adapter and decided on both maintained exact
+      routes as T-581''s counts were, it is accepted on both with a 12-place ceiling of
+      28.993775260254, the comment''s, and the duplicate-square and outside-container controls are
+      refused on both. T-581 was registered under the owner''s decision A2 (think-752p); whether A2
+      covers this packing, and its credit, are the owner''s (think-pu2m).'
     queued: true
     bead: think-pu2m
   beads:
@@ -64782,7 +64864,17 @@ issues:
     pointer as not fetched, and names think-pu2m, think-m4ot and think-31o1. As posted it did not name
     the two evidence entries the draft names, so coord-1225 edited the comment at 09:05:36Z, before any
     answer, adding one sentence to its checks paragraph that names E-kaggle-1488-goodpjw2008-v324-exact-feasibility
-    and E-kaggle-1488-miranda-v4-exact-feasibility, both confirmed; nothing else in it changed.'
+    and E-kaggle-1488-miranda-v4-exact-feasibility, both confirmed; nothing else in it changed.
+
+    Joost de Winter''s comment of 29 December 2026 (13:26:49Z, issuecomment-8187036718), read that
+    day (think-eihn, lane-az-1229, under think-sy2r); read_through moves to it, mapped as
+    goodpjw2008-v330-n818 and queued on think-pu2m. It points, for 818, to goodpjw2008''s dataset at
+    version 330 in place of the Donutlol720 file, and asks no credit. Checked here as that result
+    says, with the receipts and the driver added to
+    packing/resources/web/kaggle-1488-review-2026-12-29/ (programs/check_818.py,
+    out/n818-v330.jsonl); nothing of the source is retained. Its side is below GeiserX''s standing
+    witness at 818 and below the Donutlol720 pointer. Registration, the credit (per_n.csv at version
+    330 names a chain from Areeb Ali to jazivxt) and adoption (think-m4ot) are the owner''s.'
 - number: 1489
   title: Exact value s(41) = 6.926693094468802…
   author: JoostdeWinter
