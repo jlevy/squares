@@ -6567,7 +6567,11 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: 573-result page (`T-556..T-573`) from 2,024,975 to 1,897,831 bytes (P90 row 4,723
 #: bytes); the measured ceiling tightens to 1,950,000 bytes (matching
 #: `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 583 results.
-PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_950_000}
+#: On 29 December 2026 (#1496, think-tqpp), T-586 and T-587 take the 587-result page to
+#: 1,955,316 bytes (P90 row 4,761 bytes), past 1,950,000; the measured ceiling moves to
+#: 2,000,000 bytes, `HARD_HTML_LIMIT` (matching `site_urls.PAGE_BUDGET_EXCEPTIONS`),
+#: leaving room through 596 results. The table's lightening is think-onf6.
+PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
 #: entry of the seven days: 160 on 14 October and 40 more, then, at 1,250,000 bytes, 217
@@ -6590,8 +6594,12 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_950_00
 #: (`think-v1qe`), at 1,700,000 bytes, 391 results (1,325,724 bytes) and 82 more (4,503
 #: bytes each, in the 374,276 bytes left, 5,030 to spare), timing not re-measured; on 24
 #: December 2026 (`think-pz9e`), at 1,950,000 bytes, 529 results (1,875,017 bytes) and 11
-#: more through 540.
-RESULTS_ROOM_THROUGH = 583
+#: more through 540; on 29 December 2026 (#1496, think-tqpp), at 2,000,000 bytes
+#: (`HARD_HTML_LIMIT`), 587 results (1,955,316 bytes) and 9 more through 596 (4,761 +
+#: 0 bytes each, the seven days' arrivals costing the page nothing since they moved to
+#: their own page, in the 44,684 bytes left, 1,835 to spare), timing not re-measured; no
+#: later intake can move it again, and the table's lightening is think-onf6.
+RESULTS_ROOM_THROUGH = 596
 
 
 def test_no_page_carries_a_result_overview(

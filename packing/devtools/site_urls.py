@@ -762,8 +762,18 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "results.html": (
-        1_950_000,
+        2_000_000,
         (
+            "On 29 December 2026 (#1496, think-tqpp) T-586 and T-587 take the "
+            "587-result page to 1,955,316 source bytes, past the 1,950,000 ceiling, at a "
+            "90th-percentile row of 4,761 bytes; their two rows, 2,878 and 2,885 bytes, "
+            "are the whole difference from main's 1,949,553 bytes at 585 results, so "
+            "nothing else on the page grows with a result. The ceiling moves to "
+            "2,000,000 (HARD_HTML_LIMIT), the step that think-k8vt sets for intake, as a "
+            "measured choice leaving 44,684 bytes of headroom (9 rows at 4,761 bytes "
+            "with 1,835 bytes to spare, room through 596 results); timing was not "
+            "re-measured. No later intake can move it again, and the table's lightening "
+            "is think-onf6. "
             "On 28 December 2026 (Wave 6 PR 3, think-752p), moving the 17 static V/C/S "
             "rubric tooltip strings out of every result row's repeated `title` "
             "attributes into one table-level `data-site-rung-meanings` map read by "
