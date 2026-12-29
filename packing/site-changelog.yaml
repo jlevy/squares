@@ -4700,6 +4700,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1484
+  title: "Fix think-0coc: the transcriber test's 0.2 s timeout bounds only the hang case; PR 1483's coverage"
+  merged_at: '2026-12-28T06:54:51Z'
+  base_ref: main
+  merge_commit: ac303ae4aff3e0636fd167351096d3ccdecbae0a
 - number: 1483
   title: "Stage 7 for PR 1481: the #1467 follow-up reply and PR 1481's changelog coverage"
   merged_at: '2026-12-28T05:55:16Z'
@@ -5728,6 +5733,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1484
   - 1483
   - 1481
   - 1478
@@ -6058,6 +6064,9 @@ coverage:
   - pull_request: 1483
     reason: 'S1: Records the follow-up reply on #1467 after PR 1481’s deploy and corrects the issue’s
       summary to name T-536, and records PR 1481’s coverage; no page a reader sees changes.'
+  - pull_request: 1484
+    reason: 'S1: Fixes a timing-sensitive test of the catalogue transcriber and records PR 1483’s
+      coverage; no page a reader sees changes.'
 frozen_entries:
 - id: october-fourteen-reviewed-packing-adoptions
   date: '2026-10-15'
