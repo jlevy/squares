@@ -40397,6 +40397,90 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[goodpjw2008 Union Register v324 2026-12-28]'
+    field: /authors/0
+  expected_text: goodpjw2008
+  start: 0
+  end: 11
+  label: goodpjw2008
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[goodpjw2008 Union Register v324 2026-12-28]'
+    field: /credit
+  expected_text: goodpjw2008
+  start: 0
+  end: 11
+  label: goodpjw2008
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Miranda Kaggle verified packings v4 2026-12-28]'
+    field: /authors/0
+  expected_text: Miranda
+  start: 0
+  end: 7
+  label: Miranda
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Miranda Kaggle verified packings v4 2026-12-28]'
+    field: /credit
+  expected_text: Emanuele Miranda
+  start: 0
+  end: 16
+  label: Emanuele Miranda
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s40 uniqueness Lean 2026-12-28]'
+    field: /authors/0
+  expected_text: FFMeat
+  start: 0
+  end: 6
+  label: FFMeat
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s40 uniqueness Lean 2026-12-28]'
+    field: /credit
+  expected_text: FFMeat after Gobel
+  start: 0
+  end: 6
+  label: FFMeat
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[FFMeat s40 uniqueness Lean 2026-12-28]'
+    field: /credit
+  expected_text: FFMeat after Gobel
+  start: 13
+  end: 18
+  label: Gobel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

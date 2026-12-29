@@ -62635,8 +62635,9 @@ issues:
     compiler; it reports two complete runs of the 2,641 search modules, the second of 217 processor hours,
     claims neither uniqueness nor an outside review, asks to keep Göbel''s credit, and says AI systems
     produced the argument, code, checks and text under FFMeat''s direction. Triage is pending: nothing
-    is retained, built or registered.'
-  read_through: '2026-12-28T03:01:14Z'
+    is retained, built or registered. A comment of 28 December 2026 adds version 1.1 (tag v1.1, a0a9abc0),
+    which also claims that the packing is the only one.'
+  read_through: '2026-12-28T22:51:28Z'
   results:
   - key: n40-exact-value
     claim: 's(40) = 4 + 2√2 = 6.8284271247...: Frits Göbel''s 1979 packing of 40 unit squares is optimal,
@@ -62648,6 +62649,19 @@ issues:
     - T-551
     evidence:
     - E-ffmeat-1462-s40-lean-report
+    validation:
+    - think-ccbc
+  - key: n40-uniqueness-v1-1
+    claim: 'Göbel''s packing is the only packing of 40 unit squares at side 4 + 2√2: any 40 unit squares
+      with disjoint interiors in a square of that side are its 40 squares, up to numbering, stated with
+      the least side as the Lean 4 theorem CheckForty.minimum_and_uniqueness of version 1.1 (tag v1.1,
+      a0a9abc0, uniqueness/), on the version 1.0 search with no new computation and the same 2,649 axioms;
+      the comment says this implies that the packing is rigid.'
+    source: https://github.com/jlevy/squares/issues/1462#issuecomment-8166903098
+    register:
+    - T-583
+    evidence:
+    - E-ffmeat-1462-s40-uniqueness-lean-report
     validation:
     - think-ccbc
   beads:
@@ -62758,7 +62772,36 @@ issues:
 
 
     2026-12-27 (Wave 6 PR 2, think-752p, owner decision A3): registered reported Lean 4 proof of s(40)
-    = 4 + 2*sqrt(2) as T-551 (V0/C0, S5) pending local replay.'
+    = 4 + 2*sqrt(2) as T-551 (V0/C0, S5) pending local replay.
+
+    FFMeat''s comment of 22:51:28Z on 28 December 2026 (issuecomment-8166903098), read on 29 December by
+    lane-ap-1229 (think-ccbc, under think-sy2r), adds version 1.1, which also proves that the packing is
+    the only one, withdrawing the body''s sentence that uniqueness is not claimed; read_through moves to
+    it. The repository''s head is a0a9abc0cca1f5ccff784ab66a209b49f76a90b5 (21:41:07Z, "Repair formulas
+    that GitHub did not show"), with the annotated tag v1.1 (object 4f6aec143a9c) on it, one commit after
+    e3ffec00a9cf (21:38:44Z, "Version 1.1"); v1.0 still names bdbb407. The two commits add uniqueness/ (19
+    files, 92,356 bytes: README.md, check.py, check-mac.log and 16 Lean files) and figures/uniqueness.svg
+    and edit CITATION.cff, PROOF.md, README.md and THIRD_PARTY.md; lean/, results/, check.py, kernel.py,
+    generate.py and LICENSE have the same Git object ids as at v1.0, so T-551''s proof is unchanged. Read
+    from a bare clone, running nothing of the source: uniqueness/lean/Consumer40.lean states, over Mathlib
+    alone, that 4 + 2√2 is the least side that fits 40 unit squares (IsLeast) and that any two packings
+    at that side are equal tile by tile up to a permutation of Fin 40, by Gobel.Equality.least_from_supply
+    and Packing40.unique; a word search of the 16 files finds no sorry, admit, axiom declaration, native_decide,
+    implemented_by, extern, unsafe or opaque. Its check-mac.log reports Lean 4.36.0 accepting the 16 files
+    with exactly the 2,649 axioms of results/axioms.txt, then leanchecker and nanoda (36,745 declarations)
+    accepting and refusing the planted controls, on a sample work folder that took 2,637 of the 2,812 modules
+    from the record. No outside review is claimed, and AI systems produced the argument, code, checks
+    and text under FFMeat''s direction.
+
+    Registered under owner decision A3 (think-752p) as T-583, kind uniqueness, V0/C0, S3, credit FFMeat
+    after Gobel as for T-551; the case page for 40 is unchanged, its rigidity lane verified and undetermined
+    (T-013) until this is confirmed. Pricing: the uniqueness layer alone checks in minutes on the source''s
+    figures (check.py sample 4, then uniqueness/check.py, 46 s, and its kernels pass, about 9 minutes), with
+    the version 1.0 search taken as compiled; unconditionally it rests on T-551''s 2,641 search modules,
+    217 to 255 processor hours, the owner''s budget on think-ccbc. No Lean project was built. Open for the
+    owner in think-ccbc: the rung and kind as registered, a statement audit, the replay budget and retention.
+    A follow-up reply is owed on the closed issue; it is drafted on think-ccbc and follows the merge of the
+    pull request that carries this change (stage 7).'
 - number: 1463
   title: 's(29) = 5.93383346267692…, Lean 4 proof that the known packing is optimal: registration request'
   author: FFMeat
@@ -64327,6 +64370,104 @@ issues:
     controls; each Lean side equals its file's side; each beats_verified_upper bound equals the
     record's verified exact form; and no printed 14-place verified value would change. In this
     pass #1489 claims s(41) = L* below #1487's 41 side, and #1487 came first.
+- number: 1488
+  title: 'Pointer: shorter public Kaggle packings at 23 counts'
+  author: JoostdeWinter
+  opened: '2026-12-28'
+  state: open
+  kind: result-report
+  triage: done
+  summary: 'Joost de Winter attaches an archive, Squares-23.zip, of exact rational Witness/v2 files for
+    23 public Kaggle packings by other people at counts from 362 to 990, each at least 0.0003 below the
+    SquareMath value of 28 December 2026 and below the side of any earlier issue at its count, and asks
+    no credit: all packing credit belongs to the authors, whom the archive''s credits.csv lists. The issue''s
+    table gives each count''s 12-place side, the SquareMath value, the earlier issue, the best Kaggle score
+    and the latest contributors. 17 counts come from goodpjw2008''s dataset Squares in Squares Union and
+    Register Packings, version 324, and six from Emanuele Miranda''s Squares in Squares: Verified Packings,
+    version 4, both CC BY 4.0. It also points to a shorter packing of 818 (side 28.993788) in Donutlol720/squaresinsquares,
+    left out of the archive because no licence file was found there. It says packing-witness verify passed
+    on all 23 files at ac303ae4 and that Claude Opus 5.6 made the comparison and the certificates.'
+  read_through: '2026-12-28T20:04:40Z'
+  results:
+  - key: kaggle-17-goodpjw2008-v324
+    claim: 'Public packings in goodpjw2008''s Kaggle dataset Squares in Squares Union and Register Packings,
+      version 324, give s(n) <= the stated 12-place side at 362, 366, 530, 539, 542, 577, 578, 627, 786,
+      795, 816, 842, 852, 859, 901, 919 and 970, from s(362) <= 19.533036155629 to s(970) <= 31.633769104357.'
+    source: body
+    register:
+    - T-581
+    evidence:
+    - E-kaggle-1488-goodpjw2008-v324-upper-report
+    - E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+  - key: kaggle-6-miranda-v4
+    claim: 'Public packings in Emanuele Miranda''s Kaggle dataset Squares in Squares: Verified Packings,
+      version 4, give s(n) <= the stated 12-place side at 588, 696, 794, 962, 987 and 990, from s(588) <=
+      24.750232924958 to s(990) <= 31.888759544718.'
+    source: body
+    register:
+    - T-582
+    evidence:
+    - E-kaggle-1488-miranda-v4-upper-report
+    - E-kaggle-1488-miranda-v4-exact-feasibility
+  - key: donutlol720-n818
+    claim: A packing of 818 unit squares with side 28.993788 is public in Donutlol720/squaresinsquares (submission.csv
+      on main), shorter than the record's; the issue leaves it out of its archive because no licence file
+      was found there.
+    source: body
+    not_registered: 'Not fetched or read in the pass of 29 December 2026: the issue gives no revision, and
+      whether to import a public packing whose repository has no licence file, as T-335 did at 109 on the
+      owner''s word, is the owner''s. The standing witness at 818 is GeiserX''s, side 28.995452477293878,
+      and no other report states an upper bound there.'
+    queued: true
+    bead: think-pu2m
+  beads:
+  - think-pu2m
+  - think-m4ot
+  answer_bead: think-pu2m
+  replies: []
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: 'Entered at triage on 29 December 2026 from the issue body (think-pu2m, lane-ap-1229, under think-sy2r);
+    the issue had no comment when read. The account JoostdeWinter is Joost de Winter, as on his earlier
+    pointers. This lane adds no label; the intake label is the coordinator''s.
+
+    The archive, https://github.com/user-attachments/files/36942360/Squares-23.zip, answered HTTP 403 through
+    the session''s network (a 249-byte refusal from the session''s proxy, as #1362''s and #1432''s attachments
+    did), so its certificates, credits.csv and verify.py were not read and no digest of it is measured.
+    The lane went to the primary source instead, the two datasets at the versions the issue names, fetched
+    from the Kaggle API on 29 December 2026: goodpjw2008''s version 324 (created 19:37:01Z on 28 December,
+    CC BY 4.0; per_n.csv 376,389 bytes, SHA-256 a2f84f48f3ea9b3abcbe8097bc1449dcfe4a65fc9b15382a7fa0cf957c4f4701,
+    and submission.csv 26,330,813 bytes, SHA-256 f01699f1b71962e81e65654bffd00739bd8802aa9029ece72204a956a4d65c69)
+    and Miranda''s version 4 (created 18:17:29Z on 28 December, CC BY 4.0; the zip 574,250 bytes, SHA-256
+    16292dfb6e94abe1bbd02f3558b207c71c6415927d3dd47e0d8a18dc9133f2e6, holding packings.csv, SHA-256 56044decc8e8a26d8a384b17a7ef3d9e545167368abd861d66c7322f0ac6640b,
+    records.csv and sis_verify.py, which was read and not run). Both datasets have later versions (326
+    and 6 when read); the versions the issue names are pinned. Nothing of either is retained (OR-18): packing/resources/web/kaggle-1488-review-2026-12-29/
+    holds the receipts and the digests.
+
+    Each count''s rows were read through devtools.upper_bound_reports.kaggle_csv, as T-335 was, and the
+    rational fact decided on both maintained exact routes (sqpack.witness.exact_verify with GMP and devtools.check_rational_witness_independent):
+    all 23 accepted, with no failure, and each 12-place ceiling of the exact side equal to the one the
+    issue prints; the duplicate-square and outside-container controls at 362 and 366 and the duplicate-square
+    controls at 530 and 588 are refused on both. Registered under owner decision A2 (think-752p) as T-581
+    (17 counts) and T-582 (six), V3/C3, S2.
+
+    Report order, compared in prose. Every count is below the standing witness of corpus/n-325-1024/witnesses/v1
+    (manifest SHA-256 f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5) and below the register''s
+    V3 bounds where they are lower than it: T-565 at 542 (23.775215989681) and T-566 at 794, 919 and 970
+    (28.671404250907, 30.782312773527, 31.633924391608). The earlier open pointers at these counts, #1279
+    (530, 539, 542, 577, 627, 696, 786, 794, 816, 842, 859, 901, 919, 962, 990), #1362 (795, 970, 987), #1422
+    (539, 696, 786, 859, 962), #1432 (816, 852) and #1473 (794, 919, 962), state larger sides at every
+    shared count, by their bodies and by per_n.csv at versions 245, 265, 268, 275 and 324; none is registered.
+    No later issue states an upper bound at any of the 23 counts. So the ledger takes all 23.
+
+    Open for the owner in think-pu2m, not decided: the credit at each of the 17 goodpjw2008 counts, which
+    per_n.csv gives as a chain from the layout''s first author to its latest improvements (among them penguin069,
+    lucifer19, JoeGun, akibshaikh07, jazivxt, seddiktrk and goodpjw2008''s own hopper and contact polish),
+    and the wording of names where it gives one beside a handle; Miranda''s lineage from public layouts
+    his notebooks credit; what CC BY 4.0 lets the record retain, and whether the pinned rows or derived facts
+    should be retained; the order of this batch against the queued pointers #1279, #1358, #1362, #1422, #1432
+    and #1473; and the 818 pointer. The adoption into the partition, with its regularization, is priced
+    on think-m4ot and waits on the partition bump of think-31o1. The acknowledgement is drafted on think-pu2m
+    and follows the merge of the pull request that carries this entry (stage 7).'
 - number: 1489
   title: Exact value s(41) = 6.926693094468802…
   author: JoostdeWinter

@@ -85396,3 +85396,183 @@ evidence:
       Checked at triage, by programs written here (the packet's checks/): the record's
       minimal polynomial at 41 under s = 7 - z equals the source's coefficients.txt, with one
       root in (0.073306, 0.073307) and degree 42; the marks give 37,526 classes.
+  - id: E-kaggle-1488-goodpjw2008-v324-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 362
+      - 366
+      - 530
+      - 539
+      - 542
+      - 577
+      - 578
+      - 627
+      - 786
+      - 795
+      - 816
+      - 842
+      - 852
+      - 859
+      - 901
+      - 919
+      - 970
+    assurance: reported
+    reported_method: numerical-f64
+    performed_by: source-author
+    relationship_to_generator: not-applicable
+    origin: external
+    novelty: previously-published
+    source_key: '[goodpjw2008 Union Register v324 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: goodpjw2008's Kaggle dataset Squares in Squares Union and Register Packings, version 324
+      (submission.csv, CC BY 4.0), publishes binary64 centres and radian angles, checked there with the competition's
+      float metric; pointed to in jlevy/squares#1488, whose exact certificates were not read here. The exact
+      decision is E-kaggle-1488-goodpjw2008-v324-exact-feasibility.
+  - id: E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 362
+      - 366
+      - 530
+      - 539
+      - 542
+      - 577
+      - 578
+      - 627
+      - 786
+      - 795
+      - 816
+      - 842
+      - 852
+      - 859
+      - 901
+      - 919
+      - 970
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: shared-components
+    shared_components:
+    - The kaggle-csv reader in devtools.upper_bound_reports, which writes the rational fact both routes decide.
+    - The rational half-angle and basis representation in devtools.evand_exact_certificates.
+    - CPython fractions.Fraction arithmetic.
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[goodpjw2008 Union Register v324 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+    replay: 'The packet''s out/summary.json and out/runs/ record, for each of the 17 counts, the
+      rows read from the pinned file by digest, the 12-place ceiling of the exact side (equal to the one
+      #1488 prints) and the positive job accepted on sqpack.witness.exact_verify (GMP) and on devtools.check_rational_witness_independent
+      with no failure; the duplicate-square and outside-container controls at 362 and 366, the duplicate-square
+      control at 530 and 588, are refused on both routes. programs/kaggle_exact.py is the driver and README.md
+      gives the command.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    - V-evand-arrangement-receipts
+    - V-upper-bound-reports
+    independence_record: packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    independence:
+      coverage:
+        extent: full
+        unit: 'Each of the 17 canonical facts: every square, wall and pair, on both maintained routes.'
+        checked: 17
+        of: 17
+    limitations: This repository generates each rational fact from the source's binary64 rows, without
+      contraction or optimization; the fact, not the float score, is the bound. The conversion and replay
+      pipeline is recorded as shared components and no clean-room claim is made. The source files are
+      pinned by SHA-256 and not retained (OR-18). Finite feasibility only.
+  - id: E-kaggle-1488-miranda-v4-upper-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 588
+      - 696
+      - 794
+      - 962
+      - 987
+      - 990
+    assurance: reported
+    reported_method: numerical-f64
+    performed_by: source-author
+    relationship_to_generator: not-applicable
+    origin: external
+    novelty: previously-published
+    source_key: '[Miranda Kaggle verified packings v4 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: 'Emanuele Miranda''s Kaggle dataset Squares in Squares: Verified Packings, version 4 (packings.csv,
+      CC BY 4.0), publishes binary64 centres and radian angles, checked there with the competition''s float
+      metric; pointed to in jlevy/squares#1488, whose exact certificates were not read here. The exact decision
+      is E-kaggle-1488-miranda-v4-exact-feasibility.'
+  - id: E-kaggle-1488-miranda-v4-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 588
+      - 696
+      - 794
+      - 962
+      - 987
+      - 990
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: shared-components
+    shared_components:
+    - The kaggle-csv reader in devtools.upper_bound_reports, which writes the rational fact both routes decide.
+    - The rational half-angle and basis representation in devtools.evand_exact_certificates.
+    - CPython fractions.Fraction arithmetic.
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Miranda Kaggle verified packings v4 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    certificate: packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+    replay: 'The packet''s out/summary.json and out/runs/ record, for each of the 6 counts, the
+      rows read from the pinned file by digest, the 12-place ceiling of the exact side (equal to the one
+      #1488 prints) and the positive job accepted on sqpack.witness.exact_verify (GMP) and on devtools.check_rational_witness_independent
+      with no failure; the duplicate-square and outside-container controls at 362 and 366, the duplicate-square
+      control at 530 and 588, are refused on both routes. programs/kaggle_exact.py is the driver and README.md
+      gives the command.'
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    - V-evand-arrangement-receipts
+    - V-upper-bound-reports
+    independence_record: packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    independence:
+      coverage:
+        extent: full
+        unit: 'Each of the 6 canonical facts: every square, wall and pair, on both maintained routes.'
+        checked: 6
+        of: 6
+    limitations: This repository generates each rational fact from the source's binary64 rows, without
+      contraction or optimization; the fact, not the float score, is the bound. The conversion and replay
+      pipeline is recorded as shared components and no clean-room claim is made. The source files are
+      pinned by SHA-256 and not retained (OR-18). Finite feasibility only.
+  - id: E-ffmeat-1462-s40-uniqueness-lean-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 40
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[FFMeat s40 uniqueness Lean 2026-12-28]'
+    source_reviewed: '2026-12-29'
+    replay_status: not-attempted
+    verifiers: []
+    limitations: Reported in FFMeat's comment of 28 December 2026 on jlevy/squares#1462 (FFMeat/packing-40-unit-squares@a0a9abc0cca1,
+      tag v1.1, uniqueness/, MIT); un-audited and un-replayed locally under A3 (think-ccbc). It rests on
+      the version 1.0 search of E-ffmeat-1462-s40-lean-report.

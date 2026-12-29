@@ -3136,6 +3136,30 @@ review.
   cell-and-segment covering table proving s(952) = 31, checked by verify31.c, a modified
   copy of asa.jp’s exact C checker; reported, un-audited here.
 
+- **[goodpjw2008 Union Register v324 2026-12-28]** pins goodpjw2008’s Kaggle dataset
+  Squares in Squares Union and Register Packings, version 324 (CC BY 4.0), by its
+  versioned address and the SHA-256 digests of `submission.csv` and `per_n.csv`, which
+  credits each count’s layout and its improvements.
+  Joost de Winter pointed to its packings at 17 counts in
+  [jlevy/squares#1488](https://github.com/jlevy/squares/issues/1488) and asks no credit.
+  This repository’s exact reading of the public rows, decided on both maintained routes,
+  gives `T-581`, `V3/C3`; the receipts, and no byte of the source, are in
+  [web/kaggle-1488-review-2026-12-29/](web/kaggle-1488-review-2026-12-29/README.md)
+  (bead `think-pu2m`).
+
+- **[Miranda Kaggle verified packings v4 2026-12-28]** pins Emanuele Miranda’s Kaggle
+  dataset Squares in Squares: Verified Packings, version 4 (CC BY 4.0), by its versioned
+  address and the SHA-256 digests of its zip and `packings.csv`, packings from his own
+  search started from public layouts his notebooks credit.
+  Joost de Winter pointed to them at six counts in #1488 and asks no credit; the exact
+  reading gives `T-582`, `V3/C3`, with the same receipts.
+
+- **[FFMeat s40 uniqueness Lean 2026-12-28]** — FFMeat,
+  FFMeat/packing-40-unit-squares@a0a9abc0cca1f5ccff784ab66a209b49f76a90b5 (tag v1.1,
+  uniqueness/, MIT licence, comment on jlevy/squares#1462): reported Lean 4 theorem
+  CheckForty.minimum_and_uniqueness, that Göbel’s packing is the only packing of 40 unit
+  squares at side 4 + 2*sqrt(2), up to numbering (`T-583`, `V0/C0`, bead `think-ccbc`).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
