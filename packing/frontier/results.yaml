@@ -74991,7 +74991,7 @@ results:
 
       Here, B(n) was evaluated exactly at every nonsquare 36 <= n <= 1024 against the record's lower bounds (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): it is at least the T-180 floor at all 950 nonsquares from 49 to 1024 (875 strict, 75 ties at gaps 1, 2 and 3, as stated), and it exceeds every lower bound the record holds at 30 counts from 442 to 1013, all beyond the case corpus, from s(442) >= 21.0293863659 (4 + sqrt 290) to s(1013) >= 31.9061122670 (sqrt 1018), rounded down.
 
-      The record there is read closed under monotonicity and under G-007's verified border step s(n) >= s(n + 2 floor s(n) + 1) - 1 (T-365, T-396), so it already holds more at eleven counts where B(n) is larger than any value stated at the count itself: at 721, 776 and 1016 asa.jp's s(k^2 - 8) = k for k >= 24 (T-540), at 445 and 1001 T-550's bounds at 444 and 1000, and at 531, 578, 579, 627 and 678 T-454's bounds at 628 and 731, carried down by the border step.
+      The record there is read with its families and closed under monotonicity and under G-007's verified border step s(n) >= s(n + 2 floor s(n) + 1) - 1 (T-365, T-396). B(n) is larger than every bound stated for each count and every universal floor at ten more counts beyond the corpus, but the record already holds more there: at 721, 776 and 1016 asa.jp's family s(k^2 - 8) = k for k >= 24 (T-540), at 445 and 1001 T-550's bounds at 444 and 1000, carried up, and at 531, 578, 579, 627 and 678 T-454's bounds at 628 and 731, carried down by the border step.
 
       The scope is the 962 nonsquare counts from 37 to 1023, the record's horizon: at a perfect square B(k^2) = k is the area bound. Nothing here has read the proof or run the source's programs; T-584 stands at V0/C0.
     scope:

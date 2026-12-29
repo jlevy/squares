@@ -82,8 +82,19 @@ not down by G-007’s verified border step $s(n) \ge s(n + 2\lfloor s(n)\rfloor 
 exceed $B(n)$ at 531, 578, 579, 627 and 678. It also did not read Karakuş’s own mid-row
 family $s(k^2 + k - 5) > k + \tfrac12$ (T-395), which turns out to hold no more anywhere.
 Review D of PR 1495 found the first (finding D1). The record is now closed under both
-transfers to a fixpoint; G-008’s $s(n) \ge s(q^2 n)/q$ needs a bound at $q^2 n \ge 1768$,
-beyond the horizon. All 229 rows still improve, 217 of them over the value the issue names.
+transfers to a fixpoint. All 229 rows still improve, 217 of them over the value the issue
+names.
+
+Review E of PR 1495 checked what is still not read, and none of it moves the count:
+
+- G-008’s $s(n) \ge s(q^2 n)/q$ for $q = 2$ to 5, with the best bound the record holds at
+  $q^2 n$, raises no count here.
+- The general forms of the verified contraction rows of T-458, T-462 and T-543 reach at
+  most 11 below $(k+1)^2$ for $k \le 33$, so none of 1002 to 1013.
+- Green’s $s(k^2 + 1)$ family (T-485) would exceed $B(n)$ at the eleven counts $k^2 + 1$
+  from 442 to 962 and leave 12. It is not read, because it is V0/C1, its scope ends at 324,
+  and the record’s audit of 2 October 2026 found its printed pattern fails for every
+  $k \ge 4$.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

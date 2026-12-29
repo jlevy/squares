@@ -35,9 +35,17 @@ at n + 2 floor v + 1; repeated, this is the t-layer form. And it holds Karakuş'
 family s(k^2 + k - 5) > k + 1/2 for k >= 6 (T-395, G-003), which no per-count reader sees.
 The third run read neither, so T-454's bounds at 628 and 731 went unread at 531, 578, 579,
 627 and 678 (review D of PR 1495, finding D1). The record is now the closure of the
-per-count values under monotonicity and the border step, iterated to a fixpoint. G-008's
-s(n) >= s(q^2 n) / q needs a bound at q^2 n >= 1,768, beyond the horizon, and El Moumni's
-G-004 is literature with no registered result, so neither is read. This is the corrected
+per-count values under monotonicity and the border step, iterated to a fixpoint.
+
+Four more were checked and are not read (review E of PR 1495, findings E2 and E3). G-008's
+s(n) >= s(q^2 n) / q, with the best bound the record holds at q^2 n for q = 2 to 5 (the
+universal floors, the families and G-003 beyond 1024, the closed record below it), raises
+no count here. The general forms of the verified contraction rows of T-458, T-462 and
+T-543, beyond the counts they state, reach at most 11 below (k + 1)^2 for k <= 33, so none
+of 1002 to 1013, and change no count. Green's s(k^2 + 1) family (T-485) would exceed B(n)
+at the eleven counts k^2 + 1 from 442 to 962 and leave 12, but it is V0/C1, its scope ends
+at 324, and the record's audit of 2 October 2026 found its printed pattern fails for every
+k >= 4. El Moumni's G-004 is literature with no registered result. This is the corrected
 program, re-run the same day.
 
 Usage, from packing/ of a checkout:
