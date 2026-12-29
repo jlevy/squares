@@ -3,10 +3,10 @@ type: is
 id: is-01mazrd24171regdnac4wev5gp
 title: "Import Joost de Winter: s(93) = 10 and s(217) = 15 by directional-selector tables (#1486)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 6
-delegate: lane-am-1229
+version: 8
+delegate: coord-1225
 labels:
   - intake
 dependencies: []
@@ -14,8 +14,12 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:54.753Z
-updated_at: 2026-12-29T10:00:53.516Z
+updated_at: 2026-12-29T11:21:52.108Z
 started_at: 2026-12-29T02:00:12.696Z
+closed_at: 2026-12-29T11:21:52.107Z
+close_reason: "Answered: the import closed its issue on 29 December 2026 (stage 7 of PR 1495, recorded by PR 1497, merged as 745fbc471c and verified live on think-v1wz). The lane that held it (lane-am-1229 or lane-aq-1229) finished with PR 1495's merge, and coord-1225 closes it at handoff. The owner's open items from its notes are carried on think-ko1d; the review and replay stay on their own beads (think-x5cg, think-rojb, think-6y7b, think-t61q, think-qhng, think-mbrl, think-hxer as applicable). check_bead_tree --before-close: no record on main names it and it has no live child."
+resolution: null
+duplicate_of: null
 ---
 JoostdeWinter's computer-assisted proofs of s(93) = 10 (k = 10 of s(k^2-7) = k) and s(217) = 15 (k = 15 of s(k^2-8) = k), with the program of #1485.
 

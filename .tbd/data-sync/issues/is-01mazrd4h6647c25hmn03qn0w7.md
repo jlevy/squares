@@ -3,10 +3,10 @@ type: is
 id: is-01mazrd4h6647c25hmn03qn0w7
 title: "Import Joost de Winter: s(952) = 31, so s(k^2-9) = k for every k >= 31, by a weighted cell-and-segment table (#1490)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 6
-delegate: lane-am-1229
+version: 8
+delegate: coord-1225
 labels:
   - intake
 dependencies: []
@@ -14,8 +14,12 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:57.221Z
-updated_at: 2026-12-29T10:00:55.044Z
+updated_at: 2026-12-29T11:21:53.021Z
 started_at: 2026-12-29T02:00:13.073Z
+closed_at: 2026-12-29T11:21:53.021Z
+close_reason: "Answered: the import closed its issue on 29 December 2026 (stage 7 of PR 1495, recorded by PR 1497, merged as 745fbc471c and verified live on think-v1wz). The lane that held it (lane-am-1229 or lane-aq-1229) finished with PR 1495's merge, and coord-1225 closes it at handoff. The owner's open items from its notes are carried on think-ko1d; the review and replay stay on their own beads (think-x5cg, think-rojb, think-6y7b, think-t61q, think-qhng, think-mbrl, think-hxer as applicable). check_bead_tree --before-close: no record on main names it and it has no live child."
+resolution: null
+duplicate_of: null
 ---
 JoostdeWinter's computer-assisted proof that s(952) = 31 (total weight 2299914148327/2415919104 < 952), which with asa.jp's #1450 gives s(k^2-9) = k for k >= 31.
 

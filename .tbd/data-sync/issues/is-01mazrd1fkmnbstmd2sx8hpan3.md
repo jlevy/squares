@@ -3,10 +3,10 @@ type: is
 id: is-01mazrd1fkmnbstmd2sx8hpan3
 title: "Import Joost de Winter: s(58) = 8 by a directional-selector table with per-piece shifts (#1485)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 6
-delegate: lane-am-1229
+version: 8
+delegate: coord-1225
 labels:
   - intake
 dependencies: []
@@ -14,8 +14,12 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:54.099Z
-updated_at: 2026-12-29T10:00:52.763Z
+updated_at: 2026-12-29T11:21:51.205Z
 started_at: 2026-12-29T02:00:12.325Z
+closed_at: 2026-12-29T11:21:51.205Z
+close_reason: "Answered: the import closed its issue on 29 December 2026 (stage 7 of PR 1495, recorded by PR 1497, merged as 745fbc471c and verified live on think-v1wz). The lane that held it (lane-am-1229 or lane-aq-1229) finished with PR 1495's merge, and coord-1225 closes it at handoff. The owner's open items from its notes are carried on think-ko1d; the review and replay stay on their own beads (think-x5cg, think-rojb, think-6y7b, think-t61q, think-qhng, think-mbrl, think-hxer as applicable). check_bead_tree --before-close: no record on main names it and it has no live child."
+resolution: null
+duplicate_of: null
 ---
 JoostdeWinter's computer-assisted proof that s(58) = 8, the last open case of s(k^2-6) = k (k >= 6), folder s58_proof of JoostdeWinter/square-packing.
 

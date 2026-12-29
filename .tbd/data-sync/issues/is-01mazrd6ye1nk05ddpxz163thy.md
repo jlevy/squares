@@ -3,10 +3,10 @@ type: is
 id: is-01mazrd6ye1nk05ddpxz163thy
 title: "Import Hakan Karakus: a lower bound for s(n) at every n >= 36 that dominates T-180, and 229 individual improvements (#1494)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 5
-delegate: lane-aq-1229
+version: 7
+delegate: coord-1225
 labels:
   - intake
 dependencies: []
@@ -14,8 +14,12 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:59.694Z
-updated_at: 2026-12-29T10:00:52.011Z
+updated_at: 2026-12-29T11:21:54.117Z
 started_at: 2026-12-29T02:00:16.079Z
+closed_at: 2026-12-29T11:21:54.117Z
+close_reason: "Answered: the import closed its issue on 29 December 2026 (stage 7 of PR 1495, recorded by PR 1497, merged as 745fbc471c and verified live on think-v1wz). The lane that held it (lane-am-1229 or lane-aq-1229) finished with PR 1495's merge, and coord-1225 closes it at handoff. The owner's open items from its notes are carried on think-ko1d; the review and replay stay on their own beads (think-x5cg, think-rojb, think-6y7b, think-t61q, think-qhng, think-mbrl, think-hxer as applicable). check_bead_tree --before-close: no record on main names it and it has no live child."
+resolution: null
+duplicate_of: null
 ---
 Hakkush-07's three-term general lower bound and 229 improvements from the periodic covers of #1461, at source revision 67b915fc4a47.
 
