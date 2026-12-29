@@ -3,9 +3,9 @@ type: is
 id: is-01mazrd3y53bbbp0sgztwx9793
 title: "Import Joost de Winter: s(41) = 6.92669309446880... exactly, the known packing optimal, by 45 marks and 37,526 cases (#1489)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 7
+version: 8
 delegate: lane-an-1229
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:56.612Z
-updated_at: 2026-12-29T10:00:54.293Z
+updated_at: 2026-12-29T16:04:51.172Z
 started_at: 2026-12-29T02:00:13.440Z
+closed_at: 2026-12-29T16:04:51.171Z
+close_reason: "Import of #1489 done (T-580, reply posted and #1489 closed 08:40:57Z, PR 1497). The JoostdeWinter watch read that still named this bead now reads through 2b8a0ac with no bead (PR 1502, review A's A2, merged 695291a0c0), since the s41 packet pins s41_proof/; owner items are on think-ko1d."
+resolution: null
+duplicate_of: null
 ---
 JoostdeWinter's candidate computer-assisted proof that the best known packing of 41 is optimal, 7 - L* a root of an irreducible degree-42 polynomial; folder s41_proof.
 
