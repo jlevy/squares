@@ -90,8 +90,8 @@ verdict. The first run of each side stops after start column 11 (`logs/upstream3
 `logs/upstream41b.log`), cut off, as the source states, when the compute environment
 restarted. So neither prints the closing lines, the smallest accepted bound and PARTIAL
 RUN or PROVED, that `verify_exact.c` prints only once the requested columns finish.
-Each later run (`logs/upstream30c.log`, `logs/upstream41c.log`) covers one column and
-ends in the checker’s own “PARTIAL RUN: … no claim”. The source calls these runs
+The later runs, in `logs/upstream30c.log` and `logs/upstream41c.log`, each cover one
+column and end in the checker’s own “PARTIAL RUN: … no claim”. The source calls these runs
 supplementary checks.
 
 New against asa.jp’s method, by `Changes.md`: the two tables, a crossing bound for each
@@ -188,9 +188,8 @@ copies of `exact/verify_exact.c` read as data from
 ```
 
 The receipt records each file’s SHA-256, so a copy fetched later can be checked first.
-The command was reconstructed from the receipt’s order and re-run on
-2026-12-29 on fresh fetches of the three commits, and it reproduced the receipt byte for
-byte.
+The command was reconstructed from the receipt’s order and re-run on 2026-12-29 on fresh
+fetches of the three commits, and it reproduced the receipt byte for byte.
 
 ## Check
 
