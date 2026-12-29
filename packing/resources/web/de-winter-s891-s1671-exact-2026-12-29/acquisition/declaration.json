@@ -1,0 +1,45 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "joostdewinter-square-packing",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "1dd41886ad8a6249396958e79bc7ecb7f724f611",
+  "source_commit": "1dd41886ad8a6249396958e79bc7ecb7f724f611",
+  "retrieved_at_utc": "2026-12-29T08:46Z",
+  "git_scope": "A bare clone of JoostdeWinter/square-packing made at 2026-12-29T08:46Z, checked out at 1dd41886ad8a6249396958e79bc7ecb7f724f611 (committed 2026-12-29T07:33:53Z, 'Add candidate proofs that 891 and 1671 unit squares need sides 30 and 41', with a Co-Authored-By trailer naming Claude Opus 5.6), the head and main by git ls-remote at 08:46Z and the only commit that touches s891_s1671_proof/, found by git log with that path. jlevy/squares#1496 links tree/main/s891_s1671_proof and names no commit, so the pin is this packet's. The scope is the root LICENSE and the folder s891_s1671_proof/. Proof.pdf is pinned by digest only; the root LICENSE, rigorous/CORE-PROOF.md, both copies of LICENSE-asa.txt and replay.cmd are pinned identical to the copies the packet de-winter-s952-exact-2026-12-28 retains; everything else is retained byte-identical. No source program was built or run in writing this packet.",
+  "archived_dir": "square-packing",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by the root LICENSE (the folder has none of its own). verify.c is an adaptation of asa.jp's checker and retains asa.jp's MIT notice, which rigorous/LICENSE-asa.txt and upstream/LICENSE-asa.txt repeat; upstream/verify_exact.c is exact/verify_exact.c of asa20261224/squares-k2-minus-10 at 8c7ba6929034e6f7e2b7a4ccb26fbc0fff3c0fff, byte for byte, and rigorous/CORE-PROOF.md is asa.jp's PROOF.md of asa20261224/squares-k2-minus-9 at fe374ed, byte for byte, both under asa.jp's MIT licence. The author submitted the folder to jlevy/squares in #1496.",
+  "claims": [
+    "s891_s1671_proof/README.md and Proof.pdf: s(891) = 30, the case k = 30 of s(k^2 - 9) = k, and s(1671) = 41, the case k = 41 of s(k^2 - 10) = k. Removing 9 squares from the 30 x 30 grid and 10 from the 41 x 41 grid gives the upper bounds. For the lower bounds, side30.txt and side41.txt (FINITE K 24 4294967296) give nonnegative integer densities over 2^32 on cells of side 1/24 and on segments of length 1/24 of the lines x = j and y = j inside the open K x K square, of total mass 61227824286507/68719476736 (891 less 0.017891365409) and 344487905059219/206158430208 (1671 less 0.013736126852), and every closed unit square in it, at every position and angle, has mass at least 1. verify.c decides that in integers over 3,499,200 and 6,858,432 starting boxes, with 0 unresolved: 142,601,987 and 440,820,572 bound evaluations, 72,882,884 and 223,447,320 accepted boxes, 335,419 and 784,364 outside the quarter, smallest accepted bounds 4,863 and 1,635 ticks of 1/(576 x 2^44), 512.33 and 1,656.73 CPU-s on the AVX-512 path (785.02 and 2,309.17 on the scalar path).",
+    "s891_s1671_proof/README.md: by monotonicity s(n) = 30 for 891 <= n <= 900 and s(n) = 41 for 1671 <= n <= 1681; with s952_proof/ (jlevy/squares#1490) and asa.jp's work, s(k^2 - 9) = k for every k >= 30 and s(k^2 - 10) = k for every k >= 41. asa.jp's unmodified k^2 - 10 checker (upstream/verify_exact.c) also accepts both tables, over runs that together cover every start column once (2,990,378,862 and 9,123,315,302 bound evaluations). New here: the two tables and the estimates of Changes.md (extend/SmallTilt.md, extend/AllTilts.md, extend/Arithmetic.md, extend/CHECK24.md). No Lean proof. GPT-6.3 Astra performed the numerical search, adapted the verification program and prepared the files under Joost de Winter's direction; the method and base checker are asa.jp's, and the side-41 starting profile is asa.jp's k^2 - 10 data; Claude Opus 5.6 (Anthropic) repeated both full calculations on one core and searched for unit squares with mass below 1 with a separately written program."
+  ],
+  "scope": [
+    "LICENSE",
+    "s891_s1671_proof"
+  ],
+  "pinned_only": [
+    {
+      "match": "s891_s1671_proof/Proof.pdf",
+      "reason": "A 591,301-byte PDF rendering of the five-page proof note, not retained (no source text of it is published); README.md, Changes.md and the four notes under extend/ are retained."
+    },
+    {
+      "match": "LICENSE",
+      "reason": "Retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/LICENSE"
+    },
+    {
+      "match": "s891_s1671_proof/rigorous/CORE-PROOF.md",
+      "reason": "asa.jp's PROOF.md, retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/s952_proof/rigorous/CORE-PROOF.md"
+    },
+    {
+      "match": "s891_s1671_proof/*/LICENSE-asa.txt",
+      "reason": "asa.jp's MIT notice, retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/s952_proof/rigorous/LICENSE-asa.txt"
+    },
+    {
+      "match": "s891_s1671_proof/replay.cmd",
+      "reason": "The Windows launcher, retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/s952_proof/replay.cmd"
+    }
+  ]
+}

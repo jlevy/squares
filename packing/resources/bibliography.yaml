@@ -9146,6 +9146,18 @@ sources:
       MIT licence, jlevy/squares#1490; GPT-6.3 Astra and Claude Opus 5.6 disclosed): cell-and-segment covering
       table proving s(952) = 31, checked by verify31.c, a modified copy of asa.jp''s exact C checker; reported,
       un-audited here.'
+  - key: '[de Winter s891 s1671 exact 2026-12-29]'
+    authors:
+    - de Winter
+    credit: de Winter after asa.jp
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-29'
+    lineage: independent
+    note: 'Joost de Winter, JoostdeWinter/square-packing@1dd41886ad8a6249396958e79bc7ecb7f724f611 (s891_s1671_proof/,
+      MIT licence, jlevy/squares#1496; GPT-6.3 Astra and Claude Opus 5.6 disclosed): two cell-and-segment covering
+      tables proving s(891) = 30 and s(1671) = 41, checked by verify.c, an adaptation of asa.jp''s exact C checker
+      by way of verify31.c; reported, un-audited here.'
   - key: '[de Winter s41 exact 2026-12-28]'
     authors:
     - de Winter

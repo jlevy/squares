@@ -64839,3 +64839,77 @@ issues:
     and 731 hold more at 531, 578, 579, 627 and 678 by G-007's border step, review D). The
     proof rests on T-550 (V0/C0) and two unregistered papers of the same commit
     (think-mbrl). n-315.md is unchanged until a replay, as for T-550.
+- number: 1496
+  title: 's(891) = 30 and s(1671) = 41: registration request'
+  author: JoostdeWinter
+  opened: '2026-12-29'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports s(891) = 30, the case k = 30 of s(k² − 9) = k, and s(1671) =
+    41, the case k = 41 of s(k² − 10) = k, each by a table of nonnegative weights on cells
+    of side 1/24 and on segments of the lines x = j and y = j in the open K by K square, of
+    total weight 890.982109 and 1670.986264, giving every closed unit square weight at
+    least 1, decided over 3,499,200 and 6,858,432 starting boxes by verify.c, an
+    adaptation of asa.jp's exact checker by way of #1490's verify31.c, in folder
+    s891_s1671_proof of JoostdeWinter/square-packing (pinned here at
+    1dd41886ad8a6249396958e79bc7ecb7f724f611, MIT). GPT-6.3 Astra is disclosed as doing
+    the work, and Claude Opus 5.6 as repeating both full checks and searching with a
+    separate program for squares with weight below 1. Main holds s(891) > 29.954990
+    (T-543) and nothing at 1671. Retained here; nothing is run or registered.
+  read_through: '2026-12-29T07:36:07Z'
+  results:
+  - key: n891-exact-value-cell-segment-table
+    claim: >-
+      s(891) = 30: removing 9 squares from the 30 × 30 grid gives the packing; a table
+      (side30.txt) of nonnegative weights on cells of side 1/24 and on segments of the lines
+      x = j and y = j inside the open 30 × 30 square gives every closed unit square in it,
+      in every position and direction, weight at least 1, with total weight 890.982109
+      (61227824286507/68719476736), so 891 unit squares do not fit in a square of side below
+      30. The program covers all positions and angles with 3,499,200 starting boxes in
+      integers, leaving none open (9 minutes of processor time). This gives s(n) = 30 for
+      891 <= n <= 900, and with #1490 and asa.jp's result for k >= 32, s(k² − 9) = k for
+      every k >= 30.
+    source: body
+    not_registered: >-
+      Retained in de-winter-s891-s1671-exact-2026-12-29 and not yet registered
+      (think-tqpp); nothing has been audited or run here; the review, the replay and an
+      independent checker are priced on think-6uza.
+    queued: true
+    bead: think-tqpp
+  - key: n1671-exact-value-cell-segment-table
+    claim: >-
+      s(1671) = 41: removing 10 squares from the 41 × 41 grid gives the packing; a table
+      (side41.txt) of the same kind inside the open 41 × 41 square gives every closed unit
+      square in it weight at least 1, with total weight 1670.986264
+      (344487905059219/206158430208), so 1671 unit squares do not fit in a square of side
+      below 41. The program covers all positions and angles with 6,858,432 starting boxes,
+      leaving none open (28 minutes of processor time). This gives s(n) = 41 for 1671 <= n
+      <= 1681, and with asa.jp's result for k >= 42, s(k² − 10) = k for every k >= 41.
+    source: body
+    not_registered: >-
+      Retained in de-winter-s891-s1671-exact-2026-12-29 and not yet registered
+      (think-tqpp); nothing has been audited or run here; the review, the replay and an
+      independent checker are priced on think-6uza.
+    queued: true
+    bead: think-tqpp
+  beads:
+  - think-tqpp
+  - think-6uza
+  answer_bead: think-tqpp
+  replies: []
+  close_when: The record registers both results or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 29 December 2026 from the issue body (think-tqpp, lane-ar-1229,
+    under think-sy2r and coord-1225); the issue had no comment when read at 08:45Z and at
+    09:03Z, and the intake label. It links tree/main/s891_s1671_proof, a branch and no
+    commit; the pin is this lane's, 1dd4188 (07:33:53Z on 29 December 2026, with a
+    Co-Authored-By trailer naming Claude Opus 5.6), the head by git ls-remote at 08:46Z
+    and the only commit that touches the folder. All 31 lines of the folder's SHA256SUMS
+    hold. upstream/verify_exact.c is exact/verify_exact.c of
+    asa20261224/squares-k2-minus-10 at 8c7ba69, byte for byte, and rigorous/CORE-PROOF.md
+    is the copy of asa.jp's PROOF.md that #1490's packet retains. Programs written at
+    triage (the packet's checks/) recompute both totals exactly from the tables, check
+    the transcripts against the prose, and measure verify.c's changes: 370 lines against
+    verify31.c, 548 against the checker the #1405 and #1416 reviews audited.

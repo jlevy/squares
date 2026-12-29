@@ -3136,6 +3136,15 @@ review.
   cell-and-segment covering table proving s(952) = 31, checked by verify31.c, a modified
   copy of asa.jp’s exact C checker; reported, un-audited here.
 
+- **[de Winter s891 s1671 exact 2026-12-29]** — Joost de Winter,
+  JoostdeWinter/square-packing@1dd41886ad8a6249396958e79bc7ecb7f724f611
+  (s891_s1671_proof/, MIT licence, jlevy/squares#1496; GPT-6.3 Astra and Claude Opus 5.6
+  disclosed): two cell-and-segment covering tables proving s(891) = 30 and s(1671) = 41,
+  checked by verify.c, an adaptation of asa.jp’s exact C checker by way of verify31.c;
+  reported, un-audited here.
+  Retained in
+  [web/de-winter-s891-s1671-exact-2026-12-29/](web/de-winter-s891-s1671-exact-2026-12-29/README.md).
+
 - **[goodpjw2008 Union Register v324 2026-12-28]** pins goodpjw2008’s Kaggle dataset
   Squares in Squares Union and Register Packings, version 324 (CC BY 4.0), by its
   versioned address and the SHA-256 digests of `submission.csv` and `per_n.csv`, which
