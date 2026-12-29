@@ -65388,14 +65388,15 @@ issues:
     asa.jp's unmodified checker printed no PROVED; it thanks the author for the answer on
     #1490 and takes its five-part list as the review's scope; and it names #1498, whose
     verify.c matches this folder's in the 557 lines before main, as getting its own reply.
-    It puts no informational question, because the issue's open question had been
-    answered on #1490 at 10:06:10Z. It states T-586 and T-587 at V0/C0, recorded and
-    current, and names think-6uza and think-6y7b.
+    It puts no informational question: the one question about this checker had been
+    asked on #1490 and was answered there at 10:06:10Z. It states T-586 and T-587 at
+    V0/C0, recorded and current, and names think-6uza and think-6y7b.
 - number: 1498
   title: 's(775) = 28 and s(832) = 29, so s(k² − 9) = k for every k ≥ 28'
   author: JoostdeWinter
   opened: '2026-12-29'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -65413,7 +65414,7 @@ issues:
     (V0/C0), and no exact value at either count. Retained in
     de-winter-s775-s832-exact-2026-12-29 and registered at V0/C0 under owner decision A3
     as T-588 and T-589; nothing here has audited or run them.
-  read_through: '2026-12-29T09:59:52Z'
+  read_through: '2026-12-29T16:32:46Z'
   results:
   - key: n775-exact-value-cell-segment-table
     claim: >-
@@ -65452,7 +65453,27 @@ issues:
   - think-mpqw
   - think-6uza
   answer_bead: think-mpqw
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1498#issuecomment-8192362846
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n775-exact-value-cell-segment-table
+      id: T-588
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n832-exact-value-cell-segment-table
+      id: T-589
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-6uza
+    - think-6y7b
   close_when: The record registers both results or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-mpqw, lane-as-1229,
@@ -65468,10 +65489,208 @@ issues:
     wall-clock seconds; the CPU seconds are the README's), and confirm the issue's claim
     about the checker: lines 46 to 602 of verify.c equal lines 42 to 598 of #1496's
     verify.c byte for byte, and outside them the ordinary build differs in the sides it
-    accepts, the deficit's floor required to be 9 and the read of the tables' attribution
-    line, with an optional guided build besides.
+    accepts, the greatest integer strictly below the deficit, required to be 9, and the
+    read of the tables' attribution line, with an optional guided build besides.
 
     asa.jp's unmodified checker was run on the last start column of each board only
     (column 13 of side 28, column 14 of side 29), which it accepted with no open box; the
     folder holds no run of the other columns, and `Replay.md` says these runs establish
     neither equality.
+
+    The project's final comment of 29 December 2026 (16:32:46Z, issuecomment-8192362846),
+    posted from the jlevy account after the deploy of 695291a0c0, the merge of pull
+    request 1502 (Pages deployment 8935726296, success 16:16:03Z; `check_published_site
+    --commit 695291a0c0` 11,503 of 11,503; t-588.html and t-589.html answer 200 at
+    V0/C0); read_through moves to it. The issue was closed as completed at 16:32:53Z, and
+    the entry's state follows. think-mpqw, the answer bead, closes only once the pull
+    request that records this close has merged; think-6uza stays open for the read, the
+    replay and the independent checker.
+
+    The comment states T-588 and T-589 at V0/C0, recorded and current, and names
+    think-6uza and think-6y7b. It puts one informational question: whether the author
+    will publish the TeX of the two folders' PDFs, which neither folder holds.
+
+    It also corrects the #1496 reply. That reply's 370 and 548 are the lines GNU `diff`
+    removes and adds (95 + 275 and 142 + 406), not lines of its output, which are 457,
+    counted on the retained verify31.c and #1496's verify.c, and 653, counted on a copy
+    of asa.jp's exact/verify_exact.c fetched at c393827 (SHA-256 b6b4fd2e…, 381 lines,
+    not retained). Its paragraph on #1498 also named only two of the three changes in
+    main; the third is the read of the tables' attribution line.
+- number: 1500
+  title: 's(1590) = 40: 1590 unit squares do not fit in a square with side below 40'
+  author: JoostdeWinter
+  opened: '2026-12-29'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(1590) = 40, the case k = 40 of s(k² − 10) = k, by a table of
+    nonnegative weights on cells of side 1/24 and on segments of the lines x = j and y = j
+    in the open 40 by 40 square, of total weight 1589.988, giving every closed unit square
+    weight at least 1, decided over 6,220,800 starting boxes by verify.c, whose part from
+    #include <stdint.h> to #ifndef NO_MAIN is #1496's checker byte for byte, in folder
+    s1590_proof of JoostdeWinter/square-packing (pinned here at
+    07982abaf876930b0223a467ea08da125f794533, MIT). GPT-6.3 Astra is disclosed as doing
+    the new work, and Claude Opus 5.6 as repeating the full check with the same counts and
+    testing the table with a separately written program. No entry's scope held 1590
+    before T-590; the largest bound the general statements give there is s(1590) >
+    39.953073, the case k = 40, j = 2 of T-543's bound for s(k² − 8 − j) (V3/C2), whose
+    registered scope ends at 1015. No entry's scope holds any count from 1591 to 1600:
+    s(1592) = 40 is the case k = 40 of T-540's s(k² − 8) = k (V3/C2, registered cases to
+    1016), which with G-006 and the grid gives 1592 to 1600, and s(1591) = 40 the case
+    k = 40 of T-548's reported s(k² − 9) = k (V0/C0, registered cases to 1360). Retained in
+    de-winter-s1590-exact-2026-12-29 and registered at V0/C0 under owner decision A3 as
+    T-590; nothing here has audited or run it.
+  read_through: '2026-12-29T13:36:52Z'
+  results:
+  - key: n1590-exact-value-cell-segment-table
+    claim: >-
+      s(1590) = 40: removing ten squares from the 40 × 40 grid gives the packing; a table
+      (side40.txt) of nonnegative weights on cells of side 1/24 and on segments of the
+      interior lines x = j and y = j gives every closed unit square strictly inside the
+      open 40 × 40 square, for every position and tilt, weight at least 1, with total
+      weight 1589.988 (54631577338267/34359738368), strictly below 1590, so 1590 squares
+      do not fit in a smaller side. The check covers 6,220,800 starting boxes and leaves
+      none unresolved, in 20 to 50 minutes of processor time. By monotonicity s(n) = 40
+      for 1590 <= n <= 1600, and with #1496's s(1671) = 41 and asa.jp's result for k >=
+      42 (T-555), s(k² − 10) = k for every k >= 40.
+    source: body
+    register:
+    - T-590
+    evidence:
+    - E-de-winter-1500-s1590-report
+    validation:
+    - think-6uza
+  beads:
+  - think-9c2z
+  - think-6uza
+  answer_bead: think-9c2z
+  replies: []
+  close_when: The record registers the result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 29 December 2026 from the issue body (think-9c2z, lane-at-1229,
+    under think-sy2r and coord-1225); the issue had no comment and no label when read at
+    14:27Z and at 14:40Z. It links tree/main/s1590_proof, a branch and no commit; the pin
+    is this lane's, 07982ab (13:26:50Z on 29 December 2026, with a Co-Authored-By trailer
+    naming Claude Opus 5.6), the head by git ls-remote at 14:27Z and the later of the two
+    commits that touch the folder: c94cd76 (13:25:37Z) adds it, with five_units_dec29/
+    (#1501, imported apart), and 07982ab changes one link of its README. The folder has
+    no SHA256SUMS; replay.py's digests of the table and verify.c hold. Programs written at
+    triage (the packet's checks/) recompute the total exactly from the table with the
+    tables of #1496, #1498 and #1490 as controls, check search-replay.log against the
+    prose (its rows hold whole wall-clock seconds, its shell timing real 39m1.588s and
+    user 47m1.626s with sys 0m11.703s), confirm the issue's claim about the checker:
+    lines 42 to 598 of verify.c equal those of #1496's verify.c byte for byte, and
+    outside them the two differ in two statements of main, the side 40 and the greatest
+    integer strictly below the deficit, required to be 10, and evaluate the record's lower
+    bounds at 1590. Changes.md
+    says the logged run used a more permissive input guard for a range of sides than the
+    packaged checker.
+- number: 1501
+  title: 'A square of side up to √(k² + 6) holds at most k² unit squares, for k = 6 to 31'
+  author: JoostdeWinter
+  opened: '2026-12-29'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Joost de Winter reports s(n)² ≥ min{(k + 1)², n + 5} for every 6 ≤ k ≤ 31 and
+    k² < n < (k + 1)², with s(n)² > n + 5 wherever s(n) < k + 1, so P(√(k² + 6)) = k².
+    For 6 ≤ k ≤ 20 it cites Karakuş's unregistered Five units above the area bound and
+    settles each count from earlier results, and the record's verified bounds already
+    settle all 390 of those counts; for 21 ≤ k ≤ 31 earlier reported bounds and 19 new
+    area tables settle every count. The tables, of total mass below n and decided by
+    #1290's engine unchanged, raise 22 lower bounds from s(442) > 21.149 to
+    s(965) > 31.145, in folder five_units_dec29 of JoostdeWinter/square-packing (pinned
+    here at c94cd7679ba1e71d93152e3f64fc8ed097516d4b, MIT). GPT-6.3 Astra is disclosed
+    as doing the new work, and Claude Opus 5.6 as repeating the check of all 19 tables
+    and testing them with a separately written program. All 22 exceed the record's lower
+    bounds there (T-584's B(n), T-585 and T-454 by the border step). Retained in
+    de-winter-five-units-2026-12-29 and registered at V0/C0 under owner decision A3 as
+    T-591 (rows 21 to 31) and T-592; nothing here has audited the engine or run the
+    source's programs.
+  read_through: '2026-12-29T13:38:03Z'
+  results:
+  - key: five-units-rows-21-to-31
+    claim: >-
+      For 21 ≤ k ≤ 31 and k² < n < (k + 1)², s(n)² ≥ min{(k + 1)², n + 5}, and s(n)² >
+      n + 5 if s(n) < k + 1, so P(√(k² + 6)) = k²: by PROOF.md's case split, recorded
+      count by count in family.csv, over s(K² − 8) = K (#1399, #1405, #1416), #1461's
+      periodic covers with whole periods and the border rule, #1290, #1344 and #1494 at
+      twelve counts, and the 19 new tables.
+    source: body
+    register:
+    - T-591
+    evidence:
+    - E-de-winter-1501-five-units-report
+    validation:
+    - think-cq12
+  - key: lower-bounds-22-counts-442-to-965
+    claim: >-
+      22 strict lower bounds from s(442) > 21.149 to s(965) > 31.145: 19 area tables of
+      total mass below n, each giving every unit square on its board mass at least 1 by
+      #1290's engine over 84 angle roots per centre window, 6,132 roots in all, and one
+      border step from 578, 730 and 963 to 531, 677 and 902.
+    source: body
+    register:
+    - T-592
+    evidence:
+    - E-de-winter-1501-22-lower-report
+    validation:
+    - think-cq12
+  - key: five-units-rows-6-to-20
+    claim: >-
+      The same statement for 6 ≤ k ≤ 20, which the issue credits to Karakuş's Five units
+      above the area bound, Corollary 2, and does not claim as new; PROOF.md settles each
+      count itself in family.csv, from #1325, #1344, #1290's six deletions and the exact
+      values at 44, 59, 75 and 190.
+    source: body
+    not_registered: >-
+      Already held: the record's verified bounds, each within its registered scope (the
+      case records' verified lanes at 276 counts, T-454 at 93 and T-442 at 21, both
+      V3/C3, with G-006 and G-007), settle all 390 nonsquares from 37 to 440 in the strict
+      form, each at least at the side family.csv cites (checks/rows-6-to-20.txt in
+      de-winter-five-units-2026-12-29), so it adds no bound. Registering the statement for
+      these rows in T-591's scope is the owner's decision; think-mbrl keeps only the
+      import of Karakuş's paper.
+    queued: false
+  - key: capacity-k-plus-one-tenth
+    claim: >-
+      P(k + 0.10) = k² for 1 ≤ k ≤ 31, from the table at 962 by 31 − k border steps.
+    source: body
+    not_registered: >-
+      A consequence of T-592 by G-007's border step; the record closed with T-592's tables
+      under G-006 and G-007 raises no count beyond T-592's 22, so it adds no bound.
+    queued: false
+  - key: fifteen-period-extensions-1001-to-1013
+    claim: >-
+      family.csv's sides at 1001, 1002, 1007, 1008, 1012 and 1013, #1461's covers extended
+      by 15 whole periods beyond T-550's scope, which ends at 1000; they exceed the
+      record's largest lower bound there by 0.016 to 0.029 (checks/record-1501.json).
+    source: source
+    not_registered: >-
+      Not claimed by the issue as results: the case split uses them as premises, and at
+      1002, 1008 and 1013 T-591's strict form rests on them. Whether to register them is
+      the owner's question on think-cq12.
+    queued: false
+  beads:
+  - think-r58e
+  - think-cq12
+  answer_bead: think-r58e
+  replies: []
+  close_when: The import reply names T-591 and T-592 at V0/C0 and the bead that owns their review and replay.
+  notes: >-
+    Entered and registered on 29 December 2026 from the issue body (think-r58e,
+    lane-au-1229, under think-sy2r and coord-1225); the issue had no comment and no label
+    when read. It links tree/main/five_units_dec29, a branch and no commit; the pin is this
+    lane's, c94cd76 (13:25:37Z, with a Co-Authored-By trailer), the only commit that
+    touches the folder, with the head at 07982ab by git ls-remote at 14:27Z changing only
+    s1590_proof/README.md. All 151 lines of the folder's SHA256SUMS hold. Programs written
+    at triage (the packet's checks/) rebuild all 19 totals exactly with two of #1290's grids
+    as controls, read the 19 logs (wall seconds; no CPU time is logged), find the 14 engine
+    files byte-identical to #1290's and #1461's, and compare with the record: all 22 bounds
+    raise it, at 17 counts the issue's earlier value is #1290's unregistered one (#1434),
+    T-584's formula alone leaves 301 of the 572 counts in rows 21 to 31, not 24, and the
+    record before #1501 leaves 24 without the strict form, the issue's 24 less 627, 678
+    and 731 (T-454) plus 1002, 1008 and 1013, where family.csv extends #1461's covers by 15
+    whole periods beyond T-550's scope.

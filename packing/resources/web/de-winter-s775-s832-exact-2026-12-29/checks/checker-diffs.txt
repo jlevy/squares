@@ -4,8 +4,12 @@ range identical byte for byte: True (34,809 bytes, sha256 11edeab82e1b99324e5013
 old prefix, lines 1..41: preprocessor directives none; lines with anything but comments and whitespace none; lines continued by a backslash none
 new prefix, lines 1..45: preprocessor directives none; lines with anything but comments and whitespace none; lines continued by a backslash none
 the range compiles as in old (identical range, nothing but comments and whitespace before it in either file): True
-control, new with '#define SQPACK_CONTROL 1' inserted as line 46, before #include <stdint.h>: range identical byte for byte: True; prefix, lines 1..46: preprocessor directives at line 46; lines with anything but comments and whitespace at line 46; lines continued by a backslash none
-control: a change that affects the range's compilation: True; detected: True
+control, a directive: new with '#define SQPACK_CONTROL 1' inserted as line 46, before #include <stdint.h>: range identical byte for byte: True; prefix, lines 1..46: preprocessor directives at line 46; lines with anything but comments and whitespace at line 46; lines continued by a backslash none
+control, a directive: a prefix the check must refuse: True; refused: True
+control, a continued comment: new with '// SQPACK_CONTROL \' inserted as line 46, before #include <stdint.h>: range identical byte for byte: True; prefix, lines 1..46: preprocessor directives none; lines with anything but comments and whitespace none; lines continued by a backslash at line 46
+control, a continued comment: a prefix the check must refuse: True; refused: True
+control, a continued comment, a space after the backslash: new with '// SQPACK_CONTROL \ ' inserted as line 46, before #include <stdint.h>: range identical byte for byte: True; prefix, lines 1..46: preprocessor directives none; lines with anything but comments and whitespace none; lines continued by a backslash at line 46
+control, a continued comment, a space after the backslash: a prefix the check must refuse: True; refused: True
 whole files: 7 removed + 32 added = 39 changed
 before the range (header comment): 4 removed + 8 added = 12 changed
 from #ifndef NO_MAIN to the end (main): 3 removed + 24 added = 27 changed

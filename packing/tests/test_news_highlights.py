@@ -331,24 +331,30 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # The three newest S5 items lead the box: the two of 29 December in id order, the
+    # The three newest S5 items lead the box, all three of 29 December in id order: the
     # intake pass with Joost de Winter's reported proofs and Hakan Karakuş's lower bounds
-    # (T-576..T-585 at V0/C0, with T-581/T-582 at V3/C3) and de Winter's reported
-    # s(891) = 30 and s(1671) = 41 (T-586/T-587 at V0/C0, PR 1499), and Wave 6 PR 2's
-    # beyond-horizon V3/C2 milestones and A3 reports (T-540..T-555, 28 December). Earlier
-    # S5 items, including Wave 6 PR 1's confirmed Lean 4 milestones at n = 17, 19, and 28
-    # (T-465, T-534..T-539), Poojan Vachharajani's reported proofs of s(43) = 7 and
-    # s(248) = 16 (T-530/T-531), de Winter's s(30) proof T-464, FFMeat's initial s(28)
-    # report T-465, and Vachharajani's s(38) and infinite-family proofs T-466/T-467, stay
-    # in the archive.
+    # (T-576..T-585 at V0/C0, with T-581/T-582 at V3/C3), de Winter's reported
+    # s(775) = 28 and s(832) = 29 (T-588/T-589 at V0/C0, PR 1502), and his reported
+    # s(891) = 30 and s(1671) = 41 (T-586/T-587 at V0/C0, PR 1499). Earlier S5 items,
+    # including Wave 6 PR 2's beyond-horizon V3/C2 milestones and A3 reports
+    # (T-540..T-555, 28 December), Wave 6 PR 1's confirmed Lean 4 milestones at n = 17,
+    # 19, and 28 (T-465, T-534..T-539), Poojan Vachharajani's reported proofs of
+    # s(43) = 7 and s(248) = 16 (T-530/T-531), de Winter's s(30) proof T-464, FFMeat's
+    # initial s(28) report T-465, and Vachharajani's s(38) and infinite-family proofs
+    # T-466/T-467, stay in the archive.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
         "intake-2026-12-29-de-winter-karakus-reported",
+        "intake-2026-12-29-de-winter-s775-s832",
         "intake-2026-12-29-de-winter-s891-s1671",
-        "wave6-pr2-beyond-horizon-and-a3-registrations",
     ]
+    s775 = cards["intake-2026-12-29-de-winter-s775-s832"]
+    assert 'datetime="2026-12-29"' in s775
+    assert "T-588" in s775
+    assert "T-589" in s775
+    assert "V0/C0" in s775
     s891 = cards["intake-2026-12-29-de-winter-s891-s1671"]
     assert 'datetime="2026-12-29"' in s891
     assert "T-586" in s891
@@ -358,7 +364,7 @@ def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     assert 'datetime="2026-12-29"' in intake
     assert "V0/C0" in intake
     assert "V3/C3" in intake
-    w6pr2 = cards["wave6-pr2-beyond-horizon-and-a3-registrations"]
+    w6pr2 = archive_cards["wave6-pr2-beyond-horizon-and-a3-registrations"]
     assert 'datetime="2026-12-28"' in w6pr2
     assert "T-540" in w6pr2
     assert "T-541" in w6pr2
@@ -528,6 +534,7 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             ("Hakan Karakuş", "hakan-karakus"),
         ),
         "intake-2026-12-29-de-winter-s891-s1671": (("Joost de Winter", "joost-de-winter"),),
+        "intake-2026-12-29-de-winter-s775-s832": (("Joost de Winter", "joost-de-winter"),),
     }
     home = news_highlights.render(document)
     archive = render_changelog.render_news(document)
@@ -542,10 +549,11 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             f'<div class="site-news" data-news{attributes} data-contributor-plain>' in rendered
         )
         cards = _cards(rendered)
+        assert "intake-2026-12-29-de-winter-s775-s832" in cards
         assert "intake-2026-12-29-de-winter-s891-s1671" in cards
         assert "intake-2026-12-29-de-winter-karakus-reported" in cards
-        assert "wave6-pr2-beyond-horizon-and-a3-registrations" in cards
         if every:
+            assert "wave6-pr2-beyond-horizon-and-a3-registrations" in cards
             assert "wave6-pr1-lean-formalizations-t465-t537-t538" in cards
             assert "vachharajani-t530-t531-s43-s248-lean" in cards
             assert "de-winter-t464-s30-audited" in cards

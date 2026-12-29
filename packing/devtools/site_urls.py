@@ -71,7 +71,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "news.html": (
-        900_000,
+        1_000_000,
         (
             "Complete editorial News history; measured 612,868 bytes in hosted CI on PR "
             "#1340 on 19 December 2026 (past the 600,000 default page ceiling) after the "
@@ -83,7 +83,14 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "bytes (90,846 gzipped) on 23 December 2026 after converting all December News "
             "titles and prose from raw Unicode and backticked math to server-rendered "
             "KaTeX LaTeX (think-zahh, think-non5). The ceiling moves to 900,000 as a "
-            "measured choice leaving 66,682 bytes of headroom."
+            "measured choice leaving 66,682 bytes of headroom. On 29 December 2026 the "
+            "page measured 904,212 raw bytes (97,373 gzipped; 88 stories, 9,389 bytes "
+            "each on average) in hosted CI on PR #1503 and with devtools.measure_news_page "
+            "bytes, after the s(775) = 28 and s(832) = 29 card (895,437 on main). The "
+            "ceiling moves to 1,000,000 as a measured 100,000-byte step under the owner's "
+            "Keep all, raise the limit (think-3oxz), leaving 95,788 bytes, about six days "
+            "at the 28-day pace of 15,674 bytes a day; the layout fix the load checks "
+            "need is the site agent's (think-lsam, think-k8vt)."
         ),
     ),
     "index.html": (

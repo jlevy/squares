@@ -1,0 +1,41 @@
+﻿n,relation,exact_endpoint,decimal_floor_12,previous_relation,previous_endpoint,comparison_date,certificates
+30,>=,21011063/3564000,5.895359988776,>,5.89534254066,18 Dec,SquareMath-Integer-Proofs.zip
+38,>,6.580066127955,6.580066127955,>,6.58003710758,18 Dec,SquareMath-24h-Handoff.zip
+43,>,6.943630445770,6.94363044577,>,6.94337623777,18 Dec,SquareMath-24h-Handoff.zip
+58,>=,7.98035,7.98035,>=,7.975,18 Dec,SquareMath-Integer-Proofs.zip
+137,>=,2993/250,11.972,>,11.97052432,18 Dec,Turbo-packing-extended.zip
+162,>=,25961/2000,12.9805,>=,12.975,18 Dec,Turbo-packing-extended.zip
+189,>=,13993/1000,13.993,>=,13.992,18 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+217,>=,374/25,14.96,>,14.95773859,18 Dec,Turbo-packing-extended.zip
+248,>=,31929/2000,15.9645,>,15.96123714,18 Dec,Turbo-packing-extended.zip
+281,>=,1697/100,16.97,>,16.96650795,18 Dec,Turbo-packing-extended.zip
+316,>=,8987/500,17.974,>,17.96924863,18 Dec,Turbo-packing-extended.zip
+352,>=,4733/250,18.932,>,18.903681092,16 Dec,Turbo-packing-extended.zip
+353,>=,18971/1000,18.971,>,18.922770384,16 Dec,Turbo-packing-extended.zip
+354,=,19,19,>,18.963459707,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+391,>=,2492/125,19.936,>,19.910354781,16 Dec,Turbo-packing-extended.zip
+392,>=,799/40,19.975,>,19.925279747,16 Dec,Turbo-packing-extended.zip
+393,=,20,20,>,19.966692734,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+432,>=,20939/1000,20.939,>,20.915947585,16 Dec,Turbo-packing-extended.zip
+433,>=,10487/500,20.974,>,20.931849264,16 Dec,Turbo-packing-extended.zip
+434,=,21,21,>,20.969393701,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+476,>=,21957/1000,21.957,>,21.934387471,16 Dec,Turbo-packing-extended.zip
+477,=,22,22,>,21.971684093,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+521,>=,229589/10000,22.9589,>,22.938337423,16 Dec,Turbo-packing-extended.zip
+522,=,23,23,>,22.973650994,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+568,>=,119803/5000,23.9606,>,23.942380718,16 Dec,Turbo-packing-extended.zip
+569,=,24,24,>,23.975358469,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+617,>=,124811/5000,24.9622,>,24.945922254,16 Dec,Turbo-packing-extended.zip
+618,=,25,25,>,24.976854701,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+668,>=,259637/10000,25.9637,>,25.949050103,16 Dec,Turbo-packing-extended.zip
+669,=,26,26,>,25.978176631,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+721,>=,5393/200,26.965,>,26.951832839,16 Dec,Turbo-packing-extended.zip
+722,=,27,27,>,26.979353057,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+776,>=,279663/10000,27.9663,>,27.954324657,16 Dec,Turbo-packing-extended.zip
+777,=,28,28,>,27.980406759,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+833,>=,144837/5000,28.9674,>,28.956568957,16 Dec,Turbo-packing-extended.zip
+834,=,29,29,>,28.981355999,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+893,=,30,30,>,29.982215582,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+954,=,31,31,>,30.982997643,16 Dec,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+1017,=,32,32,,,,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip
+1082,=,33,33,,,,Turbo-packing-extended.zip | SquareMath-Integer-Proofs.zip

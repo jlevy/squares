@@ -1,0 +1,502 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-29T14:27Z",
+  "git_scope": "A full clone of JoostdeWinter/square-packing made at 2026-12-29T14:27Z, checked out at c94cd7679ba1e71d93152e3f64fc8ed097516d4b (committed 2026-12-29T13:25:37Z, 'Add proofs on unused area up to side 32 and of s(1590) = 40', with a Co-Authored-By trailer), the only commit that touches five_units_dec29/, found by git log with that path. The head and main by git ls-remote at 14:27Z was 07982abaf876930b0223a467ea08da125f794533, which changes only s1590_proof/README.md and leaves five_units_dec29/ unchanged. jlevy/squares#1501 links tree/main/five_units_dec29 and names no commit, so the pin is this packet's. The scope is the root LICENSE and the folder five_units_dec29/. The root LICENSE, the 62 historical periodic tables, three baseline CSV files and engine/periodic/src/check.cpp are pinned identical to copies other packets retain; everything else is retained byte-identical. No source program was built or run in writing this packet.",
+  "sources": [
+    {
+      "id": "joostdewinter-square-packing",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "c94cd7679ba1e71d93152e3f64fc8ed097516d4b",
+      "source_commit": "c94cd7679ba1e71d93152e3f64fc8ed097516d4b",
+      "committed_utc": "2026-12-29T13:25:37Z",
+      "git_tree": "b30a792c523c90d14945a7aa2d469f798942dc9f",
+      "archived_path": "packing/resources/web/de-winter-five-units-2026-12-29/square-packing",
+      "subtree_manifest": "packing/resources/web/de-winter-five-units-2026-12-29/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "five_units_dec29"
+      ],
+      "subtree_file_count": 153,
+      "subtree_total_bytes": 3855006,
+      "retained_file_count": 86,
+      "retained_total_bytes": 2213945,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "LICENSE",
+          "bytes": 1072,
+          "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+          "reason": "Retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/LICENSE"
+        },
+        {
+          "path": "five_units_dec29/baseline/1344.csv",
+          "bytes": 6277,
+          "sha256": "931fc2964f5c0ea5f6ed6c933ed1e8374186760bff58d760e0d72a793a022226",
+          "reason": "De Winter's lower_bounds_dec19_area/Public-comparison.csv at 370c42de (T-454's values), retained by the packet karakus-1494-1446-intake-2026-12-29 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1494-1446-intake-2026-12-29/inputs/de-winter-370c42de-lower_bounds_dec19_area-Public-comparison.csv"
+        },
+        {
+          "path": "five_units_dec29/baseline/1454.csv",
+          "bytes": 475,
+          "sha256": "b02ab6a1d9025c5077ec9444a11e94cf5c96c53d0ee1aae9c0c7c006a816732c",
+          "reason": "De Winter's lower_bounds_dec22_lines/bounds.csv, retained by the packet de-winter-eight-lower-bounds-2026-12-25 with the same bytes.",
+          "identical_to": "packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/bounds.csv"
+        },
+        {
+          "path": "five_units_dec29/baseline/1461.csv",
+          "bytes": 28601,
+          "sha256": "9c6c17a8ab049cb4d9a0a0cc734147cf8bd4def39810407680e32a7c8a119752",
+          "reason": "De Winter's lower_bounds_dec26_walls/bounds.csv at d195a287 (T-550's values), retained by the packet karakus-1494-1446-intake-2026-12-29 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1494-1446-intake-2026-12-29/inputs/de-winter-d195a287-lower_bounds_dec26_walls-bounds.csv"
+        },
+        {
+          "path": "five_units_dec29/engine/periodic/src/check.cpp",
+          "bytes": 30817,
+          "sha256": "993be45a6c6895a8d36ae7018aa0c37b3b4202506978b1f122b8f8dbc82c8e84",
+          "reason": "De Winter's lower_bounds_dec26_walls/src/check.cpp of jlevy/squares#1461, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/src/check.cpp"
+        },
+        {
+          "path": "five_units_dec29/historical/16.424.txt",
+          "bytes": 23574,
+          "sha256": "fc0ef30022158fead311885124ad1f4856784b6965417cc9ea00677767e05901",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.424.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.44.txt",
+          "bytes": 24013,
+          "sha256": "f1d2fe63bea96218beee10e8f67a2e99a0cf78099c7abe0122559440e1886c1f",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.44.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.4428.txt",
+          "bytes": 22393,
+          "sha256": "5989d0bc7cf170e67833cabd9fdb05689957404e942c392fc4f3545d3f122558",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.4428.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.4602.txt",
+          "bytes": 23397,
+          "sha256": "a77b4504e5416c448cb13b9acb99cd18e419922c6955e48701ec6473c5019024",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.4602.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.4766.txt",
+          "bytes": 24012,
+          "sha256": "d9bef5125ec861e025e43b24b7191dcb25a239bbdb72c85c31ff3dd4ef5d5ee4",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.4766.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.4916.txt",
+          "bytes": 23187,
+          "sha256": "ed51b616e0aa7a786deea46e892ec03e52ac18d40721dbb7561f5445da2ca1ea",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.4916.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.509.txt",
+          "bytes": 23715,
+          "sha256": "d77d7846d39aaf4e6b5bb1e3faf7ea3e5597036b4a7807f7c636ae477ae0659a",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.509.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.5108.txt",
+          "bytes": 23645,
+          "sha256": "2ca4da9ec1f5e678f087e3829a1f5c2ecc143cb7f8c55f1d242dfb1cd9f93074",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.5108.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.5266.txt",
+          "bytes": 24163,
+          "sha256": "7fb32ea9558fcfde34bc29a4a33e395ec657d368592cea2f585f72f069093818",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.5266.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.5426.txt",
+          "bytes": 24227,
+          "sha256": "fa1754babc87fa27d9df0a715ad35bea2b8edc2bae538e7bd4e92dc3cd8ae6c9",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.5426.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.56.txt",
+          "bytes": 24825,
+          "sha256": "2b6a69912ade203c3225fbdefb84feb8da520ae5b1c3c005c5916746e5641cbf",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.56.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.574.txt",
+          "bytes": 25022,
+          "sha256": "8757430b3af569552f2827030182c7e614815fe94d90ddcd1446d936e25336b2",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.574.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.584.txt",
+          "bytes": 23755,
+          "sha256": "29f7eab7071d65c36811aa1c7eb7375da0582f5930df6b2911e95fba94786647",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.584.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.6022.txt",
+          "bytes": 25355,
+          "sha256": "72b854c83cbd36a6866a98b890b8d08621e6cd5a67ce777acceecdf839c6ce14",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.6022.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.623.txt",
+          "bytes": 25081,
+          "sha256": "afdd4a3ec0df3136574750ba47a56fe0bc6355179f434a6457fbc6a9390cd509",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.623.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.64.txt",
+          "bytes": 26448,
+          "sha256": "85c01e0cd751143e468411dee66dcfe7af87c30243ef362147f781a890f6c1a4",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.64.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.6536.txt",
+          "bytes": 25548,
+          "sha256": "b32f1190f870f403e7cdba983724b867020b44c4f41828e75b539cf27e057af2",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.6536.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.6672.txt",
+          "bytes": 24627,
+          "sha256": "9afd29c1989c717a129c995d72f95943cc4568d718e0fbdbf94eb4f135d97ee4",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.6672.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.68.txt",
+          "bytes": 26044,
+          "sha256": "9a3dffaea8cb50e3fe4887976c7b6f052d58c2d6364edb428a7d10480b6cbbd3",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.68.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.6834.txt",
+          "bytes": 25294,
+          "sha256": "ac04776dbb8ac9729b62f43e2fc4c342e1c6c00cb15df09e1fb12d3f2c8f4c22",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.6834.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.699.txt",
+          "bytes": 26323,
+          "sha256": "0c7fd059069ae8a1236d4f7008ef54f48b53cc219c93845e81c6a01aea7d2621",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.699.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.709.txt",
+          "bytes": 26370,
+          "sha256": "bf1d86330d31621a0d51c2f8181d353398c8f6ae79e5747d74f1dadc7c871fff",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.709.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.7224.txt",
+          "bytes": 24496,
+          "sha256": "ffad0244fb0e1d65685e7abde09f24acb0aafbbb93dd3d75a53eff9cc28b2c35",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.7224.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.7378.txt",
+          "bytes": 24488,
+          "sha256": "556b72f14d2684d0421cf7bf8a58dbcd41f44cdac2e1873b9eeb1eb2e37d01fa",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.7378.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.75.txt",
+          "bytes": 26152,
+          "sha256": "811e61deb7d3786d273acac3c7ac43551fb09138f7b1fbc1581e2ce2cafba397",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.75.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.7614.txt",
+          "bytes": 24568,
+          "sha256": "cb301860a001ee72cd060fdc50e97f72a1625608c4c3779f062e6063777f6af7",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.7614.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.7758.txt",
+          "bytes": 25356,
+          "sha256": "9e28f68f1d82449b8ec32056b778d4d791359eb4fbdb18d85b54ec50bf04c139",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.7758.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.7912.txt",
+          "bytes": 25640,
+          "sha256": "8120162efff954888b7e01633bd69b84a9c4962a38560966adb94bb1e6dba068",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.7912.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.8.txt",
+          "bytes": 25724,
+          "sha256": "180a786c63f9a73fc7da4fdfc540b77d61729f87c939a5d6cef301e6f59cc88c",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.8.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.806.txt",
+          "bytes": 25401,
+          "sha256": "bf98cedded0b7563bf913cf39bbb34e7560854556ef7d15e607a2178ec318992",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.806.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.8218.txt",
+          "bytes": 25425,
+          "sha256": "0770cb5948cbac3db546925fa854867a56d05bdf75864a73957d229b070ede2d",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.8218.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.84.txt",
+          "bytes": 26008,
+          "sha256": "1635fffe02e9941adc2805269e0d3f7a2d9c4aa71c919af7c56b276acda5ac24",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.84.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.857.txt",
+          "bytes": 26436,
+          "sha256": "1b178ae2cfd75d1f11b69ea60ba02f1e50be41a24fa5f7794c156c0ced2ad95d",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.857.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.872.txt",
+          "bytes": 25809,
+          "sha256": "540c5ea0225536908506f0b4ca0112fa6967e5bdb501a9a3fec9637104bb88fa",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.872.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.88.txt",
+          "bytes": 26553,
+          "sha256": "731d07573db3d7f6fb0baa58e30a51276878e4c9a4951f906ecccdf5385d3954",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.88.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.8852.txt",
+          "bytes": 26078,
+          "sha256": "e6526a75cd6b2bda65336b0025cfb10ab600f1848e89ab0e9ffea31d993f794a",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.8852.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.8996.txt",
+          "bytes": 25851,
+          "sha256": "ae400ed160d158d04ae7050868079dcdfc3f4134a819db18632699783d1a7558",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.8996.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.9174.txt",
+          "bytes": 26086,
+          "sha256": "bcbb221c72b2224a9e853239a2367a1375c3006ef8ed47ecee0b5ffde092ecc2",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.9174.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.92.txt",
+          "bytes": 26536,
+          "sha256": "48478554e1d334cc611c1e7847c62959e84b1daf1761e85f50118b740315ae4e",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.92.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.933.txt",
+          "bytes": 26913,
+          "sha256": "6d33b5f872bb3606b22853de2f8451da8dcb2cfdf70ae2dbb4494653ffbb3743",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.933.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.9478.txt",
+          "bytes": 26960,
+          "sha256": "ee2f35d42cec808e931aeb140bc80ac569ac33da1742679e9f41ebb96a978695",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.9478.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/16.96.txt",
+          "bytes": 27758,
+          "sha256": "c386f30729c4e24fe63d189a1f89245247366ecb84b5771187fb4fc98cef72b6",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/16.96.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.24.txt",
+          "bytes": 24532,
+          "sha256": "3325320d0fbacfab79c895150ba0b10d722972d9e9539562240fffe3095edbd1",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.24.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.2612.txt",
+          "bytes": 25171,
+          "sha256": "a3172fdae81cae317dae746e1b70959a4fc475ccb5cc676a1948836bdde6d959",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.2612.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.2774.txt",
+          "bytes": 26183,
+          "sha256": "9cfcbaea11a0eda93d6e1c4af37c53d4931c48c0ae40c62b0c21cd93e0b3e75a",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.2774.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.28.txt",
+          "bytes": 25800,
+          "sha256": "8c917da9f8986d780aa40de1a8c0cd40cb31c9933f267ce0ef0e58afdaca8950",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.28.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.2946.txt",
+          "bytes": 25725,
+          "sha256": "a8fc84b336dd17984e89b16f6975762c0855cee5d8d940e25a8b0df96e3bd3c2",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.2946.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.316.txt",
+          "bytes": 24649,
+          "sha256": "c9bf7fc7b2c09e69b3f8c6e3067bf8f2bb21b671f6e34c8c1cc5bdfa9dfa57d9",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.316.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.32.txt",
+          "bytes": 25107,
+          "sha256": "89bb748a8865ba3877ebaa88677e097d20554e69c1d167fe5bd2425c46f8b11a",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.32.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.34.txt",
+          "bytes": 25742,
+          "sha256": "e34290fd1fed212dae4a7f22f7d6cf14ffa51e31ab6688aae0e81d528df748e0",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.34.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.3568.txt",
+          "bytes": 25576,
+          "sha256": "cc422d2e548c7b3b768aab2b7a0e0648051f810e21c90bf70ace89cd1b2a092a",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.3568.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.3714.txt",
+          "bytes": 25753,
+          "sha256": "a7c11a653d1f72253b21882e6b04870182dbda05cdfbdbd43d1ecb7bfd5b0fd3",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.3714.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.375.txt",
+          "bytes": 26185,
+          "sha256": "65b9702f970d65d195031636d7a6fcdc88f685b255e400d7fd95771ceca3cfe9",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.375.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.388.txt",
+          "bytes": 26501,
+          "sha256": "279c959bf5423571e84fa15538f7e2f166bbc49cb02f5c8203f59bcae7483c4d",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.388.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.4.txt",
+          "bytes": 26691,
+          "sha256": "7f63f33d64806953690f017abcba26a54be7937af5c9ea40d706cec63dafe1c5",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.4.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/17.4068.txt",
+          "bytes": 27033,
+          "sha256": "36fbca5ebc0aea8ce98b9e73a5773154df594a865a0cb0042bcf8c8156ffae4b",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/17.4068.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/21.13.txt",
+          "bytes": 26673,
+          "sha256": "0251bc7b1272c1aa39a9fc60b29bb40e9626fd648502e4d1b6e531e84d1464ae",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/21.13.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/21.15.txt",
+          "bytes": 26638,
+          "sha256": "8d20939a144aa8a9d6c43b4cfec67fe635b7dd0846a07373151ee77aac79f696",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/21.15.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/21.17.txt",
+          "bytes": 25708,
+          "sha256": "d8571708f3c7936a928ac423f20dbf43d3a2e9402d0fb1a1317cfb8009d7615d",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/21.17.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/21.1936.txt",
+          "bytes": 25895,
+          "sha256": "2bccc2481e92ea029d5689568c798ff79b6ad74ed0a785d13d39375ccf0c2c97",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/21.1936.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/21.21.txt",
+          "bytes": 24215,
+          "sha256": "56ae572af7f2a16099c6f9cdf1a77030fe3c3d51956f7e50931dafd28eac2c63",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/21.21.txt"
+        },
+        {
+          "path": "five_units_dec29/historical/21.2148.txt",
+          "bytes": 24786,
+          "sha256": "280ed87ac8a18d73fe8a518b2e4ba9fd8bee3e3c9b89edbec34d79a97ce62688",
+          "reason": "The 62 periodic covers of jlevy/squares#1461 as Karakus's calculator distributes them, retained by the packet karakus-1491-1494-2026-12-28 with the same bytes.",
+          "identical_to": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/winter/witnesses/21.2148.txt"
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by the root LICENSE (the folder has none of its own). The folder keeps the notices of the work it copies: baseline/LICENSE-Karakus.txt (Apache-2.0, Hakan Karakus's calculator data), baseline/SQUARES_PROJECT_LICENSE.txt and engine/ref/upstream/licenses/SQUARES_PROJECT_LICENSE.txt (the Squares Project's data, which the README says are included under CC BY 4.0), engine/ref/upstream/LICENSE-CC-BY-4.0, engine/ref/upstream/licenses/HOSONO_LICENSE.txt, and MIT notices for de Winter's engines (engine/LICENSE-de-Winter.txt, engine/periodic/LICENSE). The historical tables are de Winter's MIT witnesses of jlevy/squares#1461 as Karakus's calculator distributes them. The author submitted the folder to jlevy/squares in #1501.",
+      "claims": [
+        "five_units_dec29/PROOF.md and README.md: for every integer 6 <= k <= 31 and k^2 < n < (k + 1)^2, s(n)^2 >= min{(k + 1)^2, n + 5}; more precisely, if s(n) < k + 1 then s(n)^2 > n + 5. Hence P(sqrt(k^2 + 6)) = k^2 for 6 <= k <= 31, and the same capacity holds throughout [k, sqrt(k^2 + 6)]. Hakan Karakus's Five units above the area bound, Corollary 2, gives the capacity statement for 6 <= k <= 20 and k >= 610; his finite tests leave 24 cases in rows 21 to 31, five of which (578 and 843 from #1290, 731 from #1344 with transfers to 678 and 627) clear the threshold with earlier reported results; 19 new strict lower bounds settle the rest. family.csv records one justification per nonsquare from 37 to 1023 (ledger.py rebuilds it): in rows 21 to 31 the last eight entries of each row from #1416, #1405 and #1399, 453 from #1461's periodic covers with whole periods and the border rule, twelve from #1290 (578, 843), #1344 (627, 678, 731) and #1494 (531, 679, 680, 845, 846, 908, 971), and the 19 new checks.",
+        "five_units_dec29/PROOF.md, improvements.csv and the issue: 19 area tables (area/A-<n>-<L>.txt, header n V N S D with S = 10^9 and D = 10^10, reflected integer knots and folded nonnegative densities in units of 1/D) of total mass below n give s(n) > L at 442, 485, 530, 577, 578, 626, 730, 785, 786, 787, 842, 843, 844, 901, 903, 962, 963, 964 and 965 (L = 21.149, 22.1474, 23.141, 24.1352, 24.1559, 25.1298, 27.1202, 28.116, 28.1337, 28.1473, 29.112, 29.1292, 29.1424, 30.1083, 30.1375, 31.1, 31.117, 31.13, 31.145), and by one border step s(531) > 23.1559, s(677) > 26.1202 and s(902) > 30.117: 22 raised lower bounds up to 1,000. A computer check with the geometric engine of #1290 (engine/accelerated/check.cpp, unchanged) over 84 angle roots and up to four centre windows per table, 6,132 roots in all, shows that every unit square on each board covers mass at least 1. The table for 962 alone gives P(k + 0.10) = k^2 for 1 <= k <= 31 by 31 - k border steps. There is no Lean proof. The issue: 'GPT-6.3 Astra did the new work under my direction. Claude Opus 5.6 repeated the check of all 19 tables with the same counts, and tested the tables with a separately written program.' PROOF.md: 'GPT-6.3 Astra (OpenAI) carried out the search, the checks and the draft under Joost de Winter's direction.'"
+      ]
+    }
+  ]
+}

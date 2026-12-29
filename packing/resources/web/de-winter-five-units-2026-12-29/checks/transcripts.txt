@@ -1,0 +1,27 @@
+The 19 run logs of five_units_dec29 (jlevy/squares#1501), lane-au-1229
+
+n    kind      threads roots  nodes      leaves     minimum - 2^48  seconds
+442  trap replay   2    84    4514999    2341071       1646      78.40
+485  trap replay   2   336   11413017    5899150       3386     184.42
+530  trap replay   2   336    7952032    4110553       1228     125.87
+577  trap replay   2   336   11672297    5994252       2231     189.20
+578  original      -   336   13140720          -       1239     163.85
+626  original      -   336   15537660          -       1787     179.50
+730  trap replay   2   336   11651671    6046383        453     218.34
+785  trap replay   2   336   11542487    6023148       3061     232.23
+786  original      -   336   13594302          -       3910     195.65
+787  original      -   336   24317908          -        407     242.22
+842  trap replay   2   336   14048209    7284545       2411     285.27
+843  trap replay   2   336   21770313   11406223         95     334.49
+844  trap replay   2   336   28373092   15086695        528     416.21
+901  trap replay   2   336   13895781    7263143        611     238.20
+903  trap replay   2   336   38475464   20902978         11     449.43
+962  original      -   336   17283140          -        609     298.82
+963  trap replay   2   336   16093966    8411134        374     342.62
+964  original      -   336   21389311          -        899     289.52
+965  original      -   336   23489687          -        382     348.22
+
+12 trap replays and 7 original checks; 6132 roots in all, every progress line complete, every original check at 0 unresolved, every minimum at least 2^48 and every digest the released table's.
+Seconds as logged (wall for the trap replays): total 4812.46 (80.2 minutes), largest 449.43 at n = 903, smallest 78.40 at n = 442.
+Trap replays (12, two threads each by their first lines): 3094.68 wall seconds; original checks: 1717.78.
+No log states a CPU time, and none is of the one-core replay by a second model that the README times at no more than 158 seconds a table and 24 minutes in all: 17 of the 19 logged runs exceed 158 seconds. The README's and the issue's times are their statements, not a log's.

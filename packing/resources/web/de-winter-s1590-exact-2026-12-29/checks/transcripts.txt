@@ -1,0 +1,19 @@
+side 40: starting boxes ((K + 1)//2 * 24)^2 * 27 = 6,220,800 (stated 6,220,800: True)
+search-replay.log: deficit line 24768291638376/2473901162496 = K^2 - stated mass, c = 10: True
+  columns 0..19 once each, in consecutive rows: True; open 0; cumulative counts and times: True
+  bounds 476,948,018, accepted 241,358,891, special 451,036; minimum 24,376 ticks; 'PROVED: s(40^2-10) = s(1590) = 40'
+  totals as README.md states: True
+  23 lines of run, then a blank line and the shell's timing: True; real 2341.588 s, user 2821.626 s, sys 11.703 s
+  last row at 2341 s wall-clock, within 1 s of real: True; user + sys = 2833.329 CPU-s = 47.22 CPU-min, user 47 min 1.626 s, the README's 'about 47 CPU minutes': True; user / real = 1.21
+  the README's 21-minute repeat on one core and the issue's 20 to 50 minutes of processor time are prose; no log holds them
+  PASS
+  control, a column row removed: refused
+  control, an open box: refused
+  control, c = 9 in the deficit line: refused
+  control, the PROVED line removed: refused
+  control, another total of bound evaluations: refused
+  control, a failed start between two rows: refused
+replay.py: TABLE = sha256 of side40.txt (c84715b5f4a782c0...): True
+  SOURCE = sha256 of verify.c (e14527bef2f53780...): True
+  the one total it requires equals the README's: True
+  PASS
