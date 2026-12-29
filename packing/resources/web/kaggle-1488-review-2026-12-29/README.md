@@ -87,14 +87,62 @@ SHA-256 `f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5`, fetc
 again on 29 December 2026), below T-565 at 542 and T-566 at 794, 919 and 970, and below
 every earlier open report at its count.
 
+## The 818 Packing of 29 December
+
+On 29 December 2026 de Winter's comment on the issue
+([issuecomment-8187036718](https://github.com/jlevy/squares/issues/1488#issuecomment-8187036718))
+points, for 818, to goodpjw2008's dataset at version 330 in place of the Donutlol720
+file, at `submission.csv` lines 334155 to 334972, with `s(818) <= 28.993775260254`
+rounded up. This is a check, not a registration: whether the packing is registered, and
+its credit, are the owner's (`think-pu2m`).
+
+| Source | Version | File read | Bytes | SHA-256 |
+| --- | --- | --- | ---: | --- |
+| goodpjw2008, [Squares in Squares Union and Register Packings](https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/330) | 330, created 2026-12-29T08:35:56Z | `submission.csv` | 26,328,650 | `83c21673e5b36249e60c2ec0cd2e335c9d96963c3b05248ba23c4aeb2b782526` |
+| the same | 330 | `per_n.csv`, for its credit columns | 384,582 | `3888cd99ad29d71f90ae2e9745526bb67d5c1c22aec595709a6344a72d7a81d3` |
+
+Both were fetched at 17:43Z from the same API address as above, each into a new empty
+directory; the dataset's Kaggle metadata gives CC BY 4.0 and a current version of 335.
+Nothing of them is retained.
+
+[`programs/check_818.py`](programs/check_818.py) is this check's driver, run from
+`packing/` with the project interpreter and `-I`, its `sys.path` line naming the
+worktree it ran in:
+
+```bash
+.venv/bin/python -I resources/web/kaggle-1488-review-2026-12-29/programs/check_818.py \
+  SUBMISSION_CSV 334155 334972 818 positive duplicate-square-overlap \
+  square-translated-outside-container
+```
+
+It reads the named lines under the file's header through the same adapter, and decides
+them on the same two routes with the GMP backend; `out/n818-v330.jsonl` is what it
+printed.
+
+- **The named lines are exactly the file's 818 rows**: 818 rows in the span and in the
+  file, the first at line 334155 and the last at line 334972.
+- **Accepted on both routes**, with no failure and 334,153 pairs decided, at a 12-place
+  ceiling of `28.993775260254`, equal to the comment's.
+- **Both controls are refused on both routes**: the duplicate-square control and the
+  outside-container control.
+- **The three jobs took 652 CPU-seconds.**
+
+The side is below the standing witness at 818 that the issue's entry names, GeiserX's
+28.995452477293878, and below the Donutlol720 file's 28.993788 as the issue states it.
+At 818, `per_n.csv` at version 330 gives the credit as a chain from Areeb Ali's file of
+5 December through later improvements, the last of them jazivxt's file of 29 December
+and the dataset's own contact polish, and gives jazivxt in its `origin` column.
+
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `programs/kaggle_exact.py` | the driver, as run |
 | `programs/summarize.py` | writes `out/summary.json` from the runs |
+| `programs/check_818.py` | the driver of the 818 check of 29 December, as run |
 | `out/runs/n<N>.jsonl` | each count's job lines |
 | `out/summary.json` | per count: source, rows' digest, ceiling, both routes, controls, credit columns |
+| `out/n818-v330.jsonl` | the 818 check's job lines |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

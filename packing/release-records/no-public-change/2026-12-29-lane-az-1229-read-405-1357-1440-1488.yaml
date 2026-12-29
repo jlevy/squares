@@ -1,0 +1,38 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+  - packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The intake pass of 29 December 2026, lane AZ (lane-az-1229, think-eihn, under
+  think-sy2r): reads the comments of 29 December on jlevy/squares#405, #1357, #1440 and
+  #1488 into their entries in result-requests.yaml, with read_through, a notes paragraph
+  each, and three not-registered results queued on the owner's beads (#1357's version
+  1.2, #1440's Lean formalization, #1488's 818 packing at version 330); adds a dated note
+  to T-465 in results.yaml that the source's version 1.2 reports no native evaluation,
+  unreplayed; and adds the 818 check's driver and receipt to the #1488 packet, with a
+  section in its README. No rung, claim, bound, credit, block or register count changes.
+  Measured with devtools.compare_paper_renders, each path alone, the math passes in
+  /usr/bin/google-chrome (SQPACK_CHROMIUM). Against origin/main at 695291a0c0, with
+  result-requests.yaml or the packet README swapped in, all four papers are byte-identical
+  across the three renders (55, 43, 43 and 43 files). With results.yaml swapped in, the
+  optimality review, the threshold-bound review and the survey are byte-identical, and
+  the explainer is deterministic and differs from main's only in the register count it
+  reads ("one of 592 results the framework has registered so far" here, 589 on main),
+  which is the three entries draft pull request 1503 registers, not this change; against
+  this branch's base 0e3539d808, its head, with results.yaml swapped in, all four papers
+  are byte-identical. No PDF was printed, and every paper keeps its version: v0.4.36,
+  v0.1.11, v0.1.4 and v0.2.7.
