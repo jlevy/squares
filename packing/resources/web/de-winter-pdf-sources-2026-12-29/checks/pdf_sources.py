@@ -7,7 +7,7 @@ For each of s775_s832_proof/ and s891_s1671_proof/, reads the README.md and SHA2
 - the two SHA256SUMS differ in the README's line only, which at 8323c89 is the SHA-256 of the README retained here;
 - the two READMEs differ in one line, and deleting the sentence `SENTENCE` from the new line gives the old one.
 
-It also reads the four timing files of pdf_sources/ against the eight-thread rows of s775_s832_proof/Replay.md.
+It also reads the four timing files of pdf_sources/ against the eight-thread native rows of s775_s832_proof/Replay.md.
 Two altered inputs are controls: a README with one more word changed, and a SHA256SUMS with the PDF's digest
 changed. Runs no program of the source and imports nothing from it; exits 1 if a statement fails or a control is
 not refused.

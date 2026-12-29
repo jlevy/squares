@@ -1,0 +1,39 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Fixes from round 1 of the reviews of pull request 1504 (reviews A and B), made by lane
+  BF on lane-bb-1229 over ae3e34b406 (under think-sy2r and coord-1225). In
+  packing/campaign/result-requests.yaml, #1488's entry gains a blocked entry of type
+  owner-decision naming think-pu2m and think-m4ot (A1), and #1498's notes count the eleven
+  files of pdf_sources/fonts/ as eight fonts and their three licence texts (A5, B5). In
+  packing/frontier/results.yaml, T-580's next_rung says that the second program is the
+  source's own ordinary-case checker on a board just above the exact side, that by the
+  source's account it excludes 21 of the 37 exceptional classes, that the other 16 need an
+  exact program at the exact side, and that an independent route needs one written apart
+  from the producer's programs; its notes say the checker was written separately from the
+  programs in gpt/ (A2, B1). No id, rung, status, claim, case lane, house, drawing or
+  n = 11 bound changes, and no paper's methods or layout. On the tree with these changes,
+  devtools.compare_paper_renders --baseline origin/main (e73b9c946a) rendered each paper
+  into empty site directories, with the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with main's copy of the path swapped
+  in, once with --path packing/frontier/results.yaml and once with --path
+  packing/campaign/result-requests.yaml: each time all four papers are byte-identical
+  across the three renders, the explainer's 55 files and 43 for each of the others. Main's
+  copies also lack the branch's earlier changes to those paths, which their own records
+  measure, so the swaps cover them too. No PDF was printed; each prints from that HTML.
+  Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

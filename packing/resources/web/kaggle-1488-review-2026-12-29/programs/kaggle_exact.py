@@ -5,7 +5,10 @@ usage: kaggle_exact.py CSV FORMAT N [CONTROL...]   (FORMAT: goodpjw | miranda)
 Prints one JSON line per job.
 """
 import io, json, sys, time, hashlib
-sys.path.insert(0, "/home/user/wt-ap/packing")
+from pathlib import Path
+# The packing root: the nearest directory above this file that holds devtools/.
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents
+                            if (p / "devtools").is_dir())))
 from fractions import Fraction
 from devtools import upper_bound_reports as ubr
 from devtools import evand_arrangement_reports as kernel

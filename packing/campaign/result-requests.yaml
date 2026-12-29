@@ -64803,6 +64803,11 @@ issues:
     - think-pu2m
     - think-m4ot
     - think-31o1
+  blocked:
+    type: owner-decision
+    reason: >-
+      Whether A2 covers the version 330 packing at 818 and its credit, and whether the
+      Donutlol720 pointer is imported or dropped (think-pu2m, think-m4ot).
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 29 December 2026 from the issue body (think-pu2m, lane-ap-1229, under think-sy2r);
     the issue had no comment when read. The account JoostdeWinter is Joost de Winter, as on his earlier
@@ -65693,7 +65698,8 @@ issues:
     identical"; the tables, the logs and verify.c did not change. It closes: "GPT-6.3
     Astra wrote the notes and the scripts. Claude Opus 5.6 prepared the folder and compared
     the PDFs." The packet de-winter-pdf-sources-2026-12-29 retains pdf_sources/ at that
-    commit, but for its eleven font files (3.4 MB, pinned by digest), with the two proof
+    commit, but for the eleven files of pdf_sources/fonts/, eight fonts and their three
+    licence texts (3.4 MB, pinned by digest), with the two proof
     folders' README.md and SHA256SUMS as the commit changes them. Checked here (its
     checks/pdf_sources.py): the SHA-256 each SHA256SUMS states at 8323c89 for
     SquareMath-775-832.pdf and Proof.pdf is that of the copy this record retains, in

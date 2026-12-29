@@ -74,6 +74,12 @@ Of the 26 files in the manifest, 14 are retained byte-identical at their upstrea
 `pdf_sources/README.md`, `build.py`, `note.py`, `refs.py`, `make_proof.py`,
 `requirements.txt` and the four timing files, and `README.md` and `SHA256SUMS` of
 `s775_s832_proof/` and of `s891_s1671_proof/` as this commit changes them.
+Those four belong to subjects whose packets,
+[`de-winter-s775-s832-exact-2026-12-29`](../de-winter-s775-s832-exact-2026-12-29/README.md)
+and
+[`de-winter-s891-s1671-exact-2026-12-29`](../de-winter-s891-s1671-exact-2026-12-29/README.md),
+pin `2b8a0ac` and `1dd4188`; they are kept here because a new packet for either subject
+at this pin would take the existing packet’s name, on the same date.
 Twelve are **pinned by digest only**:
 
 - the eleven files of `pdf_sources/fonts/`, eight TrueType fonts of 3,369,416 bytes and
@@ -101,10 +107,10 @@ those PDFs.
   had, as the comment says. Each README differs
   from the retained one in one line (line 5 and line 54), and deleting the sentence “Its
   source is in [pdf_sources](../pdf_sources).” from it gives the old line, so the change
-  adds that link and nothing else. The four timing files equal the eight-thread rows of
-  `s775_s832_proof/Replay.md` (713.58, 723.74, 380.34 and 406.89 CPU-seconds; 95.12,
-  102.60, 48.56 and 59.31 wall-seconds). Its two controls, a README with one more word
-  changed and a `SHA256SUMS` with the PDF’s digest altered, are refused.
+  adds that link and nothing else. The four timing files equal the eight-thread native
+  rows of `s775_s832_proof/Replay.md` (713.58, 723.74, 380.34 and 406.89 CPU-seconds;
+  95.12, 102.60, 48.56 and 59.31 wall-seconds). Its two controls, a README with one more
+  word changed and a `SHA256SUMS` with the PDF’s digest altered, are refused.
 
 Run from `packing/` as
 `.venv/bin/python -I resources/web/de-winter-pdf-sources-2026-12-29/checks/pdf_sources.py NEW_ROOT OLD_775_FOLDER OLD_891_FOLDER`,
@@ -121,7 +127,10 @@ re-derives the record and the manifest from the retained files.
 
 ## Still to Do
 
-Nothing of its own. The audits of the two proofs, which read the PDFs, are `think-6uza`’s.
+One rebuild, which `think-6uza`’s notes carry: making both PDFs again from the retained
+scripts, in a sandbox with ReportLab pinned and the fonts fetched by their digests, would
+test the source’s claim that they give the published PDFs.
+The audits of the two proofs, which read the PDFs, are `think-6uza`’s too.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
