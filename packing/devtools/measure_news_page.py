@@ -452,8 +452,9 @@ def parse_html_ms(browser: Browser, url: str) -> dict[str, Any]:
     }
 
 
-def rendering(directory: Path, runs: int) -> dict[str, Any]:
-    """`check_site_rendering DIR --page news.html --runs RUNS`, as its CLI runs it."""
+def rendering(directory: Path, runs: int, *, page: str = PAGE) -> dict[str, Any]:
+    """`check_site_rendering DIR --page PAGE --runs RUNS`, as its CLI runs it, for
+    `news.html` unless another page is named (`measure_results_page` names its own)."""
     completed = subprocess.run(
         [
             sys.executable,
@@ -461,7 +462,7 @@ def rendering(directory: Path, runs: int) -> dict[str, Any]:
             "devtools.check_site_rendering",
             str(directory),
             "--page",
-            PAGE,
+            page,
             "--runs",
             str(runs),
         ],

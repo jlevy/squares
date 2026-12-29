@@ -108,9 +108,13 @@ async (options) => {
   const specimen = document.createElement("div");
   specimen.innerHTML = meters;
   document.querySelector(".site-page")?.append(specimen);
+  // A bar is filled by `site.css` from its meter's `data-level`, so its paint is the
+  // measure: a filled bar is one whose background is not transparent.
+  /** @param {Element} bar */
+  const painted = (bar) => getComputedStyle(bar).backgroundColor !== "rgba(0, 0, 0, 0)";
   const samples = [...specimen.querySelectorAll(".site-significance")].map((meter) => {
     const style = getComputedStyle(meter);
-    const bars = [...meter.querySelectorAll(".site-significance-bar")];
+    const bars = [...meter.querySelectorAll(".site-significance-bars > *")];
     return {
       level: Number(meter.getAttribute("data-level")),
       label: meter.getAttribute("aria-label"),
@@ -126,13 +130,13 @@ async (options) => {
         meter.getBoundingClientRect().left +
         meter.getBoundingClientRect().right -
         (bars.at(-1)?.getBoundingClientRect().right ?? 0),
-      filled: bars.filter((bar) => bar.getAttribute("data-filled") === "true").length,
+      filled: bars.filter(painted).length,
       bars: bars.map((bar) => ({
         height: bar.getBoundingClientRect().height,
         width: bar.getBoundingClientRect().width,
         fill: getComputedStyle(bar).backgroundColor,
         border: Number.parseFloat(getComputedStyle(bar).borderTopWidth),
-        filled: bar.getAttribute("data-filled") === "true",
+        filled: painted(bar),
       })),
     };
   });

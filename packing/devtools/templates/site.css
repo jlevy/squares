@@ -1595,22 +1595,34 @@ body {
   vertical-align: baseline;
   white-space: nowrap;
 }
+/* Each bar is an empty `<i>` with no class (`overview_sections.SIGNIFICANCE_BAR`),
+   and the meter's own `data-level` fills the first that many: the level is said once,
+   so a meter cannot fill more or fewer bars than its accessible name states, and a row
+   of `results.html` does not carry five classed bars (think-onf6). */
 .site-significance-bars {
   display: inline-flex;
   gap: 0.12em;
 }
-.site-significance-bar {
+.site-significance-bars > i {
   background: transparent;
   block-size: 0.6em;
   border: 1px solid currentColor;
   box-sizing: border-box;
   inline-size: 0.5em;
 }
-.site-significance-bar[data-filled="true"] {
+.site-significance[data-level="1"] > .site-significance-bars > :nth-child(-n + 1),
+.site-significance[data-level="2"] > .site-significance-bars > :nth-child(-n + 2),
+.site-significance[data-level="3"] > .site-significance-bars > :nth-child(-n + 3),
+.site-significance[data-level="4"] > .site-significance-bars > :nth-child(-n + 4),
+.site-significance[data-level="5"] > .site-significance-bars > :nth-child(-n + 5) {
   background: currentColor;
 }
 @media (forced-colors: active) {
-  .site-significance-bar[data-filled="true"] {
+  .site-significance[data-level="1"] > .site-significance-bars > :nth-child(-n + 1),
+  .site-significance[data-level="2"] > .site-significance-bars > :nth-child(-n + 2),
+  .site-significance[data-level="3"] > .site-significance-bars > :nth-child(-n + 3),
+  .site-significance[data-level="4"] > .site-significance-bars > :nth-child(-n + 4),
+  .site-significance[data-level="5"] > .site-significance-bars > :nth-child(-n + 5) {
     background: CanvasText;
   }
 }
