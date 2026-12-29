@@ -65388,9 +65388,9 @@ issues:
     asa.jp's unmodified checker printed no PROVED; it thanks the author for the answer on
     #1490 and takes its five-part list as the review's scope; and it names #1498, whose
     verify.c matches this folder's in the 557 lines before main, as getting its own reply.
-    It puts no informational question, because the issue's open question had been
-    answered on #1490 at 10:06:10Z. It states T-586 and T-587 at V0/C0, recorded and
-    current, and names think-6uza and think-6y7b.
+    It puts no informational question: the one question about this checker had been
+    asked on #1490 and was answered there at 10:06:10Z. It states T-586 and T-587 at
+    V0/C0, recorded and current, and names think-6uza and think-6y7b.
 - number: 1498
   title: 's(775) = 28 and s(832) = 29, so s(k² − 9) = k for every k ≥ 28'
   author: JoostdeWinter
