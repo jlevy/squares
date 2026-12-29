@@ -5,7 +5,7 @@ title: "Intake of #1501: s(n)^2 >= min{(k+1)^2, n + 5} for k = 21..31 and 22 rai
 kind: task
 status: in_progress
 priority: 1
-version: 6
+version: 7
 delegate: lane-au-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T14:22:28.804Z
-updated_at: 2026-12-29T14:44:21.000Z
+updated_at: 2026-12-29T15:52:29.402Z
 started_at: 2026-12-29T14:22:44.496Z
 ---
 Issue #1501 by JoostdeWinter, opened 2026-12-29T13:38:03Z: for every k from 6 to 31, a square of side at most sqrt(k^2 + 6) holds at most k^2 unit squares; more strongly s(n)^2 >= min{(k + 1)^2, n + 5} for k^2 < n < (k + 1)^2. Karakus (Five units above the area bound, Corollary 2) proved k = 6..20 and k >= 610; the cases k = 21..31 are new. Of the 24 values Karakus's method leaves open there, 5 rest on earlier lower bounds (#1290, #1325, #1344, #1399, #1405, #1416, #1461, #1494, per PROOF.md) and 19 on new cell-and-segment tables, which also raise 22 lower bounds up to n = 1000. Files: JoostdeWinter/square-packing tree/main/five_units_dec29, added by c94cd76 (13:25:37Z). Stages 1-3 on a branch from PR 1502's head, opened with #1500's slice once PR 1502 merges.
@@ -88,3 +88,28 @@ wall-minutes on two threads by the logs; an independent route exists: the clean 
 the #1246 review, which the #1290 review pointed at the same grid format
 (r1290_grid_cleanroom.py), at several CPU-hours for these sides; check of the case split
 against the record (done here) and of the whole-period masses at 1002, 1008, 1013.
+## Stages 2 and 3, lane-au-1229, 2026-12-29T16:20Z
+
+Commits on lane-au-1229 (local, from 2a5341cc61, not pushed):
+- e18e8e5af1 retain: packet packing/resources/web/de-winter-five-units-2026-12-29/ by
+  acquire_source at c94cd767 (153 pinned, 86 retained, 2,213,945 bytes; 67 pinned
+  identical to copies other packets retain; SquarePacking.pdf retained per finding A4),
+  checks/ (mass.py, transcripts.py, record_1501.py, checker_diffs.py with outputs), keys
+  [de Winter five units 2026-12-29] and [de Winter 22 lower bounds 2026-12-29], census
+  spans unresolved.
+- aa9146d6fc register: T-591 (rows 21..31 of the five-unit statement, 572 counts, V0/C0,
+  S3 drafted) and T-592 (22 lower bounds 442..965, V0/C0, S3 drafted), evidence
+  E-de-winter-1501-five-units-report and E-de-winter-1501-22-lower-report, coverage
+  de-winter-1501-five-units-2026-12-29 and de-winter-1501-22-lower-2026-12-29, #1501's
+  request entry at triage done (validation think-cq12; rows 6..20 and P(k + 0.10) = k^2
+  not registered), views regenerated, no-public-change record
+  2026-12-29-lane-au-1229-register-t591-t592 (explainer register count 589 -> 591 only).
+  Positions: both current. No case record changes.
+- aa62a48649 re-pin DATA_REVISION to aa9146d6 (release_pin --check passes).
+
+Known: T-590 is lane AT's (#1500), so this branch alone fails check_results' contiguity
+(the only register problem) and the seven tests that assert check_results exits 0;
+it clears when lane AT's register merges. Drafts (not posted):
+scratchpad/pass-1229/ack-1501.md and news-1501.yaml. Open for the owner: whether to
+register family.csv's 15-period extensions at 1001..1015 (six exceed the record), and
+think-cq12's description (pin, table format, unregistered inputs, price).
