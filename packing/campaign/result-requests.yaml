@@ -65361,13 +65361,15 @@ issues:
     09:03Z, and the intake label. It links tree/main/s891_s1671_proof, a branch and no
     commit; the pin is this lane's, 1dd4188 (07:33:53Z on 29 December 2026, with a
     Co-Authored-By trailer naming Claude Opus 5.6), the head by git ls-remote at 08:46Z
-    and the only commit that touches the folder. All 31 lines of the folder's SHA256SUMS
-    hold. upstream/verify_exact.c is exact/verify_exact.c of
-    asa20261224/squares-k2-minus-10 at 8c7ba69, byte for byte, and rigorous/CORE-PROOF.md
-    is the copy of asa.jp's PROOF.md that #1490's packet retains. Programs written at
-    triage (the packet's checks/) recompute both totals exactly from the tables, check
-    the transcripts against the prose, and measure verify.c's changes: 370 lines against
-    verify31.c, 548 against the checker the #1405 and #1416 reviews audited.
+    and the only commit that touches the folder.
+
+    All 31 lines of the folder's SHA256SUMS hold. upstream/verify_exact.c is
+    exact/verify_exact.c of asa20261224/squares-k2-minus-10 at 8c7ba69, byte for byte, and
+    rigorous/CORE-PROOF.md is the copy of asa.jp's PROOF.md that #1490's packet retains.
+    Programs written at triage (the packet's checks/) recompute both totals exactly from
+    the tables, check the transcripts against the prose, and measure verify.c's changes:
+    370 lines against verify31.c, 548 against the checker the #1405 and #1416 reviews
+    audited.
 
     The project's final comment of 29 December 2026 (13:58:59Z, issuecomment-8187921526),
     posted from the jlevy account by coord-1225 (think-sy2r) after the deploy of
@@ -65378,12 +65380,17 @@ issues:
     think-6uza stays open for the read, the replay and the independent checker. Its text
     started from the reply drafted at triage and from `check_requests --draft 1496` as
     rendered on main at 6cc935fb86, and was edited by hand to the house style and checked
-    against main: it keeps the lower bounds held at 891 (T-543 at V3/C2, T-550 at V0/C0)
-    and says 891 has no case record and 1671 no earlier entry; it says only 891 and 1671
-    are new counts, 892 to 900 standing on T-540 and 1672 to 1681 on T-548 and T-540; it
-    says asa.jp's unmodified checker printed no PROVED; it thanks the author for the answer
-    on #1490 and takes its five-part list as the review's scope; and it names #1498, whose
+    against main.
+
+    The comment keeps the lower bounds held at 891 (T-543 at V3/C2, T-550 at V0/C0) and
+    says 891 has no case record and 1671 no earlier entry; it says only 891 and 1671 are
+    new counts, 892 to 900 standing on T-540 and 1672 to 1681 on T-548 and T-540; it says
+    asa.jp's unmodified checker printed no PROVED; it thanks the author for the answer on
+    #1490 and takes its five-part list as the review's scope; and it names #1498, whose
     verify.c matches this folder's in the 557 lines before main, as getting its own reply.
+    It puts no informational question, because the issue's open question had been
+    answered on #1490 at 10:06:10Z. It states T-586 and T-587 at V0/C0, recorded and
+    current, and names think-6uza and think-6y7b.
 - number: 1498
   title: 's(775) = 28 and s(832) = 29, so s(k² − 9) = k for every k ≥ 28'
   author: JoostdeWinter
