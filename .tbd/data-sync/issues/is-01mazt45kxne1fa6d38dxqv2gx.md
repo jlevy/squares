@@ -1,11 +1,11 @@
 ---
 type: is
 id: is-01mazt45kxne1fa6d38dxqv2gx
-title: "Stage 4 review of #1494 (Karakuş): s(n) >= min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)} for every n >= 36, dominating T-180, and 229 lower bounds from n = 315 to 1014 by tapered interpolation of de Winter's covers (67b915fc4a47; T-615, T-616)"
+title: "Stage 4 review of #1494 (Karakuş): s(n) >= min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)} for every n >= 36, dominating T-180, and 229 lower bounds from n = 315 to 1014 by tapered interpolation of de Winter's covers (67b915fc4a47; T-584, T-585)"
 kind: task
 status: in_progress
 priority: 2
-version: 6
+version: 7
 delegate: coord-1225
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:30:00.573Z
-updated_at: 2026-12-29T08:27:44.056Z
+updated_at: 2026-12-29T08:28:01.477Z
 started_at: 2026-12-29T08:27:22.662Z
 ---
 Stage 4 mathematical review owed for jlevy/squares#1494 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-615 (the general bound) and T-616 (the 229 counts).
