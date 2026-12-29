@@ -5,7 +5,7 @@ title: "Intake of #1500: s(1590) = 40 (de Winter, the #1496 checker), so s(k^2 -
 kind: task
 status: in_progress
 priority: 1
-version: 6
+version: 7
 delegate: lane-at-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T14:22:28.106Z
-updated_at: 2026-12-29T14:44:15.280Z
+updated_at: 2026-12-29T15:17:47.129Z
 started_at: 2026-12-29T14:22:43.688Z
 ---
 Issue #1500 by JoostdeWinter, opened 2026-12-29T13:36:52Z: s(1590) = 40, by a cell-and-segment weight table of side 1/24 on the 40 x 40 board (total weight 1589.988 < 1590), checked by a verify.c the author says is identical in its mathematical part to #1496's. With T-587 (s(1671) = 41) and T-555 (asa.jp, k >= 42) it would give s(k^2 - 10) = k for every k >= 40. Files: JoostdeWinter/square-packing tree/main/s1590_proof, added by c94cd76 (13:25:37Z) with a link fix in 07982ab (13:26:50Z). Stages 1-3 (triage, packet, registration as reported under owner decision A3) on a branch from PR 1502's head, opened as its own PR once PR 1502 merges. The audit of verify.c is shared with think-6uza.
@@ -38,3 +38,10 @@ Checked at triage (packet checks/, run with -I on retained files; no source prog
 Validation price: stage 4 is think-6uza's audit of #1496's checker plus the two statements, and a replay of side40.txt with the source's packaged program: 0.35 to 0.83 CPU-h by the source's statements (README's 21-min repeat; log's 2,833 CPU-s; issue's 20 to 50 min), not measured. Second route: think-6y7b's independent checker, 1.7 to 16.6 CPU-h by area scaling from side 31. Nothing here decides the covering without the source's code; the mass and the format are decided.
 
 Acknowledgement: drafted as the import reply (this PR registers T-590), not posted.
+
+Stages 2 and 3, lane-at-1229, 2026-12-29 15:35Z, committed locally on branch lane-at-1229 (base 2a5341cc61, PR 1502's head); nothing pushed or posted.
+- e0f939505c retain: packet packing/resources/web/de-winter-s1590-exact-2026-12-29 at 07982ab (15 pinned, 8 retained, 2,392,981 bytes; 7 pinned-only, identical to s952's and s891-s1671's copies), checks/ (mass, transcripts, checker_diffs, neighbours), bibliography key [de Winter s1590 exact 2026-12-29], census spans, #1500 at triage pending, no-public-change record (all four papers byte-identical).
+- 85d34a2392 register: T-590 (optimality, V0/C0 under A3, S4 as T-587; novelty previously-published), E-de-winter-1500-s1590-report, source coverage de-winter-1500-s1590-exact-2026-12-29, #1500 at triage done with validation [think-6uza], regenerated views; no-public-change record (only the explainer's register count, 589 -> 590).
+- 63b16a903e release: re-pin DATA_REVISION to 85d34a23 (release_pin --check passes).
+Validation: packing-validate --records 54/54 steps (116 s and 147 s); the 17-file pytest set 1630 passed (998 s); acquire_source --check PACKET_MATCHES_ITS_CONTRACT; check_added_blobs --base 2a5341cc61 --head HEAD PASS; check_release_impact --baseline-ref 2a5341cc61 every candidate disposed.
+Stage 4 owed on think-6uza: read verify.c's two statements beyond #1496's audit; replay side40.txt with the packaged checker (no log of it exists: Changes.md says the logged run used a more permissive input guard). Drafts (not posted): pass-1229/ack-1500.md, pass-1229/news-1500-t590.yaml.
