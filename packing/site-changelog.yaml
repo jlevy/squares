@@ -6,6 +6,36 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: intake-2026-12-29-de-winter-s775-s832
+  date: '2026-12-29'
+  title: 'Reported exact values at 775 and 832 (T-588, T-589)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers Joost de Winter’s cell-and-segment proofs, after asa.jp’s method and
+      checker, of s(775) = 28 (T-588, S5) and s(832) = 29 (T-589, S5), which with T-586,
+      T-579 and T-548 would give s(k² − 9) = k for every k ≥ 28. Both are unaudited, at
+      V0/C0 under owner decision A3.
+  topics: [optimality]
+  categories: [records]
+  pull_requests: [1502]
+  issues: [1498]
+  result_ids: [T-588, T-589]
+  summary: >-
+    Two reported proofs by [Joost de Winter](packing/contributors/people/joost-de-winter.md),
+    $s(775) = 28$ (`T-588`) and $s(832) = 29$ (`T-589`). Each puts weight tables on cells
+    of side 1/24 and on grid-line segments, with exact mass below 775 and 832; the
+    source's program, which shares its code before `main` with the checker of
+    $s(891) = 30$ (`T-586`), reports the covering. With `T-586`, `T-579` and `T-548` they would extend
+    $s(k^2 - 9) = k$ to every $k \ge 28$. Both are registered at `V0/C0` under decision
+    A3; the audit and replay are pending (`think-6uza`).
+  references:
+  - label: The exact value at 775 (T-588)
+    target: https://squaremath.org/result/t-588.html
+  - label: The exact value at 832 (T-589)
+    target: https://squaremath.org/result/t-589.html
+  - label: The retained tables and checker at 775 and 832
+    target: packing/resources/web/de-winter-s775-s832-exact-2026-12-29/README.md
 - id: intake-2026-12-29-de-winter-s891-s1671
   date: '2026-12-29'
   title: 'Reported exact values at 891 and 1671 (T-586, T-587)'
@@ -4764,6 +4794,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1502
+  title: "Intake of #1498: register de Winter's s(775) = 28 and s(832) = 29 as T-588 and T-589, with PR 1499's stage 7"
+  merged_at: '2026-12-29T16:03:41Z'
+  base_ref: main
+  merge_commit: 695291a0c01fa170e024cb74e089fb8630ccb703
 - number: 1499
   title: "Intake of #1496: register de Winter's s(891) = 30 and s(1671) = 41 as T-586 and T-587"
   merged_at: '2026-12-29T13:37:15Z'
@@ -5812,6 +5847,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1502
   - 1499
   - 1497
   - 1495

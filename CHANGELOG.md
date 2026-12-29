@@ -23,6 +23,16 @@ Significance S5: Registers as reported, under owner decision A3, Joost de Winter
 
 Issues, PRs and supporting records: [Issue \#1462](https://github.com/jlevy/squares/issues/1462) · [Issue \#1485](https://github.com/jlevy/squares/issues/1485) · [Issue \#1486](https://github.com/jlevy/squares/issues/1486) · [Issue \#1488](https://github.com/jlevy/squares/issues/1488) · [Issue \#1489](https://github.com/jlevy/squares/issues/1489) · [Issue \#1490](https://github.com/jlevy/squares/issues/1490) · [Issue \#1494](https://github.com/jlevy/squares/issues/1494) · [PR \#1495](https://github.com/jlevy/squares/pull/1495) · [The exact value at 41 (T-580)](https://squaremath.org/result/t-580.html) · [The exact value at 952 (T-579)](https://squaremath.org/result/t-579.html) · [Karakuş’s 229 lower bounds (T-585)](https://squaremath.org/result/t-585.html) · [The retained selector tables at 58, 93 and 217](packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md).
 
+<a id="changelog-entry-intake-2026-12-29-de-winter-s775-s832"></a>
+
+#### Reported exact values at 775 and 832 (T-588, T-589)
+
+Significance S5: Registers Joost de Winter’s cell-and-segment proofs, after asa.jp’s method and checker, of s(775) = 28 (T-588, S5) and s(832) = 29 (T-589, S5), which with T-586, T-579 and T-548 would give s(k² − 9) = k for every k ≥ 28. Both are unaudited, at V0/C0 under owner decision A3.
+
+Two reported proofs by [Joost de Winter](packing/contributors/people/joost-de-winter.md), $s(775) = 28$ (`T-588`) and $s(832) = 29$ (`T-589`). Each puts weight tables on cells of side 1/24 and on grid-line segments, with exact mass below 775 and 832; the source's program, which shares its code before `main` with the checker of $s(891) = 30$ (`T-586`), reports the covering. With `T-586`, `T-579` and `T-548` they would extend $s(k^2 - 9) = k$ to every $k \ge 28$. Both are registered at `V0/C0` under decision A3; the audit and replay are pending (`think-6uza`).
+
+Issues, PRs and supporting records: [Issue \#1498](https://github.com/jlevy/squares/issues/1498) · [PR \#1502](https://github.com/jlevy/squares/pull/1502) · [The exact value at 775 (T-588)](https://squaremath.org/result/t-588.html) · [The exact value at 832 (T-589)](https://squaremath.org/result/t-589.html) · [The retained tables and checker at 775 and 832](packing/resources/web/de-winter-s775-s832-exact-2026-12-29/README.md).
+
 <a id="changelog-entry-intake-2026-12-29-de-winter-s891-s1671"></a>
 
 #### Reported exact values at 891 and 1671 (T-586, T-587)
