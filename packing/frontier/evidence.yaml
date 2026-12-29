@@ -85987,8 +85987,10 @@ evidence:
       justification per count in family.csv, compared here exactly with the register, rests
       on earlier reported bounds, on the 19 area tables of E-de-winter-1501-22-lower-report,
       and at 1002, 1008 and 1013 on whole-period extensions of #1461's covers that no entry
-      holds; rows 6 to 20 rest on Karakuş's unregistered Five units above the area bound
-      (think-mbrl). Un-audited and un-replayed locally under A3 (think-cq12).
+      holds. Rows 6 to 20, which family.csv settles from earlier results and the source
+      credits to Karakuş's unregistered Five units above the area bound, are not
+      registered: the record's verified bounds already hold all 390 of their counts in the
+      strict form. Un-audited and un-replayed locally under A3 (think-cq12).
   - id: E-de-winter-1501-22-lower-report
     claim: lower-bound
     scope:

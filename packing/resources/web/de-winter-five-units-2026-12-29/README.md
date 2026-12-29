@@ -3,9 +3,9 @@
 This packet retains the folder `five_units_dec29/` of
 [JoostdeWinter/square-packing](https://github.com/JoostdeWinter/square-packing), Joost
 de Winter’s computer-assisted proof that for every $6 \le k \le 31$ and
-$k^2 < n < (k + 1)^2$, $s(n)^2 \ge \min\{(k + 1)^2, n + 5\}$, so that a square of side
-$\sqrt{k^2 + 6}$ holds exactly $k^2$ unit squares, with 19 new area tables that also raise
-22 lower bounds from $n = 442$ to $965$.
+$k^2 < n < (k + 1)^2$, $s(n)^2 \ge \min\{(k + 1)^2, n + 5\}$, strict where
+$s(n) < k + 1$, so that a square of side $\sqrt{k^2 + 6}$ holds exactly $k^2$ unit
+squares, with 19 new area tables that also raise 22 lower bounds from $n = 442$ to $965$.
 
 Its Frontier keys are **[de Winter five units 2026-12-29]**, for the statement in rows
 $21 \le k \le 31$, and **[de Winter 22 lower bounds 2026-12-29]**, for the raised lower
@@ -69,7 +69,10 @@ side $L$, and the same holds throughout $[k, \sqrt{k^2 + 6}]$.
 Karakuş’s *Five units above the area bound*, Corollary 2, gives the capacity statement
 for $6 \le k \le 20$ and $k \ge 610$; the paper is in the packet
 [`karakus-1491-1494-2026-12-28`](../karakus-1491-1494-2026-12-28/) and is not
-registered. His finite tests (`five.py`) leave 24 counts in rows 21 to 31; five of them
+registered. `PROOF.md` settles rows 6 to 20 itself, from #1325, #1344, #1290’s six
+deletions and the exact values at 44, 59, 75 and 190, and the record’s verified bounds
+already settle all 390 of their counts in the strict form (`rows_6_to_20.py` below).
+His finite tests (`five.py`) leave 24 counts in rows 21 to 31; five of them
 (578 and 843 from #1290, 731 from #1344 with transfers to 678 and 627) clear the
 threshold with earlier reported results, and 19 new bounds settle the rest.
 `family.csv` gives one justification per nonsquare from 37 to 1023, which `ledger.py`
@@ -141,7 +144,7 @@ the PDF, and the largest table 48,428 bytes.
 
 ## Checks Made Here
 
-Five programs, four written for the triage and one for its review, kept in
+Six programs, four written for the triage and two for its review, kept in
 [`checks/`](checks/) with their output. Each reads the source’s files as data, and none
 runs, compiles or imports any program of the source. They decide the premises below and
 nothing about the covering.
@@ -178,7 +181,7 @@ nothing about the covering.
   [`karakus-1494-1446-intake-2026-12-29`](../karakus-1494-1446-intake-2026-12-29/README.md)’s
   `compare_1494.py`, with T-584 and T-585 now read as part of the record, closed under
   G-006 and G-007 to a fixpoint. All 22 bounds raise the record’s largest lower bound,
-  which is T-584’s $B(n)$ at 15 counts, T-585 at 531, 787, 844, 903 and 965 (the values
+  which is T-584’s $B(n)$ at 16 counts, T-585 at 531, 787, 844, 903 and 965 (the values
   the issue names there) and T-454’s $s(731) > 27.145$ less 3 by the border step at 578
   ($24.145$); at the other 17 the issue names #1290’s values, which are above the record
   and unregistered (#1434). The closure of the record with the 19 tables raises exactly
@@ -193,8 +196,8 @@ nothing about the covering.
     Without the strict inequality, T-584 holds the bound at 1002, 1008 and 1013, where
     $B(n) = \sqrt{n + 5}$.
   - Every side `family.csv` cites settles its count. By the result cited: the 88 counts
-    at $K^2 - 8$ and above are held by the record (T-540, T-541, T-542, V3/C2, with T-442,
-    T-427 and T-584); of the 453 on #1461’s covers the record holds 450 (T-550 at 242,
+    at $K^2 - 8$ and above are held by the record (T-540, T-541 and T-542, V3/C2, and
+    T-442, V3/C3, with G-006, each within its registered scope, and T-584); of the 453 on #1461’s covers the record holds 450 (T-550 at 242,
     T-585 at 202, T-454 and the families of T-548, T-579, T-586, T-588 and T-589 at the
     rest); the 12 individual results are held but for #1290’s 578 and 843, which the new
     tables at those counts also settle; and the 19 new tables are needed.
@@ -204,6 +207,21 @@ nothing about the covering.
     $C + 2jS + j^2 P$ from its $C$, $S$ and $P$, lie below 1002, 1008 and 1013 by 0.324,
     0.285 and 0.400, and at every number of periods T-550 lists for those covers give
     exactly T-550’s count. The totals $C$, $S$ and $P$ themselves are not recomputed here.
+
+  A value the assembly takes from a register entry counts only at that entry’s own
+  `scope.n_values`: T-427’s $s(k^2 - 6) = k$, registered to $n = 320$, is not credited at
+  the eleven counts $K^2 - 6$ from 478 to 1018, which T-442’s $s(K^2 - 7) = K$ holds
+  there with G-006.
+- [`checks/rows_6_to_20.py`](checks/rows_6_to_20.py) ([output](checks/rows-6-to-20.txt)):
+  rows $6 \le k \le 20$, the 390 nonsquares from 37 to 440, against the record’s verified
+  sources alone: the case records’ verified lanes, and the stated lower bounds and
+  $s(k^2 - d) = k$ families of entries at V2 or V3, each within its `scope.n_values`, with
+  T-454’s per-count values, closed under G-006 and G-007. No count is left without
+  $v \ge K$ or $v^2 > n + 5$, and none below the side `family.csv` cites; at 15 counts from
+  37 to 72 the verified lane equals that side, weak where `family.csv` states it strict,
+  and its square exceeds $n + 5$ all the same. The first holders are the verified lanes
+  at 276 counts, T-454 (V3/C3) at 93 and T-442 (V3/C3) at 21, so rows 6 to 20 do not wait
+  on Karakuş’s paper.
 - [`checks/checker_diffs.py`](checks/checker_diffs.py)
   ([output](checks/checker-diffs.txt)): all 14 engine files are byte-identical to their
   earlier copies, the area engine to `lower_bounds_dec16/` at `9547af04` (#1290) and the
@@ -229,8 +247,8 @@ nothing about the covering.
 
 Run from `packing/` as
 `.venv/bin/python -I resources/web/de-winter-five-units-2026-12-29/checks/mass.py FOLDER CONTROLS OUT`
-and likewise for the others, with the arguments each docstring gives; all five together
-take under three seconds.
+and likewise for the others, with the arguments each docstring gives; all six together
+take under five seconds.
 
 ## Check
 

@@ -65595,18 +65595,20 @@ issues:
   triage: done
   summary: >-
     Joost de Winter reports s(n)² ≥ min{(k + 1)², n + 5} for every 6 ≤ k ≤ 31 and
-    k² < n < (k + 1)², with s(n)² > n + 5 wherever s(n) < k + 1, so P(√(k² + 6)) = k²;
-    Karakuş's unregistered Five units above the area bound gives k ≤ 20, and for
-    21 ≤ k ≤ 31 earlier reported bounds and 19 new area tables settle every count. The
-    tables, of total mass below n and decided by #1290's engine unchanged, raise 22 lower
-    bounds from s(442) > 21.149 to s(965) > 31.145, in folder five_units_dec29 of
-    JoostdeWinter/square-packing (pinned here at c94cd7679ba1e71d93152e3f64fc8ed097516d4b,
-    MIT). GPT-6.3 Astra is disclosed as doing the new work, and Claude Opus 5.6 as
-    repeating the check of all 19 tables and testing them with a separately written
-    program. All 22 exceed the record's lower bounds there (T-584's B(n), T-585 and
-    T-454 by the border step). Retained in de-winter-five-units-2026-12-29 and registered
-    at V0/C0 under owner decision A3 as T-591 (rows 21 to 31) and T-592; nothing here has
-    audited the engine or run the source's programs.
+    k² < n < (k + 1)², with s(n)² > n + 5 wherever s(n) < k + 1, so P(√(k² + 6)) = k².
+    For 6 ≤ k ≤ 20 it cites Karakuş's unregistered Five units above the area bound and
+    settles each count from earlier results, and the record's verified bounds already
+    settle all 390 of those counts; for 21 ≤ k ≤ 31 earlier reported bounds and 19 new
+    area tables settle every count. The tables, of total mass below n and decided by
+    #1290's engine unchanged, raise 22 lower bounds from s(442) > 21.149 to
+    s(965) > 31.145, in folder five_units_dec29 of JoostdeWinter/square-packing (pinned
+    here at c94cd7679ba1e71d93152e3f64fc8ed097516d4b, MIT). GPT-6.3 Astra is disclosed
+    as doing the new work, and Claude Opus 5.6 as repeating the check of all 19 tables
+    and testing them with a separately written program. All 22 exceed the record's lower
+    bounds there (T-584's B(n), T-585 and T-454 by the border step). Retained in
+    de-winter-five-units-2026-12-29 and registered at V0/C0 under owner decision A3 as
+    T-591 (rows 21 to 31) and T-592; nothing here has audited the engine or run the
+    source's programs.
   read_through: '2026-12-29T13:38:03Z'
   results:
   - key: five-units-rows-21-to-31
@@ -65638,12 +65640,19 @@ issues:
     - think-cq12
   - key: five-units-rows-6-to-20
     claim: >-
-      The same statement for 6 ≤ k ≤ 20, by Karakuş's Five units above the area bound,
-      Corollary 2, and earlier results.
+      The same statement for 6 ≤ k ≤ 20, which the issue credits to Karakuş's Five units
+      above the area bound, Corollary 2, and does not claim as new; PROOF.md settles each
+      count itself in family.csv, from #1325, #1344, #1290's six deletions and the exact
+      values at 44, 59, 75 and 190.
     source: body
     not_registered: >-
-      Karakuş's result, which the issue cites and does not prove; his paper is
-      unregistered, and think-mbrl, the owner's, decides its import.
+      Already held: the record's verified bounds, each within its registered scope (the
+      case records' verified lanes at 276 counts, T-454 at 93 and T-442 at 21, both
+      V3/C3, with G-006 and G-007), settle all 390 nonsquares from 37 to 440 in the strict
+      form, each at least at the side family.csv cites (checks/rows-6-to-20.txt in
+      de-winter-five-units-2026-12-29), so it adds no bound. Registering the statement for
+      these rows in T-591's scope is the owner's decision; think-mbrl keeps only the
+      import of Karakuş's paper.
     queued: false
   - key: capacity-k-plus-one-tenth
     claim: >-
@@ -65652,6 +65661,17 @@ issues:
     not_registered: >-
       A consequence of T-592 by G-007's border step; the record closed with T-592's tables
       under G-006 and G-007 raises no count beyond T-592's 22, so it adds no bound.
+    queued: false
+  - key: fifteen-period-extensions-1001-to-1013
+    claim: >-
+      family.csv's sides at 1001, 1002, 1007, 1008, 1012 and 1013, #1461's covers extended
+      by 15 whole periods beyond T-550's scope, which ends at 1000; they exceed the
+      record's largest lower bound there by 0.016 to 0.029 (checks/record-1501.json).
+    source: source
+    not_registered: >-
+      Not claimed by the issue as results: the case split uses them as premises, and at
+      1002, 1008 and 1013 T-591's strict form rests on them. Whether to register them is
+      the owner's question on think-cq12.
     queued: false
   beads:
   - think-r58e

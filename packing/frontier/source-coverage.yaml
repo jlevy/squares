@@ -19651,8 +19651,8 @@ sources:
   evidence:
   - E-de-winter-1501-five-units-report
   notes: 'T-591 (V0/C0, S3): rows 21 to 31 registered immediately under owner decision A3 pending the review
-    of the case split and the area engine and the replay of T-592''s tables (think-cq12); rows 6 to 20 rest
-    on Karakuş''s unregistered paper (think-mbrl).'
+    of the case split and the area engine and the replay of T-592''s tables (think-cq12); in rows 6 to 20
+    the record''s verified bounds already settle all 390 counts in the strict form, and they are not registered.'
 - id: de-winter-1501-22-lower-2026-12-29
   title: Joost de Winter’s 22 raised lower bounds from 442 to 965 by area tables (issue 1501)
   role: first-party-release

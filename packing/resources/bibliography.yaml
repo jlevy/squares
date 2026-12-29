@@ -9194,8 +9194,9 @@ sources:
     lineage: independent
     note: 'Joost de Winter, JoostdeWinter/square-packing@c94cd7679ba1e71d93152e3f64fc8ed097516d4b (five_units_dec29/,
       MIT licence, jlevy/squares#1501; GPT-6.3 Astra and Claude Opus 5.6 disclosed): s(n)^2 >= min{(k + 1)^2, n + 5}
-      for 6 <= k <= 31 and k^2 < n < (k + 1)^2, so P(sqrt(k^2 + 6)) = k^2, Karakus''s Five units above the area bound
-      for k <= 20 and earlier reported bounds with 19 new area tables for 21 <= k <= 31; reported, un-audited here.'
+      for 6 <= k <= 31 and k^2 < n < (k + 1)^2, strict where s(n) < k + 1, so P(sqrt(k^2 + 6)) = k^2, citing
+      Karakus''s Five units above the area bound for k <= 20, which it also settles from earlier results, and by
+      earlier reported bounds with 19 new area tables for 21 <= k <= 31; reported, un-audited here.'
   - key: '[de Winter 22 lower bounds 2026-12-29]'
     authors:
     - de Winter

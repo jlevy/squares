@@ -17,7 +17,12 @@ corollary s(n)^2 > n + 49/8 of T-440 and T-454 for 10 <= k <= 20; the case recor
 for n <= 324; the universal floors and the exact families s(k^2 - d) = k for d <= 7 that
 `devtools.assemble_n1024_lower_bounds` derives; the families past d = 7 that the register
 holds (T-540, T-548, T-555); and Karakus's mid-row family s(k^2 + k - 5) > k + 1/2 (T-395).
-The record is then closed under monotonicity (G-006) and G-007's verified border step
+A family value the assembly derives from a register entry is kept only at the counts in
+that entry's own scope.n_values, so a general statement is never credited beyond its
+registered scope: T-427's s(k^2 - 6) = k, whose scope ends at 320, is not credited at the
+eleven counts K^2 - 6 from 478 to 1018, which T-442's s(K^2 - 7) = K (in its scope) with
+G-006 holds instead (review C of PR 1503, C5). The record is then closed under
+monotonicity (G-006) and G-007's verified border step
 s(n) >= s(n + 2 floor s(n) + 1) - 1 (T-365, T-396), to a fixpoint. The results this
 program's comparison registers are left out, so a value of #1501 is never compared with
 itself.
@@ -112,6 +117,9 @@ def main() -> int:  # noqa: C901, PLR0912, PLR0915
     folder = Path(sys.argv[5])
     results = safe_load((packing / "frontier/results.yaml").read_text(encoding="utf-8"))
     rungs = {r["id"]: f"{r.get('verification')}/{r.get('confirmation')}" for r in results["results"]}
+    scopes = {
+        r["id"]: set((r.get("scope") or {}).get("n_values") or []) for r in results["results"]
+    }
     stated: dict[int, list[tuple[Fraction, str]]] = {}
     for record in results["results"]:
         scope = record.get("scope") or {}
@@ -213,6 +221,8 @@ def main() -> int:  # noqa: C901, PLR0912, PLR0915
             value = (entry.get(lane) or {}).get("value")
             if value is not None:
                 source = (entry.get(f"{lane}_source") or {}).get("theorem_id")
+                if source in scopes and n not in scopes[source]:
+                    continue  # a general statement beyond its registered scope
                 found.append((Fraction(str(value)), f"assembly {lane} ({source})"))
         return found
 

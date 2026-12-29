@@ -44242,6 +44242,7 @@ urls:
     - packing/resources/web/de-winter-five-units-2026-12-29/square-packing/five_units_dec29/prices.csv
     - packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.txt
     - packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.json
+    - packing/resources/web/de-winter-five-units-2026-12-29/checks/rows-6-to-20.txt
 - path: result/t-592.html
   canonical: result/t-592.html
   kind: result

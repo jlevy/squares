@@ -76881,15 +76881,17 @@ results:
     kind: lower-bound
     registered: '2026-12-29'
     landed: '2026-12-29'
-    headline: de Winter reports `s(n)² ≥ min{(k + 1)², n + 5}` for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`
+    headline: de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`
     claim: |
-      Joost de Winter (29 December 2026, JoostdeWinter/square-packing, five_units_dec29/, MIT licence, issue 1501; GPT-6.3 Astra disclosed as doing the new work under his direction, and Claude Opus 5.6 as repeating the check of all 19 tables and testing them with a separately written program) reports that for every integer 6 <= k <= 31 and k^2 < n < (k + 1)^2, s(n)^2 >= min{(k + 1)^2, n + 5}, and that if s(n) < k + 1 then s(n)^2 > n + 5; so a square of side sqrt(k^2 + 6) holds exactly k^2 unit squares, P(sqrt(k^2 + 6)) = k^2, for 6 <= k <= 31. For 6 <= k <= 20 it cites Hakan Karakuş's unregistered Five units above the area bound, Corollary 2; this entry is the rows 21 <= k <= 31, the 572 nonsquares from 442 to 1023.
+      Joost de Winter (29 December 2026, JoostdeWinter/square-packing, five_units_dec29/, MIT licence, issue 1501; GPT-6.3 Astra disclosed as doing the new work under his direction, and Claude Opus 5.6 as repeating the check of all 19 tables and testing them with a separately written program) reports that for every integer 6 <= k <= 31 and k^2 < n < (k + 1)^2, s(n)^2 >= min{(k + 1)^2, n + 5}, and that if s(n) < k + 1 then s(n)^2 > n + 5; so a square of side sqrt(k^2 + 6) holds exactly k^2 unit squares, P(sqrt(k^2 + 6)) = k^2, for 6 <= k <= 31.
+
+      For 6 <= k <= 20 it cites Hakan Karakuş's unregistered Five units above the area bound, Corollary 2, as already giving the statement, and settles those rows itself in family.csv from #1325, #1344, #1290's six deletions and the exact values at 44, 59, 75 and 190; the record's verified bounds, each within its registered scope, already settle all 390 of their counts in the strict form (packing/resources/web/de-winter-five-units-2026-12-29/checks/rows-6-to-20.txt). This entry is the rows 21 <= k <= 31, the 572 nonsquares from 442 to 1023; whether its scope takes in rows 6 to 20 is the owner's decision.
 
       PROOF.md and family.csv, which ledger.py rebuilds, settle each of the 572 counts by one earlier reported bound or new table: the last eight counts of each row by s(K^2 - 8) = K (T-540 for K >= 24, T-541 and T-542 for K = 22 and 23), 453 by de Winter's periodic covers of #1461 extended by whole periods with the border rule, twelve by earlier individual bounds (#1290's at 578 and 843, T-454's at 627, 678 and 731 with G-007's border step, T-585's at 531, 679, 680, 845, 846, 908 and 971), and 19 by the area tables of T-592.
 
       The capacity statement needs only s(k^2 + 1) > sqrt(k^2 + 6) at the eleven counts k^2 + 1, from s(442) > 21.1423745 (sqrt 447) to s(962) > 31.0966236 (sqrt 967), rounded down, which T-592 gives at 442, 485, 530, 577, 626, 730, 785, 842, 901 and 962 and, by one border step from 730, at 677.
 
-      Here all 572 counts were compared exactly with the record (packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.txt). T-584's formula alone leaves 301 of them below min{k + 1, sqrt(n + 5)}, not the 24 the issue counts, which are what Karakuş's finite tests leave. The record before #1501 leaves 24 without the strict form: T-592's 19 counts; 578 and 843, where #1290's values are unregistered and T-592's tables settle both; and 1002, 1008 and 1013, where family.csv extends #1461's covers 16.7614, 16.857 and 16.933 by 15 whole periods to sides 31.7614, 31.857 and 31.933, beyond T-550's scope, which ends at 1000; there the weak form holds by T-584's sqrt(n + 5).
+      Here all 572 counts were compared exactly with the record (packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.txt). T-584's formula alone leaves 301 of them below min{k + 1, sqrt(n + 5)}, not the 24 the issue counts, which are what Karakuş's finite tests leave. The record before #1501 leaves 24 without the strict form: the 19 of PROOF.md's list (17 of T-592's tables, and 677 and 902 by the border step from 730 and 963); 578 and 843, where #1290's values are unregistered and T-592's tables settle both; and 1002, 1008 and 1013, where family.csv extends #1461's covers 16.7614, 16.857 and 16.933 by 15 whole periods to sides 31.7614, 31.857 and 31.933, beyond T-550's scope, which ends at 1000; there the weak form holds by T-584's sqrt(n + 5).
 
       Every side family.csv cites settles its count. So the record with T-592 would give the weak statement in rows 21 to 31, and the strict one once the three extensions are checked; the statement rests on T-540, T-541 and T-542 (V3/C2), T-454 (V3/C3), T-550 and T-585 (V0/C0) and T-592's tables. Nothing here has read the area engine or run the source's programs; T-591 stands at V0/C0.
     scope:
@@ -77472,9 +77474,9 @@ results:
       score: 3
       rationale: >-
         S3: the five-unit capacity P(sqrt(k^2 + 6)) = k^2 in rows 21 to 31, a bound family
-        over 572 counts beyond the case corpus that, with Karakuş's unregistered Corollary 2,
-        would give it for every 6 <= k <= 31; its new content is T-592's 19 tables, and its
-        case split rests on reported inputs.
+        over 572 counts beyond the case corpus that, with the record's verified bounds at
+        the 390 counts of rows 6 to 20, would give it for every 6 <= k <= 31; its new
+        content is T-592's 19 tables, and its case split rests on reported inputs.
       scored: '2026-12-29'
       by: lane-au-1229 registration for #1501 (V0/C0 under owner decision A3), for the stage 4 review (think-cq12) to confirm or change
     novelty: previously-published
@@ -77498,6 +77500,7 @@ results:
     - packing/resources/web/de-winter-five-units-2026-12-29/square-packing/five_units_dec29/prices.csv
     - packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.txt
     - packing/resources/web/de-winter-five-units-2026-12-29/checks/record-1501.json
+    - packing/resources/web/de-winter-five-units-2026-12-29/checks/rows-6-to-20.txt
     unfinished_confirmations:
     - what: >-
         Stage 4 review of PROOF.md's case split and of the area engine of #1290 that T-592
@@ -77514,18 +77517,26 @@ results:
         cpu_hours: 9
         cpu_hours_high: 60
         basis: >-
-          Estimated, not measured: T-592's price for its tables; the case split itself is
-          arithmetic, under two seconds here, and T-550's replay is think-rgn5's.
+          Estimated, not measured: T-592's price for its tables, whose low end of 9
+          CPU-hours is the sum of its two parts, under 3 for the source's replay and about
+          6.5 for the clean room, rounded down; the case split itself is arithmetic, under
+          two seconds here, and T-550's replay is think-rgn5's.
         priced: '2026-12-29'
     notes: >-
       Registered on 29 December 2026 for jlevy/squares#1501 (Joost de Winter, packet
       de-winter-five-units-2026-12-29) at V0/C0 with S3 drafted, under owner decision A3, by
-      lane-au-1229 (think-r58e, think-sy2r). The scope is rows 21 to 31; rows 6 to 20 rest
-      on Karakuş's unregistered paper, which think-mbrl owns. All 572 counts lie beyond the
-      case corpus, so no case record changes, and the 325..1024 partition derives its
-      floors without reading results.yaml (think-6k5p). family.csv's 15-period extensions
-      at 1001 to 1015 are not claimed by the issue as results; at 1001, 1002, 1007, 1008,
-      1012 and 1013 their sides exceed the record's lower bound, which is left to the owner.
+      lane-au-1229 (think-r58e, think-sy2r). The scope is rows 21 to 31. In rows 6 to 20
+      the record's verified bounds, each within its registered scope, already settle all
+      390 counts in the strict form, each at least at the side family.csv cites
+      (checks/rows-6-to-20.txt in the packet); registering them in this scope is the
+      owner's decision, and think-mbrl keeps only the import of Karakuş's paper.
+
+      All 572 counts lie beyond the case corpus, so no case record changes, and the
+      325..1024 partition derives its floors without reading results.yaml (think-6k5p).
+      family.csv's 15-period extensions at 1001 to 1015 are not claimed by the issue as
+      results; at 1001, 1002, 1007, 1008, 1012 and 1013 their sides exceed the record's
+      lower bound, which is left to the owner (think-cq12, and #1501's entry,
+      fifteen-period-extensions-1001-to-1013).
     next_rung: >-
       A stage 4 review of the case split and the area engine would lift T-591 to C1; a
       replay of T-592's tables and of the covers the split cites, with controls, would
@@ -77544,7 +77555,7 @@ results:
 
       Here (packing/resources/web/de-winter-five-units-2026-12-29/checks/) every total was rebuilt exactly over the whole board, each below n by 1.0214e-6 to 1.0471e-6 and equal to the source's prices.csv and logs, with two of #1290's grids as controls and 114 altered tables refused; the 19 logs show every root resolved; and the 14 engine files are byte-identical to those of #1290 and #1461.
 
-      Each of the 22 values exceeds the largest lower bound the record holds at its count, by 0.0012 at 531 to 0.1196 at 485: T-584's B(n) at 15 counts, T-585's at 531, 787, 844, 903 and 965, and T-454's 27.145 at 731 less 3 by the border step at 578; at the other 17 the issue compares with #1290's values, which are unregistered. Under G-006 and G-007 the 19 tables raise no count beyond these 22. Nothing here has read the area engine or run the source's programs; T-592 stands at V0/C0.
+      Each of the 22 values exceeds the largest lower bound the record holds at its count, by 0.0012 at 531 to 0.1196 at 485: T-584's B(n) at 16 counts, T-585's at 531, 787, 844, 903 and 965, and T-454's 27.145 at 731 less 3 by the border step at 578; at the other 17 the issue compares with #1290's values, which are unregistered. Under G-006 and G-007 the 19 tables raise no count beyond these 22. Nothing here has read the area engine or run the source's programs; T-592 stands at V0/C0.
     scope:
       n_values:
       - 442
@@ -77617,8 +77628,9 @@ results:
           issue, and its logs hold 80 wall-minutes of runs, twelve on two threads, so under
           3 CPU-hours; the clean room took 524 s on #1290's grid G326 (109 cells a side),
           and scaled by the square of the cell count, 127 to 187 here, the 19 tables would
-          take about 6.5 CPU-hours. The high end allows the decision to cost several times
-          that at these sides.
+          take about 6.5 CPU-hours. The low end, 9 CPU-hours, is the sum of the two, under
+          3 and about 6.5, rounded down; the high end allows the decision to cost several
+          times that at these sides.
         priced: '2026-12-29'
     notes: >-
       Registered on 29 December 2026 for jlevy/squares#1501 (Joost de Winter, packet
