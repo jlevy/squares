@@ -25,7 +25,7 @@ Issues, PRs and supporting records: [Issue \#1462](https://github.com/jlevy/squa
 
 <a id="changelog-entry-intake-2026-12-29-de-winter-s891-s1671"></a>
 
-#### Reported $s(891) = 30$ and $s(1671) = 41$ (T-586, T-587)
+#### Reported exact values at 891 and 1671 (T-586, T-587)
 
 Significance S5: Registers Joost de Winter’s cell-and-segment proofs, after asa.jp’s method and checker, of s(891) = 30 (T-586, S5), which with T-579 and T-548 would give s(k² − 9) = k for every k ≥ 30, and of s(1671) = 41 (T-587, S4), which with T-555 would give s(k² − 10) = k for every k ≥ 41. Both are unaudited, at V0/C0 under owner decision A3.
 

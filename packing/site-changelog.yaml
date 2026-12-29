@@ -8,7 +8,7 @@ repository: https://github.com/jlevy/squares
 entries:
 - id: intake-2026-12-29-de-winter-s891-s1671
   date: '2026-12-29'
-  title: 'Reported $s(891) = 30$ and $s(1671) = 41$ (T-586, T-587)'
+  title: 'Reported exact values at 891 and 1671 (T-586, T-587)'
   significance:
     score: 5
     rationale: >-
