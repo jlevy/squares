@@ -331,21 +331,26 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # The three newest S5 items lead the box: Wave 6 PR 2's beyond-horizon V3/C2
-    # milestones and A3 reports (T-540..T-555, 27 December), Wave 6 PR 1's confirmed
-    # Lean 4 milestones at n = 17, 19, and 28 (T-465, T-534..T-539, 27 December), and
-    # Poojan Vachharajani's reported Lean 4 proofs of s(43) = 7 and s(248) = 16
-    # (T-530/T-531 at V0/C0, 25 December). Earlier S5 items, including de Winter's s(30)
-    # proof T-464, FFMeat's initial s(28) report T-465, and Vachharajani's s(38) and
-    # infinite-family proofs T-466/T-467, stay in the archive.
+    # The three newest S5 items lead the box: the intake pass of 29 December, with Joost
+    # de Winter's reported proofs and Hakan Karakuş's lower bounds (T-576..T-585 at V0/C0,
+    # with T-581/T-582 at V3/C3), Wave 6 PR 2's beyond-horizon V3/C2 milestones and A3
+    # reports (T-540..T-555, 28 December), and Wave 6 PR 1's confirmed Lean 4 milestones
+    # at n = 17, 19, and 28 (T-465, T-534..T-539, 27 December). Earlier S5 items,
+    # including Poojan Vachharajani's reported proofs of s(43) = 7 and s(248) = 16
+    # (T-530/T-531), de Winter's s(30) proof T-464, FFMeat's initial s(28) report T-465,
+    # and Vachharajani's s(38) and infinite-family proofs T-466/T-467, stay in the archive.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
+        "intake-2026-12-29-de-winter-karakus-reported",
         "wave6-pr2-beyond-horizon-and-a3-registrations",
         "wave6-pr1-lean-formalizations-t465-t537-t538",
-        "vachharajani-t530-t531-s43-s248-lean",
     ]
+    intake = cards["intake-2026-12-29-de-winter-karakus-reported"]
+    assert 'datetime="2026-12-29"' in intake
+    assert "V0/C0" in intake
+    assert "V3/C3" in intake
     w6pr2 = cards["wave6-pr2-beyond-horizon-and-a3-registrations"]
     assert 'datetime="2026-12-28"' in w6pr2
     assert "T-540" in w6pr2
@@ -359,7 +364,7 @@ def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     assert "T-538" in w6pr1
     assert "V3/C2" in w6pr1
     assert "V3/C3" in w6pr1
-    s43 = cards["vachharajani-t530-t531-s43-s248-lean"]
+    s43 = archive_cards["vachharajani-t530-t531-s43-s248-lean"]
     assert 'datetime="2026-12-25"' in s43
     assert "T-530" in s43
     assert "T-531" in s43
@@ -511,6 +516,10 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
         "vachharajani-t530-t531-s43-s248-lean": (
             ("Poojan Vachharajani", "poojan-vachharajani"),
         ),
+        "intake-2026-12-29-de-winter-karakus-reported": (
+            ("Joost de Winter", "joost-de-winter"),
+            ("Hakan Karakuş", "hakan-karakus"),
+        ),
     }
     home = news_highlights.render(document)
     archive = render_changelog.render_news(document)
@@ -525,10 +534,11 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             f'<div class="site-news" data-news{attributes} data-contributor-plain>' in rendered
         )
         cards = _cards(rendered)
+        assert "intake-2026-12-29-de-winter-karakus-reported" in cards
         assert "wave6-pr2-beyond-horizon-and-a3-registrations" in cards
         assert "wave6-pr1-lean-formalizations-t465-t537-t538" in cards
-        assert "vachharajani-t530-t531-s43-s248-lean" in cards
         if every:
+            assert "vachharajani-t530-t531-s43-s248-lean" in cards
             assert "de-winter-t464-s30-audited" in cards
             assert "vachharajani-t466-t467-s38-families-lean" in cards
             assert "bystrov-s18-lean4-formalization-t451" in cards

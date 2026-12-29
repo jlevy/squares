@@ -240,19 +240,20 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     assert re.findall(r'data-news-entry="([^"]+)"', home) == carried
     shown = re.findall(r'<section class="site-news-day" id="changelog-entry-([^"]+)"', home)
     assert shown == [entry["id"] for entry in selected]
-    # Today News holds twenty-four S5 articles, so the box opens on S5 and shows the three
-    # newest: Wave 6 PR 2's beyond-horizon V3/C2 milestones and A3 reports (T-540..T-555,
-    # 27 December), Wave 6 PR 1's confirmed Lean 4 milestones at n = 17, 19, and 28 (T-465,
-    # T-534..T-539, 27 December), and Poojan Vachharajani's reported Lean 4 proofs of
-    # s(43) = 7 and s(248) = 16 (T-530/T-531 at V0/C0, 25 December).
+    # Today News holds twenty-five S5 articles, so the box opens on S5 and shows the three
+    # newest: the intake pass of 29 December (T-576..T-585), with Joost de
+    # Winter's reported proofs, Hakan Karakuş's lower bounds, FFMeat's uniqueness proof at
+    # 40 and 23 Kaggle packings verified at V3/C3; Wave 6 PR 2's beyond-horizon V3/C2
+    # milestones and A3 reports (T-540..T-555, 28 December); and Wave 6 PR 1's confirmed
+    # Lean 4 milestones at n = 17, 19, and 28 (T-465, T-534..T-539, 27 December).
     assert levels == (5,)
-    assert selected[0]["id"] == "wave6-pr2-beyond-horizon-and-a3-registrations"
-    assert selected[1]["id"] == "wave6-pr1-lean-formalizations-t465-t537-t538"
-    assert selected[2]["id"] == "vachharajani-t530-t531-s43-s248-lean"
+    assert selected[0]["id"] == "intake-2026-12-29-de-winter-karakus-reported"
+    assert selected[1]["id"] == "wave6-pr2-beyond-horizon-and-a3-registrations"
+    assert selected[2]["id"] == "wave6-pr1-lean-formalizations-t465-t537-t538"
     assert [entry.get("result_ids") for entry in selected] == [
+        [f"T-{i}" for i in range(576, 586)],
         [f"T-{i}" for i in range(540, 556)],
         ["T-465", "T-534", "T-535", "T-536", "T-537", "T-538", "T-539"],
-        ["T-530", "T-531"],
     ]
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])
