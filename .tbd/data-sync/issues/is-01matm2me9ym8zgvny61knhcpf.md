@@ -5,8 +5,8 @@ title: "Import FFMeat: s(40) = 4 + 2√2, Göbel's packing optimal, Lean 4 with 
 kind: task
 status: in_progress
 priority: 2
-version: 3
-delegate: lane-s-1227
+version: 4
+delegate: lane-ap-1229
 labels:
   - result-import
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T02:08:06.601Z
-updated_at: 2026-12-27T02:16:45.826Z
+updated_at: 2026-12-29T02:00:26.526Z
 started_at: 2026-12-27T02:08:14.609Z
 ---
 Triage (stage 1) of jlevy/squares#1462 (FFMeat, account id 46135782, opened 11:18:17Z on 26 December 2026), entered in packing/campaign/result-requests.yaml with triage pending by lane-s-1227 (under think-sy2r) on 27 December 2026. Nothing retained, built or run; no Lean project was built.
