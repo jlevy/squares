@@ -65460,13 +65460,18 @@ issues:
     11:09Z, and the intake label. It links tree/main/s775_s832_proof, a branch and no
     commit; the pin is this lane's, 2b8a0ac (09:48:23Z on 29 December 2026, with a
     Co-Authored-By trailer naming Claude Opus 5.6), the head by git ls-remote at 10:55Z
-    and the only commit that touches the folder. All 39 lines of the folder's SHA256SUMS
-    hold. Programs written at triage (the packet's checks/) recompute both totals
-    exactly from the tables with #1496's and #1490's tables as controls, check the twelve
-    run logs against the prose (they hold wall-clock seconds; the CPU seconds are the
-    README's), and confirm the issue's claim about the checker: lines 46 to 602 of
-    verify.c equal lines 42 to 598 of #1496's verify.c byte for byte, and outside them
-    the ordinary build differs in the sides it accepts, the deficit's floor required to
-    be 9 and the read of the tables' attribution line, with an optional guided build
-    besides. By the source's logs asa.jp's unmodified checker accepted only the last
-    start column of each board.
+    and the only commit that touches the folder.
+
+    All 39 lines of the folder's SHA256SUMS hold. Programs written at triage (the
+    packet's checks/) recompute both totals exactly from the tables with #1496's and
+    #1490's tables as controls, check the twelve run logs against the prose (they hold
+    wall-clock seconds; the CPU seconds are the README's), and confirm the issue's claim
+    about the checker: lines 46 to 602 of verify.c equal lines 42 to 598 of #1496's
+    verify.c byte for byte, and outside them the ordinary build differs in the sides it
+    accepts, the deficit's floor required to be 9 and the read of the tables' attribution
+    line, with an optional guided build besides.
+
+    asa.jp's unmodified checker was run on the last start column of each board only
+    (column 13 of side 28, column 14 of side 29), which it accepted with no open box; the
+    folder holds no run of the other columns, and `Replay.md` says these runs establish
+    neither equality.

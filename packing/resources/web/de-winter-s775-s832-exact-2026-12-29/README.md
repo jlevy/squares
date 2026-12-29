@@ -79,8 +79,8 @@ mass at least 1, and the total mass is below the count:
 
 | $K$ | $n$ | Total mass | $n$ less the mass | Starting boxes | Unresolved |
 | ---: | ---: | --- | ---: | ---: | ---: |
-| 28 | 775 | $479297586320905/618475290624 = 774.966427256\ldots$ | 0.033572744150 | 3,048,192 | 0 |
-| 29 | 832 | $128631264080093/154618822656 = 831.925000272\ldots$ | 0.074999728363 | 3,499,200 | 0 |
+| 28 | 775 | $479297586320905/618475290624 = 774.966427255\ldots$ | 0.033572744150 | 3,048,192 | 0 |
+| 29 | 832 | $128631264080093/154618822656 = 831.925000271\ldots$ | 0.074999728363 | 3,499,200 | 0 |
 
 So $n$ squares do not fit below side $K$. `verify.c` decides the covering in integer
 arithmetic over every start column.
@@ -105,9 +105,10 @@ equal to 9, the attribution line, and the guided build: compiled with `-DQ24_GUI
 reads recorded subdivision directions through `guidance.h` and sends every terminal box
 to the ordinary test. The directions are not in the folder, the launcher uses them only
 when a folder `splits/` exists, and no claim here rests on them.
-asa.jp’s unmodified $k^2 - 10$ checker accepted only the last start column of each board
-(`logs/upstream28.log`, `logs/upstream29.log`), which `Replay.md` says establishes
-neither equality.
+asa.jp’s unmodified $k^2 - 10$ checker was run on the last start column of each board
+only (column 13 of side 28, column 14 of side 29; `logs/upstream28.log`,
+`logs/upstream29.log`), which it accepted with no open box; the folder holds no run of
+the other columns, and `Replay.md` says these runs establish neither equality.
 By monotonicity the source states $s(n) = 28$ for $775 \le n \le 784$ and $s(n) = 29$ for
 $832 \le n \le 841$; with #1496, #1490 and asa.jp’s result for $k \ge 32$ (#1450),
 $s(k^2 - 9) = k$ for every $k \ge 28$.
@@ -166,10 +167,10 @@ source. They decide the premises below and nothing about the covering.
   check of the lines before it can tell the two apart; the program reports the copy as a
   change that affects the range’s compilation, and exits 1 if it does not. Outside the
   range GNU `diff` counts 7 lines removed and 32 added (12 changed lines in the header
-  comment, 27 in `main`). With comments stripped, the ordinary build differs
-  in two statements: the sides 28 and 29 in place of 30 and 41, and the deficit’s floor
-  required to equal 9 in place of at least 9 or 10, followed by the read of the
-  attribution line. The guided build adds `#include "guidance.h"` and five more
+  comment, 27 in `main`). With comments stripped, the ordinary build makes three
+  changes in `main`: the sides accepted (28 and 29 in place of 30 and 41), the deficit
+  test (the deficit’s floor required to equal 9 in place of at least 9 or 10) and the
+  attribution-line read. The guided build adds `#include "guidance.h"` and five more
   statement runs that read the directions and call `guided_search`.
 
 Run from `packing/` as
@@ -186,10 +187,10 @@ re-derives the record and the manifest from the retained files.
 ## Still to Do
 
 `think-6uza`: the stage 4 review of `verify.c`, which this packet’s identity check
-reduces to the review of #1496’s checker plus the two statements above, and of the four
-notes under `extend/`; the replay of both tables with the source’s ordinary build and
-controls; and the independent checker of the cell-and-segment format that `think-6y7b`
-owes for #1490.
+reduces to the review of #1496’s checker plus the three changes in `main` above, and of
+the four notes under `extend/`; the replay of both tables with the source’s ordinary
+build and controls; and the independent checker of the cell-and-segment format that
+`think-6y7b` owes for #1490.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

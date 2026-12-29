@@ -76606,24 +76606,32 @@ results:
       held an exact value there.
 
 
-      The source's derived statements are not registered apart. By monotonicity (G-006)
-      s(n) = 28 for 775 <= n <= 784, and the record already holds each of 776 to 784 exact:
-      776 by T-540, 777 by T-442 and T-443, 778 by T-426 and T-427, 779 by T-298, 780 by
-      T-081, 781 by T-064, 782 by T-086, 783 by T-084 and 784 by the area bound. The family
-      for every k >= 28 rests on T-589, T-586, T-579 and T-548, all at V0/C0.
+      The source's derived statements are not registered apart: s(n) = 28 for 775 <= n <=
+      784 by monotonicity (G-006), and the family for every k >= 28, which rests on T-589,
+      T-586, T-579 and T-548, all at V0/C0. Of that range only 775 is new: s(776) = 28, the
+      case k = 28 of T-540's s(k^2 - 8) = k (V3/C2), already gave s(n) = 28 for 776 <= n <=
+      784 by G-006 and the grid. 777 is also in T-442's and T-443's scopes (V3/C3), and 778
+      to 783 are the k = 28 cases of the general statements of T-426 and T-427 (778), T-298
+      (779), T-081 (780), T-064 (781), T-086 (782) and T-084 (783), whose registered scopes
+      end at n <= 324.
 
 
       G-007's border step takes s(775) = 28 down only to s(k^2 + 46) >= k + 1 for 23 <= k <=
-      26, at 575, 622, 671 and 722, which the deficit-one, -three, -five and -seven families
-      already give (T-084, T-064, T-298, T-442 and T-443); it does not reach s(720) = 27,
-      the next case down, and takes it up only to s(832) <= 29, which the grid gives. By the
-      source's logs asa.jp's unmodified k^2 - 10 checker accepted only the last start column
-      of the board.
+      26, at 575, 622, 671 and 722, which T-540's s(568), s(617), s(668) and s(721) give
+      with G-006, as the deficit-one, -three, -five and -seven statements also do (T-084,
+      T-064, T-298, and T-442 and T-443); it does not reach s(720) = 27, the next case down,
+      and takes it up only to s(832) <= 29, which the grid gives.
+
+
+      asa.jp's unmodified k^2 - 10 checker was run on the last start column of each board
+      only (column 13 of side 28, column 14 of side 29), which it accepted with no open box;
+      the folder holds no run of the other columns, and `Replay.md` says these runs
+      establish neither equality.
     next_rung: >-
-      Auditing verify.c's changes, which T-586's audit covers but for the two statements
-      outside the shared range, and replaying side28.txt with controls would promote T-588
-      to V3/C3; an independent checker of the cell-and-segment format would add a second
-      route.
+      Auditing verify.c's changes, which T-586's audit covers but for the three changes in
+      `main` (the sides accepted, the deficit test and the attribution-line read), and
+      replaying side28.txt with controls would promote T-588 to V3/C3; an independent
+      checker of the cell-and-segment format would add a second route.
   - id: T-589
     kind: optimality
     registered: '2026-12-29'
@@ -76714,18 +76722,26 @@ results:
       bounds.csv), and no register entry held an exact value there.
 
 
-      The source's derived statements are not registered apart. By monotonicity (G-006)
-      s(n) = 29 for 832 <= n <= 841, and the record already holds each of 833 to 841 exact:
-      833 by T-540, 834 by T-442 and T-443, 835 by T-426 and T-427, 836 by T-298, 837 by
-      T-081, 838 by T-064, 839 by T-086, 840 by T-084 and 841 by the area bound. The family
-      for every k >= 29 rests on T-586, T-579 and T-548, all at V0/C0.
+      The source's derived statements are not registered apart: s(n) = 29 for 832 <= n <=
+      841 by monotonicity (G-006), and the family for every k >= 29, which rests on T-586,
+      T-579 and T-548, all at V0/C0. Of that range only 832 is new: s(833) = 29, the case k
+      = 29 of T-540's s(k^2 - 8) = k (V3/C2), already gave s(n) = 29 for 833 <= n <= 841 by
+      G-006 and the grid. 834 is also in T-442's and T-443's scopes (V3/C3), and 835 to 840
+      are the k = 29 cases of the general statements of T-426 and T-427 (835), T-298 (836),
+      T-081 (837), T-064 (838), T-086 (839) and T-084 (840), whose registered scopes end at
+      n <= 324.
 
 
       G-007's border step takes s(832) = 29 down only to s(k^2 + 48) >= k + 1 for 24 <= k <=
-      27, at 624, 673, 724 and 777, which the deficit-one, -three, -five and -seven families
-      already give (T-084, T-064, T-298, T-442 and T-443), and up only to s(891) <= 30,
-      which the grid gives. By the source's logs asa.jp's unmodified k^2 - 10 checker
-      accepted only the last start column of the board.
+      27, at 624, 673, 724 and 777, which T-540's s(617), s(668), s(721) and s(776) give
+      with G-006, as the deficit-one, -three, -five and -seven statements also do (T-084,
+      T-064, T-298, and T-442 and T-443), and up only to s(891) <= 30, which the grid gives.
+
+
+      asa.jp's unmodified k^2 - 10 checker was run on the last start column of each board
+      only (column 13 of side 28, column 14 of side 29), which it accepted with no open box;
+      the folder holds no run of the other columns, and `Replay.md` says these runs
+      establish neither equality.
     next_rung: >-
       Auditing verify.c's changes, as for T-588, and replaying side29.txt with controls would
       promote T-589 to V3/C3; an independent checker of the cell-and-segment format would add
