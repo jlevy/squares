@@ -6587,7 +6587,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-27'
+  lastmod: '2026-12-29'
   status: live
 - path: cases/218.html
   canonical: cases/218.html
@@ -9803,7 +9803,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-24'
+  lastmod: '2026-12-29'
   status: live
 - path: cases/580.html
   canonical: cases/580.html
@@ -12915,7 +12915,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-27'
+  lastmod: '2026-12-29'
   status: live
 - path: cases/930.html
   canonical: cases/930.html
@@ -42065,6 +42065,98 @@ urls:
     - packing/resources/web/nevska-1443-n304-upper-2026-12-24/facts/n-304.yaml.gz
     - packing/resources/web/nevska-1443-n304-upper-2026-12-24/receipts/native-exact-gmp.json.xz
     - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/option-d-n304.json
+- path: result/t-576.html
+  canonical: result/t-576.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 58
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter selectors 58 93 217 2026-12-28]'
+      published: '2026-12-28'
+    builds_on: null
+    evidence:
+    - E-de-winter-1485-s58-report
+    artifacts:
+    - packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+- path: result/t-577.html
+  canonical: result/t-577.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 93
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter selectors 58 93 217 2026-12-28]'
+      published: '2026-12-28'
+    builds_on: null
+    evidence:
+    - E-de-winter-1486-s93-report
+    artifacts:
+    - packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+- path: result/t-578.html
+  canonical: result/t-578.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 217
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter selectors 58 93 217 2026-12-28]'
+      published: '2026-12-28'
+    builds_on: null
+    evidence:
+    - E-de-winter-1486-s217-report
+    artifacts:
+    - packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+- path: result/t-579.html
+  canonical: result/t-579.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 952
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter s952 exact 2026-12-28]'
+      published: '2026-12-28'
+    builds_on: null
+    evidence:
+    - E-de-winter-1490-s952-report
+    artifacts:
+    - packing/resources/web/de-winter-s952-exact-2026-12-28/README.md
 - path: results.html
   canonical: results.html
   kind: page

@@ -64111,7 +64111,7 @@ issues:
   opened: '2026-12-28'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     Joost de Winter reports s(58) = 8 for freely rotated unit squares, the case k = 8 of
     s(k² − 6) = k and the last of that family he found open: the 8 by 8 grid less six
@@ -64120,8 +64120,9 @@ issues:
     linear program, total 57.876430 against 58 × 0.998015276 = 57.884886, decided over
     1,959,237 boxes by verify.cpp in integer arithmetic, in folder s58_proof of
     JoostdeWinter/square-packing at c1e86ec56c124257a32ed5da6a04dd1cafee2b07 (MIT), with
-    Claude Opus 5.6 disclosed as doing the work. Main holds 7.98035 <= s(58) <= 8 (T-441).
-    Retained here; nothing is run or registered.
+    Claude Opus 5.6 disclosed as doing the work. Main held 7.98035 <= s(58) <= 8 (T-441).
+    Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under
+    owner decision A3 as T-576; nothing here has audited or run it.
   read_through: '2026-12-28T08:31:28Z'
   results:
   - key: n58-exact-value-selector-table
@@ -64136,12 +64137,12 @@ issues:
       with 1,959,237 boxes (tree58.bin), all bounds in whole numbers, none failing, in 18
       seconds on one core. With other reports, s(k² − 6) = k for every k >= 6.
     source: body
-    not_registered: >-
-      Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and not yet registered
-      (think-v6py); nothing has been read or run here; the review, the replay and an independent checker are
-      priced on think-x5cg.
-    queued: true
-    bead: think-v6py
+    register:
+    - T-576
+    evidence:
+    - E-de-winter-1485-s58-report
+    validation:
+    - think-x5cg
   beads:
   - think-v6py
   - think-x5cg
@@ -64159,7 +64160,7 @@ issues:
   opened: '2026-12-28'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     Joost de Winter reports s(93) = 10, the case k = 10 of s(k² − 7) = k, and s(217) = 15,
     the case k = 15 of s(k² − 8) = k, by the argument and program of #1485 with one
@@ -64168,8 +64169,9 @@ issues:
     216.533805), decided by s58_proof/verify.cpp over 6,825,024 and 7,524,164 boxes, in
     folder s93_s217_proof of JoostdeWinter/square-packing at
     c1e86ec56c124257a32ed5da6a04dd1cafee2b07 (MIT), with Claude Opus 5.6 disclosed. Main
-    holds 9.975 <= s(93) <= 10 (T-438) and 14.96 <= s(217) <= 15 (T-441). Retained here;
-    nothing is run or registered.
+    held 9.975 <= s(93) <= 10 (T-438) and 14.96 <= s(217) <= 15 (T-441). Retained in
+    de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under owner decision
+    A3 as T-577 and T-578; nothing here has audited or run them.
   read_through: '2026-12-28T08:31:45Z'
   results:
   - key: n93-exact-value-selector-table
@@ -64181,12 +64183,12 @@ issues:
       over 6,825,024 boxes (tree93.bin), none failing, 293 seconds on one core. With other
       reports, s(k² − 7) = k for every k >= 10.
     source: body
-    not_registered: >-
-      Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and not yet registered
-      (think-pae0); nothing has been read or run here; the review, the replay and an independent checker are
-      priced on think-x5cg.
-    queued: true
-    bead: think-pae0
+    register:
+    - T-577
+    evidence:
+    - E-de-winter-1486-s93-report
+    validation:
+    - think-x5cg
   - key: n217-exact-value-selector-table
     claim: >-
       s(217) = 15, the case k = 15 of s(k² − 8) = k: the 15 × 15 grid with eight squares left
@@ -64196,12 +64198,12 @@ issues:
       verify.cpp over 7,524,164 boxes (tree217.bin), none failing, 202 seconds on one core.
       With other reports, s(k² − 8) = k for every k >= 15.
     source: body
-    not_registered: >-
-      Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and not yet registered
-      (think-pae0); nothing has been read or run here; the review, the replay and an independent checker are
-      priced on think-x5cg.
-    queued: true
-    bead: think-pae0
+    register:
+    - T-578
+    evidence:
+    - E-de-winter-1486-s217-report
+    validation:
+    - think-x5cg
   beads:
   - think-pae0
   - think-x5cg
@@ -64222,7 +64224,7 @@ issues:
   opened: '2026-12-28'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     Joost de Winter reports s(952) = 31, the case k = 31 of s(k² − 9) = k, by a table of
     nonnegative weights on cells of side 1/24 and on segments of the lines x = j and y = j
@@ -64232,8 +64234,9 @@ issues:
     JoostdeWinter/square-packing (pinned here at 591f56ddbdb416f62257b5b25cbd105a5f668aa9,
     MIT); with asa.jp's #1450 it gives s(k² − 9) = k for every k >= 31. GPT-6.3 Astra is
     disclosed as doing the work, and Claude Opus 5.6 as repeating the run. Main holds
-    s(952) > 30.959440 (T-543) and s(952) >= 30.96 (T-550). Retained here; nothing is
-    run or registered.
+    s(952) > 30.959440 (T-543) and s(952) >= 30.96 (T-550). Retained in
+    de-winter-s952-exact-2026-12-28 and registered at V0/C0 under owner decision A3 as
+    T-579; nothing here has audited or run it.
   read_through: '2026-12-28T21:50:11Z'
   results:
   - key: n952-exact-value-cell-segment-table
@@ -64248,12 +64251,12 @@ issues:
       22 minutes on one core). With asa.jp's #1450, s(k² − 9) = k for every k >= 31, and
       s(n) = 31 for 952 <= n <= 961.
     source: body
-    not_registered: >-
-      Retained in de-winter-s952-exact-2026-12-28 and not yet registered (think-4qxq);
-      nothing has been read or run here; the review, the replay and an independent checker are
-      priced on think-6y7b.
-    queued: true
-    bead: think-4qxq
+    register:
+    - T-579
+    evidence:
+    - E-de-winter-1490-s952-report
+    validation:
+    - think-6y7b
   beads:
   - think-4qxq
   - think-6y7b

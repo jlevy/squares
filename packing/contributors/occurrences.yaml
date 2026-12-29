@@ -18584,10 +18584,10 @@ occurrences:
     path: packing/frontier/n-093.md
     record_key: '93'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Karakuş
+  expected_text: de Winter
   start: 0
-  end: 7
-  label: Karakuş
+  end: 9
+  label: de Winter
   role: lower-bound-prover
   disposition: unresolved
   evidence: []

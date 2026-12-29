@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-28'
+last_reviewed: '2026-12-29'
 results:
   - id: T-001
     kind: lower-bound
@@ -74494,6 +74494,242 @@ results:
     - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
     notes: Adopted and regularized as house at n = 304 in Wave 6 PR 4 (think-764l, think-752p).
     next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-576
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(58) = 8`
+    claim: 'Joost de Winter reports the exact optimality value s(58) = 8, the case k = 8 of s(k^2 - 6)
+      = k (28 December 2026, JoostdeWinter/square-packing, s58_proof/, MIT licence, jlevy/squares#1485;
+      Claude Opus 5.6 disclosed as doing the work), by a table of 843 rows of weights on directional selectors
+      whose every piece of every line has its own shift, of total weight 57.876430 against 58 x 0.998015276
+      = 57.884886, with every tilted unit square in the open 8 x 8 board claiming at least 0.998015276,
+      decided by verify.cpp in integer arithmetic over 1,959,237 boxes.
+
+
+      Nothing here has audited PROOF.md or verify.cpp or replayed the table; registered immediately at
+      V0/C0 under owner decision A3 while n = 58 stays open on the verified lane at T-441 (159607/20000).'
+    scope:
+      n_values:
+      - 58
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles the in-horizon case s(58) = 8, the case k = 8 of s(k^2 - 6) =
+        k, which the source names as the last of that family it found open.'
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-v6py, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter selectors 58 93 217 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-de-winter-1485-s58-report
+    artifacts:
+    - packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of PROOF.md against verify.cpp and a local replay of data58.txt with the source's
+        program and controls (think-x5cg).
+      rung: C2
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 0.005
+        cpu_hours_high: 0.07
+        basis: The source's receipt of 18 s on one core and 222 s with overflow traps (s58_proof/README.md),
+          not measured here.
+        priced: '2026-12-29'
+    - what: A maintained independent checker of directional-selector tables, a W7 slice (think-x5cg).
+      rung: C3
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 0.5
+        basis: Estimated, not measured, at 58 for a plainer bound than the source's corner bound.
+        priced: '2026-12-29'
+    notes: Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner decision
+      A3 (think-v6py, think-x5cg); n-058.md stays open on the verified lane at T-441.
+    next_rung: Auditing PROOF.md and verify.cpp and replaying data58.txt with controls would promote T-576
+      to V3/C2; an independent checker of selector tables would reach C3.
+  - id: T-577
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(93) = 10`
+    claim: 'Joost de Winter reports the exact optimality value s(93) = 10, the case k = 10 of s(k^2 - 7)
+      = k (28 December 2026, JoostdeWinter/square-packing, s93_s217_proof/, MIT licence, jlevy/squares#1486;
+      Claude Opus 5.6 disclosed as doing the work), by the argument and program of T-576 with a directional-selector
+      table of 5,227 rows of total weight 92.896720 against 93 x 0.998902 = 92.897886, decided over 6,825,024
+      boxes.
+
+
+      Nothing here has audited the argument or replayed the table; registered immediately at V0/C0 under
+      owner decision A3 while n = 93 stays open on the verified lane at T-438 (399/40). T-549 reports that
+      no single covering measure on the 10 x 10 board has mass below 93; a selector table is not such a
+      measure, and the audit checks the two claims against each other (think-x5cg).'
+    scope:
+      n_values:
+      - 93
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles the in-horizon case s(93) = 10, the case k = 10 of s(k^2 - 7)
+        = k.'
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-pae0, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter selectors 58 93 217 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-de-winter-1486-s93-report
+    artifacts:
+    - packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of the argument, a local replay of data93.txt with the source's program and controls,
+        and the consistency control against T-549 at (k, c) = (10, 7) (think-x5cg).
+      rung: C2
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 0.08
+        cpu_hours_high: 1.0
+        basis: The source's receipt of 293 s on one core (s93_s217_proof/README.md), and with overflow traps
+          scaled by the ratio measured at 58 (222 s to 18 s), not measured here.
+        priced: '2026-12-29'
+    - what: A maintained independent checker of directional-selector tables, a W7 slice (think-x5cg).
+      rung: C3
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 1
+        cpu_hours_high: 10
+        basis: Estimated, not measured, for a plainer bound than the source's corner bound, which needs
+          more boxes.
+        priced: '2026-12-29'
+    notes: Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner decision
+      A3 (think-pae0, think-x5cg); n-093.md stays open on the verified lane at T-438.
+    next_rung: Auditing the argument and replaying data93.txt with controls would promote T-577 to V3/C2;
+      an independent checker of selector tables would reach C3.
+  - id: T-578
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(217) = 15`
+    claim: 'Joost de Winter reports the exact optimality value s(217) = 15, the case k = 15 of s(k^2 - 8)
+      = k (28 December 2026, JoostdeWinter/square-packing, s93_s217_proof/, MIT licence, jlevy/squares#1486;
+      Claude Opus 5.6 disclosed as doing the work), by the argument and program of T-576 with a directional-selector
+      table of 7,462 rows of total weight 216.507803 against 217 x 0.997851638 = 216.533805, decided over
+      7,524,164 boxes.
+
+
+      Nothing here has audited the argument or replayed the table; registered immediately at V0/C0 under
+      owner decision A3 while n = 217 stays open on the verified lane at T-441 (374/25).'
+    scope:
+      n_values:
+      - 217
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles the in-horizon case s(217) = 15, the case k = 15 of s(k^2 - 8)
+        = k, below T-531 and T-547.'
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-pae0, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter selectors 58 93 217 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-de-winter-1486-s217-report
+    artifacts:
+    - packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of the argument and a local replay of data217.txt with the source's program and
+        controls (think-x5cg).
+      rung: C2
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 0.06
+        cpu_hours_high: 0.7
+        basis: The source's receipt of 202 s on one core (s93_s217_proof/README.md), and with overflow traps
+          scaled by the ratio measured at 58 (222 s to 18 s), not measured here.
+        priced: '2026-12-29'
+    - what: A maintained independent checker of directional-selector tables, a W7 slice (think-x5cg).
+      rung: C3
+      link: think-x5cg
+      estimated_cost:
+        cpu_hours: 1
+        cpu_hours_high: 10
+        basis: Estimated, not measured, for a plainer bound than the source's corner bound, which needs
+          more boxes.
+        priced: '2026-12-29'
+    notes: Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner decision
+      A3 (think-pae0, think-x5cg); n-217.md stays open on the verified lane at T-441.
+    next_rung: Auditing the argument and replaying data217.txt with controls would promote T-578 to V3/C2;
+      an independent checker of selector tables would reach C3.
+  - id: T-579
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: de Winter reports exact value `s(952) = 31`
+    claim: 'Joost de Winter reports the exact optimality value s(952) = 31, the case k = 31 of s(k^2 - 9)
+      = k (28 December 2026, JoostdeWinter/square-packing, s952_proof/, MIT licence, jlevy/squares#1490;
+      GPT-6.3 Astra disclosed as doing the work under his direction and Claude Opus 5.6 as repeating the
+      run, with asa.jp credited for the covering method, the side-32 table and the base checker), by a table
+      of nonnegative weights on cells of side 1/24 and on segments of the lines x = j and y = j of total
+      mass 2299914148327/2415919104 = 951.98310 < 952, giving every closed unit square in the open 31
+      x 31 square mass at least 1, decided over 3,981,312 starting boxes by verify31.c, a modified copy
+      of asa.jp''s exact checker. With T-548 the source states s(k^2 - 9) = k for every k >= 31.
+
+
+      Nothing here has audited verify31.c, whose changes the audits of asa.jp''s checker do not cover,
+      or replayed the table; registered immediately at V0/C0 under owner decision A3 beside T-543 (s(952)
+      > 30.959440).'
+    scope:
+      n_values:
+      - 952
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: 'S5: if verified, settles s(952) = 31 and, with T-548, extends the deficit-nine family
+        s(k^2 - 9) = k to every k >= 31.'
+      scored: '2026-12-29'
+      by: Intake pass of 29 December 2026, registration under A3 (think-4qxq, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s952 exact 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-de-winter-1490-s952-report
+    artifacts:
+    - packing/resources/web/de-winter-s952-exact-2026-12-28/README.md
+    unfinished_confirmations:
+    - what: Stage 4 audit of verify31.c's changes to asa.jp's verify_exact.c, of extend/Crossing.md and extend/CHECK24.md,
+        and a local replay of table.txt with the source's program and controls (think-6y7b).
+      rung: C2
+      link: think-6y7b
+      estimated_cost:
+        cpu_hours: 0.37
+        cpu_hours_high: 0.53
+        basis: The source's receipts of 1,347 s on one core and 1,923.18 CPU-s on nine threads (s952_proof/README.md
+          and logs/full.log), not measured here.
+        priced: '2026-12-29'
+    - what: A maintained independent checker of asa.jp's cell-and-segment format, a W7 slice (think-6y7b).
+      rung: C3
+      link: think-6y7b
+      estimated_cost:
+        cpu_hours: 1
+        cpu_hours_high: 10
+        basis: Estimated, not measured, at side 31.
+        priced: '2026-12-29'
+    notes: Registered immediately at V0/C0 in the intake pass of 29 December 2026 under owner decision
+      A3 (think-4qxq, think-6y7b); beyond the case corpus, so no case record changes.
+    next_rung: Auditing verify31.c's changes and replaying table.txt with controls would promote T-579 to
+      V3/C2; an independent checker of the cell-and-segment format would reach C3.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
