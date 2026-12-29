@@ -1,0 +1,855 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{squarepacking}
+\paperdetails[Three orientations]{Three orientations suffice for optimal-order square packing}
+  {Waste bounds with one, two and three orientations}
+\allowdisplaybreaks[2]
+\colorlet{sea}{flowgreen}
+\colorlet{sand}{gaporange}
+\colorlet{slate}{ink!80}
+
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ep}[1]{e\bigl(#1\bigr)}
+\newcommand{\lo}{\mathrm{lo}}\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\A}{\mathcal A}\newcommand{\D}{\mathcal D}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How many distinct orientations are needed to pack unit squares efficiently in a large square? At a fixed positive distance from the integers, the minimum waste at side $L$ has order $L$, $L^{2/3}$ and $L^{3/5}$ for one, two and three available orientations, respectively. The last order agrees with the unrestricted minimum. The lower bounds allow all the angles to depend on $L$. For the upper bound we construct two staircase layers with a common tile orientation by changing the slope of the row of origins.
+\end{abstract}
+
+\section*{Introduction}
+Let $\withangles{W}{j}(L)$ be the least uncovered area of $[0,L]^2$ among packings of closed unit squares
+with disjoint interiors, using at most $j$ orientations modulo $\pi/2$. For $j=\infty$ we allow
+all orientations and write $W(L)$ for the unrestricted minimum. The signs $+\alpha$ and $-\alpha$ count separately for $0<\alpha<\pi/4$.
+\begin{theorem}\label{main}
+Fix $0<\delta\le 1/2$. As $L\to\infty$ through $\dist(L,\Z)\ge\delta$,
+\[
+\withangles{W}{1}(L)\asymp_\delta L,\qquad
+\withangles{W}{2}(L)\asymp_\delta L^{2/3},\qquad
+\withangles{W}{j}(L)\asymp_\delta L^{3/5}\quad(3\le j\le\infty).
+\]
+The upper bounds hold for all sufficiently large real $L$. For three orientations one can use
+$0,-\theta,\gamma$ with $\theta\asymp L^{-2/5}$ and $\gamma\asymp L^{-1/5}$.
+\end{theorem}
+\noindent The lower bounds permit all the angles to move, including the one nearest to zero.
+For each fixed $0<r<1$ this gives $\withangles{W}{2}(k+r)/W(k+r)\asymp_r k^{1/15}$.
+Whether a bounded number of angles suffices to attain the \emph{exact} optimum is a separate question.
+
+\paragraph{Where the two exponents come from.}
+Write $E=L^2-N$ for the waste of a packing and $B=1+E$. With two orientations, let $t$ be the larger absolute tilt. Two estimates will give
+\[
+ Lt\lesssim_\delta B,\qquad L\lesssim_\delta B+tE^2 \quad(t\text{ small}).
+\]
+The first uses chords parallel to the more nearly upright tiles. The second adapts the transported grid phases of Karaku\c{s}~\cite{HK} to a gap in the set of inclinations. Together they force $B^3\gtrsim_\delta L^2$. The same estimates constrain both nontrivial scales in any optimal-order three-angle packing.
+
+For the upper bounds, put a grid in a corner and fill two bands of width $h$ with tilted stacks. With two angles the ends cost $O(h)$. For three angles a pair of triangular staircases reduces that cost to $O(h^{3/4})$. In the second staircase, the row of tile origins changes slope while the tiles keep their orientation. The proof checks all pairs of rows and controls the width after every repetition.
+
+\paragraph{Related work.}
+The two-angle construction is from \cite{HK2}. The unrestricted upper bound was established by Bui~\cite{Bui} and McClenagan~\cite{McC}. The three-angle construction below builds on McClenagan's alternating staircases~\cite{McC}. We use the unrestricted lower bound of \cite{HK} for $j\ge4$. The other bounds below have direct proofs. The question of a bounded number of angles appears in Daniel's list of packing problems~\cite{ED}. The distinction between optimal order and exact optimality is essential.
+
+\paragraph{Reading guide.}
+For the lower bound, Section~\ref{sec:small} excludes one exceptional tilt and Section~\ref{sec:gap} estimates the energy of the remaining tiles. The constructions can be read independently from page~\pageref{bands}. A complete block is shown on page~\pageref{fig:block}.
+
+\section{Angular variation and projections}\label{sec:geo}
+Throughout, $D=[0,L]^2$, $L\ge4$, and $e(z)=\exp(2\pi i z)$. Write $X\lesssim Y$ for an
+absolute constant multiple bound and $X\asymp Y$ for both inequalities. A tile $Q$ has signed angle
+$\theta_Q\in[-\pi/4,\pi/4)$ and inclination $|\theta_Q|$. The following tools adapt the local estimates of \cite{HK}, following the rigidity principle of Roth and Vaughan~\cite{RV}.
+
+Complete the exterior by upright unit grids in the four regions
+\[
+ \{x<0,y>0\},\quad\{x>L,y<L\},\quad
+ \{y<0,x<L\},\quad\{y>L,x>0\},
+\]
+each anchored at its corner. Boundaries have zero area. Let $U$ be the uncovered set and $w(z)=|U\cap B(z,10)|$.
+\begin{lemma}\label{local}
+Two tiles meeting $B(z,4)$ have angular distance modulo $\pi/2$ at most $Cw(z)$.
+Also
+\[
+ \int_{\R^2} w+\sum_Q\sup_Q w+\sum_Q\int_{\partial Q} w\dd s\lesssim E.
+\]
+\end{lemma}
+\begin{proof}
+The integral bound is Fubini's theorem. Disjoint inscribed disks separate the centers by at least one. Thus disks of radius 12 about the centers have bounded overlap. The waste in each disk bounds $\sup_Q w$, and each perimeter is four.
+
+If the angular bound fails, translate $z$ to the origin and choose a sequence with $w_j(0)=o(d_j)$ for distinguished angular distances $d_j>0$. Then $w_j(0)\to0$. The number of centers in the closed disk of radius 10 is bounded. Pass to a subsequence on which their number is constant and the corresponding tiles converge, retaining the distinguished pair. The limits tile $B(0,8)$, since an open hole would persist and no other tiles can reach that disk.
+
+Connect the two limiting centers by a polygonal path in $B(0,6)$ transverse to edges and avoiding vertices. Across each crossing choose a subsegment of the shared edge of length $l>0$ away from all vertices. In a fixed narrow rectangle there the two approximating edges are affine graphs in rotated coordinates, and no third square can enter for large $j$. Their nonnegative affine difference $h_j$ satisfies
+\[
+ w_j(0)\ge\int_0^l h_j(u)\dd u\ge l^2 |h'_j|/2 .
+\]
+The angular distance across the crossing is at most $|h'_j|$. Adding along this fixed finite chain contradicts $w_j(0)=o(d_j)$.
+\end{proof}
+\paragraph{Line projections.}
+Let $\varphi$ be a nonnegative smooth kernel of mass one supported in $B(0,3)$ and positive on $B(0,2)$. Set $g=\varphi*|\theta|$, using zero in the gaps. Then
+\[
+ g(z)\gtrsim|\theta_Q|\quad(z\in Q),\qquad |\nabla g|\lesssim w.
+\]
+The first bound uses $\operatorname{diam}Q=\sqrt2$. For the second, subtract any local tile's value under the differentiated kernel. Lemma~\ref{local} handles covered points, and the remaining integral costs $O(w)$. On parallel lines in \emph{any} direction, the integral of the line supremum of $g$ over the perpendicular coordinate is at most $\int|\nabla g|\lesssim E$, by integrating from infinity. Consequently
+\begin{equation}\label{shadow}
+ \big|\{\text{lines meeting a tile of inclination at least }b\}\big|\lesssim E/b
+ \qquad(b>0).
+\end{equation}
+
+\section{Why two angles must stay small}\label{sec:small}
+Suppose the used angles are ordered by increasing absolute value, keeping distinct signs separate.
+Let $b$ be the second inclination, with $b=1$ if fewer than two orientations occur.
+
+\begin{proposition}\label{small}
+For $\dist(L,\Z)\ge\delta$ we have $bL\lesssim_\delta 1+E$, regardless of how many other angles occur.
+\end{proposition}
+\begin{proof}
+Suppose instead along a sequence $bL/(1+E)\to\infty$. Thus $E=o(L)$ and $E/b=o(L)$. The least inclination $a=|\alpha|$ satisfies $a(L^2-E)\lesssim LE$, by integrating $g$ over $D$ using its line suprema. Hence $a=o(b)$. The union $S$ of the $\alpha$-tiles has area $L^2-o(L^2)$ by \eqref{shadow}, since the remaining tiles $T$ have inclination at least $b$.
+
+\smallskip\noindent\emph{A cancellation bound.}
+Set $M=\varphi*\one_T$. Then
+\begin{equation}\label{mask}
+ \|M-\one_T\|_1+\|\nabla M\|_1+\|D^2M\|_1\lesssim E/b .
+\end{equation}
+Indeed, the indicator on the occurring angles, including the exterior angle zero, is $2/b$-Lipschitz for large indices. The subtraction argument of Section~\ref{sec:geo} gives pointwise errors $O(w/b)$ on tiles and both derivative bounds everywhere. The gaps cost at most $E$ in the first norm. With $c=\cos\alpha$ we obtain
+\begin{equation}\label{smallup}
+ \left|\int_S e((x+y)/c)\dd x\dd y\right|\lesssim 1+E/b=o(L).
+\end{equation}
+In fact $D$ contributes $O(1)$ by separation of variables, the holes cost $E$, and the integral over $T$ is bounded by replacing its indicator on the plane with $M$ and integrating by parts in $x$.
+
+\smallskip\noindent\emph{Coherence along two families of chords.}
+Write $u=(c,\sin\alpha)$, $v=(-\sin\alpha,c)$. Outside a subset of area $o(L^2)$ both lines through a point in these directions miss $T$, and cross $D$ from left to right and bottom to top, respectively. Indeed \eqref{shadow} costs $O(LE/b)$ in area. Failure to reach opposite sides costs $O(L^2|\tan\alpha|)$ by the boundary strips. Almost every such chord cuts whole unit intervals from the $\alpha$-tiles that it meets. Some good $u$-chord has total gap length $O(E/L)$ by Fubini, since good labels have measure $\gtrsim L$. Thus
+\[
+ \delta\le\dist(L/c,\Z)+L(\sec\alpha-1)\lesssim E/L+La^2 ,
+ \qquad a^2L^2\gtrsim_\delta L.
+\]
+For a good point of $Q\subset S$ let $r_Q,s_Q\in[0,1]$ be its coordinates along $u,v$ from the incoming corner. Then $x/c-r_Q$ and $y/c-s_Q$ are integers plus the incoming gap lengths. Their sum equals
+\[
+ (x_Q+y_Q)/c-1+\tan\alpha\,(r_Q-s_Q)
+\]
+where $(x_Q,y_Q)$ is the center. Integrating, the gaps cost $O(LE)$ by chord lengths, the last term $O(aL^2)$ and bad points $o(L^2)$. Hence $\sum_{Q\subset S}|1-e((x_Q+y_Q)/c)|=o(L^2)$.
+Direct integration over $Q$ gives the center phase times
+$-\sin^2(\pi\tan\alpha)/[\pi^2(1-\tan^2\alpha)]$.
+The integral in \eqref{smallup} therefore has magnitude $\gtrsim a^2L^2\gtrsim_\delta L$, a contradiction.
+\end{proof}
+
+\begin{center}
+\begin{minipage}[c]{.33\linewidth}\centering
+\begin{tikzpicture}[scale=.62]
+\draw[ink,thick] (0,0) rectangle (5,5);
+\begin{scope}[shift={(2.5,2.5)},rotate=12]
+\foreach \i in {-1,0,1}{
+ \draw[sea,fill=sea!10] ({\i*1.15-.5},-.5) rectangle ({\i*1.15+.5},.5);}
+\end{scope}
+\begin{scope}[shift={(2.5,2.5)},rotate=12]
+\foreach \j in {-1,1}{\draw[sea,fill=sea!10] (-.5,{\j*1.15-.5}) rectangle (.5,{\j*1.15+.5});}
+\draw[ink,thick,-stealth] (-2.56,0)--(2.56,0) node[right]{$u$};
+\draw[ink,thick,-stealth] (0,-2.56)--(0,2.56) node[above]{$v$};
+\fill[sand] (0,0) circle (2pt);
+\end{scope}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}\small\sffamily\color{slate}
+Each good chord reaches the two opposite walls. Its incoming length is a sum of whole units, the partial unit in the current tile and the lengths of the gaps. The two families of chords give two congruences at the same point.
+\end{minipage}
+\end{center}
+\section{An estimate across a gap in inclinations}\label{sec:gap}
+Separate the tiles into low tiles with $|\theta_Q|\le t$ and high tiles with $|\theta_Q|\ge b$.
+For this section $b$ is any threshold with $2t\le b\le1$, and no intermediate inclinations are allowed. In particular $b=1$ permits an empty high set. Write $S,T$ for the low and high unions inside $D$ and $\A=\sum_{Q\subset S}\theta_Q^2$.
+\begin{proposition}\label{gap}
+For $0<t\le t_0$ with $t_0$ a sufficiently small absolute constant,
+\begin{equation}\label{gapresult}
+ L|e(L)-1|\lesssim E/b+\A,\qquad
+ \A\lesssim 1+E/b+tE^2/b .
+\end{equation}
+\end{proposition}
+\noindent The key change to the method of \cite{HK} is to retain the actual maximal low tilt in the transport field. A separate cutoff removes high tiles at cost $E/b$. This permits $t$ itself as the angular scale in the final Fourier error.
+
+\paragraph{Fields that respect the boundary.}
+Take a smooth $0\le\zeta\le1$ supported inside $D$, equal to one at distance at least one from the boundary, with uniformly bounded first and second derivatives. Use $M=\varphi*\one_T$ and put
+\[
+ C=1-\zeta M,\quad
+ f=\zeta\big[\varphi*(\one_S\tan\theta)\big],\quad
+ q=\sqrt{1+f^2}-1,\quad \omega=\one_S|\theta|.
+\]
+The function on the occurring angles giving the low tangent and zero elsewhere is uniformly Lipschitz, since $\tan t=O(t)$ and the separation is at least $b/2$. The high indicator has Lipschitz constant $2/b$. Near the boundary, an exterior tile of angle zero is available for comparison. Thus the same subtraction as in \eqref{mask} also bounds terms differentiating $\zeta$. We get
+\begin{align}
+ &\int_D|C-\one_S|+\|\nabla C\|_1+\|D^2 C\|_1\lesssim E/b,\label{cut}\\
+ &|f|\lesssim\min(t,g),\quad |\nabla f|\lesssim w,\quad
+ |f-\tan\theta_Q|\lesssim w\quad\text{on closed low tiles }Q. \label{field}
+\end{align}
+Here and below unspecified norms are on the plane. For $\alpha(x)=\sup_y g(x,y)$ and $\beta(y)=\sup_x g(x,y)$ we have $\int\alpha+\int\beta\lesssim E$. Since $g^2\le\alpha\beta$ and $\omega\lesssim g$, we obtain
+\begin{equation}\label{q}
+ \int g^2+\|q\|_1\lesssim E^2,\qquad
+ \|q\|_\infty\lesssim t^2,\qquad \|\nabla q\|_1\lesssim tE .
+\end{equation}
+
+\paragraph{Predicted and actual phases.}
+Let $P,R$ solve the smooth transport equations
+\begin{equation}\label{pde}
+ D_hP=-q,\qquad D_vR=-q,\qquad D_h=\partial_x+f\partial_y,\quad D_v=\partial_y-f\partial_x ,
+\end{equation}
+with zero incoming values from the left and below, respectively. Integrate $-q$ along the corresponding characteristics. The fields are compactly supported inside $D$, so the flows exist globally and each phase vanishes on both incoming half-planes $x\le0$ and $y\le0$.
+Put $Z_h=e(P)$ and $Z_v=e(R)$. On a low tile use coordinates $r_Q,s_Q\in[0,1]$ along its rotated axes as in Section~\ref{sec:small}, and define
+\[
+ z_h=e(x-r_Q),\qquad z_v=e(y-s_Q).
+\]
+Off the low tiles use $z_h=e(x)$ and $z_v=e(y)$. Values on the edges will always mean one-sided traces.
+
+\paragraph{Transport error on a line.}
+We claim that
+\begin{equation}\label{lines}
+ \mathop{\rm ess\,sup}_x\int_0^L|z_h-Z_h|\dd y+
+ \mathop{\rm ess\,sup}_y\int_0^L|z_v-Z_v|\dd x\lesssim E/b
+\end{equation}
+for slices in $D$. For the first term let $J=Cz_h\overline{Z_h}$ and integrate the divergence of $(1,f)F_\varepsilon(J)$ over $[0,X]\times[0,L]$, where
+$F_\varepsilon(z)=\sqrt{|z-1|^2+\varepsilon^2}-\varepsilon$ is 1-Lipschitz.
+Use the polygonal pieces on either side of tile edges separately. The incoming flux is zero because $C=1$, $P=0$ and the incoming phase is one. The top and bottom fluxes vanish since $f=0$. On a low tile the phase error is controlled by
+\[
+ D_h(x-r_Q)+q=\sqrt{1+f^2}\,[1-\cos(\theta_Q-\arctan f)]=O(w)
+\]
+by \eqref{field}. Elsewhere the phase derivative costs $O(C)$ after multiplication, with integral $O(E/b)$ by \eqref{cut}. Derivatives of $C$ and the divergence term $f_yF_\varepsilon$ together cost $O(E/b)$.
+
+Along $r_Q=0,1$ the tile phase agrees with the background $e(x)$. Along the two remaining edges the normal flux factor is
+$|f\cos\theta_Q-\sin\theta_Q|\lesssim w$. Bound each jump by comparing the two traces separately to the background. By Lemma~\ref{local} the integrated edge cost is $O(E)$. These comparisons still hold on a shared segment of two tiles. Sending $\varepsilon$ to zero bounds the outgoing integral of $|Cz_h-Z_h|$. Removing $C$ costs a factor at most two, since $1-C\le|Cz_h-Z_h|$. The vertical proof exchanges the axes, using the flux factor $|\sin\theta_Q-f\cos\theta_Q|$ on $r_Q=0,1$.
+
+Repeat the horizontal argument with $Z_h$ replaced by 1 and $X=L$. The extra interior cost on low tiles is at most a constant times $\int_S q\lesssim\A+E$ by \eqref{field}. The outgoing trace is $e(L)$ almost everywhere, since only upright edges can coincide with the wall. This proves the first inequality of \eqref{gapresult}.
+
+The outgoing comparison is the only place where the fractional part of the side enters Proposition~\ref{gap}. The next estimates control the total squared inclination independently of the side length.
+
+\paragraph{Transverse derivatives.}
+We next prove the estimates from the transport argument of \cite{HK} at the scale $t$,
+\begin{align}
+ &\sup_x\int_\R|P_y|\dd y+\sup_y\int_\R|R_x|\dd x\lesssim tE,\qquad
+ \int_{\R^2}|P_yR_x|\lesssim t^2E^2,\label{trans}\\
+ &\norm{P_x}_1+\norm{R_y}_1\lesssim E^2.\label{long}
+\end{align}
+Differentiate \eqref{pde} to get $(P_y)_x+(fP_y)_y=-q_y$ and $(R_x)_y-(fR_x)_x=-q_x$. For the horizontal flow $Y(x,\eta)$ with incoming label $\eta$, let $J_0=\partial_\eta Y>0$. Take a smooth compactly supported majorant $\rho\ge |q_y|$ and put
+\[
+ m(x,Y(x,\eta)) J_0(x,\eta)
+ =\int_{\R}\rho(u,Y(u,\eta))J_0(u,\eta)\dd u .
+\]
+Since $\partial_xJ_0=f_y(x,Y)J_0$, the integrated equation gives $|P_y|\le m$. The product $mJ_0$ is constant on a characteristic, so $m_x+(fm)_y=0$, with transverse mass $M_0=\int m(x,y)\dd y=\int\rho$. Likewise obtain $n\ge|R_x|$ with $n_y-(fn)_x=0$ and transverse mass $N_0$ from a majorant of $|q_x|$.
+
+\noindent For $H_0(x,y)=\int_{-\infty}^y m(x,u)\dd u$ and $K_0(x,y)=\int_{-\infty}^x n(u,y)\dd u$,
+\[
+ (1+f^2)mn
+ =\partial_x(K_0\,\partial_y H_0)-\partial_y(K_0\,\partial_x H_0).
+\]
+Indeed $\partial_xH_0=-fm$ and $\partial_yK_0=fn$. On a large square enclosing the support of $f$, the horizontal boundary contributions vanish, the left one is nonpositive and the right one is at most $M_0N_0$. The densities have bounded transverse support by bounded characteristic displacement. Exhaust the plane and let the majorant integrals decrease to the $L^1$ norms, using smooth approximation with a small bump on the supports. This proves \eqref{trans} by \eqref{q}. Finally
+\[
+ \int|P_x|\le\int q+\int|fP_y|\lesssim E^2+tE\int\alpha\lesssim E^2,
+\]
+and similarly for $R_y$, proving \eqref{long}.
+
+\paragraph{Smoothing without losing the factor $t$.}
+Let $u=e(-P)$, $v=e(-R)$, $F=uv$, and $\psi=\kappa_\ell*F$, with a smooth nonnegative unit-mass kernel supported in the unit disk, dilated to radius $\ell=1/t$. Then $|\psi|\le1$, $\norm{\nabla\psi}_\infty\lesssim t$, and
+\begin{equation}\label{mixed}
+ \norm{\psi_{xy}}_1\lesssim tE^2.
+\end{equation}
+To see this, write
+\[
+ (uv)_{xy}=\partial_y(u_xv)+\partial_x(uv_y)+u_yv_x-u_xv_y .
+\]
+The first two terms cost $O(tE^2)$ by moving the outer derivative onto the kernel and using \eqref{long}. The third costs $O(t^2E^2)$ by \eqref{trans}. For the last one use
+\[
+ |u_xv_y|\lesssim q^2+q|f|(|P_y|+|R_x|)+f^2|P_yR_x|.
+\]
+Its integral is $O(t^2E^2)$ by \eqref{q}, \eqref{trans} and the preceding estimate of $\int|fP_y|$ and its counterpart.
+
+For every translation $h\in\R^2$,
+\begin{equation}\label{translate}
+ \int\omega(z)|\nabla F(z-h)|\dd z\lesssim tE^2.
+\end{equation}
+For $P_x,R_y$ use $\omega\le t$ and \eqref{long}. For $P_y$ use $\omega(x,y)\lesssim\alpha(x)$ and the uniform line bound \eqref{trans} at the shifted abscissa. For $R_x$ use $\beta(y)$. Consequently
+\[
+ \int\omega(|\nabla\psi|+|D^2\psi|)+\int\omega^2|\psi-F|\lesssim tE^2 .
+\]
+For the second derivatives move one derivative onto the kernel. For the last integral use $\omega^2\le t\omega$ and integrate \eqref{translate} along segments of length at most $\ell$, so $t\ell=1$.
+Further, by \eqref{lines} and $\omega^2\lesssim t\min(\alpha,\beta)$,
+\[
+ \int_D\omega^2(|z_h-Z_h|+|z_v-Z_v|)\lesssim tE^2/b .
+\]
+On a low tile $Q$ the product $z_h z_v$ equals $\xi_Q=e(x_Q+y_Q)$ at the center and has gradient $O(t)$. Since $\int\omega^2\lesssim E^2$, the triangle inequality gives
+\begin{equation}\label{cohere}
+ \sum_{Q\subset S}\theta_Q^2\int_Q|1-\xi_Q\psi|\lesssim tE^2/b .
+\end{equation}
+
+\paragraph{Recovering angular energy from a diagonal character.}
+On a low tile set $a_\pm=\cos\theta_Q\pm\sin\theta_Q$ and $S_0(a)=\sin(\pi a)/(\pi a)$ with $S_0(0)=1$. Then
+\[
+ \nu_Q=-S_0(a_+)S_0(a_-)=\theta_Q^2+O(\theta_Q^4)\asymp\theta_Q^2 .
+\]
+Center the tile coordinates so that $r,s\in[-1/2,1/2]$. Then $e(x+y)=\xi_Q e(a_+r)e(a_-s)$. Replace each factor by its mean plus a mean-zero function. The latter has a bounded primitive vanishing at both endpoints. Integrating by parts once for each such factor gives
+\[
+ \left|\int_Q\psi\, e(x+y)+\nu_Q\right|
+ \lesssim \theta_Q^2\int_Q|1-\xi_Q\psi|
+ +|\theta_Q|\int_Q(|\nabla\psi|+|D^2\psi|)+\int_Q|\psi_{xy}|.
+\]
+Indeed the single mean factors are $O(|\theta_Q|)$, and
+$\psi_{rs}=\cos(2\theta_Q)\psi_{xy}+\frac12\sin(2\theta_Q)(\psi_{yy}-\psi_{xx})$.
+Summing and using \eqref{mixed}--\eqref{cohere} yields
+\[
+ \A\lesssim\left|\int_S\psi\,e(x+y)\right|+tE^2/b .
+\]
+Replace $\one_S$ in $D$ by $C$ at cost $O(E/b)$ by \eqref{cut}. The function $G=C\psi$ equals one sufficiently far to the left and sufficiently far below, and
+$\|G_{xy}\|_1\lesssim E/b+tE^2$ by the product rule. Write
+\[
+ G(x,y)=1+\int_{-\infty}^x\int_{-\infty}^y G_{xy}(u,v)\dd v\dd u .
+\]
+Since the integral of $e$ on any interval is bounded, Fubini gives
+$\big|\int_D G e(x+y)\big|\lesssim 1+\|G_{xy}\|_1$. This proves the second estimate in \eqref{gapresult} and completes Proposition~\ref{gap}.\qed
+
+\section{Lower bounds and necessary scales}
+Assume $\dist(L,\Z)\ge\delta$. A single angle costs $\gtrsim_\delta L$ by Proposition~\ref{small}.
+For exactly two angles, put $B=1+E$ and let $t$ be the larger inclination. Then $t\lesssim_\delta B/L$. If $t>t_0$ this already gives linear waste for large $L$. Otherwise Proposition~\ref{gap} with $b=1$ gives
+\[
+ L\lesssim_\delta B+tE^2\lesssim_\delta B+B^3/L .
+\]
+Thus $E\gtrsim_\delta L^{2/3}$, also when one tilt is zero or the tilts are opposite.
+
+\begin{corollary}\label{scales}
+Fix $0<\delta\le1/2$ and $K>0$. Suppose $\dist(L,\Z)\ge\delta$. If a packing with three distinct angles has $E\le K L^{3/5}$, their ordered inclinations
+$a_1\le a_2\le a_3$ satisfy $a_2\asymp_{\delta,K}L^{-2/5}$ and $a_3\asymp_{\delta,K}L^{-1/5}$.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{small} gives $a_2\lesssim L^{-2/5}$. With $t=a_3,b=1$, Proposition~\ref{gap} forces $a_3\gtrsim L^{-1/5}$, automatic if $a_3>t_0$. Hence $a_3\ge2a_2$ eventually. Apply Proposition~\ref{gap} again with $t=a_2,b=a_3$ to get $a_3L\lesssim 1+E+a_2E^2$. Substitution gives both remaining inequalities.
+\end{proof}
+
+\paragraph{A direct lower bound for three orientations.}
+In fact the last two estimates also recover $E\gtrsim_\delta L^{3/5}$ for three angles without invoking the unrestricted theorem. We may assume $E\le L^{3/5}$. The corollary and $a_2L\lesssim_\delta 1+E$ give $1+E\gtrsim_\delta L^{3/5}$ immediately.
+
+\section{The grid, the bands and their ends}\label{bands}
+For one orientation the upright grid leaves $L^2-\lfloor L\rfloor^2<2L$. For the other upper bounds choose $\rho=2/3$ or $4/5$, set $k=\lfloor L-L^\rho\rfloor$ and $h=L-k\asymp L^\rho$. Put a $k\times k$ upright grid in a corner. Up to quarter turns the remaining rectangles have the form $[0,\ell]\times[0,h]$ with $\ell=L,k$.
+
+Choose $n=\lfloor h\rfloor+2$ and a small $\theta>0$ solving
+\[
+ n\cos\theta+\sin\theta=h .
+\]
+The left side exceeds $h$ at zero and is below $h$ at $3/\sqrt n$ for large $n$. Since $1<n-h\le2$, the resulting $\theta\asymp h^{-1/2}$. Write $t=\tan\theta$, $D_0=\sqrt{1+t^2}$ and $X=x-ty$. A stack of $n$ unit squares in the direction $(\sin\theta,\cos\theta)$ with width vector $(\cos\theta,-\sin\theta)$ has orientation $-\theta$. Start it at height $\sin\theta$ on $X=w$. Its vertical range is exactly $[0,h]$ and its range in $X$ is $[w,w+D_0]$.
+
+\begin{center}
+\begin{tikzpicture}[x=.54cm,y=.54cm]
+\def\ttt{0.25}\pgfmathsetmacro{\co}{1/sqrt(1+\ttt*\ttt)}
+\pgfmathsetmacro{\si}{\ttt*\co}\pgfmathsetmacro{\hh}{6*\co+\si}
+\pgfmathsetmacro{\ww}{3.3}\pgfmathsetmacro{\ll}{2*\ww+8/\co+\ttt*\hh}
+\fill[sea!14] (0,0)--(\ww,0)--({\ww+\ttt*\hh},\hh)--(0,\hh)--cycle;
+\fill[sea!14] (\ll,\hh)--({\ll-\ww},\hh)--({\ll-\ww-\ttt*\hh},0)--(\ll,0)--cycle;
+\foreach \i in {0,...,7}{
+ \foreach \j in {0,...,5}{
+ \draw[fill=sand!21,draw=sand!85,line width=.30pt]
+ ({\ww+\i/\co+\ttt*\si+\j*\si},{\si+\j*\co})--++(\co,-\si)--++(\si,\co)--++(-\co,\si)--cycle;}}
+\draw[ink,thick] (0,0) rectangle (\ll,\hh);
+\draw[sea,thick] (\ww,0)--({\ww+\ttt*\hh},\hh)
+ ({\ll-\ww},\hh)--({\ll-\ww-\ttt*\hh},0);
+\node[text=sea] at (1.85,3) {$T$};
+\node[text=sea] at ({\ll-1.85},3) {$-T$};
+\draw[stealth-stealth,ink] (-.55,0)--node[left]{$h$}(-.55,\hh);
+\draw[stealth-stealth,ink] (0,-.47)--node[below]{$w$}(\ww,-.47);
+\draw[stealth-stealth,ink] (0,{\hh+.6})--node[above]{$\ell$}(\ll,{\hh+.6});
+\end{tikzpicture}
+
+\parbox{.91\linewidth}{\footnotesize\color{slate}\sffamily
+The two end trapezoids are related by a half-turn. All eight stacks in this example have the same orientation. The short gaps along the horizontal walls are charged to the middle region.}
+\end{center}
+
+Repeat with $J$ consecutive stacks, increasing $X$ by $D_0$ each time. To leave equal trapezoids choose a target $w_*$ and put
+\[
+ J=\left\lfloor\frac{\ell-th-2w_*}{D_0}\right\rfloor,\qquad
+ w=\frac{\ell-th-JD_0}{2}\in[w_*,w_*+D_0/2).
+\]
+Here $J>0$ for large $L$ in both applications. The middle region loses exactly
+$J(hD_0-n)=Jt=O(L/\sqrt h)$. Each end is congruent by translation or a half-turn to
+\[
+ T=\{0\le y\le h,\ 0\le x\le w+ty\}.
+\]
+The other band uses the same angles because a quarter turn preserves orientations.
+
+\paragraph{Two orientations.}
+With $\rho=2/3$ take $w_*=0$ and fill each end with upright grid cells contained in it, as in \cite{HK2}. This loses $O(h)$ per end. Indeed any omitted point lies within $\sqrt2$ of the boundary, so a polygon of bounded edge count loses at most a constant times one plus its perimeter. The total is $O(L/\sqrt h+h)=O(L^{2/3})$.
+
+\section{Three orientations inside a trapezoid}\label{blocks}
+Take $\rho=4/5$, so $h\asymp L^{4/5}$ and $t\asymp h^{-1/2}$. Use the angle $\gamma$ defined by
+\[
+ c=\cos\gamma=1-t,\qquad p=\sin\gamma=\sqrt{2t-t^2},
+ \qquad a=1/c,\qquad s=p/c .
+\]
+Thus $p\asymp \sqrt t$. The three unit frames have angles $0,-\theta,\gamma$. We use the frame
+$u=(c,p)$, $v=(-p,c)$ at angle $\gamma$ for both staircase layers.
+
+\paragraph{A block with a controllable output width.}
+Put $m=\lceil1/t\rceil$, $w_0=cm+6p$, and use $w_*=w_0$ in Section~\ref{bands}. In local coordinates, write $X=x-ty$ and $Y=y-sx$. For a width $W\in[w_0,w_0+t)$ choose an integer $r$ by
+\begin{align}
+ M&=ma+4p,\quad r=\left\lceil(2+w_0-W)/t-M-4p-2s\right\rceil,
+ \quad H=M+r+4p,\label{reset}\\
+ W'&=W-2+t(H+2s)\in[w_0,w_0+t).\nonumber
+\end{align}
+The interval assertion follows directly by rounding. We have $r=m+O(1)$ and $1\le r\le m$ for small $t$, because $m=1/t+O(1)$ and $ma\ge 1/t+1$.
+
+\begin{lemma}\label{block}
+For all sufficiently small $t$, the region
+\[
+ \D=\{x\ge0,\ X\le W,\ 0\le Y\le H\}
+\]
+admits $m^2+r(m+1)$ unit squares using only the three frames above, with waste $O(\sqrt m)$ uniformly in $W$.
+\end{lemma}
+\noindent Write $\sigma=s-t>0$ and $Y'=y-\sigma x=Y+tx$. The separator between layers is $Y'=M$. All row descriptions below give a starting vertex and two spanning vectors. A strip of integer length is subdivided into unit squares along that direction.
+
+\paragraph{First layer, below $Y'=M$.}
+For $0\le i<m$ put a row of $m-i$ squares along $u$, of width $v$, starting at
+\[
+ (p,sp+ia).
+\]
+The rows occupy $ia\le Y\le(i+1)a$ and have $0\le x\le p+c(m-i)$. Thus $Y'\le(i+1)a+t[p+c(m-i)]\le ma+O(t)<M$. Also
+\[
+ X\le p+cm-(c+ta)i\le cm+p-i,
+\]
+since $y\ge ia$ and $c+ta\ge1$.
+
+For $0\le i\le m-2$ start a column at the intersection
+\[
+ X=W-iD_0,\qquad Y=(i+1)a .
+\]
+Give it width $(-1,t)/D_0$ and length $m-i-1$ along $(t,1)/D_0$, using orientation $-\theta$.
+These columns occupy disjoint $X$-intervals $[W-(i+1)D_0,W-iD_0]$. Their minimum $X$ is positive because $W-(m-1)D_0\ge 6p-O(t)>0$. Both vectors increase $Y$, so $Y\ge(i+1)a$, and $x=(X+tY)/(1-ts)>0$.
+
+\noindent A row with index $j\le i$ lies below the column in $Y$. For $j\ge i+1$ its maximum $X$ is at most $cm+p-i-1$, below the column's minimum $X$ because $(i+1)(D_0-1)=O(t)$. For the upper boundary, the column satisfies
+\[
+ Y\le (i+1)a+(s+t)/D_0+(m-i-1),\qquad
+ x\le m-i+O(1).
+\]
+The latter follows by substituting $X\le W-iD_0$ and $Y=O(m)$ into $x=(X+tY)/(1-ts)$. Since $a-1\ge t$, we have $Y'\le ma+p+O(t)<M$. This completes the first layer and gives $\sum_{i=0}^{m-1}(2(m-i)-1)=m^2$ squares.
+
+\paragraph{Second layer, above $Y'=M$.}
+To change the row slope from $s$ to $\sigma$ without rotating the tiles, use the step
+\[
+ d=(a-pt)^{-1},\qquad A=d(1,\sigma)=u-\eta v,\qquad
+ \eta=tcd,\qquad a'=a+10t^2 .
+\]
+In particular $0<d-c=ptcd\le pt$ for small $t$. In row $0\le i<r$ place $m+1-i$ individual squares with spanning vectors $u,v$ at vertices
+\begin{equation}\label{shear}
+ (i+p,\ M+\sigma(i+p)+ia')+jA,\qquad 0\le j\le m-i .
+\end{equation}
+The extra pitch $10t^2$ protects diagonally adjacent tiles.
+
+\smallskip\noindent\emph{Separation within and between rows.}
+Within a row, $A\cdot u=1$. For two rows $k\ge1$ apart any difference of starting vertices from lower to upper has the form $zA+k(0,a')$, where $z\in k/d+\Z$. Its two projections are
+\[
+ z+ka'p,\qquad ka'c-\eta z .
+\]
+If $z\ge1$ the first is at least one. If $z\le0$ the second is at least one. When $0<z<1$ and $k\ge2$ the second is again at least one. For $k=1$, the only remaining possibility is
+$z=1/d-1=a-pt-1\in(0,2t)$. Now $\eta z\le 2t^2<10ct^2=a'c-1$ for small $t$. This proves pairwise interior disjointness.
+
+\smallskip\noindent\emph{Containment of the rows.}
+Each tile in row $i$ satisfies
+\[
+ x\ge i,\quad x\le i+p+(m+1-i)d,\qquad
+ M+ia'\le Y'\le M+(i+1)a'+t .
+\]
+Indeed $Y'(A)=0$, $Y'(u)=tc$ and $Y'(v)=a-pt$. Since $a'-1=t+O(t^2)$ and $i=O(1/t)$, these inequalities give $Y\le M+r+O(t)<H$, while $Y\ge M-tx>0$ as $x=O(m)$. Moreover,
+\[
+ X\le i+p+(m+1-i)d-t(M+ia')\le cm+3p<W .
+\]
+Here $(m+1)(d-c)\le2p$, $tM\ge1$, $c\le1$ and $1-c-ta'\le0$.
+\begin{center}
+\begin{tikzpicture}[scale=1.04]
+\foreach \j in {0,...,5}{
+ \begin{scope}[shift={({.98755*\j},{.24052*\j})},rotate=24]
+ \draw[sea,fill=sea!13,thin] (0,0) rectangle (1,1);
+ \fill[ink] (0,0) circle (1.1pt);
+ \end{scope}}
+\draw[ink,densely dashed] (0,0)--(5.92,1.442);
+\draw[ink,-stealth,thick] (0,0)--(.98755,.24052) node[midway,below]{$A$};
+\draw[sand,-stealth,thick] (0,0)--({cos(24)},{sin(24)});
+\draw[ink,-stealth] (-.18,-.04)--(6.3,-.04);
+\node[sea,anchor=west,font=\small] at (5.8,1.8) {tile angle $\gamma$};
+\node[ink,anchor=west,font=\small] at (5.8,.86) {row slope $\sigma$};
+\end{tikzpicture}
+
+\parbox{.90\linewidth}{\footnotesize\sffamily\color{slate}
+A schematic of one row, with the shift exaggerated. The dashed line joins the origins. The step $A$ advances by exactly one in the direction $u$ of the tile edge and slides by $-\eta$ along $v$.}
+\end{center}
+
+\paragraph{Completing the second layer.}
+For $0\le i\le r-2$ put an upright column of width one over $[i,i+1]$, of height $r-i-1$, with bottom ordinate
+\[
+ y_i=M+\sigma(i+1)+(i+1)a'+p .
+\]
+Its minimum $Y'$ is $M+(i+1)a'+p$, strictly above all rows with index $\le i$ because $p>t$. The remaining rows have $x\ge i+1$. The columns are mutually disjoint in their interiors. They satisfy $X\le r-1-tM<W$ and $Y\ge M-tx>0$, and their maximum $Y$ is
+\[
+ y_i+r-i-1-si=M+r+(i+1)(a'-1)-it+\sigma+p
+ \le M+r+2p+O(t)<H .
+\]
+Thus both families above the separator fit. Their combined count is
+\[
+ \sum_{i=0}^{r-1}\big[(m+1-i)+(r-i-1)\big]=r(m+1).
+\]
+In coordinates $(x,Y)$, which preserve area, the right boundary is $x=(W+tY)/(1-ts)$. Hence
+\[
+ |\D|=\frac{WH+tH^2/2}{1-ts}=m^2+r(m+1)+O(\sqrt m).
+\]
+For clarity, $W=m-1+O(p)$, $H=m+r+1+O(p)$, $tH^2/2=2m+O(1)$ and $ts=O(m^{-3/2})$. Subtracting the count leaves $2(m-r)-1+O(mp+1)$, which is $O(\sqrt m)$. This proves Lemma~\ref{block}.\qed
+
+\paragraph{Repeating the block without a drift in width.}
+Return to $T$ from Section~\ref{bands}, where $w_0\le w<w_0+D_0/2$. Let $b_0=\lceil w-w_0\rceil\in\{0,1\}$ and $y_0=(w_0-w+b_0)/t\in[0,1/t]$. Place the initial origin at $(b_0,y_0)$. The local wall has width $w-b_0+ty_0=w_0$. Fill the possible strip $x<b_0$ by upright cells, and the part to its right below the first line $y=y_0+s(x-b_0)$ by contained upright cells. These regions lose $O(1)$ and $O(m)$, respectively.
+
+At a current origin $(b_j,y_j)$ the remaining part consists of points of $T$ with $x\ge b_j$ and $y\ge y_j+s(x-b_j)$. Its local width $W=w-b_j+ty_j$ lies in $[w_0,w_0+t)$. If $h-y_j\ge4m$, insert the block. Its maximum local height is $H+O(sm)<4m$ since its local width is $O(m)$. Above its final line fill the first two units of width with two upright columns continuing to $y=h$. Each column starts at the higher endpoint of the line across its unit interval, losing at most $s+1$ area. The two columns fit since the full local width there is at least $W>2$. The next origin is
+\[
+ (b_{j+1},y_{j+1})=(b_j+2,\ y_j+H+2s).
+\]
+The local width is exactly $W'$ in \eqref{reset}. Thus the rule can be repeated. When $h-y_j<4m$, the remaining polygon has perimeter $O(m)$ and can be filled by the grid at a cost $O(m)$.
+
+\section{Counting the orientations and the waste}\label{count}
+The increment of the origin in height is $\asymp m$, and the initial and final heights left for the grid are $O(m)$. Thus there are $\asymp h/m$ blocks. More generally, for any sufficiently small $t$ and $h/m$ sufficiently large the end cost is $O(m+h/\sqrt m)$ by the same reset, with $m=\lceil1/t\rceil$. Here $m\asymp h^{1/2}$. The total cost in each end trapezoid is at most
+\[
+ O\big(m+(h/m)(\sqrt m+1)\big)=O(h^{3/4}).
+\]
+The filled upright columns, the end polygons and the central grid all have angle zero. The middle stacks and the first layer's columns have angle $-\theta$. Every oblique row in both layers uses $\gamma$. All other copies use only translations and rotations through multiples of $\pi/2$. In particular the reflected angle $-\gamma$ is never required.
+Together with the middle stacks this gives
+\[
+ \withangles{W}{3}(L)\lesssim L/\sqrt h+h^{3/4}\lesssim L^{3/5}.
+\]
+The unrestricted lower bound $L\dist(L,\mathbb Z)\lesssim E+E^{5/3}$ of \cite{HK} implies $E\gtrsim_\delta L^{3/5}$. Monotonicity in the number of allowed angles completes Theorem~\ref{main}.\qed
+
+\begin{figure}[htbp]
+\centering
+\noindent\begin{minipage}[c]{.50\linewidth}
+\centering
+% Finite example q=8 and offset=1/2. Each unit is 1.91 mm.
+\begin{tikzpicture}[x=.191cm,y=.191cm,line join=round]
+\newcommand{\drawLowRow}[3]{%
+ \foreach \j in {1,...,#3}{%
+  \draw[sea,fill=sea!26,line width=.15pt]
+  ({#1+(\j-1)*0.96923077},{#2+(\j-1)*0.24615385})
+   --++(0.96923077,0.24615385)--++(-0.24615385,0.96923077)--++(-0.96923077,-0.24615385)--cycle;}}
+\newcommand{\drawSlopeColumn}[3]{%
+ \foreach \j in {1,...,#3}{%
+  \draw[sand,fill=sand!26,line width=.15pt]
+  ({#1+(\j-1)*0.03075468},{#2+(\j-1)*0.99952696})
+   --++(0.03075468,0.99952696)--++(-0.99952696,0.03075468)--++(-0.03075468,-0.99952696)--cycle;}}
+\newcommand{\drawHighRow}[3]{%
+ \foreach \j in {1,...,#3}{%
+  \draw[sea,fill=sea!26,line width=.15pt]
+  ({#1+(\j-1)*0.97639843},{#2+(\j-1)*0.21793118})
+   --++(0.96923077,0.24615385)--++(-0.24615385,0.96923077)--++(-0.96923077,-0.24615385)--cycle;}}
+\newcommand{\drawStraightColumn}[3]{%
+ \foreach \j in {1,...,#3}{%
+  \draw[slate,fill=slate!26,line width=.15pt]
+  ({#1+(\j-1)*0.00000000},{#2+(\j-1)*1.00000000})
+   --++(1.00000000,0.00000000)--++(0.00000000,1.00000000)--++(-1.00000000,0.00000000)--cycle;}}
+\drawLowRow{0.24615385}{0.06251526}{33}
+\drawLowRow{0.24615385}{1.09426129}{32}
+\drawLowRow{0.24615385}{2.12600733}{31}
+\drawLowRow{0.24615385}{3.15775336}{30}
+\drawLowRow{0.24615385}{4.18949939}{29}
+\drawLowRow{0.24615385}{5.22124542}{28}
+\drawLowRow{0.24615385}{6.25299145}{27}
+\drawLowRow{0.24615385}{7.28473748}{26}
+\drawLowRow{0.24615385}{8.31648352}{25}
+\drawLowRow{0.24615385}{9.34822955}{24}
+\drawLowRow{0.24615385}{10.37997558}{23}
+\drawLowRow{0.24615385}{11.41172161}{22}
+\drawLowRow{0.24615385}{12.44346764}{21}
+\drawLowRow{0.24615385}{13.47521368}{20}
+\drawLowRow{0.24615385}{14.50695971}{19}
+\drawLowRow{0.24615385}{15.53870574}{18}
+\drawLowRow{0.24615385}{16.57045177}{17}
+\drawLowRow{0.24615385}{17.60219780}{16}
+\drawLowRow{0.24615385}{18.63394383}{15}
+\drawLowRow{0.24615385}{19.66568987}{14}
+\drawLowRow{0.24615385}{20.69743590}{13}
+\drawLowRow{0.24615385}{21.72918193}{12}
+\drawLowRow{0.24615385}{22.76092796}{11}
+\drawLowRow{0.24615385}{23.79267399}{10}
+\drawLowRow{0.24615385}{24.82442002}{9}
+\drawLowRow{0.24615385}{25.85616606}{8}
+\drawLowRow{0.24615385}{26.88791209}{7}
+\drawLowRow{0.24615385}{27.91965812}{6}
+\drawLowRow{0.24615385}{28.95140415}{5}
+\drawLowRow{0.24615385}{29.98315018}{4}
+\drawLowRow{0.24615385}{31.01489621}{3}
+\drawLowRow{0.24615385}{32.04664225}{2}
+\drawLowRow{0.24615385}{33.07838828}{1}
+\drawSlopeColumn{33.77258184}{9.60890967}{32}
+\drawSlopeColumn{32.79622496}{10.39269205}{31}
+\drawSlopeColumn{31.81986808}{11.17647443}{30}
+\drawSlopeColumn{30.84351120}{11.96025681}{29}
+\drawSlopeColumn{29.86715432}{12.74403919}{28}
+\drawSlopeColumn{28.89079744}{13.52782157}{27}
+\drawSlopeColumn{27.91444056}{14.31160395}{26}
+\drawSlopeColumn{26.93808368}{15.09538633}{25}
+\drawSlopeColumn{25.96172680}{15.87916871}{24}
+\drawSlopeColumn{24.98536992}{16.66295109}{23}
+\drawSlopeColumn{24.00901304}{17.44673347}{22}
+\drawSlopeColumn{23.03265616}{18.23051585}{21}
+\drawSlopeColumn{22.05629928}{19.01429823}{20}
+\drawSlopeColumn{21.07994240}{19.79808061}{19}
+\drawSlopeColumn{20.10358552}{20.58186299}{18}
+\drawSlopeColumn{19.12722864}{21.36564537}{17}
+\drawSlopeColumn{18.15087176}{22.14942775}{16}
+\drawSlopeColumn{17.17451488}{22.93321013}{15}
+\drawSlopeColumn{16.19815800}{23.71699251}{14}
+\drawSlopeColumn{15.22180112}{24.50077489}{13}
+\drawSlopeColumn{14.24544424}{25.28455727}{12}
+\drawSlopeColumn{13.26908736}{26.06833965}{11}
+\drawSlopeColumn{12.29273048}{26.85212203}{10}
+\drawSlopeColumn{11.31637360}{27.63590441}{9}
+\drawSlopeColumn{10.34001672}{28.41968679}{8}
+\drawSlopeColumn{9.36365984}{29.20346917}{7}
+\drawSlopeColumn{8.38730296}{29.98725155}{6}
+\drawSlopeColumn{7.41094608}{30.77103392}{5}
+\drawSlopeColumn{6.43458920}{31.55481630}{4}
+\drawSlopeColumn{5.45823232}{32.33859868}{3}
+\drawSlopeColumn{4.48187544}{33.12238106}{2}
+\drawSlopeColumn{3.50551856}{33.90616344}{1}
+\drawHighRow{0.24615385}{35.08717573}{34}
+\drawHighRow{1.24615385}{36.35158824}{33}
+\drawHighRow{2.24615385}{37.61600075}{32}
+\drawHighRow{3.24615385}{38.88041326}{31}
+\drawHighRow{4.24615385}{40.14482577}{30}
+\drawHighRow{5.24615385}{41.40923828}{29}
+\drawHighRow{6.24615385}{42.67365079}{28}
+\drawHighRow{7.24615385}{43.93806330}{27}
+\drawHighRow{8.24615385}{45.20247581}{26}
+\drawHighRow{9.24615385}{46.46688833}{25}
+\drawHighRow{10.24615385}{47.73130084}{24}
+\drawHighRow{11.24615385}{48.99571335}{23}
+\drawHighRow{12.24615385}{50.26012586}{22}
+\drawHighRow{13.24615385}{51.52453837}{21}
+\drawHighRow{14.24615385}{52.78895088}{20}
+\drawHighRow{15.24615385}{54.05336339}{19}
+\drawHighRow{16.24615385}{55.31777590}{18}
+\drawHighRow{17.24615385}{56.58218841}{17}
+\drawHighRow{18.24615385}{57.84660092}{16}
+\drawHighRow{19.24615385}{59.11101343}{15}
+\drawHighRow{20.24615385}{60.37542594}{14}
+\drawHighRow{21.24615385}{61.63983845}{13}
+\drawHighRow{22.24615385}{62.90425096}{12}
+\drawHighRow{23.24615385}{64.16866347}{11}
+\drawHighRow{24.24615385}{65.43307598}{10}
+\drawHighRow{25.24615385}{66.69748849}{9}
+\drawHighRow{26.24615385}{67.96190100}{8}
+\drawHighRow{27.24615385}{69.22631352}{7}
+\drawStraightColumn{0.00000000}{36.54280079}{27}
+\drawStraightColumn{1.00000000}{37.80721330}{26}
+\drawStraightColumn{2.00000000}{39.07162581}{25}
+\drawStraightColumn{3.00000000}{40.33603832}{24}
+\drawStraightColumn{4.00000000}{41.60045083}{23}
+\drawStraightColumn{5.00000000}{42.86486334}{22}
+\drawStraightColumn{6.00000000}{44.12927585}{21}
+\drawStraightColumn{7.00000000}{45.39368836}{20}
+\drawStraightColumn{8.00000000}{46.65810087}{19}
+\drawStraightColumn{9.00000000}{47.92251338}{18}
+\drawStraightColumn{10.00000000}{49.18692589}{17}
+\drawStraightColumn{11.00000000}{50.45133841}{16}
+\drawStraightColumn{12.00000000}{51.71575092}{15}
+\drawStraightColumn{13.00000000}{52.98016343}{14}
+\drawStraightColumn{14.00000000}{54.24457594}{13}
+\drawStraightColumn{15.00000000}{55.50898845}{12}
+\drawStraightColumn{16.00000000}{56.77340096}{11}
+\drawStraightColumn{17.00000000}{58.03781347}{10}
+\drawStraightColumn{18.00000000}{59.30222598}{9}
+\drawStraightColumn{19.00000000}{60.56663849}{8}
+\drawStraightColumn{20.00000000}{61.83105100}{7}
+\drawStraightColumn{21.00000000}{63.09546351}{6}
+\drawStraightColumn{22.00000000}{64.35987602}{5}
+\drawStraightColumn{23.00000000}{65.62428853}{4}
+\drawStraightColumn{24.00000000}{66.88870104}{3}
+\drawStraightColumn{25.00000000}{68.15311355}{2}
+\drawStraightColumn{26.00000000}{69.41752606}{1}
+\draw[ink,thick] (0.0000000,0.0000000)--(33.7405858,8.5690377)--(35.7258487,73.0900812)--(0.0000000,64.0168498)--cycle;
+\draw[ink,densely dashed,line width=.7pt] (0.0000000,35.0322344)--(34.7937900,42.7981744);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.46\linewidth}
+\small
+{\sffamily\bfseries\color{ink}2,041 squares in two layers}\par
+\smallskip
+This example uses $\gamma=2\arctan(1/8)$ and $W=w_0+t/2$. Thus $t=2/65$,
+$m=33$, $r=28$ and the dashed line is $Y'=M$. The picture shows the actual coordinates, with rounded drawing precision.
+
+\medskip
+\noindent\begin{tabular}{@{}lrr@{}}
+\toprule
+\textsf{Tile family}&\textsf{Angle}&\textsf{Count}\\\midrule
+\textcolor{sea}{Lower rows}&$\gamma$&561\\
+\textcolor{sand}{Sloping columns}&$-\theta$&528\\
+\textcolor{sea}{Upper rows}&$\gamma$&574\\
+\textcolor{slate}{Upright columns}&$0$&378\\
+\bottomrule
+\end{tabular}
+
+\medskip
+The green squares in the two halves have the same angle. Only the vector between their origins changes. In the upper layer it is slightly flatter than a tile edge.
+
+\medskip
+The white margin includes deliberate slack. At this size the construction leaves about $182.51$ units of area uncovered. The waste is $O(\sqrt m)$ as the width grows like $m$.
+\end{minipage}
+
+\caption{A block with the common angle $\gamma$ in both staircase layers. The dashed line separates the layers.}
+\label{fig:block}
+\end{figure}
+
+\section{How many tiles use each orientation?}\label{sec:counts}
+
+\begin{proposition}\label{pop}
+Fix $0<\delta\le1/2$ and $K>0$, and let $\dist(L,\Z)\ge\delta$. Order the $j$ distinct signed orientations in use by absolute inclinations $a_i$, with counts $N_i$ and energies $A_i=N_i a_i^2$. For large $L$ the following estimates hold with constants depending on $\delta,K$.
+\[
+\begin{array}{ccl}
+j & \text{Waste bound} & \text{Counts}\\
+\midrule
+2&E\le K L^{2/3}&N_2\asymp L^{5/3}\\
+3&E\le K L^{3/5}&N_2\asymp L^{9/5},\quad L^{6/5}\lesssim N_3\lesssim L^{7/5}.
+\end{array}
+\]
+In both cases $a_1=O(L^{-1/2})$ and $N_1=L^2-\Theta(N_2)$.
+\end{proposition}
+For $j=2$, Propositions~\ref{small} and~\ref{gap} give $a_2\asymp L^{-1/3}$ by the lower-bound argument in Section~4. For $j=3$ use Corollary~\ref{scales}. In particular all angles are small. Proposition~\ref{gap} with $t=a_j,b=1$ gives
+\[
+\sum_i A_i\lesssim 1+E+a_j E^2\lesssim L.
+\]
+Since $a_1^2(L^2-E)\le\sum_i A_i$, this proves the bound for $a_1$. Dividing the energy bound by $a_i^2$ gives the upper counts.
+
+\paragraph{The second inclination.}
+Take $S$ to be the first two types, with $t=a_2$ and $b=1$ for two orientations or $b=a_3$ for three. In both cases $E/b=o(L)$, so $A_1+A_2\gtrsim L$ by Proposition~\ref{gap}. The issue is whether the least tilt could carry almost all of this. A change of frequency removes its contribution to the phase drift.
+
+Set $\lambda=\sec a_1$, $B=E/b+A_2$. On a low tile use $z_h=e(\lambda x-r_Q)$, $z_v=e(\lambda y-s_Q)$, and off those tiles use $e(\lambda x),e(\lambda y)$. Compare with the constant phase one, using the same field $f$ and mask $C$ as in Section~\ref{sec:gap}. The horizontal derivative is
+\[
+D_h(\lambda x-r_Q)=\lambda-\sec\theta_Q+(\tan\theta_Q-f)\sin\theta_Q.
+\]
+The vertical derivative of $\lambda y-s_Q$ is identical. The first difference vanishes on type 1 and costs $O(a_2^2)$ on type 2. The error involving $f$ costs $O(E)$ after integration. All jump factors are unchanged because the reference phases now match the new background on the same edges. The incoming phases equal one, and $\int_{D\setminus S} C\lesssim E/b$. The line argument of Section~\ref{sec:gap} therefore gives
+\[
+\operatorname*{ess\,sup}_x\int_0^L |z_h-1|\,dy+
+\operatorname*{ess\,sup}_y\int_0^L |z_v-1|\,dx\lesssim B.
+\]
+On a type 1 tile the product $z_h z_v$ is $\xi_Q=e(\lambda(x_Q+y_Q))$ at the center and varies by $O(a_1)$ over the tile, since $\lambda-1=O(a_1^2)$. Integrating the two slice bounds yields
+\[
+\sum_{Q\text{ of type }1}|1-\xi_Q|\lesssim LB+a_1 L^2.
+\]
+The integral of $e(\lambda(x+y))$ on type 1 tiles has magnitude $O(1+B)$. Indeed the container contributes $O(1)$ and the holes $O(E)$. The excluded high set contributes $O(E/b)$ by smoothing its indicator and integrating by parts. Each type 2 tile contributes $O(a_2^2)$ since both arguments $\lambda(\cos\theta_Q\pm\sin\theta_Q)$ of its sinc factors are $1+O(a_2)$.
+
+On type 1 the integral is exactly the coefficient in Section~\ref{sec:small} times $\xi_Q$, with $|\alpha|=a_1$. Its magnitude per tile is comparable to $a_1^2$. By the preceding phase bound and the reverse triangle inequality,
+\[
+A_1\lesssim 1+B+a_1^2 LB+a_1^3L^2\lesssim 1+B+\sqrt L.
+\]
+This includes $a_1=0$, where $A_1=0$ directly. Since $E/b=o(L)$ and $A_1+A_2\gtrsim L$, it follows that $A_2\asymp L$. Dividing by $a_2^2$ gives the asserted orders of $N_2$. The claim about $N_1$ follows by subtraction.
+
+\paragraph{The largest inclination.}
+Here $j=3$. Put $t=a_2$, $u=a_3$, and $A_T=N_3u^2$. Let $S$ be the union of types 1 and 2, and $T$ the union of type 3. The key estimate is
+\[
+\boxed{A_1+A_2\lesssim 1+E+tE^2+(1+tE)A_T.}
+\]
+In Section~\ref{sec:gap} the same smoothed tangent determines both the direction of transport and the rate of phase change. For this estimate we use \textbf{the direction from all tiles and the rate from the first two types}. This keeps the edge flux small on type 3 while bounding derivatives of the source at scale $t$.
+
+Define, with tangents extended by zero outside the indicated tiles,
+\[
+F=\zeta[\varphi*(\mathbf1_{S\cup T}\tan\theta)],\qquad
+f=\zeta[\varphi*(\mathbf1_S\tan\theta)],\qquad
+q=\sqrt{1+f^2}-1.
+\]
+We know $u=o(1)$ and $u\ge2t$. Therefore $|F|\lesssim g$, $\|F\|_\infty\lesssim u$, $|\nabla F|\lesssim w$, and $|F-\tan\theta_Q|\lesssim w$ \textbf{on every tile}, by the same local comparison as before. The source uses the separated low tangents, so
+\[
+\|q\|_1\lesssim E^2,\quad \|q\|_\infty\lesssim t^2,\quad
+\|\nabla q\|_1\lesssim tE.
+\]
+Solve $(\partial_x+F\partial_y)P=(\partial_y-F\partial_x)R=-q$ with the usual zero incoming values.
+
+\textbf{Slice error.} Use the actual phases $e(x-r_Q), e(y-s_Q)$ on every tile, background phases in holes, and no mask. On a low tile,
+\[
+(\partial_x+F\partial_y)(x-r_Q)+q
+=\sqrt{1+f^2}-\cos\theta_Q-F\sin\theta_Q=O(w)
+\]
+because both $f$ and $F$ agree with $\tan\theta_Q$ to $O(w)$. On a high tile the right hand side is $O(u^2)$ by $q=O(t^2)$, $|F|=O(u)$ and $|\theta_Q|=u$. The same holds vertically. All lateral edge errors still cost $O(E)$, including those of the high tiles, since their normal flux uses $F$. Divergence and holes cost $O(E)$. Thus the two uniform slice errors against $e(P),e(R)$ are $O(E+A_T)$.
+
+\textbf{Smoothing.} The differentiated equations are still continuity equations, now with velocity $F$ and sources $-q_y,-q_x$. The determinant in Section~\ref{sec:gap} becomes $(1+F^2)mn$. The transverse bounds are unchanged, since their right sides involve only $\|\nabla q\|_1$. The longitudinal estimate uses $\int|FP_y|+\int|FR_x|\lesssim tE^2$ by the projections of $g$. For clarity, the only product of longitudinal derivatives needed in the smoothing step is bounded by
+\[
+\int |P_x R_y|
+\le\int q^2+\int q|F|(|P_y|+|R_x|)+\int F^2|P_yR_x|
+\lesssim t^2E^2.
+\]
+Here boundedness of $F$ suffices in the last term. With $\psi=\kappa_{1/t}*e(-P-R)$ and $\omega=\mathbf1_S|\theta|$ the same translated estimates as in Section~\ref{sec:gap} give
+\[
+\|\psi_{xy}\|_1+\int\omega(|\nabla\psi|+|D^2\psi|)+
+\int\omega^2|\psi-e(-P-R)|\lesssim tE^2.
+\]
+The slice error, weighted by $\omega^2\lesssim t\min(\alpha,\beta)$, now costs $O(tE(E+A_T))$. The center phase varies by $O(t)$ on low tiles. Thus the diagonal test on $S$ gives
+\[
+A_1+A_2\lesssim\left|\int_S\psi\,e(x+y)\right|+tE^2+tEA_T.
+\]
+\textbf{Removing the high tiles from the diagonal integral.} On $D$ the integral is $O(1+tE^2)$ by the mixed derivative argument with mask one. The holes cost $E$. On each high tile the same decomposition into means and mean-zero factors, now using only $|\psi|\le1$, gives
+\[
+\left|\int_Q\psi\,e(x+y)\right|
+\lesssim u^2+u\int_Q(|\nabla\psi|+|D^2\psi|)+\int_Q|\psi_{xy}|.
+\]
+The first two derivative suprema are $O(t)$ and $O(t^2)$ by the smoothing kernel, so $u(t+t^2)\lesssim u^2$. Sum the mixed derivative over the disjoint interiors. The resulting cost on $T$ is $O(A_T+tE^2)$. This proves the boxed estimate.
+
+We have $A_1+A_2\gtrsim L$, $E=O(L^{3/5})$, $tE^2=O(L^{4/5})$ and $tE=O(L^{1/5})$. Therefore $A_T\gtrsim L^{4/5}$. Since $u^2\asymp L^{-2/5}$, this gives
+\[
+N_3\gtrsim L^{6/5}.\tag*{\qedsymbol}
+\]
+
+\paragraph{The full range of counts.}
+In the construction of Section~\ref{count}, $h\asymp L^{4/5}$, $m\asymp L^{2/5}$. Each end has $\Theta(h/m)$ blocks and each block uses $\Theta(m^2)$ tiles at $+\gamma$ already in its lower rows. The only tiles at $+\gamma$ occur in these blocks. Thus the original construction gives $N_3=\Theta(hm)=\Theta(L^{6/5})$. The middle stacks give $\Theta(Lh)=\Theta(L^{9/5})$ tiles at $-\theta$.
+
+For every fixed $6/5\le\nu\le7/5$ one can achieve $N_3=\Theta(L^\nu)$ with the same three orientations and still have $E=O(L^{3/5})$. Replace a grid-aligned rectangle of the upright core by stacks at the existing angle $+\gamma$. Its height must be chosen so that rounding the number of tiles per stack costs very little.
+
+Write $c=\cos\gamma$, $p=\sin\gamma$, $s=p/c$, $\Delta=1-c\asymp L^{-2/5}$. Choose integers
+\[
+d=\lfloor\Delta L^{3/5}\rfloor,\qquad n=\left\lceil\frac{d+p}{\Delta}\right\rceil,\qquad
+H=n-d,\qquad B=\lfloor L^{\nu-3/5}\rfloor.
+\]
+Then $n,H\asymp L^{3/5}$ and
+$0\le H-(nc+p)=n\Delta-d-p<\Delta$.
+The integer rectangle $[0,B]\times[0,H]$ fits in the upright core for large $L$.
+
+Use the coordinate $X=x+sy$. Whenever $0\le y\le H$ and $sH\le X\le B$ we have $0\le x\le B$. Set $J=\lfloor c(B-sH)\rfloor\asymp B$, since $sH=O(L^{2/5})$. At each point $(sH+j/c,0)$, $0\le j<J$, place a stack spanning $(c,p)$ and $n(-p,c)$, subdivided along the latter direction into unit squares. It lies in the rectangle, has vertical range $[0,nc+p]$ and occupies a separate $X$ interval of width $1/c$. The strip around each stack loses
+\[
+H/c-n=\frac{p+(H-nc-p)}{c}=O(p).
+\]
+The two end regions outside the stack strips each have perimeter $O(H+1)$, since their maximum horizontal widths are at most $sH+1/c$. Fill them with contained upright grid cells. The total extra waste is $O(Bp+H)=O(L^{3/5})$, and the added number of $+\gamma$ tiles is $Jn=\Theta(L^\nu)$. The construction uses only the original three angles. This proves sharpness of both endpoints for packings of optimal order, with no conclusion about the counts in exact maximizers.
+
+\section{Scope and verification}
+\paragraph{What the count measures.}
+For $L=k+r$ with $0<r<1$ fixed, three is the least fixed number of orientations for which the ratio $\withangles{W}{j}(L)/W(L)$ stays bounded. For one and two orientations those ratios grow like $L^{2/5}$ and $L^{1/15}$, respectively. The construction chooses the angles anew as $L$ changes. A single finite set prescribed for all $L$ would have a fixed positive gap above zero and thus force linear waste by Proposition~\ref{small}.
+
+Matching the leading coefficient requires more. For each fixed $0<r<1$, a \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/sharp-waste-at-a-fixed-fractional-part.pdf}{separate proof} shows that $\withangles{W}{4}(k+r)/W(k+r)\to1$ while the ratio for three orientations stays bounded away from one. Whether a bounded number of orientations always attains the exact maximum count remains open. This distinguishes the two questions recorded by Daniel~\cite{ED}. At integer sides one orientation suffices.
+
+\paragraph{Consequence for a prescribed number of squares.}
+Let $\withangles{s}{j}(N)$ be the least side that fits $N$ tiles in at most $j$ orientations. For fixed $0<\alpha<2$ put $N=k^2+\lfloor\alpha k\rfloor$. Then
+\[
+ \withangles{s}{2}(N)=\sqrt N+\Theta_\alpha(k^{-1/3}),\qquad
+ \withangles{s}{j}(N)=\sqrt N+\Theta_\alpha(k^{-2/5})\quad(j\ge3).
+\]
+Indeed for a waste exponent $\rho$, take $L=\sqrt N+C k^{\rho-1}$. A large enough $C$ makes $L^2-N\ge \withangles{W}{j}(L)$ by the upper bound. Hence $\withangles{s}{j}(N)=\sqrt N+o(1)$ has fractional part tending to $\alpha/2$. The lower bound now applies at $\withangles{s}{j}(N)$, giving
+$\withangles{s}{j}(N)^2-N\ge \withangles{W}{j}(\withangles{s}{j}(N))\gtrsim_\alpha k^\rho$. Dividing by $\withangles{s}{j}(N)+\sqrt N$ proves the claim.
+
+\newpage
+\paragraph{Formal verification.}
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/Orientations.lean}{Lean construction} gives $\withangles{W}{3}(L)\le 1800L^{3/5}$ for $L\ge 2000^5$ and $\withangles{W}{2}(L)\le 36L^{2/3}$ for $L\ge 4000000^3$. It checks containment and disjointness, repeats the blocks, fills the ends and assembles the bands. The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/Chords.lean}{chord bound} gives the one-orientation lower bound. Combining it with a \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TwoOrientationLower.lean}{bounded-tilt energy estimate} gives the two-orientation lower bound. Together with the unrestricted lower bound, these proofs establish all three orders in Theorem~\ref{main} in Lean. Lean proves Proposition~\ref{pop} for \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TiltScales.lean}{two} and \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TiltScales/ThreeOrientations.lean}{three orientations}. In the latter case the two populated intervals and a nearly upright tile identify the three orientations. The energy bound then gives the upper counts.
+
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/TiltScales/Matching.lean}{matching construction} works for every sufficiently large real $L$. Given $L^{6/5}\le Z\le L^{7/5}$, it gives $N_2\asymp L^{9/5}$ and $Z/12\le N_3\le80Z$ with $E\le1841L^{3/5}$. Lean rounds the replacement width up and uses the replacement even at the lower endpoint.
+
+\paragraph{Reproducible examples.}
+The \href{https://github.com/Hakkush-07/square-packing/tree/main/verification/external/orientations}{companion program} tests Lemma~\ref{block} at rational parameters. From the repository root run
+\begin{center}
+\texttt{python3 -IB verification/external/orientations/block.py}
+\end{center}
+For a rational $q$ take $\gamma=2\arctan(1/q)$, so $p=2q/(q^2+1)$ and $t=2/(q^2+1)$. For $q=6,7,8,29/3,12,16,20$ test $W=w_0+\lambda t$ for $\lambda=0,1/2,9/10$. Tile coordinates are in $\mathbb Q(\sqrt{1+t^2})$. After clearing denominators, sign tests reduce to integer comparisons. For each tile check all four walls. For pairs of nearby tiles test separation on the axes of both squares. Bins of side two with exactly checked membership exclude pairs too distant to meet.
+For $q=8,29/3,12$ we also check the exact width where $r$ changes, both sides of that width and a point near the upper endpoint of the reset interval. In total the 33 examples involve 464,089 tiles and 7,883,371 nearby pairs. The tests allow contact and check the integer count and the output width. The general estimates follow from the arguments above.
+
+\begin{thebibliography}{10}
+\setlength{\itemsep}{4pt}
+\bibitem{HK} H. Karaku\c{s}, \emph{The cost of half a unit in square packing}, 2026.
+\href{https://github.com/Hakkush-07/square-packing/blob/27aca0cc4a750ae5af757594885c0ef335f905af/papers/the-cost-of-half-a-unit-in-square-packing.pdf}{Manuscript, version 27aca0c}. Sections~\ref{sec:geo} and~\ref{sec:gap} here adapt its local estimates, transport, derivative bounds and diagonal test.
+\bibitem{HK2} H. Karaku\c{s}, \emph{Related problems in square packing}, section on
+\href{https://github.com/Hakkush-07/square-packing/blob/27aca0cc4a750ae5af757594885c0ef335f905af/results/related-problems.md\#two-orientations}{two orientations}, working notes, 2026.
+\bibitem{McC} R. McClenagan, \emph{Optimally packing a large square by unit squares}, 2026.
+\href{https://arxiv.org/abs/2602.01484}{arXiv:2602.01484}. The alternating layers in Sections 2--4 motivate the two layers above. Equation~\eqref{shear} uses one common tile angle in both.
+\bibitem{Bui} H. D. Bui, \emph{Square packing with $O(x^{0.6})$ wasted area}, 2025, revised 2026.
+\href{https://arxiv.org/abs/2508.04603}{arXiv:2508.04603}. Independent unrestricted upper bound.
+\bibitem{RV} K. F. Roth and R. C. Vaughan, \emph{Inefficiency in packing squares with unit squares}, J. Combin. Theory Ser. A \textbf{24} (1978), 170--186.
+\href{https://doi.org/10.1016/0097-3165(78)90005-5}{doi:10.1016/0097-3165(78)90005-5}.
+\bibitem{ED} E. Daniel, \emph{Square packing}, \href{https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean}{formal questions on orientations}, \texttt{FewAnglesWasteLinearly} and \texttt{OptimaNeedManyAngles}.
+\end{thebibliography}
+
+\end{document}

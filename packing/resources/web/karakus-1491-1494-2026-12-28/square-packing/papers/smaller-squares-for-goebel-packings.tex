@@ -1,0 +1,512 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{Smaller squares for Göbel packings}
+  {Explicit improvements of four-staircase and diagonal-strip packings}
+\newcommand{\cert}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/verification/external/goebel/#1}{#2}}
+% The first figure uses the same unscaled rationals as the vertex check.
+% Rounding here is only for typesetting. The two regular grids are drawn below.
+\definecolor{blockA}{HTML}{56BDA9}
+\definecolor{blockB}{HTML}{AFA0DF}
+\newcommand{\drawunit}[4]{%
+  \begin{scope}[shift={(#2,#3)},rotate=#4]
+    \draw[fill=#1] (-.5,-.5) rectangle (.5,.5);
+  \end{scope}}
+\ExplSyntaxOn
+\ior_new:N \l_goebel_input_ior
+\cs_new_protected:Npn \goebel_tile:w #1,#2,#3,#4,#5\q_stop
+  {
+    \str_if_in:nnT {AB} {#2}
+      {
+        \drawunit{block#2}{\fp_eval:n{round(#3,6)}}{\fp_eval:n{round(#4,6)}}
+          {\fp_eval:n{round(2*atand(#5),6)}}
+      }
+  }
+\newcommand{\drawblocks}{
+  \ior_open:Nn \l_goebel_input_ior {../verification/external/goebel/data/packing.csv}
+  \ior_str_map_inline:Nn \l_goebel_input_ior { \goebel_tile:w ##1\q_stop }
+  \ior_close:N \l_goebel_input_ior
+}
+\ExplSyntaxOff
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every four-staircase Göbel square, standard Göbel strip or longer strip
+with more than 586 tiles admits a strictly smaller packing. This includes
+upright extensions. We combine two blocks to obtain
+$s(1309)\le36.651401<19+25/\sqrt2$.
+Above 1311 tiles, upright squares and a single other tilt suffice for
+all three families. We check the finite comparisons by exact arithmetic
+and average tilted stacks to handle all larger sides. For unextended
+four-staircase packings, the difference between the original and optimal
+sides tends to half a unit. Varying the stack height gives a bound for
+every $N\ge1$. Upright squares and one tilt suffice at side
+$\sqrt N+3/(2\sqrt N)^{1/3}$.
+\end{abstract}
+
+\section{Which packings can be improved?}
+Write $s(N)$ for the least side of a square containing $N$ unit squares
+with disjoint interiors. Write $\withangles{s}{j}(N)$ for the minimum with at most $j$
+orientations modulo a quarter turn. An \emph{extension} adds an upright row and column, increasing
+the side by one. We use the families of Göbel and the conventions of
+Ellsworth's catalogue \cite{gobel,ellsworth}.
+
+\begin{theorem}\label{main}
+The following conditions suffice for a strict reduction in side, including
+after any number of extensions. Each column limits the orientations of
+the replacement.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Family & Unrestricted & At most three & At most two\\
+\midrule
+Four staircases & $N>362$ & $N>1309$ & $N>1309$\\
+Standard strip & $N>586$ & $N>1037$ & $N>1311$\\
+Longer strip & All & $N>582$ & $N>1309$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Three orientations suffice for staircases with at least one extension
+above 1300 tiles and for unextended longer strips above 202 tiles.
+For the standard strip at side $m+1/\sqrt2$, put
+\[
+ N_m=m^2-m+3+\lfloor(m-2)\sqrt2\rfloor .
+\]
+Then $\withangles{s}{3}(N_m)\le m+0.702259$ for $m\ge33$, and
+\[
+ \withangles{s}{2}(N_m)\le m+
+ \begin{cases}
+  0.702259 & 37\le m<52,\\
+  2/3 & 52\le m<61,\\
+  13/20 & m\ge61 .
+ \end{cases}
+\]
+\end{theorem}
+
+Without extensions, four staircases admit a strict improvement for $N>265$.
+For example, the \cert{data/n688.pin}{packing of 688 squares} \cite{witness}
+gives $s(688)\le26.72688784323165700301<14+9\sqrt2$ even though the
+staircase resists local compression \cite{local}.
+
+\newpage
+\section{Two constructions}
+\subsection{A packing of 1309 squares}\label{four}
+The staircase with $(a,b)=(18,25)$ has $2\cdot18\cdot19+25^2=1309$
+tiles at side $19+25/\sqrt2$. Set $f=651401/10^6$ and $L=36+f$.
+Two blocks gain six and seven tiles over their respective integer grids.
+With two more grids in opposite corners, the total is
+\[
+ (21\cdot11+6)+(12\cdot25+7)+24\cdot25+15\cdot11=36^2+13.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.92mm,y=1.92mm,draw=ink,line width=.17pt]
+  \fill[softblue] (0,0) rectangle (24,25);
+  \draw[step=1.92mm] (0,0) grid (24,25);
+  \begin{scope}[shift={(21.651401,25.651401)}]
+    \fill[softblue] (0,0) rectangle (15,11);
+    \draw[step=1.92mm] (0,0) grid (15,11);
+  \end{scope}
+  \drawblocks
+  \draw[line width=.55pt] (0,0) rectangle (36.651401,36.651401);
+  \begin{scope}[shift={(42,0)},font=\small]
+    \draw[fill=blockA!45,line width=.4pt] (0,25) rectangle (21.651401,36.651401);
+    \draw[fill=blockB!48,line width=.4pt] (24,0) rectangle (36.651401,25.651401);
+    \draw[fill=softblue,line width=.4pt] (0,0) rectangle (24,25);
+    \draw[fill=softblue,line width=.4pt] (21.651401,25.651401) rectangle (36.651401,36.651401);
+    \node[ink,align=center] at (10.8,30.8) {\textbf{A}\\237};
+    \node[ink,align=center] at (30.3,12.8) {\textbf{B}\\307};
+    \node[ink,align=center] at (12,12.5) {$24\times25$\\600};
+    \node[ink,align=center] at (29.15,31.15) {$15\times11$\\165};
+  \end{scope}
+\end{tikzpicture}
+\caption{The \cert{data/packing.csv}{certified packing} and its four rectangles.
+The white gap at the join has dimensions $(3-f)\times f$.}
+\end{figure}
+
+Place A in $[0,21+f]\times[25,L]$ and B in $[24,L]\times[0,25+f]$.
+The two grids start at $(0,0)$ and $(21+f,25+f)$. The four interiors
+are disjoint since $21+f<24$. The strict inequality follows from
+$2(17651401)^2<625\cdot10^{12}$. Adding upright layers gives
+\[
+ \boxed{\quad s(m^2+13)\le m+0.651401\qquad(m\ge36).\quad}
+\]
+
+\paragraph{Finding the blocks.}
+Both blocks derive from the 972-square layout in \cite{register}, using
+the composition idea described by Chris Deotte. A reflected crop gives A.
+To form B, extend its sloping band by four columns of heights $8,8,9,9$.
+Add 20 upright tiles along one edge and 16 along the other.
+The count rises by 70 while the integer grid grows by 69.
+Reoptimise the contacts, rationalise the centres and half-angle tangents,
+then reflect in $y=x$. The \cert{data/blocks.json}{coordinates} suffice
+to reproduce the result independently of the search. For each centre
+and rational half-angle tangent $t$, the first edge direction is
+$((1-t^2)/(1+t^2),2t/(1+t^2))$. The second is its quarter turn.
+
+\newpage
+\subsection{A packing of 1544 squares}\label{example}
+The Göbel square with $(a,b)=(19,28)$ has side $20+14\sqrt2$.
+We replace its central $28$ by $28$ block of diamonds with an upright
+$29$ by $29$ grid and use the space along two adjacent edges.
+Set
+\[
+ L=39.76389521,\quad H=L-29,\quad A=3.327949511,\quad
+ t=\frac{12783049}{80000000},\quad (c,s)=\frac{(1-t^2,2t)}{1+t^2}.
+\]
+Use coordinates increasing rightward and downward. Put the grid at
+$(0,H)$. A stack of height $h$ at $P$ is the rectangle spanned from $P$
+by $(c,s)$ and $h(-s,c)$, tiled at unit intervals. In the top band put
+25 stacks at $(A+i/c,0)$, $0\le i<25$, of successive heights
+$8,9,11,\ldots,11$. Their projections on $(c,s)$ have consecutive
+unit widths. At the left end add upright columns of heights $7,4,1$ at
+$(0,0),(1,0),(2,0)$ and of heights $3,2$ at $(0,H-3),(1,H-2)$.
+Copy these stacks and columns by the quarter turn $(u,v)\mapsto(29+v,L-u)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.62mm,y=1.62mm,yscale=-1,draw=ink,line width=.17pt]
+\def\L{39.76389521}
+\def\H{10.76389521}
+\def\block#1#2#3#4#5{%
+ \begin{scope}[shift={(#1,#2)}]
+ \fill[#5] (0,0) rectangle (#3,#4);
+ \draw[step=1.62mm] (0,0) grid (#3,#4);
+ \end{scope}}
+\def\band{%
+ \block{0}{0}{1}{7}{softblue}\block{1}{0}{1}{4}{softblue}
+ \block{2}{0}{1}{1}{softblue}\block{0}{7.763895}{1}{3}{softblue}
+ \block{1}{8.763895}{1}{2}{softblue}
+ \foreach \i in {0,...,24}{
+   \pgfmathtruncatemacro{\hh}{\i<2 ? 8+\i : 11}
+   \begin{scope}[shift={({3.3279495+\i/0.95020685},0)},rotate=18.1569]
+    \block{0}{0}{1}{\hh}{flowgreen!55}
+   \end{scope}}}
+\begin{scope}
+ \def\side{39.79898987}
+ \foreach \i in {0,...,18}{
+   \pgfmathtruncatemacro{\ww}{19-\i}
+   \foreach \xx in {0,{\side-\ww}}{
+    \block{\xx}{\i}{\ww}{1}{softblue}
+    \block{\xx}{\side-1-\i}{\ww}{1}{softblue}}}
+ \begin{scope}[shift={(19.899495,.100505)},rotate=45]
+  \block{0}{0}{28}{28}{gaporange!48}
+ \end{scope}
+ \draw[line width=.6pt] (0,0) rectangle (\side,\side);
+ \node[ink,font=\small] at (19.9,42.3) {$20+14\sqrt2\approx39.79899$};
+\end{scope}
+\begin{scope}[shift={(47,0)}]
+ \block{0}{\H}{29}{29}{softblue}
+ \band
+ \begin{scope}[shift={(29,\L)},rotate=-90]\band\end{scope}
+ \foreach \j/\h/\y in {1/13/0,2/13/0,3/12/0,4/12/0,5/12/0,6/11/0,7/11/0,
+   8/11/0,9/10/0,10/10/0,11/7/2.665395,12/5/5.714645,13/2/8.763895}{
+    \block{\L-\j}{\y}{1}{\h}{ink!23}}
+ \draw[line width=.6pt] (0,0) rectangle (\L,\L);
+ \node[ink,font=\small] at (19.9,42.3) {$39.76389521$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two packings of 1544 tiles. The green stacks have the same tilt in both bands.}
+\end{figure}
+
+The final columns can cross the join, so we round their available lengths
+only once. For $j=1,\ldots,13$ start an upright column at
+\[
+ u_j=L-j,\qquad v_j=\max\{0,(25-c(u_j-A))/s\}.
+\]
+This uses the outer supporting line of the last stack. The heights, in order,
+are $13,13,12,12,12,11,11,11,10,10,7,5,2$. The count is
+$29^2+2(270+17)+129=1544$. The exact check in Section~\ref{finite}
+reconstructs all 74 rectangles from this recipe.
+Adding one layer gives 1623 tiles. The separate certificate for 1624
+rearranges the bands at side $L+1$ to gain one more.
+
+\newpage
+\section{Excess over a grid}\label{finite}
+At side $m+x$, $m$ integral and $0<x<1$, put $d=N-m^2$.
+An extension adds $2m+1$ tiles, preserving both $d$ and $x$.
+If $d\le0$ the upright grid wins. A competitor at $k+y$ with excess
+$e$ wins whenever $k\le m$, $y<x$ and $e\ge d$. Add $m-k$ layers and
+discard $e-d$ squares. We will reduce two of the families to the range
+\begin{equation}\label{excess}
+ 1/2<x<1,\qquad d<(2x-1)m+1/2 .
+\end{equation}
+
+\paragraph{Four staircases.}
+For positive integers $a,b$ with $a-1<b/\sqrt2<a+1$, the base has
+side $a+1+b/\sqrt2$ and count $2a(a+1)+b^2$. Put
+$q=\lfloor b/\sqrt2\rfloor$, $x=b/\sqrt2-q$ and $k=a+1+q$.
+The two possible values of $a$ give
+\[
+ d=\begin{cases}
+ b^2-2q(q+1)-1=(2x-1)k-2x(1-x) & a=q,\\
+ b^2-2q(q+1)=(2x-1)k+2(1-x)^2 & a=q+1.
+ \end{cases}
+\]
+If $x\le1/2$ then $b^2\le2q(q+1)+1/2$, so integrality gives $d\le0$.
+Otherwise \eqref{excess} holds for every current integer part $m\ge k$.
+
+\paragraph{Longer strips.}
+For nominal integer part $k\ge2$ put $v=\lfloor(k-2)\sqrt2\rfloor$.
+The longer strip holds $k^2+4-k+v$ tiles at side $2+(v+2)/\sqrt2$.
+If this exceeds $k+1$, the $(k+1)$-grid wins since $v\le2k-4$.
+Otherwise $x=(v+2)/\sqrt2-(k-2)>1/\sqrt2$. Subtracting $(2x-1)k$
+from $d=4-k+v$ gives an affine function of $x$ with slope
+$\sqrt2-2k$ and value $3-2\sqrt2<1/2$ at $1/\sqrt2$.
+This proves \eqref{excess} including extensions.
+
+\paragraph{Standard strips.}
+Increasing $m$ by one raises $\lfloor(m-2)\sqrt2\rfloor$ by at least
+one. Thus $N_m-m^2$ is nondecreasing. Extending from $k$ to $m$ gives
+$N_k+m^2-k^2\le N_m$ tiles at the same side as the strip at $m$.
+The thresholds use $N_{24}=586$, $N_{32}=1037$ and $N_{36}=1311$.
+
+\paragraph{Finite verification.}
+For $2\le m<100$ enumerate every base and its extensions at integer
+part $m$. Since a staircase side exceeds $\sqrt2 b$, it suffices to take
+$b\le m$. For a longer strip use the true base integer part
+$2+\lfloor(v+2)/\sqrt2\rfloor$. All floors use integer square roots.
+For $x=b/\sqrt2-q$ compare fractional parts by $2(q+y)^2<b^2$.
+
+Of 16,254 choices, the grid beats 6,159 and the other certificates beat
+10,046. For example, four extensions of the \cert{data/units.json}{973-square packing}
+give $s(1237)\le35.666638353929<18+25/\sqrt2$.
+The remaining 49 choices give 38 distinct counts. The largest are
+265 for unextended staircases, 362 for extended staircases and 586 for
+standard strips. Every longer strip in the catalogue, starting at 18 tiles,
+is beaten. Deleting tiles preserves each strict improvement at the original
+side. Testing smaller positive excesses in the remaining cases adds no counts.
+
+The \cert{verify.py}{checker} tests containment and separation along edge
+normals for 140 rectangle packings, 38 layouts from \cite{register},
+the \cert{check688.py}{688-square certificate} \cite{witness} and the
+packing of Section~\ref{four}. The last has a separate vertex test.
+Only the rectangle packings enter the restricted comparisons.
+Given these finite packing inputs,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Cutoffs.lean}{Lean derives the common cutoffs}
+and the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Strips.lean}{standard-strip bounds}
+including all extensions. The
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Comparison.lean}{proof for $m\ge100$}
+uses only the family formulas and the construction below.
+
+\newpage
+\section{Averaging tilted stacks}
+For $m\ge100$, choose $1/2<y<1$ and let $c=\sqrt{1-s^2}$ with
+$15c+s=14+y=H$. There is a root $0<s<1/3$ by continuity, since
+$10\sqrt2+1/3<14.5$. Leave an upright grid of side $m-14$ in a corner.
+The remaining rectangles have height $H$ and lengths $W=m+y$ and $m-14$
+after a quarter turn. We use the same tilt in both bands, shortening
+stacks at the ends. Compare the tilted stacks in \cite[Sections 5--6]{ks}.
+
+In $[0,W]\times[0,H]$ put $X=cu+sv$, $Y=-su+cv$.
+Across the strip $z\le X\le z+1$ the admissible common interval for $Y$ is
+\[
+ \max\{(c(z+1)-W)/s,-sz/c\}\le Y\le\min\{cz/s,(H-s(z+1))/c\}.
+\]
+It has length at least $i$ exactly when $W\ge c+is$, $H\ge s+ic$ and
+\[
+ ics\le z\le cW+sH-1-ics .
+\]
+For $1\le i\le15$ the size conditions hold and the intervals are nonempty.
+Take $z$ in $\mathbb Z-t$ with $t$ uniform on $[0,1)$. We may omit each
+left endpoint and fill to the greatest remaining height up to 15.
+The strips have disjoint interiors. The count in $(a,b]$ is
+$\lfloor b+t\rfloor-\lfloor a+t\rfloor$, with mean $b-a$ since
+$\int_0^1\lfloor u+t\rfloor\,dt=u$. By nesting, the mean tile count is
+\[
+ \sum_{i=1}^{15}(cW+sH-1-2ics)=15cW-15(1+sc-s^2).
+\]
+Adding both bands and the grid gives mean excess over $m^2$
+\begin{equation}\label{mean}
+ 2(y-s)m+14s+y(y-s)-30(1+sc-s^2).
+\end{equation}
+Some pair of shifts attains at least the mean.
+
+\paragraph{Staircases and longer strips.}
+For \eqref{excess} take $y=x-\min\{(x-1/2)/2,1/(4m)\}$. Then
+$2m(x-y)\le1/2$ and $sc-s^2\le s-s^2\le2/9$. Subtracting $d$ from
+\eqref{mean} leaves more than $(m+14)/3-1-30(1+2/9)>0$.
+
+\paragraph{Standard strips.}
+Take $y=13/20$. At $s=0.289$ the height is below $14.65$, so we can take
+$s<0.289$. Then $1+sc-s^2=1+(14.65s-16s^2)/15<1.194$.
+The first three terms of \eqref{mean} decrease with $s$. Thus the mean exceeds
+\[
+ 0.722m-31.53935>(\sqrt2-1)m+2-2\sqrt2\ge N_m-m^2-1.
+\]
+The middle inequality holds at 100 and the left slope is larger.
+Integrality of the count supplies the final tile. This completes
+Theorem~\ref{main}.\hfill$\square$
+
+\section{How much side length can be saved?}\label{savings}
+The preceding argument gives small explicit cutoffs. For the size of
+the saving, we use the uniform waste estimates of \cite{angles}.
+
+\begin{theorem}\label{saving}
+Let $N$ be the count at side $L$ in any of the three families, including
+upright extensions. If $N>\lfloor L\rfloor^2$ and $L\ge 2000^5+1$, then
+\[
+  L-s(N)\ge \tfrac12-1000L^{-2/5}.
+\]
+For unextended four-staircase packings the saving tends to $1/2$ as
+$L\to\infty$, with no restriction on the count relative to the grid.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Put $m=\lfloor L\rfloor$ and $x=L-m$. At positive excess, the bound
+\eqref{excess} also holds for standard strips, since
+$N_m-m^2\le(\sqrt2-1)m+3-2\sqrt2$ and $x=1/\sqrt2$.
+It follows that the waste satisfies
+\[
+ E=L^2-N>m+x^2-\tfrac12=L-\tfrac34+(x-\tfrac12)^2.
+\]
+In fact $E\ge L-2$ suffices. Take $T=L-1/2+1000L^{-2/5}$.
+Then $2000^5\le T\le L$, so the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/Orientations.lean}{three-orientation construction}
+of \cite{angles} gives at least
+\[
+ T^2-1800T^{3/5}\ge L^2-L+200L^{3/5}\ge N
+\]
+tiles at side $T$. This proves the lower bound on the saving.
+
+For an unextended staircase put $t=a-b/\sqrt2$. Substituting the count
+and side from Section~\ref{finite} gives $E=L-t(t+1)$. Since $|t|<1$,
+we have $L-2<E\le L+1/4$ regardless of the excess. The area bound gives
+$s(N)^2\ge N\ge (L-1/2)^2-1/2$, so $L-s(N)\le 1/2+1/L$.
+The two estimates give the limit.
+\end{proof}
+
+\begin{theorem}[A fixed finite list of orientations]
+Fix a finite set $S$ of orientations modulo $90^\circ$. At every
+sufficiently large noninteger side $L$, the tiles of any packing using
+only $S$ fit in a smaller square using the upright orientation and at
+most one freely chosen tilt. When $N>\lfloor L\rfloor^2$ the saving is
+bounded below by a positive constant depending only on $S$.
+\end{theorem}
+
+\begin{proof}
+Write $L=m+x$ with $m=\lfloor L\rfloor$. The grid suffices if $N\le m^2$.
+Otherwise take $b>0$ below every positive inclination in $S$, measuring
+inclination by the unsigned angle to the nearest axis. For sufficiently
+small $x>0$, the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/OrientationThreshold/Test.lean\#L208}{signed grid test}
+requires a tile of inclination in $(0,Dx]$ for an absolute $D$.
+Hence $x$ is bounded away from zero in terms of $S$. By the projection
+estimate of \cite[Section~2]{angles}, horizontal lines meeting tilted tiles
+occupy a set of heights of measure at most $CE/b$. Almost every other
+line loses length at least $x$. Thus
+$E\ge x(L-CE/b)$, giving $E\ge c_S L$ for some $c_S>0$.
+At side $L-c_S/4$ the area loss is at most $c_S L/2$, and the
+two-orientation construction of \cite{angles} wastes $O(L^{2/3})$.
+Together these cost less than $E$ for all sufficiently large $L$.
+\end{proof}
+
+\noindent The Lean proofs of the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Savings.lean}{half-unit saving}
+and the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/FixedOrientations/Improvement.lean}{fixed-angle theorem}
+use no finite packing certificates.
+
+\section{Upper bounds for every tile count}\label{counts}
+We can also start with the desired count, independently of any Göbel
+packing. The two bounds below both apply to $s(N)$. The first gives a
+gap below $0.024$ for $N\ge10^{12}$, while the second decays faster.
+
+\begin{theorem}\label{allcounts}
+For every positive integer $N$,
+\[
+ \withangles{s}{2}(N)\le\sqrt N+\frac{3}{(2\sqrt N)^{1/3}},
+ \qquad
+ \withangles{s}{3}(N)\le\sqrt N+\frac{1000}{N^{1/5}}.
+\]
+For $N\ge10\,000$ we also have $\withangles{s}{2}(N)<\sqrt N+1/2$.
+Both two-orientation bounds use upright squares and at most one tilt.
+\end{theorem}
+
+\begin{corollary}\label{abovegrid}
+For integers $k\ge1$ and $j\ge0$,
+\[
+ \withangles{s}{2}(k^2+j)\le k+\frac{j}{2k}+\frac{3}{(2k)^{1/3}}.
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{allcounts} with $k\le\sqrt{k^2+j}\le k+j/(2k)$.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{allcounts}]
+Write $X=\sqrt N$, $m=\lfloor X\rfloor$ and $u=X-m$. For the strict
+bound take $m\ge100$. If $u=0$ or $u>1/2$, use the grid of side
+$\lceil X\rceil$. Equality $u=1/2$ is impossible since $N$ is integral.
+For $0<u<1/2$ put $x=1/2+u$. Then
+\[
+ d=N-m^2=2mu+u^2<(2x-1)m+1/2.
+\]
+Section~4 gives a packing at side $m+y<m+x=X+1/2$.
+
+\paragraph{Variable stack height.}
+Replace 15 by $q$ in Section~4. For side $L$ and upright core of side
+$a$, suppose $qc+s=L-a$, $c^2+s^2=1$, $c,s>0$ and $a\ge c+qs$.
+For each width $W\in\{L,a\}$ the mean count is $qcW-q(1+sc-s^2)$.
+Adding both means to $a^2$ gives
+\[
+ M=(L-s)^2-q(2+sc-2s^2).
+\]
+Put $t=(2X)^{1/3}$, $r=1/t$ and $L=X+3r$. If $L\ge m+1$ the grid
+suffices. Otherwise $t>3$. Choose
+\[
+ q=\lceil t^2/2\rceil,\qquad a=m+1-q,\qquad z=2r-r^2 .
+\]
+Then $2q+1<t^2+3<X$, so $a>q+1$. For $H=L-a$ we have $z<1<H<q$ and
+\[
+ qz^2/2-z\ge(2-r)^2/4-z=1-3r+5r^2/4>q-H.
+\]
+Thus $q\sqrt{1-z^2}+z\le q-qz^2/2+z<H$. At zero the height is $q$,
+so some $0<s<z$ gives $qc+s=H$ with $c=\sqrt{1-s^2}$.
+
+Write $B(v)=2+v-2v^2$ and $F(v)=t^3v+qB(v)$. Expanding $M$ and
+using $c\le1$ gives $M-N\ge3t^2-F(s)$. On $[0,z]$ we have
+$F'(v)\ge t^3-3q>0$ and $0<B(v)\le17/8$. Since $tz=2-r$,
+\[
+ F(s)<F(z)\le t^3z+\tfrac12t^2B(z)+\tfrac{17}{8}
+ =3t^2-\tfrac12-(2-r)^2+\tfrac{17}{8}<3t^2.
+\]
+Hence some pair of shifts gives more than $N$ tiles. Discard the surplus.
+
+\paragraph{Three orientations.}
+If $X\ge2000^5$ put $T=X+1000X^{-2/5}\le1.1X$. The construction
+of \cite{angles} wastes at most $1800T^{3/5}\le1980X^{3/5}$, whereas
+$T^2-N\ge2000X^{3/5}$. For smaller $X$ we have $X^{1/15}\le13$, so
+$3/(2X)^{1/3}\le39X^{-2/5}$ and the two-orientation bound suffices.
+\end{proof}
+
+\noindent\textbf{Sharpness.}
+At $N=k^2+1$ the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Sharp.lean}{first-tile lower bounds}
+give $\withangles{s}{2}(N)-k\gtrsim k^{-1/3}$ and $s(N)-k\gtrsim k^{-2/5}$.
+Since $\sqrt N-k\le1/(2k)$, both exponents in
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Upper.lean}{Theorem~\ref{allcounts}} are sharp.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{gobel} F.~Göbel, \emph{Geometrical packing and covering problems},
+Mathematical Centre Tracts \textbf{106} (1979), 179--199.
+\bibitem{ellsworth} D.~Ellsworth,
+\href{https://kingbird.myphotos.cc/packing/squares_in_squares__G\%C3\%B6bel_squares.html}{Göbel squares}
+and \href{https://kingbird.myphotos.cc/packing/squares_in_squares__G\%C3\%B6bel_strips.html}{Göbel strips},
+illustrated catalogues.
+\bibitem{ks} M.~J.~Kearney and P.~Shiu, \href{https://doi.org/10.37236/1631}{Efficient packing of unit squares in a square},
+Electronic Journal of Combinatorics \textbf{9} (2002), R14.
+\bibitem{local} H.~Karakuş, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/thirteen-squares-that-prevent-compression.pdf}{Thirteen squares that prevent compression}, manuscript (2026).
+\bibitem{register} goodpjw2008, \href{https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/265}{Squares in Squares Union and Register Packings},
+v.~265, Kaggle. Adapted data under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+See the \cert{data/credits.csv}{source credits}, including V.~Jambula and S.~Khachatryan for 972.
+\bibitem{witness} sigmaborov and emanuelemiranda, packing of 688 squares,
+in goodpjw2008, \href{https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/275}{Squares in Squares Union and Register Packings}, v.~275.
+\href{https://github.com/jlevy/squares/issues/1432}{Exact certificate} posted by
+J.~de Winter, The Squares Project. \cert{data/credits688.csv}{Source credits} (CC BY 4.0).
+\bibitem{angles} H.~Karakuş,
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-suffice-for-optimal-order-square-packing.pdf}{Three orientations suffice for optimal-order square packing},
+working manuscript (2026).
+\end{thebibliography}
+\end{document}

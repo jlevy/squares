@@ -2899,24 +2899,24 @@ review.
   in
   [web/de-winter-1358-1362-review-2026-12-23/](web/de-winter-1358-1362-review-2026-12-23/README.md).
 
-- **[Bailey issue 1467 n72 Lean 2026-12-26]** pins Ender Bailey’s kernel-checked
-  Lean 4.36.0 formalization `Packings.N072.packs` without `native_decide` for `T-532`
-  at $n = 72$ (`ender-bailey/square-packing-results@50b18cdae2e1`, `lean/N072.lean`,
-  MIT, [jlevy/squares#1467](https://github.com/jlevy/squares/issues/1467); `T-536`,
-  `V3/C3`, bead `think-u0z9`), with local `lake build` and `leanchecker` receipts in
+- **[Bailey issue 1467 n72 Lean 2026-12-26]** pins Ender Bailey’s kernel-checked Lean
+  4.36.0 formalization `Packings.N072.packs` without `native_decide` for `T-532` at
+  $n = 72$ (`ender-bailey/square-packing-results@50b18cdae2e1`, `lean/N072.lean`, MIT,
+  [jlevy/squares#1467](https://github.com/jlevy/squares/issues/1467); `T-536`, `V3/C3`,
+  bead `think-u0z9`), with local `lake build` and `leanchecker` receipts in
   [web/wave6-lean-formalizations-review-2026-12-27/](web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log).
 
-- **[Kleddamag s17 Lean 2026-12-26]** pins Marc Leonard Overbeck’s kernel-checked
-  Lean 4.36.0 formalization without `native_decide` of $s(17)$ optimality (`goal`) and
-  the 6-DOF optimal-packing family (`allBest`) (`Kleddamag/seventeen-squares-lean@a10c84f6`,
+- **[Kleddamag s17 Lean 2026-12-26]** pins Marc Leonard Overbeck’s kernel-checked Lean
+  4.36.0 formalization without `native_decide` of $s(17)$ optimality (`goal`) and the
+  6-DOF optimal-packing family (`allBest`) (`Kleddamag/seventeen-squares-lean@a10c84f6`,
   MIT, [jlevy/squares#1464](https://github.com/jlevy/squares/issues/1464); `T-537`,
   `V3/C3`, reviewed under narrow owner exception `think-v5er` / `think-752p` A4 without
   reopening `#557`), with local build and `leanchecker` receipts in
   [web/wave6-lean-formalizations-review-2026-12-27/](web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log).
 
-- **[Kleddamag s19 Lean 2026-12-26]** pins Marc Leonard Overbeck’s kernel-checked
-  Lean 4.36.0 formalization without `native_decide` of $s(19) = 3 + 4\sqrt{2}/3$
-  (`goal`) and coordinate-free Euclidean isometry equivalence (`Own.goal_iff`)
+- **[Kleddamag s19 Lean 2026-12-26]** pins Marc Leonard Overbeck’s kernel-checked Lean
+  4.36.0 formalization without `native_decide` of $s(19) = 3 + 4\sqrt{2}/3$ (`goal`) and
+  coordinate-free Euclidean isometry equivalence (`Own.goal_iff`)
   (`Kleddamag/nineteen-squares-lean@0903f2fd`, MIT + Apache-2.0,
   [jlevy/squares#1465](https://github.com/jlevy/squares/issues/1465); `T-538`, `V3/C3`,
   bead `think-qvw8`), with local build and `leanchecker` receipts in
@@ -2925,76 +2925,230 @@ review.
 - **[Karimi n5 uniqueness 2026-12-24]** pins Mohsen Karimi’s 12-page preprint and the
   attached 1-page elementary inscribed-square companion proof `Squares-1440.2.pdf`
   proving global uniqueness of Göbel’s optimal five-square packing at
-  $s(5) = 2 + 1/\sqrt{2}$ ([jlevy/squares#1440](https://github.com/jlevy/squares/issues/1440);
-  `T-539`, `V3/C2`, bead `think-52j2`), with SHA-256 digests and audit pointer in
+  $s(5) = 2 + 1/\sqrt{2}$
+  ([jlevy/squares#1440](https://github.com/jlevy/squares/issues/1440); `T-539`, `V3/C2`,
+  bead `think-52j2`), with SHA-256 digests and audit pointer in
   [web/karimi-1440-n5-uniqueness-2026-12-24/](web/karimi-1440-n5-uniqueness-2026-12-24/README.md).
 
-- **[asa.jp k2m8 Lean 2026-12-23]** — asa.jp (asa20261224), asa20261224/squares-k2-minus-8@c393827610a703c1f017c534c4a9905e49971070 (MIT licence, jlevy/squares#1399; Claude Opus 5.6 disclosed): Lean 4.37.1 proof of s(k^2 - 8) = k for every integer k >= 24 (SqCover.main and SqCover.main_range) via three area-and-line measure certificates and 54 native_decide evaluations, all 54 replayed here in PR #1413.
+- **[asa.jp k2m8 Lean 2026-12-23]** — asa.jp (asa20261224),
+  asa20261224/squares-k2-minus-8@c393827610a703c1f017c534c4a9905e49971070 (MIT licence,
+  jlevy/squares#1399; Claude Opus 5.6 disclosed): Lean 4.37.1 proof of s(k^2 - 8) = k
+  for every integer k >= 24 (SqCover.main and SqCover.main_range) via three
+  area-and-line measure certificates and 54 native_decide evaluations, all 54 replayed
+  here in PR #1413.
 
-- **[de Winter s476 exact 2026-12-24]** — Joost de Winter, JoostdeWinter/square-packing@97b89e9a519832ac046898290b77a35e8565c92a (s476_proof/, MIT licence, jlevy/squares#1416; GPT-6.3 Astra and Claude Opus 5.6 disclosed): finite area-and-line covering certificate cover_k22.txt proving s(476) = 22 using asa.jp's unmodified exact C checker verify_exact.c, replayed in full here in PR #1419.
+- **[de Winter s476 exact 2026-12-24]** — Joost de Winter,
+  JoostdeWinter/square-packing@97b89e9a519832ac046898290b77a35e8565c92a (s476_proof/,
+  MIT licence, jlevy/squares#1416; GPT-6.3 Astra and Claude Opus 5.6 disclosed): finite
+  area-and-line covering certificate cover_k22.txt proving s(476) = 22 using asa.jp’s
+  unmodified exact C checker verify_exact.c, replayed in full here in PR #1419.
 
-- **[Tessera s521 exact 2026-12-23]** — Tessera (Tessera868), jlevy/squares#1405 (MIT licence on code/certificates, CC BY 4.0 on text; OpenAI ChatGPT Dot disclosed): finite area-and-line covering certificate side23-cover.txt proving s(521) = 23 using asa.jp's unmodified verify_exact.c, replayed across all 12 columns under Apple Clang UBSan in Wave 6 PR 0.
+- **[Tessera s521 exact 2026-12-23]** — Tessera (Tessera868), jlevy/squares#1405 (MIT
+  licence on code/certificates, CC BY 4.0 on text; OpenAI ChatGPT Dot disclosed): finite
+  area-and-line covering certificate side23-cover.txt proving s(521) = 23 using asa.jp’s
+  unmodified verify_exact.c, replayed across all 12 columns under Apple Clang UBSan in
+  Wave 6 PR 0.
 
-- **[de Winter strip contraction 2026-12-24]** — Joost de Winter, JoostdeWinter/square-packing@2236f8f613735057a82aeb81a700e8d48ab3f61f (seven_lower_bounds_dec24/, MIT licence, jlevy/squares#1421; GPT-6.3 Astra and Claude Opus 5.6 disclosed): strip-contraction argument on asa.jp's k >= 26 cover giving 7 strict lower bounds at n = 775, 832, 891, 951, 952, 1014, 1015 and two general bounds for s(k^2 - 8 - j).
+- **[de Winter strip contraction 2026-12-24]** — Joost de Winter,
+  JoostdeWinter/square-packing@2236f8f613735057a82aeb81a700e8d48ab3f61f
+  (seven_lower_bounds_dec24/, MIT licence, jlevy/squares#1421; GPT-6.3 Astra and Claude
+  Opus 5.6 disclosed): strip-contraction argument on asa.jp’s k >= 26 cover giving 7
+  strict lower bounds at n = 775, 832, 891, 951, 952, 1014, 1015 and two general bounds
+  for s(k^2 - 8 - j).
 
-- **[Tessera contraction 1012-1015 2026-12-23]** — Tessera (Tessera868), jlevy/squares#1402 (Tessera_Contraction_Proofs.zip, MIT licence; OpenAI ChatGPT Dot and GPT-6.2 Astra disclosed): exact trapezoid integral, widened inset a_0 = 10.75, and matched-angle rule on T-443/T-458/T-462 proving strict lower bounds at n = 1012, 1013, 1014, 1015 and sharper uniform contraction budgets for k >= 42.
+- **[Tessera contraction 1012-1015 2026-12-23]** — Tessera (Tessera868),
+  jlevy/squares#1402 (Tessera_Contraction_Proofs.zip, MIT licence; OpenAI ChatGPT Dot
+  and GPT-6.2 Astra disclosed): exact trapezoid integral, widened inset a_0 = 10.75, and
+  matched-angle rule on T-443/T-458/T-462 proving strict lower bounds at n = 1012, 1013,
+  1014, 1015 and sharper uniform contraction budgets for k >= 42.
 
-- **[Karakuş k2m8 19-21 2026-12-24]** — Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@182e923753df4b49286f67a5726b23400e8812ce (verification/external/eight-deletions/, jlevy/squares#1424; ChatGPT and Codex disclosed): reported covering certificates for s(353) = 19, s(392) = 20, and s(433) = 21.
+- **[Karakuş k2m8 19-21 2026-12-24]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@182e923753df4b49286f67a5726b23400e8812ce
+  (verification/external/eight-deletions/, jlevy/squares#1424; ChatGPT and Codex
+  disclosed): reported covering certificates for s(353) = 19, s(392) = 20, and s(433) =
+  21\.
 
-- **[Karakuş k2m8 17-18 2026-12-25]** — Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@eded2dcbab72b6fbb4a9354e29db55b1489490a9 (verification/external/eight-deletions/selectors/, jlevy/squares#1447; ChatGPT and Codex disclosed): reported directional-selector certificates for s(281) = 17 and s(316) = 18.
+- **[Karakuş k2m8 17-18 2026-12-25]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@eded2dcbab72b6fbb4a9354e29db55b1489490a9
+  (verification/external/eight-deletions/selectors/, jlevy/squares#1447; ChatGPT and
+  Codex disclosed): reported directional-selector certificates for s(281) = 17 and
+  s(316) = 18.
 
-- **[asa.jp k2m9 Lean 2026-12-25]** — asa.jp (asa20261224), asa20261224/squares-k2-minus-9 (MIT licence, jlevy/squares#1450): reported Lean 4.37.1 proof of s(k^2 - 9) = k for every integer k >= 32 (158 native_decide evaluations) plus single-measure cover limits at (k, c) = (5,5), (7,6), (9,7), and (10,7).
+- **[asa.jp k2m9 Lean 2026-12-25]** — asa.jp (asa20261224),
+  asa20261224/squares-k2-minus-9 (MIT licence, jlevy/squares#1450): reported Lean 4.37.1
+  proof of s(k^2 - 9) = k for every integer k >= 32 (158 native_decide evaluations) plus
+  single-measure cover limits at (k, c) = (5,5), (7,6), (9,7), and (10,7).
 
-- **[de Winter 673 lower bounds 2026-12-26]** — Joost de Winter, JoostdeWinter/square-packing (lower_bounds_dec26_walls/, MIT licence, jlevy/squares#1461): reported 673 raised weak lower bounds from n = 102 to n = 1000 via cell-and-segment weights including 62 periodic wall patterns.
+- **[de Winter 673 lower bounds 2026-12-26]** — Joost de Winter,
+  JoostdeWinter/square-packing (lower_bounds_dec26_walls/, MIT licence,
+  jlevy/squares#1461): reported 673 raised weak lower bounds from n = 102 to n = 1000
+  via cell-and-segment weights including 62 periodic wall patterns.
 
-- **[FFMeat s40 exact Lean 2026-12-26]** — FFMeat, FFMeat/packing-40-unit-squares@bdbb40757e1f20e85f843e656bbfe03a88526cbf (tag v1.0, MIT licence, jlevy/squares#1462): reported Lean 4 optimality proof Packing40.squares_in_squares_40 for Göbel's packing s(40) = 4 + 2*sqrt(2).
+- **[FFMeat s40 exact Lean 2026-12-26]** — FFMeat,
+  FFMeat/packing-40-unit-squares@bdbb40757e1f20e85f843e656bbfe03a88526cbf (tag v1.0, MIT
+  licence, jlevy/squares#1462): reported Lean 4 optimality proof
+  Packing40.squares_in_squares_40 for Göbel’s packing s(40) = 4 + 2*sqrt(2).
 
-- **[FFMeat s29 exact Lean 2026-12-26]** — FFMeat, FFMeat/packing-29-unit-squares@73578bcc (MIT licence, jlevy/squares#1463): reported Lean 4 optimality proof squares_in_squares_29 and Sq29.least_side for the known 29-square packing (5.9338334626759 < s(29) < 5.9338334626779).
+- **[FFMeat s29 exact Lean 2026-12-26]** — FFMeat,
+  FFMeat/packing-29-unit-squares@73578bcc (MIT licence, jlevy/squares#1463): reported
+  Lean 4 optimality proof squares_in_squares_29 and Sq29.least_side for the known
+  29-square packing (5.9338334626759 < s(29) < 5.9338334626779).
 
-- **[Bailey s41 s42 lower 2026-12-26]** — Ender Bailey, ender-bailey/square-packing-results (MIT licence, jlevy/squares#1466): reported 45-mark computer-assisted lower bounds s(42) >= 6.95 (improving 6.94) and s(41) >= 6.90 with dual C++/Numba checkers and companion lean-42 soundness library.
+- **[Bailey s41 s42 lower 2026-12-26]** — Ender Bailey,
+  ender-bailey/square-packing-results (MIT licence, jlevy/squares#1466): reported
+  45-mark computer-assisted lower bounds s(42) >= 6.95 (improving 6.94) and s(41) >=
+  6.90 with dual C++/Numba checkers and companion lean-42 soundness library.
 
-- **[Budnitz s354 line charge 2026-12-26]** — Jacob Budnitz (budnitzjacob-design), jlevy/squares#1468: reported line-segment measure certificate charges/354/lines.txt proving s(354) = 19, submitted with an attribution and certificate registration request.
+- **[Budnitz s354 line charge 2026-12-26]** — Jacob Budnitz (budnitzjacob-design),
+  jlevy/squares#1468: reported line-segment measure certificate charges/354/lines.txt
+  proving s(354) = 19, submitted with an attribution and certificate registration
+  request.
 
-- **[asa.jp k2m10 Lean 2026-12-27]** — asa.jp (asa20261224), asa20261224/squares-k2-minus-10@8c7ba69290 (MIT licence, think-fzru): Lean 4.37.1 proof of s(k^2 - 10) = k for every integer k >= 42 (n = 1,754 first; 248 native_decide evaluations, exact mass deficit 83902855/8388608 > 10), audited read-only in Wave 6 PR 0.
+- **[asa.jp k2m10 Lean 2026-12-27]** — asa.jp (asa20261224),
+  asa20261224/squares-k2-minus-10@8c7ba69290 (MIT licence, think-fzru): Lean 4.37.1
+  proof of s(k^2 - 10) = k for every integer k >= 42 (n = 1,754 first; 248 native_decide
+  evaluations, exact mass deficit 83902855/8388608 > 10), audited read-only in Wave 6 PR
+  0\.
 
-- **[de Winter issue 1318 upper bounds 2026-12-17]** — Joost de Winter, JoostdeWinter/square-packing (kaggle_level_dec17/, MIT licence, Pass 1 @94b9193c and Pass 2 @3448143e, jlevy/squares#1318; GPT-6.3 Astra and Claude Opus 5.5 disclosed): eight exact rational packings at n = 533, 544, 549, 581, 789, 847, 902, and 907, dual-route verified at V3/C3 in PR #1341.
+- **[de Winter issue 1318 upper bounds 2026-12-17]** — Joost de Winter,
+  JoostdeWinter/square-packing (kaggle_level_dec17/, MIT licence, Pass 1 @94b9193c and
+  Pass 2 @3448143e, jlevy/squares#1318; GPT-6.3 Astra and Claude Opus 5.5 disclosed):
+  eight exact rational packings at n = 533, 544, 549, 581, 789, 847, 902, and 907,
+  dual-route verified at V3/C3 in PR #1341.
 
-- **[de Winter issue 1359 upper bounds 2026-12-21]** — Joost de Winter, JoostdeWinter/square-packing@c2621e8b (kaggle_level_dec21/, MIT licence, jlevy/squares#1359; upstream Union Register v234): two exact rational packings at n = 548 and n = 693, dual-route verified at V3/C3.
+- **[de Winter issue 1359 upper bounds 2026-12-21]** — Joost de Winter,
+  JoostdeWinter/square-packing@c2621e8b (kaggle_level_dec21/, MIT licence,
+  jlevy/squares#1359; upstream Union Register v234): two exact rational packings at n =
+  548 and n = 693, dual-route verified at V3/C3.
 
-- **[de Winter issue 1365 upper bounds 2026-12-22]** — Joost de Winter (submitted via JoostdeWinter641, merged into Joost de Winter under owner decision A2), JoostdeWinter/square-packing@c2621e8b (kaggle_level_dec22/, MIT licence, jlevy/squares#1365): four exact rational packings at n = 593, 735, 924, 925.
+- **[de Winter issue 1365 upper bounds 2026-12-22]** — Joost de Winter (submitted via
+  JoostdeWinter641, merged into Joost de Winter under owner decision A2),
+  JoostdeWinter/square-packing@c2621e8b (kaggle_level_dec22/, MIT licence,
+  jlevy/squares#1365): four exact rational packings at n = 593, 735, 924, 925.
 
-- **[de Winter issue 1366 upper bounds 2026-12-22]** — Joost de Winter (submitted via JoostdeWinter641, merged under owner decision A2), JoostdeWinter/square-packing@c2621e8b (n464_n509_n817/, MIT licence, jlevy/squares#1366): three exact rational packings at n = 464, 509, and 817.
+- **[de Winter issue 1366 upper bounds 2026-12-22]** — Joost de Winter (submitted via
+  JoostdeWinter641, merged under owner decision A2),
+  JoostdeWinter/square-packing@c2621e8b (n464_n509_n817/, MIT licence,
+  jlevy/squares#1366): three exact rational packings at n = 464, 509, and 817.
 
-- **[de Winter issue 1367 n861 2026-12-22]** — Joost de Winter, JoostdeWinter/square-packing@c2621e8b (n861/, MIT licence, jlevy/squares#1367; after cosmorin and jazivxt): exact rational packing at n = 861.
+- **[de Winter issue 1367 n861 2026-12-22]** — Joost de Winter,
+  JoostdeWinter/square-packing@c2621e8b (n861/, MIT licence, jlevy/squares#1367; after
+  cosmorin and jazivxt): exact rational packing at n = 861.
 
-- **[prvsiyan issue 1369 upper bounds 2026-12-22]** — prvsiyan (filed by cubres), cubres/unit-square-certificates@d0551b8a (Apache-2.0, jlevy/squares#1369; upstream jazivxt, akibshaikh07, avazaku): fifteen exact rational packings across n = 461..986, dual-route verified at V3/C3.
+- **[prvsiyan issue 1369 upper bounds 2026-12-22]** — prvsiyan (filed by cubres),
+  cubres/unit-square-certificates@d0551b8a (Apache-2.0, jlevy/squares#1369; upstream
+  jazivxt, akibshaikh07, avazaku): fifteen exact rational packings across n = 461..986,
+  dual-route verified at V3/C3.
 
-- **[de Winter issue 1370 n862 2026-12-22]** — Joost de Winter, JoostdeWinter/square-packing@c2621e8b (n862/, MIT licence, jlevy/squares#1370; after Alessandro Daldossi): exact rational packing at n = 862.
+- **[de Winter issue 1370 n862 2026-12-22]** — Joost de Winter,
+  JoostdeWinter/square-packing@c2621e8b (n862/, MIT licence, jlevy/squares#1370; after
+  Alessandro Daldossi): exact rational packing at n = 862.
 
-- **[de Winter issue 1371 n932 2026-12-22]** — Joost de Winter, JoostdeWinter/square-packing@c2621e8b (n932/, MIT licence, jlevy/squares#1371; after akibshaikh07): exact rational packing at n = 932.
+- **[de Winter issue 1371 n932 2026-12-22]** — Joost de Winter,
+  JoostdeWinter/square-packing@c2621e8b (n932/, MIT licence, jlevy/squares#1371; after
+  akibshaikh07): exact rational packing at n = 932.
 
-- **[prvsiyan issue 1390 upper bounds 2026-12-23]** — prvsiyan (filed by cubres), cubres/unit-square-certificates@2142d6b4 (batches/2026-12-23-astra/, MIT batch over Apache-2.0 starting packings, jlevy/squares#1390; GPT-6.3 Astra disclosed): five exact rational packings at n = 603, 654, 707, 762, and 819.
+- **[prvsiyan issue 1390 upper bounds 2026-12-23]** — prvsiyan (filed by cubres),
+  cubres/unit-square-certificates@2142d6b4 (batches/2026-12-23-astra/, MIT batch over
+  Apache-2.0 starting packings, jlevy/squares#1390; GPT-6.3 Astra disclosed): five exact
+  rational packings at n = 603, 654, 707, 762, and 819.
 
-- **[de Winter issue 1395 upper bounds 2026-12-23]** — Joost de Winter, JoostdeWinter/square-packing@8ae6f7c6 (fourteen_packings_dec23/, MIT licence with upstream CC BY 4.0 / Apache-2.0 notices, jlevy/squares#1395; GPT-6.3 Astra and Claude Opus 5.6 disclosed): fourteen exact rational packings across n = 342..999.
+- **[de Winter issue 1395 upper bounds 2026-12-23]** — Joost de Winter,
+  JoostdeWinter/square-packing@8ae6f7c6 (fourteen_packings_dec23/, MIT licence with
+  upstream CC BY 4.0 / Apache-2.0 notices, jlevy/squares#1395; GPT-6.3 Astra and Claude
+  Opus 5.6 disclosed): fourteen exact rational packings across n = 342..999.
 
-- **[de Winter issue 1418 upper bounds 2026-12-24]** — Joost de Winter, JoostdeWinter/square-packing@91e42d40 (seventeen_packings_dec24/, MIT licence with upstream CC BY 4.0 / CC BY-SA 4.0 / Apache-2.0 notices per F19, jlevy/squares#1418; GPT-6.3 Astra and Claude Opus 5.6 disclosed): seventeen exact rational packings across n = 342..975.
+- **[de Winter issue 1418 upper bounds 2026-12-24]** — Joost de Winter,
+  JoostdeWinter/square-packing@91e42d40 (seventeen_packings_dec24/, MIT licence with
+  upstream CC BY 4.0 / CC BY-SA 4.0 / Apache-2.0 notices per F19, jlevy/squares#1418;
+  GPT-6.3 Astra and Claude Opus 5.6 disclosed): seventeen exact rational packings across
+  n = 342..975.
 
-- **[Dewever issue 1443 upper bounds 2026-12-24]** — Jeoffrey Dewever (Nevska; submitted and n = 757 refined by Joost de Winter with GPT-6.3 Astra, Nevska-Seven-Refined.zip, CC BY 4.0 / Apache-2.0, jlevy/squares#1443): six beyond-horizon exact rational packings at n = 334, 648, 755, 757, 929, and 992 (in-horizon n = 304 is adopted separately in Wave 6 PR 4).
+- **[Dewever issue 1443 upper bounds 2026-12-24]** — Jeoffrey Dewever (Nevska; submitted
+  and n = 757 refined by Joost de Winter with GPT-6.3 Astra, Nevska-Seven-Refined.zip,
+  CC BY 4.0 / Apache-2.0, jlevy/squares#1443): six beyond-horizon exact rational
+  packings at n = 334, 648, 755, 757, 929, and 992 (in-horizon n = 304 is adopted
+  separately in Wave 6 PR 4).
 
-- **[de Winter issue 1448 n341 2026-12-25]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n341/, MIT licence, jlevy/squares#1448; Claude Opus 5.6 disclosed; starts from Nevska’s n = 304 + row of 37): exact rational packing at n = 341.
+- **[de Winter issue 1448 n341 2026-12-25]** — Joost de Winter,
+  JoostdeWinter/square-packing@5aa5ddde (n341/, MIT licence, jlevy/squares#1448; Claude
+  Opus 5.6 disclosed; starts from Nevska’s n = 304 + row of 37): exact rational packing
+  at n = 341.
 
-- **[de Winter issue 1455 upper bounds 2026-12-25]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n704_n759_n966/, updated 26 December 2026 at bf0abe9, MIT licence, jlevy/squares#1455; Claude Opus 5.6 disclosed): three exact rational packings at n = 704, 759, and 966.
+- **[de Winter issue 1455 upper bounds 2026-12-25]** — Joost de Winter,
+  JoostdeWinter/square-packing@5aa5ddde (n704_n759_n966/, updated 26 December 2026 at
+  bf0abe9, MIT licence, jlevy/squares#1455; Claude Opus 5.6 disclosed): three exact
+  rational packings at n = 704, 759, and 966.
 
-- **[de Winter issue 1458 upper bounds 2026-12-26]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n378/ and n412_n413_n547/, MIT licence, jlevy/squares#1458; Claude Opus 5.6 disclosed): four exact rational packings at n = 378, 412, 413, and 547.
+- **[de Winter issue 1458 upper bounds 2026-12-26]** — Joost de Winter,
+  JoostdeWinter/square-packing@5aa5ddde (n378/ and n412_n413_n547/, MIT licence,
+  jlevy/squares#1458; Claude Opus 5.6 disclosed): four exact rational packings at n =
+  378, 412, 413, and 547.
 
-- **[de Winter issue 1459 upper bounds 2026-12-26]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (kaggle_level_dec26/, MIT licence, jlevy/squares#1459; upstream prvsiyan, akibshaikh07, Union Register): six exact rational packings at n = 342, 457, 553, 602, 653, and 802.
+- **[de Winter issue 1459 upper bounds 2026-12-26]** — Joost de Winter,
+  JoostdeWinter/square-packing@5aa5ddde (kaggle_level_dec26/, MIT licence,
+  jlevy/squares#1459; upstream prvsiyan, akibshaikh07, Union Register): six exact
+  rational packings at n = 342, 457, 553, 602, 653, and 802.
 
-- **[de Winter issue 1472 upper bounds 2026-12-27]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n412_n591_n654_n746/, MIT licence, jlevy/squares#1472; GPT-6.3 Astra and Claude Opus 5.6 disclosed): four exact rational packings at n = 412, 591, 654, and 746.
+- **[de Winter issue 1472 upper bounds 2026-12-27]** — Joost de Winter,
+  JoostdeWinter/square-packing@5aa5ddde (n412_n591_n654_n746/, MIT licence,
+  jlevy/squares#1472; GPT-6.3 Astra and Claude Opus 5.6 disclosed): four exact rational
+  packings at n = 412, 591, 654, and 746.
 
-- **[de Winter issue 1474 upper bounds 2026-12-27]** — Joost de Winter, JoostdeWinter/square-packing@5aa5ddde (n460_n984/, MIT licence, jlevy/squares#1474; GPT-6.3 Astra and Claude Opus 5.6 disclosed): two exact rational packings at n = 460 and n = 984.
+- **[de Winter issue 1474 upper bounds 2026-12-27]** — Joost de Winter,
+  JoostdeWinter/square-packing@5aa5ddde (n460_n984/, MIT licence, jlevy/squares#1474;
+  GPT-6.3 Astra and Claude Opus 5.6 disclosed): two exact rational packings at n = 460
+  and n = 984.
 
-- **[de Winter issue 1449 n295 2026-12-25]** — Joost de Winter (submitted via JoostdeWinter641, merged with Joost de Winter under owner decision A2; Claude Opus 5.6 disclosed), JoostdeWinter/square-packing@4d6eee84 (n295_dec25/, MIT licence, jlevy/squares#1449): exact Q(sqrt(2)) packing of 295 unit squares at side (17 + 13*sqrt(2))/2 = 17.6923881554251178..., beating T-370 by 5.654774e-3.
-- **[Nevska issue 1443 n304 2026-12-24]** — Jeoffrey Dewever (Nevska; submitted by Joost de Winter in Nevska-Seven-Refined.zip, upstream Kaggle dataset nevska/squares-in-squares-explorer-files v22, CC BY 4.0 / Apache-2.0, jlevy/squares#1443): exact 60-digit rational packing of 304 unit squares at side 17.9180054728258519... (12-place ceiling 17.918005472826), beating T-369 by 2.938621e-3.
+- **[de Winter issue 1449 n295 2026-12-25]** — Joost de Winter (submitted via
+  JoostdeWinter641, merged with Joost de Winter under owner decision A2; Claude Opus 5.6
+  disclosed), JoostdeWinter/square-packing@4d6eee84 (n295_dec25/, MIT licence,
+  jlevy/squares#1449): exact Q(sqrt(2)) packing of 295 unit squares at side (17 +
+  13*sqrt(2))/2 = 17.6923881554251178 …, beating T-370 by 5.654774e-3.
+
+- **[Nevska issue 1443 n304 2026-12-24]** — Jeoffrey Dewever (Nevska; submitted by Joost
+  de Winter in Nevska-Seven-Refined.zip, upstream Kaggle dataset
+  nevska/squares-in-squares-explorer-files v22, CC BY 4.0 / Apache-2.0,
+  jlevy/squares#1443): exact 60-digit rational packing of 304 unit squares at side
+  17.9180054728258519... (12-place ceiling 17.918005472826), beating T-369 by
+  2.938621e-3.
+
+- **[Karakuş sharp waste Lean 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (SquarePacking/WastedSpace/Row.lean, papers/sharp-waste-at-a-fixed-fractional-part,
+  Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1491; ChatGPT and Codex
+  disclosed): reported Lean 4.36.0 proof that W(k + r) = 2 min{kr, A(1 - r)^(2/5)
+  k^(3/5)} + o(k^(3/5)) uniformly in 0 <= r <= 1, A = 10/3^(3/5), with its consequences.
+
+- **[Karakuş orientations Lean 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (SquarePacking/WastedSpace/NonintegerOptima/ and the orientation modules, Apache-2.0
+  Lean and CC BY 4.0 papers, jlevy/squares#1492; ChatGPT and Codex disclosed): reported
+  Lean 4.36.0 proofs that for large n two orientations suffice for an optimum iff s(n)
+  is an integer and large noninteger optima need three inclinations, with sharp orders
+  by orientation count and W(L) <= 1800 L^(3/5) for every L > 0.
+
+- **[Karakuş first extra square Lean 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (GridThreshold.lean, OrientationThreshold.lean, Finite/UniformGap.lean,
+  Transition.lean, Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1493; ChatGPT and
+  Codex disclosed): reported Lean 4.36.0 proofs that s(k^2 + 1) - k = Theta(k^(-2/5))
+  with both bounds unconditional, the exact grid count on [k, k + c k^(-2/5)), s(k^2 +
+  m) - k = Theta(k^(-2/5) + m/k), and the coefficient A for m = o(k).
+
+- **[Karakuş simple lower bound 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (papers/a-simple-lower-bound-for-square-packing, CC BY 4.0, jlevy/squares#1494;
+  ChatGPT and Codex disclosed): reported s(n) >= min{k + 1, sqrt(n + 5), 4 + sqrt((k -
+  4)^2 + m)} for every n >= 36, dominating Hosono’s T-180, with a finite step on de
+  Winter’s 21.1936 cover.
+
+- **[Karakuş 229 lower bounds 2026-12-28]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
+  (verification/external/interpolation/, Apache-2.0, with Joost de Winter’s MIT
+  witnesses of #1461, jlevy/squares#1494; ChatGPT and Codex disclosed): reported 229
+  weak lower bounds from s(315) >= 17.9474575694 to s(1014) >= 31.9484028893 by
+  whole-period extension and tapered interpolation of de Winter’s periodic covers.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

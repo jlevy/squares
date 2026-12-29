@@ -1,0 +1,601 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails{One more square above a grid}
+  {The side increment for packing extra unit squares above an integer grid}
+\allowdisplaybreaks[2]
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the sharp order for the side increment needed to add one unit square
+to a square grid, allowing independent rotations. We show that
+any packing beating the grid at side \(k+\varepsilon\) leaves at least
+\(c\varepsilon^{-3/2}\) area uncovered for sufficiently small \(\varepsilon>0\).
+This gives \(s(k^2+1)-k\asymp k^{-2/5}\) and, uniformly for
+\(1\le m\le k\), \(s(k^2+m)-k\asymp k^{-2/5}+m/k\). The matching upper
+estimate follows from the waste constructions of Bui and McClenagan.
+\end{abstract}
+
+\section*{Introduction}
+How much must a square of integer side $k$ grow before it can hold one more unit square? Rotations are unrestricted. Write $P(x)$ for the maximum count at side $x$, $s(n)$ for the least side holding $n$ tiles, and $W(x)=x^2-P(x)$.
+
+\begin{theorem}\label{th:main}
+There are absolute constants $c,C>0$ such that for every integer $k\ge1$,
+\[
+ \boxed{\qquad c k^{-2/5}\ \le\ s(k^2+1)-k\ \le\ C k^{-2/5}.\qquad}
+\]
+In particular $P(k+t)=k^2$ and $W(k+t)=2kt+t^2$ for $0\le t<c k^{-2/5}$.
+\end{theorem}
+
+\begin{corollary}\label{th:many}
+Uniformly for integers $1\le m\le k$,
+\[
+ s(k^2+m)-k\asymp k^{-2/5}+m/k .
+\]
+\end{corollary}
+
+The first extra tile and the first $\lfloor k^{3/5}\rfloor$ extra tiles thus require side increments of the same order. At the threshold for one more tile the container already has $\asymp k^{3/5}$ units of extra area.
+
+\paragraph{Where the problem stood.}
+Karaku\c{s} \cite{karakus} proposed a periodic density and the lower bound $m^{3/8}k^{-5/8}$. Daniel \cite{daniel} proved that estimate and raised the one-tile exponent to $-1/2$. His single-band analysis also identified $k^{-2/5}$ as the target, and he tested a periodic product perturbation numerically. Here an axial perturbation counts tiles whose centres deviate in both coordinates. The upper estimate follows from $W(x)=O(x^{3/5})$ by Bui and McClenagan \cite{bui,mcclenagan}. The new argument concerns the lower estimate in Theorem~\ref{th:main}.
+
+\paragraph{A stronger form.}
+We show that any packing beating the grid at side $k+\eps$, for sufficiently small $\eps>0$, must itself leave at least $c_0\eps^{-3/2}$ area uncovered. The grid leaves only $2k\eps+\eps^2$. Comparing the two quantities gives the exponent $2/5$.
+
+\paragraph{Strategy.}
+Assume there are packings of $k^2+m$ squares, $m\ge1$, in $[0,k+\eps]^2$ along a sequence with $k\to\infty$ and $k\eps^{5/2}\to0$. Put $R=k\eps$. The uncovered area $E$ is at most $2R$, so $\eps^{3/2}E\to0$. The argument has three steps.
+\begin{enumerate}
+\item Adjust the density so that a nearly parallel tile can lose mass only if its centre differs from the nearest grid centre in \emph{both} coordinates. If $M$ counts such exceptional tiles of inclination at most $2K\eps$, cell cancellation gives $m\lesssim_K\eps^3M$.
+\item Refine the phase estimates in \cite{karakus} by charging some derivatives to the waste outside Daniel's slits. This makes the total squared inclination $\A$ small enough to give $\eps^2\A=o(1)$.
+\item Transport the two coordinate deviations in transverse directions. Their intersection gives $M\lesssim(R+\A)^2$. A second use of the same tile geometry then gives $\A\lesssim R$. Hence $m\lesssim\eps^3R^2=(k\eps^{5/2})^2=o(1)$.
+\end{enumerate}
+
+Gerko asks whether \(W(x)/(x\varepsilon)\) has a limit for \(x=k+\varepsilon\)
+when \(k\varepsilon\to\infty\) and \(\varepsilon k^{2/5}\to0\).
+Theorem~\ref{th:main} gives the exact value \(W(x)=2k\varepsilon+\varepsilon^2\)
+throughout this regime and hence the limit \(2\)~\cite[Remark 29]{gerko}.
+
+The Lean formalization proves the waste obstruction, the lower bounds for
+one or more extra tiles, and the exact grid plateau for arbitrary rotations.
+It uses Daniel's formalized signed tile inequality and slit stability estimate.
+It takes a continuous piecewise-linear axial weight. The sign
+$D_H(Q)\le0$ near either grid line in Lemma~\ref{lem:eitherphase} suffices
+for the lower bound. The formal proof obtains this sign by bounding the
+area lost from the two overlaps and matching the retained corners of the
+central hole to disjoint pieces of those overlaps.
+It also verifies the transverse count and the smoothed diagonal Fourier estimate.
+For the upper bound, Lean uses the cited $O(x^{3/5})$ waste estimate as an input.
+
+\section{A periodic weight that tests both coordinates}\label{sec:weight}
+Let $S_\eps$ be the union of horizontal and vertical strips where either coordinate has fractional part in $[0,\eps)$. We call these strips slits. Throughout, boundaries of tiles and strips are immaterial for integration.
+
+Write $\mathbb T=\mathbb R/\mathbb Z$ and $|x|_{\mathbb T}=\operatorname{dist}(x,\mathbb Z)$.
+Let $p\colon\mathbb T\to[0,1]$ be smooth, zero for $|x|_{\mathbb T}\le .12$
+and one for $|x|_{\mathbb T}\ge .20$. Its mean $\bar p$ is at least $.60$.
+For $0<\varepsilon\le1/2$, define
+\[
+ P=[\varepsilon,1)^2\subset\mathbb T^2,\quad h(x,y)=p(x)+p(y),\qquad
+ H=\frac{\mathbf1_P(1+100\varepsilon h)}{J},\quad
+ J=\int_P (1+100\varepsilon h).
+\]
+Use periodic extensions to the plane. Each axis-parallel unit cell has mass one.
+The two outer strips in $[0,k+\varepsilon]^2\setminus [0,k]^2$ have zero mass,
+so the full container has mass $k^2$. Also $J=1+O(\varepsilon)$, and
+$\int_{\mathbb T^2}|1-H|=O(\varepsilon)$.
+
+\begin{lemma}\label{lem:eitherphase}
+Let $Q$ be a unit square with centre $(x_Q,y_Q)$, inclination $\theta\in[0,\pi/4]$,
+and centre phase $z=(x_Q-\tfrac12,y_Q-\tfrac12)\bmod 1$.
+Put $d_i=|z_i|_{\mathbb T}$ and $D_H(Q)=1-\int_Q H$.
+Uniformly in the placement, $D_H(Q)\le C\varepsilon\theta^2$.
+For some absolute $\eta>0$, whenever $0<\varepsilon<\eta$ and $0\le\theta<\eta$,
+\[
+ \min(d_1,d_2)\le .10
+ \quad\Longrightarrow\quad
+ D_H(Q)\le
+ -\varepsilon\theta^2\,\mathbf1_{\{\max(d_1,d_2)\ge .05\}}.
+\]
+\end{lemma}
+
+\begin{proof}
+The axis-parallel case is exact. By exchanging coordinates we can take the
+signed angle to be $\theta>0$. Write $c=\cos\theta$, $s=\sin\theta$,
+$a=(c+s-1)/2$, $b=(1-c+s)/2$. The multiplicity $n$ of $Q^\circ$ modulo
+$\mathbb Z^2$ takes values $0,1,2$, since three distinct points of a translated
+integer lattice cannot have diameter strictly less than $\sqrt2$.
+
+\paragraph{The hole and the two overlaps.}
+Use torus coordinates $(u,v)$ relative to $z$ and local orthogonal coordinates
+$r=cu+sv$, $t=-su+cv$. Up to null sets the hole $B_0=\{n=0\}$ and overlaps
+$\{n=2\}=B_x\cup B_y$ are
+\[
+ B_0=\{|r|,|t|<a\},\qquad
+ B_x=\{a<r<b,\ a<t<1-b\},\qquad
+ B_y=\text{a quarter-turn of }B_x.
+\]
+These sets are projected onto the torus after the change of coordinates.
+Indeed the tile copies are centred at $(\tfrac12,\tfrac12)+\mathbb Z^2$ in
+the $(u,v)$ frame. The nearest four copies each require at least one of $r,t,-r,-t$ to exceed $a$. Hence all miss $B_0$. No farther copy can reach it, since
+$|u|,|v|\le a(c+s)<.30$ there. This also proves injectivity of the projected hole. A pair of overlapping copies has centre
+difference a coordinate unit vector. Intersecting the copies centred at
+$(\pm\tfrac12,\tfrac12)$ gives $B_x$ and rotating gives $B_y$.
+The two projections have disjoint interiors since triple coverage is impossible. The projection of $B_x$ is injective on its interior,
+as distinct translates of an overlap would otherwise give multiplicity at
+least three. More explicitly, $|u|\le a$ and
+$a(c+s)\le v\le1-a(c+s)$ on $B_x$.
+Each overlap has area $(1-c)(1-s)=2a^2$. Since $\int_{\mathbb T^2}n=1$,
+the indicated hole of area $4a^2$ exhausts all missing points up to null sets.
+
+\paragraph{The raw deficit.}
+With torus sets interpreted at their original locations, put
+\[
+ D_0=\int_P(1-n)=|B_0\cap P|-|(B_x\cup B_y)\cap P|,\qquad
+ JD_H(Q)=D_0+100\varepsilon\int_P h(1-n).
+\]
+Daniel's signed tile inequality \cite{daniel}, recalled in Appendix~\ref{app:signed}, gives $D_0\le2\varepsilon(\sec\theta-1)$.
+Since $\int|1-n|=8a^2\le2\theta^2$ and $J\ge1/4$, the global bound follows.
+
+\paragraph{The sign near a grid line.}
+\paragraph{A dichotomy.}
+If the asserted sign estimate failed, there would be a sequence of failures
+with $\varepsilon,\theta\to0$, $\min(d_1,d_2)\le .10$ and
+$D_H(Q)>-\varepsilon\theta^2\mathbf1_{\{\max d_i\ge.05\}}\ge-\varepsilon\theta^2$. In particular $D_0\ge -O(\varepsilon\theta^2)$.
+Here we used $\int|1-n|\le2\theta^2$ and $0\le h\le2$. Let $f,g$ be the fractions of $[-a,a]$ retained in the $u,v$ coordinates
+respectively, after removing the translated slits. Pass to a subsequence on
+which both fractions converge. The board-axis half-width $a(c+s)$ of the
+hole is $a+O(\theta^2)$, so
+\[
+ |B_0\cap P|\le(2af+O(\theta^2))(2ag+O(\theta^2))
+ =\theta^2(fg+o(1)).
+\]
+A vertical section of the displayed lift of $B_x$ has length at most $(1-c)/s\sim\theta/2$
+by the $r$ constraint. The projections of this lift have length at most one in each axis, so the same bounds hold on the circle. A horizontal section has length at most
+$(1-c)/c=O(\theta^2)$. Thus removing the slits deletes at most
+$2a(1-f)(1-c)/s+O(\varepsilon\theta^2)$ from $B_x$, giving
+$|B_x\cap P|\ge\theta^2(f/2-o(1))$. By a quarter-turn,
+$|B_y\cap P|\ge\theta^2(g/2-o(1))$. Hence
+$f(1-g)+g(1-f)=o(1)$, so both fractions tend to one or both tend to zero.
+
+\paragraph{Almost full retention.}
+If $f,g\to1$, the loss of area from each overlap is $o(\theta^2)$,
+as is that from the hole by $D_0\ge-O(\varepsilon\theta^2)$.
+The hole shrinks to $z$ and the normalized area measures on the two overlaps
+approach uniform measure on the vertical and horizontal circles through $z$.
+Indeed on $B_x$, $r\in[a,b]$ tends uniformly to zero and
+$t$ is uniform on $[a,1-b]$. Uniform continuity therefore gives
+\[
+ \theta^{-2}\int_P h(1-n)
+ =\tfrac12\bigl(p(z_1)+p(z_2)\bigr)-\bar p+o(1)
+ \le -.10+o(1).
+\]
+Thus $JD_H(Q)\le(1-10+o(1))\varepsilon\theta^2$,
+contradicting failure since $J\to1$.
+
+\paragraph{Almost no retention.}
+If $f,g\to0$, each translated slit contains the origin of its own circle
+and covers $[-a+o(a),a-o(a)]$. Hence $z\to0$, and eventually $h$ vanishes on
+the hole. It suffices to match the retained hole injectively to retained
+overlap with unit area Jacobian, since the extra weight on overlaps is
+nonnegative.
+
+Every retained hole point has $|u|,|v|=(1+o(1))a$ uniformly. Rotate by a
+multiple of a quarter-turn about the local origin to put it in $u,v>0$,
+rotating the slits too. Write $(r,t)=(a-\xi,a-\zeta)$, so that
+$0\le\xi,\zeta=o(\theta)$. Use the map
+\[
+ (r,t)\longmapsto
+ (r',t')=\bigl(a+(s/c)\zeta,\ a+(c/s)\xi\bigr).
+\]
+The absolute Jacobian is one. The image belongs to the closure of $B_x$,
+since $r'-a=o(\theta^2)<b-a=1-c$ and $t'-a=o(1)<1-a-b$.
+In board coordinates $u'=u$ and $v'-v=\xi/s+\zeta/c\ge0$, with $v'=o(1)$.
+The segment from $v$ to $v'$ stays outside the slit, which contains
+zero and has length $\varepsilon=o(1)$. The image is thus retained.
+Undoing the quarter-turns, distinct quadrants have disjoint images,
+and the map on each is injective. Consequently $D_0\le0$ and $D_H(Q)\le0$.
+Here both phases tend to zero, so this too contradicts failure of the lemma.
+\end{proof}
+
+\paragraph{A second consequence.}
+For the unmasked function $h$ the same computation gives, uniformly in the centre,
+\begin{equation}\label{eq:ax}
+ \int_Q(h-2\bar p)
+ =\theta^2\left(\bar p-\frac{p(z_1)+p(z_2)}2+o(1)\right)
+ \qquad(\theta\to0).
+\end{equation}
+Indeed use the whole hole and both whole overlaps in the calculation above.
+The absolute value is at most $C\theta^2$ since $\int|1-n|\le 2\theta^2$.
+
+There is also a direct proof of the lower bound needed in Section~\ref{sec:finish}.
+On an intrinsic slice $t\in[-1/2,1/2]$, the $x$ coordinate traverses an interval
+of length $c=\cos\theta$. Complete it to a period. The omitted arc has length
+$1-c$ and lies within $(1-c+|\sin\theta|)/2$ of $x_Q+1/2$ modulo one.
+For $|\theta|\le1/100$ this radius is less than $.02$. If $d_1\le .10$,
+$p$ vanishes on every omitted $x$ arc, so $\int_Qp(x)=\bar p/c$.
+In the other coordinate $p\le1$ gives $\int_Qp(y)\ge(\bar p-(1-c))/c$.
+The same argument works with the coordinates exchanged. Thus
+\[
+ \int_Q(h-2\bar p)\ \ge\ (2\bar p-1)(1/c-1)\ \ge\ \theta^2/20.
+\]
+For the last inequality use $\bar p\ge .60$ and
+$\sec\theta\ge \sqrt{1+\theta^2}$ (equivalently $|\tan\theta|\ge|\theta|$).
+This slice argument gives an explicit range of inclinations.
+
+\section{Counting only tiles that can lose mass}\label{sec:cells}
+Let $\Omega=[0,k+\eps]^2$, let $U$ be the uncovered set and put
+\[
+ E=|U|=2R+\eps^2-m,\qquad Y=|U\setminus S_\eps|\le E,\qquad R=k\eps .
+\]
+We assume $0<\eps\ll1$ and $m\ge0$. Write $\theta_Q\in[-\pi/4,\pi/4)$ for signed orientation modulo $\pi/2$ and $\alpha_Q=|\theta_Q|$. Write $\A=\sum_Q\alpha_Q^2$. All sums of tile integrals over $\Omega$ use the original tiles.
+
+\paragraph{Two local inputs.}
+Complete the exterior by axis-parallel unit grids as in \cite{karakus}. For $a=k+\eps$, tile the regions $\{x<0,y>0\},\{x>a,y<a\},\{y<0,x<a\},\{y>a,x>0\}$ from the respective origins $(0,0),(a,a),(a,0),(0,a)$. There is no new waste. Put $w(z)=|U\cap B(z,10)|$ and $w_o(z)=|(U\setminus S_\eps)\cap B(z,10)|$.
+If $Q,Q'$ meet $B(z,4)$, local rigidity \cite{karakus} and slit stability \cite{daniel} give
+\begin{equation}\label{eq:local}
+\begin{split}
+ \operatorname{dist}_{\pi/2}(\theta_Q,\theta_{Q'})&\lesssim w(z),\\
+ |(\alpha_Q-5000\eps)_+-(\alpha_{Q'}-5000\eps)_+|&\lesssim w_o(z).
+\end{split}
+\end{equation}
+Here $\lesssim$ hides absolute constants. By Fubini and the unit separation of tile centres,
+$\int w+\sum_Q\sup_Qw+\sum_Q\int_{\partial Q}w\lesssim E$ on the completed packing. The same holds for $w_o,Y$. Also $w\le w_o+C_s\eps$ by counting slits.
+
+\paragraph{One cutoff for two tests.}
+Choose a smooth $\chi\colon[0,\infty)\to[0,1]$, one up to $1$ and zero from $2$ onwards. Fix a large absolute $K>10000$ and put
+\[
+ \lambda=K\eps,\qquad b_Q=\chi(\alpha_Q/\lambda),\quad
+ X=\sum_Q b_Q\alpha_Q^2,\qquad
+ M=\#\{Q:\alpha_Q\le2\lambda,\ \min(d_1,d_2)>.10\}.
+\]
+On tiles meeting any full unit grid cell $C$ of $[0,k]^2$, the oscillation of $b_Q$ is at most $C' w_o(z_C)/\lambda$, with $z_C$ its centre. Indeed $b_Q$ is a Lipschitz function of the truncated inclination in \eqref{eq:local}. These oscillations sum to $O(Y/\lambda)$ by bounded overlap. The same estimate holds on the partial cells of the outer border, where each cell has an exterior neighbour of weight one within distance two. In particular $\sum_{\rm border}\sup_Q(1-b_Q)\lesssim Y/\lambda$ over those cells, using zero if no tile meets the cell.
+
+The identity $m=\sum_Q D_H(Q)-\int_U H$ gives
+\[
+ m=\sum_Q b_Q D_H(Q)+\int_{\Omega\setminus U}(1-b_Q)(1-H)-\int_U H .
+\]
+On each full cell replace $1-b_Q$ by its minimum $b$ among the incident tiles, or zero if empty. The error is bounded by $O(\eps)$ times the oscillation, since $\int_C|1-H|\lesssim\eps$. The two integral terms there become $-\int_{C\cap U}(b+(1-b)H)\le-\tfrac12|C\cap(U\setminus S_\eps)|$ for small $\eps$. On the border $H=0$ and the cell areas are at most $\eps$. Hence
+\[
+ m+\tfrac12 Y\le\sum_Q b_QD_H(Q)+C\eps Y/\lambda .
+\]
+Take $K$ large enough to absorb the last term. Lemma~\ref{lem:eitherphase} gives both estimates
+\begin{equation}\label{eq:two}
+ \boxed{\quad m+Y\lesssim\eps X,\qquad m+Y\lesssim \eps\lambda^2 M.\quad}
+\end{equation}
+The constants are independent of $K$ once $\eps$ is sufficiently small for that fixed $K$.
+
+\section{A derivative estimate using the waste outside the slits}\label{sec:smooth}
+We adapt the phase construction of \cite{karakus}. Only the variation at moderately large inclinations needs to be charged to $Y$. Write $\mathcal C$ for the covered part of the plane. On each tile put $\alpha=\alpha_Q$ and $T_0=T(\theta_Q)$, extending both by zero on $U$. Here $T$ is a Lipschitz function on the orientation circle, equal to $\tan\theta$ for $|\theta|\le\theta_0$ with $\theta_0$ fixed small, and zero for $|\theta|\ge\pi/8$.
+
+\paragraph{Averages over covered points.}
+Choose a nonnegative smooth unit-mass kernel $\varphi$ supported in $B(0,3)$ with $c_\varphi=\min_{|z|\le\sqrt2}\varphi(z)>0$. Let $d=\varphi*\ind_{\mathcal C}$ and choose a smooth function $\rho$ taking values in $[0,1]$, zero up to $d_0/2$ and one from $d_0$ onwards, where $0<d_0<\min(c_\varphi,1/2)$. Set
+\[
+ g=\frac{\rho(d)}{d}(\varphi*\alpha),\qquad
+ f^0=\frac{\rho(d)}{d}(\varphi*T_0)
+\]
+with value zero where $d=0$. Both fields are smooth with compact support. On any closed tile $Q$, $d\ge c_\varphi$ since the whole tile is within distance $\sqrt2$ of each point in it. Thus $g\ge c_\varphi\alpha_Q$ there. We have
+\begin{equation}\label{eq:basic}
+ \begin{gathered}
+ |f^0|\lesssim g,\qquad |g-\alpha_Q|+|f^0-T(\theta_Q)|\lesssim w\quad\text{on }Q,\\
+ |\nabla g|+|\nabla f^0|\lesssim w,\qquad
+ \ind_{\{g\ge C_*\eps\}}|\nabla g|\lesssim w_o
+ \quad\text{on the plane}
+ \end{gathered}
+\end{equation}
+for an absolute $C_*$. Indeed for $d\ge d_0$ a derivative of a normalized average is bounded by a constant times the oscillation among the tiles meeting $B(z,3)$. Subtract the same reference tile value from the integrand in numerator and in the differentiated quotient formula. The first bound of \eqref{eq:local} controls these oscillations by $O(w)$. If $g\ge C_*\eps$, one of the inclinations is at least $C_*\eps$. When $w_o\ge\eps$, $w\lesssim w_o$. Otherwise $w\lesssim\eps$, so choosing $C_*$ sufficiently large forces \emph{all} these inclinations above $5000\eps$. The second bound of \eqref{eq:local} now controls the oscillation of $\alpha$ by $O(w_o)$. Where $d<d_0$, derivatives are bounded and $w\ge(1-d_0)/\|\varphi\|_\infty$, so $w_o\gtrsim1$ for small $\eps$.
+
+For any nonnegative compactly supported Lipschitz function $u$, the integrals of $\sup_y u(x,y)$ and $\sup_x u(x,y)$ are each at most $\|\nabla u\|_1$, by integration along lines. Their pointwise product dominates $u^2$. Apply this to $g$ and $(g-C_*\eps)_+$, enlarging $K$ to exceed $2C_*/c_\varphi$. We obtain
+\begin{equation}\label{eq:proj}
+ \int\sup_y g\,dx+\int\sup_xg\,dy\lesssim E,\quad
+ \int g^2\lesssim E^2,\qquad
+ \A-X\le\sum_{\alpha_Q>\lambda}\alpha_Q^2\lesssim Y^2.
+\end{equation}
+
+\paragraph{Choice of velocity and phase speed.}
+Let $\tau=\sqrt\eps$, $C_t=\chi(g/t)$ and set
+\[
+ f=C_{2\tau} f^0,\qquad q=C_{2\tau}^2(\sec g-1),\qquad D=\eps E+\tau Y.
+\]
+The phase speed uses the absolute inclination $g$. This avoids any need for a signed version of the slit estimate. By \eqref{eq:basic}--\eqref{eq:proj},
+\begin{equation}\label{eq:speed}
+ \begin{gathered}
+ |f|\lesssim\min(g,\tau),\quad |\nabla f|\lesssim w,\quad
+ \|\nabla C_\tau\|_1\lesssim Y/\tau,\\
+ \|q\|_\infty\lesssim \tau^2,\qquad \|q\|_1\lesssim E^2,\qquad
+ \|\nabla q\|_1\lesssim D.
+ \end{gathered}
+\end{equation}
+Indeed $|\nabla q|\lesssim\min(g,\tau)|\nabla g|$. Split at $g=C_*\eps$ to get the last estimate. The derivative of $C_\tau$ is supported where $g\ge\tau\ge C_*\eps$.
+
+\section{Transport of the grid phases}\label{sec:transport}
+Write $e(t)=\exp(2\pi i t)$. In each tile use intrinsic coordinates $(r_Q,s_Q)\in[0,1]^2$ with gradients $(\cos\theta_Q,\sin\theta_Q)$ and $(-\sin\theta_Q,\cos\theta_Q)$. The phases in tile interiors are
+\[
+ z_h=e(x-r_Q),\qquad z_v=e(y-s_Q).
+\]
+Use $e(x),e(y)$ on $U$. These phases measure the offsets of the two families of grid lines through a tile. They agree with $e(z_1),e(z_2)$ at its centre and vary by $O(\alpha_Q)$ on it.
+Let $L_h=\partial_x+f\partial_y$, $L_v=\partial_y-f\partial_x$ and solve
+\[
+ L_h A=-q,\qquad L_v B=-q
+\]
+with zero incoming data far to the left and far below, respectively. The smooth compactly supported coefficients give global smooth solutions by integration along characteristics. Put $Z_h=e(A)$, $Z_v=e(B)$.
+
+\begin{lemma}\label{lem:phase}
+Writing $a=k+\eps$, one has
+\[
+ \operatorname*{ess\,sup}_x\int_0^a|z_h-Z_h|\,dy+
+ \operatorname*{ess\,sup}_y\int_0^a|z_v-Z_v|\,dx\lesssim E+Y/\tau .
+\]
+\end{lemma}
+\begin{proof}
+We detail the horizontal direction. Put $C=C_\tau$. Wherever $C\ne0$ on a closed tile, $\alpha_Q\lesssim\tau$, $f=f^0$ and $q=\sec g-1$. By \eqref{eq:basic}, $|f-\tan\theta_Q|+|g-\alpha_Q|\lesssim w$. Thus
+\[
+ |L_h(x-r_Q)+q|
+ =|\sec g-\cos\theta_Q-f\sin\theta_Q|
+ \lesssim \tau w ,
+\]
+by comparison with $\sec\theta_Q=\cos\theta_Q+\tan\theta_Q\sin\theta_Q$. On $U$ the corresponding defect is bounded. It follows from \eqref{eq:speed} that the integral of $|L_h(Cz_h\overline{Z_h})|$ over the smooth pieces of the plane is $O(E+Y/\tau)$.
+
+On the two faces $r_Q=0,1$ the tile trace of $z_h$ equals the background $e(x)$. On the other two faces the normal component of $(1,f)$ has magnitude $|f\cos\theta_Q-\sin\theta_Q|\lesssim w$ wherever $C\ne0$. Thus all jumps, measured relative to the background on each face separately and multiplied by the absolute normal velocity, cost $O(\sum_Q\int_{\partial Q}w)=O(E)$. This also handles coincident edges.
+
+For precision take $G=(|Cz_h\overline{Z_h}-1|^2+\delta^2)^{1/2}-\delta$, a 1-Lipschitz function of $Cz_h\overline{Z_h}$ bounded by two. Integrate $\partial_xG+\partial_y(fG)$ from a far left line to almost any $x=X_0$, with transverse weight $0\le\phi\le1$ smooth and supported in $(0,a)$, $\int|\phi'|\le2$. The incoming value vanishes by the exterior grid. Piecewise integration, or subtraction of the smooth background on each tile, bounds $\int\phi(y)G(X_0,y)\,dy$ by the interior and jump costs above plus
+\[
+ 2\int |f_y|+2\iint |f|\,|\phi'|\le2\int |f_y|+4\int\sup_y |f|\,dx\lesssim E
+\]
+by \eqref{eq:proj}--\eqref{eq:speed}. Send $\delta\downarrow0$ and take weights tending to $\ind_{(0,a)}$. Since $|z_h-Z_h|\le2|Cz_h-Z_h|$, this proves the estimate. The vertical calculation uses $s_Q$ and velocity $(-f,1)$, with incoming phase one on the bottom grid.
+\end{proof}
+
+\paragraph{The cutoff derivative.}
+The only derivative with a factor $1/\tau$ is that of the cutoff. Its support permits the use of $Y$ in place of the full waste $E$. The distinction matters even when the uncovered region has very small density.
+
+\section{Transverse interaction and smoothing}\label{sec:interaction}
+\begin{lemma}\label{lem:cross}
+Suppose $u,v$ are bounded, nonnegative and compactly supported, $|f|\le1/3$, and the divergences of $(u,fu)$ and $(-fv,v)$ are finite signed measures of total variations $P_1,P_2$. Then
+$\int uv\lesssim P_1 P_2$.
+\end{lemma}
+\begin{proof}
+Use orthogonal coordinates $t=(x+y)/\sqrt2$, $s=(x-y)/\sqrt2$. Each vector has components $(\rho_i,j_i)$ with $\rho_1\gtrsim u$, $\rho_2\gtrsim v$, $j_1\ge\rho_1/2$, $j_2\le-\rho_2/2$. Convolve both vectors with a nonnegative smooth compactly supported approximate identity. The cone inequalities persist, and the smoothed sources $F_i=\partial_t\rho_i+\partial_s j_i$ have $\|F_i\|_1\le P_i$. Thus $\sup_t\int\rho_i(t,s)\,ds\le P_i$. Differentiate
+\[
+ I(t)=\iint_{s<s'}\rho_1(t,s)\rho_2(t,s')\,ds\,ds'.
+\]
+The source terms integrated in $t$ have combined absolute value at most $2P_1P_2$. The flux terms give $\int(\rho_1 j_2-j_1\rho_2)\,ds\le-\int\rho_1\rho_2\,ds$. Since $I$ vanishes at both ends of time, $\iint\rho_1\rho_2\le2P_1P_2$. Strong $L^2$ convergence gives the claim.
+\end{proof}
+
+\paragraph{Derivatives of the predictions.}
+Differentiating yields
+$(A_y)_x+(fA_y)_y=-q_y$ and $(B_x)_y-(fB_x)_x=-q_x$. The corresponding divergences with $|A_y|,|B_x|$ have absolute values bounded by $|q_y|,|q_x|$ almost everywhere, by the Lipschitz chain rule. These derivatives have bounded transverse support since $f,q$ have compact support. Integrating from the incoming lines gives
+\begin{equation}\label{eq:der}
+ \sup_x\int |A_y|\,dy+\sup_y\int|B_x|\,dx\lesssim D,\quad
+ \int |A_yB_x|\lesssim D^2,\quad
+ \int(|A_x|+|B_y|)\lesssim E^2.
+\end{equation}
+For the middle estimate truncate both fields to an axis-parallel box containing the support of $f,q$ in its interior. The added normal fluxes are $O(D)$ by the line bounds since $f=0$ on the boundary. Apply Lemma~\ref{lem:cross} and increase the box. For the last estimate use $\int |f A_y|+\int |f B_x|\lesssim ED$ by \eqref{eq:proj}, together with $\int q\lesssim E^2$ and $D\lesssim E$.
+
+\paragraph{A mixed derivative.}
+Put $u=e(-A)$, $v=e(-B)$, $F=uv$, $\ell=1/\eps$. Use $\psi=\kappa_\ell*F$, where $\kappa_\ell(z)=\ell^{-2}\kappa(z/\ell)$ for a smooth probability kernel supported at unit scale. Then $|\psi|\le1$ and
+\begin{equation}\label{eq:mix}
+ \|\psi_{xy}\|_1\lesssim \eps E^2+D^2.
+\end{equation}
+Indeed $(uv)_{xy}=\partial_y(u_xv)+\partial_x(uv_y)+u_yv_x-u_xv_y$. Moving the outer derivatives to the kernel costs $O(E^2/\ell)$ by \eqref{eq:der}. The third term costs $O(D^2)$. The last is bounded pointwise by a constant times
+$q^2+q|f|(|A_y|+|B_x|)+f^2|A_yB_x|$,
+with integral $O(\tau^2 E^2+\tau^2 ED+\tau^2 D^2)$ by \eqref{eq:speed} and \eqref{eq:der}. This proves \eqref{eq:mix}.
+
+\paragraph{Translation bounds.}
+Let $\omega$ equal $\alpha_Q$ on original tiles with $\alpha_Q\le2\lambda$ and zero elsewhere. Set $J_1=\lambda E^2+ED$. Uniformly in $b\in\R^2$,
+$\int\omega(z)|\nabla F(z-b)|\,dz\lesssim J_1$.
+For $A_x,B_y$ use $\omega\le2\lambda$. For $A_y$ bound $\omega(x,y)$ by a constant times $\sup_tg(x,t)$, use the translated line estimate in \eqref{eq:der}, and integrate in $x$ using \eqref{eq:proj}. The argument for $B_x$ is symmetric. Convolution and integration along translated segments now give
+\begin{equation}\label{eq:weight}
+ \int\omega (|\nabla\psi|+|\nabla^2\psi|)\lesssim J_1,\qquad
+ \int\omega^2|\psi-F|\lesssim\lambda\ell J_1 .
+\end{equation}
+For the second derivatives put one derivative on the kernel, which costs $O(\ell^{-1})$. For the last inequality use $\omega^2\le2\lambda\omega$ and displacements of length at most $\ell$.
+
+\section{The diagonal mode with a cellwise cutoff}\label{sec:mode}
+We now show that there are absolute constants $C_1,C_2$ and, for fixed $K$, a constant $C_K$ with
+\begin{equation}\label{eq:key}
+ X\le C_1Y/\lambda+C_2(1+E)+C_K(\eps E^2+\sqrt\eps\,EY).
+\end{equation}
+Keeping $C_1$ independent of $K$ is essential. We use the character $e(x+y)$ as in \cite{karakus}.
+
+\paragraph{The response of a tile.}
+Write $S(t)=\sin(\pi t)/(\pi t)$, with $S(0)=1$. For a tile of signed angle $\theta$ set $c=\cos\theta+\sin\theta$, $d=\cos\theta-\sin\theta$, $\zeta_Q=e(x_Q+y_Q)$, $\nu_Q=-S(c)S(d)$. For $\alpha_Q\le2\lambda$, $\nu_Q\asymp\alpha_Q^2$ by $S(1)=0$ and $S'(1)=-1$. In centred intrinsic coordinates the character is $\zeta_Q e(cr+ds)$. Hence
+\begin{align*}
+ \left|\int_Q\psi e(x+y)+\nu_Q\right|
+ &\lesssim \nu_Q\int_Q|1-\zeta_Q\psi|\\
+ &\quad+\alpha_Q\int_Q(|\nabla\psi|+|\nabla^2\psi|)+\int_Q|\psi_{xy}|.
+\end{align*}
+Indeed write $e(tr)=S(t)+P_t'(r)$ with $P_t(r)=\int_{-1/2}^r(e(ts)-S(t))\,ds$. These primitives are bounded and vanish at both endpoints. Expanding in the two variables and integrating by parts gives the constant term $-\zeta_Q\nu_Q\int_Q\psi$. The single derivatives cost $O(\alpha_Q)$ times their integrals. The rotated mixed derivative is $\cos(2\theta)\psi_{xy}+\sin\theta\cos\theta(\psi_{yy}-\psi_{xx})$.
+
+On these tiles $|z_h z_v-\zeta_Q|\lesssim\lambda$. By Lemma~\ref{lem:phase} and \eqref{eq:proj}, using $\omega^2\lesssim\lambda g$ and a transverse supremum of $g$,
+\[
+ \sum b_Q\nu_Q\int_Q |1-\zeta_Q\psi|
+ \lesssim \lambda E^2+\lambda E(E+Y/\tau)+\lambda\ell J_1.
+\]
+More explicitly, one horizontal error is bounded by
+\[
+ \int_\Omega\omega^2|z_h-Z_h|
+ \lesssim \lambda\int_0^a\sup_y g(x,y)\left(\int_0^a|z_h-Z_h|\,dy\right)dx
+ \lesssim\lambda E(E+Y/\tau).
+\]
+Here $\int\omega^2\lesssim E^2$ by \eqref{eq:proj}, $F=\overline{Z_h Z_v}$, and the last term is the smoothing cost from \eqref{eq:weight}. Multiplying the tile estimate by $b_Q$ and summing, we conclude from \eqref{eq:mix}--\eqref{eq:weight} that
+\[
+ X\lesssim\left|\sum b_Q\int_Q G\right|
+ +\|\psi_{xy}\|_1+J_1+\lambda E^2+\lambda E(E+Y/\tau)+\lambda\ell J_1,
+ \qquad G=\psi e(x+y).
+\]
+
+\paragraph{Cancellation including the thin border.}
+The integral of $G$ over $\Omega$ is $O(1+\|\psi_{xy}\|_1)$. Indeed $\psi=1$ on a sufficiently far left half-plane and on a sufficiently low one, since the characteristics there avoid the sources or have yet to reach them. Express $\psi-1$ by integrating $\psi_{xy}$ from $-\infty$ in both coordinates, use Fubini and bound integrals of $e(t)$ on intervals by $1/\pi$. On each full grid cell $C$, $|\int_C G|\lesssim\int_C|\psi_{xy}|$ by subtracting $\psi$ on the two initial edges and adding back the common corner. Terms depending on just one coordinate integrate to zero.
+
+Subtract from $\int_\Omega G$ the integral on $U$ and that of $(1-b_Q)G$ on the tiles. In full cells replace $1-b_Q$ by its minimum as in Section~\ref{sec:cells}, at cost $O(Y/\lambda)$, then fill the holes at cost $O(E)$. Partial cells cost $O(\eps Y/\lambda)$ since the exterior has $b_Q=1$. Thus the sum is $O(1+E+Y/\lambda+\|\psi_{xy}\|_1)$. Substituting $\lambda=K\eps$, $\tau=\sqrt\eps$, $\ell=1/\eps$, $D=\eps E+\tau Y$ and $D^2\lesssim ED$ proves \eqref{eq:key}.
+
+\paragraph{Dependence on the cutoff.}
+The term $Y/\lambda$ comes only from replacing tile weights by cell constants. It has an absolute coefficient because the oscillation bound uses $\|\chi'\|_\infty$ and \eqref{eq:local}. The smoothing cost carries the larger factor $\lambda\ell=K$, which multiplies only $J_1=K\eps E^2+ED$. This separation permits the choice of $K$ in Section~\ref{sec:count}.
+
+\section{Counting simultaneous deviations}\label{sec:count}
+We work along any sequence with $\eps\to0$, $m\ge0$ and $\eps^{3/2}E\to0$. No restriction on $k$ beyond integrality is needed here.
+
+\paragraph{First bound on the energy.}
+By \eqref{eq:two}, $Y\le C_0\eps X$ for an absolute $C_0$. Choose $K$ large enough for the preceding estimates and $C_0C_1/K\le1/4$. Hold it fixed from now on. The first term of \eqref{eq:key} is at most $X/4$ and $C_K\sqrt\eps\,EY\le C_KC_0\eps^{3/2}EX=o(1)X$. Absorption gives
+\[
+ X\lesssim 1+E+\eps E^2,\qquad
+ \eps^2 X\lesssim \eps^2+\eps^2 E+(\eps^{3/2}E)^2=o(1).
+\]
+Consequently by \eqref{eq:proj},
+\begin{equation}\label{eq:large}
+ 0\le\A-X\lesssim Y^2\lesssim\eps^2 X^2=o(1)X,
+ \qquad\eps^2\A=o(1).
+\end{equation}
+
+\paragraph{Why both coordinates matter.}
+A bound on one phase alone can leave a factor equal to the side of the container. The intersection of two transverse families avoids this factor.
+\begin{lemma}\label{lem:count}
+The number of small-inclination tiles with both centre phases far from zero satisfies
+$M\lesssim (E+\A)^2$.
+\end{lemma}
+\begin{proof}
+Choose a smooth $\delta$ on the unit circle with values in $[0,1]$ such that $\delta(e(t))=0$ for $|t|_\T\le .02$ and $\delta(e(t))=1$ for $|t|_\T\ge .08$. Take a sufficiently small \emph{fixed} $\sigma>0$, and set
+\[
+ f_*=C_{2\sigma}f^0,\qquad u=C_\sigma\delta(z_h),\qquad v=C_\sigma\delta(z_v).
+\]
+The two functions vanish on exterior tiles, whose phase offsets belong to $\{0,\eps\}$, and $|f_*|\le1/3$. The total variations of the divergences of $(u,f_*u)$ and $(-f_*v,v)$ are $O(E+\A)$. Here are the details for the first one.
+
+The cutoff derivative has integral $O(E/\sigma)=O(E)$, and $\int|\nabla f_*|\lesssim E$. On a tile where $C_\sigma\ne0$, we have $f_*=f^0$, $\alpha_Q\lesssim\sigma$ and
+\[
+ |(\partial_x+f_*\partial_y)(x-r_Q)|
+ \le |1-\cos\theta_Q|+|f_*||\sin\theta_Q|
+ \lesssim\alpha_Q^2+w.
+\]
+Thus the interior contribution is $O(\A+E)$, including $O(E)$ on $U$. On entry and exit edges the phase agrees with the background. On the lateral edges the normal velocity is $O(w)$ on the support of the cutoff as in Lemma~\ref{lem:phase}. The sum of absolute boundary contributions is $O(E)$. The second field obeys the same estimates with the two directions exchanged. Lemma~\ref{lem:cross} now gives $\int uv\lesssim(E+\A)^2$.
+
+On every tile counted by $M$, for sufficiently small $\eps$ both phases stay at distance at least $.08$ from zero modulo one, by the $O(\alpha_Q)$ variation. Thus $uv=1$ there except possibly where $g>\sigma$. At such points $|g-\alpha_Q|\ge\sigma/2$, hence $w\gtrsim\sigma$ by \eqref{eq:basic}. Their total area is $O(E)$ by integration, and they are absent when $E$ is small enough since $w\le E$. Their area is therefore $O(E^2)$ in all cases. Every tile has area one, which proves the estimate.
+\end{proof}
+
+\section{The waste threshold and the side increment}\label{sec:finish}
+\paragraph{The second bound on the energy.}
+For $\eps<.12$, $\int_0^{k+\eps}p=k\bar p$, so $\int_\Omega(h-2\bar p)=-2(k+\eps)\eps\bar p\le0$. The uncovered set contributes $O(E)$ in absolute value. On the tiles with $b_Q>0$ use \eqref{eq:ax}. Those outside the exceptional set contribute at least $.05\alpha_Q^2$ before weighting, and each exceptional tile costs at most $O(\lambda^2)$. Here $\int_Q(h-2\bar p)$ is the contribution of $Q$. The complementary weights $1-b_Q$ cost $O(\A-X)$. Therefore
+\begin{align*}
+ X&\lesssim E+(\A-X)+\lambda^2 M\\
+ &\lesssim E+o(1)X+\eps^2(E+\A)^2
+ = O(E)+o(1)X ,
+\end{align*}
+using \eqref{eq:large}, Lemma~\ref{lem:count}, $\eps^2 E=o(1)$ and $\eps^2\A=o(1)$. It follows that $\A\lesssim E$ and $M\lesssim E^2$. Now the second inequality of \eqref{eq:two} gives
+\[
+ m+Y\lesssim\eps^3 E^2=o(1).
+\]
+In particular $m=0$ eventually. By contradiction along a sequence this proves the following uniform statement.
+\begin{theorem}[Waste above a grid]\label{th:waste}
+There are absolute $\eps_0,c_0>0$ such that for $0<\eps<\eps_0$, any packing of more than $k^2$ unit squares at side $k+\eps$ leaves area $E\ge c_0\eps^{-3/2}$ uncovered. Thus
+\[
+ W(k+\eps)\ge\min\{2k\eps+\eps^2,\ c_0\eps^{-3/2}\}.
+\]
+\end{theorem}
+Indeed, a failure for every choice of constants would give packings with $m\ge1$, $\eps\to0$ and $\eps^{3/2} E\to0$. For the minimum formula, a maximizing packing either has $k^2$ tiles or meets the new lower bound.
+
+\paragraph{Proof of Theorem~\ref{th:main} and Corollary~\ref{th:many}.}
+For $m\ge1$, $E\le 2k\eps$ when $\eps<1$. Hence $k\eps^{5/2}\ge c_0/2$ for $\eps<\eps_0$. Larger $\eps$ are covered by decreasing the constant. Also $\sqrt{k^2+m}-k=m/(\sqrt{k^2+m}+k)\gtrsim m/k$ for $m\le k$.
+
+For the other direction let $W(x)\le B x^{3/5}$ for large $x$ \cite{bui,mcclenagan}. Set $x=k+C(k^{-2/5}+m/k)$ with $C$ fixed and $2C>B2^{3/5}+1$. For large $k$ one has $x\le2k$, and $x^2-k^2\ge2C(k^{3/5}+m)$. Thus $P(x)\ge k^2+m$. Increasing $C$ covers the remaining finite cases. The exact formula for $W$ on the initial interval follows by placing the grid and excluding one more tile. \hfill$\square$
+
+
+\appendix
+
+\section{The signed tile estimate of Daniel}\label{app:signed}
+For completeness we give the geometric inputs in the notation of this draft. The following proof of $D_0\le2\eps(\sec\theta-1)$ is Daniel's marginal argument \cite{daniel}. Retain the symbols $c,s,a,b,n$ of Section~\ref{sec:weight} and use coordinates relative to the centre phase $z$. The removed intervals are arcs $I,J$ of the two circles, each of length $\eps$. Let $L_x(u)=\int_{\T}n(u,v)\,dv$, and define $L_y$ horizontally. Since $\int(n-1)=0$, inclusion and exclusion give
+\[
+ D_0=\int_I(L_x-1)+\int_J(L_y-1)-\int_{I\times J}(n-1).
+\]
+
+\paragraph{Marginals.}
+The axis-parallel case is exact. Assume $0<\theta\le\pi/4$. A vertical section of the square at horizontal distance $d$ from its centre has length
+\[
+ \min\left\{\frac1c,\ \frac{((c+s)/2-d)_+}{sc}\right\}.
+\]
+This follows by intersecting the two intervals given by the intrinsic coordinates. At most two such chords occur at one horizontal coordinate modulo one. Two occur precisely for $|u|_\T<a$ up to boundary points. Their distances from their respective centres are $1/2\pm |u|_\T$, both in the linear range since $1/2-a\ge(c-s)/2$. Hence
+\[
+ L_x\le1/c,\qquad
+ L_x=\frac{2a}{sc}\ \text{on } |u|_\T<a,\qquad
+ \frac1c-\frac{2a}{sc}=\frac{1-c}{sc}=\frac{s}{c(1+c)}\ge a .
+\]
+The horizontal sections have the same properties.
+
+\paragraph{The intersection of the slits.}
+The final term in the formula for $D_0$ is at most the area of the hole inside $I\times J$. We show that this area is paid for by the differences $1/c-L_x$ and $1/c-L_y$ in the first two terms.
+
+For $|u|_\T>a$ there is only one chord. Its projection on the vertical circle misses a set of length $(1-L_x(u))_+\le1/c-L_x(u)$. Integrate over these $u$ in $I$ to bound the portion of the hole outside the central vertical band. Use the horizontal difference to bound the portion outside the central horizontal band. Inside both bands write $u_0=|I\cap[-a,a]|$, $v_0=|J\cap[-a,a]|$ on the circles. The remaining area is at most $u_0v_0\le a(u_0+v_0)$ because both lengths are at most $2a$. This is covered by the differences on the two bands. Consequently $D_0\le2\eps(1/c-1)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=3.55]
+\pgfmathsetmacro{\ang}{21}
+\pgfmathsetmacro{\aa}{(cos(\ang)+sin(\ang)-1)/2}
+\pgfmathsetmacro{\bb}{(1-cos(\ang)+sin(\ang))/2}
+\begin{scope}
+\clip (-.50,-.5) rectangle (.50,.50);
+\fill[flowgreen!7] (-.50,-.5) rectangle (.50,.50);
+\foreach \x in {-1,0,1}{
+ \foreach \y in {-1,0,1}{
+  \begin{scope}[shift={(\x,\y)},rotate=\ang]
+   \filldraw[fill=gaporange!26,draw=gaporange,thin] (-\aa,-\aa) rectangle (\aa,\aa);
+   \filldraw[fill=flowgreen!50,draw=flowgreen,thin] (\aa,\aa) rectangle (\bb,{1-\bb});
+   \begin{scope}[rotate=90]
+   \filldraw[fill=flowgreen!50,draw=flowgreen,thin] (\aa,\aa) rectangle (\bb,{1-\bb});
+   \end{scope}
+  \end{scope}
+ }
+}
+\draw[densely dashed,ink!55] (-\aa,-.5)--(-\aa,.5) (\aa,-.5)--(\aa,.5);
+\end{scope}
+\draw[ink] (-.5,-.5) rectangle (.5,.5);
+\node at (0,0) {\small $0$};
+\node at (.32,.31) {\small $1$};
+\node[anchor=west,text width=9cm,align=left] at (.65,.00) {\small\textbf{Multiplicity modulo one at $21^\circ$.}\\[4pt]
+The orange square is the hole. The green strips are the two overlaps of multiplicity two, each split across the boundary of the displayed period. Elsewhere the multiplicity is one. The dashed lines mark $u=\pm a$.};
+\end{tikzpicture}
+\end{center}
+
+\section{Local rigidity with and without slits}\label{app:slits}
+We include a compactness proof of \eqref{eq:local}, following Karaku\c{s} \cite{karakus} for ordinary waste and Daniel \cite{daniel} for the truncated inclinations. All distances between orientations in this appendix are taken modulo $\pi/2$.
+
+\paragraph{Pass to an exact tiling.}
+If the second estimate fails for arbitrarily small $\eps$ with no uniform constant, choose a sequence $\eps_j\to0$ with pairs for which the positive difference $\Delta_j$ of the truncated inclinations exceeds $j w_o(z_j)$. Translate $z_j$ to the origin, translating the slits as well. Then $w_o(0)\to0$, hence $w(0)\to0$ by the slit area bound. For the ordinary estimate choose the angular distance as $\Delta_j>j w(0)$ and omit the slits in what follows.
+
+Only boundedly many centres lie in the closed disk of radius ten by unit separation. Passing to a subsequence, fix their number, label the distinguished pair and take limits of all centres and orientations. The limiting squares have disjoint interiors and cover the open disk of radius nine. Otherwise a smaller open disk of positive area would remain uncovered along the sequence. No square with centre beyond radius ten can reach that disk.
+
+\paragraph{Long contacts.}
+The distinguished limiting centres lie in $B(0,5)$. Join them by a polygonal path in that disk crossing edges transversely and avoiding vertices. Consecutive tiles share positive length and thus the same orientation. Each such tile lies in $B(0,7)$. One can ensure every contact in the resulting chain has length at least $1/2$ by inserting a tile at each short contact.
+
+Indeed, in local rotated coordinates the two tiles at a short contact have the form $[0,1]\times[-1,0]$ and $[t,t+1]\times[0,1]$ with $1/2<t<1$, after a possible reflection. Immediately above the first tile and to the left of the second there must be a tile with bottom right corner $(t,0)$. To see this, take points approaching $(t,0)$ from that quadrant and a tile containing a subsequence. Near the corner it must occupy the remaining right angle, since it cannot enter the other two interiors. Its angle there is at least a right angle, so it fills that quadrant locally. Its contacts have lengths $t$ and $1$. This inserted tile is within $B(0,9)$, since it touches a tile contained in $B(0,7)$.
+
+\paragraph{A strip in each gap.}
+For a contact of the new chain take a closed middle interval of length $1/3$ strictly inside it. A small rectangle about it meets only the two tiles. On the approximating tiles, in coordinates along and perpendicular to the limiting contact, the facing edges are affine graphs with nonnegative gap on this interval. The region between them is uncovered up to boundaries and lies in $B(0,10)$. If the slopes differ by $d$, the gap is at least $d/6$ on one half of the interval. The angular distance of the two tiles is at most $d$ by the Lipschitz bound for arctangent. The ordinary estimate on this link follows by integrating the gap.
+
+For the slit estimate, a nonzero difference of truncated inclinations requires one of the two edges to have inclination $\phi>5000\eps_j$ to the nearest coordinate axis. Fit in the gap a parallelogram of thickness $d/6$ in the perpendicular coordinate over that half interval, following this edge. Each parallel segment has length $L\ge1/6$. Its length inside the slits is at most
+\[
+ 2\eps_jL+\eps_j/\sin\phi+\eps_j/\cos\phi\ \le\ L/2
+\]
+for large $j$, by counting periods in each projection and using $\sin\phi\ge 2\phi/\pi$. Thus at least half the parallelogram area lies outside the slits. This bounds the truncated difference by $O(w_o(0))$. Summation along the fixed finite chain contradicts the chosen $\Delta_j$ in either case. \hfill$\square$
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{bui} H.~D. Bui, \emph{Square packing with \(O(x^{0.6})\) wasted area},
+\href{https://arxiv.org/abs/2508.04603v2}{arXiv:2508.04603}.
+\bibitem{daniel} E. Daniel, \emph{Lower bounds just above an integer}, 13 December 2026.
+\href{https://github.com/evand/square-packing/blob/dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532/notes/above-integer-lower-bounds-2026-12-13.md}{Research note}
+and \href{https://github.com/evand/square-packing/tree/dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532/lean-above-int}{Lean proofs}.
+The signed tile and slit stability estimates are the inputs used here.
+Section 5 of the note studies a different periodic perturbation.
+\bibitem{gerko} A. Gerko (contributor), \emph{Wasted area in a square packed with unit squares},
+\href{https://hexagonmath.org/2611.01452v1}{Hexagon 2611.01452v1}, 2026.
+\bibitem{karakus} H. Karaku\c{s}, \emph{The cost of half a unit in square packing},
+\href{https://github.com/Hakkush-07/square-packing/blob/c2dc51229059d76aeb5e8c160b482a58194250c3/papers/the-cost-of-half-a-unit-in-square-packing.pdf}{manuscript}, 2026, Sections 2--5.
+See also the \href{https://github.com/Hakkush-07/square-packing/blob/c2dc51229059d76aeb5e8c160b482a58194250c3/docs/wasted-space.md#adding-squares-to-a-grid}{above-integer argument}.
+\bibitem{mcclenagan} R. McClenagan, \emph{Optimally packing a large square by unit squares},
+\href{https://arxiv.org/abs/2602.01484}{arXiv:2602.01484}.
+\end{thebibliography}
+\end{document}

@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-28'
+last_reviewed: '2026-12-29'
 issues:
 - number: 420
   title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -59995,10 +59995,11 @@ issues:
     Hakkush-07/square-packing at 182e923753df4b49286f67a5726b23400e8812ce, which states the
     cutoff 688, and one more comparison, the packing of #1432 at 688, s(688) ≤
     26.72688784323165700301 < 14 + 9√2. Main holds Göbel's constructions as the standing
-    sides at 586 and 688 and no statement about the families. Triage is pending: the source
-    is pinned, the 688 packing is in an attachment that was refused, and nothing is
-    retained, checked or registered.
-  read_through: '2026-12-25T16:39:55Z'
+    sides at 586 and 688 and no statement about the families. Triage is pending. The
+    author's comment of 29 December pins 67b915fc4a47, where the Lean theorem states the
+    cutoff 586 and the 688 packing is in the source tree; both are retained, and the 688
+    packing passes both exact routes here. Nothing is registered.
+  read_through: '2026-12-29T00:16:57Z'
   results:
   - key: goebel-families-improvable-above-586
     claim: >-
@@ -60011,10 +60012,12 @@ issues:
       counts remain, the largest 586.
     source: body
     not_registered: >-
-      Triage is pending. The source is pinned and not retained, and nothing is checked or
-      run. The last comparison rests on #1432's packing at 688, whose attachment answered
-      HTTP 403 and which is itself unregistered. Kind, novelty, credit and review are the
-      owner's (think-shig).
+      Triage is pending. At the author's later pin 67b915fc4a47 (comment of 29 December)
+      Family.cutoffs states the cutoff 586 with the finite comparisons as the hypothesis
+      CutoffChecks, and the 688 packing, verification/external/goebel/data/n688.pin, is
+      retained and passes both exact routes here; the packing is #1432's report (think-5f97)
+      and is registered with neither. Kind, novelty, credit and review are the owner's
+      (think-shig).
     queued: true
     bead: think-shig
   beads: [think-shig]
@@ -60165,6 +60168,35 @@ issues:
     to it. Its text is `check_requests --draft 1446` as rendered on main at f259be8078,
     unedited. It says triage is pending and gives the reason this entry records for the
     one result, not registered and queued on think-shig.
+
+    Evidence update, 29 December 2026 (lane-aq-1229, under think-sy2r; think-shig held as
+    delegate). The author's comment of 00:16:57Z (issuecomment-8168902746), read in: it
+    asks that the review use Hakkush-07/square-packing at
+    67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (one commit past 5debee2, committed
+    2026-12-28T22:39:27Z), says the 688-square certificate there matches the SHA-256 of the
+    opening post, adds a standalone checker, and says the Lean theorem now states the
+    cutoff 586 explicitly with the finite comparisons as external inputs. As facts at that
+    pin: SquarePacking/Finite/Goebel/Cutoffs.lean changes only 688 to 586 in Rivals,
+    Cutoffs and Family.cutoffs (and one omega step), and Family.cutoffs still takes
+    CutoffChecks as a hypothesis; verification/external/goebel/data/n688.pin is 39,161
+    bytes with SHA-256 97bf915876181234048358cdc660c98465aa789c394c247ae6f8080949216539,
+    the opening post's digest, header 688 2672688784323165700301 10^20; data/credits688.csv
+    credits emanuelemiranda (first published) and sigmaborov (Certified Contact Polish),
+    from goodpjw2008's Kaggle dataset version 275, CC BY 4.0. The pin, the Cutoffs file,
+    the checker, the certificate and its credits are retained in
+    packing/resources/web/karakus-1491-1494-2026-12-28/. The author's check688.py was read
+    and not run. The project's own exact routes decided the packing from a rational-corner
+    witness this lane derived from the pin
+    (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): Route 1,
+    packing-witness verify, verified 688 squares and 236,328 pairs over Q; Route 2,
+    devtools.check_rational_witness_independent, verified the same; both refused a side
+    lowered by 10^-15 and a duplicated square. So s(688) ≤ 26.72688784323165700301 is
+    decided exactly, 1.0342e-3 below Göbel's 14 + 9√2, which supplies the comparison the
+    586 cutoff needs. The bound is #1432's report (de Winter, 24 December, think-5f97,
+    where Squares-34.zip waits for its batch verification), so this entry registers
+    nothing; the owner's questions above are unchanged, and the receipts serve
+    think-5f97 at 688. No follow-up reply is owed by this comment: the acknowledgement of
+    25 December stands, and the next reply is the disposition.
 - number: 1447
   title: 'Exact value: s(k^2-8)=k for k=17, 18'
   author: Hakkush-07
@@ -64105,3 +64137,184 @@ issues:
   close_when: Stage 7 reply posts T-573 (V3/C3, S2) and closes the issue.
   notes: Entered and registered at V3/C3 (T-573) in Wave 6 PR 3 from review-2026-12-27-upper-bounds-1443-to-1474.md
     (think-ms09, think-752p).
+- number: 1491
+  title: Leading order behavior of wasted space
+  author: Hakkush-07
+  opened: '2026-12-28'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Hakan Karakuş reports a Lean 4.36.0 proof that W(k + r) = 2 min{kr, A(1 − r)^{2/5}
+    k^{3/5}} + o(k^{3/5}) uniformly for 0 ≤ r ≤ 1 with A = 10/3^{3/5}, and consequences:
+    the fixed-fraction limits (Q-006), the first extra square s(k² + 1) − k ~ A k^{−2/5},
+    the limit set [0, 2A] of W(L)/L^{3/5}, four orientations for the sharp coefficient, and
+    s(n) = √n + Aρ(n)^{2/5} n^{−1/5} + o(n^{−1/5}), at Hakkush-07/square-packing
+    67b915fc4a47e7d2af7c763e2f30c10cb22c62d8. Registered as reported (T-612, V0/C0); the
+    review and the build are owed.
+  read_through: '2026-12-28T23:07:05Z'
+  results:
+  - key: sharp-leading-waste
+    claim: >-
+      Uniformly for 0 ≤ r ≤ 1, W(k + r) = 2 min{kr, A(1 − r)^{2/5} k^{3/5}} + o(k^{3/5}),
+      A = 10/3^{3/5}, with the consequences the issue lists, in Lean
+      (SquarePacking.WastedSpace.uniform_row_waste and SquarePacking/WastedSpace.lean).
+    source: body
+    register:
+    - T-612
+    evidence:
+    - E-karakus-1491-sharp-waste-report
+    validation:
+    - think-5u5y
+    - think-hxer
+  beads: [think-63jp, think-5u5y, think-hxer]
+  answer_bead: think-63jp
+  replies: []
+  close_when: The import reply names T-612 at V0/C0 and the beads that own its review and build.
+  notes: >-
+    Entered and registered on 29 December 2026 by lane-aq-1229 (think-63jp, under
+    think-sy2r); the issue had no comment and no label when read on 29 December 2026. The source is
+    retained at the pin in packing/resources/web/karakus-1491-1494-2026-12-28/ (statements,
+    papers' LaTeX, guides; the Lean tree pinned by the commit). Registered at V0/C0 under
+    owner decision A3 with the asymptotic scope of epistemics.md; the record's earlier
+    Karakuş asymptotic theorems (#1117, A-032, A-033, A-045, A-046) are held as A-rows
+    only, which this lane's report raises with the owner. Asymptotics page: A-047, Q-006.
+- number: 1492
+  title: Number of orientations an optimal square packing needs
+  author: Hakkush-07
+  opened: '2026-12-28'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Hakan Karakuş reports Lean 4.36.0 proofs that for all large n two orientations suffice
+    for an optimum iff s(n) is an integer and every large noninteger optimum needs three
+    inclinations, with sharp orders of waste, extra-square cost and compression deletions
+    by orientation count, intervals needing four inclinations, and W(L) ≤ 1800 L^{3/5} for
+    every L > 0 (Q-005, Q-021), at Hakkush-07/square-packing 67b915fc4a47. Registered as
+    reported (T-613, V0/C0); the review and the build are owed.
+  read_through: '2026-12-28T23:22:39Z'
+  results:
+  - key: orientations-at-large-optima
+    claim: >-
+      For all sufficiently large n, s^{(2)}(n) = s(n) iff s(n) ∈ ℤ, and every sufficiently
+      large noninteger optimum uses at least three distinct inclinations; with the table of
+      sharp orders for two, three and four or more orientations, the four-inclination
+      intervals 18000 k^{3/8} ≤ m ≤ c k^{2/5}, W^{(1)}(k + r) = Θ_r(k), the fixed-list
+      repacking, W^{(2)}(L) ≤ 5 L^{2/3} and W(L) ≤ W^{(3)}(L) ≤ 1800 L^{3/5} for L ≥ 2000^5.
+    source: body
+    register:
+    - T-613
+    evidence:
+    - E-karakus-1492-orientations-report
+    validation:
+    - think-9mpy
+    - think-hxer
+  beads: [think-xmo2, think-9mpy, think-hxer]
+  answer_bead: think-xmo2
+  replies: []
+  close_when: The import reply names T-613 at V0/C0 and the beads that own its review and build.
+  notes: >-
+    Entered and registered on 29 December 2026 by lane-aq-1229 (think-xmo2, under
+    think-sy2r); no comment and no label when read. Same packet as #1491. It restates
+    modules that the watch reads of 23 and 24 December hold on think-c2ve (A-045, A-046)
+    at a later pin; whether think-c2ve closes into think-9mpy is the owner's. The
+    single-tilt cutoff 209 the issue mentions stays open. Asymptotics page: A-048, Q-005,
+    Q-021.
+- number: 1493
+  title: Adding squares to an integer grid
+  author: Hakkush-07
+  opened: '2026-12-28'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Hakan Karakuş reports Lean 4.36.0 proofs, both bounds unconditional, that s(k² + 1) − k
+    = Θ(k^{−2/5}) (Q-015), that the grid is optimal on [k, k + ck^{−2/5}), that s(k² + m)
+    − k = Θ(k^{−2/5} + m/k) for 1 ≤ m ≤ k with a uniform gap above the area bound, and the
+    coefficient A for m = o(k), so ⌊√k⌋ extra squares cost asymptotically what one does;
+    the follow-up to #1245 that finding F5 of the 14 December review sets for separate
+    review (A-032). Registered as reported (T-614, V0/C0); the review and the build are
+    owed.
+  read_through: '2026-12-28T23:32:19Z'
+  results:
+  - key: first-extra-square-exponent
+    claim: >-
+      δ_k = s(k² + 1) − k = Θ(k^{−2/5}); P(k + t) = k² for 0 ≤ t < ck^{−2/5} and every
+      k ≥ 1; waste at least c₀ε^{−3/2} beyond the grid at side k + ε; s(k² + m) − k =
+      Θ(k^{−2/5} + m/k) uniformly for 1 ≤ m ≤ k; s(k² + m) = √(k² + m) + Θ_η(k^{−2/5})
+      for 1 ≤ m ≤ (2 − η)k; and s(k² + m) − √(k² + m) = (A + o(1)) k^{−2/5} for m = o(k).
+    source: body
+    register:
+    - T-614
+    evidence:
+    - E-karakus-1493-above-integer-report
+    validation:
+    - think-hd1g
+    - think-hxer
+  beads: [think-6jqc, think-hd1g, think-hxer]
+  answer_bead: think-6jqc
+  replies: []
+  close_when: The import reply names T-614 at V0/C0 and the beads that own its review and build.
+  notes: >-
+    Entered and registered on 29 December 2026 by lane-aq-1229 (think-6jqc, under
+    think-sy2r); no comment and no label when read. Same packet as #1491. It is the claim
+    A-032 tracks on think-unl7 (8be3389, from #1245's comment 1), now at 67b915fc4a47
+    with an unconditional upper bound; whether think-unl7 closes into think-hd1g is the
+    owner's. #1245's entry is unchanged. Asymptotics page: A-032, Q-015.
+- number: 1494
+  title: General lower bound for s(n) and 229 improvements for n ≤ 1024
+  author: Hakkush-07
+  opened: '2026-12-29'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Hakan Karakuş reports s(n) ≥ B(n) = min{k + 1, √(n + 5), 4 + √((k − 4)² + m)} for
+    every n ≥ 36, dominating Hosono's T-180, and 229 lower bounds from n = 315 to 1014 by
+    whole-period extension and tapered interpolation of de Winter's covers of #1461, at
+    Hakkush-07/square-packing 67b915fc4a47. Both registered as reported (T-615, T-616,
+    V0/C0) after an exact comparison here with the record's lower bounds; the review and a
+    clean-room recomputation are owed.
+  read_through: '2026-12-29T00:08:34Z'
+  results:
+  - key: simple-general-lower-bound
+    claim: >-
+      s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)} for every n ≥ 36, k = ⌊√n⌋,
+      m = n − k², equivalently W(k + r) ≥ min{5, 8r} for k ≥ 6; at least T-180 at every
+      nonsquare n ≥ 49, with equality exactly when (k + 1)² − n ∈ {1, 2, 3}.
+    source: body
+    register:
+    - T-615
+    evidence:
+    - E-karakus-1494-simple-bound-report
+    validation:
+    - think-t61q
+    - think-qhng
+  - key: lower-bounds-229-counts-315-to-1014
+    claim: >-
+      229 weak lower bounds from s(315) ≥ 17.9474575694 to s(1014) ≥ 31.9484028893, the
+      largest gain s(680) ≥ 26.1933690604, from de Winter's 62 periodic covers by
+      whole-period extension, density reduction and (228 of them) tapered interpolation.
+    source: body
+    register:
+    - T-616
+    evidence:
+    - E-karakus-1494-229-lower-report
+    validation:
+    - think-t61q
+    - think-qhng
+  beads: [think-p7to, think-t61q, think-qhng, think-hxer]
+  answer_bead: think-p7to
+  replies: []
+  close_when: The import reply names T-615 and T-616 at V0/C0 and the beads that own their review and recomputation.
+  notes: >-
+    Entered and registered on 29 December 2026 by lane-aq-1229 (think-p7to, under
+    think-sy2r); no comment and no label when read. Same packet as #1491; the lane's
+    comparison is in packing/resources/web/karakus-1494-1446-intake-2026-12-29/. Exactly:
+    all 229 values exceed the record's lower bound at their counts (at 216 over the
+    value the issue names, at 13 over a smaller one); B(n) ≥ the T-180 floor at all 950
+    nonsquares 49..1024 (875 strict, 75 ties at gaps 1, 2, 3), and B(n) exceeds the
+    record's lower bound at 40 counts from 442 to 1016, beyond the case corpus. The
+    proof rests on T-550 (V0/C0) and two unregistered papers of the same commit
+    (think-mbrl). n-315.md is unchanged until a replay, as for T-550.

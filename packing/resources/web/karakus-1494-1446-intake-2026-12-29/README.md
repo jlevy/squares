@@ -1,0 +1,65 @@
+# Intake Checks for #1494 and #1446 (29 December 2026)
+
+Lane `lane-aq-1229` of the 29 December 2026 intake pass (`think-sy2r`) wrote the
+programs here and ran them from `packing/` of its worktree at `origin/main`
+`ac303ae4af`, on the source packet
+[karakus-1491-1494-2026-12-28](../karakus-1491-1494-2026-12-28/README.md)
+(Hakkush-07/square-packing `67b915fc4a47e7d2af7c763e2f30c10cb22c62d8`). No program of
+the source ran. Every run took under one CPU-minute except Route 1 at 688, which took 54
+s.
+
+## The 688-Square Certificate of #1446
+
+`programs/pin_to_witness.py` reads `verification/external/goebel/data/n688.pin` (39,161
+bytes, SHA-256 `97bf915876181234048358cdc660c98465aa789c394c247ae6f8080949216539`, the
+digest #1446’s opening post gives) as the README of `verification/external/goebel/`
+describes the format, and writes exact rational corners as a Witness/v2. The witness is
+not retained: it is 543,419 bytes and the program re-derives it from the pin.
+
+| Run | Receipt | Result |
+| --- | --- | --- |
+| Route 1, `packing-witness verify` (`sqpack.witness.exact_verify`) | [out/n688-route1-sqpack-verify.log](out/n688-route1-sqpack-verify.log) | verified: 688 squares, 236,328 pairs, field Q |
+| Route 2, `devtools.check_rational_witness_independent` | [out/n688-route2-independent.log](out/n688-route2-independent.log) | verified: 236,328 pairs |
+| Controls from `programs/make_controls.py`: side lowered by $10^{-15}$, and square 2 replaced by square 1 | [out/n688-negative-controls.log](out/n688-negative-controls.log) | both refused by both routes |
+
+So $s(688) \le 2672688784323165700301/10^{20} = 26.72688784323165700301$, decided
+exactly. It is below Göbel’s $14 + 9\sqrt2 = 26.7279220614$ by $1.0342 \times 10^{-3}$:
+$(2672688784323165700301 - 14 \cdot 10^{20})^2 < 162 \cdot 10^{40}$ in integers.
+The bound belongs to #1432’s report (`think-5f97`), whose import is not this lane’s; it
+is not registered here.
+
+## #1494 Against the Record
+
+`programs/parse_1494_table.py` reads the 229-row table from
+[inputs/issue-1494-body.md](inputs/issue-1494-body.md) (the issue body as read on 29
+December 2026) into [inputs/issue-1494-rows.json](inputs/issue-1494-rows.json).
+`programs/compare_1494.py` compares each row, and $B(n)$ at every count, with the
+largest lower bound the record holds; its docstring lists what that is read from.
+Two inputs are not in the record’s text and are copied here unchanged from
+JoostdeWinter/square-packing (MIT): `lower_bounds_dec26_walls/bounds.csv` at
+`d195a28736859a7d4ecf3ee71029f51f2d2808e1` (T-550’s values, SHA-256
+`9c6c17a8ab049cb4d9a0a0cc734147cf8bd4def39810407680e32a7c8a119752`), and
+`lower_bounds_dec19_area/Public-comparison.csv` at
+`370c42de4507152cd9ab2bd7be0e33b1059e0042` (T-454’s, SHA-256
+`931fc2964f5c0ea5f6ed6c933ed1e8374186760bff58d760e0d72a793a022226`).
+
+[out/compare-1494.json](out/compare-1494.json) holds every row; the summary is
+[out/compare-1494.log](out/compare-1494.log):
+
+- All 229 proposed values exceed the record’s lower bound at their counts.
+  At 216 the issue’s “previous bound” is the record’s; at the other 13 the record holds
+  less (T-180 at 445, 531, 579, 844, 903, 1003 to 1006 and 1009 to 1011, T-543 at 1014),
+  because the issue compares with #1290’s unregistered values (445, 531, 844, 903), a
+  consequence of T-454’s $s(628) > 25.174$ (579) and #1461’s whole-period extension (the
+  rest).
+- $B(n)$ is at least the T-180 floor at all 950 nonsquares from 49 to 1024: 875 strict
+  (the least margin $3.6 \times 10^{-4}$, at 962) and 75 ties, 25 each at
+  $(k+1)^2 - n = 1, 2, 3$, as the issue states.
+- $B(n)$, decided exactly, exceeds the record’s lower bound at 40 nonsquares from 442 to
+  1016, all beyond the case corpus, of which 12 are rows of the table; it ties at 130
+  and is below at 792. The issue’s “gives no improvement” is against the earlier bounds
+  it found, including #1290’s.
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->

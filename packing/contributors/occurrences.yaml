@@ -40253,6 +40253,246 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş sharp waste Lean 2026-12-28]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş sharp waste Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after McClenagan, Daniel
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş sharp waste Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after McClenagan, Daniel
+  start: 14
+  end: 24
+  label: McClenagan
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş sharp waste Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after McClenagan, Daniel
+  start: 26
+  end: 32
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş orientations Lean 2026-12-28]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş orientations Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after McClenagan, Ryu, Daniel
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş orientations Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after McClenagan, Ryu, Daniel
+  start: 14
+  end: 24
+  label: McClenagan
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş orientations Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after McClenagan, Ryu, Daniel
+  start: 26
+  end: 29
+  label: Ryu
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş orientations Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after McClenagan, Ryu, Daniel
+  start: 31
+  end: 37
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş first extra square Lean 2026-12-28]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş first extra square Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after Daniel, McClenagan
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş first extra square Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after Daniel, McClenagan
+  start: 14
+  end: 20
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş first extra square Lean 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after Daniel, McClenagan
+  start: 22
+  end: 32
+  label: McClenagan
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş simple lower bound 2026-12-28]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş simple lower bound 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after de Winter, Hosono
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş simple lower bound 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after de Winter, Hosono
+  start: 14
+  end: 23
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş simple lower bound 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after de Winter, Hosono
+  start: 25
+  end: 31
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş 229 lower bounds 2026-12-28]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş 229 lower bounds 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after de Winter
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş 229 lower bounds 2026-12-28]'
+    field: /credit
+  expected_text: Karakus after de Winter
+  start: 14
+  end: 23
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

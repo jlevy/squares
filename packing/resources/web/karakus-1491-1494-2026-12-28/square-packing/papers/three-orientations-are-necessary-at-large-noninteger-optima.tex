@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails[Orientations at noninteger optima]{Three orientations are necessary\texorpdfstring{\\}{ }at large noninteger optima}
+  {A uniform construction below integers and a lower bound for two absolute inclinations}
+\allowdisplaybreaks[2]
+\colorlet{teal}{flowgreen}
+\colorlet{navy}{ink}
+\colorlet{amber}{gaporange}
+\colorlet{slate}{ink!80}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\source}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/#1.pdf}{\emph{#2}}}
+\newcommand{\lib}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/#1.lean}{#2}}
+\newcommand{\lean}[2]{\lib{WastedSpace/NonintegerOptima/#1}{#2}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For all sufficiently large $n$, two orientations attain the least possible side
+for $n$ unit squares exactly when that side is an integer.
+At any other optimum even two absolute inclinations miss at least a constant
+times the square root of the side length. We give a three-orientation
+construction that improves a two-orientation packing in both side length
+and tile count whenever it beats the smaller integer grid.
+The estimate is uniform as the side approaches an integer from below.
+\end{abstract}
+
+\section{When can two orientations be optimal?}
+Let $s(n)$ be the least side of a square containing $n$ unit squares with disjoint
+interiors. Write $\withangles{s}{j}(n)$ for the corresponding minimum with at most $j$ orientations
+modulo $\pi/2$. At side $L$ let $\withangles{P}{j}(L)$ be the maximum such count and put
+$\withangles{W}{j}(L)=L^2-\withangles{P}{j}(L)$. A tile with signed angle $\theta\in[-\pi/4,\pi/4)$ has
+\emph{inclination} $|\theta|$. Reflected tilts have the same inclination.
+
+\begin{theorem}\label{main}
+For all sufficiently large $n$,
+\[
+          \boxed{\withangles{s}{2}(n)=s(n)\quad\Longleftrightarrow\quad s(n)\in\Z.}
+\]
+If $s(n)$ is nonintegral, every optimum uses at least three orientations.
+\end{theorem}
+
+In \href{https://github.com/evand/square-packing/blob/main/search/WISHLIST.md}{problem N18},
+Evan Daniel asks whether $209$ is the last possible count for a fourfold
+symmetric optimum with one nonzero inclination strictly between $0$ and
+$\pi/4$. We address the noninteger case for sufficiently large counts,
+without a symmetry assumption. The cutoff $209$ remains open.
+Three orientations attain the optimal \emph{order} of waste away from integers~\cite{C}.
+For the exact optimum, some counts even require four inclinations~\cite{D}.
+
+For nonintegral $L$ write $k=\lceil L\rceil$ and $r=k-L$. The scale for the
+obstruction is
+\[
+                 U(k,r)=\max\{\sqrt{k},(k^2r)^{1/3}\}.
+\]
+It stays at least $\sqrt{k}$ even for arbitrarily small $r$.
+
+\begin{theorem}\label{incls}
+Let $n$ be sufficiently large and $L=s(n)\notin\Z$. In every optimal packing,
+each list of at most two inclinations misses at least $cU(k,r)$ tiles,
+for an absolute $c>0$.
+\end{theorem}
+In particular the signed angles $0,\theta,-\theta$ cannot suffice, with or
+without a symmetry assumption. We first prove Theorem~\ref{main} directly.
+Sections~\ref{low}--\ref{end} establish the stronger assertion.
+
+Just above the smaller grid, fitting even one extra tile with waste $O(L^{3/5})$
+forces two groups of tilted squares in addition to the nearly upright majority.
+Just below the larger grid, the main difficulty is to compare two and three
+orientations uniformly as the shortfall tends to zero.
+
+\newpage
+\section{Gaining tiles and shortening the side}
+Suppose a two-orientation packing at side $L=k-r$, $0<r<1$, holds $N>(k-1)^2$
+tiles. For an absolute $c>0$ and all sufficiently large $k$ we have
+\begin{equation}\label{gain}
+             \withangles{P}{3}\bigl(L-cU(k,r)/k\bigr)\ \ge\ N+cU(k,r).
+\end{equation}
+
+\paragraph{Lower bound.}
+Write $U=U(k,r)$. The two-orientation laws~\cite{A,B} imply $L^2-N\ge c_0 U$.
+For $r\le1/2$ this is the estimate below $k$ in~\cite{A}. Otherwise put $m=k-1$,
+$x=1-r$. Since $N>m^2$, the first extra tile forces $x\gtrsim m^{-1/3}$ by~\cite{B}.
+Now the bound above $m$ in~\cite{A} gives
+$L^2-N\gtrsim\min(mx,m^{2/3})\gtrsim U$. Take $0<c_0\le1$.
+
+\paragraph{Upper bound.}
+Sections~\ref{band} and~\ref{balance} prove, uniformly for $0<u\le2$,
+\begin{equation}\label{uniform}
+ \withangles{W}{3}(k-u)\ \le\ 6752\max\{k^{3/7},k^{7/11}u^{4/11}\}
+ \ \lesssim\ k^{-1/33}U(k,u).
+\end{equation}
+Take $c=c_0/8$ and $\eta=cU/k$. Then $r+\eta\le2$ and
+$U(k,r+\eta)^3\le U^3+k^2\eta\le2U^3$ since $U^2\ge k$. Therefore
+\[
+ \withangles{P}{3}(L-\eta)\ge L^2-2k\eta-o(U)\ge N+cU
+\]
+for large $k$. The extra range up to $u=2$ allows the shortened side to cross
+an integer.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Minima are attained by compactness of the centres and orientations.
+For a fixed budget, pass to a subsequence with the same assignment of tiles to
+angles. Coinciding angles in the limit can only reduce the number used.
+If $L=s(n)\notin\Z$, then $n>(k-1)^2$ by the smaller grid.
+A two-orientation optimum would contradict~\eqref{gain}.
+If $s(n)$ is an integer, the area bound $n\le s(n)^2$ gives a grid packing.
+\end{proof}
+
+\paragraph{How much side length is saved?}
+Now suppose the \emph{restricted} optimum $L=\withangles{s}{2}(n)$ is nonintegral.
+For $0<x<L$ we have $x^2-n<\withangles{W}{2}(x)$.
+Taking $x\uparrow L$ in the upper bounds of~\cite{A} gives $L^2-n\lesssim U$.
+Only the continuous bounds are passed to the limit. Thus
+\[
+ cU/k\le \withangles{s}{2}(n)-\withangles{s}{3}(n)\le \withangles{s}{2}(n)-s(n)
+ \le L-\sqrt n\lesssim U/k .
+\]
+The first inequality uses~\eqref{gain}, since the smaller grid again forces
+$n>(k-1)^2$.
+
+\section{One auxiliary angle for many widths}\label{band}
+The construction starts from the parallel stacks in~\cite{A,C}.
+We reserve enough width at each end for a second application of the same
+construction. All the smaller rectangles share one angle even though their
+widths vary.
+
+\subsection{A band of parallel stacks}
+In $[0,\ell]\times[0,h]$ let $t=\tan\theta\in(0,1)$, $D=\sqrt{1+t^2}$ and suppose $hD=n+t$ for an integer $n\ge1$. Use the coordinate $X=x-ty$. A stack of $n$ squares starts at
+$(a+t^2/D,t/D)$ and has width vector $(1,-t)/D$ and stacking direction $(t,1)/D$. The two vectors are orthonormal. Its $y$-range is $[0,h]$ and its $X$-range is $[a,a+D]$.
+
+Choose $w_0\ge0$ with $th+2w_0\le\ell$. Set
+\[
+ J=\left\lfloor\frac{\ell-th-2w_0}{D}\right\rfloor,\qquad
+ w=\frac{\ell-th-JD}{2}\in[w_0,w_0+1).
+\]
+Place stacks at $a=w+jD$ for $0\le j<J$. Their interiors are disjoint, and they lie inside the band since $0\le X\le\ell-th$. The middle region has area $JhD$ and contains $Jn$ tiles, so it loses exactly $Jt\le\ell t$. The two ends are related by a half-turn. The left one is
+\[
+                     T=\{(x,y):0\le y\le h,\ 0\le x\le w+ty\}.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.435cm,y=.435cm,line join=round,font=\small]
+  \pgfmathsetmacro{\st}{.29}\pgfmathsetmacro{\ct}{1/sqrt(1+\st*\st)}
+  \pgfmathsetmacro{\pt}{\st*\ct}\pgfmathsetmacro{\hty}{7*\ct+\pt}
+  \pgfmathsetmacro{\wt}{3.45}\pgfmathsetmacro{\lt}{2*\wt+10/\ct+\st*\hty}
+  \fill[teal!15] (0,0)--(\wt,0)--({\wt+\st*\hty},\hty)--(0,\hty)--cycle;
+  \fill[teal!15] (\lt,\hty)--({\lt-\wt},\hty)--({\lt-\wt-\st*\hty},0)--(\lt,0)--cycle;
+  \foreach \i in {0,...,9}{\foreach \j in {0,...,6}{
+  \draw[fill=amber!10,draw=amber,line width=.31pt]
+  ({\wt+\i/\ct+\st*\pt+\j*\pt},{\pt+\j*\ct})--++(\ct,-\pt)--++(\pt,\ct)--++(-\ct,\pt)--cycle;}}
+  \draw[navy,thick](0,0) rectangle (\lt,\hty);
+  \draw[teal,thick](\wt,0)--({\wt+\st*\hty},\hty);
+  \draw[teal,thick]({\lt-\wt},\hty)--({\lt-\wt-\st*\hty},0);
+  \node[teal] at (2,3.55) {$T$};
+  \node[teal] at ({\lt-2},3.55) {$T'$};
+  \draw[<->,navy] (-.55,0)--node[left]{$h$}(-.55,\hty);
+  \draw[<->,navy] (0,-.56)--node[below]{$w$}(\wt,-.56);
+  \node[navy] at ({.5*\lt},-.88){\footnotesize\sffamily Main stacks};
+  \begin{scope}[shift={(22,0)}]
+    \foreach \j in {0,1,2}{
+      \pgfmathsetmacro{\bb}{4+.82*\j}
+      \filldraw[draw=teal,fill=teal!10,line width=.5pt] (0,2*\j) rectangle (\bb,{2*\j+2});
+      \filldraw[draw=amber,fill=amber!23,line width=.45pt] (\bb,{2*\j})--(\bb,{2*\j+2})--({\bb+.82},{2*\j+2})--cycle;
+      \node[teal] at ({.5*\bb},{2*\j+1}) {$B_{\j}\times d$};
+    }
+    \fill[slate!17] (0,6)--(6.46,6)--(6.87,7)--(0,7)--cycle;
+    \draw[navy,thick] (0,0)--(4,0)--(6.87,7)--(0,7)--cycle;
+    \draw[<->,navy](-.53,0)--node[left]{$d$}(-.53,2);
+    \node[navy] at (3,-.88){\footnotesize\sffamily One end};
+  \end{scope}
+\end{tikzpicture}
+\caption{The main stacks and one end, with exaggerated tilt. All green rectangles on the right use the same pair of orientations. The orange triangles and grey remainder may be left empty.}
+\end{figure}
+
+When $w_0=0$, $w<1$. In each full unit-height row of an end, starting at ordinate $i$, use $\lfloor w+ti\rfloor$ upright tiles. The loss per row is at most $1+t/2$. The last incomplete row costs at most $w+th\le1+h$. The loss is at most $1+3h$ per end, so the band loses at most $\ell t+2(1+3h)$.
+
+\begin{lemma}\label{rectangle}
+For every integer $q\ge 2\cdot10^6$ put $d=q^3$ and take $\gamma\in(0,\pi/4)$ with $\cos\gamma=1-q^{-2}$, $p=\sin\gamma$. Every $d\times B$ rectangle, $B\ge4q^2$, admits a packing with loss at most $27q^2$ using only $0,-\gamma$. The angle is independent of $B$.
+\end{lemma}
+\begin{proof}
+
+Write $B=\lfloor B\rfloor+f$, $0\le f<1$, and set
+\[
+ n'=\lceil q^2(2+p-f)\rceil,\qquad
+ g=\lfloor B\rfloor+2-n',\qquad h'=n'\cos\gamma+p .
+\]
+Then $q^2\le n'\le3q^2$, $g\ge0$ is integral and $0\le B-g-h'=n'/q^2-(2+p-f)<q^{-2}$. Tile $d\times g$ exactly. Since $h'\le4q^2$ and $\tan\gamma\le2/q$, we have $h'\tan\gamma\le8q\le d$. Pack $d\times h'$ by the preceding band with $w_0=0$. The gap at the top costs at most $d/q^2=q$. The total loss is bounded by
+\[
+            d\tan\gamma+2(1+3h')+q\le 2q^2+2+24q^2+q\le27q^2.
+\]
+A quarter turn exchanges the side lengths and preserves the two orientations.
+\end{proof}
+
+\section{Balancing the two kinds of waste}\label{balance}
+For an integer $k$ and $0<r\le2$ put $L=k-r$.
+\subsection{The main angle}
+Choose the integer parameters
+\[
+ q=\left\lfloor\min\{k^{1/7},(k/r)^{1/11}\}\right\rfloor,\qquad
+ d=q^3,\qquad P=q+\lceil r q^5\rceil,\qquad n=Pd+2.
+\]
+We have $q\to\infty$ uniformly, $q^7\le k$, $rq^{11}\le k$. Take $k$ large enough that $q\ge2\cdot10^6$. The height $h=n-r$ satisfies
+\[
+        q^4+r q^8\le h\le n\le q^4+r q^8+q^3+2\le 3k/q^3.
+\]
+Use an upright grid of side $k-n$ at one corner. The remaining two rectangles have height $h$ and lengths $L$ and $k-n$, after a quarter turn of one of them.
+
+To choose the main angle, set $z=7/q^4$. The function
+$h\sqrt{1+t^2}-n-t$ is negative at $t=0$. At $t=z$ it is nonnegative, since
+$\sqrt{1+z^2}\ge1+z^2/3$ and
+\[
+ hz^2\ge49(q^{-4}+r)\ge3(z+r).
+\]
+Consequently some $0<t\le7/q^4$ gives the required stack height, even when
+$r$ is arbitrarily small. Apply the band construction with $w_0=4q^2$.
+Both lengths suffice because
+\[
+ th+2w_0\le (21/q^7+8/q^5)k \le (1-3/q^3)k\le k-n .
+\]
+The two middle regions together lose at most $2kt\le14k/q^4$.
+
+\subsection{Filling the four ends}
+In the local coordinates of $T$, take $P$ full slices of height $d$. For $0\le j<P$, the rectangle
+\[
+               [0,B_j]\times[jd,(j+1)d],\qquad B_j=w+tjd\ge4q^2,
+\]
+lies in the slice. Lemma~\ref{rectangle} costs at most $27q^2$ and leaves a triangle of area $td^2/2\le 7q^2/2$ outside the rectangle. The final strip of height $h-Pd=2-r$ may be left empty. It costs at most $2(w+th)\le 8q^2+2+14h/q^4\le3h/q$, since $h\ge q^4$ and $q\ge 2\cdot10^6$. Thus the loss per end is at most
+\[
+             31Pq^2+3h/q\le34h/q.
+\]
+All moves between regions are translations or rotations by a multiple of $\pi/2$. The only orientations used are $0,-\theta,-\gamma$. In particular the sign of the auxiliary angle never changes.
+
+\subsection{The estimate}
+The construction gives
+\[
+  \withangles{W}{3}(k-r)\le 14k/q^4+136h/q\le 422k/q^4
+   \ \le\ 6752\max\{k^{3/7},k^{7/11}r^{4/11}\}.
+\]
+Here $h\le3k/q^3$ and the floor in $q$ costs at most a factor $2^4$. The comparison with $U=U(k,r)$ is uniform since
+\[
+ \frac{k^{3/7}}{\sqrt k}=k^{-1/14},\qquad
+ \frac{k^{7/11}r^{4/11}}{(k^2r)^{1/3}}=(r/k)^{1/33}.
+\]
+This proves~\eqref{uniform}.
+
+\section{Two inclinations below an integer}\label{low}
+A chosen orientation determines the direction of its long chords.
+At a fixed inclination both signs are available. The least tilted squares
+may now have two different chord directions, so the argument using parallel
+lines in~\cite[Section~4]{A} needs a replacement. We keep the horizontal and
+vertical phases at frequency one throughout.
+
+\begin{proposition}\label{pair}
+Let $L=k-r$, $0<r\le1/2$, with $k$ a sufficiently large integer.
+A packing in which every tile has inclination $a$ or $b$, where
+$0\le a\le b\le\pi/4$, has waste $E=L^2-N$ satisfying
+\[
+                   E\gtrsim U(k,r).
+\]
+\end{proposition}
+
+It suffices to show
+\begin{equation}\label{targets}
+             L\lesssim E^2,\qquad rL\lesssim E+E^3/L .
+\end{equation}
+Indeed $EL\lesssim E^3$ by the first bound, so $rL^2\lesssim E^3$ by the second.
+We have $E\ge1$ for large $k$ by the \lib{WastedSpace/BelowInteger}{uniform version} of the compression bound
+$E\gtrsim k^{3/8}$ from~\cite{S}. We may assume $E^3\le\varepsilon L^2$
+for a sufficiently small absolute $\varepsilon>0$, since otherwise both
+bounds are immediate.
+
+\subsection{Projection, energy and phase}
+Write $\alpha_Q=|\theta_Q|$, $A(t)=\sum_{\alpha_Q\le t}\alpha_Q^2$,
+$A=A(1)$, $e(x)=\exp(2\pi i x)$, and $\Delta=|e(L)-1|\ge4r$.
+By the projection estimate~\cite[Section~1]{C}, tiles of inclination at
+least $t>0$ project onto a set of length $O(E/t)$ on either axis, and
+$A\lesssim E^2$. In tile coordinates $u_Q,v_Q\in[0,1]$ along the rotated
+axes, the observed phases are
+\[
+               z_h=e(x-u_Q),\qquad z_v=e(y-v_Q).
+\]
+We recall three estimates. For small enough $t>0$, an absolute $K$ and either
+direction, the \lib{Transport/RealSectionDefect}{length on a transverse section}
+where the corresponding phase differs from one by at least $1/16$ is at most
+\begin{equation}\label{secost}
+                    C\big(E/t+A(Kt)\big).
+\end{equation}
+At the outgoing wall the \lib{WastedSpace/BoundaryCost}{integrated phase bound} gives
+\begin{equation}\label{wall}
+                   L\Delta\lesssim \Delta E/t+E+A(Kt).
+\end{equation}
+In both estimates the trajectories lost before the section cost $O(E/t)$
+in width. At the wall the prescribed discrepancy is $\Delta$, so the lost
+width is charged at rate $\Delta$. Integrating the drift along the surviving
+trajectories costs $O(E+A(Kt))$. Finally, when all tilts are bounded by a
+sufficiently small $b$, the all-low case of~\cite[Section~3]{C} gives
+$A\lesssim E+bE^2$ and $L\Delta\lesssim E+A$.
+
+\subsection{A middle-height test}\label{middle}
+Consider horizontal lines with height of fractional part in $[1/4,3/4]$.
+Suppose a set of such heights of measure $\gtrsim L$ meets only tiles of
+inclination at most $\sigma$, where $\sigma$ is sufficiently small.
+The \lib{WastedSpace/TwoOrientationBelow/Sections}{chord count} of~\cite[Section~4]{A}
+gives
+\begin{equation}\label{chord}
+               L\lesssim E+A(\sigma)+\sigma L\big(E/t+A(Kt)\big).
+\end{equation}
+Indeed, on each such line at most $k-1$ chords connect opposite lateral
+edges, since these chords have length $\sec\theta_Q\ge1$. Gaps, the excess
+of those lengths over one, and the other chords must supply at least $1/2$.
+The first two contributions integrate to $O(E+A(\sigma))$.
+In each tile the other chords occupy height intervals of total length
+$2\sin\alpha_Q$. If one of these chords meets a test height, $v_Q$ there
+is within $O(\sigma)$ of zero or one. Since $y-v_Q$ varies by $O(\sigma)$
+throughout that tile, the entire tile has $|z_v-1|\ge1/16$.
+Integrating~\eqref{secost} counts at most $O(L(E/t+A(Kt)))$ such tiles.
+
+If $b\le C_0 E/L$ for a fixed large $C_0$, the all-low estimates already
+give $rL\lesssim E+E^3/L$. When $E^2\le L$ we also have $A\lesssim E$.
+Use~\eqref{chord} with $\sigma=b$ and fixed small $t$ to get $L\lesssim E^2$.
+This settles the case of bounded $bL/E$, including $b=0$.
+
+\section{An energy estimate with both signs allowed}\label{separated}
+Assume $b>C_0 E/L$. Call the tiles of inclination $a$ low and the others high.
+Since $A\lesssim E^2$, at most $O(E^2/b^2)$ tiles are high.
+For large enough $C_0$ at least $7L^2/8$ tiles are low, $aL\lesssim E$,
+and $a\le b/2$. We will show
+\begin{equation}\label{refined}
+                  a^2 L^2\lesssim E+E^3/L.
+\end{equation}
+
+\subsection{Using the gap twice}
+For $a\le v$ with $v$ sufficiently small and $a>0$ we have
+\begin{equation}\label{rough}
+             A(a)\lesssim E/b+vE^2+a^2 L E/v .
+\end{equation}
+There are two independent choices in this bound. The separation lets us
+smooth the indicator of low tiles at angular scale $b/2$. On the low tiles
+the energy density is exactly $a^2$, so it costs only $a^2$ times the area
+where the phase prediction fails.
+
+Here are the details using the transport and diagonal estimates of
+\cite[Sections~3--5]{B}. Write $\chi_s$ for a smooth angular cutoff equal
+to one up to $s$ and zero from $2s$ onwards. Take both the velocity and rate
+thresholds equal to $v$. The two predicted phases $Z_h,Z_v$ then satisfy
+\[
+ \sup_x\int_0^L|z_h-Z_h|\,\dd y+
+ \sup_y\int_0^L|z_v-Z_v|\,\dd x\lesssim E/v .
+\]
+The suprema are essential. In the transport error bound the intermediate
+interval $(2v,2v]$ is empty. Hence on the low tiles the integral of
+$a^2(|z_h-Z_h|+|z_v-Z_v|)$ is $O(a^2LE/v)$.
+
+Let $\psi$ be the smoothing of $\overline{Z_hZ_v}$ at spatial scale $1/v$.
+For the derivative estimates of~\cite[Section~5]{B} take the angular cutoff
+$a$ and write $\omega=\alpha\,\mathbf 1_{\{\alpha\le2a\}}$ on tiles, zero
+elsewhere. They give
+\[
+ \|\psi_{xy}\|_1+\int\omega(|\nabla\psi|+|D^2\psi|)
+   +\int\omega^2|\psi-\overline{Z_h Z_v}|\lesssim vE^2 .
+\]
+On a low tile with centre $(x_Q,y_Q)$ we have
+$z_hz_v=e(x_Q+y_Q)+O(a)$. This replacement costs $O(aA)\lesssim vE^2$.
+The diagonal tile integral has coefficient
+\[
+ -\frac{\sin(\pi(\cos a+\sin a))}{\pi(\cos a+\sin a)}
+  \frac{\sin(\pi(\cos a-\sin a))}{\pi(\cos a-\sin a)}
+  \asymp a^2 ,
+\]
+unchanged by reversing the tilt. Summing the diagonal test on low tiles
+therefore gives, with $D=[0,L]^2$,
+\[
+ A(a)\lesssim
+ \left|\sum_{Q\ {\rm low}}\int_Q\psi\,e(x+y)\right|
+ + vE^2+a^2LE/v .
+\]
+The cutoffs $\chi_a$ and $\chi_{b/2}$ agree on every tile. Thus in the last
+integral we can use the smooth mask $C_{b/2}$ of~\cite{B}, at cost $O(E/b)$
+including the gaps. Its first and second derivatives have $L^1$ norms
+$O(E/b)$. Since $\|\nabla\psi\|_\infty\lesssim v$, integration in both
+coordinates gives
+\[
+ \left|\int_D C_{b/2}\psi\,e(x+y)\right|
+ \lesssim 1+\|(C_{b/2}\psi)_{xy}\|_1\lesssim E/b+vE^2 .
+\]
+This proves~\eqref{rough}.
+
+Take $v=M E/L$ for a sufficiently large fixed $M$, then choose $C_0$
+large enough that $a\le v$ and $v$ is sufficiently small.
+Since $A(a)\ge7a^2L^2/8$, the last term of~\eqref{rough} is absorbed.
+We obtain
+\begin{equation}\label{first}
+                    a^2 L^2\lesssim E/b+E^3/L .
+\end{equation}
+This holds trivially for $a=0$. It proves~\eqref{refined} if $b\ge1/2048$.
+
+\subsection{A coherent moment at frequency one}
+Suppose $b<1/2048$. We can make the right side of~\eqref{first} arbitrarily
+small compared with $L$ by increasing $C_0$ and decreasing $\varepsilon$.
+Take $t=c_1 b$ with $c_1>0$ fixed and small enough that $Kt<b$.
+Then $A(Kt)\le a^2L^2$. By~\eqref{secost}, at most $L/16$ of each section
+is defective, for either direction.
+
+On a low tile the two phases differ from their central values
+$e(x_Q-1/2)$ and $e(y_Q-1/2)$ by at most $2\pi a<1/16$.
+A central value at distance at least $1/8$ from one makes the whole tile
+defective in that direction. Thus at least $(7/8-2/16)L^2=3L^2/4$ low tiles
+have both central values within $1/8$ of one. On each of them
+$\Re e(x_Q+y_Q)\ge3/4$. Even counting all remaining tiles adversely gives
+\[
+        \frac{a^2L^2}{4}\le
+        \left|\sum_{Q\ {\rm low}} a^2 e(x_Q+y_Q)\right|
+        \le 130 b\,a^2 L^2+C E .
+\]
+The last inequality is the \lib{WastedSpace/TwoOrientationBelow/WeightedMoment}{weighted
+moment bound} with mask $\chi_{b/2}$. Absorbing $130b\,a^2L^2$ gives
+$a^2 L^2\lesssim E$ and proves~\eqref{refined} also in this case.
+
+One can see the cancellation directly as in~\cite[Section~4]{A}.
+Let $T$ be the union of the high tiles. Smooth its indicator at unit scale
+and then at scale $1/b$ to get $V$. The projection and mask estimates give
+\[
+ \|V-\mathbf 1_T\|_1\lesssim E/b^2,\qquad
+ \|\nabla V\|_1\lesssim E/b,\qquad \|D^2 V\|_1\lesssim E .
+\]
+Integrating twice gives $|\int_D V e(x+y)|\lesssim E$.
+For $H=\mathbf 1_T-V$ on a tile $Q$, each of the two one-dimensional
+exponential factors has mean $O(b)$ in tile coordinates.
+Subtracting each mean and integrating the bounded primitives by parts gives
+\[
+ \left|\int_Q H e(x+y)\right|\lesssim
+ b^2\int_Q |H|+b\int_Q|\nabla V|+\int_Q|D^2 V| .
+\]
+Hence $|\int_T e(x+y)|\lesssim E$ after summing and including the gaps.
+The square contributes $O(1)$, so the integral over the low tiles is $O(E)$.
+Its exact coefficient has magnitude comparable to $a^2$ and is the same
+for both signs. This also gives the required moment estimate.
+
+\subsection{Completing the two bounds}
+Use $t=c_1 b$ in~\eqref{wall}. The term $O(\Delta E/b)$ can be absorbed
+into the left side by the choice of $C_0$. Consequently
+$rL\lesssim E+a^2 L^2\lesssim E+E^3/L$.
+
+For the height bound we may assume $E^2\le L$. Then $a^2L^2\lesssim E$.
+Removing heights meeting high tiles costs $O(E/b)$ by projection and leaves
+a positive fraction of the middle heights. In~\eqref{chord} take
+$\sigma=a$ and $t=c_2/\sqrt E$ for a small fixed $c_2>0$.
+If $Kt<b$ then $A(Kt)\lesssim E$. Otherwise the all-low estimate gives
+$A(Kt)\lesssim E+bE^2\lesssim E^{3/2}$. In either case
+\[
+            L\lesssim E+aL\,E^{3/2}\lesssim E^2 .
+\]
+This proves~\eqref{targets} and Proposition~\ref{pair}. \hfill$\square$
+
+\newpage
+\section{Counting the exceptions at an optimum}\label{end}
+\begin{proof}[Proof of Theorem~\ref{incls}]
+Write $L=s(n)$, $r=k-L$ and $E=L^2-n$. Minimality gives $x^2-n<\withangles{W}{3}(x)$
+for every $0<x<L$. Letting $x\uparrow L$ in the continuous upper bounds
+of~\eqref{uniform} and~\cite{C} yields
+\[
+                  E=o(U(k,r)),\qquad E\lesssim L^{3/5}.
+\]
+
+\emph{Below the upper integer, $0<r\le1/2$.}
+Delete the $R$ tiles outside the prescribed inclinations. The remaining packing
+has waste $E+R$, so Proposition~\ref{pair} gives $E+R\gtrsim U(k,r)$.
+Since the original waste is of smaller order, $R\gtrsim U(k,r)$.
+
+\emph{Above the lower integer, $1/2<r<1$.}
+Since $n>(k-1)^2$, the uniform counts of~\cite[Section~19]{B} give two
+populations of sizes $\gtrsim L^{9/5}$ and $\gtrsim L^{6/5}$ at inclinations
+comparable to $L^{-2/5}$ and $L^{-1/5}$ respectively. Choose a fixed $d>0$
+smaller than the lower constant of the first interval.
+The tail estimate~\cite[Section~20]{B} leaves $L^2-O(L^{9/5})$ tiles at
+inclinations at most $dL^{-2/5}$. The three intervals are disjoint for large
+$L$. Two inclinations therefore miss $\gtrsim L^{6/5}$ tiles, which suffices
+since $U(k,r)\le k$.
+\end{proof}
+
+\section*{Formalization}
+The \lib{WastedSpace/NonintegerOptima}{Lean development} proves the
+\lean{Construction}{construction at scale $q$}, the \lean{Upper}{uniform bound},
+the \lean{Comparison}{simultaneous improvement}, \lean{Sides}{attainment with a
+fixed orientation budget}, \lean{Optimal}{Theorem~\ref{main}} and the
+\lean{Savings}{side savings}. The large lower cutoff on $q$ lets the same
+small-slope estimates cover the main and auxiliary stacks.
+
+For~\eqref{rough}, the \lean{Energy}{formal proof} uses the
+\lib{Fourier/DiagonalEstimate}{diagonal test} with $\Lambda=a$, $\eta=b/2$
+and $\tau=v$. In the \lib{Transport/RealPrediction}{flow estimate} the density
+on any transverse section is bounded by $4a^2$ on an interval of length $L$.
+The lost width $O(E/v)$ therefore costs $O(a^2LE/v)$ in energy.
+The \lean{Centers}{central phases} sharpen this estimate, giving the
+\lean{Height}{two-inclination bound}. Finally the
+\lean{Above}{three populations above a grid} and the
+\lean{Exceptions}{deletion argument} prove Theorem~\ref{incls}.
+
+\begin{thebibliography}{A}
+\bibitem[A]{A} H. Karaku\c{s}, \source{two-orientation-square-packing-near-integers}{Two-orientation square packing near integers}.
+\bibitem[B]{B} H. Karaku\c{s}, \source{tilt-scales-and-one-extra-square}{Tilt scales and one extra square}.
+\bibitem[C]{C} H. Karaku\c{s}, \source{three-orientations-suffice-for-optimal-order-square-packing}{Three orientations suffice for optimal-order square packing}.
+\bibitem[D]{D} H. Karaku\c{s}, \source{how-many-orientations-does-strict-compression-need}{How many orientations does strict compression need?}
+\bibitem[S]{S} H. Karaku\c{s}, \source{the-cost-of-shrinking-a-perfectly-tiled-square}{The cost of shrinking a perfectly tiled square}.
+\end{thebibliography}
+\end{document}

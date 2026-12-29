@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-28'
+last_reviewed: '2026-12-29'
 results:
   - id: T-001
     kind: lower-bound
@@ -74494,6 +74494,1550 @@ results:
     - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
     notes: Adopted and regularized as house at n = 304 in Wave 6 PR 4 (think-764l, think-752p).
     next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-612
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Karakuş reports `W(k + r) = 2 min{kr, A(1 − r)^{2/5} k^{3/5}} + o(k^{3/5})`, in Lean
+    claim: |
+      Hakan Karakuş (28 December 2026, Hakkush-07/square-packing, Apache-2.0 Lean, CC BY 4.0 papers, issue 1491; ChatGPT for the mathematical arguments and Codex for the Lean formalization disclosed) reports a Lean 4.36.0 proof that, as k -> infinity, uniformly for 0 <= r <= 1 and even when r depends on k, W(k + r) = 2 min{kr, A(1 - r)^{2/5} k^{3/5}} + o(k^{3/5}) with A = 10/3^{3/5} = 5.1728185797..., where W(L) = L^2 - P(L) and P(L) is the largest number of unit squares in a square of side L (SquarePacking.WastedSpace.uniform_row_waste in SquarePacking/WastedSpace/Row.lean, which also states it for at most four orientations).
+
+      Consequences the issue states: for fixed 0 < r < 1, W(k + r)/k^{3/5} -> 2A(1 - r)^{2/5}, at r = 1/2 the limit (10/3)(6 sqrt 2)^{2/5} = 7.8405268168... (Q-006); W(k + c k^{-2/5})/k^{3/5} -> 2 min{c, A}, so P(k + r) = k^2 for 0 <= r <= c k^{-2/5} with c < A and s(k^2 + 1) - k ~ A k^{-2/5}; W(k + 1 - delta) ~ 2A delta^{2/5} k^{3/5} when delta -> 0 and delta k^{3/7} -> infinity; the subsequential limits of W(L)/L^{3/5} are exactly [0, 2A]; four orientations attain the sharp coefficient at each fixed 0 < r < 1 and three do not; and s(n) = sqrt n + A rho(n)^{2/5} n^{-1/5} + o(n^{-1/5}) with rho(n) = ceil(sqrt n) - sqrt n, so for large k the step from k^2 to k^2 + 1 is the largest increase of s(n) below (k + 1)^2.
+
+      Nothing here has built a module or read the proof; T-612 stands at V0/C0.
+    scope:
+      asymptotic: true
+      quantity: W
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 5
+      rationale: >-
+        S5, movement on a central open question: if correct, it gives the exact leading
+        term of W between consecutive integers, uniformly, answering Q-006 and sharpening
+        the Theta(k^{3/5}) order the record holds (Bui's T-499 above, Karakuş's #1117
+        below) to a constant, with the sharp above-integer coefficient as a corollary.
+      scored: '2026-12-29'
+      by: lane-aq-1229 registration for #1491 (V0/C0 under owner decision A3), for the stage 4 review (think-5u5y) to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş sharp waste Lean 2026-12-28]'
+      published: '2026-12-28'
+    composition: >-
+      One cited entry, the source's report (E-karakus-1491-sharp-waste-report,
+      reported_method: proof-assistant-checked), which claims both halves of the leading
+      term. By epistemics.md's predicates V3 needs a retained build with a passing replay,
+      and none is retained, so V0; no review has read the proof, so C0.
+    evidence:
+    - E-karakus-1491-sharp-waste-report
+    artifacts:
+    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/Row.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/sharp-waste-at-a-fixed-fractional-part.tex
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/a-four-orientation-upper-bound-for-square-packing.tex
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 mathematical review of the statements and the proof, in particular the
+        lower-bound step that mixing the grid with tilted bands cannot improve the leading
+        term (think-5u5y).
+      rung: C1
+      link: think-5u5y
+    - what: >-
+        Build and kernel replay of the Lean library at 67b915fc4a47 with the axiom and
+        signature checks (think-hxer); held above the intake lane's cap.
+      rung: C3
+      link: think-hxer
+      estimated_cost:
+        cpu_hours: 5
+        cpu_hours_high: 6
+        basis: >-
+          Scaled from the #1117 review's build of 94 modules of this library (about 15
+          CPU-minutes with the Mathlib cache) to the 2,218 Lean files at this pin, with
+          replay.sh about as much again; an estimate, the producer's CI timing being
+          unread.
+        priced: '2026-12-29'
+    notes: >-
+      Registered on 29 December 2026 for jlevy/squares#1491 (Hakan Karakuş, packet
+      karakus-1491-1494-2026-12-28) at V0/C0 with S5 drafted, under owner
+      decision A3 (think-752p) and the asymptotic scope of epistemics.md, by lane-aq-1229
+      (think-63jp, think-sy2r). Tracked on the asymptotics page as pending intake A-047.
+      No case record changes. It would strictly dominate Bui's T-499 and McClenagan's
+      O(x^{3/5}) and Karakuş's #1117 order bound, which this entry does not supersede
+      while it stands at V0.
+    next_rung: >-
+      A stage 4 review reading the proof and the Lean statements would lift T-612 to C1; a
+      retained build and kernel replay with the axiom audit (about 5 CPU-hours, estimated)
+      would advance it toward V3/C3; a human oversight record would reach V4/C4.
+  - id: T-613
+    kind: case-exclusion
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Karakuş reports that large noninteger optima need three orientations, in Lean
+    claim: |
+      Hakan Karakuş (28 December 2026, Hakkush-07/square-packing, Apache-2.0 Lean, CC BY 4.0 papers, issue 1492; ChatGPT for the mathematical arguments and Codex for the Lean formalization disclosed) reports Lean 4.36.0 proofs that for all sufficiently large n the least side with at most two orientations equals the least side exactly when that side is an integer, and that every sufficiently large noninteger optimum uses at least three distinct inclinations (absolute tilts from the nearest grid direction), which excludes upright squares with both signs of one tilt (SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean line 49, Exceptions.lean line 110, Comparison.lean line 104): an asymptotic form of Evan Daniel's single-tilt conjecture for noninteger optima, whose proposed cutoff 209 stays open.
+
+      With it the issue reports sharp orders by the number j of orientations as k -> infinity: W^{(j)}(k + r) of order k^{2/3}, k^{3/5}, k^{3/5} and the side increase for one extra square of order k^{-1/3}, k^{-2/5}, k^{-2/5} for j = 2, 3, at least 4, the deletions for strict compression of a k x k grid of order k^{1/2}, k^{2/5}, k^{3/8}, and W^{(1)}(k + r) = Theta_r(k); counts k^2 - m with 18000 k^{3/8} <= m <= c k^{2/5} whose optima need four inclinations; any fixed finite list of orientations beaten at large noninteger sides by upright tiles and one free tilt; and explicit bounds W^{(2)}(L) <= 5 L^{2/3} for every L >= 0 and W(L) <= W^{(3)}(L) <= 1800 L^{3/5} for L >= 2000^5, so W(L) <= 1800 L^{3/5} for every L > 0 (Q-005).
+
+      Nothing here has built a module or read the proof; T-613 stands at V0/C0.
+    scope:
+      asymptotic: true
+      quantity: general
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: >-
+        S4, a structural theorem on optimal packings at large counts: if correct, it
+        settles asymptotically how many orientations noninteger optima need beyond two,
+        gives the sharp exponent for every fixed number of orientations (Q-021), and an
+        explicit constant for the 3/5 upper bound valid at every side (Q-005).
+      scored: '2026-12-29'
+      by: lane-aq-1229 registration for #1492 (V0/C0 under owner decision A3), for the stage 4 review (think-9mpy) to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş orientations Lean 2026-12-28]'
+      published: '2026-12-28'
+    composition: >-
+      One cited entry, the source's report (E-karakus-1492-orientations-report,
+      reported_method: proof-assistant-checked). V0 because no build is retained here; C0
+      because no review has read it.
+    evidence:
+    - E-karakus-1492-orientations-report
+    artifacts:
+    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/NonintegerOptima/Exceptions.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/NonintegerOptima/Comparison.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/three-orientations-are-necessary-at-large-noninteger-optima.tex
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/docs/orientations.md
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 mathematical review of the statements and proofs (think-9mpy), which also
+        decides A-045 and A-046 (think-c2ve), held at earlier pins of the same modules.
+      rung: C1
+      link: think-9mpy
+    - what: >-
+        Build and kernel replay of the Lean library at 67b915fc4a47 with the axiom and
+        signature checks (think-hxer); held above the intake lane's cap.
+      rung: C3
+      link: think-hxer
+      estimated_cost:
+        cpu_hours: 5
+        cpu_hours_high: 6
+        basis: >-
+          The same library build as T-612's, priced once: scaled from the #1117 review's
+          94-module build to the 2,218 Lean files at this pin, with replay.sh.
+        priced: '2026-12-29'
+    notes: >-
+      Registered on 29 December 2026 for jlevy/squares#1492 (Hakan Karakuş, packet
+      karakus-1491-1494-2026-12-28) at V0/C0 with S4 drafted, under owner decision A3, by lane-aq-1229
+      (think-xmo2, think-sy2r). Tracked on the asymptotics page as pending intake A-048
+      beside A-045 and A-046, which it supersedes in part at a later pin. No case record
+      changes: the theorem is about sufficiently large n and states no threshold.
+    next_rung: >-
+      A stage 4 review would lift T-613 to C1; a retained build and kernel replay would
+      advance it toward V3/C3; a human oversight record would reach V4/C4.
+  - id: T-614
+    kind: optimality
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Karakuş reports `s(k² + 1) − k = Θ(k^{−2/5})` with both bounds unconditional, in Lean
+    claim: |
+      Hakan Karakuş (28 December 2026, Hakkush-07/square-packing, Apache-2.0 Lean, CC BY 4.0 papers, issue 1493, his follow-up to #1245 for the separate review that finding F5 of the 14 December review asks; ChatGPT for the mathematical arguments and Codex for the Lean formalization and the issue disclosed) reports Lean 4.36.0 proofs, both bounds unconditional, that delta_k = s(k^2 + 1) - k = Theta(k^{-2/5}) (Q-015); that for an absolute c > 0, every k >= 1 and 0 <= t < c k^{-2/5}, P(k + t) = k^2 and W(k + t) = 2kt + t^2; that a packing of n > k^2 squares at side k + epsilon leaves area at least c_0 epsilon^{-3/2}; and that uniformly for 1 <= m <= k, s(k^2 + m) - k = Theta(k^{-2/5} + m/k) (GridThreshold.lean lines 39-66, GridThreshold/SideBounds.lean, OrientationThreshold.lean, the upper bound by #1492's three-orientation construction).
+
+      For fixed 0 < eta < 2 and 1 <= m <= (2 - eta) k it reports s(k^2 + m) = sqrt(k^2 + m) + Theta_eta(k^{-2/5}) (Finite/UniformGap.lean lines 156-164), extending A-046's additive gap; and with A = 10/3^{3/5} as in #1491, for every m = o(k), s(k^2 + m) = sqrt(k^2 + m) + (A + o(1)) k^{-2/5}, so k^{2/5}(s(k^2 + m) - k) -> A + b/2 when m/k^{3/5} -> b, equal to A for m = 1 and for m = floor(sqrt k) (Transition.lean lines 108-144).
+
+      Nothing here has built a module or read the proof; T-614 stands at V0/C0.
+    scope:
+      asymptotic: true
+      quantity: delta_n
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: >-
+        S4: if correct, it settles the exponent of the above-integer excess (Q-015) with
+        both bounds unconditional, the grid's exact plateau, and the uniform gap above the
+        area bound; the sharp coefficient rests on #1491's T-612.
+      scored: '2026-12-29'
+      by: lane-aq-1229 registration for #1493 (V0/C0 under owner decision A3), for the stage 4 review (think-hd1g) to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş first extra square Lean 2026-12-28]'
+      published: '2026-12-28'
+    composition: >-
+      One cited entry, the source's report (E-karakus-1493-above-integer-report,
+      reported_method: proof-assistant-checked), which claims both bounds. V0 because no
+      build is retained here; C0 because no review has read it; the F5 review of the
+      14 December review is this entry's stage 4 review.
+    evidence:
+    - E-karakus-1493-above-integer-report
+    artifacts:
+    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/GridThreshold.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/OrientationThreshold.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/Finite/UniformGap.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/WastedSpace/Transition.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/docs/adding-squares.md
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 mathematical review (think-hd1g): the statements, whether the upper bound
+        is now unconditional (finding F5 of the 14 December review), and the modified
+        periodic weight with its phase and Fourier estimates.
+      rung: C1
+      link: think-hd1g
+    - what: >-
+        Build and kernel replay of the Lean library at 67b915fc4a47 (think-hxer); the
+        issue's own targets OrientationThreshold, Finite.UniformGap and Transition may fit
+        under one CPU-hour, unmeasured.
+      rung: C3
+      link: think-hxer
+      estimated_cost:
+        cpu_hours: 5
+        cpu_hours_high: 6
+        basis: >-
+          The same library build as T-612's, priced once: scaled from the #1117 review's
+          94-module build to the 2,218 Lean files at this pin, with replay.sh.
+        priced: '2026-12-29'
+    notes: >-
+      Registered on 29 December 2026 for jlevy/squares#1493 (Hakan Karakuş, packet
+      karakus-1491-1494-2026-12-28) at V0/C0 with S4 drafted, under owner decision A3, by lane-aq-1229
+      (think-6jqc, think-sy2r). It is the claim the asymptotics page tracks as pending
+      intake A-032 (think-unl7, from a 14 December commit where the upper bound assumed the
+      O(x^{3/5}) waste estimate), now stated with both bounds unconditional at a later pin. No case
+      record changes.
+    next_rung: >-
+      A stage 4 review would lift T-614 to C1 and answer F5; a retained build and kernel
+      replay would advance it toward V3/C3; a human oversight record would reach V4/C4.
+  - id: T-615
+    kind: lower-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`
+    claim: |
+      Hakan Karakuş (29 December 2026, Hakkush-07/square-packing, CC BY 4.0 paper, Apache-2.0 code and Lean, issue 1494; ChatGPT for the mathematical arguments and Codex for the Lean formalization, computations and the issue disclosed) reports that for every n >= 36, with k = floor(sqrt n) and m = n - k^2, s(n) >= B(n) = min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)}; equivalently W(k + r) >= min{5, 8r} for every integer k >= 6 and 0 <= r < 1. B(n) is at least Hosono's T-180 at every nonsquare n >= 49, with equality exactly when (k + 1)^2 - n is 1, 2 or 3, and it gives s(n) = k + 1 for the last five counts below (k + 1)^2.
+
+      The proof (papers/a-simple-lower-bound-for-square-packing.tex, three pages) combines the grid theorem for 6 <= k <= 9, de Winter's T-454 and earlier bounds s(n)^2 > n + 49/8 for 10 <= k <= 20, s(K^2 - 6) = K, the unregistered five-unit bound (waste above 5 for k >= 610) and a perimeter estimate from the unregistered growing area correction, which leave 423 pairs 21 <= k < 120, 2 <= m < k/3, (k - 8)(2k - 8) < 464m; de Winter's 21.1936 periodic cover of #1461 (T-550, V0/C0), extended by whole periods and by tapered interpolation, excludes all 423. SquarePacking/Finite/Simple.lean line 100 states the bound in Lean conditional on these explicit inputs.
+
+      Here, B(n) was evaluated exactly at every nonsquare 36 <= n <= 1024 against the record's lower bounds (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): it is at least the T-180 floor at all 950 nonsquares from 49 to 1024 (875 strict, 75 ties at gaps 1, 2 and 3, as stated), and it exceeds every lower bound the record holds at 40 counts from 442 to 1016, all beyond the case corpus, from s(442) >= 21.0293863659 (4 + sqrt 290) to s(1016) >= 31.9530906173 (sqrt 1021), rounded down. The scope is the 962 nonsquare counts from 37 to 1023, the record's horizon: at a perfect square B(k^2) = k is the area bound. Nothing here has read the proof or run the source's programs; T-615 stands at V0/C0.
+    scope:
+      n_values:
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 59
+      - 60
+      - 61
+      - 62
+      - 63
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 76
+      - 77
+      - 78
+      - 79
+      - 80
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 93
+      - 94
+      - 95
+      - 96
+      - 97
+      - 98
+      - 99
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 116
+      - 117
+      - 118
+      - 119
+      - 120
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      - 128
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 139
+      - 140
+      - 141
+      - 142
+      - 143
+      - 145
+      - 146
+      - 147
+      - 148
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 160
+      - 161
+      - 162
+      - 163
+      - 164
+      - 165
+      - 166
+      - 167
+      - 168
+      - 170
+      - 171
+      - 172
+      - 173
+      - 174
+      - 175
+      - 176
+      - 177
+      - 178
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 187
+      - 188
+      - 189
+      - 190
+      - 191
+      - 192
+      - 193
+      - 194
+      - 195
+      - 197
+      - 198
+      - 199
+      - 200
+      - 201
+      - 202
+      - 203
+      - 204
+      - 205
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 216
+      - 217
+      - 218
+      - 219
+      - 220
+      - 221
+      - 222
+      - 223
+      - 224
+      - 226
+      - 227
+      - 228
+      - 229
+      - 230
+      - 231
+      - 232
+      - 233
+      - 234
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 241
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 247
+      - 248
+      - 249
+      - 250
+      - 251
+      - 252
+      - 253
+      - 254
+      - 255
+      - 257
+      - 258
+      - 259
+      - 260
+      - 261
+      - 262
+      - 263
+      - 264
+      - 265
+      - 266
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 273
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 280
+      - 281
+      - 282
+      - 283
+      - 284
+      - 285
+      - 286
+      - 287
+      - 288
+      - 290
+      - 291
+      - 292
+      - 293
+      - 294
+      - 295
+      - 296
+      - 297
+      - 298
+      - 299
+      - 300
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+      - 314
+      - 315
+      - 316
+      - 317
+      - 318
+      - 319
+      - 320
+      - 321
+      - 322
+      - 323
+      - 325
+      - 326
+      - 327
+      - 328
+      - 329
+      - 330
+      - 331
+      - 332
+      - 333
+      - 334
+      - 335
+      - 336
+      - 337
+      - 338
+      - 339
+      - 340
+      - 341
+      - 342
+      - 343
+      - 344
+      - 345
+      - 346
+      - 347
+      - 348
+      - 349
+      - 350
+      - 351
+      - 352
+      - 353
+      - 354
+      - 355
+      - 356
+      - 357
+      - 358
+      - 359
+      - 360
+      - 362
+      - 363
+      - 364
+      - 365
+      - 366
+      - 367
+      - 368
+      - 369
+      - 370
+      - 371
+      - 372
+      - 373
+      - 374
+      - 375
+      - 376
+      - 377
+      - 378
+      - 379
+      - 380
+      - 381
+      - 382
+      - 383
+      - 384
+      - 385
+      - 386
+      - 387
+      - 388
+      - 389
+      - 390
+      - 391
+      - 392
+      - 393
+      - 394
+      - 395
+      - 396
+      - 397
+      - 398
+      - 399
+      - 401
+      - 402
+      - 403
+      - 404
+      - 405
+      - 406
+      - 407
+      - 408
+      - 409
+      - 410
+      - 411
+      - 412
+      - 413
+      - 414
+      - 415
+      - 416
+      - 417
+      - 418
+      - 419
+      - 420
+      - 421
+      - 422
+      - 423
+      - 424
+      - 425
+      - 426
+      - 427
+      - 428
+      - 429
+      - 430
+      - 431
+      - 432
+      - 433
+      - 434
+      - 435
+      - 436
+      - 437
+      - 438
+      - 439
+      - 440
+      - 442
+      - 443
+      - 444
+      - 445
+      - 446
+      - 447
+      - 448
+      - 449
+      - 450
+      - 451
+      - 452
+      - 453
+      - 454
+      - 455
+      - 456
+      - 457
+      - 458
+      - 459
+      - 460
+      - 461
+      - 462
+      - 463
+      - 464
+      - 465
+      - 466
+      - 467
+      - 468
+      - 469
+      - 470
+      - 471
+      - 472
+      - 473
+      - 474
+      - 475
+      - 476
+      - 477
+      - 478
+      - 479
+      - 480
+      - 481
+      - 482
+      - 483
+      - 485
+      - 486
+      - 487
+      - 488
+      - 489
+      - 490
+      - 491
+      - 492
+      - 493
+      - 494
+      - 495
+      - 496
+      - 497
+      - 498
+      - 499
+      - 500
+      - 501
+      - 502
+      - 503
+      - 504
+      - 505
+      - 506
+      - 507
+      - 508
+      - 509
+      - 510
+      - 511
+      - 512
+      - 513
+      - 514
+      - 515
+      - 516
+      - 517
+      - 518
+      - 519
+      - 520
+      - 521
+      - 522
+      - 523
+      - 524
+      - 525
+      - 526
+      - 527
+      - 528
+      - 530
+      - 531
+      - 532
+      - 533
+      - 534
+      - 535
+      - 536
+      - 537
+      - 538
+      - 539
+      - 540
+      - 541
+      - 542
+      - 543
+      - 544
+      - 545
+      - 546
+      - 547
+      - 548
+      - 549
+      - 550
+      - 551
+      - 552
+      - 553
+      - 554
+      - 555
+      - 556
+      - 557
+      - 558
+      - 559
+      - 560
+      - 561
+      - 562
+      - 563
+      - 564
+      - 565
+      - 566
+      - 567
+      - 568
+      - 569
+      - 570
+      - 571
+      - 572
+      - 573
+      - 574
+      - 575
+      - 577
+      - 578
+      - 579
+      - 580
+      - 581
+      - 582
+      - 583
+      - 584
+      - 585
+      - 586
+      - 587
+      - 588
+      - 589
+      - 590
+      - 591
+      - 592
+      - 593
+      - 594
+      - 595
+      - 596
+      - 597
+      - 598
+      - 599
+      - 600
+      - 601
+      - 602
+      - 603
+      - 604
+      - 605
+      - 606
+      - 607
+      - 608
+      - 609
+      - 610
+      - 611
+      - 612
+      - 613
+      - 614
+      - 615
+      - 616
+      - 617
+      - 618
+      - 619
+      - 620
+      - 621
+      - 622
+      - 623
+      - 624
+      - 626
+      - 627
+      - 628
+      - 629
+      - 630
+      - 631
+      - 632
+      - 633
+      - 634
+      - 635
+      - 636
+      - 637
+      - 638
+      - 639
+      - 640
+      - 641
+      - 642
+      - 643
+      - 644
+      - 645
+      - 646
+      - 647
+      - 648
+      - 649
+      - 650
+      - 651
+      - 652
+      - 653
+      - 654
+      - 655
+      - 656
+      - 657
+      - 658
+      - 659
+      - 660
+      - 661
+      - 662
+      - 663
+      - 664
+      - 665
+      - 666
+      - 667
+      - 668
+      - 669
+      - 670
+      - 671
+      - 672
+      - 673
+      - 674
+      - 675
+      - 677
+      - 678
+      - 679
+      - 680
+      - 681
+      - 682
+      - 683
+      - 684
+      - 685
+      - 686
+      - 687
+      - 688
+      - 689
+      - 690
+      - 691
+      - 692
+      - 693
+      - 694
+      - 695
+      - 696
+      - 697
+      - 698
+      - 699
+      - 700
+      - 701
+      - 702
+      - 703
+      - 704
+      - 705
+      - 706
+      - 707
+      - 708
+      - 709
+      - 710
+      - 711
+      - 712
+      - 713
+      - 714
+      - 715
+      - 716
+      - 717
+      - 718
+      - 719
+      - 720
+      - 721
+      - 722
+      - 723
+      - 724
+      - 725
+      - 726
+      - 727
+      - 728
+      - 730
+      - 731
+      - 732
+      - 733
+      - 734
+      - 735
+      - 736
+      - 737
+      - 738
+      - 739
+      - 740
+      - 741
+      - 742
+      - 743
+      - 744
+      - 745
+      - 746
+      - 747
+      - 748
+      - 749
+      - 750
+      - 751
+      - 752
+      - 753
+      - 754
+      - 755
+      - 756
+      - 757
+      - 758
+      - 759
+      - 760
+      - 761
+      - 762
+      - 763
+      - 764
+      - 765
+      - 766
+      - 767
+      - 768
+      - 769
+      - 770
+      - 771
+      - 772
+      - 773
+      - 774
+      - 775
+      - 776
+      - 777
+      - 778
+      - 779
+      - 780
+      - 781
+      - 782
+      - 783
+      - 785
+      - 786
+      - 787
+      - 788
+      - 789
+      - 790
+      - 791
+      - 792
+      - 793
+      - 794
+      - 795
+      - 796
+      - 797
+      - 798
+      - 799
+      - 800
+      - 801
+      - 802
+      - 803
+      - 804
+      - 805
+      - 806
+      - 807
+      - 808
+      - 809
+      - 810
+      - 811
+      - 812
+      - 813
+      - 814
+      - 815
+      - 816
+      - 817
+      - 818
+      - 819
+      - 820
+      - 821
+      - 822
+      - 823
+      - 824
+      - 825
+      - 826
+      - 827
+      - 828
+      - 829
+      - 830
+      - 831
+      - 832
+      - 833
+      - 834
+      - 835
+      - 836
+      - 837
+      - 838
+      - 839
+      - 840
+      - 842
+      - 843
+      - 844
+      - 845
+      - 846
+      - 847
+      - 848
+      - 849
+      - 850
+      - 851
+      - 852
+      - 853
+      - 854
+      - 855
+      - 856
+      - 857
+      - 858
+      - 859
+      - 860
+      - 861
+      - 862
+      - 863
+      - 864
+      - 865
+      - 866
+      - 867
+      - 868
+      - 869
+      - 870
+      - 871
+      - 872
+      - 873
+      - 874
+      - 875
+      - 876
+      - 877
+      - 878
+      - 879
+      - 880
+      - 881
+      - 882
+      - 883
+      - 884
+      - 885
+      - 886
+      - 887
+      - 888
+      - 889
+      - 890
+      - 891
+      - 892
+      - 893
+      - 894
+      - 895
+      - 896
+      - 897
+      - 898
+      - 899
+      - 901
+      - 902
+      - 903
+      - 904
+      - 905
+      - 906
+      - 907
+      - 908
+      - 909
+      - 910
+      - 911
+      - 912
+      - 913
+      - 914
+      - 915
+      - 916
+      - 917
+      - 918
+      - 919
+      - 920
+      - 921
+      - 922
+      - 923
+      - 924
+      - 925
+      - 926
+      - 927
+      - 928
+      - 929
+      - 930
+      - 931
+      - 932
+      - 933
+      - 934
+      - 935
+      - 936
+      - 937
+      - 938
+      - 939
+      - 940
+      - 941
+      - 942
+      - 943
+      - 944
+      - 945
+      - 946
+      - 947
+      - 948
+      - 949
+      - 950
+      - 951
+      - 952
+      - 953
+      - 954
+      - 955
+      - 956
+      - 957
+      - 958
+      - 959
+      - 960
+      - 962
+      - 963
+      - 964
+      - 965
+      - 966
+      - 967
+      - 968
+      - 969
+      - 970
+      - 971
+      - 972
+      - 973
+      - 974
+      - 975
+      - 976
+      - 977
+      - 978
+      - 979
+      - 980
+      - 981
+      - 982
+      - 983
+      - 984
+      - 985
+      - 986
+      - 987
+      - 988
+      - 989
+      - 990
+      - 991
+      - 992
+      - 993
+      - 994
+      - 995
+      - 996
+      - 997
+      - 998
+      - 999
+      - 1000
+      - 1001
+      - 1002
+      - 1003
+      - 1004
+      - 1005
+      - 1006
+      - 1007
+      - 1008
+      - 1009
+      - 1010
+      - 1011
+      - 1012
+      - 1013
+      - 1014
+      - 1015
+      - 1016
+      - 1017
+      - 1018
+      - 1019
+      - 1020
+      - 1021
+      - 1022
+      - 1023
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: >-
+        S3: a closed-form lower bound for every n >= 36 that dominates T-180 on its whole
+        domain and, if correct, raises the record's lower bound at 40 counts beyond the
+        case corpus; its finite step rests on reported and unregistered inputs.
+      scored: '2026-12-29'
+      by: lane-aq-1229 registration for #1494 (V0/C0 under owner decision A3), for the stage 4 review (think-t61q) to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş simple lower bound 2026-12-28]'
+      published: '2026-12-28'
+    composition: >-
+      One cited entry, the source's report (E-karakus-1494-simple-bound-report). V0
+      because no replay of the finite step is retained and the proof's inputs include
+      T-550 at V0 and two unregistered papers; C0 because no review has read it. The
+      comparison with the record made here is arithmetic on the stated formula, not a
+      check of the proof.
+    evidence:
+    - E-karakus-1494-simple-bound-report
+    artifacts:
+    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/a-simple-lower-bound-for-square-packing.tex
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/Finite/Simple.lean
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/SquarePacking/Finite/Simple/Comparison.lean
+    - packing/resources/web/karakus-1494-1446-intake-2026-12-29/README.md
+    - packing/resources/web/karakus-1494-1446-intake-2026-12-29/out/compare-1494.json
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 mathematical review of the three-page proof and its inputs, the five-unit
+        bound, the perimeter estimate and tapered interpolation among them (think-t61q).
+      rung: C1
+      link: think-t61q
+    - what: >-
+        Clean-room exact recomputation of the 423-pair finite step from de Winter's 21.1936
+        cover (think-qhng).
+      rung: C3
+      link: think-qhng
+      estimated_cost:
+        cpu_hours: 0.5
+        basis: >-
+          The source's simple.py is pure Python over one small witness; the cost of the
+          clean-room check is its implementation and review, not compute.
+        priced: '2026-12-29'
+    notes: >-
+      Registered on 29 December 2026 for jlevy/squares#1494 (Hakan Karakuş, packet
+      karakus-1491-1494-2026-12-28) at V0/C0 with S3 drafted, under owner decision A3, by lane-aq-1229
+      (think-p7to, think-sy2r). The scope is the counts the record holds that the theorem
+      covers. In the case corpus B(n) raises no lane, so no case record changes. The 40
+      counts beyond the corpus where it exceeds the record's lower bound are listed in
+      packing/resources/web/karakus-1494-1446-intake-2026-12-29/out/compare-1494.json;
+      the 325..1024 partition derives its floors without reading results.yaml
+      (think-6k5p) and is not changed.
+    next_rung: >-
+      A stage 4 review of the proof and its inputs would lift T-615 to C1; a clean-room
+      recomputation of the finite step, with its inputs replayed, would advance it toward
+      V3/C3.
+  - id: T-616
+    kind: lower-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Karakuş reports 229 raised lower bounds from `n = 315` to `n = 1014`
+    claim: |
+      Hakan Karakuş (29 December 2026, Hakkush-07/square-packing, verification/external/interpolation/, Apache-2.0 code with Joost de Winter's MIT witnesses, issue 1494; ChatGPT for the mathematical arguments and Codex for the computations and the issue disclosed) reports 229 weak unrestricted lower bounds, one count in the case corpus and 228 in 325..1014, from s(315) >= 17.9474575694 to s(1014) >= 31.9484028893, the largest gain s(680) >= 26.1933690604 over de Winter's 26.17, each rounded down to ten places. Each extends one of de Winter's 62 periodic covers of #1461 (59 used) by whole periods and reduces the density deep inside the board; 228 then shorten the board by tapered interpolation (papers/tapered-interpolation.tex) and one, s(924) >= 30.5108, needs no shortening.
+
+      The source's calculator bound.py computes them in exact rationals. Here each of the 229 values was compared exactly with the largest lower bound the record holds at its count (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): all 229 exceed it, at 216 over the value the issue names and at 13 over a smaller one, the issue having compared with #1290's unregistered values, a consequence of T-454 at 628 and #1461's whole-period extension. Nothing here has run the calculator or checked a cover; T-616 stands at V0/C0.
+    scope:
+      n_values:
+      - 315
+      - 332
+      - 335
+      - 347
+      - 349
+      - 350
+      - 368
+      - 373
+      - 376
+      - 377
+      - 387
+      - 388
+      - 415
+      - 418
+      - 420
+      - 425
+      - 427
+      - 429
+      - 431
+      - 443
+      - 445
+      - 447
+      - 448
+      - 450
+      - 452
+      - 453
+      - 457
+      - 461
+      - 463
+      - 464
+      - 467
+      - 468
+      - 473
+      - 489
+      - 493
+      - 495
+      - 496
+      - 501
+      - 503
+      - 506
+      - 508
+      - 509
+      - 512
+      - 515
+      - 516
+      - 517
+      - 520
+      - 531
+      - 536
+      - 537
+      - 538
+      - 544
+      - 547
+      - 548
+      - 549
+      - 553
+      - 555
+      - 558
+      - 560
+      - 561
+      - 563
+      - 564
+      - 567
+      - 579
+      - 580
+      - 581
+      - 582
+      - 583
+      - 587
+      - 588
+      - 592
+      - 596
+      - 598
+      - 599
+      - 604
+      - 612
+      - 615
+      - 634
+      - 636
+      - 642
+      - 646
+      - 647
+      - 648
+      - 649
+      - 650
+      - 651
+      - 653
+      - 655
+      - 657
+      - 658
+      - 661
+      - 662
+      - 666
+      - 679
+      - 680
+      - 682
+      - 683
+      - 684
+      - 685
+      - 686
+      - 687
+      - 688
+      - 690
+      - 691
+      - 692
+      - 693
+      - 694
+      - 698
+      - 699
+      - 703
+      - 704
+      - 706
+      - 707
+      - 709
+      - 711
+      - 712
+      - 713
+      - 714
+      - 717
+      - 718
+      - 719
+      - 733
+      - 744
+      - 745
+      - 746
+      - 747
+      - 748
+      - 753
+      - 758
+      - 759
+      - 760
+      - 762
+      - 764
+      - 765
+      - 766
+      - 770
+      - 771
+      - 772
+      - 773
+      - 787
+      - 790
+      - 791
+      - 792
+      - 793
+      - 794
+      - 795
+      - 797
+      - 798
+      - 799
+      - 801
+      - 802
+      - 803
+      - 804
+      - 810
+      - 811
+      - 812
+      - 813
+      - 817
+      - 820
+      - 822
+      - 824
+      - 828
+      - 829
+      - 844
+      - 845
+      - 846
+      - 847
+      - 851
+      - 854
+      - 855
+      - 858
+      - 860
+      - 861
+      - 862
+      - 868
+      - 869
+      - 870
+      - 871
+      - 872
+      - 873
+      - 876
+      - 877
+      - 879
+      - 880
+      - 882
+      - 883
+      - 884
+      - 885
+      - 888
+      - 903
+      - 905
+      - 908
+      - 909
+      - 910
+      - 911
+      - 912
+      - 920
+      - 921
+      - 924
+      - 929
+      - 930
+      - 933
+      - 934
+      - 935
+      - 939
+      - 940
+      - 965
+      - 968
+      - 969
+      - 971
+      - 973
+      - 974
+      - 975
+      - 977
+      - 979
+      - 986
+      - 987
+      - 989
+      - 991
+      - 999
+      - 1000
+      - 1003
+      - 1004
+      - 1005
+      - 1006
+      - 1009
+      - 1010
+      - 1011
+      - 1014
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 4
+      rationale: >-
+        S4: a bulk advance raising 229 open lower bounds from 315 to 1014 over every bound
+        the record holds there, by a method that extends de Winter's covers; it raises the
+        reported lane at n = 315 once adopted.
+      scored: '2026-12-29'
+      by: lane-aq-1229 registration for #1494 (V0/C0 under owner decision A3), for the stage 4 review (think-t61q) to confirm or change
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş 229 lower bounds 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-karakus-1494-229-lower-report
+    artifacts:
+    - packing/resources/web/karakus-1491-1494-2026-12-28/README.md
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/README.md
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/verification/external/interpolation/bound.py
+    - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/tapered-interpolation.tex
+    - packing/resources/web/karakus-1494-1446-intake-2026-12-29/README.md
+    - packing/resources/web/karakus-1494-1446-intake-2026-12-29/out/compare-1494.json
+    unfinished_confirmations:
+    - what: >-
+        Stage 4 review of tapered interpolation and the density reduction (think-t61q).
+      rung: C1
+      link: think-t61q
+    - what: >-
+        Clean-room exact recomputation of the 229 values from de Winter's 62 witnesses,
+        with negative controls (think-qhng).
+      rung: C3
+      link: think-qhng
+      estimated_cost:
+        cpu_hours: 0.5
+        basis: >-
+          The source's bound.py is pure Python over 62 small witnesses; the cost of the
+          clean-room check is its implementation and review, not compute.
+        priced: '2026-12-29'
+    notes: >-
+      Registered on 29 December 2026 for jlevy/squares#1494 (Hakan Karakuş, packet
+      karakus-1491-1494-2026-12-28) at V0/C0 with S4 drafted, under owner decision A3, by lane-aq-1229
+      (think-p7to, think-sy2r). As for T-550, whose covers it extends, the in-horizon case
+      record packing/frontier/n-315.md stays at its lanes (T-535, 73467/4096) until a
+      replay; T-616 is pending adoption there. The values rest on T-550 (V0/C0) for the
+      covers' soundness.
+    next_rung: >-
+      A stage 4 review of the method would lift T-616 to C1; a clean-room recomputation of
+      the 229 values with T-550's covers replayed would advance it toward V3/C3.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

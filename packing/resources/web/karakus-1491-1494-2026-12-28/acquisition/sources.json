@@ -1,0 +1,190 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-29T02:09Z",
+  "git_scope": "A depth-one fetch of Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (2026-12-29T01:39:27+03:00, 'wasted space leading order term and many more important findings'), the revision jlevy/squares#1491, #1492, #1493 and #1494 and the comment of 29 December 2026 on #1446 pin. Retained: the README, licences and build pins; the Markdown guides the issues link (docs/adding-squares.md, docs/orientations.md, docs/verification.md, docs/wasted-space.md, docs/goebel-packings.md); the LaTeX sources of the fourteen papers the issues link or rest on; the 28 Lean files whose statements the issues link (27 under SquarePacking/ and verification/Axioms.lean); verification/external/interpolation/ whole (the calculator, its tests and de Winter's 62 periodic witnesses with their MIT licence and manifest, unchanged from JoostdeWinter/square-packing d195a287); and from verification/external/goebel/ the README, check688.py, data/n688.pin and data/credits688.csv. The fourteen PDFs are pinned by digest only. The rest of the tree (2,218 Lean files in all, 2,904 files) is pinned by the commit and not retained: a full build is priced on think-hxer. Nothing in this acquisition ran upstream code.",
+  "sources": [
+    {
+      "id": "karakus-1491-1494",
+      "source_url": "https://github.com/Hakkush-07/square-packing",
+      "source_ref": "67b915fc4a47e7d2af7c763e2f30c10cb22c62d8",
+      "source_commit": "67b915fc4a47e7d2af7c763e2f30c10cb22c62d8",
+      "committed_utc": "2026-12-28T22:39:27Z",
+      "git_tree": "0b8e3d242fef9506cad55dd522de878538e3f161",
+      "archived_path": "packing/resources/web/karakus-1491-1494-2026-12-28/square-packing",
+      "subtree_manifest": "packing/resources/web/karakus-1491-1494-2026-12-28/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "README.md",
+        "LICENSE",
+        "LICENSE-CC-BY-4.0",
+        "lean-toolchain",
+        "lakefile.toml",
+        "lake-manifest.json",
+        "docs/adding-squares.md",
+        "docs/orientations.md",
+        "docs/verification.md",
+        "docs/wasted-space.md",
+        "docs/goebel-packings.md",
+        "papers/a-four-orientation-upper-bound-for-square-packing.tex",
+        "papers/a-growing-area-correction-for-square-packing.tex",
+        "papers/a-simple-lower-bound-for-square-packing.tex",
+        "papers/extra-squares-and-a-fixed-tilt.tex",
+        "papers/five-units-above-the-area-bound.tex",
+        "papers/how-many-orientations-does-strict-compression-need.tex",
+        "papers/one-more-square-above-a-grid.tex",
+        "papers/sharp-waste-at-a-fixed-fractional-part.tex",
+        "papers/tapered-interpolation.tex",
+        "papers/the-first-extra-square-and-the-waste-transition.tex",
+        "papers/three-orientations-are-necessary-at-large-noninteger-optima.tex",
+        "papers/three-orientations-suffice-for-optimal-order-square-packing.tex",
+        "papers/tilt-scales-and-one-extra-square.tex",
+        "papers/smaller-squares-for-goebel-packings.tex",
+        "papers/a-four-orientation-upper-bound-for-square-packing.pdf",
+        "papers/a-growing-area-correction-for-square-packing.pdf",
+        "papers/a-simple-lower-bound-for-square-packing.pdf",
+        "papers/extra-squares-and-a-fixed-tilt.pdf",
+        "papers/five-units-above-the-area-bound.pdf",
+        "papers/how-many-orientations-does-strict-compression-need.pdf",
+        "papers/one-more-square-above-a-grid.pdf",
+        "papers/sharp-waste-at-a-fixed-fractional-part.pdf",
+        "papers/tapered-interpolation.pdf",
+        "papers/the-first-extra-square-and-the-waste-transition.pdf",
+        "papers/three-orientations-are-necessary-at-large-noninteger-optima.pdf",
+        "papers/three-orientations-suffice-for-optimal-order-square-packing.pdf",
+        "papers/tilt-scales-and-one-extra-square.pdf",
+        "papers/smaller-squares-for-goebel-packings.pdf",
+        "SquarePacking/Finite/Goebel/Cutoffs.lean",
+        "SquarePacking/Finite/Simple.lean",
+        "SquarePacking/Finite/Simple/Comparison.lean",
+        "SquarePacking/Finite/UniformGap.lean",
+        "SquarePacking/WastedSpace.lean",
+        "SquarePacking/WastedSpace/AboveGridWaste.lean",
+        "SquarePacking/WastedSpace/BelowInteger/Relative.lean",
+        "SquarePacking/WastedSpace/Chords.lean",
+        "SquarePacking/WastedSpace/CompressionAngles/Four.lean",
+        "SquarePacking/WastedSpace/CompressionAngles/Interval.lean",
+        "SquarePacking/WastedSpace/CompressionAngles/Three.lean",
+        "SquarePacking/WastedSpace/FixedOrientations/Improvement.lean",
+        "SquarePacking/WastedSpace/FourAngles/Envelope.lean",
+        "SquarePacking/WastedSpace/GridThreshold.lean",
+        "SquarePacking/WastedSpace/GridThreshold/SideBounds.lean",
+        "SquarePacking/WastedSpace/NonintegerOptima/Comparison.lean",
+        "SquarePacking/WastedSpace/NonintegerOptima/Exceptions.lean",
+        "SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean",
+        "SquarePacking/WastedSpace/OrientationThreshold.lean",
+        "SquarePacking/WastedSpace/Orientations.lean",
+        "SquarePacking/WastedSpace/Row.lean",
+        "SquarePacking/WastedSpace/SharpWaste/Gap/Strict.lean",
+        "SquarePacking/WastedSpace/ThreeAngles.lean",
+        "SquarePacking/WastedSpace/Transition.lean",
+        "SquarePacking/WastedSpace/TwoOrientationBelow.lean",
+        "SquarePacking/WastedSpace/TwoOrientationLower.lean",
+        "SquarePacking/WastedSpace/TwoOrientations.lean",
+        "verification/Axioms.lean",
+        "verification/external/interpolation",
+        "verification/external/goebel/README.md",
+        "verification/external/goebel/check688.py",
+        "verification/external/goebel/data/n688.pin",
+        "verification/external/goebel/data/credits688.csv"
+      ],
+      "subtree_file_count": 150,
+      "subtree_total_bytes": 8038006,
+      "retained_file_count": 136,
+      "retained_total_bytes": 3387498,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "papers/a-four-orientation-upper-bound-for-square-packing.pdf",
+          "bytes": 307512,
+          "sha256": "f8f5f0401883a6d5eb5775cc13bc957b545747b1577dd44754830f4e43f42898",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/a-growing-area-correction-for-square-packing.pdf",
+          "bytes": 339742,
+          "sha256": "edb89f7c2ec2c710dbb4e61fbbf5c36267e02d9e7d31c8fbb123f231938ac29e",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/a-simple-lower-bound-for-square-packing.pdf",
+          "bytes": 215635,
+          "sha256": "e77d32d718185f9f909f3ff1c8eb4902d09286be1379221e7b30b4ac4eea849a",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/extra-squares-and-a-fixed-tilt.pdf",
+          "bytes": 276385,
+          "sha256": "c8e915e7403fdc7d89211cabdcc3c443c7862b91882fa8e22b162425a95e1983",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/five-units-above-the-area-bound.pdf",
+          "bytes": 287437,
+          "sha256": "3fdee99d48de40a22b8d369c6f04359d57bb6f55372789317a9b8067a0c3c7dc",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/how-many-orientations-does-strict-compression-need.pdf",
+          "bytes": 416449,
+          "sha256": "48dd4cbe8e935109f34cc0b311a14e7663cf763adde94afacdafd839db4ae31d",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/one-more-square-above-a-grid.pdf",
+          "bytes": 357611,
+          "sha256": "ff19ee8cd732a4adccc4509e4515966f122c7018623abcadfdd5330a2bcf273d",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/sharp-waste-at-a-fixed-fractional-part.pdf",
+          "bytes": 280496,
+          "sha256": "d5dc77aab1a0225eac73cc87cf50c18d107e1bced915bfed51458c4391e372c6",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/smaller-squares-for-goebel-packings.pdf",
+          "bytes": 314196,
+          "sha256": "30dc444650d86d4991a0111fc3a7bdc9a38b94f37a2bdb0b21f1d0a05dcce1d4",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/tapered-interpolation.pdf",
+          "bytes": 261192,
+          "sha256": "d844bf906e58963421e4b6a0dab497cc6a8028912f623f76559fccdd89747683",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/the-first-extra-square-and-the-waste-transition.pdf",
+          "bytes": 283216,
+          "sha256": "9bc6c33fa3d2a8ad9230299b0cfbb9661cb69df68dd839f06c66db8da0bbc0ef",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/three-orientations-are-necessary-at-large-noninteger-optima.pdf",
+          "bytes": 305617,
+          "sha256": "e60f4754982141339e9bcc8c08f3de53557a434e2303efe701187167f0706c9d",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/three-orientations-suffice-for-optimal-order-square-packing.pdf",
+          "bytes": 517474,
+          "sha256": "6cb02afac095beea4c234bb4f9404ad5be9b0a2eaea02be426b5be391fd2bb0e",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        },
+        {
+          "path": "papers/tilt-scales-and-one-extra-square.pdf",
+          "bytes": 487546,
+          "sha256": "c96a5f38cf76876343a9de3686663e253d70fe3d0b2854997a0547725b6898b4",
+          "reason": "Typeset PDFs of the retained LaTeX sources, about 4 MB together; pinned by SHA-256 to keep bulk binaries out of Git (OR-18)"
+        }
+      ],
+      "license": "Apache-2.0 for the Lean source, verification scripts and build configuration (LICENSE); Creative Commons Attribution 4.0 International (CC BY 4.0) for the manuscripts in papers/, the README and the original Markdown documents (LICENSE-CC-BY-4.0), by Hakan Karaku\u015f (README.md). verification/external/interpolation/winter/ is Joost de Winter's, under its MIT licence (winter/LICENSE). The 688-square certificate verification/external/goebel/data/n688.pin is credited in data/credits688.csv to emanuelemiranda (first published) and sigmaborov (Certified Contact Polish), from goodpjw2008's Kaggle dataset 'Squares in Squares Union and Register Packings' version 275, CC BY 4.0. README.md states: 'ChatGPT assisted in developing the mathematical arguments. Codex assisted with the Lean formalization.'",
+      "claims": [
+        "jlevy/squares#1491: uniformly for 0 <= r <= 1, W(k + r) = 2 min{kr, A(1 - r)^{2/5} k^{3/5}} + o(k^{3/5}) with A = 10/3^{3/5}, and its consequences (SquarePacking/WastedSpace/Row.lean, SquarePacking/WastedSpace.lean; papers/sharp-waste-at-a-fixed-fractional-part.tex, papers/a-four-orientation-upper-bound-for-square-packing.tex).",
+        "jlevy/squares#1492: for all large n, s^{(2)}(n) = s(n) iff s(n) is an integer, and every large noninteger optimum needs three distinct inclinations, with sharp orders by orientation count and explicit Q-005 bounds (SquarePacking/WastedSpace/NonintegerOptima/, TwoOrientation*.lean, CompressionAngles/, Orientations.lean).",
+        "jlevy/squares#1493: s(k^2 + 1) - k = Theta(k^{-2/5}), exact grid count on [k, k + c k^{-2/5}), s(k^2 + m) - k = Theta(k^{-2/5} + m/k) for 1 <= m <= k, and the sharp coefficient for m = o(k) (GridThreshold.lean, OrientationThreshold.lean, Finite/UniformGap.lean, Transition.lean).",
+        "jlevy/squares#1494: s(n) >= min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)} for every n >= 36, and 229 individual lower bounds from n = 315 to 1016 by tapered interpolation of de Winter's periodic covers (papers/a-simple-lower-bound-for-square-packing.tex, SquarePacking/Finite/Simple.lean, verification/external/interpolation/).",
+        "jlevy/squares#1446 (comment of 29 December 2026): Family.cutoffs in SquarePacking/Finite/Goebel/Cutoffs.lean now states the cutoff 586 with the finite comparisons (CutoffChecks) as external inputs, and verification/external/goebel/data/n688.pin (SHA-256 97bf915876181234048358cdc660c98465aa789c394c247ae6f8080949216539) is the 688-square certificate at side 2672688784323165700301/10^20."
+      ]
+    }
+  ]
+}

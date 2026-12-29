@@ -1,0 +1,954 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{squarepacking}
+\paperdetails[Four orientations]{A four-orientation upper bound for square packing}
+  {Uniform upper bounds for wasted area and the side at a prescribed tile count}
+\allowdisplaybreaks[2]
+\newcommand{\WF}{\withangles{W}{4}}
+\newcommand{\leanfile}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/FourAngles/#1.lean}{#2}}
+
+\newcommand{\threefile}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/ThreeAngles/#1.lean}{#2}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We pack unit squares into a square of side $L=k+r$ using four orientations.
+Uniformly for $0\le r\le1$ the uncovered area is at most
+$\frac{10}{3}(12\sqrt{2}(1-r))^{2/5}L^{3/5}+O(L^{11/20})$.
+We fill trapezoidal ends by alternating layers, then restore the original
+boundary with ramps, tents and upright columns. We also bound the side
+for every prescribed tile count. Reusing one positive tilt gives a
+three-orientation variant whose upper coefficient is larger by a factor
+$(32/27)^{1/5}$ at fixed $0<r<1$. Lean verifies all three bounds.
+\end{abstract}
+
+\section{The bound and its scales}
+
+Let $W(L)$ be the least uncovered area in a packing of unit squares with
+disjoint interiors in $[0,L]^2$. Write $\WF(L)$ for the same minimum when
+at most four orientations are allowed. Orientations are measured modulo a
+quarter turn and may be chosen separately for each $L$.
+
+\begin{theorem}\label{main}
+Let $k$ be a nonnegative integer, $0\le r\le1$, $L=k+r$ and
+$A_r=12\sqrt{2}(1-r)$. Then
+\[
+ W(L)\le\WF(L)\le \frac{10}{3}A_r^{2/5}L^{3/5}+O(L^{11/20})
+\]
+as $k\to\infty$, uniformly in $r$.
+\end{theorem}
+
+At half-integers the leading coefficient is
+$\frac{10}{3}(6\sqrt{2})^{2/5}=7.8405268168\ldots$.
+A separate \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace.lean\#L105}{Lean proof of the matching lower bound}
+shows that for each fixed $0<r<1$ the coefficient in Theorem~\ref{main}
+is sharp even with unrestricted orientations.
+
+For unrestricted orientations Bui~\cite{bui} and McClenagan~\cite{mcc}
+obtained the upper bound $O(L^{3/5})$. We use the grid and two bands of
+the three-orientation construction~\cite{three}, which adapts McClenagan's
+alternating staircases.
+Write $\Delta=1-r$. A stack with a small tilt of tangent $t$ compensates
+for the deficit $\Delta$ in a band of height about $2\Delta/t^2$.
+The stacks lose at most $2Lt$ in total. There are four trapezoidal ends,
+each with a vertical side and a side of slope $1/t$. Our aim is to lose only
+$(2+o(1))\sqrt{2t}$ per unit height at each end. The two leading costs are then
+\[
+                    2Lt+16\sqrt{2}\,\Delta t^{-3/2}.
+\]
+Their sum is minimized at $t=(A_r/L)^{2/5}$. Section~\ref{square} accounts
+for all the integer choices.
+
+\section{A wall and a counting identity}\label{wall}
+
+Take a sufficiently large integer $m$ and put
+\[
+\begin{gathered}
+ t=1/m,\qquad c=1-t,\qquad p=\sqrt{2t-t^2},\qquad s=p/c,\qquad D=\sqrt{1+t^2},\\
+ \eta=p^{1/4},\qquad \delta=t^{3/4}+2t,\qquad w_0=m-1+4\delta .
+\end{gathered}
+\]
+Here $(c,p)$ is a unit vector. We specify orientations by the slopes
+of one edge. The entire construction uses only
+\begin{equation}\label{angles}
+                           0,\quad -t,\quad s,\quad s-t .
+\end{equation}
+
+\begin{lemma}\label{walllemma}
+For $w_0\le w\le w_0+1$ and $h\ge0$ the wall
+\[
+ T(w,h)=\{(x,y):0\le y\le h,\ 0\le x\le w+ty\}
+\]
+admits a packing with the orientations \eqref{angles} and loss at most
+$(2+O(\eta))ph+O(m)$. The constants are absolute.
+\end{lemma}
+
+The proof occupies Sections~\ref{wall}--\ref{finish}. We describe each step in
+local coordinates. Put $X=x-ty$. The remaining region has
+\[
+                  x\ge0,\qquad X\le W,\qquad F(x)\le y\le H .
+\]
+Its lower cut $F$ carries a real parameter $v$. For a straight cut
+$F(x)=(s-tv)x$ use the count target
+\[
+          \Phi(W,H,v)=WH+\tfrac12 tH^2-\tfrac12 sm^2+\tfrac12 mv .
+\]
+The last two terms subtract the area under $F$ on $[0,m]$. We keep this
+formula even for curved or broken cuts, where $v$ will be chosen to make
+the successive differences simple.
+
+Suppose a layer places $mb$ tiles between $F$ and $G$. Shift the origin to
+$(1,d)$, take the next cut $F_+$ with parameter $v'$, and put
+$\lfloor H-d\rfloor$ upright tiles above height $d$ in $[0,1]$. We require
+\[
+ G(x)\le d\quad(0\le x\le1),\qquad
+ G(1+x)\le d+F_+(x)\quad(x\ge0).
+\]
+The new width is $W'=W-1+td$. These inequalities separate the three
+packings. To see containment, on $[0,2m]$ we have $F(x)\le sx=o(m)$ and
+$G(x)\ge b\sim m$. For $x>2m$ one has $x-tF(x)\ge(1-ts)x>W$.
+Thus an extension of a cut beyond the layer cannot spoil the join.
+
+The cost of the step is the drop in the target less the number of tiles placed.
+Before rounding the upright column down it is exactly
+\begin{equation}\label{cost}
+\begin{aligned}
+ &\Phi(W,H,v)-\Phi(W',H-d,v')-mb-(H-d)\\
+ &\qquad=(W-m+1)d+
+       m\left(d-b-\frac{1+v'-v}{2}\right)+\frac t2(d-m)^2 .
+\end{aligned}
+\end{equation}
+Rounding adds less than one. In particular the remaining height $H$ has
+disappeared. The same bound will apply to a layer near the bottom and to
+one near the top of an arbitrarily tall wall.
+
+\section{Pairs of ordinary layers}\label{ordinary}
+
+A layer fills the slots at one end of each row with columns. On the right
+the columns lean against the sloping wall. On the left they stand upright.
+The fourth orientation lets the rows on the left change their slope by
+exactly $t$ while the lower cut changes by a little more.
+
+\subsection{Choosing the next cut}
+
+Use $e=0$ for the right layer and $e=1$ for the left layer. For a straight
+cut write $v=e+u$, with $0\le u\le1/4$. Put
+\[
+ f=1-2e,\quad \phi=2-fu,\quad \mu=(1-e)\phi+e,\quad
+ W_*(v)=w_0+pv.
+\]
+If $W\in[W_*(v),W_*(v)+4t]$, choose
+\begin{equation}\label{schedule}
+\begin{aligned}
+ v'&=v+f+\phi p,&
+ b&=\left\lceil(1+W_*(v')-W)/t\right\rceil,\\
+ \sigma&=s-tv,\quad \sigma'=s-tv',&
+ M&=b+1-e+\mu p+4\delta,\qquad d=M+\sigma'.
+\end{aligned}
+\end{equation}
+Use $F(x)=\sigma x$, $G(x)=M+\sigma'x$ and $F_+(x)=\sigma'x$.
+The join is exact. Since $0<d-b<2$, the new width belongs to
+$[W_*(v'),W_*(v')+4t]$. Also $tb=1+fp+O(t)$.
+
+\subsection{Placing the tiles}
+
+Let $(C,P)$ be the unit vector of slope $s-te$ with $C>0$. Define
+\[
+ a'=\frac1C+5t^2,\qquad d_0=\frac1{C+P\sigma},\qquad
+ Y=y-\sigma x,\qquad Y'=y-\sigma'x .
+\]
+For $0\le i<b$ and $0\le j<m$ put
+\[
+ n_i=\min\!\left(m,\left\lfloor\frac{m(1+up)i}{b}\right\rfloor\right),
+ \qquad I_j=\#\{i:n_i\le j\}.
+\]
+In row $i$ place $m-n_i$ squares with edges $(C,P),(-P,C)$ at the origins
+\[
+          x=P+e n_i+q d_0,\qquad y=\sigma x+ia',
+                   \qquad 0\le q<m-n_i .
+\]
+In column $j$ place $b-I_j$ tiles. On the right use the corner
+$X=W-jD$, $Y=I_ja'+3t$, with edges $(-1,t)/D$ and $(t,1)/D$,
+stacking along the latter. On the left use the upright column over
+$[j,j+1]$ from height $\sigma(j+1)+I_ja'+3t$.
+Exactly $mb$ tiles result, since $\sum_j(b-I_j)=\sum_i n_i$.
+
+For row separation, measure a difference of origins in the orthonormal
+tile frame, with the second row $k\ge0$ places higher. Its components are
+\[
+ (z+ka'P,\ ka'C-\zeta z),\qquad
+ z=q'-q+e(n_{i+k}-n_i)/d_0,\qquad \zeta=tuCd_0 .
+\]
+In a single row the first component separates distinct tiles. For $k>0$
+it suffices when $z\ge1$. For $z<1$ use the second component. Only
+$k=1$ and $0<z<1$ need care. Consecutive omissions differ by at most two,
+and $C\le d_0\le1$, so in this case
+$z\le2(1/d_0-1)$. Hence $\zeta z\le2tuC(1-d_0)<5Ct^2$.
+The extra pitch gives the required separation.
+
+The two edge increments of $Y$ are $tuC$ and $1/C-Ptu$. Thus each row
+has $ia'\le Y\le(i+1)a'+2t$. The columns are separated by their $X$
+intervals on the right or their $x$ intervals on the left. They clear rows
+$i<I_j$ by $Y$. For $i\ge I_j$ we have $n_i\ge j+1$, so it remains to check
+the lateral space reserved by each row.
+
+\subsection{Checking the boundaries}
+
+We give the estimates to first order in $p$. All errors are uniform in
+the layer and its slots. Expanding the unit vector and $d_0$ gives
+\[
+\begin{aligned}
+ C&=c+etp+O(t^2), & P&=p+O(t),\\
+ d_0&=c+vtp+O(t^2), & a'&=1+t-etp+O(t^2).
+\end{aligned}
+\]
+In a nonempty row let $\alpha=i/b$. Then $tn_i=(1+up)\alpha+O(t)$
+and $ti=(1+fp)\alpha+O(t)$. The minimum $x$ is $en_i$. At the last
+origin plus $(C,P)$, substitution yields
+\[
+\begin{aligned}
+ X_{\max}+(1-e)n_iD
+ &=m-1+p\big[v(1-\alpha)+(u-f+1-e)\alpha\big]+O(t)\\
+ &=m-1+pv+O(t)\le W .
+\end{aligned}
+\]
+This reserves all the required columns. For the top use
+$Y'=Y+t(f+\phi p)x$, with $x\le m-n_i+O(1)$ on the right and $x\ge n_i$
+on the left. The resulting bounds are
+\[
+ Y'\le
+ \begin{cases}
+ i+2+p(\phi-\alpha)+O(t)&(e=0),\\
+ i+1+O(t)&(e=1).
+ \end{cases}
+\]
+Both are below $M$ because $i\le b-1$ and $t=o(\delta)$.
+
+In a nonempty column put $I=I_j$. The first row with $n_i\ge j+1$ is
+$i=I$, so $j=m(1+up)I/b+O(1)$, including the extreme slots. In particular
+$tI=1+(f-u)p+O(t)$ for $j=m-O(1)$. On the right
+\[
+ (1-t\sigma)x=X+tY\ge W-mD+tI=p+4\delta+O(t)
+\]
+for the last two columns, and the others have $X>0$. On the left the
+last two satisfy
+$X\le j+1-t(\sigma(j+1)+Ia'+3t)\le m-1+pu+O(t)$.
+Earlier columns have $X\le m-2$.
+
+The starting abscissa on the right is $m-j+O(1)$. Adding the two edge
+contributions, and using the formula for $j$ above, gives
+\[
+\begin{aligned}
+ Y'_{\max}
+ &= Ia'+t(f+\phi p)(m-j)+(t+\sigma')/D
+          +(b-I)(1-t\sigma')/D+O(t)\\
+ &= b+1+p\phi+O(t).
+\end{aligned}
+\]
+On the left the maximum is $b+I(a'-1)+t(f+\phi p)j+\sigma+3t
+=b+p+O(t)$. Thus the columns also fit under the upper cut.
+
+\subsection{Cost and drift}
+
+Write $W=W_*(v)+w'$. Substituting \eqref{schedule} into \eqref{cost}
+and using $v+1+\mu-\phi/2=2+u/2$ gives
+\[
+ mp(2+u/2)+pv(d-m)+(4\delta+w')d
+             +m(4\delta+\sigma'-p)+\tfrac t2(d-m)^2 .
+\]
+Since $d=m+O(mp)$, $\sigma'=p+O(t)$ and $mp^2\le2$, the cost including
+rounding is $mp(2+u/2)+O(m\delta+1)$.
+
+Let $z_i$ be the parameter after $i$ right-left pairs starting from $z_0=0$.
+Applying \eqref{schedule} twice gives
+\begin{equation}\label{drift}
+ z_{i+1}=(1-p^2)z_i+4p+2p^2 .
+\end{equation}
+Stop at the first $J$ with $z_J\ge\eta$. The increment before crossing is
+$4p+O(p^2)$, so $J=\eta/(4p)+O(1)$ and
+$v_*:=z_J\in[\eta,\eta+5p]$. Both layers of every pair have $u=O(\eta)$.
+Since $\delta/p=O(\eta^2)$, the total cost is at most $(2+O(\eta))p$
+times the total rise. Moreover, after any $i$ pairs with total rise $d_i$,
+the width is both $W-2i+td_i$ and $w_0+pz_i+O(t)$. Consequently
+\[
+                  |d_i-2im-mpz_i|\le4 .
+\]
+Rounding the layers independently has produced only a bounded error in
+their \emph{total} rise.
+
+\section{Resetting the cut}\label{reset}
+
+Discarding the wedge between the current cut and $sx$ would cost about
+$m\eta/2$ tiles, comparable to the cost of the preceding run. Instead we
+move this wedge towards the right edge. There it is deep enough to fill
+with columns while losing only $O(m\eta^2)$ tiles to rounding.
+
+\subsection{The two profiles}
+
+Set
+\[
+ N=\lceil1/\eta\rceil,\qquad A=(1+\eta/N)^{-1},\qquad \xi=\eta^3 .
+\]
+Use $z=\min(1,\max(0,tx))$ and define two functions of $x$ by
+\[
+ u_R(x)=1-z,\qquad
+ u_T(x)=\min\{z/A,(1-z)/(1-A)\}.
+\]
+A reset cut has the form $F(x)=sx-V(x)$. Start with $V_0(x)=v_*z$.
+Alternate a ramp $u_R$ and a tent $u_T$ for $N$ pairs, updating
+$V$ to $\widehat V=V-u+u(0)$ at each step. Thus
+\begin{equation}\label{resetshape}
+ V_{2j}(x)=(v_*-j\eta/N)z+\frac{j}{A(1-A)}(z-A)_+,\qquad
+ V_{2j+1}(x)=V_{2j}(x)+z .
+\end{equation}
+In particular $V$ stays nondecreasing through the last tent, since the first
+crossing ensured $v_*\ge\eta$. The final triangular term has base $m(1-A)$
+and height $N/A$, hence area $m\eta/2$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=5.45cm,y=2.45cm,>=Latex,font=\small]
+ \begin{scope}
+  \draw[ink!30,densely dashed] (0,1)--(.8,1)--(.8,0);
+  \draw[ink!70,->] (0,0)--(1.09,0) node[right] {$z$};
+  \draw[ink!70,->] (0,0)--(0,1.19) node[above] {$u$};
+  \draw[flowgreen,very thick] (0,1)--(1,0);
+  \draw[gaporange,very thick] (0,0)--(.8,1)--(1,0);
+  \node[flowgreen,above right] at (.09,1.02) {ramp};
+  \node[gaporange,above left] at (.79,1.02) {tent};
+  \node[left] at (0,1) {$1$};
+  \node[below] at (0,0) {$0$};
+  \node[below] at (.8,0) {$A$};
+  \node[below] at (1,0) {$1$};
+ \end{scope}
+ \begin{scope}[shift={(1.39,0)},y=.96cm]
+  \fill[gaporange!21] (.8,.04)--(1,2.55)--(1,.05)--cycle;
+  \draw[ink!30,densely dashed] (.8,0)--(.8,2.55) (1,0)--(1,2.55);
+  \draw[ink!70,->] (0,0)--(1.09,0) node[right] {$z$};
+  \draw[ink!70,->] (0,0)--(0,3.04) node[above] {$V$};
+  \draw[ink,thick,dashed] (0,0)--(1,.55);
+  \draw[flowgreen,thick] (0,0)--(.8,.24)--(1,1.55);
+  \draw[gaporange,very thick] (0,0)--(.8,.04)--(1,2.55);
+  \node[ink,above] at (.31,.19) {$V_0$};
+  \node[flowgreen,right] at (1,1.55) {$V_2$};
+  \node[gaporange,right] at (1,2.55) {$V_4$};
+  \node[ink] at (.42,2.08) (label) {cap};
+  \draw[ink,->] (label.south east) -- (.955,1.60);
+  \node[below] at (0,0) {$0$};
+  \node[below] at (.8,0) {$A$};
+  \node[below] at (1,0) {$1$};
+ \end{scope}
+\end{tikzpicture}
+\caption{One ramp and one tent add $z-u_T$ to the displacement $V=sx-F$.
+The right panel shows two such pairs with exaggerated parameters
+$\eta=1/2$, $N=2$, $A=4/5$ and $v_*=0.55$. The shaded triangle is the
+second term of \eqref{resetshape} after the last pair.}
+\label{fig:reset}
+\end{figure}
+
+In physical coordinates $x$, the slopes of $V$ are in $[0,p]$ and $u$ is
+$p$-Lipschitz for large $m$. Indeed $1-A\asymp\eta^2$,
+$t\asymp\eta^8$ and $tN/(A(1-A))=O(\eta^5)=o(p)$.
+Also $pV\le p(v_*+N)\le4\xi$. In particular $F$ is increasing and
+$s$-Lipschitz. We shall use reset widths
+$W_R\le W\le W_R+4t$ with $W_R=m-1+10\xi$, and fill between
+$F$ and $G=F+b+40p+u$ for an integer $b=m+O(m\xi)$.
+
+\subsection{Rows along a broken cut}
+
+For the ramp take $a=0$, and for the tent $a=A$. For each slot $0\le j<m$
+put $x_j=j+1/2$ and $I_j=\lceil u(x_j)/t\rceil$. In row $0\le i<b$
+use slot $j$ when $i<I_j$, equivalently
+\[
+                 ai<x_j<m-(1-a)i .
+\]
+Thus each nonempty row begins at $L_i=\lfloor ai+1/2\rfloor$. Its left
+endpoint advances by at most one per row. Put
+\[
+       a'=\frac1c+10tp,\qquad Q(x)=cx+pF(x)=x/c-pV(x).
+\]
+For every active slot place a tile with edges $(c,p),(-p,c)$ at the origin
+determined by
+\[
+           Q(x)=Q(L_i+p)+j-L_i,\qquad y=F(x)+ia' .
+\]
+The map $Q$ is onto with slopes in $[c,1/c]$, so the origin is unique.
+The projection onto the first edge increases by one per slot even when the
+row crosses the corner of the cut.
+
+For two origins $k\ge1$ rows apart write
+$E=Q(L_{i+k}+p)-Q(L_i+p)-(L_{i+k}-L_i)$, so $-kt\le E\le 2kt$.
+The two components of the displacement in the tile frame are
+\[
+     j'-j+E+ka'p,\qquad ka'c-c\big(V(x')-V(x)\big).
+\]
+For $j'>j$ the first exceeds one. For $j'\le j$ only a positive change
+in $x$ can hurt the second. Since $Q(x')-Q(x)\le 2kt$, we get
+$(x'-x)_+\le 2kt/c$, and the second component is at least
+$k(1+10ctp)-2ktp\ge1$.
+
+Put $Y=y-F(x)$. Along the two tile edges $Y$ is nondecreasing, with
+increments bounded by $p$ and $1/c$ respectively. Hence
+$ia'\le Y\le(i+1)a'+2p$. At the origin we have
+\[
+ x=L_i+p+c(j-L_i)+cp\big(V(x)-V(L_i+p)\big).
+\]
+Throughout the tile, $L_i\le x\le L_i+p+c(j+1-L_i)+4\xi$,
+$|x-x_j|\le3$ and $y\ge i$. Let $q$ be the first slot reserved on
+the right, or $m$ if none. Then $q>j$ and $q+1/2\ge m-(1-a)i$,
+whence $q-L_i+i\ge m-1$. It follows that
+\[
+ X+(m-q)D\le m-t(q-L_i+i)+p+4\xi+m(D-1)<W_R .
+\]
+The last inequality uses $m(D-1)\le t$ and $p=o(\xi)$.
+
+\subsection{Columns in the unused slots}
+
+For $I_j<b$, set $B_j=F(j)+I_ja'+12p$. Put $b-I_j$ tiles in a column
+starting at height $B_j$. If $x_j<am$, use upright tiles on $[j,j+1]$.
+Otherwise start at $X=W-(m-1-j)D$ and use the right column directions
+of Section~\ref{ordinary}. This accounts for
+$\min(b,I_j)+(b-I_j)_+=b$ tiles per slot, even when some rows are empty.
+
+Within each type of column the intervals of $x$ or $X$ separate distinct
+columns. For the two types to clear each other it suffices that a right
+column have $x\ge\min(j,am+1/2)$. Indeed, every left slot has index less
+than $j$ and right endpoint below $am+1/2$. In a right column,
+\[
+ x\ge W-(m-j)D+tI_j
+ \ge j-1+10\xi-t+u(x_j)
+ \ge j+10\xi-t-p(x_j-am).
+\]
+The last expression exceeds the required minimum, by considering whether
+$j\le am+1/2$ or $j>am+1/2$. This also checks the first ramp column.
+The last right column touches $X=W$. All left columns have $x<m-1$
+since $m(1-A)\to\infty$.
+
+Every column has $0\le y\le3m$, and the bounds on $X$ give $|x-x_j|\le5$.
+Thus $|F(x)-F(j)|\le6s$. Since $6s+2p<12p$, columns clear the earlier
+rows $i<I_j$ by $Y$. Later rows reserve these slots by the lateral bounds
+just proved. To check the top, note that
+\[
+ I_j(a'-1)\le u(x_j)+t+t/c+10p\le u(x)+17p ,
+\]
+using $I_j\le m$. An active row has $i+1\le\min(b,I_j)$. In a column
+$y\le B_j+(b-I_j)+t$. Both estimates give $Y\le b+u(x)+40p$,
+which proves the reset layer fits.
+
+\subsection{Entering, transferring and leaving the reset}
+
+At the first crossing $W=w_0+pv_*+O(t)<W_R$. Set
+$J_0=\lceil(W_R-W)/t\rceil$ and shift straight up by $d=J_0+3p$.
+The new width lies in $[W_R,W_R+4t]$. The new cut $sx-V_0(x)$
+equals the old cut on $[0,m]$ and lies above it farther right.
+In each interval $[j,j+1]$ for $0\le j<m-2$ stack $J_0$ upright tiles
+from height $(s-tv_*)(j+1)$. They fit because $3p>s$ and $m-2<W$.
+The marker stays $v_*$. As $J_0=O(m\xi)$, the cost is
+\[
+                  Wd+td^2/2-(m-2)J_0=O(m\xi).
+\]
+
+At each reset step take $T=W_R$, except that $T=w_0$ on the final tent.
+Choose
+\[
+ b=\lceil(1+T-W)/t\rceil,\qquad d=b+40p+u(0)+s,\qquad v'=v+2u(0)-1 .
+\]
+Thus $b=m+O(m\xi)$, $W'\in[T,T+4t]$, and the marker alternates between
+$v_*$ and $v_*+1$. With $F_+(x)=sx-\widehat V(x)$ we have
+\[
+      d+F_+(x)-G(1+x)=\widehat V(1+x)-\widehat V(x)\ge0 .
+\]
+Also $G\le d$ on $[0,1]$. This is why monotonicity in \eqref{resetshape}
+matters. The cost \eqref{cost} simplifies to
+\[
+           (W-m+1)d+m(40p+s)+\tfrac t2(d-m)^2=O(m\xi).
+\]
+This includes the gap created by translating the broken cut.
+
+After the last tent raise $F(x)=sx-V_{2N}(x)$ to $sx$ and change
+the marker to zero. The target drops by $mv_*/2$. To fill the cap, put
+\[
+ n=\lfloor m\eta/N\rfloor,\qquad K=tN\big(1+1/(1-A)\big).
+\]
+At $j=m-2-n+i$, $0\le i<n$, stack
+$\max(0,\lfloor sj-F(j+1)\rfloor)$ upright tiles from height $F(j+1)$.
+They fit below $sx$ and $j+1\le m-2<W$. Since
+$V_{2N}(x)=(v_*+N)z-Nu_T(x)\ge N-K(m-x)$ on $[0,m]$, the count is at least
+\[
+ \sum_{i=0}^{n-1}\big(N-2-K(n+1-i)\big)
+       =n(N-2)-Kn(n+3)/2 .
+\]
+Now $Kn\le N+2\eta$, $nN\ge m\eta-N$ and $n+N=O(m\eta^2)$.
+The count is therefore at least $mv_*/2-O(m\eta^2)$.
+The full reset costs $O((N+1)m\xi+m\eta^2)=O(m\eta^2)$ and restores
+the original cut, marker and width interval.
+
+\section{Starting and stopping the wall}\label{finish}
+
+\begin{proof}[Proof of Lemma~\ref{walllemma}]
+If $h\le2m$, use $m-2$ columns of $\lfloor h\rfloor$ upright squares.
+Otherwise put $\lfloor h\rfloor$ upright squares in the first column and
+shift to $(1,a)$ with $a=(w_0-w+1)/t\in[0,m]$. The new width is $w_0$,
+including when $a=0$. Start with $F(x)=sx$ and marker zero.
+For $0\le j<m-2$ place $\lfloor a+sj\rfloor$ upright tiles from the bottom
+in $[1+j,2+j]$. The difference between the original area and the new target is
+\[
+             h+(w-1)a+ta^2/2+sm^2/2 .
+\]
+Subtracting the tiles just placed leaves $O(m)$ by summing the progression.
+
+While $H\ge20Jm$ use a run of $J$ ordinary pairs followed by the complete
+reset. Indeed $N\le J$ for large $m$, every layer advances at most $2m$
+and needs at most $4m$ of height, and the entry and cap together advance
+less than $m$. The ordinary rise $d_J$ is at least $Jm$, so this procedure
+terminates. Since $Jp\sim\eta/4$, the reset cost $O(m\eta^2)$ is
+$O(\eta p d_J)$. Thus the total cost of all complete runs, including
+resets, is at most $(2+O(\eta))ph$.
+
+With $H<20Jm$ use ordinary pairs while $H\ge5m$. Each pair advances
+between $3m/2$ and $4m$ and requires at most $5m$ of height. In fact at
+most $10J$ pairs are possible, since after $10J$ pairs the rise would be
+$20Jm+mpz_{10J}+O(1)>20Jm$ by \eqref{drift}. Throughout these pairs
+$z_i=O(Jp)=O(\eta)$, so the same layer estimates apply and the total
+cost is $O(Jmp)=O(m)$. Finally, at $0\le H<5m$, on $[j,j+1]$ for
+$0\le j<m-2$ stack $\max(0,\lfloor H-\sigma(j+1)\rfloor)$ upright tiles
+from height $\sigma(j+1)$. The count is at least
+\[
+             (m-2)(H-1)-\sigma(m-2)(m-1)/2
+                   \ge\Phi(W,H,v)-O(m).
+\]
+All intermediate targets cancel in the sum. This proves the lemma.
+\end{proof}
+
+\section{Two bands and the optimized slope}\label{square}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $\Delta\ge d>0$]
+Put $t_0=(A_r/L)^{2/5}$ and $m=\lceil1/t_0\rceil$, so
+$t=1/m=t_0+O(t_0^2)$. Choose
+\[
+ n=\left\lceil\Delta+\frac{\Delta+t}{D-1}\right\rceil,\qquad
+ h=n-\Delta,\qquad B=k+1-n,\qquad u=\frac{n+t}{D}.
+\]
+Then $B+h=L$, $n+t\le hD<n+t+D-1$ and $0\le h-u\le t^2$.
+Rationalizing $D-1$ gives $h=2\Delta m^2+O(m)$. Uniformly for
+$d\le\Delta\le1$, we have $m=O_d(L^{2/5})$ and $h=O_d(L^{4/5})$.
+In particular $B\ge th+2w_0$ for large $L$.
+
+Work in a square of side $L'=B+u$. Place an upright $B\times B$ grid
+in a corner. The rest consists, up to a quarter turn, of two rectangles
+of height $u$ and lengths $\ell=L',B$. In each, take
+\[
+ R=\left\lfloor\frac{\ell-tu-2w_0}{D}\right\rfloor,\qquad
+ w=\frac{\ell-tu-RD}{2}\in[w_0,w_0+D/2).
+\]
+At $X=w+iD$, $y=t/D$, for $0\le i<R$, start a stack of $n$ squares
+with edges $(1,-t)/D$ and $(t,1)/D$ along the second direction.
+It spans precisely $[0,u]$ in height and one interval of width $D$ in $X$.
+The area lost in its strip is $uD-n=t$. The two ends are copies of
+$T(w,u)$ related by a half-turn. Hence both bands use the same list
+\eqref{angles}. The loss in passing from $L'$ to $L$ is at most $2Lt^2$.
+
+Applying Lemma~\ref{walllemma} four times gives
+\[
+\begin{aligned}
+ \WF(L)&\le 2Lt+4(2+O(\eta))ph+O(m)+2Lt^2\\
+ &\le 2Lt+16\sqrt2\,\Delta t^{-3/2}
+           +O(Lt^2+\Delta t^{-11/8}+t^{-1}).
+\end{aligned}
+\]
+Here $p=\sqrt{2t}(1+O(t))$ and $\eta=O(t^{1/8})$. Replacing $t$ by
+$t_0$ in the two leading terms costs $O(Lt_0^2)$, since
+$Lt_0^{5/2}=12\sqrt{2}\,\Delta$. Their sum at $t_0$ is
+$\frac{10}{3}Lt_0$. The largest error is $O_d(L^{11/20})$.
+Finally any packing with four orientations is admissible for $W(L)$.
+\end{proof}
+
+\subsection*{Explicit estimates in Lean}
+
+The \leanfile{Wall}{formal wall lemma} gives the loss
+$(2+906\eta)ph+50m$ for $\eta\le1/256$. The
+\leanfile{OrdinaryRun}{ordinary run} costs at most $(2+6\eta)p$
+times its rise, and the \leanfile{ResetRun}{reset} costs at most
+$180m\eta^2$. Since $Jp\ge\eta/5$ and the rise is at least $Jm$,
+the latter increases the coefficient of $p$ by at most $900\eta$.
+The \leanfile{BandHeight}{assembly} works for $L\ge8m^2$.
+With $x=(L/A_r)^{1/20}$, $m=\lceil x^8\rceil$, the
+\leanfile{ScaledBound}{scaled estimate} and \leanfile{Upper}{explicit bound}
+give
+\[
+ \WF(L)\le \frac{10}{3}A_r^{2/5}L^{3/5}+30000(L/A_r)^{11/20}
+ \qquad\text{if}\quad L\ge24\max(512,4/\Delta)^{20}.
+\]
+This sufficient threshold is very large. For $\Delta\ge d>0$ one may
+replace $\Delta$ in the threshold by $d$ and $A_r$ in the error by
+$12\sqrt2\,d$. The \leanfile{Uniform}{uniform and fixed-fraction theorems}
+use the coefficient at the actual fractional part $r$.
+
+\clearpage
+\section{A bound up to the next integer}\label{uniform}
+
+When $\Delta$ is small the optimum in Section~\ref{square} may require
+a band taller than the board. We limit $m$ to a constant times the square
+root of the side. The extra waste from doing so is of order at most the
+square root of the side. We also keep $\Delta$ in the cost of resetting
+the end walls.
+
+\begin{proposition}\label{trial}
+Let $X\ge 32\cdot512^{20}=2^{185}$ and $X\le L\le X+1$.
+Suppose that $L=k+1-\Delta$ with $k$ a nonnegative integer and
+$0\le\Delta\le R\le1$. Write $a=12\sqrt2\,R$. Then
+\begin{equation}\label{weighted}
+ \WF(L)\le \frac{10}{3}a^{2/5}X^{3/5}
+            +29000 R^{9/20}X^{11/20}+130\sqrt X .
+\end{equation}
+\end{proposition}
+
+Here $X$ denotes a reference side. Choosing $X$ and $R$ before fixing
+the trial side $L$ will let us prescribe a tile count. Taking $X=L$ and
+$R=1-r$ proves Theorem~\ref{main} over the entire interval.
+
+\begin{proof}
+At $\Delta=0$ the upright grid suffices. Otherwise set
+\[
+ x=\min\{(X/a)^{1/20},(X/32)^{1/16}\},\qquad
+ m=\lceil x^8\rceil,\qquad t=1/m .
+\]
+Then $x\ge512$, $ax^{20}\le X$, and $8m^2\le32x^{16}\le X$.
+At least one of the last two bounds on $X$ is an equality, so
+$L\le ax^{20}+33x^{16}$. Thus
+\[
+ Lt\le ax^{12}+33x^8,\qquad Lt^2\le ax^4+33\le57x^8 .
+\]
+We have $px^4\le\sqrt2$ and $\eta x\le2$, so the explicit wall
+estimate applies. Put $q=(2+906\eta)p\le1$. The height choice in
+Section~\ref{square} gives
+\[
+ h\le 2\Delta m^2+5m\le2\Delta x^{16}+16x^8 .
+\]
+Consequently the cost proportional to the height of one wall satisfies
+\[
+ qh\le4\sqrt2\,R x^{12}+7250 R x^{11}+16x^8 .
+\]
+Here $906\eta p\cdot2\Delta x^{16}\le7248\Delta x^{11}$.
+Using the full wall estimate, including for very short walls, gives
+\[
+\begin{aligned}
+ \WF(L)&\le 2Lt+4(qh+50m)+2Lt^2\\
+       &\le \frac{10}{3}a x^{12}+29000 R x^{11}+650x^8 .
+\end{aligned}
+\]
+Finally $ax^{12}=a^{2/5}(ax^{20})^{3/5}$,
+$Rx^{11}=R^{9/20}(Rx^{20})^{11/20}$ and $5x^8\le\sqrt X$.
+Since $R\le a$, these estimates prove~\eqref{weighted}.
+\end{proof}
+
+The terms in \eqref{weighted} reflect two distinct sources of error.
+The first error comes from resetting the wall and decreases with the
+shortfall. The last one pays for the cap on $m$ and the integer choices.
+In particular, if $L=k+1-\Delta$ with $0\le\Delta\le1$, then
+\[
+  W(L)\le\WF(L)\le \frac{10}{3}(12\sqrt2\,\Delta)^{2/5}L^{3/5}
+             +O\big(\Delta^{9/20}L^{11/20}+\sqrt L\big).
+\]
+Thus $\WF(L)=o(L^{3/5})$ whenever $\Delta\to0$, with no condition on
+the speed of approach. The error is smaller than the displayed leading
+term if $\Delta L^{1/4}\to\infty$.
+
+\clearpage
+\section{Prescribing the number of tiles}\label{inverse}
+
+Write $s(n)$ for the least side that holds $n$ tiles and
+$\withangles{s}{4}(n)$ for the least such side using at most four
+orientations. Define
+\[
+       \rho(n)=\lceil\sqrt n\rceil-\sqrt n,\qquad
+       A=\tfrac{10}{3}3^{2/5}=5.1728185797\ldots .
+\]
+
+\begin{theorem}\label{side}
+Uniformly over positive integer counts,
+\[
+ s(n)\le\withangles{s}{4}(n)\le
+ \sqrt n+A\rho(n)^{2/5}n^{-1/5}+O(n^{-9/40}).
+\]
+For $n\ge2^{370}$ the error in this upper bound can be taken to be
+\begin{equation}\label{sideerror}
+       14500\,\rho(n)^{9/20}n^{-9/40}+65n^{-1/4}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $X=\sqrt n$, $R=\rho(n)$, and suppose first that $X\ge2^{185}$.
+Take $L=X+d$ with
+\[
+ d=A R^{2/5}X^{-2/5}+14500 R^{9/20}X^{-9/20}+65X^{-1/2}.
+\]
+If $L\ge\lceil X\rceil$, the upright grid at $\lceil X\rceil$ contains
+at least $n$ tiles. This includes all perfect squares. Otherwise
+$\Delta=\lceil X\rceil-L=R-d$ belongs to $(0,R]$ and $X\le L<X+1$.
+Since $\frac{10}{3}(12\sqrt2)^{2/5}=2A$, Proposition~\ref{trial} gives
+\[
+               \WF(L)\le2Xd\le L^2-n .
+\]
+At least $n$ tiles therefore fit. Discarding any surplus preserves the
+orientation bound. This proves \eqref{sideerror}.
+
+For $1\le n<2^{370}$ use the three-orientation estimate
+$\withangles{s}{3}(n)\le\sqrt n+1000n^{-1/5}$ from~\cite{counts}.
+Since $n^{1/40}<610$, the error $610000n^{-9/40}$ suffices in this range
+and also dominates \eqref{sideerror} for larger $n$.
+\end{proof}
+
+The error is additive. Near the next perfect square the correction can
+be smaller than the error, and the grid bound
+$\withangles{s}{4}(n)\le\lceil\sqrt n\rceil$ remains available.
+
+\begin{corollary}\label{extra}
+The cost of fitting the first extra tile satisfies
+\[
+ \limsup_{k\to\infty} k^{2/5}\big(s(k^2+1)-k\big)
+      \le \frac{10}{3}3^{2/5}.
+\]
+\end{corollary}
+\begin{proof}
+For $n=k^2+1$ we have $\rho(n)\le1$ and $\sqrt n-k\le1/(2k)$.
+Theorem~\ref{side} bounds the scaled difference by
+$A+O(k^{-1/20})$.
+\end{proof}
+
+\paragraph{Formalization.}
+Lean checks the \leanfile{CappedScale}{choice of scale},
+\leanfile{Envelope}{uniform waste estimate}, \leanfile{Trial}{trial count},
+\leanfile{Inverse}{two side bounds} and \leanfile{FirstExtra}{limsup}.
+The large constants and thresholds
+are sufficient for these estimates and have not been optimized.
+
+\clearpage
+\section{Reusing one positive tilt}\label{three}
+
+How much do we lose if the two layers must use the same tilted rows?
+Write $\withangles{W}{3}(L)$ for the least waste with at most three
+orientations. We retain the central stacks of Section~\ref{square} and
+change the geometry of the four ends.
+
+\begin{theorem}\label{threeupper}
+Put $\Delta=1-r$ and $B_r=16\sqrt{4/3}\,\Delta$. For $L=k+r$,
+uniformly on $0\le r\le 1-\varepsilon$ for each fixed $\varepsilon>0$,
+\[
+ \withangles{W}{3}(L)\le \tfrac{10}{3}B_r^{2/5} L^{3/5}
+                                      +O_{\varepsilon}(L^{11/20}).
+\]
+The ratio of this upper coefficient to the coefficient in
+Theorem~\ref{main} is $(32/27)^{1/5}=1.0345637159\ldots$.
+In particular, at $r=1/2$ the new upper coefficient is $8.111524558576\ldots$.
+\end{theorem}
+
+For each fixed $0<r<1$, the limit in Section~1 and the separate
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/SharpWaste/Gap/Strict.lean}{Lean proof of the strict three-orientation gap} give
+\[
+  1<\liminf_{k\to\infty}\frac{\withangles{W}{3}(k+r)}{W(k+r)}
+    \le\limsup_{k\to\infty}\frac{\withangles{W}{3}(k+r)}{W(k+r)}
+    \le (32/27)^{1/5}.
+\]
+The size of the gap is unknown. We give the changes to the construction
+below. The \threefile{Upper}{formal construction} also checks explicit
+constants in the error estimates.
+
+\subsection{Two different spacings}
+
+The wall slope and the reciprocal number of slots now differ. For a
+large integer $\ell$ set
+\[
+ t=1/(2\ell),\quad m=3\ell,\quad q=1/m=2t/3,\quad
+ c=1-q,\quad p=\sqrt{2q-q^2},\quad s=p/c .
+\]
+The three slopes are $0,-t,s$. Keep $D=\sqrt{1+t^2}$, $X=x-ty$,
+$\eta=p^{1/4}$ and the target $\Phi$ of Section~\ref{wall}.
+The incoming cut has slope $\sigma=s-qv$.
+We want $W$ in $[W_*(v),W_*(v)+4t]$, where
+\[
+ W_*(v)=m-1+p(v-1/2)+400t .
+\]
+Choose the change of marker from the table and set
+$\sigma'=s-qv'$, $b=\lceil(1+W_*(v')-W)/t\rceil$ and $d=M+\sigma'$.
+Use the last column to obtain the level $M$ from $b$.
+\[
+\begin{array}{c|ccc}
+ & v & v'-v & M-b-400t\\ \hline
+ \text{right} & u & 2/3+2p & 2/3+2p\\
+ \text{left} & u+2/3 & -2/3+4p/9 & p
+\end{array}
+\]
+In each row of the table $0\le u\le1/4$. If the right layer starts
+at $u_0$, the left layer takes $u=u_0+2p$. As before $W'=W-1+td$ belongs to the next
+width interval, since $0<d-b<2$. Each pair increases $v$ by exactly
+$22p/9$. This fixed increment lets us count the pairs before a reset.
+
+\subsection{Where the tilted rows end}
+
+With $e=0$ on the right and $e=1$ on the left, set
+\[
+ R=1+\big(\tfrac32(1-e)-v\big)p,\qquad
+ n_i=\left\lfloor\frac{3i}{2R}\right\rfloor,\qquad
+ I_j=\left\lceil\frac{2R(j+1)}3\right\rceil .
+\]
+Use the placements in Section~\ref{ordinary} with $(C,P)=(c,p)$ on both
+sides, pitch $a'=1/c+5q^2$ and $d_0=1/(c+p\sigma)$.
+There are $(m-n_i)_+$ tiles in row $i$ and $(b-I_j)_+$ in column $j$.
+Indeed $n_i>j$ exactly when $i\ge I_j$, so the total is $mb$ even for
+empty rows or columns. Consecutive omissions differ by at most two.
+The row separation argument applies with $\zeta=qvc d_0$ and $v\le1$.
+The column starts still have clearance $3t$ in $Y=y-\sigma x$.
+
+Here is the width calculation that determines $R$. For a nonempty row
+put $z=qn_i$. Then $ti=Rz+O(t)$ and $d_0\le1-q+vpq$.
+The greatest $X$ in the row, plus $(1-e)n_iD$ for the columns beside it,
+is at most
+\[
+\begin{aligned}
+ m+p-(1-z)+vp(1-z)-\tfrac32p\big(1-(1-e)z\big)-ti+O(t)
+ &=m-1+p(v-1/2)+O(t).
+\end{aligned}
+\]
+The $z$ terms cancel. For a column use $tI_j=Rqj+O(t)$.
+The width required on either side is at most
+\[
+ j+1-\big(1+(3/2-v)p\big)qj+O(t)\le m-1+p(v-1/2)+O(t).
+\]
+On the left the extra term $-3pqj/2$ comes from $-t\sigma j$.
+The expression increases up to $j=m-1$, so the last slot is covered.
+The \threefile{Clearance}{width estimates} fit within the $400t$ reserve.
+
+To check the top take $(i,n)=(i,n_i)$ or $(I_j,j)$ for an occupied row
+or column. Since $ti=Rqn+O(t)$ and $a'-1=q+O(q^2)$,
+\[
+ i(a'-1)+(1-e)pti\le
+ \begin{cases}
+ (2/3+2p)qn+40t & (e=0),\\
+ (2/3-4p/9)qn+40t & (e=1).
+ \end{cases}
+\]
+Indeed the linear coefficients in $p$ are $2-2u/3$ and $-4/9-2u/3$.
+On the right the change of cut adds at most
+$(2/3+2p)(1-qn)+O(t)$, since $x\le m-n+O(1)$ at the row end or column
+foot. In a sloping column the projection of the stack onto $y-\sigma'x$
+saves $p(1-ti)+O(t)$, offsetting the extra $p$ from the first edge.
+On the left $x\ge n$ and the change of cut subtracts at least
+$(2/3-4p/9)qn$. The upright column adds at most $\sigma=p+O(t)$.
+These are the two \threefile{Tops}{top bounds} $y-\sigma'x\le M$.
+
+\subsection{The price of a pair}
+
+Since $1/t=2m/3$, completing the square in the target difference
+\eqref{cost} now gives, before rounding the upright column,
+\[
+ (W-m+1)d + m\left(d-b-\frac{2/3+v'-v}{2}\right)
+                     +\frac{t}{2}(d-2m/3)^2 .
+\]
+We have $d=2m/3+O(mp)$, so the quadratic term is $O(1)$.
+Substitution from the table gives the respective costs
+\[
+ mp(5/3+2u/3)+O(1),\qquad mp(17/9+2u/3)+O(1).
+\]
+Changing $u$ by $2p$ costs only $O(1)$ here. For $u=O(\eta)$ the
+\threefile{Pair}{pair} therefore costs at most $(32/9+O(\eta))mp$
+and advances by $(4/3+O(p))m$. The cost per unit height is
+$(8/3+O(\eta))p$.
+
+\subsection{Restoring the cut}
+
+Starting at zero, use $J=\lceil 3\eta/(11p)\rceil$ pairs. The final
+marker is $2v_*/3$, where $v_*=11pJ/3$ belongs to $[\eta,\eta+4p]$.
+In Section~\ref{reset} take $z=\min(1,\max(0,qx))$ and retain $N,A,\xi$
+and both functions $u_R,u_T$. Multiply every displacement $V$ of
+\eqref{resetshape} and every reset marker by $2/3$. Thus the new cut
+is $F(x)=sx-2V(x)/3$. The entry step still brings the width to
+$[W_R,W_R+4t]$ for $W_R=m-1+10\xi$, using $m-2$ upright columns.
+
+For a ramp or tent $u$ retain $I_j=\lceil u(j+1/2)/t\rceil$.
+Since $t/q=3/2$, the active slots in row $i$ satisfy
+\[
+ \tfrac32ai<j+\tfrac12<m-\tfrac32(1-a)i,\qquad
+ L_i=\lfloor\tfrac32 ai+1/2\rfloor.
+\]
+Use $a'=1/c+10qp$ and the same placement rule with $Q(x)=cx+pF(x)$.
+The increase of $L_i$ is now at most two per row. Hence the error $E$
+in the two projections of Section~\ref{reset} lies in $[-2kq,4kq]$
+for rows $k$ apart. If $j'\le j$ and $x'>x$, then $x'-x\le4kq/c$.
+The displacement $2V/3$ has slope at most $s$, so the excess pitch
+$10qp$ still separates the rows.
+
+For the first reserved right slot $h$ (or $h=m$ at the wall),
+$h-L_i+3i/2\ge m-1$. The row ends at
+$x\le L_i+p+c(h-L_i)+4\xi$ by the bound on $pV$ in Section~\ref{reset}.
+As $y\ge i$ this gives $X+(m-h)D<W_R$. The left slots clear the
+row by $x\ge L_i$. The columns use the same feet as before with the
+new pitch and cut. In a right column $tI_j\ge u(j+1/2)$ still holds,
+so the columns clear each other. For $|x-j-1/2|\le5$ we now have
+$I_j(a'-1)\le 2u(x)/3+17p$. Consequently the
+\threefile{ResetPacking}{layer} has $mb$ tiles below
+$F(x)+b+2u(x)/3+40p$.
+
+Choose $b=\lceil(1+T-W)/t\rceil$, targeting $T=W_R$ except on the
+last tent, when $T=W_*(0)$. Put $d=b+2u(0)/3+40p+s$.
+The change in the marker is $2(2u(0)-1)/3$, so the middle term
+in the target difference reduces to $m(40p+s)$. Each step costs
+$O(m\xi)$. The same cap columns recover at least
+$mv_*/3-O(m\eta^2)$ tiles, since scaling the triangular sum by $2/3$
+costs at most one extra rounding unit per column. Thus the
+\threefile{Cycle}{whole reset} costs $O(m\eta^2)$.
+This is $O(\eta p)$ per unit height of the preceding run since
+$Jp\asymp\eta$.
+
+\subsection{From a wall to a square}
+
+For $w\in[W_*(0),W_*(0)+1]$ start as in Section~\ref{finish},
+using $m-3$ columns under the first cut since $W_*(0)$ can be below
+$m-1$. Run full cycles while $H\ge12Jm$. A pair advances between
+$m$ and $2m$ and the reset fits in the remaining $10Jm$ since $N\le J$.
+Below this threshold keep using ordinary pairs while $H\ge4m$.
+At most $12J$ more pairs fit and the drift stays $O(\eta)$.
+Finish with $m-2$ upright columns. The start and finish cost $O(m)$
+in total. For $h\le2m$ one may simply use $m-2$ upright columns.
+The \threefile{Wall}{wall estimate} for every height is
+\[
+              (8/3+3800\eta)ph+50m
+\]
+when $\eta\le1/256$ and $1/t\ge10^8$.
+
+Use Section~\ref{square} with $1/t=2\ell$ in the central stacks.
+All four walls use the same three orientations modulo a quarter turn.
+Each has height at most $2\Delta/t^2+5/t$. Thus the leading costs are
+\[
+         2Lt+\frac{64}{3}\sqrt{4/3}\,\Delta t^{-3/2},
+         \qquad p^2=4t/3-4t^2/9 .
+\]
+Their sum is minimized at $t=(B_r/L)^{2/5}$. With
+$x=(L/B_r)^{1/20}$ take $\ell=\lceil x^8/2\rceil$, so that
+$1/t\in[x^8,x^8+2]$ and $\eta=O(1/x)$. The
+\threefile{Optimize}{rounded estimate} gives
+\[
+ \withangles{W}{3}(L)\le \tfrac{10}{3}B_r^{2/5}L^{3/5}
+       +125000(L/B_r)^{11/20}
+ \qquad\text{if } L\ge32\max\{512,8/\Delta\}^{20}.
+\]
+This proves Theorem~\ref{threeupper}. Finally $(B_r/A_r)^2=32/27$,
+giving the stated \threefile{Coefficient}{comparison of coefficients}.
+
+\begin{thebibliography}{4}
+\bibitem{bui}
+H.~D.~Bui, \emph{Square packing with $O(x^{0.6})$ wasted area},
+\href{https://arxiv.org/abs/2508.04603}{arXiv:2508.04603}, 2025.
+\bibitem{three}
+H.~Karakuş, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-suffice-for-optimal-order-square-packing.pdf}{\emph{Three orientations suffice for optimal-order square packing}},
+working manuscript, 2026.
+\bibitem{counts}
+H.~Karakuş, \href{https://github.com/Hakkush-07/square-packing/blob/main/papers/smaller-squares-for-goebel-packings.pdf}{\emph{Smaller squares for Göbel packings}},
+Theorem~4, 2026.
+\bibitem{mcc}
+R.~McClenagan, \emph{Optimally packing a large square by unit squares},
+\href{https://arxiv.org/abs/2602.01484}{arXiv:2602.01484}, 2026.
+\end{thebibliography}
+
+\end{document}
