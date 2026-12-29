@@ -49524,7 +49524,9 @@ issues:
     note: >-
       Left out of the register on 29 December 2026 (lane-ay-1229, think-hcun): T-596 holds the other
       eight counts, and the three results are no longer queued for the joint upload on think-31o1.
-      Shorter packings are registered at all three (T-558, T-561, T-601).
+      Shorter packings are registered at all three (T-558, T-561, T-601). Until then the record
+      held this as the owner's question, with report order at the three counts; how report order
+      treats them is not decided here and stays on think-8f45.
   - what: Use the credits of the comment of 23 December for the eight pinwheels
     state: queued
     source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
@@ -49538,7 +49540,9 @@ issues:
     source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
     note: >-
       T-596 registers the latest and smallest version at each of the eight counts and no earlier one
-      (lane-ay-1229, think-hcun, 29 December 2026).
+      (lane-ay-1229, think-hcun, 29 December 2026). Until then the record held whether any earlier
+      version is recorded as the owner's question; nothing records one, and that question stays on
+      think-8f45.
   beads: [think-8f45, think-uq5s, think-hcun]
   answer_bead: think-8f45
   replies:
