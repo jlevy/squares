@@ -5,13 +5,13 @@ title: "Validate #1501's five-unit statement (T-591) and 22 lower bounds (T-592)
 kind: task
 status: open
 priority: 2
-version: 10
+version: 11
 labels:
   - intake
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 created_at: 2026-12-29T14:25:21.359Z
-updated_at: 2026-12-29T18:33:13.885Z
+updated_at: 2026-12-29T19:59:38.319Z
 ---
 Validation owed by #1501's registration (import bead think-r58e) of T-591, de Winter's five-unit statement s(n)^2 >= min{(k + 1)^2, n + 5}, strict where s(n) < k + 1, for the 572 nonsquares 442 to 1023 (21 <= k <= 31), and T-592, 22 strict lower bounds from s(442) > 21.149 to s(965) > 31.145, both V0/C0 under A3 (registered on lane-au-1229, not yet on main). Source: JoostdeWinter/square-packing five_units_dec29/ at c94cd7679ba1e71d93152e3f64fc8ed097516d4b (13:25:37Z), the only commit touching the folder (it is unchanged at 07982ab). Retained in packing/resources/web/de-winter-five-units-2026-12-29/, with SquarePacking.pdf.
 
@@ -31,3 +31,5 @@ Validation owed by #1501's registration (import bead think-r58e) of T-591, de Wi
 2026-12-29 (coord-1225): corrected the description's account of the engine's review. The #1290 review read six of that folder's program files in full (its Source Code Audit), but none under accelerated/, the engine #1501 runs, so lane AU's account stands; the description now names both.
 
 2026-12-29 (coord-1225, PR 1503 round 1): review C's C8 recomputed the three covers' totals (16.7614, 16.857, 16.933 in #1461's periodic format; C, S and P equal prices.csv at all 16 rows; 15-period masses 1002 - 0.324245, 1008 - 0.285378, 1013 - 0.400289; all six covers period 1 between c and N - c). Its receipts are not retained, so T-591's open item keeps its wording; what remains after C8 is that the 15-period boards still give every unit square mass at least 1, which rests on #1461's PROOF.md and verify.py, unread. C6: the six extensions now have the not_registered key fifteen-period-extensions-1001-to-1013. C1: the record's verified entries settle all 390 counts 37 to 440 in the strict form (checks/rows_6_to_20.py), so rows 6 to 20 are left unregistered; whether T-591's registered scope should cover them too is the owner's question.
+
+2026-12-29 (coord-1225, from lane BD, lane-bb-1229, slice 2, not yet on main): The final reply of #1501 names this bead for four things: the read of the area engine, the replay of the 19 tables with controls, the independent confirmation by the clean room of #1246's review (about 6.5 processor-hours), and the totals of the three covers that family.csv extends to 1002, 1008 and 1013. Two decisions are the owner's, as the reply says: whether T-591's registered scope takes in rows 6 to 20, and whether to register the 15-period extensions' sides at 1001, 1002, 1007, 1008, 1012 and 1013. If the author answers either question, read the answer into #1501's entry as a follow-up comment.

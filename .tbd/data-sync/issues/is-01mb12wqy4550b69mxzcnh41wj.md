@@ -5,7 +5,7 @@ title: "Intake of #1501: s(n)^2 >= min{(k+1)^2, n + 5} for k = 21..31 and 22 rai
 kind: task
 status: in_progress
 priority: 1
-version: 7
+version: 8
 delegate: lane-au-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T14:22:28.804Z
-updated_at: 2026-12-29T15:52:29.402Z
+updated_at: 2026-12-29T19:59:40.623Z
 started_at: 2026-12-29T14:22:44.496Z
 ---
 Issue #1501 by JoostdeWinter, opened 2026-12-29T13:38:03Z: for every k from 6 to 31, a square of side at most sqrt(k^2 + 6) holds at most k^2 unit squares; more strongly s(n)^2 >= min{(k + 1)^2, n + 5} for k^2 < n < (k + 1)^2. Karakus (Five units above the area bound, Corollary 2) proved k = 6..20 and k >= 610; the cases k = 21..31 are new. Of the 24 values Karakus's method leaves open there, 5 rest on earlier lower bounds (#1290, #1325, #1344, #1399, #1405, #1416, #1461, #1494, per PROOF.md) and 19 on new cell-and-segment tables, which also raise 22 lower bounds up to n = 1000. Files: JoostdeWinter/square-packing tree/main/five_units_dec29, added by c94cd76 (13:25:37Z). Stages 1-3 on a branch from PR 1502's head, opened with #1500's slice once PR 1502 merges.
@@ -113,3 +113,5 @@ it clears when lane AT's register merges. Drafts (not posted):
 scratchpad/pass-1229/ack-1501.md and news-1501.yaml. Open for the owner: whether to
 register family.csv's 15-period extensions at 1001..1015 (six exceed the record), and
 think-cq12's description (pin, table format, unregistered inputs, price).
+
+2026-12-29 (coord-1225, from lane BD, lane-bb-1229, slice 2, not yet on main): Stage 7 recorded (01dc475e97). #1501's entry is now closed, dated 2026-12-29. It records the final reply, issuecomment-8197537845 (jlevy, 19:37:33Z), which states T-591 and T-592 at V0/C0, recorded and current, mentions the three results not registered (five-units-rows-6-to-20, capacity-k-plus-one-tenth, fifteen-period-extensions-1001-to-1013) and names think-cq12. read_through moves to that reply. The notes add the deploy as for #1500 (t-591.html and t-592.html 200 at V0/C0) and the close (completed, 19:37:34Z). They also record the reply's two owner decisions: whether T-591's scope takes in rows 6 to 20, and whether to register the six extensions. They record its two questions, which are for information only: whether the 15-period extensions are part of #1461's claim, and whether the one-core logs can be added. Neither question is under awaiting_author, since the reply says nothing waits on either. `check_requests --report` now shows #1501 closed with no reply due. #1501's optional News item (news-1501.yaml) is held for the owner and was not added.

@@ -5,7 +5,7 @@ title: "Intake of #1500: s(1590) = 40 (de Winter, the #1496 checker), so s(k^2 -
 kind: task
 status: in_progress
 priority: 1
-version: 7
+version: 8
 delegate: lane-at-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T14:22:28.106Z
-updated_at: 2026-12-29T15:17:47.129Z
+updated_at: 2026-12-29T19:59:37.502Z
 started_at: 2026-12-29T14:22:43.688Z
 ---
 Issue #1500 by JoostdeWinter, opened 2026-12-29T13:36:52Z: s(1590) = 40, by a cell-and-segment weight table of side 1/24 on the 40 x 40 board (total weight 1589.988 < 1590), checked by a verify.c the author says is identical in its mathematical part to #1496's. With T-587 (s(1671) = 41) and T-555 (asa.jp, k >= 42) it would give s(k^2 - 10) = k for every k >= 40. Files: JoostdeWinter/square-packing tree/main/s1590_proof, added by c94cd76 (13:25:37Z) with a link fix in 07982ab (13:26:50Z). Stages 1-3 (triage, packet, registration as reported under owner decision A3) on a branch from PR 1502's head, opened as its own PR once PR 1502 merges. The audit of verify.c is shared with think-6uza.
@@ -45,3 +45,5 @@ Stages 2 and 3, lane-at-1229, 2026-12-29 15:35Z, committed locally on branch lan
 - 63b16a903e release: re-pin DATA_REVISION to 85d34a23 (release_pin --check passes).
 Validation: packing-validate --records 54/54 steps (116 s and 147 s); the 17-file pytest set 1630 passed (998 s); acquire_source --check PACKET_MATCHES_ITS_CONTRACT; check_added_blobs --base 2a5341cc61 --head HEAD PASS; check_release_impact --baseline-ref 2a5341cc61 every candidate disposed.
 Stage 4 owed on think-6uza: read verify.c's two statements beyond #1496's audit; replay side40.txt with the packaged checker (no log of it exists: Changes.md says the logged run used a more permissive input guard). Drafts (not posted): pass-1229/ack-1500.md, pass-1229/news-1500-t590.yaml.
+
+2026-12-29 (coord-1225, from lane BD, lane-bb-1229, slice 2, not yet on main): Stage 7 recorded (01dc475e97). #1500's entry in packing/campaign/result-requests.yaml is now closed, dated 2026-12-29. It records the final reply, issuecomment-8197537149 (jlevy, 19:37:31Z), which states T-590 at V0/C0, recorded and current, and names think-6uza and think-6y7b. read_through moves to that reply. The notes add the deploy (Pages deployment 8939997066, success 19:22:28Z; check_published_site --commit e73b9c946a 11,525 of 11,525; t-590.html 200 at V0/C0) and the close (completed, 19:37:32Z). They also add what the reply adds: it asks nothing; the 21-minute one-core repetition has no log in the folder; and s(k² − 10) = k for k ≥ 40 is not registered as a result of its own. `check_requests --report` now shows #1500 closed with no reply due. T-590's News item (intake-2026-12-29-de-winter-s1590, S4, PR 1503) is in 341047b65d.
