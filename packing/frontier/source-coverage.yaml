@@ -19611,6 +19611,27 @@ sources:
   notes: 'T-588 (V0/C0, S5) and T-589 (V0/C0, S5): registered immediately under owner decision A3 pending
     the local audit of verify.c, shared with T-586 by the checker''s identity over the range the issue names,
     its replay and the independent checker of think-6uza.'
+- id: de-winter-1500-s1590-exact-2026-12-29
+  title: Joost de Winter’s cell-and-segment proof of s(1590) = 40 (issue 1500)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/07982abaf876930b0223a467ea08da125f794533/s1590_proof
+  local: resources/web/de-winter-s1590-exact-2026-12-29/
+  source_key: '[de Winter s1590 exact 2026-12-29]'
+  scope:
+    n_values:
+    - 1590
+  reviewed: '2026-12-29'
+  source_date: '2026-12-29'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-s1590-exact-2026-12-29/README.md
+  evidence:
+  - E-de-winter-1500-s1590-report
+  notes: 'T-590 (V0/C0, S4): registered immediately under owner decision A3 pending the local audit of
+    verify.c, shared with T-586 by the checker''s identity over the range the issue names, its replay
+    and the independent checker of think-6uza.'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15
