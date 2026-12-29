@@ -5,7 +5,7 @@ title: "Intake #1496 (de Winter): s(891) = 30 and s(1671) = 41 by cell-and-segme
 kind: task
 status: in_progress
 priority: 1
-version: 3
+version: 4
 delegate: lane-ar-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T08:41:31.455Z
-updated_at: 2026-12-29T09:33:42.609Z
+updated_at: 2026-12-29T09:53:48.263Z
 started_at: 2026-12-29T08:41:37.411Z
 ---
 Stages 1 to 6 of packing/campaign/result-import.md for jlevy/squares#1496 (JoostdeWinter, 2026-12-29T07:36:07Z): retain and pin JoostdeWinter/square-packing s891_s1671_proof at a commit, triage, enter the requests record, and register s(891) = 30 and s(1671) = 41 as reported at V0/C0 under owner decision A3, following #1490 (T-579, think-6y7b). Open the review and replay bead. No source program is run; no CPU-hour replay. Coordinator: coord-1225 (think-sy2r).
@@ -46,10 +46,17 @@ Stages 1 to 6 of packing/campaign/result-import.md for jlevy/squares#1496 (Joost
 - Validation: packing-validate --records is green but for one step, "documentation and release impact agree". In that step render_changelog fails on six News items owed on main for PR 1495 (T-576 to T-580 at S5, T-585 at S4). That debt is the pass's stage 7 follow-up; this branch does not settle it. T-586 and T-587 are reported as owed after the merge.
 - pytest: 832 passed and 74 skipped over the eleven register, request and status files. The site set had 695 passed, 100 skipped and 3 failed. All three failures are results.html at 1,955,316 bytes against its 1,950,000 budget: main is 1,949,553 at 585 results, and RESULTS_ROOM_THROUGH is 583.
 
+## Results page budget, settled at coord-1225's request
+
+- e365cec4e9 site: the results.html ceiling moves from 1,950,000 to 2,000,000 (HARD_HTML_LIMIT) as a measured choice under think-k8vt's intake step. It is changed in tests/test_overview.py PAGE_CEILINGS and devtools/site_urls.py PAGE_BUDGET_EXCEPTIONS, both with a dated clause, and RESULTS_ROOM_THROUGH moves from 583 to 596.
+- Measured: 1,955,316 bytes at 587 results, P90 row 4,761. T-586's and T-587's rows (2,878 and 2,885 bytes) are the whole 5,763-byte difference from main's 1,949,553, so the seven-day term is 0. That leaves 44,684 bytes, 9 rows, with 1,835 to spare; projected 1,998,165.
+- No-public-change record 2026-12-29-lane-ar-1229-results-page-ceiling: all four papers byte-identical. release_pin --check still passes on 5f87cc30d68e.
+- Tests: tests/test_overview.py, tests/test_site_urls.py and the result-page budget test, 542 passed. The three that failed before pass now.
+- The lightening is think-onf6.
+
 ## Open for the coordinator or owner
 
-- The results.html budget, which every lane registering this pass reaches. Either move the ceiling to HARD_HTML_LIMIT under think-k8vt's intake step, which leaves about 9 rows, or lighten the table.
-- News for PR 1495 (six items), which this branch needs before its records tier is green.
+- News for PR 1495 (six items) is carried by PR 1497. Merge main into this branch after PR 1497 merges; until then this branch's records tier fails one step.
 - The S5 and S4 scores are drafted, and so are the News entry and the announcement for the PR description.
-- think-6y7b's W7 consumers should add T-586 and T-587. This lane does not own think-6y7b.
+- think-6y7b: T-586 and T-587 were added to its W7 consumers as a note. The bead stays claimed by lane-am-1229.
 - The reply is drafted at pass-1229/ack-1496.md, not posted. After the merge, regenerate it with check_requests --draft 1496 and compare.
