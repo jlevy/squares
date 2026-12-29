@@ -5,14 +5,14 @@ title: "Import Joost de Winter: light refinements of public Kaggle layouts at n 
 kind: task
 status: open
 priority: 2
-version: 2
+version: 3
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T08:37:03.334Z
-updated_at: 2026-12-16T21:02:49.103Z
+updated_at: 2026-12-29T18:50:31.788Z
 ---
 Issue 1281 (account JoostdeWinter, opened 2026-12-16T08:23:30Z, no comments at triage): "Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts, with light refinements at 805, 911 and 980". Found by the sweep of lane t1278 (think-1mx0) at about 08:40Z; it was not in that lane's brief. Entered in result-requests.yaml with triage pending. Nothing fetched, checked or run.
 
@@ -31,3 +31,16 @@ Open, for the owner or the import, not decided here: whether these three ride wi
 ## Notes
 
 2026-12-16 (lane-t1309, think-00q5): the author's comment on issue 1281 of 20:26:29Z (issuecomment-7784677023) is read into the entry as a note, read_through moved; no result key added. It is an update pointer, "no credit requested", to other people's public Kaggle layouts below the SquareMath values at 17 counts: 804 (new, in no list of issues 1271, 1278, 1279 or 1281) and 16 counts already in issue 1279's list of 183 where the public side improved (401, 461, 577, 603, 627, 647, 696, 748, 749, 751, 754, 866, 871, 965, 973, 984). Sources as named: goodpjw2008 dataset v191 (8 counts), Alex Chilton dataset v195 (4), seddiktrk dataset v14, "adaptation of prvsiyan, CC BY-SA 4.0" (749), and an avazaku Kaggle notebook (754, 804, 866, 871); the last two are sources no entry named before. Sides and decreases are in the entry's note. Nothing fetched, no side compared with main. For the owner, not decided: whether these 17 pointers ride with issue 1279's import (think-224f) or this bead, credit per count, licences, versions to pin.
+
+2026-12-29 (coord-1225, from lane AY, lane-ay-1229, not yet on main; held for slice 3 until results.html is lightened, think-onf6):
+
+2026-12-29 (lane-ay-1229, think-hcun): #1281's three counts are registered as T-597
+(V3/C3) under A2. 805 and 911 come from SquareMath-1281-805-911-980.zip and 980 from
+three-refinements.2.zip, the smaller side at each count, as the review and its Pass 2
+addendum decided.
+At 911 T-561 holds a shorter side, so T-597 is superseded there.
+The per-count credits are stated as goodpjw2008's per_n.csv, as the author gives them.
+Kind per count is not decided here.
+The review's receipts and Route 2 program are outside Git, so T-597 names only
+V-sqpack-verify as a verifier and the review's Controls table as its control record.
+The requests entry is recorded closed.
