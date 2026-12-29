@@ -331,8 +331,8 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # The three newest S5 items lead the box: the intake pass of 29 December's reported
-    # proofs by Joost de Winter and Hakan Karakuş's lower bounds (T-576..T-585 at V0/C0,
+    # The three newest S5 items lead the box: the intake pass of 29 December, with Joost
+    # de Winter's reported proofs and Hakan Karakuş's lower bounds (T-576..T-585 at V0/C0,
     # with T-581/T-582 at V3/C3), Wave 6 PR 2's beyond-horizon V3/C2 milestones and A3
     # reports (T-540..T-555, 28 December), and Wave 6 PR 1's confirmed Lean 4 milestones
     # at n = 17, 19, and 28 (T-465, T-534..T-539, 27 December). Earlier S5 items,
