@@ -68255,8 +68255,8 @@ results:
       C3 verified lane.
 
       Version 1.2, 2026-12-29 (think-eihn, lane-az-1229): FFMeat''s comment of 29 December 2026 on #1357
-      (issuecomment-8189079377) reports version 1.2 of the source (tag v1.2,
-      a7455e430393cc564d8d11afdd629f1585c0f0f7), which proves the same statement with the 27 decide
+      (issuecomment-8189079377) reports version 1.2 of the source (tag v1.2), which proves the same
+      statement with the 27 decide
       +native evaluations replaced by certificates the Lean kernel checks, and for which `#print axioms
       Sq28.squares_in_squares_28` reports only propext, Classical.choice and Quot.sound, in a clean
       build of 9,786 modules run by the submitting project; uniqueness and stability still use v1.1. The

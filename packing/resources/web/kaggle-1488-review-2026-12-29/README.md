@@ -102,7 +102,8 @@ its credit, are the owner's (`think-pu2m`).
 | the same | 330 | `per_n.csv`, for its credit columns | 384,582 | `3888cd99ad29d71f90ae2e9745526bb67d5c1c22aec595709a6344a72d7a81d3` |
 
 Both were fetched at 17:43Z from the same API address as above, each into a new empty
-directory; the dataset's Kaggle metadata gives CC BY 4.0 and a current version of 335.
+directory; the dataset's Kaggle metadata, read at 17:42Z, gives CC BY 4.0 and lists
+versions up to 335.
 Nothing of them is retained.
 
 [`programs/check_818.py`](programs/check_818.py) is this check's driver, run from
