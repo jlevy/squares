@@ -6579,8 +6579,9 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_00
 #: left), then, at 1,300,000 bytes, 229 on 22 October and 9 more (4,654 + 263 bytes
 #: each, in the 48,385 bytes left). A fixed count, so the room does not slide up with
 #: every registration (#514's review B, finding B1). The intake that passes the count
-#: re-measures the page, its timing included, and either lightens the table or moves
-#: the ceiling as a measured choice (`think-v1qe`): at 1,500,000 bytes, 250 on 26 October
+#: re-measures the page, its timing included, and lightens the table (`think-onf6`);
+#: while the ceiling stood below `HARD_HTML_LIMIT` it could instead move the ceiling as
+#: a measured choice (`think-v1qe`): at 1,500,000 bytes, 250 on 26 October
 #: and 17 more (4,674 bytes each, in the 81,702 bytes left), timing not re-measured; at
 #: 1,600,000 bytes, 273 on 5 November and 18 more (4,661 bytes each, in the 88,606 bytes
 #: left), timing not re-measured; at 1,512,211 bytes on 6 November the margin at 291 is
@@ -6652,9 +6653,9 @@ def test_the_results_page_has_room_through_its_room_count(results: str) -> None:
     assert len(found) <= RESULTS_ROOM_THROUGH, (
         f"results.html holds {len(found)} results, past RESULTS_ROOM_THROUGH = "
         f"{RESULTS_ROOM_THROUGH}: the intake that passes the count re-measures the page, "
-        "its timing included, and lightens the table or moves the ceiling as a measured "
-        "choice before it moves the count, as the comment above RESULTS_ROOM_THROUGH "
-        "says (the table's lightening is think-onf6)"
+        "its timing included, and lightens the table (think-onf6) before it moves the "
+        "count, as the comment above RESULTS_ROOM_THROUGH says; the ceiling is "
+        "HARD_HTML_LIMIT and does not move"
     )
     more = RESULTS_ROOM_THROUGH - len(found)
     projected = size + more * row

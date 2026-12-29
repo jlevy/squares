@@ -84,14 +84,15 @@ and 1,656.73 CPU-seconds; the scalar runs took 785.02 and 2,309.17.
 The unmodified checker of asa.jp’s $k^2 - 10$ repository, `upstream/verify_exact.c`, was
 also run on both tables, and its logs are partial runs, not its acceptance of either
 table. Its rows cover each start column once with no open box (2,990,378,862 and
-9,123,315,302 bound evaluations in all), but no invocation reached the checker’s own
-verdict. The first run of each side stops after start column 11 (`logs/upstream30a.log`,
-`logs/upstream41a.log`) and the second after column 12 (`logs/upstream30b.log`,
-`logs/upstream41b.log`), cut off, as the source states, when the compute environment
-restarted. So neither prints the closing lines, the smallest accepted bound and PARTIAL
-RUN or PROVED, that `verify_exact.c` prints only once the requested columns finish.
-The later runs, in `logs/upstream30c.log` and `logs/upstream41c.log`, each cover one
-column and end in the checker’s own “PARTIAL RUN: … no claim”. The source calls these runs
+9,123,315,302 bound evaluations in all), but no invocation covered every start column,
+so none printed PROVED. The first run of each side stops after start column 11
+(`logs/upstream30a.log`, `logs/upstream41a.log`) and the second after column 12
+(`logs/upstream30b.log`, `logs/upstream41b.log`), cut off, as the source states, when the
+compute environment restarted. So neither prints the closing lines, the smallest accepted
+bound and PARTIAL RUN or PROVED, that `verify_exact.c` prints only once the requested
+columns finish. The ten later runs, two in `logs/upstream30c.log` (columns 13 and 14) and
+eight in `logs/upstream41c.log` (13 to 20), each cover one column and end in the checker’s
+closing line for a partial range, “PARTIAL RUN: … no claim”. The source calls these runs
 supplementary checks.
 
 New against asa.jp’s method, by `Changes.md`: the two tables, a crossing bound for each
@@ -146,11 +147,14 @@ They decide the premises below and nothing about the covering.
   trailing entry, a signed entry, and a corner cell at $16d$, which lifts the mass over
   the count.
 - [`checks/transcripts.py`](checks/transcripts.py) ([output](checks/transcripts.txt)):
-  each of the eleven logs covers its start columns once with no open box, states the
-  deficit $K^2$ less the exact total, and ends as the prose says; the four full runs end
-  in their PROVED lines, the AVX-512 totals agree with `Proof.pdf` page 5, the upstream
-  checker’s runs together cover each column once with the stated combined counts, and
-  the starting boxes are $(24\lceil K/2 \rceil)^2 \cdot 27$.
+  each of the ten run logs (all but `logs/diagnostics.log`, which has no column rows)
+  covers its start columns once with no open box and states the deficit $K^2$ less the
+  exact total; the four full runs end in their PROVED lines; the two AVX-512 runs’
+  totals agree with `Proof.pdf` page 5; and the upstream checker’s runs together cover
+  each column once with the stated combined counts. The receipt also lists the first 40
+  characters of each upstream invocation’s last line, and the endings described above
+  are read from the logs, not asserted. It prints the starting boxes,
+  $(24\lceil K/2 \rceil)^2 \cdot 27$, from the formula, compared with nothing.
 - [`checks/checker_diffs.py`](checks/checker_diffs.py)
   ([output](checks/checker-diffs.txt)): the lines GNU `diff` removes and adds between
   the checkers, the measure of the #1490 intake, whose 307 it reproduces. `verify.c` (645

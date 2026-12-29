@@ -43,5 +43,8 @@ reason: >-
   after that measurement, at 7fcf1af534, and the same command with --path
   packing/frontier/results.yaml on that tree gives the same outcome: the three papers
   byte-identical, 43 files each, and the explainer's 55 files deterministic and different
-  from the baseline only in its Markdown and HTML. No PDF was printed; each prints from
+  from the baseline only in its Markdown and HTML. Review C's wording (C5 in T-586's and
+  T-587's notes, C7 in #1496's summary) landed at 3b459fe41d, and the same command with
+  --path packing/frontier/results.yaml --path packing/campaign/result-requests.yaml on
+  that tree gives the same outcome again. No PDF was printed; each prints from
   that HTML. Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

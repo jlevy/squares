@@ -76401,7 +76401,8 @@ results:
 
       asa.jp's unmodified k^2 - 10 checker was also run on the table, but its logs are
       partial runs, not its acceptance: each start column is covered once with no open
-      box, and no invocation reached the checker's own verdict (packet README).
+      box, but no invocation covered every start column, so none printed PROVED (packet
+      README).
     next_rung: >-
       Auditing verify.c's changes and replaying side30.txt with controls would promote T-586
       to V3/C3; an independent checker of the cell-and-segment format would add a second
@@ -76503,7 +76504,8 @@ results:
 
       asa.jp's unmodified k^2 - 10 checker was also run on the table, but its logs are
       partial runs, not its acceptance: each start column is covered once with no open
-      box, and no invocation reached the checker's own verdict (packet README).
+      box, but no invocation covered every start column, so none printed PROVED (packet
+      README).
     next_rung: >-
       Auditing verify.c's changes and replaying side41.txt with controls would promote T-587
       to V3/C3; an independent checker of the cell-and-segment format would add a second
