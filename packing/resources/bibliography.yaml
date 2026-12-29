@@ -9226,6 +9226,38 @@ sources:
       the exact side, after FFMeat's mark proofs for 29 and 40. The folder states that AI
       models did all of it under Joost de Winter's direction: Claude Opus 5.6, Gemini Neon and
       GPT-6.3 Astra, which completed it.
+  - key: '[de Winter s41 second check 2026-12-29]'
+    authors:
+    - de Winter
+    credit: de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-29'
+    lineage: independent
+    note: >-
+      JoostdeWinter/square-packing at 79b8acae1f6a56cbd63aa6b99436d0c81b6725c9
+      (s41_proof/second_check/, MIT, jlevy/squares#1489; packet
+      de-winter-1489-s41-second-check-2026-12-29): a second check of 21 of the 37 exceptional
+      cases of [de Winter s41 exact 2026-12-28], by the checker of its ordinary cases on a board
+      of side 6.9266931, above the exact side, with 320 angle steps; the other 16 cases and the
+      exact side rest on the folder's gpt/ programs alone. Claude Opus 5.6 is disclosed as
+      making the check under Joost de Winter's direction; reported, not run here.
+  - key: '[de Winter PDF sources 2026-12-29]'
+    authors:
+    - de Winter
+    credit: de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-29'
+    lineage: independent
+    note: >-
+      JoostdeWinter/square-packing at 8323c89818e0e86e75db62065306ac96e7745492 (pdf_sources/,
+      MIT, jlevy/squares#1498; packet de-winter-pdf-sources-2026-12-29): the Python and
+      ReportLab scripts of SquareMath-775-832.pdf (note.py and refs.py, the originals) of [de
+      Winter s775 s832 exact 2026-12-29] and of Proof.pdf (make_proof.py, written afterwards
+      to give the same PDF) of [de Winter s891 s1671 exact 2026-12-29]; no TeX. GPT-6.3 Astra
+      is disclosed as writing the notes and the scripts, and Claude Opus 5.6 as preparing the
+      folder and comparing the PDFs.
   - key: '[goodpjw2008 Union Register v324 2026-12-28]'
     authors:
     - goodpjw2008

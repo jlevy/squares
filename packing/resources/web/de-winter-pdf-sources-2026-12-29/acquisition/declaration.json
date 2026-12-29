@@ -1,0 +1,35 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "joostdewinter-square-packing",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "8323c89818e0e86e75db62065306ac96e7745492",
+  "source_commit": "8323c89818e0e86e75db62065306ac96e7745492",
+  "retrieved_at_utc": "2026-12-29T17:16Z",
+  "git_scope": "A clone without blobs of JoostdeWinter/square-packing made at 2026-12-29T17:16Z, with a sparse checkout of pdf_sources/, s775_s832_proof/ and s891_s1671_proof/ at 8323c89818e0e86e75db62065306ac96e7745492 (committed 2026-12-29T17:01:11Z, 'Add the sources of the proof notes on 775, 832, 891 and 1671 squares', authored by Joost de Winter with a Co-Authored-By trailer naming Claude Opus 5.6), the head and main by git ls-remote at 17:16:20Z and the only commit that touches pdf_sources/. The author's comment on jlevy/squares#1498 of 17:05:21Z (issuecomment-8193301717) links pdf_sources/ at that commit, so the pin is the comment's. For the intake of that comment (bead think-cokq, lane-ax-1229 of the intake pass of 29 December 2026, epic think-sy2r). The scope is the root LICENSE, the folder pdf_sources/, and README.md and SHA256SUMS of s775_s832_proof/ and of s891_s1671_proof/, the other four files the commit changes. The root LICENSE is pinned identical to the copy the packet de-winter-s952-exact-2026-12-28 retains, and the eleven files of pdf_sources/fonts/ are pinned by digest only; everything else is retained byte-identical. No source program was built or run in writing this packet.",
+  "archived_dir": "square-packing",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by the root LICENSE; pdf_sources/ has no licence file of its own. The fonts under pdf_sources/fonts/, pinned here and not retained, carry their own licences there: DejaVu-license.txt for the five DejaVu fonts (the Bitstream Vera licence, DejaVu's changes in the public domain), Inter-OFL.txt and Lora-OFL.txt for the three Inter and Lora fonts (SIL Open Font License 1.1). The author submitted the folder to jlevy/squares in #1498 (issuecomment-8193301717).",
+  "claims": [
+    "pdf_sources/README.md and the comment on jlevy/squares#1498 of 17:05:21Z: both proof notes were made with Python and the ReportLab library, so there is no TeX. note.py, with its helper refs.py, is the original source of s775_s832_proof/SquareMath-775-832.pdf (775 and 832 unit squares); the original script of s891_s1671_proof/Proof.pdf (891 and 1671 unit squares, jlevy/squares#1496) could not be found, and make_proof.py was written afterwards to give the same PDF. build.py makes both PDFs again from the tables and logs of the two proof folders and does not repeat the proofs; requirements.txt names numpy>=1.24, Pillow>=10 and reportlab==4.4.10; plain28.json, plain29.json, guided28.json and guided29.json hold the measured times note.py prints.",
+    "pdf_sources/README.md: on 29 December 2026 both PDFs were made again with these files, and compared with the PDFs in the proof folders the text is the same and every page is the same picture at 150 dots per inch. The comment adds that the tables, the logs and the program verify.c did not change. GPT-6.3 Astra wrote the notes and these scripts under the direction of Joost de Winter; Claude Opus 5.6 wrote build.py, adapted make_proof.py to this folder and compared the PDFs (the README); 'GPT-6.3 Astra wrote the notes and the scripts. Claude Opus 5.6 prepared the folder and compared the PDFs' (the comment).",
+    "s775_s832_proof/README.md and s891_s1671_proof/README.md: each now says, after its link to the PDF, 'Its source is in [pdf_sources](../pdf_sources).', and each folder's SHA256SUMS changes the README's line only."
+  ],
+  "scope": [
+    "LICENSE",
+    "pdf_sources",
+    "s775_s832_proof/README.md",
+    "s775_s832_proof/SHA256SUMS",
+    "s891_s1671_proof/README.md",
+    "s891_s1671_proof/SHA256SUMS"
+  ],
+  "pinned_only": [
+    {
+      "match": "LICENSE",
+      "reason": "Retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/LICENSE"
+    },
+    {
+      "match": "pdf_sources/fonts/**",
+      "reason": "Eight TrueType fonts of 3,369,416 bytes that the scripts embed in the two PDFs, and their three licence texts; they decide nothing in either proof, and no project tool builds the PDFs. Pinned by digest only."
+    }
+  ]
+}

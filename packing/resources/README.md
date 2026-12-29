@@ -3181,6 +3181,25 @@ review.
   one border step; reported, un-audited here.
   Retained in the same packet.
 
+- **[de Winter s41 second check 2026-12-29]** — Joost de Winter,
+  JoostdeWinter/square-packing@79b8acae (`s41_proof/second_check/`, MIT licence,
+  jlevy/squares#1489): a second check of 21 of the 37 exceptional cases of
+  [de Winter s41 exact 2026-12-28], by the checker of its ordinary cases on a board of
+  side 6.9266931, above the exact side; the other 16 cases and the exact side rest on
+  the folder’s `gpt/` programs alone.
+  Claude Opus 5.6 is disclosed as making the check; reported, not run here.
+  Retained in
+  [web/de-winter-1489-s41-second-check-2026-12-29/](web/de-winter-1489-s41-second-check-2026-12-29/README.md).
+
+- **[de Winter PDF sources 2026-12-29]** — Joost de Winter,
+  JoostdeWinter/square-packing@8323c898 (`pdf_sources/`, MIT licence,
+  jlevy/squares#1498): the Python and ReportLab scripts of `SquareMath-775-832.pdf` of
+  [de Winter s775 s832 exact 2026-12-29], the originals, and of `Proof.pdf` of
+  [de Winter s891 s1671 exact 2026-12-29], written afterwards to give the same PDF;
+  there is no TeX. GPT-6.3 Astra and Claude Opus 5.6 disclosed.
+  Retained, but its fonts, in
+  [web/de-winter-pdf-sources-2026-12-29/](web/de-winter-pdf-sources-2026-12-29/README.md).
+
 - **[goodpjw2008 Union Register v324 2026-12-28]** pins goodpjw2008’s Kaggle dataset
   Squares in Squares Union and Register Packings, version 324 (CC BY 4.0), by its
   versioned address and the SHA-256 digests of `submission.csv` and `per_n.csv`, which

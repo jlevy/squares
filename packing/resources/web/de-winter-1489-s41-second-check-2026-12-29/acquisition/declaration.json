@@ -1,0 +1,30 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "joostdewinter-square-packing",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "79b8acae1f6a56cbd63aa6b99436d0c81b6725c9",
+  "source_commit": "79b8acae1f6a56cbd63aa6b99436d0c81b6725c9",
+  "retrieved_at_utc": "2026-12-29T17:16Z",
+  "git_scope": "A clone without blobs of JoostdeWinter/square-packing made at 2026-12-29T17:16Z, with a sparse checkout of s41_proof/second_check/ (and so the files directly in s41_proof/) at 79b8acae1f6a56cbd63aa6b99436d0c81b6725c9 (committed 2026-12-29T16:00:27Z, 'Add a second check of 21 of the 37 exceptional cases for 41 squares', authored by Joost de Winter with a Co-Authored-By trailer naming Claude Opus 5.6), the commit that adds s41_proof/second_check/ and the last that touches s41_proof/; the head by git ls-remote at 17:16:20Z, 8323c89818e0e86e75db62065306ac96e7745492, changes nothing under s41_proof/. No issue or comment names the commit; the pin is this packet's, for jlevy/squares#1489 (bead think-cokq, lane-ax-1229 of the intake pass of 29 December 2026, epic think-sy2r). The packet de-winter-1489-s41-exact-2026-12-28 retains the folder at 8acb498, its only earlier commit. The scope is what 79b8aca adds and changes, s41_proof/second_check/, ARGUMENT.md, README.md and SHA256SUMS, with the folder's LICENSE; LICENSE is pinned identical to that packet's copy and everything else is retained byte-identical. The lines of the folder's SHA256SUMS for the five files hold against the checkout. No source program was built or run in writing this packet.",
+  "archived_dir": "square-packing",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by s41_proof/LICENSE, unchanged since 8acb498 and byte-identical to the root LICENSE. The author submitted the folder in jlevy/squares#1489.",
+  "claims": [
+    "s41_proof/second_check/README.md: second_check/ checks 21 of the 37 exceptional cases again with another program, the checker in ../checker/ that was written for the 37,489 ordinary cases separately from the programs in ../gpt/, run on a board of side 6.9266931, slightly larger than L* = 6.92669309446880..., with the angles divided into 320 steps; a case impossible on that board is impossible on every side up to L*. trees.txt lists the 21 cases with the way each is divided: all nine cases that ../gpt/S41-Exact-Hard/nine/ treats with one set of marks, and 12 of the 28 that need the marks turned by 90 degrees there. For the other 16 the program found no proof on this board; the known packing belongs to some of them, so those cannot be excluded on a board larger than L*. These 16 cases and the exact side still rest on the programs in ../gpt/ alone. check.py takes less than a minute and its last line must start with PASSED. 'Claude Opus 5.6 made this check on 29 December 2026, directed by Joost de Winter.'",
+    "s41_proof/second_check/check.py: copies ../checker/, replaces 'constexpr D HALF=3.46335;' in engine.h by HALF = 6.9266931/2, builds check.cpp with -DKBINS=320, requires each tree's set to be exceptional.txt's at the tree's index, and requires PASS for exactly the 21 cases; it uses run.py's build helper and is not used by run.py.",
+    "s41_proof/README.md and ARGUMENT.md, as 79b8aca changes them: the table of what was checked now reads '21 of the 37 exceptional cases: separate programs by GPT and Claude (second_check/)' and 'the other 16 exceptional cases and the exact side: the programs in GPT's archive only'; 'For 16 exceptional cases and the exact side there is no second, separately written program yet. There is no Lean proof, and no person has reviewed the argument yet.' ARGUMENT.md section 8 says the same."
+  ],
+  "scope": [
+    "s41_proof/ARGUMENT.md",
+    "s41_proof/LICENSE",
+    "s41_proof/README.md",
+    "s41_proof/SHA256SUMS",
+    "s41_proof/second_check"
+  ],
+  "pinned_only": [
+    {
+      "match": "s41_proof/LICENSE",
+      "reason": "Unchanged since 8acb498; retained by the packet de-winter-1489-s41-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-1489-s41-exact-2026-12-28/source/s41_proof/LICENSE"
+    }
+  ]
+}
