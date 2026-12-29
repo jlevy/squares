@@ -5774,3 +5774,56 @@ repositories:
       none of the four commits carries a report from outside the project that the record
       lacks. Nothing to import. Read by `git log` and `git diff
       --stat` from cd7d18918c to cd97d3b5ae.
+  # The daily intake pass of 29 December 2026, lane AM (lane-am-1229, coord-1225, under the
+  # epic think-sy2r): JoostdeWinter/square-packing at 591f56ddbdb4, six commits of 28
+  # December past the 5aa5ddde read, by `git ls-remote` at 02:05Z on 29 December, read from
+  # a bare clone by `git log`, `git show --stat`, `git diff` and `git ls-tree`; nothing
+  # built or run. Each commit is mapped to the bead that owns it.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c1e86ec56c124257a32ed5da6a04dd1cafee2b07
+    read_on: '2026-12-29'
+    bead: think-v6py
+    note: >-
+      Four commits of 28 December past the 5aa5ddde read build two folders, none with a
+      co-author trailer: ce10ef4 (06:41:26Z, "Add proofs of s(58) = 8, s(93) = 10 and
+      s(217) = 15", 28 files, 15,086 lines added, among them ten lines of the root
+      README.md) adds s58_proof/ and s93_s217_proof/; 3b869ec (08:15:10Z) corrects Step 5
+      and clarifies Steps 4, 6 and 7 of s58_proof/PROOF.md with its PDF, READMEs and
+      SHA256SUMS; fa7d921 (08:26:09Z) changes one sentence of s58_proof/README.md and a
+      comment of search/find_tree.cpp; c1e86ec (08:30:34Z) updates both READMEs. c1e86ec
+      is the pin jlevy/squares#1485 names for s(58) = 8 by a directional-selector table
+      (s58_proof/, 19 files, 1,363,647 bytes), and think-v6py owns s58_proof/ until a
+      packet pins it.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: c1e86ec56c124257a32ed5da6a04dd1cafee2b07
+    read_on: '2026-12-29'
+    bead: think-pae0
+    note: >-
+      Read through c1e86ec, as above. s93_s217_proof/ (8 files, 7,892,131 bytes, with the
+      program s58_proof/verify.cpp) holds the tables for s(93) = 10 and s(217) = 15 that
+      jlevy/squares#1486 reports at the same pin, and think-pae0 owns it until a packet
+      pins it.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 591f56ddbdb416f62257b5b25cbd105a5f668aa9
+    read_on: '2026-12-29'
+    bead: think-pwx9
+    note: >-
+      8acb498 (20:30:00Z on 28 December, "Add a candidate proof of the exact side for 41
+      unit squares", no co-author trailer, 883 files, 54,348 lines added, among them four
+      lines of the root README.md) adds s41_proof/, among it eight Windows executables
+      under s41_proof/windows/: the candidate proof that s(41) = 6.926693094468802…, the
+      side of Schadt's packing as Ellsworth optimized it, by 45 marks, which
+      jlevy/squares#1489 reports. think-pwx9, the import of #1489, owns it until a packet
+      pins it.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 591f56ddbdb416f62257b5b25cbd105a5f668aa9
+    read_on: '2026-12-29'
+    bead: think-4qxq
+    note: >-
+      591f56d (21:41:15Z on 28 December, "Add a candidate proof that 952 unit squares need
+      side 31", with a Co-Authored-By trailer naming Claude Opus 5.6), the head, adds
+      s952_proof/ (17 files, 1,242,595 bytes) and two lines of the root README.md: s(952)
+      = 31 by a cell-and-segment table and verify31.c, an adaptation of asa.jp's
+      exact/verify_exact.c, which jlevy/squares#1490 reports. think-4qxq owns it until a
+      packet pins it. The root README.md lines of this commit, 8acb498 and ce10ef4 only
+      describe the three folders, so they hold nothing to import of their own.
