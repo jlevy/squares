@@ -7,6 +7,7 @@ jlevy/squares#1501, rows 6 <= k <= 20 against the record's verified sources, lan
   First holder: the case records' verified lanes 276, T-454 (V3/C3) 93, T-442 (V3/C3) 21.
   family.csv's justifications: #1325 and #1344 276, six deletions / #1290 and s(190) 72, #1325 26, s(75) = 9 / #1309 6, s(44) = 7 5, s(59) = 8 5.
   Case lanes read from the decimal, less 1e-9: [5, 10, 11, 17, 18, 19, 27].
+  Control, the same sources without the case records' lanes: 146 counts left unsettled, so the test can fail (refused).
 
 Each count (the held bound, its source, family.csv's relation and side):
   37: >= 6.5003172346 from n-037.md verified lane; family.csv > 6.5003172346 (#1325); strict form settled

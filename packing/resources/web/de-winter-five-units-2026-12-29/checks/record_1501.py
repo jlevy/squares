@@ -18,10 +18,13 @@ for n <= 324; the universal floors and the exact families s(k^2 - d) = k for d <
 `devtools.assemble_n1024_lower_bounds` derives; the families past d = 7 that the register
 holds (T-540, T-548, T-555); and Karakus's mid-row family s(k^2 + k - 5) > k + 1/2 (T-395).
 A family value the assembly derives from a register entry is kept only at the counts in
-that entry's own scope.n_values, so a general statement is never credited beyond its
-registered scope: T-427's s(k^2 - 6) = k, whose scope ends at 320, is not credited at the
-eleven counts K^2 - 6 from 478 to 1018, which T-442's s(K^2 - 7) = K (in its scope) with
-G-006 holds instead (review C of PR 1503, C5). The record is then closed under
+that entry's own scope.n_values, so the assembly never credits a general statement
+beyond its registered scope: T-427's s(k^2 - 6) = k, whose scope ends at 320, is not
+credited at the eleven counts K^2 - 6 from 478 to 1018, which T-442's s(K^2 - 7) = K (in
+its scope) with G-006 holds instead (review C of PR 1503, C5). The other candidates (the
+families past d = 7, the mid-row family, the corollaries and the stated values) are not
+filtered by scope; a copy that filters them too gives the same receipt (review D of PR
+1503, D6). The record is then closed under
 monotonicity (G-006) and G-007's verified border step
 s(n) >= s(n + 2 floor s(n) + 1) - 1 (T-365, T-396), to a fixpoint. The results this
 program's comparison registers are left out, so a value of #1501 is never compared with
