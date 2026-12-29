@@ -23,8 +23,9 @@ reason: >-
   notes; no other entry, register field, rung, status, claim, case lane, house, drawing or
   n = 11 bound changes, and no paper's methods or layout. The same branch adds the News
   item, delivery and coverage of pull request 1502 to packing/site-changelog.yaml and
-  CHANGELOG.md, which are no paper's input. On the tree at ef827c6874,
-  devtools.compare_paper_renders --baseline origin/main (695291a0c0) --path
+  CHANGELOG.md, which are no paper's input. On the tree at ef827c6874, and again after
+  the coordinator corrected the deployment's time in #1498's notes to its success status,
+  16:16:03Z, devtools.compare_paper_renders --baseline origin/main (695291a0c0) --path
   packing/campaign/result-requests.yaml rendered each paper into empty site directories,
   the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and
   once with main's copy of the path swapped in: all four papers are byte-identical across

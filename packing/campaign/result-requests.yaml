@@ -65499,7 +65499,7 @@ issues:
 
     The project's final comment of 29 December 2026 (16:32:46Z, issuecomment-8192362846),
     posted from the jlevy account after the deploy of 695291a0c0, the merge of pull
-    request 1502 (Pages deployment 8935726296, live at 16:16:32Z; `check_published_site
+    request 1502 (Pages deployment 8935726296, success 16:16:03Z; `check_published_site
     --commit 695291a0c0` 11,503 of 11,503; t-588.html and t-589.html answer 200 at
     V0/C0); read_through moves to it. The issue was closed as completed at 16:32:53Z, and
     the entry's state follows. think-mpqw, the answer bead, closes only once the pull
