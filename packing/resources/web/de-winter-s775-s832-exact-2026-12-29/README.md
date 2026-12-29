@@ -157,9 +157,16 @@ source. They decide the premises below and nothing about the covering.
   ([output](checks/checker-diffs.txt)): the issue’s comparison, made here. In each file
   the lines from `#include <stdint.h>` to the line before `#ifndef NO_MAIN` (lines 42 to
   598 of #1496’s `verify.c`, 46 to 602 of this one, 557 lines and 34,809 bytes) are
-  identical byte for byte, and a copy with one character changed in that range is
-  caught. Outside it GNU `diff` counts 7 lines removed and 32 added (12 changed lines in
-  the header comment, 27 in `main`). With comments stripped, the ordinary build differs
+  identical byte for byte. The lines before the range (1 to 41 of #1496’s file, 1 to 45
+  of this one) hold nothing but comments and whitespace, which the program checks with
+  comments blanked: no preprocessor directive, no other code and no line continued by a
+  backslash, so nothing before the range changes how it compiles. Its control is a copy
+  of this `verify.c` with `#define SQPACK_CONTROL 1` inserted before
+  `#include <stdint.h>`. The copy’s range is still identical byte for byte, so only the
+  check of the lines before it can tell the two apart; the program reports the copy as a
+  change that affects the range’s compilation, and exits 1 if it does not. Outside the
+  range GNU `diff` counts 7 lines removed and 32 added (12 changed lines in the header
+  comment, 27 in `main`). With comments stripped, the ordinary build differs
   in two statements: the sides 28 and 29 in place of 30 and 41, and the deficit’s floor
   required to equal 9 in place of at least 9 or 10, followed by the read of the
   attribution line. The guided build adds `#include "guidance.h"` and five more

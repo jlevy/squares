@@ -5,13 +5,22 @@ Written for the triage of jlevy/squares#1498 (bead think-mpqw). It compiles and 
 checker: it reads both files' bytes. The issue says that the lines of ``verify.c`` from
 ``#include <stdint.h>`` to the line before ``#ifndef NO_MAIN`` are identical, character
 for character, to those of #1496's ``verify.c``. This program finds both markers in each
-file (each must occur exactly once), compares the two ranges byte for byte, and counts
-the lines GNU ``diff`` removes and adds over the whole files and over the parts outside
-the range. For the parts outside the range it then strips C comments, resolves
-``#ifdef Q24_GUIDED`` as undefined (the ordinary build, which every full run of
-``logs/side*.log``, ``plain*.log`` and ``scalar*.log`` used) and as defined (the guided
-build), and prints each run of C statements that differs, so the nature of every
-difference is on the receipt.
+file (each must occur exactly once) and compares the two ranges byte for byte. An
+identical range compiles identically only if nothing before it changes what the
+preprocessor and the compiler see when they reach it, so it also reads each file's
+prefix, the lines before the range, with comments blanked: it counts the preprocessor
+directives there, the lines holding anything but comments and whitespace, and the lines
+continued by a final backslash, and calls the range's compilation unchanged only when
+the ranges are identical and all three counts are zero in both files. Its control is a
+copy of the new file with ``#define SQPACK_CONTROL 1`` inserted before ``#include
+<stdint.h>``, whose range is still identical byte for byte, and which the program must
+report as a change that affects the range's compilation; it exits 1 if it does not.
+It then counts the lines GNU ``diff`` removes and adds over the whole files and over
+the parts outside the range. For the parts outside the range it strips C comments,
+resolves ``#ifdef Q24_GUIDED`` as undefined (the ordinary build, which every full run
+of ``logs/side*.log``, ``plain*.log`` and ``scalar*.log`` used) and as defined (the
+guided build), and prints each run of C statements that differs, so the nature of
+every difference is on the receipt.
 
 Usage, from ``packing/``::
 
@@ -32,6 +41,12 @@ TOKEN = re.compile(
     r"\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'|\w+|!=|==|<=|>=|&&|\|\||<<|>>|\+=|-=|->|\S"
 )
 COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
+#: A string or character literal, kept, or a comment, blanked to spaces with its newlines
+#: kept, so that line numbers survive and a comment marker inside a literal is not read.
+LEXEME = re.compile(
+    rb"\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|/\*.*?\*/|//[^\n]*", re.DOTALL
+)
+CONTROL = b"#define SQPACK_CONTROL 1\n"
 
 
 def split(data: bytes) -> tuple[list[bytes], int, int]:
@@ -43,6 +58,55 @@ def split(data: bytes) -> tuple[list[bytes], int, int]:
     if len(starts) != 1 or len(ends) != 1 or ends[0] <= starts[0]:
         raise ValueError("each marker must occur once, START before END")
     return lines, starts[0], ends[0]
+
+
+def blank_comments(data: bytes) -> bytes:
+    """``data`` with every comment's characters but its newlines turned to spaces. An
+    unterminated ``/*`` is left as it is, so it reads as code."""
+
+    def blank(match: re.Match[bytes]) -> bytes:
+        found = match.group()
+        if found.startswith((b"/*", b"//")):
+            return re.sub(rb"[^\n]", b" ", found)
+        return found
+
+    return LEXEME.sub(blank, data)
+
+
+def prefix_report(lines: list[bytes], start: int) -> tuple[list[int], list[int], list[int]]:
+    """For the lines before the range, the 1-based numbers of the preprocessor
+    directives, of the lines holding anything but comments and whitespace, and of the
+    lines a final backslash continues onto the next."""
+    raw = lines[:start]
+    masked = blank_comments(b"".join(raw)).splitlines()
+    directives = [i + 1 for i, line in enumerate(masked) if line.lstrip().startswith(b"#")]
+    code = [i + 1 for i, line in enumerate(masked) if line.strip()]
+    continued = [i + 1 for i, line in enumerate(raw) if line.rstrip(b"\r\n").endswith(b"\\")]
+    return directives, code, continued
+
+
+def compiles_alike(
+    old: tuple[list[bytes], int, int], new: tuple[list[bytes], int, int]
+) -> tuple[bool, list[str]]:
+    """Whether the new file's range compiles as the old one's does, by the identity of
+    the ranges and the emptiness of both prefixes, with one line of evidence per file."""
+    (ol, os_, oe), (nl, ns, ne) = old, new
+    same = b"".join(ol[os_:oe]) == b"".join(nl[ns:ne])
+    clean = True
+    notes = []
+    for name, lines, start in (("old", ol, os_), ("new", nl, ns)):
+        directives, code, continued = prefix_report(lines, start)
+        clean = clean and not (directives or code or continued)
+        notes.append(
+            f"{name} prefix, lines 1..{start}: preprocessor directives {_lines(directives)};"
+            f" lines with anything but comments and whitespace {_lines(code)};"
+            f" lines continued by a backslash {_lines(continued)}"
+        )
+    return same and clean, notes
+
+
+def _lines(numbers: list[int]) -> str:
+    return "none" if not numbers else "at line " + ", ".join(map(str, numbers))
 
 
 def gnu_diff(old: bytes, new: bytes) -> tuple[int, int]:
@@ -134,11 +198,24 @@ def main(argv: list[str]) -> int:
         f"range identical byte for byte: {same} ({len(new_range):,} bytes,"
         f" sha256 {hashlib.sha256(new_range).hexdigest()})"
     )
-    middle = ns + (ne - ns) // 2
-    altered = nl[middle].replace(b";", b",", 1) if b";" in nl[middle] else nl[middle] + b" "
-    control = b"".join([*nl[ns:middle], altered, *nl[middle + 1 : ne]]) != old_range
+    alike, notes = compiles_alike(parts[0], parts[1])
+    out.extend(notes)
     out.append(
-        f"control, one character changed on range line {middle + 1} of new: detected: {control}"
+        "the range compiles as in old (identical range, nothing but comments and"
+        f" whitespace before it in either file): {alike}"
+    )
+    control_parts = split(b"".join([*nl[:ns], CONTROL, *nl[ns:]]))
+    copy_same = b"".join(control_parts[0][control_parts[1] : control_parts[2]]) == old_range
+    copy_alike, copy_notes = compiles_alike(parts[0], control_parts)
+    control = copy_same and not copy_alike
+    out.append(
+        f"control, new with {CONTROL.decode().strip()!r} inserted as line {ns + 1}, before"
+        f" {START.decode()}: range identical byte for byte: {copy_same};"
+        f" {copy_notes[1].removeprefix('new ')}"
+    )
+    out.append(
+        "control: a change that affects the range's compilation:"
+        f" {not copy_alike}; detected: {control}"
     )
     removed, added = gnu_diff(datas[0], datas[1])
     out.append(f"whole files: {removed} removed + {added} added = {removed + added} changed")
@@ -160,7 +237,7 @@ def main(argv: list[str]) -> int:
         )
         out.extend(changes)
     sys.stdout.write("\n".join(out) + "\n")
-    return 0 if same and control else 1
+    return 0 if same and alike and control else 1
 
 
 if __name__ == "__main__":
