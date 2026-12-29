@@ -5,14 +5,14 @@ title: "Validate de Winter's s(891) = 30 and s(1671) = 41 (#1496), verify.c and 
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - intake
   - validation
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 created_at: 2026-12-29T08:58:24.756Z
-updated_at: 2026-12-29T08:58:24.756Z
+updated_at: 2026-12-29T09:34:02.689Z
 ---
 Validation of Joost de Winter's s(891) = 30 and s(1671) = 41 (jlevy/squares#1496, import bead think-tqpp), two cell-and-segment covering tables decided by verify.c, an adaptation of asa.jp's exact checker by way of verify31.c of #1490, at JoostdeWinter/square-packing 1dd41886ad8a6249396958e79bc7ecb7f724f611, s891_s1671_proof/. Opened by lane-ar-1229 in the intake pass of 29 December 2026 (epic think-sy2r). The register entries this serves list it under `unfinished_confirmations`.
 
@@ -29,3 +29,12 @@ Validation of Joost de Winter's s(891) = 30 and s(1671) = 41 (jlevy/squares#1496
 ## One read for #1490 and #1496
 
 The two folders share the method, the 1/24 mesh, the tick scale and asa.jp's rigorous/CORE-PROOF.md, byte for byte. verify.c keeps 370 of verify31.c's 465 lines and the notes CHECK24.md (16 lines removed, 21 added) and tests/ are close; Crossing.md of #1490 is replaced by SmallTilt.md, AllTilts.md and Arithmetic.md. So one review lane can read verify31.c's changes against asa.jp's checker (think-6y7b (1)) and then verify.c's changes against verify31.c, and one independent checker serves T-579 and both entries here. What #1496 adds to that read: the AVX-512 signed-jump bound, the one-sided curvature bounds of the first-order line estimate, the per-edge crossing bound of AllTilts.md, the even side, and d = 2^32 in place of 2^24.
+
+## Notes
+
+Registered on branch lane-ar-1229 (commit 5f87cc30d6, not yet on main) as T-586, s(891) = 30, V0/C0, S5, and T-587, s(1671) = 41, V0/C0, S4. Each entry lists this bead twice under `unfinished_confirmations`.
+
+- Stage 4 audit and replay, C3. Priced from the source's receipts: T-586 at 0.14 CPU-h (AVX-512 path) up to 0.36 (both paths), T-587 at 0.46 up to 1.1. Together that is 0.60 to 1.46 CPU-h.
+- Second route, C3, the W7 checker: T-586 at 1 to 10 CPU-h, as think-6y7b estimates for side 31. T-587 at 2 to 18 CPU-h, the same estimate scaled by board area, (41/31)^2 = 1.75. Both are estimates, not measurements.
+
+think-6y7b's W7 consumer list does not yet name T-586 or T-587. It should, so that one checker serves T-579, T-586 and T-587.
