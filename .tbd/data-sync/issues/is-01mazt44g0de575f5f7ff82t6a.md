@@ -1,0 +1,23 @@
+---
+type: is
+id: is-01mazt44g0de575f5f7ff82t6a
+title: "Stage 4 review of #1493 (Karakuş): s(k^2 + 1) - k = Theta(k^(-2/5)), grid optimal on [k, k + c k^(-2/5)), s(k^2 + m) - k = Theta(k^(-2/5) + m/k), sharp coefficient for m = o(k); the F5 review of the #1245 follow-up, A-032 and Q-015 (67b915fc4a47; T-614)"
+kind: task
+status: open
+priority: 2
+version: 1
+labels:
+  - intake
+  - review
+dependencies: []
+parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+created_at: 2026-12-29T02:29:59.424Z
+updated_at: 2026-12-29T02:29:59.424Z
+---
+Stage 4 mathematical review owed for jlevy/squares#1493 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-614. This is the separate review that finding F5 of docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md asks for, of the follow-up to #1245 that A-032 tracks (think-unl7, at 8be3389); the issue proposes it as the answer to Q-015.
+
+Claim: delta_k = s(k^2 + 1) - k = Theta(k^{-2/5}); the grid is optimal on [k, k + c k^{-2/5}) for every k >= 1 (P(k + t) = k^2); a packing of n > k^2 tiles at side k + eps leaves at least c_0 eps^{-3/2}; uniformly for 1 <= m <= k, s(k^2 + m) - k = Theta(k^{-2/5} + m/k); for fixed 0 < eta < 2, uniformly for 1 <= m <= (2 - eta) k, s(k^2 + m) = sqrt(k^2 + m) + Theta_eta(k^{-2/5}); for m = o(k), s(k^2 + m) - sqrt(k^2 + m) = (A + o(1)) k^{-2/5}, and k^{2/5}(s(k^2 + m) - k) -> A + b/2 when m/k^{3/5} -> b.
+
+Read: the issue, papers/one-more-square-above-a-grid.tex, papers/extra-squares-and-a-fixed-tilt.tex, papers/the-first-extra-square-and-the-waste-transition.tex, docs/adding-squares.md, the statements in SquarePacking/WastedSpace/GridThreshold.lean (lines 39-66), GridThreshold/SideBounds.lean (24-26), OrientationThreshold.lean, AboveGridWaste.lean (89-93), Finite/UniformGap.lean (156-164) and Transition.lean (108-144). Check in particular whether the upper bound is now unconditional (F5's point), and the periodic weight's modification and its phase and Fourier estimates. Blind to the import lane's notes until the verdict is written. The Lean build is priced on its own validation bead.
+
+Done when: a review record gives a verdict, T-614's rung follows it, and A-032 and Q-015 carry the reviewed statement.

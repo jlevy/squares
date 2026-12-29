@@ -1,0 +1,25 @@
+---
+type: is
+id: is-01mazt45kxne1fa6d38dxqv2gx
+title: "Stage 4 review of #1494 (Karakuş): s(n) >= min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)} for every n >= 36, dominating T-180, and 229 lower bounds from n = 315 to 1014 by tapered interpolation of de Winter's covers (67b915fc4a47; T-615, T-616)"
+kind: task
+status: open
+priority: 2
+version: 3
+labels:
+  - intake
+  - review
+dependencies: []
+parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+created_at: 2026-12-29T02:30:00.573Z
+updated_at: 2026-12-29T02:32:59.007Z
+---
+Stage 4 mathematical review owed for jlevy/squares#1494 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-615 (the general bound) and T-616 (the 229 counts).
+
+Claim: for every n >= 36, s(n) >= B(n) = min{k + 1, sqrt(n + 5), 4 + sqrt((k - 4)^2 + m)}, k = floor(sqrt n), m = n - k^2, equivalently W(k + r) >= min{5, 8r} for k >= 6, with B(n) >= Hosono's T-180 at every nonsquare n >= 49 (equality exactly when (k + 1)^2 - n is 1, 2 or 3); and 229 individual lower bounds from n = 315 to n = 1014, from de Winter's 62 periodic covers of #1461 (T-550) extended by whole periods with tapered interpolation (228 of them) or density reduction (n = 924).
+
+Read: papers/a-simple-lower-bound-for-square-packing.tex (three pages) and its inputs, which are themselves unregistered or reported: papers/five-units-above-the-area-bound.tex (W > 5 for k >= 610 and the finite tests below it), papers/a-growing-area-correction-for-square-packing.tex (the perimeter estimate, row 0: L <= 8 + 411 r + 205 r^2), papers/tapered-interpolation.tex, the grid theorem for 6 <= k <= 9 (SquarePacking/Finite/Grid.lean), T-454 and earlier for 10 <= k <= 20, s(K^2 - 6) = K, and de Winter's 21.1936 cover (T-550, V0/C0). Audit SquarePacking/Finite/Simple.lean line 100 (conditional on explicit inputs) and Simple/Comparison.lean line 29. A clean-room recomputation of the 423-pair finite step and of the 229 values is priced on its own validation bead.
+
+Already done here (lane-aq-1229, own code under packing/campaign/issue-intake/2026-12-29-karakus-1494-1446/review/): B(n) evaluated exactly for 36..1024 against the register; it is >= the T-180 floor at all 950 nonsquares 49..1024 (875 strict, 75 ties at gaps 1, 2, 3), and all 229 proposed values exceed every lower bound the register holds at their counts.
+
+Done when: a review record gives a verdict on the proof and its inputs, and T-615's and T-616's rungs follow it.
