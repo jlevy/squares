@@ -1,0 +1,33 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/site_urls.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Fixes from review F of pull request 1504, made by lane BI on lane-bc-1229 over
+  10e8d03bee, to think-onf6's change. In packing/devtools/site_urls.py, results.html's
+  entry in PAGE_BUDGET_EXCEPTIONS keeps its 1,900,000-byte ceiling; its reason names
+  ac4a4fda55 as the commit its 601-result figures were measured at and adds the page as
+  devtools.measure_results_page bytes measures it at 10e8d03bee, 1,838,594 bytes with the
+  room through 614 and 637 unchanged, and docs/project/site-urls.md is re-rendered (F4).
+  No register field, rung, status, claim, case lane, house, drawing or n = 11 bound
+  changes, and no paper's methods or layout. devtools.compare_paper_renders --baseline
+  origin/main (e73b9c946a) --path packing/devtools/site_urls.py rendered each paper into
+  empty site directories, with the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with main's copy of the path swapped
+  in: all four papers are byte-identical across the three renders, the explainer's 55
+  files and 43 for each of the others. Main's copy also lacks lane BC's earlier change to
+  the path, which its own record measures, so the swap covers it too. No PDF was
+  printed; each prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11,
+  v0.1.4 and v0.2.7.
