@@ -19151,6 +19151,86 @@ sources:
   - E-nevska-1443-n304-exact-feasibility
   notes: 'T-575 (V3/C3, S3, jlevy/squares#1443): dedicated in-corpus entry for n = 304 adopted as house
     on 2026-12-28 (no claims_record).'
+- id: kaggle-1488-goodpjw2008-v324-2026-12-28
+  title: goodpjw2008’s Union and Register Packings, Kaggle dataset version 324, at 17 counts (issue 1488)
+  role: source-repository
+  url: https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/324
+  local: resources/web/kaggle-1488-review-2026-12-29/
+  source_key: '[goodpjw2008 Union Register v324 2026-12-28]'
+  scope:
+    n_values:
+    - 362
+    - 366
+    - 530
+    - 539
+    - 542
+    - 577
+    - 578
+    - 627
+    - 786
+    - 795
+    - 816
+    - 842
+    - 852
+    - 859
+    - 901
+    - 919
+    - 970
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-kaggle-1488-goodpjw2008-v324-upper-report
+  - E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+  notes: 'T-600 (V3/C3, S2, jlevy/squares#1488): 17 beyond-horizon exact rational upper bounds read from
+    the public rows and decided on both maintained routes; the source files are pinned by digest, not retained.'
+- id: kaggle-1488-miranda-v4-2026-12-28
+  title: Emanuele Miranda’s Verified Packings, Kaggle dataset version 4, at six counts (issue 1488)
+  role: source-repository
+  url: https://www.kaggle.com/datasets/emanuelemiranda/squares-in-squares-verified-packings/versions/4
+  local: resources/web/kaggle-1488-review-2026-12-29/
+  source_key: '[Miranda Kaggle verified packings v4 2026-12-28]'
+  scope:
+    n_values:
+    - 588
+    - 696
+    - 794
+    - 962
+    - 987
+    - 990
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-kaggle-1488-miranda-v4-upper-report
+  - E-kaggle-1488-miranda-v4-exact-feasibility
+  notes: 'T-601 (V3/C3, S2, jlevy/squares#1488): 6 beyond-horizon exact rational upper bounds read from
+    the public rows and decided on both maintained routes; the source files are pinned by digest, not retained.'
+- id: ffmeat-1462-s40-uniqueness-lean-2026-12-28
+  title: FFMeat’s reported Lean 4 proof that Göbel’s packing of 40 is the only one at its side (issue 1462,
+    version 1.1)
+  role: source-repository
+  url: https://github.com/FFMeat/packing-40-unit-squares/tree/a0a9abc0cca1f5ccff784ab66a209b49f76a90b5
+  local: resources/web/wave6-a3-reported-2026-12-27/
+  source_key: '[FFMeat s40 uniqueness Lean 2026-12-28]'
+  scope:
+    n_values:
+    - 40
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  evidence:
+  - E-ffmeat-1462-s40-uniqueness-lean-report
+  notes: 'T-602 (V0/C0, S3): registered under A3 pending a statement audit and local Lean replay (think-ccbc).'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

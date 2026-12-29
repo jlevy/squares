@@ -5774,3 +5774,40 @@ repositories:
       none of the four commits carries a report from outside the project that the record
       lacks. Nothing to import. Read by `git log` and `git diff
       --stat` from cd7d18918c to cd97d3b5ae.
+  # The intake pass of 29 December 2026, lane lane-ap-1229 (think-sy2r).
+  - url: https://github.com/Mira-Cult/math
+    read_through: 6883e5d9a37eda94e4286991b659ff60e75d199d
+    read_on: '2026-12-29'
+    bead: think-x05n
+    note: >-
+      28 commits past the 85b6380 read, which is an ancestor of the head, all by
+      mira-aegis between 20:40:44 on 26 December and 16:10:13 on 28 December 2026 (UTC
+      -08:00); the head 6883e5d is "Calibrate lambda-successor intrinsic reflection and
+      prove actual paid finite gate crossing". By `git diff --stat` they change 977 files,
+      149,589 lines added and 2,697 removed, 964 of them new: Lean sources under lean/
+      (graded clocks, Laver embedding periods, guarded sequents, PRA logic and others),
+      notes under notes/logic/ (the Laver table portfolio and the arithmetic clock
+      calibration), two lines of README.md and ten of lean/README.md. That is logic and
+      proof theory, with nothing for this record; the two file names that mention a square
+      (a Diagram/Square.lean lemma on renaming squares, and SquareGraph.lean) are logic
+      too. Nothing under notes/geometry/ changes: its tree is cbd0229 at both commits, and
+      that of notes/geometry/unit-square-packing-18/ is e312d2e, the source of T-383 and of
+      the seven-tilt layout whose import think-x05n owns. No bound changes. Read from a
+      blobless clone made without a checkout, by `git log`, `git diff --stat` and `git
+      ls-tree`. Not imported, nothing retained, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: ac303ae4aff3e0636fd167351096d3ccdecbae0a
+    read_on: '2026-12-29'
+    note: >-
+      Main through #1484: the 40 commits past the cd97d3b5ae read (9 by Joshua Levy, 31 by
+      Claude), whose first-parent history is five merges of 28 December 2026. #1480
+      (06f89ccb1a, 02:38:39Z) is Wave 6 PR 4, the adoption and regularization of T-574 at
+      295 and T-575 at 304. #1482 (cd0fcf9cd0, 04:22:35Z) records Wave 6's stage 7 replies
+      and issue dispositions. #1481 (19f942ef85, 04:50:27Z) adopts T-533 as the house at
+      72 (think-vaoh) and re-pins DATA_REVISION. #1483 (53dbcf5fe7, 05:55:15Z) records the
+      follow-up reply on #1467, and #1484 (ac303ae4af, 06:54:50Z) raises a transcriber
+      test's timeout (think-0coc). Together they change 135 files, 11,822 lines added and
+      7,550 removed. The register gains T-574 and T-575, imports of reports by others
+      that the record already maps; none of the commits carries a report from outside the
+      project that the record lacks. Nothing to import. Read by `git log` and `git diff
+      --stat` from cd97d3b5ae to ac303ae4af.

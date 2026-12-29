@@ -1032,7 +1032,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/398.html | cases/398.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/399.html | cases/399.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/4.html | cases/4.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/40.html | cases/40.html | record | overview | 2026-10-03 | 2026-12-27 | live |
+| cases/40.html | cases/40.html | record | overview | 2026-10-03 | 2026-12-29 | live |
 | cases/400.html | cases/400.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/401.html | cases/401.html | record | overview | 2026-12-14 | 2026-12-14 | live |
 | cases/402.html | cases/402.html | record | overview | 2026-12-14 | 2026-12-14 | live |
@@ -2429,6 +2429,9 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-573.html | result/t-573.html | result | overview | 2026-12-27 | 2026-12-27 | live |
 | result/t-574.html | result/t-574.html | result | overview | 2026-12-28 | 2026-12-28 | live |
 | result/t-575.html | result/t-575.html | result | overview | 2026-12-28 | 2026-12-28 | live |
+| result/t-600.html | result/t-600.html | result | overview | 2026-12-29 | 2026-12-29 | live |
+| result/t-601.html | result/t-601.html | result | overview | 2026-12-29 | 2026-12-29 | live |
+| result/t-602.html | result/t-602.html | result | overview | 2026-12-29 | 2026-12-29 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |

@@ -12,6 +12,13 @@ Pointer record for the ten un-audited C/Lean reports registered immediately at `
 - **T-554 (`#1468`, `think-lk13`):** Jacob Budnitz, `s(354) = 19` line-charge certificate (`budnitzjacob-design`, `charges/354/lines.txt`).
 - **T-555 (upstream, `think-fzru`):** asa.jp, `s(k^2 - 10) = k` for `k >= 42` (`asa20261224/squares-k2-minus-10@8c7ba69290`, MIT, read-only statement & mass-deficit audit in `docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md`, `V0/C1`).
 
+Added on 29 December 2026 by the intake pass of that day (lane-ap-1229, `think-sy2r`),
+under the same decision and with no bytes retained:
+
+- **T-602 (`#1462`, `think-ccbc`):** FFMeat, Göbel’s packing of 40 the only one at side
+  `4 + 2√2`, in Lean 4 (`FFMeat/packing-40-unit-squares@a0a9abc0cca1`, tag `v1.1`,
+  `uniqueness/`, MIT).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

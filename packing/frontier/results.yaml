@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-28'
+last_reviewed: '2026-12-29'
 results:
   - id: T-001
     kind: lower-bound
@@ -74494,6 +74494,187 @@ results:
     - packing/resources/web/de-winter-1318-review-2026-12-17/out/selftest.json
     notes: Adopted and regularized as house at n = 304 in Wave 6 PR 4 (think-764l, think-752p).
     next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-600
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Seventeen public Kaggle packings in goodpjw2008’s Union Register, exactly certified (`n = 362..970`)
+    claim: 'Public Kaggle packings establish 17 exact rational upper bounds for unrestricted unit-square packing
+      (12-place ceilings): s(362) <= 19.533036155629, s(366) <= 19.643970812864, s(530) <= 23.518345773449,
+      s(539) <= 23.724326275902, s(542) <= 23.774567863014, s(577) <= 24.517854225903, s(578) <= 24.533038239618,
+      s(627) <= 25.533038239619, s(786) <= 28.520824790727, s(795) <= 28.686933607283, s(816) <= 28.972357757341,
+      s(842) <= 29.502132933725, s(852) <= 29.677233672633, s(859) <= 29.780018592921, s(901) <= 30.502132933725,
+      s(919) <= 30.781260796035, s(970) <= 31.633769104357.
+
+
+      The coordinates are those of goodpjw2008’s Kaggle dataset Squares in Squares Union and Register Packings,
+      version 324 of 28 December 2026 (submission.csv, CC BY 4.0), which credits each count’s layout and
+      its later improvements, its own hopper and contact polish among them, in per_n.csv; by the table of
+      jlevy/squares#1488 the latest are by penguin069, lucifer19, JoeGun, akibshaikh07, jazivxt, seddiktrk
+      and goodpjw2008. Joost de Winter pointed to them in #1488 and asks no credit; the issue says Claude
+      Opus 5.6 made its comparison and its certificates, which were not read here.
+
+
+      This repository reads the published binary64 centres and radian angles through the kaggle-csv adapter
+      (rational rotations by outward half-angle tangents, the minimum corner translated to zero, the exact
+      larger span as the side), without contraction or optimization, and both maintained exact routes accept
+      every packing, each ceiling equal to the one #1488 prints. Each side is below the standing published
+      witness of the n = 325 to 1024 partition and below every earlier report at its count, T-565 at 542
+      and T-566 at 919 and 970 among them.'
+    scope:
+      n_values:
+      - 362
+      - 366
+      - 530
+      - 539
+      - 542
+      - 577
+      - 578
+      - 627
+      - 786
+      - 795
+      - 816
+      - 842
+      - 852
+      - 859
+      - 901
+      - 919
+      - 970
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bounds from public Kaggle packings pointed
+        to in jlevy/squares#1488 across 17 counts in n = 325..1024.'
+      scored: '2026-12-29'
+      by: lane-ap-1229 Stage 3 registration under owner decision A2 (think-pu2m, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[goodpjw2008 Union Register v324 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-kaggle-1488-goodpjw2008-v324-upper-report
+    - E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+    artifacts:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+    controls:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n362.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n366.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n530.jsonl
+    notes: Registered at V3/C3 by lane-ap-1229 under owner decision A2 for jlevy/squares#1488 (think-pu2m,
+      think-sy2r). Adoption into the partition, with its regularization, is priced on think-m4ot; the per-count
+      credit lines, which per_n.csv gives in full, and the partition bump on think-31o1 are open.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-601
+    kind: upper-bound
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: Emanuele Miranda’s six public Kaggle packings, exactly certified (`n = 588..990`)
+    claim: 'Emanuele Miranda’s public Kaggle packings establish 6 exact rational upper bounds for unrestricted
+      unit-square packing (12-place ceilings): s(588) <= 24.750232924958, s(696) <= 26.840852823021, s(794)
+      <= 28.669934866713, s(962) <= 31.491423560192, s(987) <= 31.854477989113, s(990) <= 31.888759544718.
+
+
+      The coordinates are those of his Kaggle dataset Squares in Squares: Verified Packings, version 4 of
+      28 December 2026 (packings.csv, CC BY 4.0), which says they come from his own search, started from
+      public layouts whose authors his notebooks credit. Joost de Winter pointed to them in jlevy/squares#1488
+      and asks no credit; the issue says Claude Opus 5.6 made its comparison and its certificates, which
+      were not read here.
+
+
+      This repository reads the published binary64 centres and radian angles through the kaggle-csv adapter
+      (rational rotations by outward half-angle tangents, the minimum corner translated to zero, the exact
+      larger span as the side), without contraction or optimization, and both maintained exact routes accept
+      every packing, each ceiling equal to the one #1488 prints. Each side is below the standing published
+      witness of the n = 325 to 1024 partition and below every earlier report at its count, T-566 at 794
+      among them.'
+    scope:
+      n_values:
+      - 588
+      - 696
+      - 794
+      - 962
+      - 987
+      - 990
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: 'S2: verified beyond-horizon exact rational upper bounds from public Kaggle packings pointed
+        to in jlevy/squares#1488 across 6 counts in n = 325..1024.'
+      scored: '2026-12-29'
+      by: lane-ap-1229 Stage 3 registration under owner decision A2 (think-pu2m, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Miranda Kaggle verified packings v4 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-kaggle-1488-miranda-v4-upper-report
+    - E-kaggle-1488-miranda-v4-exact-feasibility
+    artifacts:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/README.md
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/summary.json
+    controls:
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n362.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n366.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n530.jsonl
+    - packing/resources/web/kaggle-1488-review-2026-12-29/out/runs/n588.jsonl
+    notes: Registered at V3/C3 by lane-ap-1229 under owner decision A2 for jlevy/squares#1488 (think-pu2m,
+      think-sy2r). The controls are those of the same adapter and routes on T-600's rows at 362, 366 and
+      530 and of the duplicate-square control at 588. Adoption into the partition, with its regularization,
+      is priced on think-m4ot; the partition bump on think-31o1 is open.
+    next_rung: Human oversight record and distinct-family adversarial confirmation would reach V4/C4.
+  - id: T-602
+    kind: uniqueness
+    registered: '2026-12-29'
+    landed: '2026-12-29'
+    headline: FFMeat reports a Lean 4 proof that Göbel’s packing is the only packing of 40 at its side
+    claim: 'FFMeat reports a Lean 4 proof (CheckForty.minimum_and_uniqueness, version 1.1 of FFMeat/packing-40-unit-squares,
+      28 December 2026, MIT licence, jlevy/squares#1462) that any 40 unit squares with disjoint interiors
+      in a square of side 4 + 2*sqrt(2) are the 40 squares of Frits Göbel’s 1979 packing, equal tile by
+      tile up to numbering, together with the least side that T-551 registers. The uniqueness part reuses
+      the search of version 1.0 with no new computation and depends on the same 2,649 axioms, 2,646 of
+      them from native_decide. The source says AI systems produced the argument, the code, the checks and
+      the text under FFMeat’s direction, and that no one outside the project has reviewed the proof.
+
+
+      Nothing here has built any module or replayed the proof; registered at V0/C0 under owner decision
+      A3, as T-551 is. Uniqueness at a fixed side implies that the packing is rigid; the verified rigidity
+      lane at 40 stays undetermined (T-013) until a replay here settles this.'
+    scope:
+      n_values:
+      - 40
+    verification: V0
+    confirmation: C0
+    significance:
+      score: 3
+      rationale: 'S3: if replayed, settles that Göbel’s packing of 40 is the only optimal one, and with
+        it the rigidity that the verified lane leaves undetermined.'
+      scored: '2026-12-29'
+      by: lane-ap-1229 Stage 3 registration under owner decision A3 (think-ccbc, think-sy2r)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[FFMeat s40 uniqueness Lean 2026-12-28]'
+      published: '2026-12-28'
+    evidence:
+    - E-ffmeat-1462-s40-uniqueness-lean-report
+    artifacts:
+    - packing/resources/web/wave6-a3-reported-2026-12-27/README.md
+    unfinished_confirmations:
+    - what: Statement audit of CheckForty.minimum_and_uniqueness and a local Lean 4 replay of uniqueness/
+        on the version 1.0 search, then T-551's full search (think-ccbc).
+      rung: C2
+      link: think-ccbc
+    notes: Registered at V0/C0 by lane-ap-1229 under owner decision A3 from FFMeat's comment of 28 December
+      2026 on the closed jlevy/squares#1462 (think-ccbc, think-sy2r); n-040.md is unchanged, its rigidity
+      lane verified and undetermined.
+    next_rung: A statement audit and a local build of uniqueness/ (minutes, on the version 1.0 search taken
+      as compiled) would support V3; the full search replay of T-551 (217 to 255 processor hours) is what
+      V3/C2 needs, as for T-551.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

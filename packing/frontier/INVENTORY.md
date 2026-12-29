@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1441** evidence records. **830** are formal; **788** of those were established here. **29** are samples, counted separately.
-- **601** rest on an argument made elsewhere, of which **14** have been read by nobody here.
+- **1446** evidence records. **832** are formal; **790** of those were established here. **29** are samples, counted separately.
+- **604** rest on an argument made elsewhere, of which **14** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **22** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1464,13 +1464,18 @@ results, it is a statement about what this repository has itself examined.
 | `E-de-winter-1449-n295-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: All 295 squares and 43,365 unordered pairs decided exactly over Q(sqrt(2)) on two independent routes with negative controls. | `V-sqpack-verify`, `V-check-algebraic-witness-independent` |
 | `E-nevska-1443-n304-report` | 1 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-nevska-1443-n304-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | `V-sqpack-verify`, `V-r1318-exact-cleanroom` |
+| `E-kaggle-1488-goodpjw2008-v324-upper-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | *none held* |
+| `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | 0 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | shared components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | `V-sqpack-verify`, `V-check-rational-witness-independent`, `V-evand-arrangement-receipts`, `V-upper-bound-reports` |
+| `E-kaggle-1488-miranda-v4-upper-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | *none held* |
+| `E-kaggle-1488-miranda-v4-exact-feasibility` | 0 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | shared components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | `V-sqpack-verify`, `V-check-rational-witness-independent`, `V-evand-arrangement-receipts`, `V-upper-bound-reports` |
+| `E-ffmeat-1462-s40-uniqueness-lean-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 574, verified 855
-- **method**: exact-algebraic 515, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 574
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1372
-- **relationship to the producer's code**: generator 9, independent-implementation 522, not-applicable 95, same-implementation 726, shared-components 68, unknown-historical 21
+- **assurance**: numerically-checked 12, reported 577, verified 857
+- **method**: exact-algebraic 517, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 577
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1377
+- **relationship to the producer's code**: generator 9, independent-implementation 522, not-applicable 97, same-implementation 727, shared-components 70, unknown-historical 21
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 
