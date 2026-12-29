@@ -5,14 +5,14 @@ title: "Stage 4 review of #1494 (Karakuş): s(n) >= min{k + 1, sqrt(n + 5), 4 + 
 kind: task
 status: open
 priority: 2
-version: 3
+version: 4
 labels:
   - intake
   - review
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 created_at: 2026-12-29T02:30:00.573Z
-updated_at: 2026-12-29T02:32:59.007Z
+updated_at: 2026-12-29T03:14:24.737Z
 ---
 Stage 4 mathematical review owed for jlevy/squares#1494 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-615 (the general bound) and T-616 (the 229 counts).
 
@@ -23,3 +23,7 @@ Read: papers/a-simple-lower-bound-for-square-packing.tex (three pages) and its i
 Already done here (lane-aq-1229, own code under packing/campaign/issue-intake/2026-12-29-karakus-1494-1446/review/): B(n) evaluated exactly for 36..1024 against the register; it is >= the T-180 floor at all 950 nonsquares 49..1024 (875 strict, 75 ties at gaps 1, 2, 3), and all 229 proposed values exceed every lower bound the register holds at their counts.
 
 Done when: a review record gives a verdict on the proof and its inputs, and T-615's and T-616's rungs follow it.
+
+## Notes
+
+Correction, lane-aq-1229, 2026-12-29 (after the first records run). The ids above are superseded. check_source_coverage refuses a recent source a register entry cites without a finite coverage entry, and results.yaml, evidence.yaml and source-coverage.yaml hold finite scopes only (think-kqi1's two-register contract: A-rows hold theorem-wide statements, T-rows their finite projections). So the three asymptotic theorems are not registered: #1491 is pending intake A-047, #1492 is A-048, #1493 is A-032 (whose status note names the new revision); their evidence entries are withdrawn and result-requests.yaml marks each result not_registered, queued on its item bead (think-63jp, think-xmo2, think-6jqc). #1494's two finite results are registered as T-612 (general bound B(n), scoped to the 962 nonsquares 37..1023, formerly drafted as T-615) and T-613 (229 lower bounds, formerly T-616), V0/C0, evidence E-karakus-1494-simple-bound-report and E-karakus-1494-229-lower-report. Owner decision added: whether modern asymptotic theorems such as these get results.yaml entries at all (it needs think-kqi1's universal-scope design and a coverage representation for asymptotic sources). Lane head 21b4341dc4 plus the disposition commit; T-614, T-615 and T-616 are unused.

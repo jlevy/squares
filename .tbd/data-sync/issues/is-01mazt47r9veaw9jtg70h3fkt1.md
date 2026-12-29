@@ -5,7 +5,7 @@ title: "Validate #1494: clean-room recomputation of the 423-pair finite step and
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-aq-1229
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:30:02.761Z
-updated_at: 2026-12-29T02:32:51.169Z
+updated_at: 2026-12-29T03:14:31.771Z
 started_at: 2026-12-29T02:30:13.164Z
 ---
 Validation item for jlevy/squares#1494 (T-615, T-616): a clean-room recomputation of the finite steps of Hakan Karakuş's general bound and of the 229 individual lower bounds, at Hakkush-07/square-packing 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (verification/external/interpolation/). Opened by lane-aq-1229 (29 December 2026 intake pass, think-sy2r). Held: the source's programs are not run as delivered in an intake pass, and an independent implementation of tapered interpolation is review-sized work.
@@ -29,3 +29,7 @@ Validation item for jlevy/squares#1494 (T-615, T-616): a clean-room recomputatio
 - Depends on: the stage 4 review of #1494 reading the tapered-interpolation method.
 - Done when: a retained receipt reproduces the 423 exclusions and the 229 values exactly or names each disagreement, and T-615 and T-616 cite it.
 - Machine note: CPython 3.14 with fractions; no network beyond the retained packet.
+
+## Notes
+
+Correction, lane-aq-1229, 2026-12-29 (after the first records run). The ids above are superseded. check_source_coverage refuses a recent source a register entry cites without a finite coverage entry, and results.yaml, evidence.yaml and source-coverage.yaml hold finite scopes only (think-kqi1's two-register contract: A-rows hold theorem-wide statements, T-rows their finite projections). So the three asymptotic theorems are not registered: #1491 is pending intake A-047, #1492 is A-048, #1493 is A-032 (whose status note names the new revision); their evidence entries are withdrawn and result-requests.yaml marks each result not_registered, queued on its item bead (think-63jp, think-xmo2, think-6jqc). #1494's two finite results are registered as T-612 (general bound B(n), scoped to the 962 nonsquares 37..1023, formerly drafted as T-615) and T-613 (229 lower bounds, formerly T-616), V0/C0, evidence E-karakus-1494-simple-bound-report and E-karakus-1494-229-lower-report. Owner decision added: whether modern asymptotic theorems such as these get results.yaml entries at all (it needs think-kqi1's universal-scope design and a coverage representation for asymptotic sources). Lane head 21b4341dc4 plus the disposition commit; T-614, T-615 and T-616 are unused.

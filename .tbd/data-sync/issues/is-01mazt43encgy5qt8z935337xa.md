@@ -5,14 +5,14 @@ title: "Stage 4 review of #1492 (Karakuş): two orientations suffice for a large
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - intake
   - review
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 created_at: 2026-12-29T02:29:58.356Z
-updated_at: 2026-12-29T02:29:58.356Z
+updated_at: 2026-12-29T03:14:18.415Z
 ---
 Stage 4 mathematical review owed for jlevy/squares#1492 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-613.
 
@@ -21,3 +21,7 @@ Claim: for all sufficiently large n, s^{(2)}(n) = s(n) if and only if s(n) is an
 Read: the issue, papers/three-orientations-are-necessary-at-large-noninteger-optima.tex, papers/two-orientation-square-packing-near-integers.tex, papers/three-orientations-suffice-for-optimal-order-square-packing.tex, papers/how-many-orientations-does-strict-compression-need.tex, papers/tilt-scales-and-one-extra-square.tex, the statements in SquarePacking/WastedSpace/NonintegerOptima/{Comparison,Optimal,Exceptions}.lean, TwoOrientations.lean, TwoOrientationLower.lean, TwoOrientationBelow.lean, Orientations.lean, ThreeAngles.lean, CompressionAngles/{Three,Four,Interval}.lean, FixedOrientations/Improvement.lean, Chords.lean (line 122), OrientationThreshold.lean, docs/orientations.md. It overlaps think-c2ve (A-045, A-046 at 6e51f3b and e00f2f5), which this source supersedes in part. Blind to the import lane's notes until the verdict is written. The Lean build is priced on its own validation bead.
 
 Done when: a review record gives a verdict and T-613's rung follows it, with A-045's row updated to the reviewed statement.
+
+## Notes
+
+Correction, lane-aq-1229, 2026-12-29 (after the first records run). The ids above are superseded. check_source_coverage refuses a recent source a register entry cites without a finite coverage entry, and results.yaml, evidence.yaml and source-coverage.yaml hold finite scopes only (think-kqi1's two-register contract: A-rows hold theorem-wide statements, T-rows their finite projections). So the three asymptotic theorems are not registered: #1491 is pending intake A-047, #1492 is A-048, #1493 is A-032 (whose status note names the new revision); their evidence entries are withdrawn and result-requests.yaml marks each result not_registered, queued on its item bead (think-63jp, think-xmo2, think-6jqc). #1494's two finite results are registered as T-612 (general bound B(n), scoped to the 962 nonsquares 37..1023, formerly drafted as T-615) and T-613 (229 lower bounds, formerly T-616), V0/C0, evidence E-karakus-1494-simple-bound-report and E-karakus-1494-229-lower-report. Owner decision added: whether modern asymptotic theorems such as these get results.yaml entries at all (it needs think-kqi1's universal-scope design and a coverage representation for asymptotic sources). Lane head 21b4341dc4 plus the disposition commit; T-614, T-615 and T-616 are unused.

@@ -5,7 +5,7 @@ title: "Import Hakan Karakus: adding floor(sqrt k) squares to a k x k grid costs
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-aq-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:59.087Z
-updated_at: 2026-12-29T02:54:04.170Z
+updated_at: 2026-12-29T03:14:10.137Z
 started_at: 2026-12-29T02:00:15.720Z
 ---
 Hakkush-07's follow-up to #1245 for the separate review of finding F5, with unconditional Lean proofs of both bounds of A-032.
@@ -34,3 +34,5 @@ Registered: T-614 (kind optimality, scope asymptotic delta_n, V0/C0, S4 drafted)
 Owner decisions (held): (a) as think-63jp (a); (b) whether think-unl7 (A-032's hold) closes into think-hd1g; (c) whether Q-015 moves from pending_review once think-hd1g reports; (d) credit wording.
 
 Acknowledgement draft: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1493.md (not posted).
+
+Correction, lane-aq-1229, 2026-12-29 (after the first records run). The ids above are superseded. check_source_coverage refuses a recent source a register entry cites without a finite coverage entry, and results.yaml, evidence.yaml and source-coverage.yaml hold finite scopes only (think-kqi1's two-register contract: A-rows hold theorem-wide statements, T-rows their finite projections). So the three asymptotic theorems are not registered: #1491 is pending intake A-047, #1492 is A-048, #1493 is A-032 (whose status note names the new revision); their evidence entries are withdrawn and result-requests.yaml marks each result not_registered, queued on its item bead (think-63jp, think-xmo2, think-6jqc). #1494's two finite results are registered as T-612 (general bound B(n), scoped to the 962 nonsquares 37..1023, formerly drafted as T-615) and T-613 (229 lower bounds, formerly T-616), V0/C0, evidence E-karakus-1494-simple-bound-report and E-karakus-1494-229-lower-report. Owner decision added: whether modern asymptotic theorems such as these get results.yaml entries at all (it needs think-kqi1's universal-scope design and a coverage representation for asymptotic sources). Lane head 21b4341dc4 plus the disposition commit; T-614, T-615 and T-616 are unused.
