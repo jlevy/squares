@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(952) = 31, so s(k^2-9) = k for every k >= 31, 
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-am-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:57.221Z
-updated_at: 2026-12-29T02:14:20.305Z
+updated_at: 2026-12-29T02:16:06.151Z
 started_at: 2026-12-29T02:00:13.073Z
 ---
 JoostdeWinter's computer-assisted proof that s(952) = 31 (total weight 2299914148327/2415919104 < 952), which with asa.jp's #1450 gives s(k^2-9) = k for k >= 31.
@@ -23,7 +23,7 @@ Issue: https://github.com/jlevy/squares/issues/1490, opened 28 December 2026 (UT
 
 ## Notes
 
-2026-12-29 02:50Z (lane-am-1229, intake pass of 29 December 2026 under think-sy2r, coord-1225): stage 1 triage of jlevy/squares#1490, read-only.
+2026-12-29 02:14Z (lane-am-1229, intake pass of 29 December 2026 under think-sy2r, coord-1225): stage 1 triage of jlevy/squares#1490, read-only.
 
 Issue: opened 21:50:11Z on 28 December 2026 by JoostdeWinter; no comment and no label when read at 02:04Z on 29 December (gh api). It links tree/main/s952_proof, a branch and no commit.
 

@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(58) = 8 by a directional-selector table with p
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-am-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:54.099Z
-updated_at: 2026-12-29T02:14:17.233Z
+updated_at: 2026-12-29T02:16:02.487Z
 started_at: 2026-12-29T02:00:12.325Z
 ---
 JoostdeWinter's computer-assisted proof that s(58) = 8, the last open case of s(k^2-6) = k (k >= 6), folder s58_proof of JoostdeWinter/square-packing.
@@ -23,7 +23,7 @@ Issue: https://github.com/jlevy/squares/issues/1485, opened 28 December 2026 (UT
 
 ## Notes
 
-2026-12-29 02:40Z (lane-am-1229, intake pass of 29 December 2026 under think-sy2r, coord-1225): stage 1 triage of jlevy/squares#1485, read-only.
+2026-12-29 02:14Z (lane-am-1229, intake pass of 29 December 2026 under think-sy2r, coord-1225): stage 1 triage of jlevy/squares#1485, read-only.
 
 Issue: opened 08:31:28Z on 28 December 2026 by JoostdeWinter; no comment and no label when read at 02:04Z on 29 December (gh api).
 

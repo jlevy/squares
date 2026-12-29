@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(93) = 10 and s(217) = 15 by directional-select
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-am-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:54.753Z
-updated_at: 2026-12-29T02:14:18.664Z
+updated_at: 2026-12-29T02:16:03.957Z
 started_at: 2026-12-29T02:00:12.696Z
 ---
 JoostdeWinter's computer-assisted proofs of s(93) = 10 (k = 10 of s(k^2-7) = k) and s(217) = 15 (k = 15 of s(k^2-8) = k), with the program of #1485.
@@ -23,7 +23,7 @@ Issue: https://github.com/jlevy/squares/issues/1486, opened 28 December 2026 (UT
 
 ## Notes
 
-2026-12-29 02:45Z (lane-am-1229, intake pass of 29 December 2026 under think-sy2r, coord-1225): stage 1 triage of jlevy/squares#1486, read-only.
+2026-12-29 02:14Z (lane-am-1229, intake pass of 29 December 2026 under think-sy2r, coord-1225): stage 1 triage of jlevy/squares#1486, read-only.
 
 Issue: opened 08:31:45Z on 28 December 2026 by JoostdeWinter; no comment and no label when read at 02:04Z on 29 December (gh api).
 
