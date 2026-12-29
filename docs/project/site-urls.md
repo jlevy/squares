@@ -2439,6 +2439,8 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-583.html | result/t-583.html | result | overview | 2026-12-29 | 2026-12-29 | live |
 | result/t-584.html | result/t-584.html | result | overview | 2026-12-29 | 2026-12-29 | live |
 | result/t-585.html | result/t-585.html | result | overview | 2026-12-29 | 2026-12-29 | live |
+| result/t-586.html | result/t-586.html | result | overview | 2026-12-29 | 2026-12-29 | live |
+| result/t-587.html | result/t-587.html | result | overview | 2026-12-29 | 2026-12-29 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |

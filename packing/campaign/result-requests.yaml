@@ -64845,7 +64845,7 @@ issues:
   opened: '2026-12-29'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     Joost de Winter reports s(891) = 30, the case k = 30 of s(k² − 9) = k, and s(1671) =
     41, the case k = 41 of s(k² − 10) = k, each by a table of nonnegative weights on cells
@@ -64857,7 +64857,9 @@ issues:
     1dd41886ad8a6249396958e79bc7ecb7f724f611, MIT). GPT-6.3 Astra is disclosed as doing
     the work, and Claude Opus 5.6 as repeating both full checks and searching with a
     separate program for squares with weight below 1. Main holds s(891) > 29.954990
-    (T-543) and nothing at 1671. Retained here; nothing is run or registered.
+    (T-543) and nothing at 1671. Retained in de-winter-s891-s1671-exact-2026-12-29 and
+    registered at V0/C0 under owner decision A3 as T-586 and T-587; nothing here has
+    audited or run them.
   read_through: '2026-12-29T07:36:07Z'
   results:
   - key: n891-exact-value-cell-segment-table
@@ -64872,12 +64874,12 @@ issues:
       891 <= n <= 900, and with #1490 and asa.jp's result for k >= 32, s(k² − 9) = k for
       every k >= 30.
     source: body
-    not_registered: >-
-      Retained in de-winter-s891-s1671-exact-2026-12-29 and not yet registered
-      (think-tqpp); nothing has been audited or run here; the review, the replay and an
-      independent checker are priced on think-6uza.
-    queued: true
-    bead: think-tqpp
+    register:
+    - T-586
+    evidence:
+    - E-de-winter-1496-s891-report
+    validation:
+    - think-6uza
   - key: n1671-exact-value-cell-segment-table
     claim: >-
       s(1671) = 41: removing 10 squares from the 41 × 41 grid gives the packing; a table
@@ -64888,12 +64890,12 @@ issues:
       leaving none open (28 minutes of processor time). This gives s(n) = 41 for 1671 <= n
       <= 1681, and with asa.jp's result for k >= 42, s(k² − 10) = k for every k >= 41.
     source: body
-    not_registered: >-
-      Retained in de-winter-s891-s1671-exact-2026-12-29 and not yet registered
-      (think-tqpp); nothing has been audited or run here; the review, the replay and an
-      independent checker are priced on think-6uza.
-    queued: true
-    bead: think-tqpp
+    register:
+    - T-587
+    evidence:
+    - E-de-winter-1496-s1671-report
+    validation:
+    - think-6uza
   beads:
   - think-tqpp
   - think-6uza

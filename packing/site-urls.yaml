@@ -43519,6 +43519,54 @@ urls:
     - packing/resources/web/karakus-1491-1494-2026-12-28/square-packing/papers/tapered-interpolation.tex
     - packing/resources/web/karakus-1494-1446-intake-2026-12-29/README.md
     - packing/resources/web/karakus-1494-1446-intake-2026-12-29/out/compare-1494.json
+- path: result/t-586.html
+  canonical: result/t-586.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 891
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter s891 s1671 exact 2026-12-29]'
+      published: '2026-12-29'
+    builds_on: null
+    evidence:
+    - E-de-winter-1496-s891-report
+    artifacts:
+    - packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/README.md
+    - packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/checks/mass.txt
+- path: result/t-587.html
+  canonical: result/t-587.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 1671
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter s891 s1671 exact 2026-12-29]'
+      published: '2026-12-29'
+    builds_on: null
+    evidence:
+    - E-de-winter-1496-s1671-report
+    artifacts:
+    - packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/README.md
+    - packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/checks/mass.txt
 - path: results.html
   canonical: results.html
   kind: page
