@@ -3,16 +3,20 @@ type: is
 id: is-01mazsa78gqatre2y7c34qxfz1
 title: "Validate #1489 (de Winter, s(41) = L* = 6.92669309446880...): producer's-code replay of s41_proof at 8acb498 (about 1 CPU-hour) and independent cover, class and algebraic checks"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 1
+version: 2
+delegate: lane-an-1229
 labels:
   - intake
   - validation
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-29T02:15:50.288Z
-updated_at: 2026-12-29T02:15:50.288Z
+updated_at: 2026-12-29T02:16:11.279Z
+started_at: 2026-12-29T02:16:11.279Z
 ---
 Replay and independent checks of jlevy/squares#1489, Joost de Winter's candidate computer-assisted proof that s(41) = L* = 6.92669309446880223158..., the known packing optimal (import bead think-pwx9, review bead named below).
 
