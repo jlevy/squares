@@ -8,7 +8,6 @@
   },
   "issue_previous_is_record_best": 216,
   "rows_where_b_n_exceeds_record": [
-   445,
    531,
    579,
    844,
@@ -22,9 +21,9 @@
    1011
   ],
   "general_bound_nonsquares_36_1024": {
-   "exceeds_record": 37,
+   "exceeds_record": 35,
    "ties_record": 130,
-   "below_record": 795
+   "below_record": 797
   },
   "against_t180_nonsquares_49_1024": {
    "strict": 875,
@@ -45,12 +44,6 @@
    "n": 442,
    "b_n": "21.029386365926",
    "record": "21.028278872590",
-   "from": "T-180 floor"
-  },
-  {
-   "n": 445,
-   "b_n": "21.117242768624",
-   "record": "21.111812481736",
    "from": "T-180 floor"
   },
   {
@@ -186,22 +179,16 @@
    "from": "T-180 floor"
   },
   {
-   "n": 1001,
-   "b_n": "31.717503054307",
-   "record": "31.679793994740",
-   "from": "T-180 floor"
-  },
-  {
    "n": 1002,
    "b_n": "31.733263305245",
-   "record": "31.696563565389",
-   "from": "T-180 floor"
+   "record": "31.722400000000",
+   "from": "T-550 at n = 1000, carried up (s is nondecreasing)"
   },
   {
    "n": 1003,
    "b_n": "31.749015732775",
-   "record": "31.713534249360",
-   "from": "T-180 floor"
+   "record": "31.722400000000",
+   "from": "T-550 at n = 1000, carried up (s is nondecreasing)"
   },
   {
    "n": 1004,
@@ -510,12 +497,12 @@
    "proposed": "21.2395488452",
    "issue_previous": "> 21.21735262",
    "issue_source": "1290",
-   "record_best": "21.111812481736",
-   "record_best_from": "T-180 floor",
+   "record_best": "21.214800000000",
+   "record_best_from": "T-550 (bounds.csv, d195a287) at n = 444, carried up (s is nondecreasing)",
    "issue_previous_is_record_best": false,
    "verdict": "improves",
    "b_n": "21.117242768624",
-   "b_n_exceeds_record": true
+   "b_n_exceeds_record": false
   },
   {
    "n": 447,
@@ -2922,8 +2909,8 @@
    "proposed": "31.7770293029",
    "issue_previous": "\u2265 31.7758",
    "issue_source": "1461 (+15)",
-   "record_best": "31.713534249360",
-   "record_best_from": "T-180 floor",
+   "record_best": "31.722400000000",
+   "record_best_from": "T-550 at n = 1000, carried up (s is nondecreasing)",
    "issue_previous_is_record_best": false,
    "verdict": "improves",
    "b_n": "31.749015732775",

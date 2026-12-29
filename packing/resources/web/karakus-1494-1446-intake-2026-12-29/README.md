@@ -55,9 +55,9 @@ JoostdeWinter/square-packing (MIT): `lower_bounds_dec26_walls/bounds.csv` at
 - $B(n)$ is at least the T-180 floor at all 950 nonsquares from 49 to 1024: 875 strict
   (the least margin $3.6 \times 10^{-4}$, at 962) and 75 ties, 25 each at
   $(k+1)^2 - n = 1, 2, 3$, as the issue states.
-- $B(n)$, decided exactly, exceeds the record’s lower bound at 37 nonsquares from 442 to
-  1013, all beyond the case corpus, of which 12 are rows of the table; it ties at 130
-  and is below at 795. The issue’s “gives no improvement” is against the earlier bounds
+- $B(n)$, decided exactly, exceeds the record’s lower bound at 35 nonsquares from 442 to
+  1013, all beyond the case corpus, of which 11 are rows of the table; it ties at 130
+  and is below at 797. The issue’s “gives no improvement” is against the earlier bounds
   it found, including #1290’s.
 
 The first run of 29 December reported 40 counts, to 1016, and 792 below: the program
@@ -67,6 +67,13 @@ $s(k^2 - 7) = k$, so it missed asa.jp’s $s(k^2 - 8) = k$ for $k \ge 24$ (T-540
 program now adds the register’s families past $k^2 - 7$ (T-540, and the reported T-548
 and T-555) and leaves out T-584 and T-585 themselves, so the record it reads is the
 record as it stood before them; the rows’ verdicts did not change.
+
+The second run reported 37 counts and 795 below: it compared each count only with the
+bounds stated there, though $s$ is nondecreasing, so a lower bound held at a smaller
+count holds at every larger one. T-550’s $s(444) \ge 21.2148$ and $s(1000) \ge 31.7224$
+already exceed $B(445)$ and $B(1001)$. Review C of PR 1495 found it (finding C1). The
+program now carries the record up the counts, as `devtools.lower_bound_claims`’s monotone
+floor does; the 229 rows still all improve, 216 of them over the value the issue names.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

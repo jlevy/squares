@@ -74989,7 +74989,9 @@ results:
 
       The proof (papers/a-simple-lower-bound-for-square-packing.tex, three pages) combines the grid theorem for 6 <= k <= 9, de Winter's T-454 and earlier bounds s(n)^2 > n + 49/8 for 10 <= k <= 20, s(K^2 - 6) = K, the unregistered five-unit bound (waste above 5 for k >= 610) and a perimeter estimate from the unregistered growing area correction, which leave 423 pairs 21 <= k < 120, 2 <= m < k/3, (k - 8)(2k - 8) < 464m; de Winter's 21.1936 periodic cover of #1461 (T-550, V0/C0), extended by whole periods and by tapered interpolation, excludes all 423. SquarePacking/Finite/Simple.lean line 100 states the bound in Lean conditional on these explicit inputs.
 
-      Here, B(n) was evaluated exactly at every nonsquare 36 <= n <= 1024 against the record's lower bounds (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): it is at least the T-180 floor at all 950 nonsquares from 49 to 1024 (875 strict, 75 ties at gaps 1, 2 and 3, as stated), and it exceeds every lower bound the record holds at 37 counts from 442 to 1013, all beyond the case corpus, from s(442) >= 21.0293863659 (4 + sqrt 290) to s(1013) >= 31.9061122670 (sqrt 1018), rounded down; at 721, 776 and 1016 asa.jp's s(k^2 - 8) = k for k >= 24 (T-540) already holds more. The scope is the 962 nonsquare counts from 37 to 1023, the record's horizon: at a perfect square B(k^2) = k is the area bound. Nothing here has read the proof or run the source's programs; T-584 stands at V0/C0.
+      Here, B(n) was evaluated exactly at every nonsquare 36 <= n <= 1024 against the record's lower bounds (packing/resources/web/karakus-1494-1446-intake-2026-12-29/): it is at least the T-180 floor at all 950 nonsquares from 49 to 1024 (875 strict, 75 ties at gaps 1, 2 and 3, as stated), and it exceeds every lower bound the record holds at 35 counts from 442 to 1013, all beyond the case corpus, from s(442) >= 21.0293863659 (4 + sqrt 290) to s(1013) >= 31.9061122670 (sqrt 1018), rounded down; at 721, 776 and 1016 asa.jp's s(k^2 - 8) = k for k >= 24 (T-540) already holds more, and at 445 and 1001 T-550's bounds at 444 and 1000 do, since s is nondecreasing.
+
+      The scope is the 962 nonsquare counts from 37 to 1023, the record's horizon: at a perfect square B(k^2) = k is the area bound. Nothing here has read the proof or run the source's programs; T-584 stands at V0/C0.
     scope:
       n_values:
       - 37
@@ -75960,7 +75962,7 @@ results:
       score: 3
       rationale: >-
         S3: a closed-form lower bound for every n >= 36 that dominates T-180 on its whole
-        domain and, if correct, raises the record's lower bound at 37 counts beyond the
+        domain and, if correct, raises the record's lower bound at 35 counts beyond the
         case corpus; its finite step rests on reported and unregistered inputs.
       scored: '2026-12-29'
       by: lane-aq-1229 registration for #1494 (V0/C0 under owner decision A3), for the stage 4 review (think-t61q) to confirm or change
@@ -76005,7 +76007,7 @@ results:
       Registered on 29 December 2026 for jlevy/squares#1494 (Hakan Karakuş, packet
       karakus-1491-1494-2026-12-28) at V0/C0 with S3 drafted, under owner decision A3, by lane-aq-1229
       (think-p7to, think-sy2r). The scope is the counts the record holds that the theorem
-      covers. In the case corpus B(n) raises no lane, so no case record changes. The 37
+      covers. In the case corpus B(n) raises no lane, so no case record changes. The 35
       counts beyond the corpus where it exceeds the record's lower bound are listed in
       packing/resources/web/karakus-1494-1446-intake-2026-12-29/out/compare-1494.json;
       the 325..1024 partition derives its floors without reading results.yaml

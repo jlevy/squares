@@ -705,11 +705,12 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-519",
         "T-523",
         "T-529",
-        # Karakuş's general lower bound B(n) (T-584, #1494, 29 December 2026) states a
-        # formula, not a value per count, and every count it shares with the case corpus,
-        # 37 to 324, holds a stronger lower bound, so it is superseded from registration,
-        # as the T-180 floor is; its 37 strict improvements, 442 to 1013, are all beyond
-        # the corpus, where no case lane exists to hold them.
+        # Karakuş's general lower bound B(n) (T-584, #1494, 29 December 2026) reads as
+        # superseded from registration because the standing view reads only the corpus
+        # counts of a scope that includes any, and at each of them, 37 to 324, the record
+        # holds an equal or stronger lower bound. Its 35 strict improvements, 442 to 1013,
+        # lie beyond the corpus, which the view does not read for such a scope; whether a
+        # straddling scope should read as current best there is think-9shf.
         "T-584",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest

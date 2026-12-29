@@ -23,8 +23,13 @@ s(k^2 - d) = k for d <= 7); and the exact families past d = 7 that the register 
 the assembly does not, s(k^2 - 8) = k for k >= 24 (T-540), s(k^2 - 9) = k for k >= 32
 (T-548, reported) and s(k^2 - 10) = k for k >= 42 (T-555, reported), each giving
 s(n) >= k at n = k^2 - d. The first run of 29 December omitted those three, so T-540
-went unread at 721, 776 and 1016 (review B of PR 1495, finding B1); this is the
-corrected program, re-run the same day.
+went unread at 721, 776 and 1016 (review B of PR 1495, finding B1). Since s is
+nondecreasing, a lower bound held at a smaller count holds at every larger one, so the
+record at n is the largest of those values over every count up to n, as
+`devtools.lower_bound_claims`'s monotone floor reads it; the first two runs compared each
+count only with what was stated there, so T-550's bounds at 444 and 1000 went unread at
+445 and 1001 (review C of PR 1495, finding C1). This is the corrected program, re-run the
+same day.
 
 Usage, from packing/ of a checkout:
   PYTHONPATH=. .venv/bin/python -I PROGRAM . ROWS_JSON T550_CSV T454_CSV OUT_JSON
@@ -143,6 +148,22 @@ def main() -> int:
                 found.append((Fraction(str(value)), f"assembly {lane} ({source})"))
         return found
 
+    #: The record at each count with the monotone carry: (value, its source, the count
+    #: that holds it). A tie keeps the count's own source.
+    held: dict[int, tuple[Fraction, str, int]] = {}
+    running: tuple[Fraction, str, int] = (Fraction(0), "", 0)
+    for count in range(2, 1025):
+        here = max(candidates(count), key=lambda c: c[0])
+        if here[0] >= running[0]:
+            running = (here[0], here[1], count)
+        held[count] = running
+
+    def record(n: int) -> tuple[Fraction, str]:
+        value, source, at = held[n]
+        if at == n:
+            return value, source
+        return value, f"{source} at n = {at}, carried up (s is nondecreasing)"
+
     def b_exceeds(n: int, v: Fraction, *, strict: bool) -> bool:
         k = math.isqrt(n)
         m = n - k * k
@@ -159,7 +180,7 @@ def main() -> int:
     report_rows = []
     for row in rows:
         n = row["n"]
-        best = max(candidates(n), key=lambda c: c[0])
+        best = record(n)
         proposed = Fraction(row["proposed"])
         verdict = "improves" if proposed > best[0] else "ties" if proposed == best[0] else "below"
         report_rows.append(
@@ -183,7 +204,7 @@ def main() -> int:
         k = math.isqrt(n)
         if k * k == n:
             continue
-        best = max(candidates(n), key=lambda c: c[0])
+        best = record(n)
         if b_exceeds(n, best[0], strict=True):
             general["exceeds"].append(
                 {"n": n, "b_n": f"{b_decimal(n):.12f}", "record": f"{float(best[0]):.12f}",
