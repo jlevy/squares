@@ -5,7 +5,7 @@ title: "Import the pointer of #1488: 23 shorter public Kaggle packings as exact 
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: lane-ap-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:56.010Z
-updated_at: 2026-12-29T02:58:19.150Z
+updated_at: 2026-12-29T03:22:08.832Z
 started_at: 2026-12-29T02:00:14.207Z
 ---
 JoostdeWinter's archive of exact rational Witness/v2 files for 23 public Kaggle packings by other people, each at least 0.0003 below the record of 28 December 2026; credit belongs to the Kaggle authors.
@@ -33,6 +33,8 @@ Validation (stage 3 here, the exact routes, cheap): each count's rows read by de
 
 Report order (compared in prose, as December imports do): every count below the standing witness of corpus/n-325-1024/witnesses/v1 (manifest f99bcc1a...0e5, refetched) and below the register's V3 T-565 (542) and T-566 (794, 919, 970); earlier open pointers #1279, #1362, #1422, #1432, #1473 state larger sides at every shared count (bodies, and per_n.csv v245/v265/v268/v275/v324); no later issue states an upper bound at these counts. Ledger takes all 23.
 
-Registered on lane-ap-1229 under owner decision A2 (think-752p): T-600 (17 goodpjw2008 counts) and T-601 (six Miranda counts), V3/C3, S2; evidence E-kaggle-1488-goodpjw2008-v324-upper-report, E-kaggle-1488-goodpjw2008-v324-exact-feasibility, E-kaggle-1488-miranda-v4-upper-report, E-kaggle-1488-miranda-v4-exact-feasibility; coverage kaggle-1488-goodpjw2008-v324-2026-12-28 and kaggle-1488-miranda-v4-2026-12-28; bibliography [goodpjw2008 Union Register v324 2026-12-28] (credit goodpjw2008, per-count lineage in the note) and [Miranda Kaggle verified packings v4 2026-12-28] (credit Emanuele Miranda); requests entry #1488 with results kaggle-17-goodpjw2008-v324, kaggle-6-miranda-v4 and donutlol720-n818 (queued here). Adoption priced on think-m4ot (23 counts x 5 to 25 CPU-min = 1.9 to 9.6 CPU-h, gated on think-31o1 and the credit decision).
+Registered on lane-ap-1229 under owner decision A2 (think-752p): T-581 (17 goodpjw2008 counts) and T-582 (six Miranda counts), V3/C3, S2; evidence E-kaggle-1488-goodpjw2008-v324-upper-report, E-kaggle-1488-goodpjw2008-v324-exact-feasibility, E-kaggle-1488-miranda-v4-upper-report, E-kaggle-1488-miranda-v4-exact-feasibility; coverage kaggle-1488-goodpjw2008-v324-2026-12-28 and kaggle-1488-miranda-v4-2026-12-28; bibliography [goodpjw2008 Union Register v324 2026-12-28] (credit goodpjw2008, per-count lineage in the note) and [Miranda Kaggle verified packings v4 2026-12-28] (credit Emanuele Miranda); requests entry #1488 with results kaggle-17-goodpjw2008-v324, kaggle-6-miranda-v4 and donutlol720-n818 (queued here). Adoption priced on think-m4ot (23 counts x 5 to 25 CPU-min = 1.9 to 9.6 CPU-h, gated on think-31o1 and the credit decision).
 
 Open for the owner, not decided: (1) the credit at each of the 17 goodpjw2008 counts, which per_n.csv gives as a chain from the layout's first author through later improvements to goodpjw2008's hopper and polish, and names beside handles where it gives them (Penguin (penguin069), JoeGun (jonathan1506), Akib Shaikh (akibshaikh07), Sargis Khachatryan (avazaku) and others); whether the bibliography credit should list them rather than the dataset's author; (2) Miranda's lineage from public layouts his notebooks credit (notebooks not read); (3) what CC BY 4.0 lets the record retain (rows or derived facts); (4) the order of this batch against the queued pointers #1279, #1358, #1362, #1422, #1432, #1473 for the partition bump; (5) whether to fetch and import the 818 packing from a repository without a licence file (T-335 precedent at 109 on the owner's word); (6) whether a review record is wanted before the reply. Ack drafted at /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1488.md, not posted; it follows the merge (stage 7). Labels (intake) are the coordinator's.
+
+2026-12-29 (coord-1225, integration): ids renumbered so the register stays contiguous after the lanes merged: T-600 is now T-581, T-601 is now T-582. The ids above are the integrated ones.

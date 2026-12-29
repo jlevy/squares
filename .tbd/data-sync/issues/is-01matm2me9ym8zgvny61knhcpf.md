@@ -5,7 +5,7 @@ title: "Import FFMeat: s(40) = 4 + 2√2, Göbel's packing optimal, Lean 4 with 
 kind: task
 status: in_progress
 priority: 2
-version: 5
+version: 6
 delegate: lane-ap-1229
 labels:
   - result-import
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T02:08:06.601Z
-updated_at: 2026-12-29T02:28:33.783Z
+updated_at: 2026-12-29T03:22:10.420Z
 started_at: 2026-12-27T02:08:14.609Z
 ---
 Triage (stage 1) of jlevy/squares#1462 (FFMeat, account id 46135782, opened 11:18:17Z on 26 December 2026), entered in packing/campaign/result-requests.yaml with triage pending by lane-s-1227 (under think-sy2r) on 27 December 2026. Nothing retained, built or run; no Lean project was built.
@@ -62,8 +62,10 @@ Pin (git ls-remote at 02:13:12Z on 29 December): HEAD = main = a0a9abc0cca1f5ccf
 
 Read here, running nothing of the source: Consumer40.lean states, with Mathlib notions only (pieces o t i = the image of [0,1]^2 under the rigid motion (o i, t i); legal L P = every piece in [0,L]^2 and interiors pairwise disjoint), IsLeast {L | ∃ o t, legal L (pieces o t)} (4+2*Real.sqrt 2) ∧ ∀ o t a b, legal L0 (pieces o t) → legal L0 (pieces a b) → ∃ σ : Fin 40 ≃ Fin 40, ∀ i, pieces o t i = pieces a b (σ i); the first half is Gobel.Equality.least_from_supply and the second Packing40.unique. Equality is tile by tile with no allowance for the board's symmetries, so the statement also says the packing is its own image under them. A word search of the 16 Lean files finds no sorry, admit, axiom declaration, native_decide, implemented_by, extern, unsafe or opaque; `decide` and `decide +kernel` only. Their imports reach the v1.0 modules Full40, Statement40, WideResult, Rim, Finish, Unlabelled and RivalFaces. uniqueness/check-mac.log (macOS ARM, Lean 4.36.0, dated 29 December 2026 in a commit of 21:38:44Z on 28 December, so presumably a local date ahead of UTC) reports the 16 files accepted in 46 s with exactly the 2,649 axioms of results/axioms.txt, on a work folder from `check.py sample 4 --seed uniq40-20261229` that took 2,637 of the 2,812 modules from the record; then leanchecker and nanoda (36,745 declarations) accept, and both refuse the planted FalseUnique and missing-axiom controls, by 544 s. uniqueness/README.md says it read the case page for 40 on 29 December 2026, the same local date.
 
-Register mapping: a new claim of kind uniqueness at 40 (the record holds no uniqueness or rigidity result at 40: T-551 is optimality V0/C0; T-013 V3/C3 leaves rigidity undetermined with seven first-order flexes each refused at second order). Under owner decision A3 (think-752p), registered on lane-ap-1229 as T-602 at V0/C0, S3, credit FFMeat after Göbel as on T-551, evidence E-ffmeat-1462-s40-uniqueness-lean-report, source key [FFMeat s40 uniqueness Lean 2026-12-28], coverage ffmeat-1462-s40-uniqueness-lean-2026-12-28 pinned at a0a9abc. The case page for 40 is not changed: its rigidity lane is verified and stays undetermined until this is confirmed; if confirmed, uniqueness settles rigidity (any continuous motion at the fixed side would give other packings), and n = 40 would also take T-551's value.
+Register mapping: a new claim of kind uniqueness at 40 (the record holds no uniqueness or rigidity result at 40: T-551 is optimality V0/C0; T-013 V3/C3 leaves rigidity undetermined with seven first-order flexes each refused at second order). Under owner decision A3 (think-752p), registered on lane-ap-1229 as T-583 at V0/C0, S3, credit FFMeat after Göbel as on T-551, evidence E-ffmeat-1462-s40-uniqueness-lean-report, source key [FFMeat s40 uniqueness Lean 2026-12-28], coverage ffmeat-1462-s40-uniqueness-lean-2026-12-28 pinned at a0a9abc. The case page for 40 is not changed: its rigidity lane is verified and stays undetermined until this is confirmed; if confirmed, uniqueness settles rigidity (any continuous motion at the fixed side would give other packings), and n = 40 would also take T-551's value.
 
 Pricing (the source's figures; nothing run here). The uniqueness layer alone: `check.py sample 4` (3 to 8 minutes a module, plus the Mathlib cache of about 11 GB) and `uniqueness/check.py work/sample` (46 s on the source's Mac) and its `kernels` pass (about 9 minutes, up to 2.8 GB): well under one CPU-hour, but it is a Lean build of the source's project and rests on the 2,641 compiled search modules taken from results/modules.tar.xz. An unconditional replay is T-551's item: the 2,641 search modules at 217 to 255 processor hours, above the owner's 40 CPU-hour item cap. Not run in this pass (a Lean build of a source's project is a priced validation item).
 
-Open for the owner, not decided: whether T-602's rung and kind stand as registered under A3; the replay budget (the conditional uniqueness check is cheap; the full search is the same owner budget as T-551); whether a statement audit of Consumer40 against the project's packing predicate, as #1357's review did, is wanted before the follow-up reply; credit FFMeat after Göbel for AI-produced work, as on T-551; retention (the uniqueness/ tree is 92 kB). A follow-up reply is owed on the closed issue (the record changes); draft at /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1462.md, not posted.
+Open for the owner, not decided: whether T-583's rung and kind stand as registered under A3; the replay budget (the conditional uniqueness check is cheap; the full search is the same owner budget as T-551); whether a statement audit of Consumer40 against the project's packing predicate, as #1357's review did, is wanted before the follow-up reply; credit FFMeat after Göbel for AI-produced work, as on T-551; retention (the uniqueness/ tree is 92 kB). A follow-up reply is owed on the closed issue (the record changes); draft at /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1462.md, not posted.
+
+2026-12-29 (coord-1225, integration): ids renumbered so the register stays contiguous after the lanes merged: T-602 is now T-583. The ids above are the integrated ones.

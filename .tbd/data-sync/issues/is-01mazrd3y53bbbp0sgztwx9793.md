@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(41) = 6.92669309446880... exactly, the known p
 kind: task
 status: in_progress
 priority: 2
-version: 5
+version: 6
 delegate: lane-an-1229
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:56.612Z
-updated_at: 2026-12-29T03:03:50.923Z
+updated_at: 2026-12-29T03:22:06.581Z
 started_at: 2026-12-29T02:00:13.440Z
 ---
 JoostdeWinter's candidate computer-assisted proof that the best known packing of 41 is optimal, 7 - L* a root of an irreducible degree-42 polynomial; folder s41_proof.
@@ -65,9 +65,11 @@ Draft acknowledgement: /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-148
 
 Stage 2. Packet packing/resources/web/de-winter-1489-s41-exact-2026-12-28/, by devtools.acquire_source from a sparse checkout of s41_proof/ at 8acb498: 33 files retained (333,275 bytes: the prose, the five scripts, exceptional.txt, the ordinary checker and its tests, search.cpp, the GPT archive's prose, coefficients.txt and m41.txt, gpt/algebra/ but coordinates.json), 849 pinned by digest only (52,185,478 bytes: trees.txt, windows/, the GPT archive's subdirectories and top-level programs and data, coordinates.json), each with its reason, held for the hosted data release of think-rojb under OR-18. acquire_source --check: PACKET_MATCHES_ITS_CONTRACT. The packet keeps the two triage programs and their receipts in checks/ (poly41.py, classes41.py).
 
-Stage 3. T-584 (kind optimality, V0/C0, S5 draft, previously-published) registered as reported under owner decision A3, as T-551 and T-552 were, with evidence E-de-winter-1489-s41-report (assurance reported, interval-certified, source-author, not-attempted), source-coverage entry de-winter-1489-s41-exact-2026-12-28, bibliography key [de Winter s41 exact 2026-12-28] (credit de Winter after Schadt, Ellsworth, FFMeat) and its resources README bullet, contributor census reconciled (5 new spans, unresolved as is the convention). n-041.md: reported_status proved, reported_lower_bound 6.92669309446880 from de Winter (T-584), replacing Bailey's 6.90 (T-553) on that lane; status, the verified lanes and the reported upper lane unchanged. unfinished_confirmations: think-sqlc (C1) and think-rojb (C3, 1.0 to 1.3 CPU-hours by the source's README, priced 2026-12-29). result-requests.yaml: #1489 entered (n41-exact-value -> T-584, E-de-winter-1489-s41-report; validation think-sqlc, think-rojb); check_requests renders it closeable, and closing is the coordinator's. Generated views refreshed: STATUS.md, INVENTORY.md, VERIFIERS.md, the research tables, the T-007 consumer audit, site-urls. Tripwires moved with the record: FRONTIER_COUNTS in src/sqpack/cli/validate.py (reported-open down by one in every corpus, 192 to 191 in 1..324), REPORTED_LANE_SPLIT in tests/test_validation_cli.py, the readiness test's two asserts, and the blocked count in tests/test_check_requests.py (owner-decision 20 to 21, for #1278). Release impact: no-public-change record 2026-12-29-lane-an-1229-de-winter-s41-t584.yaml (only the explainer's register count moves, 575 to 576).
+Stage 3. T-580 (kind optimality, V0/C0, S5 draft, previously-published) registered as reported under owner decision A3, as T-551 and T-552 were, with evidence E-de-winter-1489-s41-report (assurance reported, interval-certified, source-author, not-attempted), source-coverage entry de-winter-1489-s41-exact-2026-12-28, bibliography key [de Winter s41 exact 2026-12-28] (credit de Winter after Schadt, Ellsworth, FFMeat) and its resources README bullet, contributor census reconciled (5 new spans, unresolved as is the convention). n-041.md: reported_status proved, reported_lower_bound 6.92669309446880 from de Winter (T-580), replacing Bailey's 6.90 (T-553) on that lane; status, the verified lanes and the reported upper lane unchanged. unfinished_confirmations: think-sqlc (C1) and think-rojb (C3, 1.0 to 1.3 CPU-hours by the source's README, priced 2026-12-29). result-requests.yaml: #1489 entered (n41-exact-value -> T-580, E-de-winter-1489-s41-report; validation think-sqlc, think-rojb); check_requests renders it closeable, and closing is the coordinator's. Generated views refreshed: STATUS.md, INVENTORY.md, VERIFIERS.md, the research tables, the T-007 consumer audit, site-urls. Tripwires moved with the record: FRONTIER_COUNTS in src/sqpack/cli/validate.py (reported-open down by one in every corpus, 192 to 191 in 1..324), REPORTED_LANE_SPLIT in tests/test_validation_cli.py, the readiness test's two asserts, and the blocked count in tests/test_check_requests.py (owner-decision 20 to 21, for #1278). Release impact: no-public-change record 2026-12-29-lane-an-1229-de-winter-s41-t584.yaml (only the explainer's register count moves, 575 to 576).
 
 Committed in /home/user/wt-an on lane-an-1229 as 5ac03c6160afe57a8a115cdc756fa36b23b2be4c (not pushed).
 
-Validation: check_results fails only on id contiguity (T-576 to T-583 belong to other lanes); with T-584 renumbered to T-576 in a scratch swap, check_results --certificates and check_requests both pass.
+Validation: check_results fails only on id contiguity (T-576 to T-583 belong to other lanes); with T-580 renumbered to T-576 in a scratch swap, check_results --certificates and check_requests both pass.
 packing-validate --records and --edit: the only red steps are the id gap above, and for --edit, before npm ci in the worktree, the browser floor's missing node_modules; release impact passes with the record. Tests: test_acquire_source, test_retained_data, test_check_requests, test_intake_sweep (316 passed, 1 skipped, after the blocked-count update), and the count tests of test_validation_cli and test_n1024_validation_readiness (15 passed).
+
+2026-12-29 (coord-1225, integration): ids renumbered so the register stays contiguous after the lanes merged: T-584 is now T-580. The ids above are the integrated ones.
