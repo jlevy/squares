@@ -1,11 +1,11 @@
 ---
 type: is
 id: is-01mb0gbbknw8abt4wr71qshkga
-title: "Validate de Winter's s(891) = 30 and s(1671) = 41 (#1496) and s(775) = 28 and s(832) = 29 (#1498), two verify.c and four tables: stage 4 audit of verify.c against verify31.c and asa.jp's checker, of #1498's three changes in main and of the extend/ notes, replay (1.02 to 2.45 CPU-h), then the W7 independent cell-and-segment checker for C3"
+title: "Validate de Winter's s(891) = 30 and s(1671) = 41 (#1496), s(775) = 28 and s(832) = 29 (#1498) and s(1590) = 40 (#1500), three verify.c and five tables: stage 4 audit of verify.c against verify31.c and asa.jp's checker, of #1498's three changes and #1500's two in main and of the extend/ notes, replay (1.4 to 3.3 CPU-h), then the W7 independent cell-and-segment checker for C3"
 kind: task
 status: open
 priority: 2
-version: 12
+version: 13
 delegate: coord-1225
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T08:58:24.756Z
-updated_at: 2026-12-29T17:54:13.762Z
+updated_at: 2026-12-29T19:37:55.720Z
 started_at: 2026-12-29T11:14:57.718Z
 ---
 Validation of Joost de Winter's s(891) = 30 and s(1671) = 41 (jlevy/squares#1496, import bead think-tqpp), two cell-and-segment covering tables decided by verify.c, an adaptation of asa.jp's exact checker by way of verify31.c of #1490, at JoostdeWinter/square-packing 1dd41886ad8a6249396958e79bc7ecb7f724f611, s891_s1671_proof/. Opened by lane-ar-1229 in the intake pass of 29 December 2026 (epic think-sy2r). Since PR 1502's review round 1 (review A, A4) it also owns the validation of his s(775) = 28 and s(832) = 29 (jlevy/squares#1498, import bead think-mpqw), side28.txt and side29.txt decided by a further verify.c at 2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4, s775_s832_proof/, whose lines 46 to 602 are lines 42 to 598 of #1496's verify.c byte for byte (557 lines, 34,809 bytes); T-588 and T-589 are registered on PR 1502. Since lane AT's registration (lane-at-1229, import bead think-9c2z) it also owns his s(1590) = 40 (jlevy/squares#1500, T-590, V0/C0, S4), side40.txt decided by a verify.c at 07982abaf876930b0223a467ea08da125f794533, s1590_proof/, whose lines 42 to 598 are #1496's byte for byte. The register entries this serves list it under `unfinished_confirmations`.
