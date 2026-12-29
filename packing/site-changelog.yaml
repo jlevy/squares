@@ -6,6 +6,38 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: intake-2026-12-29-de-winter-karakus-reported
+  date: '2026-12-29'
+  title: 'Reported $s(58) = 8$, $s(93) = 10$, $s(217) = 15$, $s(952) = 31$ and $s(41)$ exactly, with 229 raised lower bounds and 23 verified packings'
+  significance:
+    score: 5
+    rationale: >-
+      Registers as reported, under owner decision A3, Joost de Winter's computer-assisted
+      proofs of s(58) = 8, s(93) = 10, s(217) = 15 and s(952) = 31 (T-576 to T-579, S5)
+      and that the known packing of 41 is optimal (T-580, S5), with Hakan Karakuş's 229
+      raised lower bounds (T-585, S4) and general lower bound (T-584, S3), FFMeat's
+      uniqueness proof at 40 (T-583, S3) and 23 verified Kaggle packings (T-581, T-582).
+  topics: [optimality, lower-bound, upper-bound, uniqueness, formalization]
+  categories: [records]
+  pull_requests: [1495]
+  issues: [1462, 1485, 1486, 1488, 1489, 1490, 1494]
+  result_ids: [T-576, T-577, T-578, T-579, T-580, T-581, T-582, T-583, T-584, T-585]
+  summary: >-
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md) reports
+    $s(58) = 8$, $s(93) = 10$, $s(217) = 15$ and $s(952) = 31$, and that the known packing
+    of 41 is optimal; [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) reports
+    229 raised lower bounds.
+    All are registered at `V0/C0` pending audits and replays; 23 public Kaggle packings
+    are verified exactly at `V3/C3`.
+  references:
+  - label: The exact value at 41 (T-580)
+    target: https://squaremath.org/result/t-580.html
+  - label: The exact value at 952 (T-579)
+    target: https://squaremath.org/result/t-579.html
+  - label: Karakuş's 229 lower bounds (T-585)
+    target: https://squaremath.org/result/t-585.html
+  - label: The retained selector tables at 58, 93 and 217
+    target: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
 - id: wave6-pr2-beyond-horizon-and-a3-registrations
   date: '2026-12-28'
   title: 'Confirmed $s(k^2 - 8) = k$ ($k \ge 24$), $s(476) = 22$, and $s(521) = 23$ (T-540 to T-555)'
@@ -4700,6 +4732,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1495
+  title: 'Intake pass of 29 December: register T-576 to T-585 (#1485 to #1494), triage #1487, three comments'
+  merged_at: '2026-12-29T07:56:18Z'
+  base_ref: main
+  merge_commit: dcbc2b22dbf85e4b328dc9200e44265d773f4a4b
 - number: 1484
   title: "Fix think-0coc: the transcriber test's 0.2 s timeout bounds only the hang case; PR 1483's coverage"
   merged_at: '2026-12-28T06:54:51Z'
@@ -5733,6 +5770,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1495
   - 1484
   - 1483
   - 1481
