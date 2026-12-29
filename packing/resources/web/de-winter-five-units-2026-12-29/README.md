@@ -141,9 +141,10 @@ the PDF, and the largest table 48,428 bytes.
 
 ## Checks Made Here
 
-Four programs written for the triage, kept in [`checks/`](checks/) with their output.
-Each reads the source’s files as data, and none runs, compiles or imports any program of
-the source. They decide the premises below and nothing about the covering.
+Five programs, four written for the triage and one for its review, kept in
+[`checks/`](checks/) with their output. Each reads the source’s files as data, and none
+runs, compiles or imports any program of the source. They decide the premises below and
+nothing about the covering.
 
 - [`checks/mass.py`](checks/mass.py) ([output](checks/mass.txt)): each table’s header,
   scales $S = 10^9$ and $D = 10^{10}$, its $n$ and side $V/S$ against its file name, its
@@ -156,7 +157,9 @@ the source. They decide the premises below and nothing about the covering.
   $441/40000$ at 965. Two grids of #1290 in the same format at `9547af04`,
   `G106_10.588294` and `G326_18.198655`, are the controls: their SHA-256 and totals are
   those the stage 4 review of #1290 recorded
-  ([its packet](../de-winter-1290-review-2026-12-16/README.md)). Six altered copies of
+  ([its packet](../de-winter-1290-review-2026-12-16/README.md)), and no packet retains
+  the grids themselves, so the two control lines reproduce only from a fetch of the
+  source (`earlier_copies.py` below lists them). Six altered copies of
   each new table are refused, 114 in all: a negative density, a centre density raised so
   the mass reaches $n$, a density dropped, the scale $S = 10^8$, an asymmetric knot and
   another $n$.
@@ -209,11 +212,24 @@ the source. They decide the premises below and nothing about the covering.
   `smallhigh/speedup/split.cpp`, `spatial.h` and `group.h`, is 1,200 lines (41,696
   bytes); it shares six trivial lines (`return 0;` and the like) with the `verify.c` of
   #1496 and #1498, asa.jp’s format of cells and segments of side 1/24, and no code. The
-  folder’s own code is 648 lines of Python.
+  folder’s own code is 648 lines of Python. Each line of the receipt gives the SHA-256 of
+  the packet’s file and of the earlier copy, and the copy’s git blob id, which
+  `git rev-parse <commit>:<path>` in a clone of the source gives without fetching the
+  file.
+- [`checks/earlier_copies.py`](checks/earlier_copies.py)
+  ([output](checks/earlier-copies.json)): the 16 earlier copies that `checker_diffs.py`
+  and `mass.py` read, which no packet retains as copies of those commits: the 14 engine
+  files at `9547af04` and `d195a287` and #1290’s two control grids at `9547af04`, each
+  with its full commit, path, git blob id, SHA-256 and size, and for the 14 the packet
+  file it is compared with. Both receipts reproduce only from copies fetched from the
+  source by `git show`, as the two programs’ docstrings say; run without `--write`, the
+  program compares such a fetch, and the packet’s files, with the manifest and exits 1 on
+  any difference, so the fetch need not be trusted. The blob ids were checked against
+  `git rev-parse` in a clone of the source, 16 of 16.
 
 Run from `packing/` as
 `.venv/bin/python -I resources/web/de-winter-five-units-2026-12-29/checks/mass.py FOLDER CONTROLS OUT`
-and likewise for the others, with the arguments each docstring gives; all four together
+and likewise for the others, with the arguments each docstring gives; all five together
 take under three seconds.
 
 ## Check

@@ -8,6 +8,8 @@ control, a directive: new with '#define SQPACK_CONTROL 1' inserted as line 42, b
 control, a directive: a prefix the check must refuse: True; refused: True
 control, a continued comment: new with '// SQPACK_CONTROL \' inserted as line 42, before #include <stdint.h>: range identical byte for byte: True; prefix, lines 1..42: preprocessor directives none; lines with anything but comments and whitespace none; lines continued by a backslash at line 42
 control, a continued comment: a prefix the check must refuse: True; refused: True
+control, a continued comment, a space after the backslash: new with '// SQPACK_CONTROL \ ' inserted as line 42, before #include <stdint.h>: range identical byte for byte: True; prefix, lines 1..42: preprocessor directives none; lines with anything but comments and whitespace none; lines continued by a backslash at line 42
+control, a continued comment, a space after the backslash: a prefix the check must refuse: True; refused: True
 whole files: 2 removed + 2 added = 4 changed
 before the range (header comment): 0 removed + 0 added = 0 changed
 from #ifndef NO_MAIN to the end (main): 2 removed + 2 added = 4 changed
@@ -29,6 +31,8 @@ control, a directive: new with '#define SQPACK_CONTROL 1' inserted as line 42, b
 control, a directive: a prefix the check must refuse: True; refused: True
 control, a continued comment: new with '// SQPACK_CONTROL \' inserted as line 42, before #include <stdint.h>: range identical byte for byte: True; prefix, lines 1..42: preprocessor directives none; lines with anything but comments and whitespace none; lines continued by a backslash at line 42
 control, a continued comment: a prefix the check must refuse: True; refused: True
+control, a continued comment, a space after the backslash: new with '// SQPACK_CONTROL \ ' inserted as line 42, before #include <stdint.h>: range identical byte for byte: True; prefix, lines 1..42: preprocessor directives none; lines with anything but comments and whitespace none; lines continued by a backslash at line 42
+control, a continued comment, a space after the backslash: a prefix the check must refuse: True; refused: True
 whole files: 32 removed + 7 added = 39 changed
 before the range (header comment): 8 removed + 4 added = 12 changed
 from #ifndef NO_MAIN to the end (main): 24 removed + 3 added = 27 changed

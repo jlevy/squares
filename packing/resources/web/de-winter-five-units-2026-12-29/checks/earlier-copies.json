@@ -1,0 +1,166 @@
+{
+  "source": "https://github.com/JoostdeWinter/square-packing",
+  "written_by": "checks/earlier_copies.py, lane-ba-1229, 29 December 2026",
+  "copies": [
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/accelerated/check.cpp",
+      "git_blob": "c524e4cb7d5435d8a0e9f8a5b5c476a38cec9b82",
+      "sha256": "2457380228830a8419717f5a586eb6268e35bc0b0caa85cce3ac2177d2364d5b",
+      "size": 4358,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/accelerated/check.cpp",
+      "compared_with_sha256": "2457380228830a8419717f5a586eb6268e35bc0b0caa85cce3ac2177d2364d5b"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/accelerated/group.h",
+      "git_blob": "b71616940d884595d430f8e451928ee6e6bf8961",
+      "sha256": "c00934c182f41f285271e9f9cf15c6045421d4f46f5fd6af22c16c01e009ddd1",
+      "size": 10819,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/accelerated/group.h",
+      "compared_with_sha256": "c00934c182f41f285271e9f9cf15c6045421d4f46f5fd6af22c16c01e009ddd1"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/accelerated/spatial.h",
+      "git_blob": "cab0b6212c76a2baa0437d4fdc497f5402b9b9e6",
+      "sha256": "77a1acc8215fbb42a4d547f315f21d895190a9c8b2591dc03fb03df38fe25fde",
+      "size": 7206,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/accelerated/spatial.h",
+      "compared_with_sha256": "77a1acc8215fbb42a4d547f315f21d895190a9c8b2591dc03fb03df38fe25fde"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/accelerated/NOTES.md",
+      "git_blob": "878d76c4ad65889a4545466da4ae3e8b23d5e6ce",
+      "sha256": "b0bf9f92ddd4a56fb5b4c054989f15958f462153c732f5ab3d4ce3fde05e2622",
+      "size": 7330,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/accelerated/NOTES.md",
+      "compared_with_sha256": "b0bf9f92ddd4a56fb5b4c054989f15958f462153c732f5ab3d4ce3fde05e2622"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/accelerated/TRANSLATIONS.md",
+      "git_blob": "160521ff9011bb5129635a33365ca48a30c00fc1",
+      "sha256": "bdab7111583c6c96854994b86c706a21c76e0f90ecb44a94f6853542c6962bb3",
+      "size": 8140,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/accelerated/TRANSLATIONS.md",
+      "compared_with_sha256": "bdab7111583c6c96854994b86c706a21c76e0f90ecb44a94f6853542c6962bb3"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/smallhigh/speedup/split.cpp",
+      "git_blob": "ab470888224e0059ef269f249071f8f5dfa4045e",
+      "sha256": "e72b7f505fe4449b6e96e420c8db0c3d25263eb5bb59297550b3ef1d4090f274",
+      "size": 19313,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/smallhigh/speedup/split.cpp",
+      "compared_with_sha256": "e72b7f505fe4449b6e96e420c8db0c3d25263eb5bb59297550b3ef1d4090f274"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/smallhigh/speedup/INHERIT.md",
+      "git_blob": "df5f1aafe8a0f7f5597c03a8bbe59373a7739faa",
+      "sha256": "fd34633e4fb88c9a0bccfc0f239ac5c5c746297c3f3c5ebb2b46707368a7b48c",
+      "size": 5886,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/smallhigh/speedup/INHERIT.md",
+      "compared_with_sha256": "fd34633e4fb88c9a0bccfc0f239ac5c5c746297c3f3c5ebb2b46707368a7b48c"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/ref/quick.cpp",
+      "git_blob": "e95343e36c03ca5372275032a13abba994c6ad9f",
+      "sha256": "65d80113ab0212bf98f286d1ccf1317be8a89baaa8aa5a728a9bed626c817e2e",
+      "size": 17341,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/ref/quick.cpp",
+      "compared_with_sha256": "65d80113ab0212bf98f286d1ccf1317be8a89baaa8aa5a728a9bed626c817e2e"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/ref/ARITHMETIC.md",
+      "git_blob": "8f7c65508e415731a31fb1e19eccd181f00a818e",
+      "sha256": "ff4f476705c1bc88434457a1e9053032801f4933011da1b6421dfba65454afb7",
+      "size": 10759,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/ref/ARITHMETIC.md",
+      "compared_with_sha256": "ff4f476705c1bc88434457a1e9053032801f4933011da1b6421dfba65454afb7"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/ref/upstream/geometry.py",
+      "git_blob": "75090489796f3c231a581252f71ff09df17f07ba",
+      "sha256": "2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e",
+      "size": 3526,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/ref/upstream/geometry.py",
+      "compared_with_sha256": "2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/ref/SquarePacking.pdf",
+      "git_blob": "b7c2df3a52734edc77b33ee58d39ee4ac312e77a",
+      "sha256": "0ef1f44c1dd503261479da5200fbb631fc7af87daa87bf38b53986862c5a28f8",
+      "size": 591984,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/ref/SquarePacking.pdf",
+      "compared_with_sha256": "0ef1f44c1dd503261479da5200fbb631fc7af87daa87bf38b53986862c5a28f8"
+    },
+    {
+      "commit": "d195a28736859a7d4ecf3ee71029f51f2d2808e1",
+      "path": "lower_bounds_dec26_walls/verify.py",
+      "git_blob": "43898eda94c524961f56564862a15dab7d0dea74",
+      "sha256": "08ad278a15cff17b57cf7dc024d56447f22a55346d38823ab45a409290a40358",
+      "size": 6345,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/periodic/verify.py",
+      "compared_with_sha256": "08ad278a15cff17b57cf7dc024d56447f22a55346d38823ab45a409290a40358"
+    },
+    {
+      "commit": "d195a28736859a7d4ecf3ee71029f51f2d2808e1",
+      "path": "lower_bounds_dec26_walls/src/check.cpp",
+      "git_blob": "76882e5a9212bdc84a051ed4a3f7b43222f1b1d1",
+      "sha256": "993be45a6c6895a8d36ae7018aa0c37b3b4202506978b1f122b8f8dbc82c8e84",
+      "size": 30817,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/periodic/src/check.cpp",
+      "compared_with_sha256": "993be45a6c6895a8d36ae7018aa0c37b3b4202506978b1f122b8f8dbc82c8e84"
+    },
+    {
+      "commit": "d195a28736859a7d4ecf3ee71029f51f2d2808e1",
+      "path": "lower_bounds_dec26_walls/PROOF.md",
+      "git_blob": "d53407e28a53bcfc3796dd9163940b08ce368018",
+      "sha256": "1d44918d4740bc25f53451a3229ae503ee23fd6133cf3aee171248d8a82961db",
+      "size": 16081,
+      "read_by": "checks/checker_diffs.py",
+      "compared_with": "square-packing/five_units_dec29/engine/periodic/PROOF.md",
+      "compared_with_sha256": "1d44918d4740bc25f53451a3229ae503ee23fd6133cf3aee171248d8a82961db"
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/smallgrid/grids/G106_10.588294.txt",
+      "git_blob": "eb8b36d5a7fb7384e09343facc333b012d399cf1",
+      "sha256": "4dd37a0b13a7dc67acc570f87652d178ce6dd92aa55cfe40635c4a2576d1c285",
+      "size": 8982,
+      "read_by": "checks/mass.py",
+      "compared_with": null,
+      "compared_with_sha256": null
+    },
+    {
+      "commit": "9547af042c557afe7f5e7bd24967bef62097a892",
+      "path": "lower_bounds_dec16/micro/grids/G326_18.198655.txt",
+      "git_blob": "5b76af2049678edc159589c69a3a2f1095b55b50",
+      "sha256": "73c54c9fb91f1fe96ac5f742652e728596ec23ddfbfae3886739d0bbd6031377",
+      "size": 14977,
+      "read_by": "checks/mass.py",
+      "compared_with": null,
+      "compared_with_sha256": null
+    }
+  ]
+}

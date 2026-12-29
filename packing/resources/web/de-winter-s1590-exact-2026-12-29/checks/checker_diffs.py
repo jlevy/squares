@@ -12,15 +12,17 @@ line to the line before the second, byte for byte. An identical range compiles
 identically only if nothing before it changes what the preprocessor and the compiler see
 when they reach it, so it also reads each file's prefix, the lines before the range,
 with comments blanked: it counts the preprocessor directives there, the lines holding
-anything but comments and whitespace, and the lines continued by a final backslash, and
+anything but comments and whitespace, and the lines continued by a final backslash,
+which spaces, tabs, form feeds, vertical tabs or NUL bytes after it do not stop, and
 calls the range's compilation unchanged only when the ranges are identical and all three
-counts are zero in both files. It has two controls, copies of the new file with one line
-inserted before ``#include <stdint.h>``, whose ranges are still identical byte for byte,
-so that only the check of the prefix can refuse them: the directive ``#define
-SQPACK_CONTROL 1``, and the comment ``// SQPACK_CONTROL`` ending in a backslash, which
-continues it onto the include line and which only the count of continued lines can see.
+counts are zero in both files. It has three controls, copies of the new file with one
+line inserted before ``#include <stdint.h>``, whose ranges are still identical byte for
+byte, so that only the check of the prefix can refuse them: the directive ``#define
+SQPACK_CONTROL 1``, the comment ``// SQPACK_CONTROL`` ending in a backslash, which
+continues it onto the include line and which only the count of continued lines can see,
+and the same comment with a space after the backslash, which GCC splices all the same.
 Each is a prefix the check must refuse, and the program exits 1 if it does not refuse
-both. It then counts the lines GNU ``diff`` removes and adds over the whole files and
+all three. It then counts the lines GNU ``diff`` removes and adds over the whole files and
 over the parts outside the range. For the parts outside the range it strips C comments,
 resolves every ``#ifdef Q24_GUIDED`` block as undefined (the ordinary build, which the
 source's launcher compiles; the side-40 checker has no such block) and prints each run
@@ -51,11 +53,17 @@ COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
 LEXEME = re.compile(
     rb"\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|/\*.*?\*/|//[^\n]*", re.DOTALL
 )
-#: The two controls: lines inserted before the range that the prefix check must refuse,
-#: one a directive and one a comment continued by a final backslash onto the next line.
+#: A line a final backslash continues onto the next. Spaces, tabs, form feeds, vertical
+#: tabs and NUL bytes between the backslash and the line's end do not stop it: GCC 13.3.0
+#: splices the line after each of them, with a warning.
+CONTINUED = re.compile(rb"\\[ \t\f\v\x00]*$")
+#: The three controls: lines inserted before the range that the prefix check must refuse,
+#: one a directive and two comments continued by a final backslash onto the next line,
+#: the second with a space after the backslash.
 CONTROLS = (
     ("a directive", b"#define SQPACK_CONTROL 1\n"),
     ("a continued comment", b"// SQPACK_CONTROL \\\n"),
+    ("a continued comment, a space after the backslash", b"// SQPACK_CONTROL \\ \n"),
 )
 
 
@@ -86,12 +94,12 @@ def blank_comments(data: bytes) -> bytes:
 def prefix_report(lines: list[bytes], start: int) -> tuple[list[int], list[int], list[int]]:
     """For the lines before the range, the 1-based numbers of the preprocessor
     directives, of the lines holding anything but comments and whitespace, and of the
-    lines a final backslash continues onto the next."""
+    lines a final backslash continues onto the next, whitespace after it included."""
     raw = lines[:start]
     masked = blank_comments(b"".join(raw)).splitlines()
     directives = [i + 1 for i, line in enumerate(masked) if line.lstrip().startswith(b"#")]
     code = [i + 1 for i, line in enumerate(masked) if line.strip()]
-    continued = [i + 1 for i, line in enumerate(raw) if line.rstrip(b"\r\n").endswith(b"\\")]
+    continued = [i + 1 for i, line in enumerate(raw) if CONTINUED.search(line.rstrip(b"\r\n"))]
     return directives, code, continued
 
 
@@ -199,7 +207,7 @@ def describe(label: str, path: Path, data: bytes) -> tuple[list[bytes], int, int
 
 def compare(new_path: Path, old_path: Path) -> tuple[list[str], bool]:
     """The receipt for one earlier checker against the new one, and whether the ranges
-    are identical, compile alike, and both controls are refused."""
+    are identical, compile alike, and all three controls are refused."""
     new, old = new_path.read_bytes(), old_path.read_bytes()
     nl, ns, ne, new_line = describe("new", new_path, new)
     ol, os_, oe, old_line = describe("old", old_path, old)
@@ -222,7 +230,7 @@ def compare(new_path: Path, old_path: Path) -> tuple[list[str], bool]:
         copy_same = b"".join(control_parts[0][control_parts[1] : control_parts[2]]) == old_range
         copy_alike, copy_notes = compiles_alike((ol, os_, oe), control_parts)
         text = inserted.decode().rstrip("\n")
-        must = text.lstrip().startswith("#") or text.endswith("\\")
+        must = text.lstrip().startswith("#") or bool(CONTINUED.search(text.encode()))
         refused = not copy_alike
         control = control and copy_same and must and refused
         out.append(

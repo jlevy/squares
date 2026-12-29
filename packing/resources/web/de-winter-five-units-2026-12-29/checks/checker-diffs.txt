@@ -1,20 +1,20 @@
 The checker of five_units_dec29 (jlevy/squares#1501) against those read before, lane-au-1229
 
-Engine files against their earlier copies (SHA-256 of both):
-  engine/accelerated/check.cpp (4,358 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/check.cpp
-  engine/accelerated/group.h (10,819 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/group.h
-  engine/accelerated/spatial.h (7,206 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/spatial.h
-  engine/accelerated/NOTES.md (7,330 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/NOTES.md
-  engine/accelerated/TRANSLATIONS.md (8,140 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/TRANSLATIONS.md
-  engine/smallhigh/speedup/split.cpp (19,313 bytes) identical to 9547af04:lower_bounds_dec16/smallhigh/speedup/split.cpp
-  engine/smallhigh/speedup/INHERIT.md (5,886 bytes) identical to 9547af04:lower_bounds_dec16/smallhigh/speedup/INHERIT.md
-  engine/ref/quick.cpp (17,341 bytes) identical to 9547af04:lower_bounds_dec16/ref/quick.cpp
-  engine/ref/ARITHMETIC.md (10,759 bytes) identical to 9547af04:lower_bounds_dec16/ref/ARITHMETIC.md
-  engine/ref/upstream/geometry.py (3,526 bytes) identical to 9547af04:lower_bounds_dec16/ref/upstream/geometry.py
-  engine/ref/SquarePacking.pdf (591,984 bytes) identical to 9547af04:lower_bounds_dec16/ref/SquarePacking.pdf
-  engine/periodic/verify.py (6,345 bytes) identical to d195a287:lower_bounds_dec26_walls/verify.py
-  engine/periodic/src/check.cpp (30,817 bytes) identical to d195a287:lower_bounds_dec26_walls/src/check.cpp
-  engine/periodic/PROOF.md (16,081 bytes) identical to d195a287:lower_bounds_dec26_walls/PROOF.md
+Engine files against their earlier copies (SHA-256 of both, and the git blob id):
+  engine/accelerated/check.cpp (4,358 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/check.cpp: sha256 2457380228830a8419717f5a586eb6268e35bc0b0caa85cce3ac2177d2364d5b and 2457380228830a8419717f5a586eb6268e35bc0b0caa85cce3ac2177d2364d5b, git blob c524e4cb7d5435d8a0e9f8a5b5c476a38cec9b82
+  engine/accelerated/group.h (10,819 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/group.h: sha256 c00934c182f41f285271e9f9cf15c6045421d4f46f5fd6af22c16c01e009ddd1 and c00934c182f41f285271e9f9cf15c6045421d4f46f5fd6af22c16c01e009ddd1, git blob b71616940d884595d430f8e451928ee6e6bf8961
+  engine/accelerated/spatial.h (7,206 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/spatial.h: sha256 77a1acc8215fbb42a4d547f315f21d895190a9c8b2591dc03fb03df38fe25fde and 77a1acc8215fbb42a4d547f315f21d895190a9c8b2591dc03fb03df38fe25fde, git blob cab0b6212c76a2baa0437d4fdc497f5402b9b9e6
+  engine/accelerated/NOTES.md (7,330 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/NOTES.md: sha256 b0bf9f92ddd4a56fb5b4c054989f15958f462153c732f5ab3d4ce3fde05e2622 and b0bf9f92ddd4a56fb5b4c054989f15958f462153c732f5ab3d4ce3fde05e2622, git blob 878d76c4ad65889a4545466da4ae3e8b23d5e6ce
+  engine/accelerated/TRANSLATIONS.md (8,140 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/TRANSLATIONS.md: sha256 bdab7111583c6c96854994b86c706a21c76e0f90ecb44a94f6853542c6962bb3 and bdab7111583c6c96854994b86c706a21c76e0f90ecb44a94f6853542c6962bb3, git blob 160521ff9011bb5129635a33365ca48a30c00fc1
+  engine/smallhigh/speedup/split.cpp (19,313 bytes) identical to 9547af04:lower_bounds_dec16/smallhigh/speedup/split.cpp: sha256 e72b7f505fe4449b6e96e420c8db0c3d25263eb5bb59297550b3ef1d4090f274 and e72b7f505fe4449b6e96e420c8db0c3d25263eb5bb59297550b3ef1d4090f274, git blob ab470888224e0059ef269f249071f8f5dfa4045e
+  engine/smallhigh/speedup/INHERIT.md (5,886 bytes) identical to 9547af04:lower_bounds_dec16/smallhigh/speedup/INHERIT.md: sha256 fd34633e4fb88c9a0bccfc0f239ac5c5c746297c3f3c5ebb2b46707368a7b48c and fd34633e4fb88c9a0bccfc0f239ac5c5c746297c3f3c5ebb2b46707368a7b48c, git blob df5f1aafe8a0f7f5597c03a8bbe59373a7739faa
+  engine/ref/quick.cpp (17,341 bytes) identical to 9547af04:lower_bounds_dec16/ref/quick.cpp: sha256 65d80113ab0212bf98f286d1ccf1317be8a89baaa8aa5a728a9bed626c817e2e and 65d80113ab0212bf98f286d1ccf1317be8a89baaa8aa5a728a9bed626c817e2e, git blob e95343e36c03ca5372275032a13abba994c6ad9f
+  engine/ref/ARITHMETIC.md (10,759 bytes) identical to 9547af04:lower_bounds_dec16/ref/ARITHMETIC.md: sha256 ff4f476705c1bc88434457a1e9053032801f4933011da1b6421dfba65454afb7 and ff4f476705c1bc88434457a1e9053032801f4933011da1b6421dfba65454afb7, git blob 8f7c65508e415731a31fb1e19eccd181f00a818e
+  engine/ref/upstream/geometry.py (3,526 bytes) identical to 9547af04:lower_bounds_dec16/ref/upstream/geometry.py: sha256 2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e and 2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e, git blob 75090489796f3c231a581252f71ff09df17f07ba
+  engine/ref/SquarePacking.pdf (591,984 bytes) identical to 9547af04:lower_bounds_dec16/ref/SquarePacking.pdf: sha256 0ef1f44c1dd503261479da5200fbb631fc7af87daa87bf38b53986862c5a28f8 and 0ef1f44c1dd503261479da5200fbb631fc7af87daa87bf38b53986862c5a28f8, git blob b7c2df3a52734edc77b33ee58d39ee4ac312e77a
+  engine/periodic/verify.py (6,345 bytes) identical to d195a287:lower_bounds_dec26_walls/verify.py: sha256 08ad278a15cff17b57cf7dc024d56447f22a55346d38823ab45a409290a40358 and 08ad278a15cff17b57cf7dc024d56447f22a55346d38823ab45a409290a40358, git blob 43898eda94c524961f56564862a15dab7d0dea74
+  engine/periodic/src/check.cpp (30,817 bytes) identical to d195a287:lower_bounds_dec26_walls/src/check.cpp: sha256 993be45a6c6895a8d36ae7018aa0c37b3b4202506978b1f122b8f8dbc82c8e84 and 993be45a6c6895a8d36ae7018aa0c37b3b4202506978b1f122b8f8dbc82c8e84, git blob 76882e5a9212bdc84a051ed4a3f7b43222f1b1d1
+  engine/periodic/PROOF.md (16,081 bytes) identical to d195a287:lower_bounds_dec26_walls/PROOF.md: sha256 1d44918d4740bc25f53451a3229ae503ee23fd6133cf3aee171248d8a82961db and 1d44918d4740bc25f53451a3229ae503ee23fd6133cf3aee171248d8a82961db, git blob d53407e28a53bcfc3796dd9163940b08ce368018
   14 of 14 identical
 
 The area engine as compiled: engine/accelerated/check.cpp, engine/smallhigh/speedup/split.cpp, engine/accelerated/spatial.h, engine/accelerated/group.h, 1200 lines and 41,696 bytes, of which 1064 are code lines (non-blank, not a lone brace).

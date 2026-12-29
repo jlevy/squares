@@ -157,16 +157,18 @@ source. They decide the premises below and nothing about the covering.
   #1498’s (its lines 46 to 602). The lines before the range (1 to 41 here and in #1496’s
   file, 1 to 45 in #1498’s) hold nothing but comments and whitespace, which the program
   checks with comments blanked: no preprocessor directive, no other code and no line
-  continued by a backslash, so nothing before the range changes how it compiles. Its two
-  controls are copies of this `verify.c` with one line inserted before
-  `#include <stdint.h>`: the directive `#define SQPACK_CONTROL 1`, and the comment
-  `// SQPACK_CONTROL \`, whose final backslash continues it onto the include line, which
-  only the count of continued lines can see. Each copy’s range is still identical byte
-  for byte, so only the check of the lines before it can tell it apart; the program
-  reports each as a prefix the check must refuse, and refused, and exits 1 if it does
-  not refuse both. Outside the range, against #1496’s checker GNU `diff` counts 2 lines removed and 2
-  added, both in `main`, and the header comment is the same; with comments stripped the
-  two statements are the side, 40 in place of 30 or 41, and the greatest integer
+  continued by a backslash, a backslash followed only by spaces, tabs, form feeds,
+  vertical tabs or NUL bytes included, since GCC splices those too, so nothing before
+  the range changes how it compiles. Its three controls are copies of this `verify.c`
+  with one line inserted before `#include <stdint.h>`: the directive
+  `#define SQPACK_CONTROL 1`, the comment `// SQPACK_CONTROL \`, whose final backslash
+  continues it onto the include line, which only the count of continued lines can see,
+  and the same comment with a space after the backslash. Each copy’s range is still
+  identical byte for byte, so only the check of the lines before it can tell it apart;
+  the program reports each as a prefix the check must refuse, and refused, and exits 1
+  if it does not refuse all three. Outside the range, against #1496’s checker GNU `diff`
+  counts 2 lines removed and 2 added, both in `main`, and the header comment is the
+  same; with comments stripped the two statements are the side, 40 in place of 30 or 41, and the greatest integer
   strictly below the deficit, required to equal 10 in place of at least 9 or 10. Against
   #1498’s it counts 32 removed and 7 added (12 changed lines in the header comment, 27
   in `main`); the ordinary builds differ in the side, 40 in place of 28 or 29, and that

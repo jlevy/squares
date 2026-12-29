@@ -13,9 +13,14 @@ from the folders lower_bounds_dec16/ (#1290) and lower_bounds_dec26_walls/ (#146
 
 This program checks that claim byte for byte against copies taken from the same repository
 at 9547af04 (lower_bounds_dec16/, the commit the stage 4 review of #1290 pinned) and at
-d195a287 (lower_bounds_dec26_walls/, the commit of T-550's bounds.csv), and compares the
-area engine with the verify.c of #1496 (T-586) and #1498 (T-588, T-589), which this project
-retains: it counts the non-blank lines that appear in both, after stripping white space.
+d195a287 (lower_bounds_dec26_walls/, the commit of T-550's bounds.csv), printing for each
+file the SHA-256 of the packet's file and of the earlier copy and the copy's git blob id,
+which `git rev-parse <commit>:<path>` in a clone of the source gives without a fetch; and it
+compares the area engine with the verify.c of #1496 (T-586) and #1498 (T-588, T-589), which
+this project retains: it counts the non-blank lines that appear in both, after stripping
+white space. earlier_copies.py lists every earlier copy this program and mass.py read, with
+its full commit, path, blob id, SHA-256 and size, in earlier-copies.json, and checks a fetch
+against it (review A of PR 1503, A4).
 
 Usage, from packing/ of a checkout:
   .venv/bin/python -I PROGRAM FOLDER EARLIER_DIR VERIFY_C_1496 VERIFY_C_1498 OUT_TXT
@@ -70,6 +75,12 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def git_blob(path: Path) -> str:
+    """The git blob id of the file's bytes, as `git hash-object` gives it."""
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
+
+
 def code_lines(path: Path) -> list[str]:
     return [" ".join(x.split()) for x in path.read_text(encoding="utf-8").splitlines()
             if x.strip() and x.strip() not in {"{", "}", "};", "#endif", "else", "else {"}]
@@ -83,14 +94,16 @@ def main() -> int:
     say("The checker of five_units_dec29 (jlevy/squares#1501) against those read before, "
         "lane-au-1229")
     say("")
-    say("Engine files against their earlier copies (SHA-256 of both):")
+    say("Engine files against their earlier copies (SHA-256 of both, and the git blob id):")
     same = 0
     for name, old in EARLIER.items():
         a, b = digest(resolve(folder, name)), digest(earlier / old)
+        blobs = sorted({git_blob(resolve(folder, name)), git_blob(earlier / old)})
         size = resolve(folder, name).stat().st_size
         same += a == b
         say(f"  {name} ({size:,} bytes) {'identical to' if a == b else 'DIFFERS FROM'} "
-            f"{old.split('/', 1)[0]}:{old.split('/', 1)[1]}")
+            f"{old.split('/', 1)[0]}:{old.split('/', 1)[1]}: sha256 {a} and {b}, git blob "
+            + " and ".join(blobs))
     say(f"  {same} of {len(EARLIER)} identical")
     say("")
     engine = [x for name in AREA_ENGINE for x in code_lines(folder / name)]
