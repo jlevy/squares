@@ -65328,7 +65328,7 @@ issues:
   opened: '2026-12-29'
   state: open
   kind: result-report
-  triage: pending
+  triage: done
   summary: >-
     Joost de Winter reports s(775) = 28 and s(832) = 29, the cases k = 28 and k = 29 of
     s(k² − 9) = k, each by a table of nonnegative weights on cells of side 1/24 and on
@@ -65341,8 +65341,9 @@ issues:
     the work, and Claude Opus 5.6 as repeating both full checks and testing the checker
     with a separately written program. Main holds s(775) > 27.936310 and s(832) >
     28.948510 (T-543, V3/C2), T-550's reported s(775) >= 27.96 and s(832) >= 28.96
-    (V0/C0), and no exact value at either count. Retained here; nothing is run or
-    registered.
+    (V0/C0), and no exact value at either count. Retained in
+    de-winter-s775-s832-exact-2026-12-29 and registered at V0/C0 under owner decision A3
+    as T-588 and T-589; nothing here has audited or run them.
   read_through: '2026-12-29T09:59:52Z'
   results:
   - key: n775-exact-value-cell-segment-table
@@ -65357,12 +65358,12 @@ issues:
       <= 784, and with #1496, #1490 and asa.jp's result for k >= 32, s(k² − 9) = k for
       every k >= 28.
     source: body
-    not_registered: >-
-      Retained in de-winter-s775-s832-exact-2026-12-29 and not yet registered
-      (think-mpqw); nothing has been audited or run here; the review and the replay are
-      owed on think-6uza with #1496's.
-    queued: true
-    bead: think-mpqw
+    register:
+    - T-588
+    evidence:
+    - E-de-winter-1498-s775-report
+    validation:
+    - think-6uza
   - key: n832-exact-value-cell-segment-table
     claim: >-
       s(832) = 29: removing nine squares from the 29 × 29 grid gives the packing; a table
@@ -65372,12 +65373,12 @@ issues:
       smaller side. The check covers 3,499,200 starting boxes and leaves none unresolved,
       in about 10 minutes on one core. By monotonicity s(n) = 29 for 832 <= n <= 841.
     source: body
-    not_registered: >-
-      Retained in de-winter-s775-s832-exact-2026-12-29 and not yet registered
-      (think-mpqw); nothing has been audited or run here; the review and the replay are
-      owed on think-6uza with #1496's.
-    queued: true
-    bead: think-mpqw
+    register:
+    - T-589
+    evidence:
+    - E-de-winter-1498-s832-report
+    validation:
+    - think-6uza
   beads:
   - think-mpqw
   - think-6uza

@@ -19588,6 +19588,29 @@ sources:
   - E-de-winter-1496-s1671-report
   notes: 'T-586 (V0/C0, S5) and T-587 (V0/C0, S4): registered immediately under owner decision A3 pending
     the local audit of verify.c, its replay and the independent checker of think-6uza.'
+- id: de-winter-1498-s775-s832-exact-2026-12-29
+  title: Joost de Winter’s cell-and-segment proofs of s(775) = 28 and s(832) = 29 (issue 1498)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/2b8a0ac8d28a4c70e0114b2bccb360b3d5e08ad4/s775_s832_proof
+  local: resources/web/de-winter-s775-s832-exact-2026-12-29/
+  source_key: '[de Winter s775 s832 exact 2026-12-29]'
+  scope:
+    n_values:
+    - 775
+    - 832
+  reviewed: '2026-12-29'
+  source_date: '2026-12-29'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-s775-s832-exact-2026-12-29/README.md
+  evidence:
+  - E-de-winter-1498-s775-report
+  - E-de-winter-1498-s832-report
+  notes: 'T-588 (V0/C0, S5) and T-589 (V0/C0, S5): registered immediately under owner decision A3 pending
+    the local audit of verify.c, shared with T-586 by the checker''s identity over the range the issue names,
+    its replay and the independent checker of think-6uza.'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15
