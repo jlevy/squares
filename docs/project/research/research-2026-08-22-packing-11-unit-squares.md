@@ -917,7 +917,6 @@ Use the structured form to query or plot; use these tables to read.
 | --- | --- | --- | --- | --- | --- | --- |
 | 37 | 6.59861961 | hand | 8 | 6.500317 | counting | 0.0983 |
 | 39 | 6.81072208 | annealing | 5 | 6.663862 | counting | 0.1469 |
-| 41 | 6.92669309 | annealing | 42 | 6.9 | counting | 0.0267 |
 | 42 | 7 | grid | — | 6.95 | counting | 0.05 |
 | 50 | `7 + (4/7)` = 7.57142857 | annealing | — | 7.437596 | counting | 0.1338 |
 | 51 | `(16+5*√2)/3` = 7.69035594 | — | 2 | 7.52864 | counting | 0.1617 |
@@ -1154,6 +1153,7 @@ Use the structured form to query or plot; use these tables to read.
 | 36 | `6` | perfect square | classical | proved |
 | 38 | `6 + (1/2)√2` | unavoidable points | Vachharajani (2026) | proof audit pending |
 | 40 | `4 + 2 √2` | counting | FFMeat (2026) | proof audit pending |
+| 41 | `6.92669309` | counting | de Winter (2026) | proof audit pending |
 | 43 | `7` | unavoidable points | Vachharajani (2026) | proof audit pending |
 | 44 | `7` | counting | Khalili, Gharabaghi (2026) | proved |
 | 45 | `7` | counting | Evan Daniel (2026) | proved |

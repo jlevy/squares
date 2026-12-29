@@ -8299,7 +8299,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-27'
+  lastmod: '2026-12-29'
   status: live
 - path: cases/410.html
   canonical: cases/410.html
@@ -42065,6 +42065,29 @@ urls:
     - packing/resources/web/nevska-1443-n304-upper-2026-12-24/facts/n-304.yaml.gz
     - packing/resources/web/nevska-1443-n304-upper-2026-12-24/receipts/native-exact-gmp.json.xz
     - packing/resources/web/upper-bounds-1443-1474-review-2026-12-27/option-d-n304.json
+- path: result/t-584.html
+  canonical: result/t-584.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-29'
+  lastmod: '2026-12-29'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 41
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter s41 exact 2026-12-28]'
+      published: '2026-12-28'
+    builds_on: null
+    evidence:
+    - E-de-winter-1489-s41-report
+    artifacts:
+    - packing/resources/web/de-winter-1489-s41-exact-2026-12-28/README.md
 - path: results.html
   canonical: results.html
   kind: page

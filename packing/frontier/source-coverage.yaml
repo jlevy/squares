@@ -19151,6 +19151,27 @@ sources:
   - E-nevska-1443-n304-exact-feasibility
   notes: 'T-575 (V3/C3, S3, jlevy/squares#1443): dedicated in-corpus entry for n = 304 adopted as house
     on 2026-12-28 (no claims_record).'
+- id: de-winter-1489-s41-exact-2026-12-28
+  title: Joost de Winter’s candidate computer-assisted proof that s(41) = 6.92669309446880… (issue 1489)
+  role: source-repository
+  url: https://github.com/JoostdeWinter/square-packing/tree/8acb498597456e5b0737f10d877e762ef8a56e73/s41_proof
+  local: resources/web/de-winter-1489-s41-exact-2026-12-28/
+  source_key: '[de Winter s41 exact 2026-12-28]'
+  scope:
+    n_values:
+    - 41
+  reviewed: '2026-12-29'
+  source_date: '2026-12-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-041.md
+  evidence:
+  - E-de-winter-1489-s41-report
+  notes: 'T-584 (V0/C0, jlevy/squares#1489): registered as reported under owner decision A3, the review
+    (think-sqlc) and the replay of about 1 CPU-hour (think-rojb) pending; the packet retains 33 files
+    and pins 849 by digest.'
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

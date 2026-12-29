@@ -1,0 +1,81 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "de-winter-1489-s41-exact-2026-12-28",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "main",
+  "source_commit": "8acb498597456e5b0737f10d877e762ef8a56e73",
+  "retrieved_at_utc": "2026-12-29T02:08Z",
+  "git_scope": "A clone without blobs of JoostdeWinter/square-packing, a watched repository, and a sparse checkout of the folder s41_proof/ at 8acb498 (committed 2026-12-28T20:30:00Z, 'Add a candidate proof of the exact side for 41 unit squares', authored by Joost de Winter with no co-author trailer), the commit jlevy/squares#1489 names, for that issue and the import bead think-pwx9 (lane-an-1229 of the intake pass of 29 December 2026, epic think-sy2r). The head of main by git ls-remote at 02:06:24Z on 29 December 2026 was 591f56ddbdb416f62257b5b25cbd105a5f668aa9 (21:41:24Z, the s(952) proof of #1490), one commit past the pin, which changes nothing under s41_proof/. The folder's only commit is the pin; its Git tree is c25d5ac80eeb1d3b1ff52aabe2ecdfc587d3837e, 882 files and 52,518,753 bytes. The scope is the whole folder. Its prose, the small inputs and the sources of the ordinary checker, its tests and the top-level scripts are retained; the trees, the Windows programs and the GPT archive's programs and data, but its prose, its polynomial and its marks, are pinned by digest, since OR-18 keeps a set of files totalling tens of megabytes out of Git (26.9 MB even without the eight largest files), until a hosted data release takes them in (think-rojb). All 880 lines of the folder's SHA256SUMS hold against the checkout. No source program ran in writing this packet.",
+  "archived_dir": "source",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by s41_proof/LICENSE at the pin. The folder names no other licence for any of its files; gpt/ is stated to be the exceptional part of the archive S41-Replay-Optimized of GPT-6.3 Astra's work in the same project, unchanged. The author submitted the folder in jlevy/squares#1489.",
+  "claims": [
+    "Issue #1489 and README.md: s(41) = L* = 6.92669309446880223158..., where 7 - L* is the root near 0.0733, in (0.073306, 0.073307), of the primitive integer polynomial of degree 42 in gpt/S41-Exact-Hard/coefficients.txt, irreducible by a Frobenius test modulo 7; the known packing of 41 unit squares, rotated freely, is optimal. Candidate computer-assisted proof; no Lean proof, and no person has reviewed the argument.",
+    "Upper half (gpt/algebra/README.md, gpt/S41-Exact-Hard/UPPER.md, packing.py): an exact algebraic packing over Q(z) with 24 wall contacts and 84 contacts between squares, checked by gpt/algebra/check.py in integer interval arithmetic (164 wall and 820 pair conditions), with seven coordinates of the earlier rounded placement fixed algebraically to remove an overlap of about 1.51e-15 between squares 2 and 35; packing.py checks tests/packing.txt with 80 decimals.",
+    "Lower half, cover and cases (README.md, ARGUMENT.md section 1, cover.py, cases.py): 45 fixed marks (the first 45 lines of trees.txt, in units of 1/4,000,000) such that every unit square on the board of side 6.9267 has one within 0.494301 of its centre in its own L-infinity distance; nearest-mark ownership is injective, so 41 squares leave exactly 4 marks empty: 148,995 sets in 37,526 classes under the two mirror symmetries.",
+    "Ordinary cases (ARGUMENT.md, checker/, trees.txt): 37,489 classes are impossible on side 6.9267, larger than L*, by 14,177 trees and the checker checker/check.cpp with engine.h and simd.h (160 or 320 angle bins, polygons of at most 8 corners in single precision with a rounding allowance of 0.000133); cases.py checks that the trees treat them and that the 37 classes of exceptional.txt are left.",
+    "Exceptional cases (README.md, exceptional.py, gpt/S41-Exact-Hard/PROOF.md, PAIRED.md, AUDIT.md): 9 classes are excluded on side 6.92669309446881 by seven text trees and two binary trees; the other 28, on the marks and the marks turned by 90 degrees, give 1,268 pairs up to symmetry, reduced by joint geometry, ten binary trees, 777 rational combinations and a common enclosure at side 6.9266935 to four branches that exact arithmetic excludes for every side below L*.",
+    "What was checked and by whom (README.md): the packing by an exact program (GPT) and with 80 decimals (Claude); marks and case list by separate programs by GPT and Claude; the ordinary cases by separate programs by GPT and Claude, of which the package holds Claude's; the 37 exceptional cases and the exact side by the programs in GPT's archive only. Times: 273 s on a laptop with 16 processes; 110 s and 1,610 s for the two parts on 2 processes of a cloud Xeon. gpt/S41-Exact-Hard/README.md, dated 27 December 2026, says the earlier ordinary checker can discard valid local configurations and calls the ordinary stage open; the top README says it has been checked since.",
+    "Credit, as README.md and the issue state it: the packing found by Thomas Schadt (December 2025), found again, refined and optimized by David Ellsworth (December 2025 to January 2026); the approach with marks, empty marks and excluded cases follows FFMeat's proofs for 29 and 40 squares (jlevy/squares#1463 and #1462); the proof made by AI models under the direction of Joost de Winter: Claude Opus 5.6 (Anthropic), Gemini Neon (Google) and GPT-6.3 Astra (OpenAI), which completed it."
+  ],
+  "scope": [
+    "s41_proof"
+  ],
+  "pinned_only": [
+    {
+      "match": "s41_proof/windows/**",
+      "reason": "Programs compiled for Windows, which run.py uses on Windows and which this repository never runs, with build.sh and binary.cpp, ten files of 5,562,825 bytes; held for the hosted data release (think-rojb)."
+    },
+    {
+      "match": "s41_proof/trees.txt",
+      "reason": "The 45 marks and the 14,177 trees of the ordinary cases (3,656,746 bytes); the marks are also gpt/S41-Exact-Hard/m41.txt, retained here in rational form. Held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/*/**",
+      "reason": "The subdirectories of the GPT archive: the 335 polygon files, trees, certificates, logs and the programs of each stage (801 files, 38,113,538 bytes, with the 11.3 MB binary tree); held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/*.json",
+      "reason": "The GPT archive's top-level programs and data (regions, ledgers, logs and enclosures); held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/*.csv",
+      "reason": "The GPT archive's top-level programs and data (regions, ledgers, logs and enclosures); held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/*.remain",
+      "reason": "The GPT archive's top-level programs and data (regions, ledgers, logs and enclosures); held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/*.log",
+      "reason": "The GPT archive's top-level programs and data (regions, ledgers, logs and enclosures); held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/*.py",
+      "reason": "The GPT archive's top-level programs and data (regions, ledgers, logs and enclosures); held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/*.cc",
+      "reason": "The GPT archive's top-level programs and data (regions, ledgers, logs and enclosures); held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/*.h",
+      "reason": "The GPT archive's top-level programs and data (regions, ledgers, logs and enclosures); held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/*.sh",
+      "reason": "The GPT archive's top-level programs and data (regions, ledgers, logs and enclosures); held for the hosted data release (think-rojb), OR-18."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/plan",
+      "reason": "The 1,268 pairs of the exceptional reduction, an input of joint.cc; held for the hosted data release with the programs that read it (think-rojb)."
+    },
+    {
+      "match": "s41_proof/gpt/S41-Exact-Hard/MANIFEST.sha256",
+      "reason": "The GPT archive's own manifest, which names files of its folder ordinary/ that the folder leaves out; held with the archive for the hosted data release (think-rojb)."
+    },
+    {
+      "match": "s41_proof/gpt/algebra/coordinates.json",
+      "reason": "The algebraic coordinates of the 41 squares over Q(z) (591,102 bytes), held with the archive for the hosted data release (think-rojb); the record's exact rational packing (T-155) already certifies the upper bound to within 1.75e-36."
+    }
+  ]
+}

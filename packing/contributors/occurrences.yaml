@@ -17242,10 +17242,10 @@ occurrences:
     path: packing/frontier/n-041.md
     record_key: '41'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Bailey
+  expected_text: de Winter
   start: 0
-  end: 6
-  label: Bailey
+  end: 9
+  label: de Winter
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -40250,6 +40250,66 @@ occurrences:
   end: 25
   label: Nevska (Jeoffrey Dewever)
   role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s41 exact 2026-12-28]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s41 exact 2026-12-28]'
+    field: /credit
+  expected_text: de Winter after Schadt, Ellsworth, FFMeat
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s41 exact 2026-12-28]'
+    field: /credit
+  expected_text: de Winter after Schadt, Ellsworth, FFMeat
+  start: 16
+  end: 22
+  label: Schadt
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s41 exact 2026-12-28]'
+    field: /credit
+  expected_text: de Winter after Schadt, Ellsworth, FFMeat
+  start: 24
+  end: 33
+  label: Ellsworth
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s41 exact 2026-12-28]'
+    field: /credit
+  expected_text: de Winter after Schadt, Ellsworth, FFMeat
+  start: 35
+  end: 41
+  label: FFMeat
+  role: prerequisite
   disposition: unresolved
   evidence: []
   note: Identity review pending.
