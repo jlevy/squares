@@ -1,0 +1,24 @@
+The checker of five_units_dec29 (jlevy/squares#1501) against those read before, lane-au-1229
+
+Engine files against their earlier copies (SHA-256 of both):
+  engine/accelerated/check.cpp (4,358 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/check.cpp
+  engine/accelerated/group.h (10,819 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/group.h
+  engine/accelerated/spatial.h (7,206 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/spatial.h
+  engine/accelerated/NOTES.md (7,330 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/NOTES.md
+  engine/accelerated/TRANSLATIONS.md (8,140 bytes) identical to 9547af04:lower_bounds_dec16/accelerated/TRANSLATIONS.md
+  engine/smallhigh/speedup/split.cpp (19,313 bytes) identical to 9547af04:lower_bounds_dec16/smallhigh/speedup/split.cpp
+  engine/smallhigh/speedup/INHERIT.md (5,886 bytes) identical to 9547af04:lower_bounds_dec16/smallhigh/speedup/INHERIT.md
+  engine/ref/quick.cpp (17,341 bytes) identical to 9547af04:lower_bounds_dec16/ref/quick.cpp
+  engine/ref/ARITHMETIC.md (10,759 bytes) identical to 9547af04:lower_bounds_dec16/ref/ARITHMETIC.md
+  engine/ref/upstream/geometry.py (3,526 bytes) identical to 9547af04:lower_bounds_dec16/ref/upstream/geometry.py
+  engine/ref/SquarePacking.pdf (591,984 bytes) identical to 9547af04:lower_bounds_dec16/ref/SquarePacking.pdf
+  engine/periodic/verify.py (6,345 bytes) identical to d195a287:lower_bounds_dec26_walls/verify.py
+  engine/periodic/src/check.cpp (30,817 bytes) identical to d195a287:lower_bounds_dec26_walls/src/check.cpp
+  engine/periodic/PROOF.md (16,081 bytes) identical to d195a287:lower_bounds_dec26_walls/PROOF.md
+  14 of 14 identical
+
+The area engine as compiled: engine/accelerated/check.cpp, engine/smallhigh/speedup/split.cpp, engine/accelerated/spatial.h, engine/accelerated/group.h, 1200 lines and 41,696 bytes, of which 1064 are code lines (non-blank, not a lone brace).
+  against verify.c of #1496 (T-586), 645 lines and 40,210 bytes (573 code lines): 6 code lines in common: int main(int argc, char **argv) {; return 0;; return 1;; return best;; return;; } else {
+  against verify.c of #1498 (T-588, T-589), 670 lines and 40,956 bytes (593 code lines): 6 code lines in common: int main(int argc, char **argv) {; return 0;; return 1;; return best;; return;; } else {
+
+Code new in the folder, outside engine/: check.py, proofcheck.py, ledger.py, compare.py, tests.py, 648 lines of Python that read the tables, write the windows and angle roots, run the engines and rebuild the ledger.

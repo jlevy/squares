@@ -3154,6 +3154,23 @@ review.
   un-audited here. Retained in
   [web/de-winter-s775-s832-exact-2026-12-29/](web/de-winter-s775-s832-exact-2026-12-29/README.md).
 
+- **[de Winter five units 2026-12-29]** — Joost de Winter,
+  JoostdeWinter/square-packing@c94cd7679ba1e71d93152e3f64fc8ed097516d4b
+  (five_units_dec29/, MIT licence, jlevy/squares#1501; GPT-6.3 Astra and Claude Opus 5.6
+  disclosed): $s(n)^2 \ge \min\{(k + 1)^2, n + 5\}$ for $6 \le k \le 31$ and
+  $k^2 < n < (k + 1)^2$, so $P(\sqrt{k^2 + 6}) = k^2$, by Karakuş’s *Five units above
+  the area bound* for $k \le 20$ and by earlier reported bounds with 19 new area tables
+  for $21 \le k \le 31$; reported, un-audited here.
+  Retained in
+  [web/de-winter-five-units-2026-12-29/](web/de-winter-five-units-2026-12-29/README.md).
+
+- **[de Winter 22 lower bounds 2026-12-29]** — Joost de Winter, the same revision
+  (five_units_dec29/area/, MIT licence, jlevy/squares#1501): 19 area tables of total
+  mass below $n$, checked by the unchanged geometric engine of #1290, reported to give
+  22 strict lower bounds from $s(442) > 21.149$ to $s(965) > 31.145$, three of them by
+  one border step; reported, un-audited here.
+  Retained in the same packet.
+
 - **[goodpjw2008 Union Register v324 2026-12-28]** pins goodpjw2008’s Kaggle dataset
   Squares in Squares Union and Register Packings, version 324 (CC BY 4.0), by its
   versioned address and the SHA-256 digests of `submission.csv` and `per_n.csv`, which
