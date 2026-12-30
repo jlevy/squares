@@ -1,0 +1,25 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Replay lane v1144 of 30 December 2026 (lane-v1144, think-ty1k): on the entry of #1144
+  in packing/campaign/result-requests.yaml, moves read_through to Joost de Winter's
+  comment of 14:41:48Z (issuecomment-8224397660) and records in the notes that comment
+  as a third party's replay report and the replay made here of Hakan Karakuş's Lean
+  build at 07ca7183, whose receipts are the new packet
+  packing/resources/web/karakus-1144-replay-2026-12-30/; and adds two watch reads to
+  packing/campaign/intake-watch.yaml. No register entry, evidence entry, rung, triage
+  state, case record, house, drawing, verified lane, reply or n = 11 bound changes,
+  T-386 stays at V0/C1, and no paper's methods, citations or layout change. Measured at
+  c317bbe021, the head of the records, against origin/main 5f1591ebb3:
+  devtools.compare_paper_renders rendered each paper into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
+  with main's copies of the two changed files swapped in. All four papers are
+  byte-identical across the three renders, the explainer's 55 files and 43 for each of
+  the others; release impact names only the survey, through the requests record. The
+  site deploys continuously from main and needs no disposition (think-wdqo). No PDF is
+  printed, and every paper keeps its version.
