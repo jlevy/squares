@@ -6285,7 +6285,7 @@ repositories:
   # main through #1521 and of JoostdeWinter/square-packing through a commit that rewords
   # who did the work on its packing of 327 squares.
   - url: https://github.com/jlevy/squares
-    read_through: 5c6f4437094a09a0fe6fb9ad32718ac3be3bbda5
+    read_through: 5c6f4437094a7205f6edc0d05666c511db3b33a1
     read_on: '2026-12-30'
     note: >-
       Main through #1521: the five commits past the bf351be2e1 read (three by Claude, two
