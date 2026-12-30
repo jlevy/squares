@@ -6078,29 +6078,31 @@ repositories:
       --shortstat`, `--name-status` and `--name-only` from 8fbd87c to b2b8e04 and `git
       rev-parse` of the trees. Not imported, nothing retained, nothing run.
   # The records lane of 30 December 2026 that recorded the returned reviews of #1424,
-  # #1512 and #1513 (lane-rec1230b, under think-pinx): the reads of main through #1516 and
-  # of Hakkush-07/square-packing past fb09846.
+  # #1434, #1512 and #1513 (lane-rec1230b, under think-pinx): the reads of main through
+  # #1509 and of Hakkush-07/square-packing past fb09846.
   - url: https://github.com/jlevy/squares
-    read_through: 6f197db66b5a4a1fd10d672e0c3de64f280dc1d1
+    read_through: 3a5cfbf8df057bd6f68e57933fa073f0ec011b77
     read_on: '2026-12-30'
     note: >-
-      Main through #1516: the 17 commits past the 57f524a7e9 read (14 by Claude, 3 by
-      Joshua Levy), whose first-parent history is three merges of 30 December 2026. #1514
+      Main through #1509: the 26 commits past the 57f524a7e9 read (22 by Claude, 4 by
+      Joshua Levy), whose first-parent history is four merges of 30 December 2026. #1514
       (dd9a1b1275, 09:34:03Z) enters #1512 and #1513 in the requests record at triage
       pending, reads the comment of 30 December on #1501 and adds four watch reads, with
       its release record: three files. #1515 (e9efff9b6e, 10:46:32Z) is the stage 4 review
       of #1513, more than 5½ units empty for k = 7 to 31 and 26 lower bounds, with its
       packet de-winter-1513-review-2026-12-30: 50 files. #1516 (6f197db66b, 11:24:27Z) is
       the stage 4 review of #1512, s(720) = 27 and the two statements on how the squares
-      lie, with its packet de-winter-1512-review-2026-12-30: 160 files. Together they
-      change 213 files, 40,147 lines added and 2 removed, 208 of the files in the two
-      packets under packing/resources/web/. results.yaml does not change: what moves is
-      two review documents, their receipts and the campaign records, each a triage or a
-      review of a report by another that the record already maps, and none of the commits
-      carries a report from outside the project that the record lacks. Nothing to import.
-      Read by `git log --first-parent`, `git rev-list` and `git diff --shortstat` and
-      `--name-only` from 57f524a7e9 to 6f197db66b, and the three pull requests' titles
-      and merge times through `gh api`.
+      lie, with its packet de-winter-1512-review-2026-12-30: 160 files. #1509 (3a5cfbf8df,
+      12:03:45Z) is the stage 4 review of #1434, de Winter's lower bounds of #1290 at 457
+      counts from 442 to 1000, with its packet de-winter-1434-review-2026-12-24: 75
+      files. Together they change 288 files, 57,325 lines added and 2 removed, 282 of the
+      files in the three packets under packing/resources/web/. results.yaml does not
+      change: what moves is three review documents, their receipts and the campaign
+      records, each a triage or a review of a report by another that the record already
+      maps, and none of the commits carries a report from outside the project that the
+      record lacks. Nothing to import. Read by `git log --first-parent`, `git rev-list`
+      and `git diff --shortstat` and `--name-only` from 57f524a7e9 to 3a5cfbf8df, and the
+      four pull requests' titles and merge times through `gh api`.
   - url: https://github.com/Hakkush-07/square-packing
     read_through: 6628225a548ad38a45cf56eba8097e902fd9000c
     read_on: '2026-12-30'

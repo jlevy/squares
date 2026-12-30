@@ -64803,6 +64803,88 @@ issues:
     PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064, check_published_site
     11,594 of 11,594), confirms all 19 remaining counts are strictly beaten on main and names
     think-nbqv and think-7q1w; read_through moves to it.
+
+    The stage 4 review is on main, recorded here on 30 December 2026 (think-k0ze,
+    lane-rec1230b):
+    docs/project/reviews/review-2026-12-30-de-winter-1434-lower-bounds-457-counts.md
+    (lane-r1434, think-nbqv, closed; receipts in
+    packing/resources/web/de-winter-1434-review-2026-12-24/), merged in pull request 1509
+    (3a5cfbf8df, 12:03:45Z), made against main at 6f197db66b on the source at
+    JoostdeWinter/square-packing, 9547af042c557afe7f5e7bd24967bef62097a892, folder
+    lower_bounds_dec16, for about 15 CPU-hours. Its verdict, as it states it: "No bound of
+    the issue was found false. All 457 passed a full replay of the author's verifier, and
+    the 32 that rest on finite density grids, the author's 19 among them, were also
+    decided by this project's own exact checker. The record has since moved past every
+    one of them: at each of the 457 counts `main` now holds a bound at least as large."
+    "No finding is a defect of a bound."
+
+    By group, in the review's classes. 32 bounds on finite grids, 15 grids, the author's
+    19 (ten grids, eleven boards) and 13 others: "computationally verified here", and
+    replayed. The clean room of the review of #1246, unchanged, decided every board, 128
+    of 128 angle intervals each, and 17 of the 32 rows follow from another count's grid
+    by G-006 and G-007, the transfer inequality recomputed at each; for these "nothing of
+    the author's programs is needed". 8 bounds on periodic fields with no join (447, 490,
+    534, 535, 580, 631, 632 and 738): "verified here given one hand lemma", and replayed;
+    the five stored boards were decided there and the extended mass recomputed exactly,
+    and the periodic extension of large/PERIODIC.md was read with no gap found, "which is
+    a reading and not a proof check". 417 bounds: "replayed from the author's program"
+    only, 383 on periodic fields with a wall cut or a join (58 fields), 26 of the family
+    strict, 7 of chord and 1 of core (720); their hand arguments were not audited (M3),
+    and a wrong join lemma would pass the verifier unnoticed (L5). The replay: the
+    stated command, `verify.py --replay best --fast --jobs 1`, ended "PASS 310 shared
+    certificates" in 2,839.89 CPU-seconds, the 87 certificates of the 457 rows among
+    them; the 22 clean-room decisions took 13.45 CPU-hours. Custody verified, 2,681 of
+    2,681 lines of SHA256SUMS; twelve negative controls all refused or flagged; each
+    claim is below the standing side of its count, by at least 0.0757.
+
+    The supersession by rung, as the review recomputed it from main with and without
+    T-591 and T-592 and for verified entries alone. At all 457 counts main holds a bound
+    at least as large, by 0.0045 to 0.0561 (M1). At 8 counts an entry at a verified rung
+    passes the claim: 627 and 678 by T-454 (V3/C3) carried down from 731 by G-007, and
+    487, 532, 579, 580, 679 and 680 by T-454 with G-007 as well as by T-550 or T-585 at
+    the count. At the other 449 only entries at V0/C0 pass it: T-592 at 22 counts (the
+    author's 17 and 531, 787, 844, 903 and 965), T-550 at 235 and T-585 at 192; against
+    the verified entries of main, issue 1290's bound is the larger there by 0.0038 to
+    0.1043, median 0.0466, and it is "the largest lower bound that anything in this
+    record has checked", decided by the clean room at 26 of the 449, verified given the
+    periodic lemma at 7 and replayed with the author's program at 416. No exact value
+    supersedes any of the 457 (L3). The review's out/evidence-457.csv names the entry
+    and the rung for every count.
+
+    The two differences from the author's list of 29 December (M2): 627 and 678, which
+    the comment lists as remaining, were already passed by T-454 with G-007 when the
+    issue was filed, s(731) > 27.145 giving s(678) > 26.145 and s(627) > 25.145 against
+    26.122168 and 25.122168; the other 455 counts agree. Eight counts in all were
+    already passed on 24 December (L1), and the issue's stated gains, 0.0055 to 0.1101,
+    are against entries at the count (L2). Other limits, as the review states them: M4,
+    the reviewer is of the model family the issue names for the comparison; the wall-cut
+    and join lemmas, the arguments of strict, chord and core, and the stored boards of
+    57 of the 63 periodic fields were not checked by the clean room; T-550, T-585, T-591
+    and T-592 are read as the record states them, their replays being think-rgn5's and
+    think-cq12's.
+
+    Against the reply from the owner's account of 30 December (07:32:38Z), as facts for
+    the owner and no change to it: the review "agrees with this review's table at all
+    19", 17 by T-592 and 627 and 678 by T-454, at the rungs the reply states. It adds
+    that the reply "was written before this replay finished, and it compares the claims
+    with the whole record, in which the entries that pass 449 of them are at `V0/C0`",
+    and that this entry names what passes the 19 and says the 457 are superseded without
+    saying, for the other 438, by which entry and at which rung. The not-registered
+    reason above still names think-nbqv as an active review bead; that bead is closed,
+    and the wording is left as the reply's session wrote it.
+
+    It registers nothing and assigns no class and no rung. Triage stays pending, the
+    result stays queued on think-7q1w, and every owner question stays open, the review's
+    nine among them: whether anything of issue 1290 is registered at these counts;
+    whether a verified smaller bound stands beside a reported larger one; which rung for
+    which rows, with T-429 the nearest precedent for the 32; how the superseded rows are
+    recorded, and whether the record separates the 8 counts superseded by a verified
+    result from the 449 superseded only by reported ones; whether registration is held
+    for the queued replays of T-592 and T-550; whether an audit of the wall-cut and join
+    lemmas is wanted; credit; whether a second review by another model family or a human
+    is wanted; and whether and when the issue closes, with any change to the entry of
+    #1290. As facts at 12:04Z on 30 December: the issue is open with its three comments
+    and nothing later, so read_through does not move, and this lane posted nothing.
 - number: 1435
   title: Case pages 325 to 1024 do not show several registered results
   author: JoostdeWinter
