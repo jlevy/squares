@@ -3,9 +3,9 @@ type: is
 id: is-01maq16fmxef62re1wm14n39d7
 title: "Import JoostdeWinter641: s(295) <= (17 + 13√2)/2 = 17.692388155426, an exact packing over Q(√2) found by Claude Opus 5.6 under Joost de Winter, JoostdeWinter/square-packing n295_dec25 at 4d6eee8; tie with a Kaggle score without public coordinates (decision 21) and the JoostdeWinter641 identity (decision 17) for the owner (#1449)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 10
+version: 11
 delegate: coord-1225
 labels:
   - result-import
@@ -15,8 +15,12 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-25T16:40:26.524Z
-updated_at: 2026-12-27T18:50:51.913Z
+updated_at: 2026-12-30T04:33:52.746Z
 started_at: 2026-12-25T16:40:31.327Z
+closed_at: 2026-12-30T04:33:52.746Z
+close_reason: "T-574 (s(295) <= (17 + 13√2)/2) is registered at V3/C3 (#1449). The JoostdeWinter/square-packing read through 4d6eee8 that named this bead was removed by 353ce2852a, merged with PR 1507 (8341927b10), because the read through 8323c89 covers it. check_bead_tree --before-close from main 8341927b10: no record names this bead."
+resolution: null
+duplicate_of: null
 ---
 Triage (stage 1) of jlevy/squares#1449, entered in packing/campaign/result-requests.yaml with triage pending by lane-k-1225b (under think-sy2r) on 25 December 2026. The account JoostdeWinter641 (id 142662415) reports s(295) <= (17 + 13√2)/2 = 17.692388155425117..., printed rounded up as 17.692388155426: an exact packing over Q(√2) with 139 squares upright and 156 at 45 degrees, found by Claude Opus 5.6 under Joost de Winter's direction, starting from no packing of 295, with a Witness/v2 file, the exact centres, a figure, a checker and the search programs in n295_dec25/ of JoostdeWinter/square-packing. The issue links tree/main; this lane pins the head 4d6eee8452be668e85e58aa1da9be3ebe4be094e (13:46:23Z on 25 December 2026, "Add an exact packing of 295 squares"), the one commit that holds the folder (10 files changed). Main: 295 is in the corpus; both upper lanes are T-370's 17.6980429293570371 (GeiserX's packing, de Winter's exact certificate, V3/C3); the claim is 0.005654773932 below it. Nothing retained, checked or run.
 

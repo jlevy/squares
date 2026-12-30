@@ -3,9 +3,9 @@ type: is
 id: is-01maq19seaypke07nhwdgj7gy3
 title: "Import Joost de Winter: s(281) > 278171/16384 = 16.978210, s(315) > 73467/4096 = 17.936279 and s(316) > 147411/8192 = 17.994506 by board weights and a C checker, JoostdeWinter/square-packing three_lower_bounds_dec25 at 4a6ea01 (first in acb23a7); 281 and 316 below #1447's exact claims (#1453 at 315; no issue for 281 and 316)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 12
+version: 13
 delegate: coord-1225
 labels:
   - result-import
@@ -16,8 +16,12 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-25T16:42:14.858Z
-updated_at: 2026-12-27T02:40:40.409Z
+updated_at: 2026-12-30T04:33:53.110Z
 started_at: 2026-12-25T17:05:41.039Z
+closed_at: 2026-12-30T04:33:53.110Z
+close_reason: "T-535 (de Winter's lower bounds at 281 and 315) is registered at V3/C3 (#1453). The JoostdeWinter/square-packing read through 4a6ea01 that named this bead was removed by 353ce2852a, merged with PR 1507 (8341927b10), because the read through 8323c89 covers it. check_bead_tree --before-close from main 8341927b10: no record names this bead."
+resolution: null
+duplicate_of: null
 ---
 A result in a watched repository with no issue, found by the post-merge sweep of 25 December 2026 (main f259be8078) and opened by lane-k-1225b under think-sy2r: the runbook's disposition for it is an import bead and then a packet at the head (Intake Sources, watched repositories; stage 0). Nothing on GitHub reports it; nothing is retained, checked or run.
 
