@@ -6,6 +6,51 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: asymptotic-reviews-karakus-li-2026-12-30
+  date: '2026-12-30'
+  title: 'Independent Reviews of Sharp Leading Asymptotic Constants and Explicit Three-Phase Waste Bounds'
+  significance:
+    score: 4
+    rationale: >-
+      Delivers four independent Stage 4 mathematical and static Lean 4 reviews (#1491,
+      #1492, #1493, #1505, #1506), promotes nine asymptotic bounds (A-032, A-047 to A-054,
+      subsuming A-045) to review-audited, and updates squaremath.org/asymptotics.html with
+      sharp leading constants and verification limits.
+  topics: [lower-bound, upper-bound, verification, project]
+  categories: [records, site]
+  pull_requests: [1508]
+  issues: [1491, 1492, 1493, 1505, 1506]
+  summary: >-
+    Independent mathematical and static Lean 4 reviews audited five late-December
+    asymptotic reports by [Hakan Karakuş](packing/contributors/people/hakan-karakus.md)
+    (`#1491`–`#1493`, `#1505`) and
+    [Xingchen Li](packing/contributors/people/xingchen-li.md) (`#1506`), promoting nine
+    rows (`A-032`, `A-047`–`A-054`, subsuming `A-045`) to review-audited on
+    [squaremath.org/asymptotics.html](https://squaremath.org/asymptotics.html):
+    Karakuş’s sharp leading waste law
+    $W(k + r) = 2\min\{kr, A(1 - r)^{2/5}k^{3/5}\} + o(k^{3/5})$ with
+    $A = 10/3^{3/5} \approx 5.1728$ (`A-047`), explicit upper bounds
+    $W(L) \le W_3(L) \le 1800\,L^{3/5}$ ($L \ge 2000^5$) and
+    $W_2(L) \le 5\,L^{2/3}$ ($L \ge 0$, `A-048`), unconditional first-extra-square
+    order $\delta_k = \Theta(k^{-2/5})$ (`A-032`), unconditional sharp deficiency lower
+    limit $\liminf c^*(k)/k^{3/8} \ge 64/18^{3/8} \approx 21.6497$ (`A-049`, matching
+    Hosono’s `A-024` upper coefficient in conditional limit `A-050`), and Li’s explicit
+    all-$k$ three-phase bounds across $0 < \delta \le 1/2$ (`A-051`–`A-054`, recording
+    major findings `F1`–`F3`). All static import closures carry zero kernel-escape
+    tokens; local Lean 4 compilation and kernel replay remain pending (`think-hxer`,
+    `think-6eev`, `think-wi9d`), and no finite `T-NNN` register rows were added
+    (`think-kqi1`).
+  references:
+  - label: The Asymptotic Frontier page (A-032, A-047 to A-054)
+    target: https://squaremath.org/asymptotics.html
+  - label: 'Review of Karakuş #1505 (A-049, A-050)'
+    target: docs/project/reviews/review-2026-12-30-karakus-1505-limiting-deficiency.md
+  - label: 'Review of Karakuş #1491 (A-047)'
+    target: docs/project/reviews/review-2026-12-30-karakus-1491-sharp-leading-waste.md
+  - label: 'Review of Karakuş #1492 and #1493 (A-048, A-032)'
+    target: docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md
+  - label: 'Review of Li #1506 (A-051 to A-054)'
+    target: docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md
 - id: intake-2026-12-29-de-winter-s1590
   date: '2026-12-29'
   title: 'Reported exact value at 1590 (T-590)'
@@ -4822,6 +4867,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1508
+  title: 'Intake: Stage 4 asymptotic reviews (#1491, #1492, #1493, #1505, #1506), asymptotics.html update, and intake reads (#1434, #1435)'
+  merged_at: '2026-12-30T07:09:49Z'
+  base_ref: main
+  merge_commit: ea068057275ae1ab71eb20d5ed78c61e0acf953d
 - number: 1503
   title: "Intake of #1500 and #1501: register de Winter's s(1590) = 40 as T-590 and his five-unit bound and 22 lower bounds as T-591 and T-592, with PR 1502's stage 7"
   merged_at: '2026-12-29T19:08:42Z'
@@ -5880,6 +5930,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1508
   - 1503
   - 1502
   - 1499

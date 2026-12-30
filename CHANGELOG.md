@@ -9,6 +9,20 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-30"></a>
+
+### 2026-12-30
+
+<a id="changelog-entry-asymptotic-reviews-karakus-li-2026-12-30"></a>
+
+#### Independent Reviews of Sharp Leading Asymptotic Constants and Explicit Three-Phase Waste Bounds
+
+Significance S4: Delivers four independent Stage 4 mathematical and static Lean 4 reviews (\#1491, \#1492, \#1493, \#1505, \#1506), promotes nine asymptotic bounds (A-032, A-047 to A-054, subsuming A-045) to review-audited, and updates squaremath.org/asymptotics.html with sharp leading constants and verification limits.
+
+Independent mathematical and static Lean 4 reviews audited five late-December asymptotic reports by [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) (`#1491`–`#1493`, `#1505`) and [Xingchen Li](packing/contributors/people/xingchen-li.md) (`#1506`), promoting nine rows (`A-032`, `A-047`–`A-054`, subsuming `A-045`) to review-audited on [squaremath.org/asymptotics.html](https://squaremath.org/asymptotics.html): Karakuş’s sharp leading waste law $W(k + r) = 2\min\{kr, A(1 - r)^{2/5}k^{3/5}\} + o(k^{3/5})$ with $A = 10/3^{3/5} \approx 5.1728$ (`A-047`), explicit upper bounds $W(L) \le W_3(L) \le 1800\,L^{3/5}$ ($L \ge 2000^5$) and $W_2(L) \le 5\,L^{2/3}$ ($L \ge 0$, `A-048`), unconditional first-extra-square order $\delta_k = \Theta(k^{-2/5})$ (`A-032`), unconditional sharp deficiency lower limit $\liminf c^*(k)/k^{3/8} \ge 64/18^{3/8} \approx 21.6497$ (`A-049`, matching Hosono’s `A-024` upper coefficient in conditional limit `A-050`), and Li’s explicit all-$k$ three-phase bounds across $0 < \delta \le 1/2$ (`A-051`–`A-054`, recording major findings `F1`–`F3`). All static import closures carry zero kernel-escape tokens; local Lean 4 compilation and kernel replay remain pending (`think-hxer`, `think-6eev`, `think-wi9d`), and no finite `T-NNN` register rows were added (`think-kqi1`).
+
+Issues, PRs and supporting records: [Issue \#1491](https://github.com/jlevy/squares/issues/1491) · [Issue \#1492](https://github.com/jlevy/squares/issues/1492) · [Issue \#1493](https://github.com/jlevy/squares/issues/1493) · [Issue \#1505](https://github.com/jlevy/squares/issues/1505) · [Issue \#1506](https://github.com/jlevy/squares/issues/1506) · [PR \#1508](https://github.com/jlevy/squares/pull/1508) · [The Asymptotic Frontier page (A-032, A-047 to A-054)](https://squaremath.org/asymptotics.html) · [Review of Karakuş \#1505 (A-049, A-050)](docs/project/reviews/review-2026-12-30-karakus-1505-limiting-deficiency.md) · [Review of Karakuş \#1491 (A-047)](docs/project/reviews/review-2026-12-30-karakus-1491-sharp-leading-waste.md) · [Review of Karakuş \#1492 and \#1493 (A-048, A-032)](docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md) · [Review of Li \#1506 (A-051 to A-054)](docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md).
+
 <a id="changelog-date-2026-12-29"></a>
 
 ### 2026-12-29
