@@ -1,0 +1,11 @@
+entity_id: is-01mb2g9vhfqm565pjy2fbqex83
+timestamp: 2026-12-30T04:56:50.933Z
+field: delegate
+lost_value: '"coord-1225"'
+winner_source: local
+loser_source: remote
+context:
+  local_version: 4
+  remote_version: 4
+  local_updated_at: 2026-12-30T04:56:44.173Z
+  remote_updated_at: 2026-12-30T04:56:10.492Z
