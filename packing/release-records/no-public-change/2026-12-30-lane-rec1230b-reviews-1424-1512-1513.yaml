@@ -1,0 +1,24 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records lane rec1230b of 30 December 2026 (lane-rec1230b, think-k0ze, under think-pinx):
+  records on the entries of #1424, #1512 and #1513 in
+  packing/campaign/result-requests.yaml that their stage 4 reviews returned (pull requests
+  1510, 1516 and 1515), each summarised by evidential status with its limits and owner
+  questions, and rewords the summaries and not-registered reasons of #1512 and #1513 that
+  the reviews made untrue; and adds two watch reads to packing/campaign/intake-watch.yaml.
+  No register entry, evidence entry, rung, triage state, case record, house, drawing,
+  verified lane, reply or n = 11 bound changes, T-546 stays at V0/C0, and no paper's
+  methods, citations or layout change. Measured at 99e44086cd, the head of the records,
+  against origin/main 6f197db66b: devtools.compare_paper_renders rendered each paper into
+  empty site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM),
+  twice from this tree and once with main's copies of the two changed files swapped in.
+  All four papers are byte-identical across the three renders, the explainer's 55 files
+  and 43 for each of the others; release impact names only the survey, through the
+  requests record. The site deploys continuously from main and needs no disposition
+  (think-wdqo). No PDF is printed, and every paper keeps its version.
