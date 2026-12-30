@@ -5,8 +5,8 @@ title: "Import the pointer of #1488: 23 shorter public Kaggle packings as exact 
 kind: task
 status: in_progress
 priority: 2
-version: 6
-delegate: lane-ap-1229
+version: 8
+delegate: coord-1225
 labels:
   - intake
 dependencies: []
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:56.010Z
-updated_at: 2026-12-29T18:31:44.473Z
+updated_at: 2026-12-30T03:18:47.479Z
 started_at: 2026-12-29T02:00:14.207Z
 ---
 JoostdeWinter's archive of exact rational Witness/v2 files for 23 public Kaggle packings by other people, each at least 0.0003 below the record of 28 December 2026; credit belongs to the Kaggle authors.
@@ -86,3 +86,37 @@ The fetch and check:
 3. The author asks that the v330 packing replace his Donutlol720 pointer. May
    donutlol720-n818 be set not queued, retiring item (5) of this bead's list?
 4. The order against the queued pointers, as before.
+
+2026-12-30 (coord-1225, from lane-bl-1230's proposal; the work is on draft PR 1507, head 7bd814c602, not merged):
+
+2026-12-30 lane-bl-1230 (think-xow8): de Winter's comment of 29 December
+(issuecomment-8203103345) points to version 335 of goodpjw2008's dataset for shorter
+sides at 19 counts. Checked here (above); nothing registered.
+
+**Questions for the owner**, none asked in public:
+
+1. Does A2 (think-752p) cover the version 335 packings at the 19 counts, as it covered
+   T-581's 17 at version 324? The same question stands for the version 330 packing at
+   818. If yes, ten of them would supersede registered V3/C3 results: T-401 at 303 (the
+   case house, below 325), T-581 at 366, 627, 786, 842 and 901, T-601 at 877, T-582 at
+   962 and 990, and T-569 at 966. The other nine (730, 754, 785, 809, 851, 856, 874, 909
+   and 917) have no registered result and are below the partition's standing witness.
+2. Credit at each count. per_n.csv at version 335 gives a chain of files in `credit`,
+   with `origin` jazivxt at 730 and 877, alikarbala at 754, samanyu1808 at 627 and 809,
+   JoeGun (jonathan1506) at 842, 901 and 962, and goodpjw2008's own notebook (Ross Wade's
+   hopper, from others' layouts) at the other eleven; `improved_here` is 1 at all but
+   877. How should each count's credit read?
+3. Should the 14 counts not decided here be run before the decision (about 2.8
+   CPU-hours with both controls at each count, about 55 CPU-minutes for positives
+   alone), or only once A2 is answered? This may be the coordinator's to schedule rather
+   than the owner's.
+4. Whether the Donutlol720 pointer at 818 is dropped, as the author asks (unchanged
+   from 29 December).
+
+Against the record, margins (record less exact side): T-401 0.002484309 (303); T-581
+0.000239884 (366), 0.000939340 (627), 0.000383812 (786), 0.000891548 (842), 0.000891546
+(901); T-601 0.000424331 (877); T-582 0.000454300 (962), 0.000117358 (990); T-569
+0.000164311 (966); partition witness 0.011149488 (730), 0.001289487 (754), 0.008015287
+(785), 0.000832716 (809), 0.000325042 (851), 0.002607206 (856), 0.002887629 (874),
+0.002330033 (909), 0.000774665 (917). per_n.csv's L_lb is below L_ours at 16 of the 19
+(all but 366, 909, 917), matching the comment's "at least 16".

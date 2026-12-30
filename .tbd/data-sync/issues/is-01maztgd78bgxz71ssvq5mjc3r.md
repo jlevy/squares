@@ -5,8 +5,8 @@ title: "Adopt #1488's 23 public Kaggle packings (T-581, T-582) into the n = 325.
 kind: task
 status: in_progress
 priority: 2
-version: 4
-delegate: lane-ap-1229
+version: 6
+delegate: coord-1225
 labels:
   - intake
   - validation
@@ -16,7 +16,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:36:41.576Z
-updated_at: 2026-12-29T18:31:43.619Z
+updated_at: 2026-12-30T03:18:48.919Z
 started_at: 2026-12-29T02:36:49.333Z
 ---
 Adoption of the 23 public Kaggle packings that jlevy/squares#1488 points to, registered by lane-ap-1229 on 29 December 2026 as T-581 (17 counts, goodpjw2008's Union and Register dataset, version 324) and T-582 (6 counts, Emanuele Miranda's Verified Packings, version 4), both V3/C3, into the published n = 325 to 1024 partition, with the regularization that a new witness owes (packing/campaign/result-import.md, Adopt a House, Then Regularize It). Import bead: think-pu2m. Not run in the pass of 29 December 2026: the brief prices it and leaves it.
@@ -41,3 +41,11 @@ Adoption of the 23 public Kaggle packings that jlevy/squares#1488 points to, reg
 version 330 (think-pu2m), 818 joins this batch. That is one count more, 5 to 25
 CPU-minutes of regularization by the runbook's basis, under the same think-31o1 bump.
 Nothing changes until then.
+
+2026-12-30 (coord-1225, from lane-bl-1230's proposal; the work is on draft PR 1507, head 7bd814c602, not merged):
+
+2026-12-30 lane-bl-1230 (think-xow8): if the owner registers version 335's packings, 18
+of the 19 counts are in the n = 325 to 1024 partition and would move its standing
+witnesses (303 is a case-corpus count, house T-401). At 877 the partition's witness is
+still the integer grid (side 30), T-601 not adopted. Adoption waits on the owner's
+answer on think-pu2m.
