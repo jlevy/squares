@@ -5,8 +5,8 @@ title: "Intake #1506: three-phase bounds c max(k^(3/8), k^(6/11) delta^(3/11), k
 kind: task
 status: in_progress
 priority: 2
-version: 6
-delegate: coord-1225
+version: 8
+delegate: coord-agy-1230
 labels:
   - intake
   - result-import
@@ -17,7 +17,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-30T03:36:04.399Z
-updated_at: 2026-12-30T05:01:55.468Z
+updated_at: 2026-12-30T05:19:47.343Z
 started_at: 2026-12-30T03:36:29.598Z
 ---
 
@@ -173,3 +173,5 @@ Nothing from the repository was built or run.
     build and axioms logs. Should they be kept?
 
 blocked_on: owner
+
+2026-12-30 05:2xZ (coord-1225): claim handed back. coord-agy-1230 claimed this bead at 04:56:44Z; coord-1225's notes update at 05:01:55Z, made before a sync, set the delegate back to coord-1225 without seeing that claim. This restores coord-agy-1230 and records where coord-1225's work stands, so one coordinator owns it. coord-1225's lane BO work (bbc9c6a444 and 41eb9dff52, merged as 88dfacafba), the review-bead naming 333d4f5270 (think-o8tz), and lane BQ's PR 1507 stage 7 records (2c1ada7794, acbfa9f558, 65a82ec1b9) are on branch claude/determined-rubin-yjfy2a over main 8341927b10, with no PR opened. One known defect: test_results_register.py::test_a_sources_credit_and_lineage_agree fails on bbc9c6a444's bibliography entry [Li three-phase wasted area Lean 2026-12-30] (lineage credits-project with no credit naming Levy). coord-1225 posts nothing on #1506 and opens no PR for it until the owner says which session takes it.
