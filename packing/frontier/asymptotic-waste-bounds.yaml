@@ -1803,6 +1803,50 @@ pending_intake:
     issue: 1505
     status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. Conditional on A-024's Theorem 2, which is review-audited but neither formalized nor registered. If A-049 and A-024 both hold, it answers the limiting-ratio part of Q-010; the threshold is not effective."
 
+  - id: A-051
+    actor: W
+    short_label: "Li: three-phase two-sided bounds for W just below an integer (pending review)"
+    claim: "Lean 4.36.0 claim that for every integer k >= 2 and every 0 < delta <= 1/2, c_lb G(k, delta) <= W(k - delta) <= C_ub G(k, delta), where G(k, delta) = max(k^{3/8}, k^{6/11} delta^{3/11}, k^{3/5} delta^{2/5}) and c_lb = 8.2251... * 10^{-171} and C_ub = 2 * 10^{24} are explicit rationals (SquarePacking.main_three_phase_theorem, and main_three_phase_packing_theorem per packing). The manuscript states the same with c = 10^{-20} and C = 10^6 (paper/main.tex, Theorem 1.1 and Corollary A.1). So W(k - delta) = Theta(k^{6/11} delta^{3/11}) for k^{-5/8} <= delta <= k^{-3/7}, the intermediate phase of the profile Karakuş proposed, between Theta(k^{3/8}) below k^{-5/8} and Theta(k^{3/5} delta^{2/5}) above k^{-3/7}. The source's W_2 is the record's unrestricted W."
+    authors: [Xingchen Li]
+    date: "2026-12-30"
+    source_ref: "lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (jlevy/squares#1506)"
+    bead: think-ihae
+    issue: 1506
+    status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. Read here: the statements take every k >= 2 and 0 < delta <= 1/2 and the constants are the issue's; the manuscript's c and C are not stated in Lean. If it holds, it gives A-033's lower bound an explicit constant for every k >= 2 and settles the order of the three-phase profile, whose sharp constants it leaves open."
+
+  - id: A-052
+    actor: W
+    short_label: "Li: explicit lower constant for W(k + 1/2) at the exponent 3/5 (pending review)"
+    claim: "Lean 4.36.0 claim that W(k - delta) >= c_lb k^{3/5} delta^{2/5} for every integer k >= 2 and 0 < delta <= 1/2 (SquarePacking.minWastedArea_three_fifths_lb), so at delta = 1/2, with k + 1 in place of k, W(k + 1/2) >= 2^{-2/5} c_lb k^{3/5} = 6.2335... * 10^{-171} k^{3/5} for every integer k >= 1. The manuscript states W(k + 1/2) >= 10^{-20} k^{3/5} for every k >= 1 and 5 * 10^{-18} k^{3/5} for k >= 2 * 10^4 (Corollary A.1)."
+    authors: [Xingchen Li]
+    date: "2026-12-30"
+    source_ref: "lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (jlevy/squares#1506)"
+    bead: think-ihae
+    issue: 1506
+    status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. Read here: 2^{-2/5} c_lb is the uniform constant the statements give, and no larger one. If it holds, it answers Q-004 with an explicit c and k_0 = 1, though its bound passes A-043's sqrt(k)/28000 only from about k = 10^{1658}."
+
+  - id: A-053
+    actor: W
+    short_label: "Li: explicit upper constant for W(x) at the exponent 3/5 (pending review)"
+    claim: "Lean 4.36.0 claim that W(k - delta) <= C_ub k^{3/5} with C_ub = 2 * 10^{24} for every integer k >= 2 and 0 < delta <= 1/2 (SquarePacking.explicit_three_fifths_ub and minWastedArea_three_fifths_ub), that is for side lengths whose fractional part is at least 1/2. The manuscript extends its Phase III construction to 0 < delta < 1 and states W(x) <= 10^6 x^{3/5} for every real x >= 1 (Corollary A.1); that extension is not stated in Lean."
+    authors: [Xingchen Li]
+    date: "2026-12-30"
+    source_ref: "lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (jlevy/squares#1506)"
+    bead: think-ihae
+    issue: 1506
+    status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. The Lean covers half of each unit interval, so it would not answer Q-005 as worded; the manuscript's bound for every x >= 1 would, once formalized and checked. A-048 reports W(L) <= 1800 L^{3/5} in Lean for every L > 0."
+
+  - id: A-054
+    actor: c_star
+    short_label: "Li: explicit k^{3/8} lower constant for the deficiency, from the Phase I bound (pending review)"
+    claim: "Lean 4.36.0 claim that every packing of unit squares in a square of side k - delta wastes at least c_phase1 k^{3/8}, with c_phase1 = 2.5248... * 10^{-93}, for every integer k >= 2 and 0 < delta <= 1/2 (SquarePacking.phase_I_lower_bound). The manuscript states c*(k) >= 5 * 10^{-19} k^{3/8} for every k >= 2 (Corollary A.1), defining c*(k) as k^2 less the most squares that fit below side k, the record's D(k) = c*(k) + 1. No Lean statement mentions c*(k)."
+    authors: [Xingchen Li]
+    date: "2026-12-30"
+    source_ref: "lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (jlevy/squares#1506)"
+    bead: think-ihae
+    issue: 1506
+    status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. Read here: a packing of k^2 - m squares below side k fits at some side k - delta, so the Lean bound gives D(k) > c_phase1 k^{3/8} and c*(k) >= floor(c_phase1 k^{3/8}), by an argument the Lean does not state; with A-036's c*(k) >= 1, c*(k) >= (c_phase1/2) k^{3/8} for every k >= 2. If it holds, that answers the effective half of Q-010 and gives A-014 an explicit constant; its bound passes A-037's c*(k) >= 2 only from about k = 10^{248}, and the limit half stays open."
+
   - id: A-033
     actor: W
     short_label: "Karakuş: uniform below-integer waste and rectangle lower bounds (pending review)"

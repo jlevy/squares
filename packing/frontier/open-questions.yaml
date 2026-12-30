@@ -129,7 +129,13 @@ questions:
       weaker in exponent. Evan Daniel's unreviewed AboveInt/ExplicitCoarse.lean (A-043,
       think-ubio) reports the first explicit Lean lower bound of Roth-Vaughan order,
       W(k + 1/2) >= sqrt(k)/28000 for all k >= 1, without compactness (awaiting Stage 4 review).
-    related_ids: [A-013, A-015, A-043]
+      Also in pending intake, Xingchen Li's jlevy/squares#1506 (30 December 2026, A-052,
+      think-ihae) reports a Lean bound W(k - delta) >= c_lb k^{3/5} delta^{2/5} for k >= 2 and
+      0 < delta <= 1/2 with the explicit rational c_lb = 8.2251 * 10^{-171}, which gives
+      W(k + 1/2) >= 2^{-2/5} c_lb k^{3/5} for every k >= 1, and a manuscript constant
+      10^{-20}. If it holds, it answers this question with k_0 = 1; it awaits Stage 4 review
+      and a build.
+    related_ids: [A-013, A-015, A-043, A-052]
     review_artifacts:
       - docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
       - docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md
@@ -150,11 +156,15 @@ questions:
       printed). In pending intake (A-045, think-c2ve, unreviewed), Hakan Karakuş's pinned
       Lean commit 6e51f3b4 reports W_3(L) <= 1800 L^{3/5} and unrestricted W(L) <= 1800 L^{3/5}
       for L >= 2000^5; if verified at Stage 4, that would supply an explicit constant at the
-      sharp 3/5 exponent.
+      sharp 3/5 exponent. Xingchen Li's jlevy/squares#1506 (30 December 2026, A-053,
+      think-ihae, unreviewed) reports W(x) <= 10^6 x^{3/5} for every real x >= 1 in a
+      manuscript, and in Lean W(k - delta) <= 2 * 10^{24} k^{3/5} only for 0 < delta <= 1/2,
+      the side lengths whose fractional part is at least 1/2; the Lean part alone would not
+      answer this question as worded.
     lean_conjecture:
       symbol: ThreeFifthsWaste
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
-    related_ids: [A-004, A-006, A-007, A-045, T-496, T-499, T-500]
+    related_ids: [A-004, A-006, A-007, A-045, A-053, T-496, T-499, T-500]
 
   - id: Q-006
     actor: W
@@ -261,8 +271,15 @@ questions:
       deduction from Hosono's Theorem 2 (A-024), taken as an explicit hypothesis, that the
       limit exists and equals 64/18^{3/8} (A-050). If both hold, the limiting-ratio part is
       answered; the lower constant is still not effective, since no starting k is given. They
-      await Stage 4 review and a build (think-6eev).
-    related_ids: [A-011, A-014, A-024, A-046, A-049, A-050]
+      await Stage 4 review and a build (think-6eev). Xingchen Li's jlevy/squares#1506 (30
+      December 2026, A-054, think-ihae, unreviewed) reports a Lean bound that every packing
+      in a square of side k - delta, for k >= 2 and 0 < delta <= 1/2, wastes at least
+      c_phase1 k^{3/8} with the explicit rational c_phase1 = 2.5248 * 10^{-93}. Read here,
+      that gives c*(k) >= floor(c_phase1 k^{3/8}), and with A-036 c*(k) >= (c_phase1/2)
+      k^{3/8} for every k >= 2. If it holds, it answers the effective half of this question;
+      it does not address the limit. Its manuscript's c*(k) >= 5 * 10^{-19} k^{3/8} is stated
+      for D(k) = c*(k) + 1.
+    related_ids: [A-011, A-014, A-024, A-046, A-049, A-050, A-054]
 
   - id: Q-011
     actor: c_star
