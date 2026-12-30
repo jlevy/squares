@@ -1,0 +1,19 @@
+{
+ "sha256": "49e035fd26a5aed6b96421d79c6671b73d11fbcbfb4bc140f6820af75f326616",
+ "side": 20,
+ "mesh": 24,
+ "starts": 52441,
+ "least_limit_minus_one": "29190437/2473901162496",
+ "least_limit_minus_one_float": 1.1799354575082867e-05,
+ "over_the_unit_of_the_source": "29190437/2473901162496",
+ "at_cells": [
+  120,
+  72
+ ],
+ "at_tile_units": [
+  "5",
+  "3"
+ ],
+ "not_above_zero": 0,
+ "cpu_seconds": 0.5
+}

@@ -1,0 +1,24 @@
+{
+ "corpus": "curve-flat-k19.json",
+ "table_sha256": "e32c7a5bde6d9e8df3a0e21279796408319aced83f4cbf34c4b5ac3ff820c856",
+ "side": 19,
+ "mesh": 48,
+ "slack": 2097152,
+ "by_kind": {
+  "curve": {
+   "boxes": 1000,
+   "paired_bounds": 1000,
+   "paired_positive": 111,
+   "paired_least_exact_minus_bound": 40431078601,
+   "first_order_bounds": 1000,
+   "first_order_positive": 86,
+   "first_order_least_exact_minus_bound": 5525747293,
+   "area_boxes": 1000,
+   "area_least_exact_minus_bound": 2097149.0,
+   "area_largest_drop_over_allowance": 2.7700446236858675e-10
+  }
+ },
+ "violations": 0,
+ "first_violations": [],
+ "cpu_seconds": 0.1
+}

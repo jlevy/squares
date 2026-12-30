@@ -1,0 +1,5 @@
+--- cover.h
++++ cover.h (M06)
+@@ -41 +41 @@
+-#define SLACK ((i64)(ALTERNATE ? 8192 : 512) << E) /* rounding budget in ticks */
++#define SLACK ((i64)0) /* rounding budget in ticks */

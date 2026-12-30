@@ -1,0 +1,5 @@
+--- cover.h
++++ cover.h (M04)
+@@ -175 +175 @@
+-  i64 mv = to64(shup((i128)k->ht * 12, R - F)) + 8; k->rx = k->hx + mv+8; k->ry = k->hy + mv+8; if (k->rx >= STEP || k->ry >= STEP) return 0;
++  i64 mv = to64(shup((i128)k->ht * 12, R - F)) + 8; k->rx = k->hx + mv+8; k->ry = k->hy + mv+8; if (k->rx >= ONE || k->ry >= ONE) return 0;

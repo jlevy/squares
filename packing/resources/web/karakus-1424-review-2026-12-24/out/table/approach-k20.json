@@ -1,0 +1,65 @@
+{
+ "sha256": "49e035fd26a5aed6b96421d79c6671b73d11fbcbfb4bc140f6820af75f326616",
+ "start_cells": [
+  120,
+  72
+ ],
+ "limit_minus_one": "29190437/2473901162496",
+ "limit_minus_one_float": 1.1799354575082867e-05,
+ "switch_on_the_vertical_pair_cells": 3,
+ "switch_on_the_horizontal_pair_cells": 0,
+ "squares": [
+  {
+   "u": "2^-12",
+   "measure_minus_one": 4.960356173748836e-05,
+   "measure_minus_limit": 3.7804207162405495e-05,
+   "vertical_lines_taken": {
+    "5": "3.124999985 to 4.000000089",
+    "6": "3.000488251 to 3.125244126"
+   },
+   "horizontal_lines_taken": {
+    "3": "5.000061035 to 5.000061035",
+    "4": "4.999816895 to 5.999572873"
+   }
+  },
+  {
+   "u": "2^-20",
+   "measure_minus_one": 1.1947446260507252e-05,
+   "measure_minus_limit": 1.4809168542438494e-07,
+   "vertical_lines_taken": {
+    "5": "3.125000000 to 4.000000000",
+    "6": "3.000001907 to 3.125000954"
+   },
+   "horizontal_lines_taken": {
+    "3": "5.000000238 to 5.000000238",
+    "4": "4.999999285 to 5.999998331"
+   }
+  },
+  {
+   "u": "2^-28",
+   "measure_minus_one": 1.179993306462023e-05,
+   "measure_minus_limit": 5.784895373643379e-10,
+   "vertical_lines_taken": {
+    "5": "3.125000000 to 4.000000000",
+    "6": "3.000000007 to 3.125000004"
+   },
+   "horizontal_lines_taken": {
+    "3": "5.000000001 to 5.000000001",
+    "4": "4.999999997 to 5.999999993"
+   }
+  },
+  {
+   "u": "2^-36",
+   "measure_minus_one": 1.179935683480772e-05,
+   "measure_minus_limit": 2.259724852850906e-12,
+   "vertical_lines_taken": {
+    "5": "3.125000000 to 4.000000000",
+    "6": "3.000000000 to 3.125000000"
+   },
+   "horizontal_lines_taken": {
+    "3": "5.000000000 to 5.000000000",
+    "4": "5.000000000 to 6.000000000"
+   }
+  }
+ ]
+}

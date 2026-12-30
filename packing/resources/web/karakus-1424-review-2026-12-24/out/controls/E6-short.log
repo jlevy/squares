@@ -1,0 +1,6 @@
+# 2026-12-30T05:22:00Z primary_k20 short-k20.txt 
+# sha256 75fd898cf9ad69d423a347e6df5560b282f39bdb2ad910e3a371fff30beda323
+# binary sha256 fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad, limit 60 CPU-s
+REJECTED: entry missing, negative or too large
+# user 0.003 s, sys 0.003 s, wall 0.006 s
+# exit 1

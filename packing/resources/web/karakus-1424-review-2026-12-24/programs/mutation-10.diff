@@ -1,0 +1,5 @@
+--- cover.h
++++ cover.h (M10)
+@@ -178 +178 @@
+-  i64 stS = sat(((i128)STEP << T) / S), stC = sat(((i128)STEP << T) / C);
++  i64 stS = sat(((i128)ONE << T) / S), stC = sat(((i128)ONE << T) / C);

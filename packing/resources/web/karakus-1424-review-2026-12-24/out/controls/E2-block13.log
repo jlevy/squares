@@ -1,0 +1,8 @@
+# 2026-12-30T05:31:25Z primary_k20 block13-k20.txt 
+# sha256 972a1f0c8b471656832b85bfcb8c36a02c59a7d5776dd1c7234f778a978ea10b
+# binary sha256 fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad, limit 900 CPU-s
+unresolved root 7112 at 2643225949290496 6605438015500288 202067135979520, lower estimate -356
+K^2 - total mass = 19883352126792 / 2473901162496 = 8.037245961245692..., so c = 8
+REJECTED: unresolved box
+# user 2.700 s, sys 0.004 s, wall 2.713 s
+# exit 1

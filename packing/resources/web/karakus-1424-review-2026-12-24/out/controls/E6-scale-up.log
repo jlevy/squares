@@ -1,0 +1,7 @@
+# 2026-12-30T05:22:00Z primary_k20 scale-up-k20.txt 
+# sha256 7706f8b2b16d23d23d5f65f4931159c12fcb2d15713836b518614529a1fc69c0
+# binary sha256 fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad, limit 60 CPU-s
+K^2 - total mass = 19786759579344 / 2473901162496 = 7.998201334519156..., so c = 7
+REJECTED: mass does not yield eight deletions
+# user 0.006 s, sys 0.000 s, wall 0.006 s
+# exit 1

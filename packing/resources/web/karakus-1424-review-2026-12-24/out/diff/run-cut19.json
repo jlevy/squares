@@ -1,0 +1,73 @@
+{
+ "corpus": "corpus-cut19.json",
+ "table_sha256": "b6834c566ed09d0f80a07031cc64c5a684c8d33481b9cbe01582bf071525b05f",
+ "side": 19,
+ "mesh": 48,
+ "slack": 2097152,
+ "by_kind": {
+  "random": {
+   "boxes": 600,
+   "paired_bounds": 600,
+   "paired_positive": 570,
+   "paired_least_exact_minus_bound": 2097446,
+   "first_order_bounds": 430,
+   "first_order_positive": 415,
+   "first_order_least_exact_minus_bound": 2097205,
+   "area_boxes": 600,
+   "area_least_exact_minus_bound": 2097150.0,
+   "area_largest_drop_over_allowance": 0.19455073635403927
+  },
+  "point": {
+   "boxes": 600,
+   "paired_bounds": 600,
+   "paired_positive": 581,
+   "paired_least_exact_minus_bound": 2097154,
+   "area_boxes": 600,
+   "area_least_exact_minus_bound": 2097150.0,
+   "area_value_above_exact_most": 2,
+   "area_value_below_exact_most": 7,
+   "first_order_bounds": 450,
+   "first_order_positive": 436,
+   "first_order_least_exact_minus_bound": 2097167
+  },
+  "angle": {
+   "boxes": 300,
+   "paired_bounds": 300,
+   "paired_positive": 278,
+   "paired_least_exact_minus_bound": 14037800970,
+   "first_order_bounds": 298,
+   "first_order_positive": 278,
+   "first_order_least_exact_minus_bound": 105801801,
+   "area_boxes": 300,
+   "area_least_exact_minus_bound": 2097148.0,
+   "area_largest_drop_over_allowance": 0.6635402321386846
+  },
+  "leaf": {
+   "boxes": 428,
+   "paired_bounds": 428,
+   "paired_positive": 148,
+   "paired_least_exact_minus_bound": 6009587313430,
+   "first_order_bounds": 408,
+   "first_order_positive": 408,
+   "first_order_least_exact_minus_bound": 1045198577483,
+   "area_boxes": 428,
+   "area_least_exact_minus_bound": 2097150.0,
+   "area_largest_drop_over_allowance": 0.17235951374945888
+  },
+  "parent": {
+   "boxes": 172,
+   "paired_bounds": 172,
+   "paired_positive": 0,
+   "paired_least_exact_minus_bound": 11573680159239,
+   "first_order_bounds": 161,
+   "first_order_positive": 0,
+   "first_order_least_exact_minus_bound": 2035712167255,
+   "area_boxes": 172,
+   "area_least_exact_minus_bound": 2097151.0,
+   "area_largest_drop_over_allowance": 0.08153853736139251
+  }
+ },
+ "violations": 0,
+ "first_violations": [],
+ "cpu_seconds": 0.1
+}

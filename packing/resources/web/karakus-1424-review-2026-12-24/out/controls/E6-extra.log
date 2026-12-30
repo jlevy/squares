@@ -1,0 +1,7 @@
+# 2026-12-30T05:22:00Z primary_k20 extra-k20.txt 
+# sha256 f8194fbd9b92f6fb5b7cd7c07ef6fac2eeb5664d4b14ee30f662446e7a1800e5
+# binary sha256 fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad, limit 60 CPU-s
+K^2 - total mass = 19792606921024 / 2473901162496 = 8.000564946198008..., so c = 8
+REJECTED: extra data or read error
+# user 0.006 s, sys 0.000 s, wall 0.006 s
+# exit 1

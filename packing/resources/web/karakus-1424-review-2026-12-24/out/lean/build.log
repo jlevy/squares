@@ -1,0 +1,16 @@
+✔ [5309/5323] Built SquarePacking.Geometry.Basic (4.8s)
+✔ [5778/5803] Built SquarePacking.Geometry.AngularEnergy (2.8s)
+✔ [5787/5863] Built SquarePacking.Geometry.ExteriorGrid (3.3s)
+✔ [5841/5863] Built SquarePacking.Geometry.LocalWaste (3.3s)
+✔ [5847/5863] Built SquarePacking.Geometry.LocalOrientation (2.3s)
+✔ [5848/5863] Built SquarePacking.Geometry.PackingLimits (1.8s)
+✔ [5854/5863] Built SquarePacking.Geometry.ContactChain (3.1s)
+✔ [5856/5863] Built SquarePacking.Deficiency.Basic (2.8s)
+✔ [5858/5863] Built SquarePacking.Finite.StrictCover (2.3s)
+✔ [5860/5863] Built SquarePacking.Finite.SevenDeletions.Tilt (2.4s)
+✔ [5862/5863] Built SquarePacking.Finite.EightDeletions (2.4s)
+Build completed successfully (5863 jobs).
+
+real	0m35.625s
+user	0m25.988s
+sys	0m4.251s

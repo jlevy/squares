@@ -1,0 +1,17 @@
+# 2026-12-30T06:13:34Z asan_k19.sh cover_k19.txt 
+# sha256 f2fd1c1bed682773db83b279fa4e107ca5d8b8949c2ce12384c2b5df85cabf58
+# binary sha256 7b6699c2aa5aa58e811eda5217325903e5c28e6a2827de120c3918ff9c0d7cbb, limit 9000 CPU-s
+K^2 - total mass = 79171264619216 / 9895604649984 = 8.000649522648826..., so c = 8
+column  1/9  bounds 17646954  certified 8840005  outside 1936
+column  2/9  bounds 37627373  certified 18845943  outside 5471
+column  3/9  bounds 55252161  certified 27674347  outside 8443
+column  4/9  bounds 78935036  certified 39531535  outside 11934
+column  5/9  bounds 102710455  certified 51434420  outside 16575
+column  6/9  bounds 127427469  certified 63807914  outside 21593
+column  7/9  bounds 152369106  certified 76292881  outside 28288
+column  8/9  bounds 176304651  certified 88274248  outside 36091
+column  9/9  bounds 198747289  certified 99489615  outside 82987
+roots 314928 splits 99257674 first 89965698 paired 9523917 outside 82987 open 0 minimum 1538
+PASS: s(353) = 19
+# user 1240.607 s, sys 0.771 s, wall 1242.799 s
+# exit 0

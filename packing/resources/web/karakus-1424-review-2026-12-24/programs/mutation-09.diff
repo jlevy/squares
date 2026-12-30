@@ -1,0 +1,5 @@
+--- cover.h
++++ cover.h (M09)
+@@ -30 +30 @@
+-       TIME_PAD = 64 * SUBCELLS, CLEARANCE = 4 * SUBCELLS };
++       TIME_PAD = 0, CLEARANCE = 4 * SUBCELLS };

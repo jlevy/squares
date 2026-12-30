@@ -1,0 +1,18 @@
+# The corpora of r1424_diff.py: boxes with exact values of the clean-room evaluator.
+# Not kept (30 MB); each is rebuilt by the command of the README. SHA-256, bytes, name.
+d24871a857047eb6127bb280a0f3dcd2c86de902d0d23eb1ec32c9bcbdf4b016    5506792  corpus-k19.json
+b0aa5a4ee3908df0687d7abca38929c4db64a7a70bd96cf8f459f366f4705f31    5515925  corpus-k20.json
+19fe101f06075708be9bb02bb0fb2f460f72668a2a06328b2ecc0deb0ba52708    5512108  corpus-k21.json
+a6c73b6d6ff1af49fa4de9ea0a286429dbf1dcb89cfef79bce221f5fae5c2fe5    1100402  corpus-cut19.json
+5224209d4e0f10f584b8b5ac12358ca0ab1a6c7d5656e32bc84fb3215490f4fa    1838443  corpus-cut20.json
+2086658bade26290688de1db69249b40827fd4ff7074e17428786ce612326493     192109  pinhole-k19.json
+3b03cdb42ea15ff9eb0db2d4050f17c56885bba21993efb733153bdf7e8085ab     289376  pinhole-k20.json
+598d4dbdae0f702621788b377e9e121abc08467ba5773c3e7a379aa35096ab60     621902  rough-k19.json
+6d73b22b0236279b97acc3bb25b8cffabe72bc3cbd8260c718883eb954e8c2ad    1537887  rough-k20.json
+5d2458c8106e1703da6c6495fa08ce3b74ce23738b5d0c8c4fe3a391c90ffe15     588323  curve-k20.json
+b22ff97ceac680436b67c4d7d05325892115a97894dcb1da6901fc111b658ee5     603800  curve-flat-k19.json
+d125278c2d2c7748ecd5a84b30fdf0c55116a01f9a4685d8bda1ca51c8560e42     907178  curve-flat-k20.json
+3a901f2042e2ebb8096ed5a4594ff8bc3bd63286bfa7fda117f6ccc6a38d5ee7     483299  curve-level-k19.json
+9aa645257b27e56aae26613b848dfd28bae0ee08e43bd688838b88cf2d397fe1     908472  curve-level-k20.json
+dc3545b292309eadc950f9e30139062dcbad5d5aff020b7478f4948cc8abe9f9     902265  curve-stripe-k19.json
+b5c7da9a097098c6567a927d253bf683462d6cd1281da1c0d45e3b37de52f978    1806311  curve-stripe-k20.json

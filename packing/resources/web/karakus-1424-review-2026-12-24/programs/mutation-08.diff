@@ -1,0 +1,7 @@
+--- cover.h
++++ cover.h (M08)
+@@ -275,2 +275,2 @@
+-  i128 up = 0, dn = 0; i64 p = (m + 1) * STEP - z, c = m + 1; for (; p < r; p += STEP, c++) { i64 d = sg > 0 ? D - LT(l->I, c) : LT(l->I, c) - D; if (d > 0) up += (i128)d * min64(STEP, r - p); }
+-  p = z - m * STEP; c = m - 1; for (; p < r; p += STEP, c--) { i64 d = sg > 0 ? LT(l->I, c) - D : D - LT(l->I, c); if (d > 0) dn += (i128)d * min64(STEP, r - p); }
++  i128 up = 0, dn = 0; i64 p = (m + 1) * STEP - z, c = m + 1; for (; p < r; p += ONE, c++) { i64 d = sg > 0 ? D - LT(l->I, c) : LT(l->I, c) - D; if (d > 0) up += (i128)d * min64(ONE, r - p); }
++  p = z - m * STEP; c = m - 1; for (; p < r; p += ONE, c--) { i64 d = sg > 0 ? LT(l->I, c) - D : D - LT(l->I, c); if (d > 0) dn += (i128)d * min64(ONE, r - p); }
