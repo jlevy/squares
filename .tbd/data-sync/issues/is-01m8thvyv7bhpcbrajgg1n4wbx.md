@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 360
+version: 361
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -194,7 +194,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T12:03:49.089Z
+updated_at: 2026-12-30T12:27:09.189Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -425,3 +425,15 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
   beside a reported larger one; how the superseded rows are recorded; wait for think-cq12 and think-rgn5?;
   audit of the wall-cut and join lemmas (383 rows); credit; second review; closing; the entry of issue 1290.
 - Records note for issue 1434 still owed (records lane rec1230b is on 1424/1512/1513; next pass).
+
+## 30 Dec ~13:10Z
+
+- PR 1517 merged (records, lane-rec1230b, head f9f1f375, 16 success / 43 skipped, packing-required success,
+  clean, three files): review notes on the entries of issues 1424, 1434, 1512, 1513; no triage, rung or
+  registration moved; watch reads of main through 3a5cfbf8 and Hakkush-07/square-packing 6628225 (a
+  Hardy-Littlewood maximal constant bound: no packing result). think-k0ze closed. Sweep: no item without
+  an owner.
+- Stale wording left for the owner's session: issue 1434's not_registered calls think-nbqv active (closed);
+  issue 1424's summary still ends "Triage is pending" against triage done and T-546.
+- Owed on GitHub, unposted: acknowledgements on issues 1512 and 1513; follow-up on issue 1501 (think-cq12).
+- No lane running. All four reviews of this pass (1424, 1434, 1512, 1513) are on main.
