@@ -95,4 +95,6 @@ def test_every_stored_frame_passes_at_catalogue_precision_and_some_need_it() -> 
     # (think-bcfs): T-293's tilted n = 157 replaced the 13 x 13 grid, and its rounded frame
     # is the one added. 152 since lane L170's adoption of 15 November 2026 (think-i8y9):
     # T-303's tilted n = 90 replaced the 10 x 10 grid, and its rounded frame is the one added.
-    assert len(needing_precision) == 152, (len(needing_precision), worst_pair, worst_wall)
+    # 153 since the adoption of 27 December 2026 (think-307l): T-532's tilted n = 72 replaced
+    # the 9 x 9 grid, and its rounded frame is the one added.
+    assert len(needing_precision) == 153, (len(needing_precision), worst_pair, worst_wall)

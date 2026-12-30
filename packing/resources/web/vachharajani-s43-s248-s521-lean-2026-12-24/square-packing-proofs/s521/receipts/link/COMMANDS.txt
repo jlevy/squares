@@ -1,0 +1,4 @@
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/SqPack.O1.TanCore.o /opt/ml/processing/output/link/SqPack.O1.TanCore.c
+leanc -shared -o /tmp/t1o_nat/libTan.so /tmp/t1o_nat/SqPack.O1.TanCore.o -L/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean -lleanshared -lleanshared_1 -lleanshared_2 -lInit_shared -Wl,-rpath,/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t1o_nat/again/SqPack.O1.TanCore.o /opt/ml/processing/output/link/SqPack.O1.TanCore.c
+leanc -shared -o /tmp/t1o_nat/again/libTan.so /tmp/t1o_nat/again/SqPack.O1.TanCore.o -L/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean -lleanshared -lleanshared_1 -lleanshared_2 -lInit_shared -Wl,-rpath,/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean

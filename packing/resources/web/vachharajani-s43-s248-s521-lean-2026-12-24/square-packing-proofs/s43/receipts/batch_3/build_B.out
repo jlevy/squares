@@ -1,0 +1,23 @@
+⚠ [4/12] Replayed SqPack.T2.Opus.N43.Search43
+warning: SqPack/T2/Opus/N43/Search43.lean:94:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: SqPack/T2/Opus/N43/Search43.lean:95:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SqPack/T2/Opus/N43/Search43.lean:292:39: This simp argument is unused:
+  Array.getElem?_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Array.getD_eq_getD_getElem?, lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [10/12] Built N43Run.c6_25 (354s)
+info: N43Run/c6_25.lean:6:0: 'SqPack.T2.Opus.N43.Run.c6_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c6_25._native.native_decide.ax_1_1]
+Build completed successfully (12 jobs).
+BUILD B rc=0

@@ -104,15 +104,17 @@ def test_the_residue_is_two_populations_and_nothing_between() -> None:
     jazivxt's packing at 90 (T-303, 15 November 2026) added two corner blocks touching two
     walls and one tilted interior component touching none; Joost de Winter's improvement of
     it (T-304, 16 November 2026) has two corner blocks touching two walls, of 23 and 11
-    squares, and no interior component.
+    squares, and no interior component. Ender Bailey's packing at 72 (T-532, adopted in
+    place of the 9 x 9 grid on 27 December 2026) adds two corner blocks touching two walls,
+    of 20 and 6 squares, and no interior component.
     """
     residue = _record()["residue"]
 
-    assert residue["walls_touched"] == {"0": 2, "2": 72, "4": 44}
+    assert residue["walls_touched"] == {"0": 2, "2": 74, "4": 44}
     assert residue["by_source"] == {
         "exact-grid": 44,
         "kingbird-derived-facts": 56,
-        "packet-derived-facts": 18,
+        "packet-derived-facts": 20,
     }
     assert residue["tilted"] == 2
     assert residue["whole_record"] == 44
@@ -131,6 +133,8 @@ def test_the_residue_is_two_populations_and_nothing_between() -> None:
                 (68, 11, 2),
                 (70, 18, 2),
                 (70, 31, 2),
+                (72, 6, 2),
+                (72, 20, 2),
                 (84, 6, 2),
                 (84, 15, 2),
                 (84, 25, 2),
@@ -155,15 +159,16 @@ def test_the_strata_are_not_three_samples_of_one_population() -> None:
     """
     strata = _record()["strata"]
 
-    # n = 90 left the grid for jazivxt's packet (T-303) on 15 November 2026.
-    assert strata["exact-grid"]["records"] == 63
+    # n = 90 left the grid for jazivxt's packet (T-303) on 15 November 2026, and n = 72 for
+    # Ender Bailey's (T-532) on 27 December 2026.
+    assert strata["exact-grid"]["records"] == 62
     assert strata["exact-grid"]["tilted_components"] == 0
-    assert strata["exact-grid"]["components"] == 63  # one connected component per record
+    assert strata["exact-grid"]["components"] == 62  # one connected component per record
     assert strata["kingbird-derived-facts"]["tilted_components"] > 0
     assert "unitsquare-rendering" not in strata
     # n = 29 moved from the catalogue to PR #622's packet (T-195) on 17 October 2026.
     assert strata["kingbird-derived-facts"]["records"] == 29
-    assert strata["packet-derived-facts"]["records"] == 8
+    assert strata["packet-derived-facts"]["records"] == 9
     assert strata["packet-derived-facts"]["tilted_components"] > 0
 
 

@@ -75,6 +75,8 @@ DECIDES = {
 
 def scope_text(record: dict) -> str:
     scope = record.get("scope") or {}
+    if scope.get("asymptotic"):
+        return "asymptotic"
     if values := scope.get("n_values"):
         return ", ".join(str(v) for v in values) if len(values) <= 4 else f"{len(values)} sizes"
     if (low := scope.get("n_min")) is not None:

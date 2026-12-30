@@ -4,7 +4,8 @@
 known result on the square packing problem**, including the many new results since
 August 2026, several of them first found here and since built on by many others.
 Its atlas lists the best known packing and the current upper and lower bounds for every
-case $n = 1\ldots324$, each with its source and credit.
+case $n = 1\ldots1{,}024$ (with complete case records for $n = 1\ldots324$), each with
+its source and credit.
 It also includes documentation, papers, tools, and agent-based third-party validation
 that rates how far each new result has been verified.
 Its homepage links every other major resource on square packing.
@@ -12,10 +13,11 @@ All of it is generated from the record in this repository.
 
 **On the website:** [News](https://squaremath.org/news.html) ·
 [Changelog](https://squaremath.org/changelog.html) ·
-[Atlas](https://squaremath.org/atlas.html) ·
-[Results](https://squaremath.org/results.html) ·
-[Frontier Survey](https://squaremath.org/atlas.html#the-frontier-survey) ·
-[Explanations](https://squaremath.org/papers.html) ·
+[Visual Atlas](https://squaremath.org/atlas.html) ·
+[Finite Frontier](https://squaremath.org/frontier.html) ·
+[Asymptotic Frontier](https://squaremath.org/asymptotics.html) ·
+[Results Table](https://squaremath.org/results.html) ·
+[Papers](https://squaremath.org/papers.html) ·
 [About](https://squaremath.org/about.html)
 
 [![The best known packings of n = 1 to 324 unit squares, one row for each perfect square, from the atlas on The Squares Project website](docs/images/atlas-triangle-1-324.png)](https://squaremath.org/)
@@ -43,7 +45,7 @@ The side length of that smallest square is written $s(n)$.
 The value of $s(n)$ remains unknown for most $n$. In many cases, $s(n)$ is known only to
 lie between an upper bound (the size of the enclosing square for the tightest packing
 ever discovered, such as $s(29) \le 5.934$) and a lower bound (a size below which it is
-proved that no packing can exist, such as the reported $s(29) \ge 5.89$).
+proved that no packing can exist, such as the reported $s(29) \ge 5.93383346267692$).
 
 <!-- END SHARED: project-intro -->
 
@@ -52,9 +54,26 @@ proved that no packing can exist, such as the reported $s(29) \ge 5.89$).
 The website lists the [recent results](https://squaremath.org/#recent-results) and
 [every result](https://squaremath.org/results.html), this project’s and others’, each
 with its credit and
-[verification rating](https://squaremath.org/results.html#verification-ladders).
+[verification rating](https://squaremath.org/verification.html#verification-ladders).
 The most significant since August 2026:
 
+- **Asymptotic and general-theorem frontier
+  ([Asymptotic Frontier](https://squaremath.org/asymptotics.html)):** complementing the
+  finite $n \le 1{,}024$ frontier (with complete case records through $n = 324$), the
+  site tracks large-`n` bounds on wasted space $W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$
+  (Karakuş review-audited Lean lower bound with ineffective constant; Bui 2025 and
+  McClenagan 2024 thesis / February 2026 arXiv unrefereed, unformalized `V3/C1` upper
+  bounds with no explicit constant), deficiency $c^{\ast}(k) = \Theta(k^{3/8})$ (Karakuş
+  review-audited Lean lower bound; Hosono’s unformalized uniform
+  $\lceil 25 K^{3/8}\rceil - 2$ for every $K \ge 2$, review-audited with clean-room
+  checks, unregistered), above-integer excess $\delta_k = s(k^2 + 1) - k$ (Evan Daniel’s
+  `#1245` lower bound, audited math with Lean replay pending), structural theorems
+  (`T-417`–`T-420` closing $s(17)$ at `V3/C3` with $D^6$ moduli and minimal-polynomial
+  splitting-field Galois group $S_{18}$), open questions, and documented historical
+  errata. None of the 2025–2026 asymptotic theorems yet carries this project’s `V4/C4`
+  record (mechanized evidence, two retained adversarial reviews, and a retained human
+  oversight record), and separately all 2025–2026 asymptotic bounds are unrefereed
+  preprints or repositories.
 - **Eleven squares settled:** $s(11) = 3.877083590022814\ldots$, the side of Walter
   Trump’s 1979 packing ([T-011](packing/frontier/RESULTS.md)), by Manasseh Ahmed’s
   Astra-assisted proof
@@ -69,37 +88,54 @@ The most significant since August 2026:
   The [case record](packing/frontier/n-011.md) and
   [review](docs/project/reviews/review-2026-09-29-n11-optimality.md) state what the
   confirmation depends on.
-- **An infinite family of exact values:** Evan Daniel proved $s(k^2 - 3) = k$ for every
-  $k \ge 6$ ([T-064](packing/frontier/RESULTS.md)), and the exact values $s(21) = 5$,
-  $s(32) = 6$, $s(45) = 7$ and $s(60) = 8$
-  ([T-052, T-051, T-053 and T-062](packing/frontier/RESULTS.md)), independently of this
-  project. His $s(k^2 - 4) = k$ for every $k \ge 5$
-  ([T-081](https://squaremath.org/result/t-081.html)) added nine reported bounds,
-  $n = 96, 117, \ldots, 320$. The family awaits a full replay here.
-  Benjamin Greff independently established $s(96) = 10$
-  ([T-191](https://squaremath.org/result/t-191.html)).
-- **A reported family for deficit five:** Mohsen Khalili and Sara Gharabaghi report
-  $s(k^2 - 5) = k$ for every integer $k \ge 7$, adding reported bounds for eight open
-  counts, from $116$ to $319$. The project records it at V0/C1 pending a full replay
-  ([T-298](https://squaremath.org/result/t-298.html)).
-- **Seventeen squares reported proved:** on 12 October 2026 two proofs were published,
-  by separate routes, that John Bidwell’s 1998 packing is optimal, so that
-  $s(17) = 4.67553009360455\ldots$. Marc Leonard Overbeck (Kleddamag) published what he
-  calls a candidate proof, one that holds if the 210 obligations it lists hold
-  ([T-153](packing/frontier/RESULTS.md),
-  [#557](https://github.com/jlevy/squares/issues/557)); its README says the mathematics,
-  engines, certificates, checkers, reviews and text were produced by AI systems under
-  his direction, Codex (OpenAI) and Claude (Anthropic).
-  Oscar Fitzharding (ofitzharding) published a Lean 4 proof that leaves no premise open
-  within its stated trust boundary ([T-154](packing/frontier/RESULTS.md),
-  [#565](https://github.com/jlevy/squares/issues/565)); its README says the project “was
-  developed with substantial assistance from Claude and Codex”.
-  The project has partly replayed T-153, which remains at V0/C1. T-154 is at V3/C1 based
-  on the inspected source build, with independent confirmation of the complete build
-  pending. The [case record](packing/frontier/n-017.md) keeps the verified bracket with
-  Guzhou0806’s lower bound $s(17) > 4.66044275$ ([T-093](packing/frontier/RESULTS.md))
-  and the upper bound of Bidwell’s packing, certified exactly from Overbeck’s rational
-  witness ([T-065](packing/frontier/RESULTS.md)).
+- **Infinite fixed-deficit families through $c = 7$:** Evan Daniel proved
+  $s(k^2 - 3) = k$ for every $k \ge 6$ ([T-064](packing/frontier/RESULTS.md)) and
+  $s(21) = 5$, $s(32) = 6$, $s(45) = 7$, and $s(60) = 8$
+  ([T-052, T-051, T-053 and T-062](packing/frontier/RESULTS.md)). Direct periodic covers
+  for $c = 4$ (Evan Daniel, [T-081](https://squaremath.org/result/t-081.html)) and
+  $c = 5$ (Mohsen Khalili and Sara Gharabaghi,
+  [T-298](https://squaremath.org/result/t-298.html)) remain `V0/C1` pending full
+  independent replay, alongside Benjamin Greff’s verified $s(95) = s(96) = 10$
+  ([T-191](https://squaremath.org/result/t-191.html)). On 19 December 2026, a series of
+  `V3/C3` registrations—Poojan Vachharajani’s $s(190) = 14$
+  ([T-421](packing/frontier/RESULTS.md)), Hakan Karakuş’s $s(75) = 9$ and uniform
+  $a, b \ge 14$ rectangle bound giving $s(k^2 - 6) = k$ for all $k \ge 14$
+  ([T-424, T-427](packing/frontier/RESULTS.md)), and Joost de Winter’s $s(94) = 10$ and
+  $11 \le k \le 31$ ([T-425, T-426](packing/frontier/RESULTS.md))—settled
+  $s(k^2 - 6) = k$ at `V3/C3` for every $k \ge 9$. By monotonicity, those proofs also
+  close the $k \ge 9$ tails of $c = 4$ and $c = 5$ at `V3/C3`, combining with earlier
+  small-`k` `V3/C3` covers to settle $c = 4$ for every $k \ge 5$ and $c = 5$ for every
+  $k \ge 5$ once `wlo2`’s $s(31) = 6$ ([T-382](packing/frontier/RESULTS.md)) reached
+  `V3/C3` via [T-459](packing/frontier/RESULTS.md), while Vachharajani’s Lean
+  formalization ([T-428](packing/frontier/RESULTS.md)) remains `V0/C1`. Subsequent
+  registrations settled $s(k^2 - 7) = k$ at `V3/C3` for every $k \ge 11$
+  ([T-437, T-439, T-442, T-443](packing/frontier/RESULTS.md), with Vachharajani’s
+  unbuilt Lean cells $k = 19\ldots 21$ registered as
+  [T-444](packing/frontier/RESULTS.md) at `V0/C1`), added uniform $c = 8$ shrinkage
+  lower bounds ([T-458, T-462](packing/frontier/RESULTS.md), `V3/C2`) and Vachharajani’s
+  reported Lean proofs of $s(43) = 7$ and $s(248) = 16$
+  ([T-530, T-531](packing/frontier/RESULTS.md), `V0/C0`), joined by unregistered exact
+  reviews for `#1399` ($k \ge 24$, native Lean evaluations replayed locally) and `#1416`
+  ($k = 22$, complete local C checker replay).
+  `#1405` and Vachharajani’s `#1444` release report $k = 23$; neither has been checked
+  here.
+- **Seventeen, eighteen, and nineteen squares settled:** on 15 December 2026 DrTorkal
+  proved that John Bidwell’s 1998 packing is optimal, establishing
+  $s(17) = 4.67553009360455\ldots$ at `V3/C3` ([T-417](packing/frontier/RESULTS.md)),
+  together with the exact optimal moduli space $D^6$ and non-solvable Galois group
+  $S_{18}$ for the splitting field of its minimal polynomial
+  ([T-418–T-420](packing/frontier/RESULTS.md)). Earlier on 12 October 2026, two separate
+  routes had reported the same value: Marc Leonard Overbeck’s conditional candidate
+  proof ([T-153](packing/frontier/RESULTS.md),
+  [#557](https://github.com/jlevy/squares/issues/557), remaining at `V0/C1`) and Oscar
+  Fitzharding’s Lean 4 proof ([T-154](packing/frontier/RESULTS.md),
+  [#565](https://github.com/jlevy/squares/issues/565), at `V3/C1` pending an independent
+  full build). On 19–20 December 2026, Migael Strydom settled $s(19) = 3 + 4\sqrt{2}/3$
+  at `V3/C3` ([T-436](packing/frontier/RESULTS.md)), and Mira Cult’s
+  $s(18) = (7 + \sqrt{7})/2$ reached `V3/C3` via Gold14526’s independent replay and
+  audit ([T-383, T-455](packing/frontier/RESULTS.md), alongside Viktor Bystrov’s Lean 4
+  formalization [T-451](packing/frontier/RESULTS.md) at `V0/C1`). The
+  [case records](packing/frontier/STATUS.md) hold the proved values and evidence chains.
 
 ## Papers
 
@@ -134,7 +170,6 @@ every claim is graded, and every defect is logged
 | [**Changelog**](CHANGELOG.md) | Noteworthy merged contributions and launched papers, PDFs, results and site features; also on [Changelog](https://squaremath.org/changelog.html), whose stories rated S3 and above are [News](https://squaremath.org/news.html) |
 | [**Basic tutorial**](TUTORIAL.md) | First-principles introduction to packings, bounds, rotation, overlap, and proof versus best-known results |
 | [**Advanced tutorial**](TUTORIAL-ADVANCED.md) | Linear programs, exact arithmetic, certificates, regularization, search, and global proofs |
-| [**Synopsis**](SYNOPSIS.md) | Current research status and roadmap, established results, terminology, workflow contracts, and handoff |
 | [**Results register**](packing/frontier/RESULTS.md) | Whole-result bounds, audits, structural theorems, and errata graded under [`epistemics.md`](epistemics.md) |
 | [**Frontier**](packing/frontier/STATUS.md) | One record per case for $n = 1\ldots324$, with reported and verified bounds kept separate |
 | [**Atlas**](packing/atlas/README.md) | Known-best and prospective packings, contact-scaffold enumeration, and deterministic renderings |
@@ -144,27 +179,26 @@ every claim is graded, and every defect is logged
 | [**Campaign record**](packing/campaign/README.md) | Hypotheses, preregistered experiments, session records, agendas, and generated ledger |
 | [**Defect log**](defects.md) | Generated record of defects, detection methods, fixes, and regressions |
 
-[`SYNOPSIS.md`](SYNOPSIS.md) is the technical root.
-Its [research-status roll-up](SYNOPSIS.md#research-program-status-and-roadmap)
-synthesizes the generated status table, results register,
+Current program status lives in the generated views: the
+[results register](packing/frontier/RESULTS.md),
+[frontier status table](packing/frontier/STATUS.md),
 [campaign ledger](packing/campaign/ledger.md),
 [agenda map](packing/campaign/agenda-map.md), and
 [session close report](packing/campaign/session-close-report.yaml).
-To resume work, use its [current handoff](SYNOPSIS.md#current-handoff), which names the
-owning work item and next bounded slice.
+For the historical August–October 2026 program chronicle (formerly `SYNOPSIS.md`), see
+[The `s(n)` Program Chronicle](docs/project/research/research-2026-10-01-s-n-program-chronicle.md).
 
 ## Getting Started
 
 Read [`TUTORIAL.md`](TUTORIAL.md) once for the mathematical orientation, then the
-synopsis’s
-[research status and roadmap](SYNOPSIS.md#research-program-status-and-roadmap) for
-current results and open work.
+[results register](packing/frontier/RESULTS.md) and
+[frontier status](packing/frontier/STATUS.md) for current results and open work.
 Run commands from `packing/`; the project uses Python 3.14 through `uv`.
 
 ### Essential Terminology
 
 These are the terms a reader encounters most often.
-The [synopsis terminology](SYNOPSIS.md#terminology) gives the full definitions.
+[`conventions.md`](conventions.md#terminology) gives the full definitions.
 
 | Term | Meaning |
 | --- | --- |
@@ -277,7 +311,7 @@ The Motion Lab is an exploratory instrument, not a citable research result.
 
 ## Reports
 
-These 45 research reports are the durable topical syntheses:
+These 46 research reports are the durable topical syntheses:
 
 | Report | Scope |
 | --- | --- |
@@ -306,6 +340,7 @@ These 45 research reports are the durable topical syntheses:
 | [s(12) Beyond Rescaling](docs/project/research/research-2026-10-02-s12-beyond-rescaling.md) | Daniel’s s(12) certificate scaled past #309 at a finer angle net, then re-weighted by linear programming to a candidate s(12) ≥ 15680000/3949423, with source-verifier receipts and controls |
 | [Where the Authors’ Measure Checkers Spend Their Time](docs/project/research/research-2026-10-02-author-checker-profile.md) | Function-level profiles of Tokoharu’s and Hiroaki Hosono’s outward-rounded checkers on one certificate per family, and what they imply for an independent verifier; withheld from that verifier’s clean-room implementers |
 | [Exact Arithmetic for Independent Verifiers](docs/project/research/research-2026-09-30-exact-arithmetic-verifier-performance.md) | Source-level comparison of Python and Rust rational arithmetic, native-library options, sampled profiles, and a controlled experiment measuring redundant normalization |
+| [The `s(n)` Program Chronicle (August–October 2026)](docs/project/research/research-2026-10-01-s-n-program-chronicle.md) | Frozen August–October 2026 technical chronicle formerly maintained at `SYNOPSIS.md` through the $n = 11$ global optimality settlement and early $n = 17$ intake |
 | [Fractional Packing, Duality, and the Next N11 Discriminators](docs/project/research/research-2026-09-10-x027-fractional-duality.md) | Exact full-unit transport, interior duality and density equivalence, finite witnesses, and the limits of fractional obstructions |
 | [Seven Corner Marks, Contact Components, and Relational Helpers](docs/project/research/research-2026-09-10-x027-structural-helpers.md) | New ownership and contact-component deductions, shared-owner consistency, and bounded segment-helper comparisons |
 | [Certificate Mechanisms After the N11 Fractional Ceilings](docs/project/research/research-2026-09-10-x027-certificate-mechanisms.md) | Recent bound gains, weighted and floor charges, geometric expressiveness tests, and the finite optimal-dual-face criterion |
@@ -328,14 +363,14 @@ These 45 research reports are the durable topical syntheses:
 | [The Best-Known n = 26 Packing](docs/project/research/research-2026-09-07-n26-best-known-audit.md) | Dated literature and source search, exact score normalization, and the limits of the best-known claim |
 
 The reports distinguish formal proof, finite numerical checks, and source reports.
-The [document map](SYNOPSIS.md#document-map) identifies every maintained guide, dated
-record, generated view, and superseded document.
+The [document map](docs/project/document-map.yaml) identifies every maintained guide,
+dated record, generated view, and superseded document.
 
 ## Autonomous Research Process
 
 The repository supports autonomous research without making process a substitute for
 evidence. The [operating rules](operating-rules.md),
-[workflow contracts](SYNOPSIS.md#workflow-entry-contracts), and
+[workflow contracts](operating-rules.md#workflow-entry-contracts), and
 [campaign runbook](packing/campaign/README.md) own the full rules.
 
 ### Assurance and Verification
@@ -357,8 +392,9 @@ Floating-point arithmetic can establish a strict positive gap, but a tolerance t
 accepts a true zero-gap contact also accepts a smaller overlap.
 Exact algebraic signs or outward-rounded intervals are therefore required before a
 contact-heavy witness becomes formally verified.
-The synopsis explains the full argument in
-[Why Exactness Is Not Optional](SYNOPSIS.md#why-exactness-is-not-optional).
+[`conventions.md`](conventions.md#why-exactness-is-not-optional) explains the full
+argument in
+[Why Exactness Is Not Optional](conventions.md#why-exactness-is-not-optional).
 
 Two retained witnesses illustrate these assurance levels.
 The Schadt $n = 29$ decimal pose passes its declared 300-digit numerical check, while
@@ -370,7 +406,7 @@ The per-case records ([`n = 29`](packing/frontier/n-029.md),
 
 Verification answers whether a proposed packing is valid.
 Proving it optimal is a different problem and requires a matching lower bound.
-The synopsis’s [capability ladder](SYNOPSIS.md#verification-capability-ladder)
+The [verification capability ladder](conventions.md#verification-capability-ladder)
 distinguishes what is built, what is ordinary engineering, and what remains
 mathematically contingent.
 
@@ -429,7 +465,7 @@ A bounded commitment says what would count as settling one attempt.
 A workflow phase says what kind of move is being executed now.
 One bead may require several commitments, one commitment may span several phases, and
 one phase may produce zero or several scientific records.
-The [work-unit definitions](SYNOPSIS.md#work-units-and-records),
+The [work-unit definitions](conventions.md#work-units-and-records),
 [campaign runbook](packing/campaign/README.md), and
 [agent-session guide](packing/campaign/agent-sessions/README.md) own the exact
 contracts.
@@ -437,8 +473,8 @@ contracts.
 ### Workflow Entry Points
 
 Choose the workflow whose durable result matches the task.
-The [synopsis](SYNOPSIS.md#workflow-entry-contracts) owns the complete entry, exit, and
-transition contracts.
+[`operating-rules.md`](operating-rules.md#workflow-entry-contracts) owns the complete
+entry, exit, and transition contracts.
 
 | ID | Workflow | Enter when | Durable result | Usual handoff |
 | --- | --- | --- | --- | --- |
@@ -478,11 +514,11 @@ Two lessons govern review:
 - The automated gate checks only rules someone encoded.
   No soundness defect in the log was caught by it.
 
-Current counts and detector statistics belong only in the generated defect log and the
-[synopsis defect section](SYNOPSIS.md#the-defect-record).
-Corrections follow [`conventions.md` §7](conventions.md#7-corrections): preserve the
-original record, add a dated correction that states what remains valid, and route any
-changed conclusion to the artifact that owns it.
+Current counts and detector statistics belong only in the generated defect log
+([`defects.md`](defects.md)). Corrections follow
+[`conventions.md` §7](conventions.md#7-corrections): preserve the original record, add a
+dated correction that states what remains valid, and route any changed conclusion to the
+artifact that owns it.
 
 ### The Autonomous Work Loop
 
@@ -515,12 +551,11 @@ Changing agents changes the driver, not the record or the evidence required for 
 | Document | Owns |
 | --- | --- |
 | This README | High-level orientation and the relationship among the layers |
-| [`SYNOPSIS.md`](SYNOPSIS.md) | Current research status and roadmap, technical state, workflow contracts, work-unit vocabulary, and handoff |
 | [`epistemics.md`](epistemics.md) | Whole-result V/C/S/N classifications, their executable boundary, and the policy for results by others: scope, import, and reply |
 | [`docs/project/policies/regularization-policy.md`](docs/project/policies/regularization-policy.md) | What a regularized drawing or register regularization must satisfy, how it is reviewed and adjusted, and how it is credited |
-| [`conventions.md`](conventions.md) | IDs, filenames, artifact shape, evidence fields, provenance, corrections, and the boundary between machine checks and review |
+| [`conventions.md`](conventions.md) | IDs, filenames, artifact shape, evidence fields, terminology, verification capability ladder, provenance, corrections, and the boundary between machine checks and review |
 | [`attribution.md`](attribution.md) | Contributor identities, personal and project credits, credit text and lineage, PDF bylines, and exceptions |
-| [`operating-rules.md`](operating-rules.md) | How sessions choose, divide, validate, and hand off work |
+| [`operating-rules.md`](operating-rules.md) | How sessions choose, divide, validate, and hand off work, and the complete W1–W10 workflow entry contracts |
 | [Campaign runbook](packing/campaign/README.md) | Hypothesis and experiment mechanics, clocks, budgets, verdicts, and routing |
 | [Result import process](packing/campaign/result-import.md) | Importing, recording, validating, rating and publishing a result by others, and answering its author |
 | [W8 documentation pass](packing/campaign/documentation-pass.md) | Source-first reader-document reconciliation and the checked synopsis roll-up |
@@ -537,8 +572,7 @@ Changing agents changes the driver, not the record or the evidence required for 
 ├── CHANGELOG.md            Noteworthy contributions and public launches
 ├── TUTORIAL.md             First-principles orientation for a newcomer
 ├── TUTORIAL-ADVANCED.md    Advanced companion on search, certificates, and proof
-├── SYNOPSIS.md             Current research status, roadmap, results, and handoff
-├── conventions.md          Artifact, identifier, evidence, and correction rules
+├── conventions.md          Artifact, identifier, evidence, terminology, and correction rules
 ├── attribution.md          Contributor identities, credit policy, and exceptions
 ├── epistemics.md           Whole-result verification and confirmation rubric
 ├── operating-rules.md      Session conduct and workflow rules

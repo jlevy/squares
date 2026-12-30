@@ -585,7 +585,8 @@ def _literal(value: object, where: str) -> Fraction:
 def _json(raw: bytes) -> Any:
     try:
         return json.loads(_text(raw), object_pairs_hook=kernel.unique_object)
-    except (json.JSONDecodeError, kernel.ReportError) as error:
+    except (json.JSONDecodeError, RecursionError, kernel.ReportError) as error:
+        # A deeply nested array exhausts the parser's stack before any field is read.
         raise ReportError(f"invalid certificate JSON: {error}") from error
 
 
@@ -1119,6 +1120,43 @@ def ono_json(raw: bytes, n: int, options: Mapping[str, str]) -> legacy.Certifica
     return _certificate(n, side, rows)
 
 
+#: The ``format`` label `bailey_cert_json` reads, as Ender Bailey's certificates state it.
+BAILEY_FORMAT = "square-packing-certificate/1"
+
+
+def bailey_cert_json(raw: bytes, n: int, options: Mapping[str, str]) -> legacy.Certificate:
+    """Ender Bailey's ``square-packing-certificate/1`` JSON (#1467): ``{x, y, t}`` squares.
+
+    The object holds exactly ``format``, which is `BAILEY_FORMAT`, ``n``, ``side`` and
+    ``squares``, and may hold ``meta``, an object of strings that is the source's prose,
+    read and not believed. Each square is exactly ``x``, ``y`` and ``t``, rational strings:
+    its centre in ``[0, S]^2`` and ``t = tan(theta/2)``, as in Evan Daniel's format, so its
+    basis is ``((1 - t^2) / (1 + t^2), 2t / (1 + t^2))`` and its corners are exactly
+    rational. JSON numbers are refused, so no float is read.
+    """
+    _no_options(options, "bailey-cert-json")
+    value = _json(raw)
+    squares = _squares(value, n)
+    required = {"format", "n", "side", "squares"}
+    meta: object = value.get("meta", {})
+    _require(
+        required <= set(value) <= required | {"meta"}
+        and value["format"] == BAILEY_FORMAT
+        and type(meta) is dict
+        and all(type(item) is str for item in cast("dict[str, object]", meta).values()),
+        f"n={n}: not a {BAILEY_FORMAT} object of only the known fields",
+    )
+    rows: list[tuple[Fraction, Fraction, Fraction]] = []
+    for index, square in enumerate(squares, start=1):
+        _require(
+            type(square) is dict and set(square) == {"x", "y", "t"},
+            f"n={n} square {index}: exactly x, y and t",
+        )
+        x, y, t = (_literal(square[key], f"n={n} square {index}") for key in ("x", "y", "t"))
+        rows.append((x, y, t))
+    return _certificate(n, _literal(value["side"], f"n={n} side"), rows)
+
+
 def sqcert(raw: bytes, n: int, options: Mapping[str, str]) -> legacy.Certificate:
     """Daniil Ostashev's ``.sqcert`` (#501): ``n N``, ``s S``, then ``x y t`` per square.
 
@@ -1478,6 +1516,7 @@ ADAPTERS: dict[str, Adapter] = {
     "center-direction-json": center_direction_json,
     "centred-json": centred_json,
     "ono-json": ono_json,
+    "bailey-cert-json": bailey_cert_json,
     "decimal-dilation": decimal_dilation,
     "sqcert": sqcert,
     "calle-txt": calle_txt,
@@ -1799,6 +1838,13 @@ def _de_winter_1063_side(n: int) -> Fraction:
     return de_winter_1063_source.side(n)
 
 
+def _nevska_1443_side(n: int) -> Fraction:
+    """Read only issue 1443's Nevska n = 304 certificate exact side; create no receipt."""
+    from devtools import nevska_1443_source  # noqa: PLC0415
+
+    return nevska_1443_source.side(n)
+
+
 def _geiserx_1040_side(n: int) -> Fraction:
     """Read the exact side of the digest-bound issue 1040 attachment."""
     from devtools import upper_bound_houses as houses  # noqa: PLC0415 -- reader cycle
@@ -1822,9 +1868,11 @@ def _de_winter_997_followup_side(n: int) -> Fraction:
 
 PROJECT_N127_KEY = "[squares project regularized n127 2026-11-23]"
 PROJECT_N305_KEY = "[squares project regularized n305 2026-11-23]"
+PROJECT_N72_KEY = "[squares project regularized n72 2026-12-27]"
 PROJECT_CANDIDATE_BATCHES = {
     PROJECT_N127_KEY: "think-4z8z-2026-11-23",
     PROJECT_N305_KEY: "think-huum-2026-11-23",
+    PROJECT_N72_KEY: "think-vaoh-2026-12-27",
 }
 
 
@@ -1845,6 +1893,7 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     "[de Winter n232 rational certificate 2026-11-21]": _de_winter_n232_side,
     "[de Winter rational enclosures 1063 2026-11-21]": _de_winter_1063_side,
     "[de Winter issue 997 follow-up 2026-11-21]": _de_winter_997_followup_side,
+    "[Nevska issue 1443 n304 2026-12-24]": _nevska_1443_side,
     "grid": grid_side,
     "[evand exact optima 2026-10-05]": _evand_optima,
     "[Rehwaldt n68 refinement 2026-10-07]": lambda n: Fraction(
@@ -2147,6 +2196,9 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     ),
     "[de Winter issue 1326 n211 2026-12-18]": _import("de-winter-1326-n211-upper-2026-12-18"),
     "[de Winter issue 1372 n110 2026-12-22]": _import("de-winter-1372-n110-upper-2026-12-22"),
+    # The intake pass of 27 December 2026 (think-l4w2): Ender Bailey's issue 1467 rational
+    # certificate at 72, read from the source's own retained n072/n072.cert.json.
+    "[Bailey issue 1467 n72 2026-12-26]": _import("bailey-1467-n72-upper-2026-12-26"),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }
@@ -2164,6 +2216,8 @@ def import_packet(reader: str) -> Path | None:
         return packet_path(n228.PACKET_NAME)
     if reader == n179.SOURCE_KEY:
         return packet_path(n179.PACKET_NAME)
+    if reader == "[de Winter issue 1449 n295 2026-12-25]":
+        return packet_path("de-winter-1449-n295-upper-2026-12-25")
     function = HOUSES.get(reader)
     if isinstance(function, functools.partial) and function.func is import_side:
         return packet_path(str(function.args[0]))
@@ -2680,6 +2734,10 @@ def check_claims(
     packet: Path, certificates: dict[int, legacy.Certificate] | None = None
 ) -> dict[str, Any]:
     """Hold the frozen record, and its beyond-horizon part, to their rebuild."""
+    _require(
+        (packet / CLAIMS).is_file(),
+        "no frozen claim record: write it with check-claims --write",
+    )
     rebuilt = compare(packet, certificates)
     if _stored(packet / CLAIMS) != rebuilt:
         raise ReportError("frozen claim record differs from its rebuild")

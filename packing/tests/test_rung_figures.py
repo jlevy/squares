@@ -35,6 +35,7 @@ from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
 
+from devtools.check_readme import spelled as spell
 from devtools.check_rung_figures import (
     DEFECTS,
     EVIDENCE,
@@ -53,7 +54,6 @@ from devtools.check_rung_figures import (
     round_to,
     superseded_rung_problems,
 )
-from devtools.check_synopsis import spell
 from devtools.dilation_corollary import (
     LIMIT_RECORD_SCHEMA,
     THRESHOLD_LIMIT_RECORD_SCHEMA,

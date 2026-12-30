@@ -170,15 +170,31 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # de Winter #1368), n = 28 (T-465, V0/C1, FFMeat #1357), and n = 38 (T-466, V0/C1,
     # Vachharajani #1375), keeping all three open on the verified C3 lane: formal-open is
     # unchanged, while reported-open falls by 3 in every corpus.
-    "n=1..100": (43, 38, 0),
-    "n=1..200": (111, 106, 0),
-    "n=1..324": (203, 198, 0),
-    # Readiness tripwire for n = 1..1024: n = 1..324 (203, 198, 0) plus the 700
-    # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal exact
-    # families close 4 * 14 = 56 verified counts (k^2, T-084, T-086, T-064 -> 644
-    # formal-open) and 6 * 14 = 84 reported counts (+ T-081, T-298 -> 616
-    # reported-open), with 0 Nagamochi-bounded (T-085 refuted Lemma 1).
-    "n=1..1024": (847, 814, 0),
+    # 2026-12-25: the intake pass registers Vachharajani's reported Lean optimality proofs
+    # s(43) = 7 (T-530, V0/C0) and s(248) = 16 (T-531, V0/C0) from #1444, keeping both
+    # open on the verified lane: formal-open is unchanged, while reported-open falls by 1
+    # in n = 1..100 and n = 1..200 (43 only) and by 2 in n = 1..324 and n = 1..1024.
+    # 2026-12-27 (Wave 6 PR 2, owner decision A3): T-552 (n = 29), T-551 (n = 40), and
+    # T-547 (n = 281, 316) register as reported (V0/C0), keeping all four open on the
+    # verified lane: reported-open falls by 2 in n = 1..100 and 1..200 and by 4 in
+    # n = 1..324 and 1..1024.
+    # 2026-12-29 (intake lane AN, A3): T-580 (n = 41, de Winter #1489) registers as
+    # reported (V0/C0), keeping n = 41 open on the verified lane: reported-open falls by
+    # 1 in every corpus.
+    # 2026-12-29 (intake lane AM, A3): T-576 (n = 58), T-577 (n = 93) and T-578 (n = 217)
+    # register as reported (V0/C0), keeping all three open on the verified lane:
+    # reported-open falls by 2 in n = 1..100 and 1..200 and by 3 in n = 1..324 and
+    # 1..1024 (T-579 at n = 952 is outside the case records).
+    "n=1..100": (43, 32, 0),
+    "n=1..200": (111, 100, 0),
+    "n=1..324": (203, 188, 0),
+    # Readiness tripwire for n = 1..1024: n = 1..324 (203, 196, 0) plus the 700
+    # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal V3/C3
+    # exact families close 8 * 14 = 112 counts in both verified and reported lanes
+    # (k^2, T-084, T-086, T-064, T-427 for c = 4..6, T-442/T-443 for c = 7 -> 588
+    # open in each lane, with T-180/T-456 V3/C3 supplying every open floor), and
+    # 0 Nagamochi-bounded (T-085 refuted Lemma 1).
+    "n=1..1024": (791, 776, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the
@@ -403,10 +419,22 @@ SCREEN_EXCLUDED: dict[str, tuple[str, ...]] = {
 #: n=1..200 to 70 separating counts (515 squares) and 182 translating counts (2461 squares)
 #: and n=1..324 to 129 separating counts (2075 squares) and 302 translating counts (7682
 #: squares).
+#: T-532 (issue #1467, 27 December 2026, think-307l) moved 72 from the 9 x 9 grid to Ender
+#: Bailey's packing, a new house below the grid: separating and translating squares 2 and 7
+#: against the grid's 0 and 9, so 72 joins the records with a square that separates:
+#: n=1..100 has 30 such records, 114 separating squares and 582 translating ones; n=1..200
+#: 71, 517 and 2459; and n=1..324 130, 2077 and 7680.
+#: T-574 (#1449 at n = 295) and T-575 (#1443 at n = 304, 28 December 2026, Wave 6 PR 4)
+#: replaced T-370 and T-369, moving n=1..324 to 130 separating counts (1896 squares) and
+#: 302 translating counts (7399 squares).
+#: T-533 (think-vaoh, 28 December 2026) replaced T-532 at 72 with the project's
+#: regularization of it: separating and translating squares 1 and 4 against T-532's 2
+#: and 7, so n=1..100 has 113 separating squares and 579 translating ones, n=1..200 516
+#: and 2456, and n=1..324 1895 and 7396, with the counts of records unchanged.
 SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
-    "n=1..100": (29, 112, 86, 584),
-    "n=1..200": (70, 515, 182, 2461),
-    "n=1..324": (129, 2075, 302, 7682),
+    "n=1..100": (30, 113, 86, 579),
+    "n=1..200": (71, 516, 182, 2456),
+    "n=1..324": (130, 1895, 302, 7396),
 }
 # T-409 (15 December 2026, #1243) replaced T-354 at 308 and has 65 movable squares, and
 # T-423 (15 December 2026, #1260) proved Ellsworth's n = 28 packing locally rigid, so no
@@ -451,6 +479,7 @@ PROGRESS_TEXT_LIMIT = 240
 #: neither this tuple nor its allow-list, so a tier cannot be added without deciding
 #: whether it needs a ceiling.
 TIER_FLAGS = (
+    "pre_push",
     "push",
     "records",
     "edit",
@@ -474,6 +503,11 @@ SUITE_SHARDS = 4
 #: derived from the retained 58-test hosted JUnit receipt on run 35579234418.
 EXHAUSTIVE_SHARDS = 3
 EXHAUSTIVE_FILE_COSTS = "devtools/exhaustive-file-costs.json"
+#: Whole-file shards for the deferred slow behavioural lane. The alternate cost record is
+#: derived from the hosted run 51602671663 progress receipts and local calibration for
+#: files that had not completed before the 1800s subprocess cap.
+SLOW_SHARDS = 2
+SLOW_FILE_COSTS = "devtools/slow-file-costs.json"
 #: Homebrew's two default prefixes. CairoSVG loads `libcairo` through ctypes, which
 #: does not find either directory on a stock macOS loader path even when brew has
 #: installed the library. `packing-validate` supplies the first prefix that actually
@@ -649,6 +683,9 @@ QUICK_TEST_CPU_REPORT_SECONDS = 6.0
 #: The quick-call classification ceiling; local/strict runs enforce it. Hosted runs
 #: report it under the declared policy and retain the separate 45s backstop.
 QUICK_TEST_WALL_BACKSTOP_SECONDS = 12.0
+#: Local slow-test warning threshold (seconds of pytest `call` time) surfaced in local
+#: non-artifact pytest runs and `--push` so creeping unit tests are noticed before CI.
+LOCAL_SLOW_TEST_WARNING_SECONDS = 5.0
 #: The other direction, and it exists because `OR-13` is a floor on coverage rather than a
 #: budget on time: a test leaves the pull-request surface by its own measured cost and
 #: nothing else, so a `slow` marker on a test that is no longer slow is coverage the
@@ -874,6 +911,8 @@ class Context:
     """Process-pool cap for the reserved push test phase; absent for explicit allocations."""
     exhaustive_shard: str = ""
     """One validated K/N whole-file shard of the exhaustive exact lane, or empty."""
+    slow_shard: str = ""
+    """One validated K/N whole-file shard of the slow behavioural lane, or empty."""
     artifact_run_id: str = field(default_factory=lambda: uuid.uuid4().hex)
     processes: _ProcessRegistry = field(
         default_factory=_ProcessRegistry, compare=False, repr=False
@@ -1418,13 +1457,15 @@ def _run(
         context = replace(context, environment={**context.environment, **extra_environment})
     directory = _artifact_directory(context)
     if directory is None:
-        return _run_command(
+        is_pytest = len(command) >= 3 and list(command[1:3]) == ["-m", "pytest"]
+        output = _run_command(
             context,
             command,
             cwd=cwd,
             timeout_seconds=timeout_seconds,
             output_tail=output_tail,
         )
+        return _warn_slow_test_durations(output) if is_pytest else output
     stem = directory / f"command-{uuid.uuid4().hex}"
     log_path = stem.with_suffix(".log")
     arguments = list(command)
@@ -1755,6 +1796,10 @@ def _require_text(output: str, *needles: str) -> None:
 def _required_tool(context: Context, name: str) -> str:
     found = shutil.which(name, path=context.environment.get("PATH"))
     if found is None:
+        sibling = Path(sys.executable).parent / name
+        if sibling.is_file() and os.access(sibling, os.X_OK):
+            found = str(sibling)
+    if found is None:
         raise StepFailureError(
             f"required development tool is unavailable: {name}; run `uv sync --group dev`"
         )
@@ -1815,6 +1860,21 @@ def _call_durations(
         if (match := pattern.match(line.strip())) and match["phase"] == "call"
     ]
     return sorted(calls, reverse=True)
+
+
+def _warn_slow_test_durations(
+    output: str, *, threshold: float = LOCAL_SLOW_TEST_WARNING_SECONDS
+) -> str:
+    """Append a clear local warning when any pytest `call` phase exceeds `threshold`."""
+    slow = [entry for entry in _call_durations(output) if entry[0] > threshold]
+    if not slow:
+        return output
+    lines = "\n".join(f"  {seconds:6.2f}s  {node}" for seconds, node in slow)
+    warning = (
+        f"WARNING: {len(slow)} test(s) exceeded the {threshold:g}s local slow-test "
+        f"threshold:\n{lines}"
+    )
+    return f"{output}\n{warning}" if output else warning
 
 
 #: A node id split into the test function and the parametrization pytest appended to it.
@@ -2140,6 +2200,20 @@ _PYTEST_NOTHING_SELECTED = "command exited 5:"
 
 
 def _slow_tests(context: Context) -> str:
+    shard = (
+        (
+            "-p",
+            _SUITE_FILES_PLUGIN,
+            f"--suite-shard={context.slow_shard}",
+            f"--suite-file-costs={SLOW_FILE_COSTS}",
+            # The slow record names only the files that carry a slow test, so nearly
+            # every file is unrecorded by design and the quick lane's unrecorded-share
+            # warning would be a false alarm here.
+            "--suite-unrecorded-share=1",
+        )
+        if context.slow_shard
+        else ()
+    )
     try:
         output = _run(
             context,
@@ -2151,6 +2225,7 @@ def _slow_tests(context: Context) -> str:
                 *BEHAVIORAL_TEST_ROOTS,
                 "-m",
                 SLOW_TESTS,
+                *shard,
                 *_xdist_distribution(context.jobs),
                 "--durations=0",
                 "--durations-min=0",
@@ -2173,6 +2248,7 @@ def _slow_tests(context: Context) -> str:
                     *BEHAVIORAL_TEST_ROOTS,
                     "-m",
                     SLOW_TESTS,
+                    *shard,
                     "--collect-only",
                 ),
             )
@@ -2286,6 +2362,171 @@ def _handwritten_skill_directories() -> tuple[Path, ...]:
     if missing:
         raise StepFailureError(f"HANDWRITTEN_SKILLS names missing directories: {missing}")
     return directories
+
+
+def _ruff_targets() -> list[str]:
+    return [
+        ".",
+        str(WORKBENCH_ROOT),
+        *(str(path) for path in _handwritten_skill_directories()),
+    ]
+
+
+def _pre_push_ruff_check(context: Context) -> str:
+    ruff = _required_tool(context, "ruff")
+    config = str(PROJECT_ROOT / "pyproject.toml")
+    return _run(context, (ruff, "check", "--config", config, *_ruff_targets()))
+
+
+def _pre_push_ruff_format(context: Context) -> str:
+    ruff = _required_tool(context, "ruff")
+    config = str(PROJECT_ROOT / "pyproject.toml")
+    return _run(context, (ruff, "format", "--check", "--config", config, *_ruff_targets()))
+
+
+def _pre_push_biome(context: Context) -> str:
+    biome = REPOSITORY_ROOT / "node_modules/.bin/biome"
+    if not biome.is_file():
+        raise StepFailureError(
+            f"the browser floor's pinned tool is not installed: {biome}; "
+            "run `npm ci` at the repository root"
+        )
+    return _run(context, (str(biome), "ci", "--error-on-warnings", "."), cwd=REPOSITORY_ROOT)
+
+
+def _pre_push_tsc(context: Context) -> str:
+    tsc = REPOSITORY_ROOT / "node_modules/.bin/tsc"
+    if not tsc.is_file():
+        raise StepFailureError(
+            f"the browser floor's pinned tool is not installed: {tsc}; "
+            "run `npm ci` at the repository root"
+        )
+    type_programs = [
+        path
+        for path in (
+            *sorted(REPOSITORY_ROOT.glob("tsconfig*.json")),
+            *sorted(WORKBENCH_ROOT.glob("tsconfig*.json")),
+        )
+        if path != REPOSITORY_ROOT / "tsconfig.base.json"
+    ]
+    outputs: dict[int, str] = {}
+    failures: dict[int, str] = {}
+
+    def check_program(index: int, path: Path) -> tuple[int, str, str | None]:
+        relative = str(path.relative_to(REPOSITORY_ROOT))
+        try:
+            return index, _run(context, (str(tsc), "-p", relative), cwd=REPOSITORY_ROOT), None
+        except StepFailureError as error:
+            return index, "", f"{relative}: {error}"
+
+    with ThreadPoolExecutor(max_workers=max(1, min(len(type_programs), 4))) as pool:
+        futures = [
+            pool.submit(check_program, index, path) for index, path in enumerate(type_programs)
+        ]
+        for future in as_completed(futures):
+            index, output, failure = future.result()
+            if failure is not None:
+                failures[index] = failure
+            elif output:
+                outputs[index] = output
+    if failures:
+        raise StepFailureError("\n\n".join(failures[index] for index in sorted(failures)))
+    return "\n".join(outputs[index] for index in sorted(outputs))
+
+
+def _git_ref_exists(ref: str) -> bool:
+    result = subprocess.run(
+        ("git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"),
+        cwd=REPOSITORY_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.returncode == 0
+
+
+def _pre_push_site_scripts(context: Context) -> str:
+    return _module(context, "devtools.check_site_scripts", "--sources")
+
+
+def _pre_push_colour_tokens(context: Context) -> str:
+    return _module(context, "devtools.check_colour_tokens")
+
+
+def _pre_push_embedded_js(context: Context) -> str:
+    args = ("--since", "origin/main") if _git_ref_exists("origin/main") else ()
+    return _module(context, "devtools.check_no_embedded_js", *args)
+
+
+def _pre_push_suite_files(context: Context) -> str:
+    return _module(context, "devtools.suite_files", "check")
+
+
+def _pre_push_documentation(context: Context) -> str:
+    return _module(context, "devtools.check_documentation")
+
+
+def _pre_push_release_impact(context: Context) -> str:
+    if not _git_ref_exists("origin/main"):
+        raise StepSkippedError(
+            "origin/main is unavailable; fetch origin/main to run release impact"
+        )
+    return _module(context, "devtools.check_release_impact", "--baseline-ref", "origin/main")
+
+
+def _pre_push_page_budgets(context: Context) -> str:
+    return _module(
+        context, "devtools.check_page_budgets", "--pages", "news.html", "changelog.html"
+    )
+
+
+def _pre_push_type_floor(context: Context) -> str:
+    """Typecheck changed Python files against origin/main, or all files on config edits."""
+    basedpyright = _required_tool(context, "basedpyright")
+    config_inputs = {"packing/pyproject.toml", "packing/uv.lock", "pyproject.toml"}
+    if _git_ref_exists("origin/main"):
+        changed = changed_paths("origin/main")
+        if not any(path in config_inputs for path in changed):
+            targets = [
+                str(REPOSITORY_ROOT / path)
+                for path in changed
+                if path.endswith(".py") and (REPOSITORY_ROOT / path).is_file()
+            ]
+            if not targets:
+                return "0 changed Python files against origin/main; basedpyright clean"
+            output = _run(
+                context,
+                (basedpyright, "--pythonpath", sys.executable, *targets),
+            )
+            _require_text(output, "0 errors, 0 warnings, 0 notes")
+            return output
+    cpus = max(1, os.process_cpu_count() or DEFAULT_CPU_COUNT)
+    command = (basedpyright, "--pythonpath", sys.executable, "--threads", str(cpus))
+    output = _run(context, command)
+    _require_text(output, "0 errors, 0 warnings, 0 notes")
+    return output
+
+
+def _pre_push_steps() -> tuple[Step, ...]:
+    """Independent fast static and contract steps run together without short-circuiting."""
+    return (
+        Step("pre-push: ruff check", _pre_push_ruff_check, fast=True),
+        Step("pre-push: ruff format", _pre_push_ruff_format, fast=True),
+        Step("pre-push: type floor (basedpyright)", _pre_push_type_floor, fast=True),
+        Step("pre-push: browser floor (biome)", _pre_push_biome, fast=True),
+        Step("pre-push: browser floor (tsc)", _pre_push_tsc, fast=True),
+        Step("pre-push: site scripts", _pre_push_site_scripts, fast=True),
+        Step("pre-push: colour tokens", _pre_push_colour_tokens, fast=True),
+        Step("pre-push: embedded JavaScript", _pre_push_embedded_js, fast=True),
+        Step("pre-push: suite file shards", _pre_push_suite_files, fast=True),
+        Step("pre-push: documentation", _pre_push_documentation, fast=True),
+        Step("pre-push: release impact", _pre_push_release_impact, fast=True),
+        Step(
+            "pre-push: page budgets (news.html, changelog.html)",
+            _pre_push_page_budgets,
+            fast=True,
+        ),
+    )
 
 
 def _lint_floor(context: Context) -> str:
@@ -2829,14 +3070,15 @@ def _known_best_atlas(context: Context) -> str:
         f"n={KNOWN_BEST_CORPUS.first_n}), {KNOWN_BEST_CORPUS.count} manifest entries, "
         f"sources, links, and {len(KNOWN_BEST_COMPOSITES)} composite"
         f"{'' if len(KNOWN_BEST_COMPOSITES) == 1 else 's'}",
-        # Five strata and thirty-seven non-grid cases are calibration facts, not corpus
+        # Five strata and thirty-eight non-grid cases are calibration facts, not corpus
         # facts: `D4` pins both layers at CALIBRATION_CORPUS, so neither moves when the
         # atlas widens. They stay literal because the numbers are findings about the
         # inspected hundred rather than counts of it. The non-grid cases were 36 until
         # lane L170 (think-i8y9) adopted jazivxt's packing at 90 (T-303) on 15 November
-        # 2026, moving 90 off the grid inside the hundred.
+        # 2026, moving 90 off the grid inside the hundred, and 37 until the adoption of 27
+        # December 2026 (think-307l) moved 72 off it for Ender Bailey's packing (T-532).
         "known-best contact overlay check passed: 5 house-rendered calibration strata",
-        "known-best chunk evidence profile check passed: 37 non-grid calibration cases",
+        "known-best chunk evidence profile check passed: 38 non-grid calibration cases",
         "bound citations check passed",
         "contact enumeration pricing check passed",
         "contact full-cell control check passed",
@@ -3968,7 +4210,7 @@ def _skills_mirrored(context: Context) -> str:
     return _run(context, (make, "--no-print-directory", "skills-check"), cwd=REPOSITORY_ROOT)
 
 
-def _synopsis(context: Context) -> str:
+def _documentation_and_release(context: Context) -> str:
     # Each dependent layer owns its immediate parent-to-child publication cut.
     pull_request_base = context.environment.get("GITHUB_BASE_REF")
     release_base = context.environment.get("PACKING_RELEASE_BASE_REF") or (
@@ -3985,7 +4227,6 @@ def _synopsis(context: Context) -> str:
         context,
         (
             (sys.executable, "-m", "devtools.check_documentation"),
-            (sys.executable, "-m", "devtools.check_synopsis"),
             (
                 sys.executable,
                 "-m",
@@ -4385,14 +4626,6 @@ def _refinement_custody(context: Context) -> str:
     # Admit the complete retained input/result bindings from the reviewed replay;
     # publication and this offline check do not repeat a scientific decision.
     return _module(context, "devtools.refinement_custody", "check")
-
-
-def _results_headline(context: Context) -> str:
-    # Sub-second: one register, one document, one rubric. Records tier because it checks
-    # presentation of the record -- that every registered result reaches the section a
-    # reader arrives at, in the register's own order. Agenda 016 scored three results and
-    # published a synopsis naming none of them, which no other step here would notice.
-    return _module(context, "devtools.render_results_headline", "--check")
 
 
 def _certificate_citations(context: Context) -> str:
@@ -5845,8 +6078,8 @@ STEPS: tuple[Step, ...] = (
         ),
     ),
     Step(
-        "synopsis agrees with the artifacts",
-        _synopsis,
+        "documentation and release impact agree",
+        _documentation_and_release,
         fast=True,
         records=True,
         known_inputs=("packing/site-changelog.yaml", "packing/site-changelog.schema.yaml"),
@@ -6048,9 +6281,6 @@ STEPS: tuple[Step, ...] = (
             "packing/campaign/resource-usage/*.yaml",
             "packing/campaign/schemas/codex-task-tree-delta.schema.yaml",
             "packing/campaign/schemas/session-close-report.schema.yaml",
-            # The step now also checks the reader-facing view spliced into the synopsis,
-            # so editing that section has to be able to fail it.
-            "SYNOPSIS.md",
         ),
     ),
     Step(
@@ -6309,7 +6539,6 @@ STEPS: tuple[Step, ...] = (
             "packing/devtools/generate_frontier_case.py",
             "packing/devtools/render_overview.py",
             "docs/project/research/*",
-            "SYNOPSIS.md",
             "README.md",
             "TUTORIAL.md",
             "TUTORIAL-ADVANCED.md",
@@ -6343,23 +6572,6 @@ STEPS: tuple[Step, ...] = (
         # attribution selects this subsecond step for every change, so a rename or
         # deletion cannot evade its existence checks.
         touches=(),
-    ),
-    Step(
-        "the synopsis headline carries every result",
-        _results_headline,
-        fast=True,
-        records=True,
-        touches=(
-            *_CORE,
-            "SYNOPSIS.md",
-            "epistemics.md",
-            "packing/frontier/results.yaml",
-            "packing/devtools/render_results_headline.py",
-            "packing/devtools/render_research_tables.py",
-            "packing/devtools/significance.py",
-            # Through the tables renderer, as `generated tables` above.
-            *_RENDERER_HUB,
-        ),
     ),
     Step(
         "exact certificates are named by their records",
@@ -6519,7 +6731,6 @@ STEPS: tuple[Step, ...] = (
             "packing/frontier/STATUS.md",
             "README.md",
             "TUTORIAL.md",
-            "SYNOPSIS.md",
             "conventions.md",
             "epistemics.md",
         ),
@@ -6637,6 +6848,40 @@ def _environment_flag(name: str) -> bool:
     if value not in {"0", "1"}:
         raise UsageError(f"{name} must be 0 or 1, got {value!r}")
     return value == "1"
+
+
+def _worktree_environment(
+    environment: dict[str, str],
+    *,
+    project_root: Path,
+    workbench_root: Path,
+    source_root: Path | None = None,
+) -> dict[str, str]:
+    """Ensure child subprocesses import from `project_root` in linked worktrees.
+
+    When `packing/.venv` is symlinked or editable-installed from the main checkout,
+    `sqpack.__file__` lives in the main checkout while `PROJECT_ROOT` resolved from
+    `Path.cwd()` points at the linked worktree. Setting `PACKING_PROJECT_ROOT` and
+    prepending the worktree's source roots to `PYTHONPATH` keeps every subprocess
+    validating the linked worktree rather than the main checkout.
+    """
+    resolved_project = project_root.resolve()
+    resolved_source = (
+        Path(__file__).resolve().parents[3] if source_root is None else source_root.resolve()
+    )
+    if resolved_project == resolved_source:
+        return environment
+    updated = dict(environment)
+    updated.setdefault("PACKING_PROJECT_ROOT", str(resolved_project))
+    required = [
+        str(resolved_project),
+        str(resolved_project / "src"),
+        str(workbench_root.resolve() / "tools"),
+    ]
+    existing = [entry for entry in updated.get("PYTHONPATH", "").split(os.pathsep) if entry]
+    merged = [*required, *(entry for entry in existing if entry not in required)]
+    updated["PYTHONPATH"] = os.pathsep.join(merged)
+    return updated
 
 
 def _validation_environment(
@@ -6849,7 +7094,7 @@ def _push_test_step(
         raise UsageError(f"--push selector returned no valid summary for {change}: {report!r}")
 
     def action(context: Context) -> str:
-        return _run(
+        output = _run(
             context,
             (
                 sys.executable,
@@ -6877,6 +7122,7 @@ def _push_test_step(
                 ),
             ),
         )
+        return _warn_slow_test_durations(output)
 
     return Step(
         name="reachable behavioral tests",
@@ -6919,6 +7165,7 @@ def _select_steps(
     *,
     only: list[str],
     fast: bool,
+    pre_push: bool = False,
     records: bool = False,
     edit: bool = False,
     checks: bool = False,
@@ -6968,7 +7215,10 @@ def _select_steps(
     is refused rather than silently ignored, which is the honest answer to a request this
     selector cannot carry out.
     """
-    if frontend:
+    pre_push_steps = _pre_push_steps()
+    if pre_push:
+        selected = list(pre_push_steps)
+    elif frontend:
         selected = [step for step in STEPS if step.frontend]
     elif sweeps:
         selected = [step for step in STEPS if step.sweep]
@@ -7018,8 +7268,9 @@ def _select_steps(
                 "`packing-validate --list` shows names"
             )
     if skip:
+        known_steps = (*STEPS, *pre_push_steps) if pre_push else STEPS
         unmatched = [
-            pattern for pattern in skip if not any(pattern in step.name for step in STEPS)
+            pattern for pattern in skip if not any(pattern in step.name for step in known_steps)
         ]
         if unmatched:
             patterns = ", ".join(repr(pattern) for pattern in unmatched)
@@ -8027,6 +8278,15 @@ def _parser() -> ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--pre-push",
+        action="store_true",
+        help=(
+            "run the fast non-short-circuiting pre-push floor: Python lint/format/types, "
+            "browser floor (biome, tsc), site and repo contract guards, release impact, "
+            "and lightweight page byte budgets, reporting every failure together"
+        ),
+    )
+    parser.add_argument(
         "--push",
         action="store_true",
         help=(
@@ -8078,6 +8338,14 @@ def _parser() -> ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--slow-shard",
+        metavar="K/N",
+        help=(
+            "run one whole-file shard of the slow behavioral step; requires exactly "
+            "--only 'slow behavioral tests'"
+        ),
+    )
+    parser.add_argument(
         "--strict", action="store_true", help="run deep checks and fail on skips"
     )
     parser.add_argument(
@@ -8124,6 +8392,7 @@ def _validate_invocation(
     strict: bool,
     only: list[str],
     fast: bool,
+    pre_push: bool = False,
     records: bool = False,
     edit: bool = False,
     checks: bool = False,
@@ -8141,6 +8410,7 @@ def _validate_invocation(
     include_reachable_slow: bool = False,
     skip: Sequence[str] = (),
     exhaustive_shard: str = "",
+    slow_shard: str = "",
 ) -> None:
     if include_reachable_slow and not push:
         raise UsageError("--include-reachable-slow requires --push")
@@ -8157,12 +8427,12 @@ def _validate_invocation(
         measure_verifier,
     )
     parts = any(selections)
-    narrowed = only or skip or fast or records or edit or parts or since or push
+    narrowed = only or skip or fast or pre_push or records or edit or parts or since or push
     if strict and narrowed:
         raise UsageError(
             "--strict cannot be combined with --only, --skip, --fast, --checks, "
             "--frontend, --suite-a, --suite-b, --suite-c, --suite-d, --sweeps, --geometry, "
-            "--typecheck, --measure-verifier, --records, --edit, --push, or --since"
+            "--typecheck, --measure-verifier, --records, --edit, --pre-push, --push, or --since"
         )
     if edit and fast:
         raise UsageError(
@@ -8174,11 +8444,16 @@ def _validate_invocation(
             "--sweeps, --typecheck and --measure-verifier are the ten parts of --fast; ask "
             "for --fast to run them all, or for one of them to run that part"
         )
-    if parts and (fast or records or edit or push):
+    if parts and (fast or pre_push or records or edit or push):
         raise UsageError(
             "--checks, --frontend, --geometry, --suite-a, --suite-b, --suite-c, --suite-d, "
             "--sweeps, --typecheck and --measure-verifier are parts of --fast and are not "
             "combined with another tier; --fast is all ten of them"
+        )
+    if pre_push and (fast or records or edit or push or since):
+        raise UsageError(
+            "--pre-push is its own fast non-short-circuiting tier; "
+            "run it alone (optionally narrowed with --only or --skip)"
         )
     if push and (fast or records or edit):
         raise UsageError(
@@ -8189,15 +8464,33 @@ def _validate_invocation(
         only != ["exhaustive exact behavioral tests"]
         or skip
         or fast
+        or pre_push
         or records
         or edit
         or parts
         or since
         or push
+        or slow_shard
     ):
         raise UsageError(
             "--exhaustive-shard requires exactly --only "
             "'exhaustive exact behavioral tests' and no other tier or narrowing"
+        )
+    if slow_shard and (
+        only != ["slow behavioral tests"]
+        or skip
+        or fast
+        or pre_push
+        or records
+        or edit
+        or parts
+        or since
+        or push
+        or exhaustive_shard
+    ):
+        raise UsageError(
+            "--slow-shard requires exactly --only "
+            "'slow behavioral tests' and no other tier or narrowing"
         )
 
 
@@ -8217,6 +8510,23 @@ def _exhaustive_shard(value: str | None) -> str:
         raise UsageError(
             f"--exhaustive-shard {value!r} is outside 1/{count} .. {count}/{count}"
         )
+    return f"{index}/{count}"
+
+
+def _slow_shard(value: str | None) -> str:
+    if value is None:
+        return ""
+    match = re.fullmatch(r"([1-9][0-9]*)/([1-9][0-9]*)", value)
+    if match is None:
+        raise UsageError(f"--slow-shard is written K/N, not {value!r}")
+    index, count = (int(part) for part in match.groups())
+    if count != SLOW_SHARDS:
+        raise UsageError(
+            f"--slow-shard asks for {count} shards; the recorded slow "
+            f"partition has {SLOW_SHARDS}"
+        )
+    if index > count:
+        raise UsageError(f"--slow-shard {value!r} is outside 1/{count} .. {count}/{count}")
     return f"{index}/{count}"
 
 
@@ -8255,12 +8565,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         namespace = parser.parse_args(argv)
         exhaustive_shard = _exhaustive_shard(namespace.exhaustive_shard)
+        slow_shard = _slow_shard(namespace.slow_shard)
         strict = namespace.strict or _environment_flag("PACKING_VALIDATE_STRICT")
         deep = namespace.deep or _environment_flag("PACKING_VALIDATE_DEEP") or strict
         _validate_invocation(
             strict=strict,
             only=namespace.only,
             fast=namespace.fast,
+            pre_push=namespace.pre_push,
             records=namespace.records,
             edit=namespace.edit,
             checks=namespace.checks,
@@ -8278,6 +8590,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             include_reachable_slow=namespace.include_reachable_slow,
             skip=namespace.skip,
             exhaustive_shard=exhaustive_shard,
+            slow_shard=slow_shard,
         )
         jobs_value = namespace.jobs or os.environ.get("PACKING_VALIDATE_JOBS")
         jobs = (
@@ -8309,6 +8622,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         selected = _select_steps(
             only=namespace.only,
             fast=namespace.fast,
+            pre_push=namespace.pre_push,
             records=namespace.records,
             edit=namespace.edit or namespace.push,
             checks=namespace.checks,
@@ -8383,7 +8697,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         if namespace.budgets or namespace.list:
             return _render_early_exit(namespace, selected)
-        environment = _validation_environment()
+        environment = _worktree_environment(
+            _validation_environment(),
+            project_root=PROJECT_ROOT,
+            workbench_root=WORKBENCH_ROOT,
+        )
         environment["PACK_JOBS"] = str(inner_jobs)
         # The job's step summary is this process's channel alone (`_report_failure_class`).
         _ = environment.pop("GITHUB_STEP_SUMMARY", None)
@@ -8395,6 +8713,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             environment=environment,
             exclusive_step_name=exclusive_step_name,
             exhaustive_shard=exhaustive_shard,
+            slow_shard=slow_shard,
             timeout_seconds=timeout_seconds,
             timeout_is_explicit=timeout_is_explicit,
             enforce_budget=namespace.enforce_budget

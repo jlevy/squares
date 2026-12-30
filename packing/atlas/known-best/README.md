@@ -2,7 +2,7 @@
 
 This atlas retains one complete geometry record for every frontier case from $n = 1$
 through $n = 324$, the witness of the count’s
-[house best packing](../../../SYNOPSIS.md#the-measurements), and renders every record
+[house best packing](../../../conventions.md#the-measurements), and renders every record
 with the repository’s deterministic house renderer.
 The machine-readable discovery layer is [`manifest.json`](manifest.json).
 The range widened from 100 on 2026-09-07 under
@@ -1185,14 +1185,14 @@ It says the corpus supports the chunk intuition while the current grammar and de
 do not yet support the proposed coverage claim.
 
 [`chunk-evidence-profile.json`](chunk-evidence-profile.json) condenses the full non-grid
-census into 37 source-stratified rows.
+census into 38 source-stratified rows.
 Its [`house-rendered overview`](evidence/non-grid-chunk-evidence-profile.svg) shows
 contact coverage, component count, free squares, largest component, internal slide
 degrees, the narrow partition disposition, and the broad-budget flag for every case.
-Nine cases are fully covered, 28 cover at least 90 percent, 34 cover at least 75
-percent, and 36 cover at least half; $n = 5$ is the lone zero-contact outlier.
-Orange row outlines identify the only registered-to-regularized changes ($n = 68$, $69$,
-and $71$) instead of hiding tolerance sensitivity in an aggregate.
+Ten cases are fully covered, 29 cover at least 90 percent, 35 cover at least 75 percent,
+and 37 cover at least half; $n = 5$ is the lone zero-contact outlier.
+Orange row outlines identify the only registered-to-regularized changes ($n = 68$, $71$
+and $88$) instead of hiding tolerance sensitivity in an aggregate.
 
 [`contact-assembly-grammar.yaml`](contact-assembly-grammar.yaml) records the proposed
 revision as a versioned, schema-checked draft.

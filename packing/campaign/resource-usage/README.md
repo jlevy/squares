@@ -17,7 +17,7 @@ than adding to it. The sha256 is what tells two apart.
 log id and a session by its sequence number, so what any of this cost is answered by the
 join in [`session-close-report.yaml`](../session-close-report.yaml), written by
 `devtools.close_session --render` and displayed under `## Sessions Conducted` in
-[`SYNOPSIS.md`](../../../SYNOPSIS.md).
+[`SYNOPSIS.md`](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md).
 Read totals there rather than adding files in this directory: one log can be declared by
 several sessions, so adding per-session figures counts it once per claimant — 117.9
 hours for a campaign that had spent 43.7, measured on 2026-08-30. Every total in the

@@ -1,0 +1,13 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1446 in packing/campaign/result-requests.yaml with triage pending, Hakan
+  Karakuş's report that Göbel's four-staircase packings and strips above 586 squares can
+  be improved. Registers no result, changes no other triage state, rung, register field or
+  claim status, and modifies no paper content or layout. The paper keeps its current
+  version (v0.2.7).

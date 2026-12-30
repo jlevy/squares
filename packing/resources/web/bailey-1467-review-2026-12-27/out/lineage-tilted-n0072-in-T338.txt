@@ -1,0 +1,2 @@
+issue1467 in T-338: most tilted under flip-x: 27/32, within0.1=64
+exit 0, 1 s wall

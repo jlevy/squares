@@ -45,6 +45,7 @@ from __future__ import annotations
 import argparse
 import copy
 import gzip
+import hashlib
 import json
 import re
 import subprocess
@@ -527,14 +528,41 @@ def witness_json_gzip_geometry(raw: bytes, row: Witness) -> dict[str, Any]:
     return _geometry(_validated(document, row["n"]), row)
 
 
+def witness_yaml_unreplayed_geometry(raw: bytes, row: Witness) -> dict[str, Any]:
+    """Read a Witness/v2 YAML member whose producer marked coordinate_provenance verified
+    without a retained certificate, normalizing to reported for schema validation."""
+    n = row["n"]
+    try:
+        document = load_yaml(raw.decode("utf-8"))
+    except (UnicodeDecodeError, yaml.YAMLError) as error:
+        raise ReportError(f"n={n}: unreadable Witness/v2 YAML: {error}") from error
+    _require(type(document) is dict, f"n={n}: not a Witness/v2 YAML mapping")
+    doc = copy.deepcopy(cast("dict[str, Any]", document))
+    witness = doc.get("witness")
+    _require(type(witness) is dict, f"n={n}: missing witness envelope")
+    claim = cast("dict[str, Any]", witness).get("claim")
+    _require(type(claim) is dict, f"n={n}: missing witness claim")
+    claim_map = cast("dict[str, Any]", claim)
+    _require(
+        claim_map.get("coordinate_provenance") == "verified"
+        and "certificate" not in cast("dict[str, Any]", witness),
+        f"n={n}: witness-v2-yaml-unreplayed expects uncertificated verified provenance",
+    )
+    claim_map["coordinate_provenance"] = "reported"
+    return _geometry(_validated(doc, n), row)
+
+
 #: The formats a retained exact form may be declared in, each with its reader.
 FORMS: dict[str, Callable[[bytes, Witness], dict[str, Any]]] = {
     "evand-exact-minpoly-v1": evand_minpoly_geometry,
     "witness-v2-json-gzip": witness_json_gzip_geometry,
+    "witness-v2-yaml-unreplayed": witness_yaml_unreplayed_geometry,
 }
 
 
-def derive_forms(packet: Path, *, check: bool = False) -> list[retained_data.Row]:
+def derive_forms(
+    packet: Path, *, checkout: Path | None = None, check: bool = False
+) -> list[retained_data.Row]:
     """Write, or with ``check`` compare, each fact the packet declares as a retained form."""
     from devtools import geiserx_1037_algebraic_report as geiserx  # noqa: PLC0415
 
@@ -545,11 +573,24 @@ def derive_forms(packet: Path, *, check: bool = False) -> list[retained_data.Row
     # Custody is checked once, before any fact is written: a fact this writes is not yet
     # in the README's table of compressed files, which the check holds every one to.
     source = reports.acquisition(packet)
+    if checkout is not None and (problems := reports.checkout_problems(packet, checkout)):
+        raise ReportError("; ".join(problems))
     written = []
     for row in declaration["witnesses"]:
         if "form" not in row:
             continue
-        geometry = FORMS[row["form"]](_retained_form(source, row), row)
+        if checkout is not None:
+            path = checkout / row["path"]
+            _require(path.is_file(), f"n={row['n']}: {row['path']} missing in checkout")
+            raw = path.read_bytes()
+            expected = _pinned_digest(packet, row["path"])
+            _require(
+                hashlib.sha256(raw).hexdigest() == expected,
+                f"n={row['n']}: {row['path']} digest differs from pinned manifest",
+            )
+        else:
+            raw = _retained_form(source, row)
+        geometry = FORMS[row["form"]](raw, row)
         written.append(_write_fact(packet, declaration, row, geometry, check=check))
     return written
 
@@ -1017,6 +1058,7 @@ def main(argv: list[str] | None = None) -> int:
     derivation.add_argument("--assets", type=Path, required=True)
     derivation.add_argument("--check", action="store_true")
     forms = sub.add_parser("derive-forms")
+    forms.add_argument("--checkout", type=Path)
     forms.add_argument("--check", action="store_true")
     claims = sub.add_parser("compare")
     claims.add_argument("--write", action="store_true")
@@ -1039,7 +1081,7 @@ def main(argv: list[str] | None = None) -> int:
         for row in rows:
             print(row.markdown())
     elif args.action == "derive-forms":
-        rows = derive_forms(packet, check=args.check)
+        rows = derive_forms(packet, checkout=args.checkout, check=args.check)
         verb = "match the retained forms" if args.check else "written"
         print(f"{len(rows)} algebraic facts {verb}; their Compressed Files rows:")
         for row in rows:

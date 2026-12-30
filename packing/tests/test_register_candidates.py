@@ -100,3 +100,22 @@ def test_each_sharp_control_receipt_met_its_expectations() -> None:
         assert Fraction(record["side"]) == side
         assert record["all_as_expected"] is True
         assert {row["control"] for row in record["controls"]} == set(candidates.sharp.CONTROLS)
+
+
+def test_the_72_candidate_is_its_runs_regularized_view_below_t532() -> None:
+    """think-vaoh's candidate: the run's regularized view of T-532's house at the side of
+    its certified KKT solve, held to the digest its run's receipt names, 3.684e-14 below
+    T-532."""
+    batch = candidates.N72
+    side = Fraction(1799912572716001991838837223701, 2 * 10**29)
+    house = Fraction(89995628635800467964949993500516855554773, 10**40)
+    assert candidates.side(batch, 72) == side
+    assert house - side == Fraction(368373008132315466855554773, 10**40)
+    raw = candidates.certificate_path(batch, 72).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == batch.candidate(72).sha256
+    record = candidates.check_receipt(batch, 72)
+    assert [row["control"] for row in record["cases"]] == list(kernel.JOBS)
+    controls = json.loads(candidates.controls_path(batch, 72).read_text(encoding="utf-8"))
+    assert Fraction(controls["side"]) == side
+    assert controls["all_as_expected"] is True
+    assert {row["control"] for row in controls["controls"]} == set(candidates.sharp.CONTROLS)

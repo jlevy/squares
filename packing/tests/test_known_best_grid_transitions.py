@@ -90,7 +90,8 @@ def test_retained_thresholds_include_the_noninteger_n211_before_the_grid_suffix(
     # L104's adoption of 11 November 2026 (think-bcfs): Joost de Winter's tilted n = 157
     # (T-293) replaced the 13 x 13 grid there. Row 10's is 91 since lane L170's adoption of
     # 15 November 2026 (think-i8y9): jazivxt's tilted n = 90 (T-303) replaced the 10 x 10
-    # grid there.
+    # grid there. Row 9's is 73 since the adoption of 27 December 2026 (think-307l): Ender
+    # Bailey's tilted n = 72 (T-532) replaced the 9 x 9 grid there.
     assert [item.first_grid_n for item in found] == [
         1,
         2,
@@ -100,7 +101,7 @@ def test_retained_thresholds_include_the_noninteger_n211_before_the_grid_suffix(
         30,
         42,
         56,
-        72,
+        73,
         91,
         111,
         133,
@@ -111,6 +112,8 @@ def test_retained_thresholds_include_the_noninteger_n211_before_the_grid_suffix(
         274,
         309,
     ]
+    assert entries[71]["source"]["kind"] == "packet-derived-facts"
+    assert found[8] == GridTransition(9, 73)
     assert entries[89]["source"]["kind"] == "packet-derived-facts"
     assert found[9] == GridTransition(10, 91)
     assert entries[156]["source"]["kind"] == "packet-derived-facts"

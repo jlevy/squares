@@ -1,7 +1,7 @@
 # Response to the PR #15 Review: what it got right, one thing it got wrong, and what is missing
 
 > **Lifecycle:** Superseded for current guidance by the
-> [synopsis](../../../SYNOPSIS.md).
+> [synopsis](../research/research-2026-10-01-s-n-program-chronicle.md).
 > Retained as a dated response record.
 
 **Date:** 2026-08-23

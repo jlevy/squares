@@ -72,7 +72,6 @@ PATTERN_PROBES = (
     "AGENTS.md",
     "operating-rules.md",
     "defects.md",
-    "SYNOPSIS.md",
     "Makefile",
     ".claude/skills/experiment-loop/SKILL.md",
     "packing/witnesses/known-best/n-011.yaml",
@@ -168,11 +167,11 @@ def test_exact_news_inputs_keep_native_checks_without_widening_push_prerequisite
         assert selection.unattributed_paths == ()
         names = {step.name for step in selection.steps}
         assert always <= names
-        assert {"soft-schema validation", "synopsis agrees with the artifacts"} <= names
+        assert {"soft-schema validation", "documentation and release impact agree"} <= names
         assert "lint floor (ruff)" not in names
         assert "type floor (basedpyright)" not in names
     ordinary = select_for_paths(["packing/devtools/assess_frontier_rigidity.py"], prerequisites)
-    assert {"soft-schema validation", "synopsis agrees with the artifacts"} <= {
+    assert {"soft-schema validation", "documentation and release impact agree"} <= {
         step.name for step in ordinary.steps
     }
     for neighbor in ("packing/site-changelog-extra.yaml", "packing/site-changelog.future.yaml"):

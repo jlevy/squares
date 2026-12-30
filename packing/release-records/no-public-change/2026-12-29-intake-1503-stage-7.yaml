@@ -1,0 +1,36 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 7 for pull request 1503, lanes AT's and AU's intake of jlevy/squares#1500 and
+  #1501, merged as e73b9c946a, carried on lane-bb-1229 by lane BD (think-9c2z and
+  think-r58e, under think-sy2r and coord-1225). In packing/campaign/result-requests.yaml,
+  the entries of #1500 and #1501 move to closed on 29 December 2026, record their final
+  replies (issuecomment-8197537149, with T-590 at V0/C0, recorded and current, and
+  issuecomment-8197537845, with T-591 and T-592 likewise and the three results not
+  registered), move read_through to them, and add two paragraphs of notes each; no other
+  entry, register field, rung, status, claim, case lane, house, drawing or n = 11 bound
+  changes, and no paper's methods or layout. The same branch adds the News item for T-590,
+  with the delivery and coverage of pull request 1503, to packing/site-changelog.yaml and
+  CHANGELOG.md, which are no paper's input. On the tree at 341047b65d,
+  devtools.compare_paper_renders --baseline origin/main (e73b9c946a) --path
+  packing/campaign/result-requests.yaml rendered each paper into empty site directories,
+  the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and
+  once with main's copy of the path swapped in: all four papers are byte-identical across
+  the three, the explainer's 55 files and 43 for each of the others. Main's copy also
+  lacks lanes AX's and AZ's changes to that path, which their own records measure, so the
+  swap covers them too. No PDF was printed; each prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11,
+  v0.1.4 and v0.2.7.

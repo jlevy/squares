@@ -1,0 +1,57 @@
+name = "square-packing"
+version = "0.1.0"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE", "LICENSE-CC-BY-4.0"]
+keywords = ["math"]
+defaultTargets = ["SquarePacking"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+# mathlib's contributor header prescribes its own license boilerplate.
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[input_file]]
+name = "field16"
+path = "verification/external/square-packing/data/field16.txt"
+text = true
+
+[[lean_lib]]
+name = "SquarePacking"
+
+# Only the module that embeds the certificate needs a direct file dependency.
+[[lean_lib]]
+name = "FineGridTable"
+roots = ["SquarePacking.Finite.FineGrid.Table"]
+needs = ["field16"]
+
+[[lean_lib]]
+name = "Sqpack"
+srcDir = "vendor/evand"
+leanOptions = { weak.linter.mathlibStandardSet = false }
+
+[[lean_lib]]
+name = "AboveInt"
+srcDir = "vendor/evand/above-int"
+
+[[lean_exe]]
+name = "checkTwoFace"
+root = "CheckTwoFace"
+srcDir = "verification/external/two-face"
+
+[[lean_exe]]
+name = "checkSixFace"
+root = "CheckSixFace"
+srcDir = "verification/external/six-face"
+
+[[lean_exe]]
+name = "checkOblique"
+root = "CheckOblique"
+srcDir = "verification/external/oblique"

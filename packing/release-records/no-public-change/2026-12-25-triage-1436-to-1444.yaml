@@ -1,0 +1,14 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issues 1436, 1438, 1439, 1440, 1443 and 1444 in
+  packing/campaign/result-requests.yaml with triage pending and adds to
+  packing/campaign/intake-watch.yaml the reads of pj-mathematician/square-packing-proofs
+  and of main through pull request 1442. Registers no result, changes no other triage
+  state, rung, register field or claim status, and modifies no paper content or layout.
+  The paper keeps its current version (v0.2.7).

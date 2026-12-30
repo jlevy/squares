@@ -712,7 +712,7 @@ Each has a recommended default; “as recommended” approves all ten.
 - Regularization policy: `docs/project/policies/regularization-policy.md`, added by
   [jlevy/squares#497](https://github.com/jlevy/squares/pull/497)
 - [`check_documentation.py`](../../../../packing/devtools/check_documentation.py),
-  [`render_document_map.py`](../../../../packing/devtools/render_document_map.py),
+  `render_document_map.py` (retired),
   [`check_readme.py`](../../../../packing/devtools/check_readme.py),
   [`repo_links.py`](../../../../packing/devtools/repo_links.py),
   [`site_documents.py`](../../../../packing/devtools/site_documents.py)

@@ -38,8 +38,9 @@ NAVIGATION = (
         "",
         (
             NavigationItem("atlas", "Visual Atlas", "atlas.html"),
-            NavigationItem("frontier", "Frontier Survey", "frontier.html"),
-            NavigationItem("all-results", "All Results", "results.html"),
+            NavigationItem("frontier", "Finite Frontier", "frontier.html"),
+            NavigationItem("asymptotics", "Asymptotic Frontier", "asymptotics.html"),
+            NavigationItem("all-results", "Results Table", "results.html"),
             NavigationItem("verification", "Verification", "verification.html"),
             NavigationItem("report", "Report a Result", "report.html"),
         ),
@@ -84,6 +85,7 @@ _LEGACY_PATHS = {
     "changelog": "changelog.html",
     "results": "results.html",
     "recent-results": "results.html",
+    "asymptotics": "asymptotics.html",
     "verification": "verification.html",
     "epistemics": "epistemics.html",
     "atlas": "atlas.html",
@@ -105,6 +107,7 @@ _PARENTS = {
     "changelog.html": ("project",),
     "about.html": ("about",),
     "results.html": ("results",),
+    "asymptotics.html": ("results",),
     "atlas.html": ("results",),
     "frontier.html": ("results",),
     "verification.html": ("results",),
@@ -121,7 +124,6 @@ _PARENTS = {
     "documentation.html": ("about",),
     "report.html": ("results",),
     "readme.html": ("about",),
-    "synopsis.html": ("about",),
     "conventions.html": ("about",),
     "development.html": ("about",),
 }
@@ -130,12 +132,10 @@ _COLLECTIONS = {
     "result/": ("results", "all-results"),
     "papers/": ("learn", "papers"),
     "profiles/": ("about", "profiles"),
-    "synopsis/": ("about", "synopsis"),
 }
 _ANCESTORS = {
     **{item.key: (item.label, item.path) for item in NAVIGATION},
     **{child.key: (child.label, child.path) for item in NAVIGATION for child in item.children},
-    "synopsis": ("Research Synopsis", "synopsis.html"),
 }
 _CHEVRON = (
     '<svg class="site-nav-icon" viewBox="0 0 24 24" fill="none" '

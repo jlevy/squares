@@ -1,0 +1,238 @@
+⚠ [3/94] Replayed SqPack.T2.Opus.N43.Search43
+warning: SqPack/T2/Opus/N43/Search43.lean:94:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: SqPack/T2/Opus/N43/Search43.lean:95:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: SqPack/T2/Opus/N43/Search43.lean:292:39: This simp argument is unused:
+  Array.getElem?_ofFn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Array.getD_eq_getD_getElem?, lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [8/139] Built N43Run.c0_7 (628s)
+info: N43Run/c0_7.lean:6:0: 'SqPack.T2.Opus.N43.Run.c0_7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c0_7._native.native_decide.ax_1_1]
+ℹ [11/139] Built N43Run.c7_8 (632s)
+info: N43Run/c7_8.lean:6:0: 'SqPack.T2.Opus.N43.Run.c7_8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c7_8._native.native_decide.ax_1_1]
+ℹ [14/139] Built N43Run.c2_35 (691s)
+info: N43Run/c2_35.lean:6:0: 'SqPack.T2.Opus.N43.Run.c2_35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c2_35._native.native_decide.ax_1_1]
+ℹ [17/139] Built N43Run.c8_21 (719s)
+info: N43Run/c8_21.lean:6:0: 'SqPack.T2.Opus.N43.Run.c8_21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c8_21._native.native_decide.ax_1_1]
+ℹ [20/139] Built N43Run.c7_14 (739s)
+info: N43Run/c7_14.lean:6:0: 'SqPack.T2.Opus.N43.Run.c7_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c7_14._native.native_decide.ax_1_1]
+ℹ [23/139] Built N43Run.c0_23 (754s)
+info: N43Run/c0_23.lean:6:0: 'SqPack.T2.Opus.N43.Run.c0_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c0_23._native.native_decide.ax_1_1]
+ℹ [26/139] Built N43Run.c9_35 (788s)
+info: N43Run/c9_35.lean:6:0: 'SqPack.T2.Opus.N43.Run.c9_35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c9_35._native.native_decide.ax_1_1]
+ℹ [29/139] Built N43Run.c7_23 (805s)
+info: N43Run/c7_23.lean:6:0: 'SqPack.T2.Opus.N43.Run.c7_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c7_23._native.native_decide.ax_1_1]
+ℹ [32/139] Built N43Run.c15_21 (821s)
+info: N43Run/c15_21.lean:6:0: 'SqPack.T2.Opus.N43.Run.c15_21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c15_21._native.native_decide.ax_1_1]
+ℹ [35/139] Built N43Run.c2_14 (831s)
+info: N43Run/c2_14.lean:6:0: 'SqPack.T2.Opus.N43.Run.c2_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c2_14._native.native_decide.ax_1_1]
+ℹ [38/139] Built N43Run.c0_26 (837s)
+info: N43Run/c0_26.lean:6:0: 'SqPack.T2.Opus.N43.Run.c0_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c0_26._native.native_decide.ax_1_1]
+ℹ [41/139] Built N43Run.c15_16 (849s)
+info: N43Run/c15_16.lean:6:0: 'SqPack.T2.Opus.N43.Run.c15_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c15_16._native.native_decide.ax_1_1]
+ℹ [44/139] Built N43Run.c15_28 (850s)
+info: N43Run/c15_28.lean:6:0: 'SqPack.T2.Opus.N43.Run.c15_28' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c15_28._native.native_decide.ax_1_1]
+ℹ [47/139] Built N43Run.c19_23 (858s)
+info: N43Run/c19_23.lean:6:0: 'SqPack.T2.Opus.N43.Run.c19_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c19_23._native.native_decide.ax_1_1]
+ℹ [50/139] Built N43Run.c1_20 (862s)
+info: N43Run/c1_20.lean:6:0: 'SqPack.T2.Opus.N43.Run.c1_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c1_20._native.native_decide.ax_1_1]
+ℹ [53/139] Built N43Run.c6_27 (863s)
+info: N43Run/c6_27.lean:6:0: 'SqPack.T2.Opus.N43.Run.c6_27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c6_27._native.native_decide.ax_1_1]
+ℹ [56/139] Built N43Run.c1_32 (864s)
+info: N43Run/c1_32.lean:6:0: 'SqPack.T2.Opus.N43.Run.c1_32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c1_32._native.native_decide.ax_1_1]
+ℹ [59/139] Built N43Run.c13_26 (880s)
+info: N43Run/c13_26.lean:6:0: 'SqPack.T2.Opus.N43.Run.c13_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c13_26._native.native_decide.ax_1_1]
+ℹ [62/139] Built N43Run.c6_34 (894s)
+info: N43Run/c6_34.lean:6:0: 'SqPack.T2.Opus.N43.Run.c6_34' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c6_34._native.native_decide.ax_1_1]
+ℹ [65/139] Built N43Run.c0_15 (898s)
+info: N43Run/c0_15.lean:6:0: 'SqPack.T2.Opus.N43.Run.c0_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c0_15._native.native_decide.ax_1_1]
+ℹ [68/139] Built N43Run.c1_35 (899s)
+info: N43Run/c1_35.lean:6:0: 'SqPack.T2.Opus.N43.Run.c1_35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c1_35._native.native_decide.ax_1_1]
+ℹ [71/139] Built N43Run.c14_20 (900s)
+info: N43Run/c14_20.lean:6:0: 'SqPack.T2.Opus.N43.Run.c14_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c14_20._native.native_decide.ax_1_1]
+ℹ [74/139] Built N43Run.c2_36 (900s)
+info: N43Run/c2_36.lean:6:0: 'SqPack.T2.Opus.N43.Run.c2_36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c2_36._native.native_decide.ax_1_1]
+ℹ [77/139] Built N43Run.c15_22 (921s)
+info: N43Run/c15_22.lean:6:0: 'SqPack.T2.Opus.N43.Run.c15_22' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c15_22._native.native_decide.ax_1_1]
+ℹ [80/139] Built N43Run.c2_33 (928s)
+info: N43Run/c2_33.lean:6:0: 'SqPack.T2.Opus.N43.Run.c2_33' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c2_33._native.native_decide.ax_1_1]
+ℹ [83/139] Built N43Run.c15_19 (954s)
+info: N43Run/c15_19.lean:6:0: 'SqPack.T2.Opus.N43.Run.c15_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c15_19._native.native_decide.ax_1_1]
+ℹ [86/139] Built N43Run.c7_19 (974s)
+info: N43Run/c7_19.lean:6:0: 'SqPack.T2.Opus.N43.Run.c7_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c7_19._native.native_decide.ax_1_1]
+ℹ [89/139] Built N43Run.c0_36 (1040s)
+info: N43Run/c0_36.lean:6:0: 'SqPack.T2.Opus.N43.Run.c0_36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c0_36._native.native_decide.ax_1_1]
+ℹ [92/139] Built N43Run.c6_19 (1047s)
+info: N43Run/c6_19.lean:6:0: 'SqPack.T2.Opus.N43.Run.c6_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c6_19._native.native_decide.ax_1_1]
+ℹ [95/139] Built N43Run.c0_37 (1080s)
+info: N43Run/c0_37.lean:6:0: 'SqPack.T2.Opus.N43.Run.c0_37' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c0_37._native.native_decide.ax_1_1]
+ℹ [98/139] Built N43Run.c2_13 (1085s)
+info: N43Run/c2_13.lean:6:0: 'SqPack.T2.Opus.N43.Run.c2_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c2_13._native.native_decide.ax_1_1]
+ℹ [101/139] Built N43Run.c14_30 (1086s)
+info: N43Run/c14_30.lean:6:0: 'SqPack.T2.Opus.N43.Run.c14_30' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c14_30._native.native_decide.ax_1_1]
+ℹ [104/139] Built N43Run.c13_22 (1088s)
+info: N43Run/c13_22.lean:6:0: 'SqPack.T2.Opus.N43.Run.c13_22' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c13_22._native.native_decide.ax_1_1]
+ℹ [107/139] Built N43Run.c2_42 (1092s)
+info: N43Run/c2_42.lean:6:0: 'SqPack.T2.Opus.N43.Run.c2_42' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c2_42._native.native_decide.ax_1_1]
+ℹ [110/139] Built N43Run.c0_9 (1110s)
+info: N43Run/c0_9.lean:6:0: 'SqPack.T2.Opus.N43.Run.c0_9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c0_9._native.native_decide.ax_1_1]
+ℹ [113/139] Built N43Run.c2_25 (1129s)
+info: N43Run/c2_25.lean:6:0: 'SqPack.T2.Opus.N43.Run.c2_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c2_25._native.native_decide.ax_1_1]
+ℹ [116/139] Built N43Run.c13_30 (1135s)
+info: N43Run/c13_30.lean:6:0: 'SqPack.T2.Opus.N43.Run.c13_30' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c13_30._native.native_decide.ax_1_1]
+ℹ [119/139] Built N43Run.c7_30 (1137s)
+info: N43Run/c7_30.lean:6:0: 'SqPack.T2.Opus.N43.Run.c7_30' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c7_30._native.native_decide.ax_1_1]
+ℹ [122/139] Built N43Run.c2_38 (1150s)
+info: N43Run/c2_38.lean:6:0: 'SqPack.T2.Opus.N43.Run.c2_38' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c2_38._native.native_decide.ax_1_1]
+ℹ [125/139] Built N43Run.c1_41 (1151s)
+info: N43Run/c1_41.lean:6:0: 'SqPack.T2.Opus.N43.Run.c1_41' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c1_41._native.native_decide.ax_1_1]
+ℹ [128/139] Built N43Run.c19_25 (1169s)
+info: N43Run/c19_25.lean:6:0: 'SqPack.T2.Opus.N43.Run.c19_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c19_25._native.native_decide.ax_1_1]
+ℹ [131/139] Built N43Run.c6_24 (1199s)
+info: N43Run/c6_24.lean:6:0: 'SqPack.T2.Opus.N43.Run.c6_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c6_24._native.native_decide.ax_1_1]
+ℹ [134/139] Built N43Run.c1_19 (1205s)
+info: N43Run/c1_19.lean:6:0: 'SqPack.T2.Opus.N43.Run.c1_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c1_19._native.native_decide.ax_1_1]
+ℹ [137/139] Built N43Run.c6_20 (1222s)
+info: N43Run/c6_20.lean:6:0: 'SqPack.T2.Opus.N43.Run.c6_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SqPack.T2.Opus.N43.Run.c6_20._native.native_decide.ax_1_1]
+Build completed successfully (139 jobs).
+BUILD B rc=0

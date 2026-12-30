@@ -6,6 +6,7 @@ one per test below; each script loads the probe files it tests.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pytest
@@ -22,6 +23,10 @@ from devtools.check_math_loading import (
 )
 
 NODE = Path(__file__).resolve().parent / "node" / "math_loading"
+KPRESS_MATH_RUNTIME = (
+    Path(__file__).resolve().parents[2]
+    / "vendor/kpress/src/kpress/format/static/katex/katex-math-runtime.js"
+)
 
 
 def run_node(script: str) -> None:
@@ -148,6 +153,73 @@ def test_a_vacuous_or_incomplete_probe_cannot_pass() -> None:
 
 def test_font_hold_intercepts_both_apis_without_a_fontfaceset_global() -> None:
     run_node("font-hold.mjs")
+
+
+def test_the_font_hold_ends_before_the_page_recovers_on_its_own() -> None:
+    """Past the runtime's own wait, native MathML is the intended result and not a fault."""
+    runtime = KPRESS_MATH_RUNTIME.read_text(encoding="utf-8")
+    wait = re.search(r"\bFACE_WAIT_MS = (\d+);", runtime)
+    assert wait is not None
+    assert int(wait[1]) == check_math_loading.RUNTIME_WAIT_MS
+    assert check_math_loading.RUNTIME_WAIT_MS >= check_math_loading.HOLD_LIMIT_MS + 250
+
+
+def test_early_input_after_the_hold_is_reported_and_not_passed() -> None:
+    report = clean_report()
+    report["timing"] = {"earlyEventsCompleted": 2300.0, "released": 2400.0}
+    assert loading_findings(report) == []
+    report["timing"] = {"earlyEventsCompleted": 2500.0, "released": 2400.0}
+    assert loading_findings(report) == [
+        "the font hold ended before the early input was complete"
+    ]
+    report["timing"] = {
+        "earlyEventsCompleted": 2300.0,
+        "resizeObserved": 2500.0,
+        "released": 2400.0,
+    }
+    assert loading_findings(report) == [
+        "the font hold ended before the early resize was complete"
+    ]
+    report["timing"] = {"firstFontCall": 1000.0, "released": 4000.0}
+    assert loading_findings(report) == ["the font hold outlasted the runtime's own wait"]
+
+
+@pytest.mark.parametrize(
+    ("early_releases", "attempts", "findings"),
+    [
+        (0, 1, []),
+        (2, 3, []),
+        (3, 3, ["the font hold ended before the early resize was complete"]),
+    ],
+)
+def test_only_a_run_whose_hold_proves_nothing_is_repeated(
+    monkeypatch: pytest.MonkeyPatch, early_releases: int, attempts: int, findings: list[str]
+) -> None:
+    runs: list[LoadingReport] = []
+
+    def load_once(*_args: object, **_options: object) -> LoadingReport:
+        report = clean_report()
+        resized = 2500.0 if len(runs) < early_releases else 2300.0
+        report["timing"] = {"resizeObserved": resized, "released": 2400.0}
+        report["findings"] = loading_findings(report)
+        runs.append(report)
+        return report
+
+    monkeypatch.setattr(check_math_loading, "_load_once", load_once)
+    report = check_math_loading.check_loading()
+    assert (report.get("attempts"), len(runs)) == (attempts, attempts)
+    assert report["findings"] == findings
+
+
+def test_a_fault_seen_under_a_sound_hold_is_not_retried(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    faulty = clean_report()
+    faulty["timing"] = {"resizeObserved": 2300.0, "released": 2400.0}
+    faulty["findings"] = ["native MathML was visible before enhancement: y = 2"]
+    runs = iter([faulty, clean_report()])
+    monkeypatch.setattr(check_math_loading, "_load_once", lambda *_a, **_k: next(runs))
+    assert check_math_loading.check_loading()["findings"] == faulty["findings"]
 
 
 def test_required_fonts_split_families_and_include_hidden_staging() -> None:

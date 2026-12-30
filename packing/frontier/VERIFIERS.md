@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **447** programs: **96** external and **351** first-party; **319** decide claims and **128** check premises.
-- **976** of **1321** evidence entries name the programs that verified them: 499 independently re-implemented, 378 reproduced with the producer’s code, 68 re-implemented, sharing the producer’s components, 31 no relation: a proof, a derivation or a report.
+- **464** programs: **102** external and **362** first-party; **334** decide claims and **130** check premises.
+- **1023** of **1478** evidence entries name the programs that verified them: 531 independently re-implemented, 388 reproduced with the producer’s code, 70 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -65,16 +65,16 @@ second implementation agrees.
 | [`V-guzhou-n40-finite-py`](#v-guzhou-n40-finite-py) | verifier/run.py | Guzhou0806 | external | decides | 1 | 1 |
 | [`V-guzhou-n40-continuous-pose`](#v-guzhou-n40-continuous-pose) | verifier/continuous_pose.cpp | Guzhou0806 | external | decides | 4 | 2 |
 | [`V-guzhou-n40-axis-integer-grid`](#v-guzhou-n40-axis-integer-grid) | verifier/axis_integer_grid.cpp | Guzhou0806 | external | decides | 5 | 2 |
-| [`V-burns-n17-verify-py`](#v-burns-n17-verify-py) | verify-n17-lower-bound-4_4811.py | Burns | external | decides | 1 | 0 |
+| [`V-burns-n17-verify-py`](#v-burns-n17-verify-py) | verify-n17-lower-bound-4_4811.py | Burns | external | decides | 1 | 1 |
 | [`V-massaccesi-n17-verify-py`](#v-massaccesi-n17-verify-py) | verify-n17-lower-bound-4_5058.py | Massaccesi | external | decides | 1 | 2 |
-| [`V-mira-17squares-point-checker`](#v-mira-17squares-point-checker) | verify_certificate.py | Mira | external | decides | 1 | 0 |
+| [`V-mira-17squares-point-checker`](#v-mira-17squares-point-checker) | verify_certificate.py | Mira | external | decides | 1 | 1 |
 | [`V-stanislavfort-17squares-point-checker`](#v-stanislavfort-17squares-point-checker) | verify_certificate.py | Stanislav Fort | external | decides | 1 | 0 |
 | [`V-queuingtheory-n11-verify`](#v-queuingtheory-n11-verify) | VERIFY.py | Ahmed | external | decides | 1 | 1 |
 | [`V-queuingtheory-n11-lean`](#v-queuingtheory-n11-lean) | The 11SquaresFormalized Lean 4 development (ElevenSquare and Sqpack) | Ahmed, Hosono, Guzhou0806, Benjamin Gurevitch, Julian-JJ, EvolvingPrograms and ctjlewis | external | decides | 2 | 1 |
 | [`V-wand125-tools`](#v-wand125-tools) | Hiroaki Hosono's square-packing-tools repository's transfer/l_cap.py and general_pose_tree | Hosono | external | decides | 3 | 2 |
 | [`V-squarepacker-indep-check-cpp`](#v-squarepacker-indep-check-cpp) | indep_check.cpp | squarepacker | external | decides | 4 | 2 |
 | [`V-squarepacker-indep-scan-cpp`](#v-squarepacker-indep-scan-cpp) | indep_scan.cpp | squarepacker | external | decides | 2 | 1 |
-| [`V-schadt-n29-check-py`](#v-schadt-n29-check-py) | check.py | Schadt | external | decides | 1 | 0 |
+| [`V-schadt-n29-check-py`](#v-schadt-n29-check-py) | check.py | Schadt | external | decides | 1 | 1 |
 | [`V-anabologyco-n17-checker`](#v-anabologyco-n17-checker) | scripts/check_certificate.py and its event pipeline | anabologyco-maker | external | decides | 1 | 0 |
 | [`V-overbeck-n17-check-py`](#v-overbeck-n17-check-py) | check.py | Overbeck | external | decides | 2 | 1 |
 | [`V-overbeck-n17-capture-checkers`](#v-overbeck-n17-capture-checkers) | recompute_slice.py | Overbeck | external | decides | 2 | 1 |
@@ -90,10 +90,10 @@ second implementation agrees.
 | [`V-ozden-910-review-bnb`](#v-ozden-910-review-bnb) | bnb.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-ozden-910-review-exact`](#v-ozden-910-review-exact) | bnb_exact.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
-| [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 22 |
+| [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 28 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 178 | 207 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 167 | 197 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 212 | 242 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 171 | 202 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -111,7 +111,7 @@ second implementation agrees.
 | [`V-trump11-isolation-radius`](#v-trump11-isolation-radius) | cases.trump11.isolation_radius | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-trump11-fixed-angle-tree-check`](#v-trump11-fixed-angle-tree-check) | cases.trump11.fixed_angle_tree_check | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-review-trump-local-theorem`](#v-review-trump-local-theorem) | devtools.review_trump_local_theorem | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-fractional-exact`](#v-sqpack-fractional-exact) | sqpack.fractional.certificate | Squares Project (Levy) | first-party | decides | 20 | 15 |
+| [`V-sqpack-fractional-exact`](#v-sqpack-fractional-exact) | sqpack.fractional.certificate | Squares Project (Levy) | first-party | decides | 20 | 16 |
 | [`V-sqpack-fractional-interval`](#v-sqpack-fractional-interval) | sqpack.fractional.interval | Squares Project (Levy) | first-party | decides | 5 | 14 |
 | [`V-sqpack-threshold-exact`](#v-sqpack-threshold-exact) | sqpack.fractional.threshold | Squares Project (Levy) | first-party | decides | 4 | 3 |
 | [`V-sqpack-threshold-interval`](#v-sqpack-threshold-interval) | sqpack.fractional.threshold_interval | Squares Project (Levy) | first-party | decides | 3 | 3 |
@@ -200,10 +200,10 @@ second implementation agrees.
 | [`V-squish-upper-bound-packets`](#v-squish-upper-bound-packets) | devtools.squish_upper_bound_packets | Squares Project (Levy) | first-party | premises | 2 | 2 |
 | [`V-squish-followup-packets`](#v-squish-followup-packets) | devtools.squish_followup_packets | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-squish-second-update-confirmation`](#v-squish-second-update-confirmation) | devtools.squish_second_update_confirmation | Squares Project (Levy) | first-party | premises | 1 | 1 |
-| [`V-evand-arrangement-receipts`](#v-evand-arrangement-receipts) | devtools.evand_arrangement_reports | Squares Project (Levy) | first-party | premises | 127 | 144 |
+| [`V-evand-arrangement-receipts`](#v-evand-arrangement-receipts) | devtools.evand_arrangement_reports | Squares Project (Levy) | first-party | premises | 129 | 146 |
 | [`V-algebraic-witness-reports`](#v-algebraic-witness-reports) | devtools.algebraic_witness_reports | Squares Project (Levy) | first-party | premises | 4 | 4 |
 | [`V-build-field-configuration`](#v-build-field-configuration) | devtools.build_field_configuration | Squares Project (Levy) | first-party | premises | 0 | 0 |
-| [`V-upper-bound-reports`](#v-upper-bound-reports) | devtools.upper_bound_reports | Squares Project (Levy) | first-party | premises | 122 | 139 |
+| [`V-upper-bound-reports`](#v-upper-bound-reports) | devtools.upper_bound_reports | Squares Project (Levy) | first-party | premises | 124 | 141 |
 | [`V-rehwaldt-n68-verify`](#v-rehwaldt-n68-verify) | verify.py | Seth Rehwaldt | external | decides | 1 | 1 |
 | [`V-rehwaldt-n68-independent-support-check`](#v-rehwaldt-n68-independent-support-check) | independent_support_check.py | Seth Rehwaldt | external | decides | 1 | 1 |
 | [`V-refinement-custody`](#v-refinement-custody) | devtools.refinement_custody | Squares Project (Levy) | first-party | premises | 2 | 2 |
@@ -479,6 +479,23 @@ second implementation agrees.
 | [`V-de-winter-1385-source-exact`](#v-de-winter-1385-source-exact) | check.py and second_check.py | Joost de Winter | external | decides | 1 | 1 |
 | [`V-de-winter-1385-review-independent`](#v-de-winter-1385-review-independent) | Stage 4 independent exact-interval Krawczyk and local-minimality verifier | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-de-winter-1368-source-solver`](#v-de-winter-1368-source-solver) | run.py | Joost de Winter | external | decides | 2 | 1 |
+| [`V-squares-project-n72-review-exact`](#v-squares-project-n72-review-exact) | s4n72_verify.py (with s4n72_geom.py) | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-squares-project-n72-review-margin`](#v-squares-project-n72-review-margin) | s4n72_margin.py (with s4n72_geom.py) | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-squares-project-n72-review-novelty`](#v-squares-project-n72-review-novelty) | s4n72_novelty.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-ffmeat-1357-lean-replay`](#v-ffmeat-1357-lean-replay) | Lean 4.36.0 kernel and native_decide replay of FFMeat/packing-28-unit-squares | FFMeat | external | decides | 1 | 1 |
+| [`V-de-winter-1454-line-checkers`](#v-de-winter-1454-line-checkers) | verify.py | Joost de Winter | external | decides | 1 | 1 |
+| [`V-de-winter-1453-cover-replay`](#v-de-winter-1453-cover-replay) | verifier/verify.py | Joost de Winter | external | decides | 1 | 1 |
+| [`V-wave6-lean-4-36-kernel`](#v-wave6-lean-4-36-kernel) | Lean 4.36.0 kernel (lake build) and leanchecker | Lean FRO | external | decides | 3 | 3 |
+| [`V-karimi-1440-proof-audit`](#v-karimi-1440-proof-audit) | Stage 4 line-by-line analytic proof audit of jlevy/squares#1440 | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-asa-1399-lean-replay`](#v-asa-1399-lean-replay) | Lean 4.37.1 kernel + native_decide replay and nanoda check of asa20261224/squares-k2-minus-8 | asa.jp | external | decides | 1 | 1 |
+| [`V-asa-verify-exact-c-replay`](#v-asa-verify-exact-c-replay) | asa.jp exact/verify_exact.c (replayed on #1416 s(476) and #1405 s(521)) | asa.jp | external | decides | 2 | 2 |
+| [`V-de-winter-1421-strip-audit`](#v-de-winter-1421-strip-audit) | Stage 4 clean-room strip-contraction audit (r1421_check.py, r1421_slabs.py, r1421_tiles.py) | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-tessera-1402-contraction-audit`](#v-tessera-1402-contraction-audit) | Stage 4 audit and local replay of Tessera_Contraction_Proofs.zip exact Python scripts | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-r1318-exact-cleanroom`](#v-r1318-exact-cleanroom) | Clean-room exact-rational packing verifier r1318_exact.py | Squares Project (Levy) | first-party | decides | 21 | 21 |
+| [`V-check-algebraic-witness-independent`](#v-check-algebraic-witness-independent) | Independent exact algebraic witness verifier check_algebraic_witness_independent.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-r1269-1270-exact-cleanroom`](#v-r1269-1270-exact-cleanroom) | Clean-room exact-rational packing verifier r1269_1270_exact.py | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-r1271-exact-cleanroom`](#v-r1271-exact-cleanroom) | Clean-room exact-rational packing verifier verify_cleanroom_1271.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-r1278-exact-cleanroom`](#v-r1278-exact-cleanroom) | Clean-room exact-rational packing verifier r1278_exact.py | Squares Project (Levy) | first-party | decides | 2 | 2 |
 
 ## By Program
 
@@ -1269,7 +1286,7 @@ Burns's exact-rational verifier of his 268-atom n = 17 certificate at 181 direct
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n017-burns-source-replay` | replayed here | reproduced with the producer’s code | not recorded | - |
+| `E-n017-burns-source-replay` | replayed here | reproduced with the producer’s code | not recorded | T-488 |
 
 ### `V-massaccesi-n17-verify-py`
 
@@ -1295,7 +1312,7 @@ Mira's pure-Python integer checker of a point-and-triangle pose-space subdivisio
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n017-mira-point-certificate-replay` | replayed here | reproduced with the producer’s code | not recorded | - |
+| `E-n017-mira-point-certificate-replay` | replayed here | reproduced with the producer’s code | not recorded | T-490 |
 
 ### `V-stanislavfort-17squares-point-checker`
 
@@ -1395,7 +1412,7 @@ The source's checker of its n = 29 packing, which accepts an epsilon overlap and
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n029-schadt-report` | the source’s own run | reproduced with the producer’s code | not recorded | - |
+| `E-n029-schadt-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-523 |
 
 ### `V-anabologyco-n17-checker`
 
@@ -1630,7 +1647,7 @@ Derives and checks the elementary bounds exactly: the grid upper bound, the area
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-basic-grid-upper` | replayed here | independently re-implemented | not recorded | T-008, T-051, T-052, T-053, T-054, T-055, T-062, T-063, T-064, T-066, T-067, T-081, T-084, T-086, T-184, T-191, T-237, T-252, T-298, T-427, T-469, T-471 |
+| `E-basic-grid-upper` | replayed here | independently re-implemented | not recorded | T-008, T-051, T-052, T-053, T-054, T-055, T-062, T-063, T-064, T-066, T-067, T-081, T-084, T-086, T-184, T-191, T-237, T-252, T-298, T-427, T-469, T-471, T-477, T-478, T-481, T-482, T-484, T-486 |
 | `E-basic-area-lower` | replayed here | independently re-implemented | not recorded | T-237 |
 | `E-n012-monotonicity-lower` | replayed here | independently re-implemented | not recorded | - |
 
@@ -1660,7 +1677,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n005-gobel-upper` | replayed here | independently re-implemented | not recorded | T-237 |
-| `E-n010-gobel-upper` | replayed here | independently re-implemented | not recorded | T-470 |
+| `E-n010-gobel-upper` | replayed here | independently re-implemented | not recorded | T-470, T-479 |
 | `E-n040-gobel-upper` | replayed here | independently re-implemented | not recorded | T-472 |
 | `E-gobel-family-upper` | replayed here | independently re-implemented | not recorded | T-472, T-475 |
 | `E-gobel-strip-upper` | replayed here | independently re-implemented | not recorded | T-367, T-472, T-475 |
@@ -1837,6 +1854,40 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1277-after-daniel-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both certificates at 306 and 308, every square, wall, and pair on both maintained routes. | T-433, T-434 |
 | `E-de-winter-1326-n211-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 211 certificate, every square, wall, and all 22,155 unordered pairs on both maintained routes plus the Stage 4 clean-room GMP separating-axis route. | T-435 |
 | `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
+| `E-n026-stromquist-memo3-exact-upper` | replayed here | independently re-implemented, clean-room | full: all 325 square pairs and 104 wall inequalities for n = 26 | T-505 |
+| `E-bailey-1467-n72-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | T-532 |
+| `E-squares-project-regularized-n72-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-533 |
+| `E-de-winter-1318-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-556 |
+| `E-de-winter-1359-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-557 |
+| `E-de-winter-1365-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-558 |
+| `E-de-winter-1366-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-559 |
+| `E-de-winter-1367-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-560 |
+| `E-prvsiyan-1369-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 15 of 15: All 15/15 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-561 |
+| `E-de-winter-1370-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-562 |
+| `E-de-winter-1371-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-563 |
+| `E-prvsiyan-1390-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 5 of 5: All 5/5 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-564 |
+| `E-de-winter-1395-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 14 of 14: All 14/14 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-565 |
+| `E-de-winter-1418-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 17 of 17: All 17/17 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-566 |
+| `E-dewever-1443-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-567 |
+| `E-de-winter-1448-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-568 |
+| `E-de-winter-1455-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-569 |
+| `E-de-winter-1458-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-570 |
+| `E-de-winter-1459-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-571 |
+| `E-de-winter-1472-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-572 |
+| `E-de-winter-1474-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-573 |
+| `E-de-winter-1449-n295-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 295 squares and 43,365 unordered pairs decided exactly over Q(sqrt(2)) on two independent routes with negative controls. | T-574 |
+| `E-nevska-1443-n304-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | T-575 |
+| `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | T-581 |
+| `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
+| `E-de-winter-1269-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-593 |
+| `E-de-winter-1270-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-594 |
+| `E-kaggle-1271-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room verify_cleanroom_1271.py), with negative controls at four representative counts (328, 374, 737 and 971). | T-595 |
+| `E-de-winter-1278-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-596 |
+| `E-kaggle-1281-exact-feasibility` | replayed here | independently re-implemented | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis verifier), with negative controls run on the first archive's witnesses. | T-597 |
+| `E-de-winter-1302-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-598 |
+| `E-de-winter-1332-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis verifier), with negative controls. | T-599 |
+| `E-kaggle-1358-goodpjw2008-v234-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 934 (one of six representative counts across #1358 and #1362). | T-600 |
+| `E-kaggle-1362-goodpjw2008-v245-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 43 of 43: All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 327, 456, 605, 738 and 912 (five of six representative counts across #1358 and #1362). | T-601 |
 
 ### `V-check-rational-witness-independent`
 
@@ -1852,7 +1903,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n017-kleddamag-rational-upper` | replayed here | independently re-implemented | not recorded | T-065 |
-| `E-n029-schadt-rational-upper` | replayed here | independently re-implemented | not recorded | - |
+| `E-n029-schadt-rational-upper` | replayed here | independently re-implemented | not recorded | T-523 |
 | `E-franciscouzo-2026-09-27-exact-replay` | replayed here | independently re-implemented | not recorded | T-056 |
 | `E-franciscouzo-2026-10-03-exact-replay` | replayed here | independently re-implemented | not recorded | T-092 |
 | `E-n211-de-winter-exact-replay` | replayed here | independently re-implemented | not recorded | T-057 |
@@ -2018,6 +2069,10 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-de-winter-1277-after-daniel-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both certificates at 306 and 308, every square, wall, and pair on both maintained routes. | T-433, T-434 |
 | `E-de-winter-1326-n211-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 211 certificate, every square, wall, and all 22,155 unordered pairs on both maintained routes plus the Stage 4 clean-room GMP separating-axis route. | T-435 |
 | `E-de-winter-1372-n110-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 110 certificate, every square, wall, and all 5,995 unordered pairs on both maintained exact routes plus the Stage 4 clean-room verifier on both n110.yaml and n110.pin. | T-460 |
+| `E-bailey-1467-n72-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 72 certificate, every square, wall and all 2,556 unordered pairs on both maintained exact routes, and the clean-room verifier on its pin form. | T-532 |
+| `E-squares-project-regularized-n72-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-533 |
+| `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | T-581 |
+| `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -2280,7 +2335,7 @@ Decides a weighted point certificate's five conditions in exact rational arithme
 | `E-wand125-n052-derived-lower` | audited here | reproduced with the producer’s code | not recorded | T-044 |
 | `E-wand125-point-bounds-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-044 |
 | `E-wand125-point-monotone-report` | audited here | no code | not recorded | T-044 |
-| `E-n017-burns-control-decision` | replayed here | independently re-implemented | not recorded | - |
+| `E-n017-burns-control-decision` | replayed here | independently re-implemented | not recorded | T-488 |
 | `E-n017-mira-4613-exact-replay` | replayed here | independently re-implemented | not recorded | T-032 |
 | `E-n012-fractional-certificate` | audited here | reproduced with the producer’s code | not recorded | T-017 |
 | `E-n011-fractional-certificate` | audited here | reproduced with the producer’s code | not recorded | T-018, T-022 |
@@ -4082,6 +4137,8 @@ Binds all three complete source certificates and all nine full deciding inputs/n
 | `E-ozden-1038-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: the witness at n = 228 that T-334 cites, every wall and every pair decided by both maintained routes; the kernel's controls are retained in the packet's receipt | T-334 |
 | `E-de-winter-1012-n109-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: de Winter’s restatement certificate at 109, every wall and every pair decided by both maintained routes; the kernel's controls are retained in the packet's receipt | - |
 | `E-samanyu-n109-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 1 of 1: The one canonical n109 fact: 109 squares, every wall and all 5,886 pairs, on both maintained routes. | T-335 |
+| `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | T-581 |
+| `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
 
 ### `V-algebraic-witness-reports`
 
@@ -4246,6 +4303,8 @@ Imports a report of rational upper-bound certificates by another author from its
 | `E-ozden-1038-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: the witness at n = 228 that T-334 cites, every wall and every pair decided by both maintained routes; the kernel's controls are retained in the packet's receipt | T-334 |
 | `E-de-winter-1012-n109-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: de Winter’s restatement certificate at 109, every wall and every pair decided by both maintained routes; the kernel's controls are retained in the packet's receipt | - |
 | `E-samanyu-n109-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 1 of 1: The one canonical n109 fact: 109 squares, every wall and all 5,886 pairs, on both maintained routes. | T-335 |
+| `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | T-581 |
+| `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
 
 ### `V-rehwaldt-n68-verify`
 
@@ -8598,6 +8657,277 @@ External exact integer branching solvers (plus.cc, direct.cc, sight.cc, 8 header
 | --- | --- | --- | --- | --- |
 | `E-n030-de-winter-1368-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-464 |
 | `E-n030-de-winter-1368-pass2-proof-audit` | audited here | not applicable | full, 2,751 of 2,751: Full 2,751/2,751-class local replay with bit-identical canonical SHA-256 parity, strict fatal UBSan across moving.cpp (1,666/1,666) and all 11 active solver modes, 8/8 negative mutant controls, and distinct-family Gemini line-by-line audit of the Group-Width Lemma (Rays.md, SharpRays.md s1, Moving.md, ProofNinth.md, RankSpan.md) and all 13 C++ search rules. | T-464 |
+
+### `V-squares-project-n72-review-exact`
+
+**s4n72_verify.py (with s4n72_geom.py)** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+The stage 4 review's clean-room standard-library exact checker of T-533's regularized certificate at 72 (think-vaoh), in int and fractions.Fraction: it reads Evan Daniel's n S / x y t format, the square-packing-certificate/1 JSON and the center-basis Witness/v2 YAML with parsers of its own, takes each square's edge direction exactly from its half-angle tangent, tests the four corners against the walls and every unordered pair by Method A (separating axes on the four edge normals) and Method B (exact Sutherland-Hodgman clipping and the shoelace area), with a disc filter checked against both. Its selftest decides 13 constructed cases and holds the two methods to agree on 12,000 random pairs at, past and clear of contact; its controls decide eight mutants of the certificate at exact contact and 1e-60 past it.
+
+- Source: [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_verify.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_verify.py), [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md`](../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
+- Independence: its authors read mathematics, certificate-format, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (the separately prompted, source-only stage 4 review lane of think-vaoh, a tbd-strong-max sub-agent at maximum reasoning, not the import lane), with its own prompt and code; authorship in common with the producer’s: system-family, The producing adoption run (think-307l) and the import lane (lane-ac-1227) were Claude agents, and Bailey's issue says Claude did T-532's search; the prompt and the files are the review lane's own. Its authors read the certificate formats in the files themselves and the run's receipt, report, view and KKT point as data, and opened none of sqpack.verify, sqpack.witness, devtools.check_half_angle_area, Evan Daniel's verify_cert.py, solver or regularizer; a traceback printed four lines of devtools.check_rational_witness_independent's refusal of a center-basis input after this checker had written its receipts.
+- Note: Written and run on 27 December 2026 for docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md, and kept, with everything it printed, in the think-vaoh-2026-12-27 batch packet's stage4-review/, whose programs/README.md gives the SHA-256 of each program as it ran. s4n72_margin.py and s4n72_novelty.py, kept beside it, check premises of the result's novelty and decide nothing about the bound; each is registered, as V-squares-project-n72-review-margin and V-squares-project-n72-review-novelty. s4n72_identity.py and s4n72_kkt.py measure and decide nothing; s4n72_corners.py, s4n72_runmod.py, s4n72_project.py, s4n72_receipts.py and s4n72_run_all.py convert, run the project's checkers, compare receipts and drive the run, the two runners being Python ports, made after the review, of the shell runners it ran, whose text is kept as stage4-review/frozen/s4n72_project.sh.txt and stage4-review/frozen/s4n72_run_all.sh.txt. None of those is registered.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-squares-project-regularized-n72-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate. | T-533 |
+
+### `V-squares-project-n72-review-margin`
+
+**s4n72_margin.py (with s4n72_geom.py)** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+The stage 4 review's clean-room exact computation of option D's comparison for T-533 (think-b0w5): T-532's uniform-contraction margin as devtools.contraction_margin's docstring specifies it, with centres scaled about the origin and rotations fixed, the first-contact factor the largest ratio of half-width sum to projection over every pair, the contracted packing decided at its box and refused 1e-60 past first contact, and the new side compared with the contracted one exactly. It decides a premise of the result's novelty and nothing about the bound, which s4n72_verify.py decides.
+
+- Source: [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_margin.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_margin.py), [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_geom.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md`](../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
+- Independence: its authors read mathematics, specification, certificate-format, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (the separately prompted, source-only stage 4 review lane of think-vaoh, a tbd-strong-max sub-agent at maximum reasoning, not the import lane), with its own prompt and code; authorship in common with the producer’s: system-family, As V-squares-project-n72-review-exact's. The specification is the module docstring of devtools.contraction_margin, read with its import lines and not its implementation.
+- Note: Written and run on 27 December 2026 for the same review and kept beside s4n72_verify.py in the batch packet's stage4-review/; its receipt is out/margin.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-squares-project-regularized-n72-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate. | T-533 |
+
+### `V-squares-project-n72-review-novelty`
+
+**s4n72_novelty.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic, numerical-multiprecision
+
+The stage 4 review's clean-room scan of the record for T-533's novelty at 72 (think-vaoh), on main at 0405d388ba and the head at 0393a10929, read as data: every blob of both trees streamed through git cat-file --batch, .gz and .xz decompressed, and searched for the side's numerator, its decimal to 21 places and its 16- and 14-place ceilings; every case record's front matter read with PyYAML's safe loader and each verified and reported upper bound compared with the side, exactly for integers, fractions and decimals, by its stated isolating interval for a root form and at 60 digits for a closed form in square roots; and the register entries at 72 and the upper-bound, optimality and exact-side entries at 73 to 81 listed. It checks the premises that no earlier certificate states the side, that no larger count's verified upper bound lies at or below it and that no smaller count's lies above it, and decides nothing about the bound, which s4n72_verify.py decides.
+
+- Source: [`packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_novelty.py`](../../packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/s4n72_novelty.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md`](../../docs/project/reviews/review-2026-12-27-squares-project-regularized-n72-stage4.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (the separately prompted, source-only stage 4 review lane of think-vaoh, a tbd-strong-max sub-agent at maximum reasoning, not the import lane), with its own prompt and code; authorship in common with the producer’s: system-family, As V-squares-project-n72-review-exact's. It reads the repository's records at both revisions as data, through git, and imports none of the project's code.
+- Note: Written and run on 27 December 2026 for the same review and kept beside s4n72_verify.py in the batch packet's stage4-review/; its receipt is out/novelty.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-squares-project-regularized-n72-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The n = 72 certificate, every square's corners against the walls and all 2,556 unordered pairs on both of the review's methods, with eight controls; for option D, all 2,556 pairs of T-532's certificate. | T-533 |
+
+### `V-ffmeat-1357-lean-replay`
+
+**Lean 4.36.0 kernel and native_decide replay of FFMeat/packing-28-unit-squares** · FFMeat · external · decides · Lean 4 · proof-assistant-checked
+
+Lean 4.36.0 build of FFMeat/packing-28-unit-squares (jlevy/squares#1357, MIT licence) replayed here in PR #1409 (18.28 CPU-h total): all 86/86 proof modules checked in Lean's kernel on standard axioms only, plus all 27/27 decide +native evaluations replayed to true with byte-identical module hashes and matching 30-name axiom list.
+
+- Source: [`docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md`](../../docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md), [`packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/out/summary.json`](../../packing/resources/web/ffmeat-1357-review-2026-12-23/replay-remaining-2026-12-23/out/summary.json)
+- Versions run: SHA-256 `95b6d959a67a…`, revision `d0f86062` (Retained summary.json receipt for the full PR)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n028-ffmeat-1357-lean-full-replay` | replayed here | reproduced with the producer’s code | full, 27 of 27: All 86/86 kernel-checked Lean proof modules and all 27/27 decide +native evaluations in FFMeat/packing-28-unit-squares (PR | T-465 |
+
+### `V-de-winter-1454-line-checkers`
+
+**verify.py, src/check.cpp, and src/cross.cpp** · Joost de Winter · external · decides · C++, Python · interval-certified
+
+External exact-integer 1D line-segment lower-bound verifiers in JoostdeWinter/square-packing@5ccd72bb7602 (lower_bounds_dec22_lines/, MIT, jlevy/squares#1454): 64-bit SIMD check.cpp (299 lines) and __int128 scalar cross.cpp (122 lines), audited line by line and replayed locally across all 8 counts (n = 52..90) under Apple Clang including -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error with all damage controls refused on both binaries.
+
+- Source: [`packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp`](../../packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp), [`packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/cross.cpp`](../../packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/cross.cpp), [`packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/review-2026-12-27/verify-cross.log`](../../packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/review-2026-12-27/verify-cross.log)
+- Versions run: SHA-256 `f9c5616eae49…`, revision `5ccd72bb7602` (Retained src/check.cpp from JoostdeWinter/square-packing lower_bounds_dec22_lines/ (MIT) replayed alongside cross.cpp under Apple Clang UBSan.)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1454-lower-replay` | replayed here | reproduced with the producer’s code | full, 8 of 8: All 8 line-segment lower-bound witnesses (n = 52, 53, 54, 56, 73, 88, 89, 90) replayed on both check.cpp and cross.cpp under Apple Clang including UBSan and damaged controls. | T-534 |
+
+### `V-de-winter-1453-cover-replay`
+
+**verifier/verify.py, verifier/src/replay.c, and n316/verify.py** · Joost de Winter · external · decides · C, Python · interval-certified
+
+External exact-integer area-and-line cover verifier in JoostdeWinter/square-packing@4d6eee8452be (three_lower_bounds_dec25/, MIT, jlevy/squares#1453), audited line by line across cover.h, replay.c, and audit.py and replayed locally with Apple Clang --strict (-fsanitize=undefined,bounds -fsanitize-undefined-trap-on-error) across s(281), s(315), and s(316) with 0 open boxes, clean-room exact mass and upright verification, and 3/3 direct C negative controls refused.
+
+- Source: [`packing/resources/web/de-winter-three-lower-bounds-2026-12-25/source/three_lower_bounds_dec25/verifier/src/cover.h`](../../packing/resources/web/de-winter-three-lower-bounds-2026-12-25/source/three_lower_bounds_dec25/verifier/src/cover.h), [`packing/resources/web/de-winter-three-lower-bounds-2026-12-25/review-2026-12-27/s315-guided-audit-second-check.log`](../../packing/resources/web/de-winter-three-lower-bounds-2026-12-25/review-2026-12-27/s315-guided-audit-second-check.log)
+- Versions run: SHA-256 `183a799b9b5c…`, revision `4d6eee8452be` (Retained verifier/src/cover.h from JoostdeWinter/square-packing three_lower_bounds_dec25/ (MIT); large guide.xz files pinned by SHA-256 outside Git under OR-18.)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1453-lower-replay` | replayed here | reproduced with the producer’s code | full, 3 of 3: All 3 strict lower-bound covers (n = 281, 315, 316) replayed under Apple Clang --strict with 0 open boxes, clean-room exact mass/upright checks, and 3/3 direct C negative controls. | T-535 |
+
+### `V-wave6-lean-4-36-kernel`
+
+**Lean 4.36.0 kernel (lake build) and leanchecker** · Lean FRO · external · decides · Lean 4 · proof-assistant-checked
+
+Lean 4.36.0 kernel typechecker and standalone leanchecker re-verifier executed locally on macOS arm64 against Mathlib fc4f59e577 for kernel-only formalizations with zero native_decide and standard axioms [propext, Classical.choice, Quot.sound] only: #1467 (Packings.N072.packs), #1464 (Seventeen.Main.goal and allBest), and #1465 (Nineteen.Main.goal and Own.goal_iff).
+
+- Source: [`docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md`](../../docs/project/reviews/review-2026-12-27-lean-formalizations-1464-1465-1467.md), [`packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log`](../../packing/resources/web/wave6-lean-formalizations-review-2026-12-27/lean-builds-summary.log)
+- Versions run: SHA-256 `7ff1241f17b9…`, revision `fc4f59e577` (Retained lean-builds-summary.log receipt for isolated Lean 4.36.0 lake build and standalone leanchecker runs on)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-bailey-1467-n72-lean-replay` | replayed here | reproduced with the producer’s code | full, 1 of 1: Complete Lean 4.36.0 lake build and standalone leanchecker re-verification of Packings.N072.packs on standard axioms only. | T-536 |
+| `E-kleddamag-1464-n17-lean-replay` | replayed here | reproduced with the producer’s code | full, 148 of 148: Complete Lean 4.36.0 lake build (6,526 jobs) and standalone leanchecker re-verification across all Seventeen/*.lean modules for goal and allBest on standard axioms only. | T-537 |
+| `E-kleddamag-1465-n19-lean-replay` | replayed here | reproduced with the producer’s code | full, 201 of 201: Complete Lean 4.36.0 lake build (6,676 jobs) and standalone leanchecker re-verification across all Nineteen/*.lean modules for goal and Own.goal_iff on standard axioms only. | T-538 |
+
+### `V-karimi-1440-proof-audit`
+
+**Stage 4 line-by-line analytic proof audit of jlevy/squares#1440** · Squares Project (Levy) · first-party · decides · prose · proof-audited
+
+Line-by-line mathematical audit of Mohsen Karimi's 12-page preprint (Theorem 2, Proposition 4, Lemmas 5-6, Theorem 7) and the 1-page elementary inscribed-square companion proof Squares-1440.2.pdf (Steps 01-03), establishing global uniqueness of Göbel's optimal five-square packing at s(5) = 2 + 1/sqrt(2) at V3/C2.
+
+- Source: [`docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md`](../../docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md`](../../docs/project/reviews/review-2026-12-27-karimi-1440-n5-uniqueness.md)
+- Independence: its authors read mathematics; it shares none of the producer’s code; written by Gemini (Google DeepMind) (Wave 6 Stage 4 line-by-line proof audit lane (think-752p)), with its own prompt and code; authorship in common with the producer’s: none, Producer used OpenAI ChatGPT; this Stage 4 audit was conducted independently on Gemini from the two attached PDFs.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karimi-1440-n5-proof-audit` | audited here | not applicable | full: Complete line-by-line audit of Karimi’s 12-page preprint (Theorem 2, Proposition 4, Lemmas 5-6, Theorem 7) and the 1-page elementary inscribed-square proof Squares-1440.2.pdf covering all radii r > 0. | T-539 |
+
+### `V-asa-1399-lean-replay`
+
+**Lean 4.37.1 kernel + native_decide replay and nanoda check of asa20261224/squares-k2-minus-8** · asa.jp · external · decides · Lean 4 · proof-assistant-checked
+
+Complete local Lean 4.37.1 replay (PR #1413) of asa20261224/squares-k2-minus-8@c3938276: kernel proof modules checked on standard axioms only and independently re-checked by nanoda (39,035 declarations), plus all 54/54 native_decide evaluations (14 tests + 40 searches, 19,817.1 CPU-s) returning true with all negative controls rejected.
+
+- Source: [`docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md`](../../docs/project/reviews/review-2026-12-23-asa-1399-k2-minus-8-exact-lean.md), [`packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/out/summary.json`](../../packing/resources/web/asa-1399-review-2026-12-23/replay-1399-2026-12-24/out/summary.json)
+- Versions run: SHA-256 `7edf8e0238be…`, revision `c393827610a7` (Retained summary.json receipt of the complete 54/54 native_decide replay in PR #1413 (upstream Lean files external under OR-18).)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-asa-1399-k2m8-lean-full-replay` | replayed here | reproduced with the producer’s code | full, 54 of 54: All 54/54 native_decide evaluations (14 tests + 40 searches across k=24, k=25, and k>=26 pattern) plus nanoda kernel re-check of 39,035 declarations and blind statement bridge. | T-540 |
+
+### `V-asa-verify-exact-c-replay`
+
+**asa.jp exact/verify_exact.c (replayed on #1416 s(476) and #1405 s(521))** · asa.jp · external · decides · C · interval-certified
+
+Unmodified exact-integer C covering checker verify_exact.c (SHA-256 b6b4fd2e...) from asa20261224/squares-k2-minus-8@c3938276, audited in review-2026-12-24-tessera-1405-s521-exact.md and replayed locally in full on #1416 s(476) = 22 (11 columns, 538,222,840 bounds, 0 open, PR #1419) and on #1405 s(521) = 23 (12 columns under Apple Clang UBSan, 457,914,638 bounds, 0 open, PR #1476).
+
+- Source: [`docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md`](../../docs/project/reviews/review-2026-12-24-de-winter-1416-s476-exact.md), [`packing/resources/web/de-winter-1416-review-2026-12-24/out/c/k22-complete.log`](../../packing/resources/web/de-winter-1416-review-2026-12-24/out/c/k22-complete.log), [`packing/resources/web/tessera-1405-review-2026-12-24/replay-2026-12-27/verify-exact-columns-0-11.log`](../../packing/resources/web/tessera-1405-review-2026-12-24/replay-2026-12-27/verify-exact-columns-0-11.log)
+- Versions run: SHA-256 `e35330f47885…`, revision `97b89e9a5198` (Retained k22-complete.log for #1416 single-process replay; verify_exact.c (b6b4fd2e...) external under OR-18.); SHA-256 `16065fc8e556…`, revision `c393827610a7` (Retained verify-exact-columns-0-11.log for #1405 12-column Apple Clang UBSan replay.)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1416-s476-replay` | replayed here | reproduced with the producer’s code | full, 11 of 11: Complete 11-column single-process replay of unmodified verify_exact.c (538,222,840 bounds, 0 open) plus clean-room exact mass, upright check, and 5/5 planted negative controls. | T-541 |
+| `E-tessera-1405-s521-replay` | replayed here | reproduced with the producer’s code | full, 12 of 12: Complete 12-column (0..11) Apple Clang UBSan replay of unmodified verify_exact.c on side23-cover.txt (457,914,638 bounds, 0 open) plus clean-room upright check and 6/6 negative controls. | T-542 |
+
+### `V-de-winter-1421-strip-audit`
+
+**Stage 4 clean-room strip-contraction audit (r1421_check.py, r1421_slabs.py, r1421_tiles.py)** · Squares Project (Levy) · first-party · decides · Python · proof-audited, exact-algebraic
+
+Blind Stage 4 review suite (PR #1431) independently re-deriving Strip-Contraction.pdf, recomputing all 7 finite margins and 26,294 general-bound pairs in exact rational arithmetic, running the producer's 196-entry turn-cost interval program, and sampling 992,947 poses with zero violations.
+
+- Source: [`packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_check.py`](../../packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_check.py), [`packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_slabs.py`](../../packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_slabs.py), [`packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_tiles.py`](../../packing/resources/web/de-winter-1421-review-2026-12-24/programs/r1421_tiles.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md`](../../docs/project/reviews/review-2026-12-24-de-winter-1421-lower-bounds-seven-counts.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Blind Stage 4 review lane lane-r1421 (think-djhy); frozen before inspecting source code.), with its own prompt and code; authorship in common with the producer’s: system-family, Source used GPT-6.3 Astra for the note/code and Claude Opus 5.6 for secondary checks; lane-r1421 was a separately prompted blind Claude review.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1421-strip-proof` | audited here | not applicable | full, 7 of 7: All 7 finite strict lower bounds (775, 832, 891, 951, 952, 1014, 1015) and both general affine bounds (26,294 pairs checked) audited and recomputed cleanly given T-540's k >= 26 cover. | T-543 |
+
+### `V-tessera-1402-contraction-audit`
+
+**Stage 4 audit and local replay of Tessera_Contraction_Proofs.zip exact Python scripts** · Squares Project (Levy) · first-party · decides · Python, prose · proof-audited, exact-algebraic
+
+Line-by-line mathematical audit of TECHNICAL_NOTE.md, WIDE_CONTRACTION.md, and MATCHED_ANGLE.md against T-443/T-458/T-462 paired with local CPython 3.14.7 replay of all 8 exact Fraction scripts (matched_check.py, matched_geometry_test.py, standalone.py, wide_check.py, uniform_proof.py, tuned_uniform.py, audit_finite_lower.py, uniform_audit.py) and all 10 negative controls refused.
+
+- Source: [`docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md`](../../docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md), [`packing/resources/web/tessera-1402-review-2026-12-27/scripts-replay.log`](../../packing/resources/web/tessera-1402-review-2026-12-27/scripts-replay.log)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md`](../../docs/project/reviews/review-2026-12-27-tessera-1402-contraction-bounds-1012-1015.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Gemini (Google DeepMind) (Wave 6 Stage 4 archive and proof audit lane (think-752p).), with its own prompt and code; authorship in common with the producer’s: none, Producer used OpenAI ChatGPT Dot and GPT-6.2 Astra; Wave 6 Stage 4 audit ran on Gemini.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-tessera-1402-contraction-proof` | audited here | not applicable | full, 4 of 4: All 4 finite strict lower bounds (1012, 1013, 1014, 1015), uniform k >= 42 budget dominance, 8/8 exact Python scripts, and 10/10 negative controls. | T-544 |
+
+### `V-r1318-exact-cleanroom`
+
+**Clean-room exact-rational packing verifier r1318_exact.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact rational unit-square packing feasibility verifier using Python Fraction arithmetic (unit-norm basis, exact box containment, and exact separating-axis pairwise disjointness with 13/13 built-in negative self-tests), run as Route 2 alongside V-sqpack-verify across all Stage 4 upper-bound reviews (#1318 through #1474).
+
+- Source: [`packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_exact.py`](../../packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_exact.py), [`packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_run.py`](../../packing/resources/web/de-winter-1318-review-2026-12-17/programs/r1318_run.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md`](../../docs/project/reviews/review-2026-12-17-de-winter-1318-n544-n581-n902-upper.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Blind Stage 4 review lane for #1318 (think-0d11), reused unchanged across #1359..#1474.), with its own prompt and code; authorship in common with the producer’s: none, Independent clean-room Fraction implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1318-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-556 |
+| `E-de-winter-1359-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-557 |
+| `E-de-winter-1365-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-558 |
+| `E-de-winter-1366-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-559 |
+| `E-de-winter-1367-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-560 |
+| `E-prvsiyan-1369-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 15 of 15: All 15/15 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-561 |
+| `E-de-winter-1370-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-562 |
+| `E-de-winter-1371-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-563 |
+| `E-prvsiyan-1390-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 5 of 5: All 5/5 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-564 |
+| `E-de-winter-1395-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 14 of 14: All 14/14 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-565 |
+| `E-de-winter-1418-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 17 of 17: All 17/17 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-566 |
+| `E-dewever-1443-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-567 |
+| `E-de-winter-1448-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 1/1 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-568 |
+| `E-de-winter-1455-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-569 |
+| `E-de-winter-1458-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-570 |
+| `E-de-winter-1459-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 6 of 6: All 6/6 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-571 |
+| `E-de-winter-1472-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-572 |
+| `E-de-winter-1474-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-573 |
+| `E-nevska-1443-n304-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | T-575 |
+| `E-kaggle-1358-goodpjw2008-v234-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 934 (one of six representative counts across #1358 and #1362). | T-600 |
+| `E-kaggle-1362-goodpjw2008-v245-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 43 of 43: All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 327, 456, 605, 738 and 912 (five of six representative counts across #1358 and #1362). | T-601 |
+
+### `V-check-algebraic-witness-independent`
+
+**Independent exact algebraic witness verifier check_algebraic_witness_independent.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Maintained independent exact algebraic-number-field unit-square packing verifier (square-free Sturm root isolation, exact interval bisection, and exact separating-axis pair verification sharing no code with sqpack.witness.exact_verify), used as Route 2 alongside V-sqpack-verify on algebraic house certifications including #1449 (T-574).
+
+- Source: [`packing/devtools/check_algebraic_witness_independent.py`](../../packing/devtools/check_algebraic_witness_independent.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md`](../../docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Independent maintained algebraic witness verifier in packing/devtools/.), with its own prompt and code; authorship in common with the producer’s: none, Independent algebraic witness implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1449-n295-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 295 squares and 43,365 unordered pairs decided exactly over Q(sqrt(2)) on two independent routes with negative controls. | T-574 |
+
+### `V-r1269-1270-exact-cleanroom`
+
+**Clean-room exact-rational packing verifier r1269_1270_exact.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact rational unit-square packing feasibility verifier written from the Witness/v2 schema before any source code was read, with synthetic self-tests, run as Route 2 beside V-sqpack-verify in the Stage 4 review of #1269 and #1270 (T-593, T-594).
+
+- Source: [`packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_exact.py`](../../packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_exact.py), [`packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_selftest.py`](../../packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_selftest.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md`](../../docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Gemini (Google) (Blind Stage 4 review lane for #1269 and #1270, as the review states.), with its own prompt and code; authorship in common with the producer’s: none, Independent clean-room implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1269-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-593 |
+| `E-de-winter-1270-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-594 |
+
+### `V-r1271-exact-cleanroom`
+
+**Clean-room exact-rational packing verifier verify_cleanroom_1271.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room standard-library exact rational unit-square packing verifier with synthetic self-tests, run as Route 2 beside V-sqpack-verify in the Stage 4 review of #1271 (T-595).
+
+- Source: [`packing/resources/web/de-winter-1271-review-2026-12-15/programs/verify_cleanroom_1271.py`](../../packing/resources/web/de-winter-1271-review-2026-12-15/programs/verify_cleanroom_1271.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md`](../../docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Gemini (Google) (Antigravity Stage 4 review lane for #1271, as the review states.), with its own prompt and code; authorship in common with the producer’s: none, Independent clean-room implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-kaggle-1271-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room verify_cleanroom_1271.py), with negative controls at four representative counts (328, 374, 737 and 971). | T-595 |
+
+### `V-r1278-exact-cleanroom`
+
+**Clean-room exact-rational packing verifier r1278_exact.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room Fraction unit-square packing verifier that imports nothing of sqpack, devtools or the source and decides each pair twice (separating axes and exact Sutherland-Hodgman clipping), run as Route 2 beside V-sqpack-verify in the Stage 4 reviews of #1278 (four passes, T-596) and #1302 (T-598).
+
+- Source: [`packing/resources/web/de-winter-1278-review-2026-12-16/programs/r1278_exact.py`](../../packing/resources/web/de-winter-1278-review-2026-12-16/programs/r1278_exact.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md`](../../docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Blind Stage 4 review lane lane-r1278 (think-uq5s), reused unchanged for #1302 (lane-r1302, think-zym8), as the reviews state.), with its own prompt and code; authorship in common with the producer’s: none, Independent clean-room implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1278-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-596 |
+| `E-de-winter-1302-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-598 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

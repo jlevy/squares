@@ -1,0 +1,525 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails[Tapered interpolation]{Tapered interpolation for square packing}
+  {Lower bounds between integer extensions of periodic covering measures}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\side}{\mathcal S}
+\newcommand{\turn}{\mathcal R}
+\newcommand{\code}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/verification/external/interpolation/#1}{#2}}
+\newcommand{\lean}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Interpolation#1.lean}{#2}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A periodic covering measure gives lower bounds at board sizes separated
+by one unit. We shorten the middle of a board continuously, leaving the
+normal coordinates near its walls unchanged. A small rotation of each
+tile makes the comparison possible. We obtain an affine lower bound in
+the tile count and a recurrence which strictly improves the side at
+each step. A tangent to the squared affine bound gives intervals
+on which the packing wastes at least five units of area.
+\end{abstract}
+
+\section{Interpolating a lower bound}
+
+Let $s(n)$ be the least side of a square containing $n$ freely rotated
+unit squares with disjoint interiors. A \emph{cover} on $[0,L]^2$ is a
+finite nonnegative measure assigning mass at least one to every closed
+unit square inside the board. If the total mass $U$ is below $n$, then
+$s(n)\ge L$. Indeed a packing in a strictly smaller board could be
+magnified to side $L$ and the tiles shrunk individually about their
+centers. The resulting closed unit squares would be pairwise disjoint.
+
+What if $U$ is just above $n$? For the wall profiles of Section~2, a
+contraction $t$ has a comparison cost $\cost(t)$ and side $\side(t)$,
+with $\cost(0)=U$ and $\side(0)=L$. The geometric estimate is
+\[
+ 0<t\le .04,\quad \cost(t)<n \qquad\Longrightarrow\qquad s(n)>\side(t).
+\tag{1}
+\]
+The cost includes an allowance for turning the squares. It applies to
+a whole packing even when the reference measure has mass on lines.
+
+\begin{theorem}\label{thm:main}
+Use a cover and ramp as in Section~2, with the cost of Section~3.
+Let $0<t_0\le .04$, $V=\cost(t_0)<n<U$ and $Y=\side(t_0)$.
+With the ramp condition $W\le(1-.0325/r)L$ of Section~2,
+\[
+  \boxed{\displaystyle s(n)>L-\frac{U-n}{U-V}(L-Y).}
+\]
+For every admissible ramp, put
+\[
+ t_{i+1}=t_i\frac{U-n}{U-\cost(t_i)}.
+\]
+Then $0<t_{i+1}<t_i$, $\cost(t_{i+1})<n$ and
+$\side(t_i)<\side(t_{i+1})<s(n)$ for every $i\ge0$.
+\end{theorem}
+
+The two conclusions share the same first step. A line in the
+cost variable picks a smaller contraction $t_1$ whose true comparison
+cost is strictly below $n$. The line in the side variable gives a
+lower estimate for $\side(t_1)$. One can instead evaluate the side
+directly and repeat. This distinction matters because two isolated
+lower bounds on $s(n)$ would not by themselves justify interpolation.
+The example in Section~7 starts with a cover of cost just over $1040$.
+
+\newpage
+\section{The wall profile and contraction}
+
+We use the periodic patterns of Joost de Winter~\cite{data}, building
+on the periodic constructions of Vachharajani~\cite{period}. Our
+projection and chord estimates adapt de Winter's contraction
+argument~\cite{contract}. All terminating decimals are exact.
+
+Let the base side be $b$ and the wall depth $c$, with $b-2c\ge1+\sqrt2$.
+Assume a base cover with quarter-turn and reflection symmetry, a piecewise constant
+area density, and line densities on finitely many horizontal and
+vertical segments. The measure repeats at unit spacing in each coordinate
+on $[c,b-c]$, including the lines. Its central square has constant
+density $P\ge1$ and no line mass. Write $C_0$ for the total mass and
+$J$ for the mass of one full strip of width one in the repeating part.
+
+Extend each coordinate by $j\ge0$ whole periods. Set $L=b+j$ and
+$w=L-2c$. The cover property persists. Each coordinate span of a unit
+square has length at most $\sqrt2$. Leave it fixed if it ends at or
+before $b-c$, or shift by $-j$ if it starts at or beyond $c+j$.
+Otherwise it lies in the repeating part and an integer shift can put
+its start in $[c,c+1)$. These choices work independently on both axes.
+
+Reduce the density to one on the concentric square of side
+$(w-2.830)_+$. Any tile meeting this square lies in the original
+constant core since $1.415>\sqrt2$. The resulting cover $\mu$ has mass
+\[
+ U=C_0+2jJ+j^2P-(P-1)(w-2.830)_+^2.
+\]
+Extract $\nu\le\mu$ of density one in the central square, zero on
+the four corner squares. On $0\le x<c$, $c<y<L-c$, use the essential
+infimum $q_a(x)$ of the area density over $y$ and the corresponding
+infimum $g_i$ at each vertical line $x=i<c$. Use the same normal
+profile at all four walls. Thus
+\[
+ q=\int_0^c q_a(x)\dd x+\sum_i g_i,\qquad \|\nu\|=w^2+4wq .
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,small/.style={font=\small}]
+\fill[softblue] (1.5,0)--(3.35,.85)--(8.05,.85)--(9.9,0)--cycle;
+\draw[ink,thin,->] (-.2,0)--(11.9,0);
+\draw[flowgreen,very thick] (0,0)--(1.5,0)--(3.35,.85)--(8.05,.85)--(9.9,0)--(11.4,0);
+\draw[densely dashed,ink] (3.35,0)--(3.35,.85) (8.05,0)--(8.05,.85);
+\draw[<->] (1.5,-.23)--node[below,small]{$r$}(3.35,-.23);
+\node[small,below] at (0,0) {$0$};
+\node[small,below] at (11.4,0) {$L$};
+\node[small] at (5.7,.46) {$\int h=W$};
+\node[small,above] at (1.05,.11) {$c+.708$};
+\node[small,above] at (10.55,.11) {$L-c-.708$};
+\end{tikzpicture}
+\end{center}
+
+Let $h$ be the symmetric trapezoid shown above, zero outside its
+support, of height one with ramps of length $0<r\le (w-1.416)/2$.
+Write
+\[
+ W=w-1.416-r,\qquad F(x)=x-t\int_0^x h(y)\dd y,\qquad \Phi=(F,F).
+\]
+Thus $F$ is strictly increasing and $L'=F(L)=L-tW$.
+Put $e=t/(1-t)$, $\delta=.0325e/r$ and $\side(t)=L'/(1+\delta)$.
+The affine rule uses $r=7(w-1.416)/16$. Then $.0325/r\le1/4$
+and $W\le9L/16$, giving the ramp condition of Theorem~\ref{thm:main}.
+
+\newpage
+\section{Computing the cost and proving the interpolation rules}
+
+Take any step function $0\le f\le q_a$. Write $v=\int_0^c f$ and let
+$T$ be its total variation including the final jump to one at $c$.
+Use one-sided limits and no jump at the board wall. Set
+\begin{align*}
+ M_0&=W-t(W-r/3)+\min\{1.415,1+1/[2r(1-t)]\},\\
+ M_1&=W+\min\{1.415,.5+.5/r\},\\
+ A&=.26e(1+e)M_0,\qquad B=2eM_1.
+\end{align*}
+Sections~4--6 prove (1) with cost
+$U-tW(2w+4q-tW)+AT+B(q-v)$.
+
+\paragraph{Choosing the layers.}
+At each height in $(0,1]$, split the superlevel set of $q_a$ into
+intervals up to endpoints. For an interval of width $x$, let $d$ be
+$2$ if interior, $1$ if touching only the outer wall, $0$ if touching
+only the core and $-1$ if spanning both. This is its change to the
+variation of a layer initially present only in the core.
+Group equal intervals over a height range of size $\lambda$ into a
+band. Include precisely those with $Ad-Bx<0$.
+Integrating the selected indicators gives $0\le f\le q_a$. Variation
+is subadditive, so the following cost is valid.
+\[
+ \turn(t)=A+Bq+\sum_{\rm bands}\lambda\min\{0,Ad-Bx\},
+ \qquad \cost(t)=U-tW(2w+4q-tW)+\turn(t).
+\]
+In each layer the core supplies one initial jump. Consequently for
+every selection $I$ the two coefficients
+$1+\sum_I\lambda d$ and $q-\sum_I\lambda x$ are nonnegative.
+
+For example, a layer occupying an interval strictly inside the wall
+strip requires two jumps when retained. Its selection saves $Bx$ in
+the line estimate at a cost $2A$ in the jump estimate. If it reaches
+the core, adjoining it instead moves the existing jump and costs
+no extra variation. Each such choice is made independently, even
+when the selected layers have different heights.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming (1)]
+For $t>0$, both $A/t$ and $B/t$ are increasing. For the first, use
+\[
+ \frac{M_0}{(1-t)^2}
+ =\frac W{1-t}+
+ \frac{tr/3+\min\{1.415,1+1/[2r(1-t)]\}}{(1-t)^2}.
+\]
+Thus $\turn(t)/t$ is nondecreasing as a minimum of nondecreasing
+functions of $t$, one per selection. The quotient
+$(\cost(t)-U)/t$ is strictly increasing because it also contains
+$tW^2$. Given $\cost(t)<n<U$, set $z=t(U-n)/(U-\cost(t))$. Then
+\[
+ 0<z<t,\qquad \cost(z)<U+(z/t)(\cost(t)-U)=n .
+\]
+The side decreases strictly with $t$, proving the recurrence.
+For $\beta=.0325/r$, the ratio
+\[
+ \frac{L-\side(t)}{t}=\frac{W(1-t)+\beta L}{1-t+\beta t}
+\]
+is nondecreasing if $(1-\beta)L\ge W$. Apply this at $z$ and $t=t_0$
+to get the affine bound. If $n=U$ and $V<n$, arbitrarily small
+positive contractions have cost below $n$, so $s(n)\ge L$.
+\end{proof}
+
+\newpage
+\section{Putting a unit tile inside each inverse image}
+
+Suppose a packing fits in side $\side(t)$ for $0<t\le .04$.
+Magnify it by $1+\delta$ to tiles $\widehat R$ of side $1+\delta$ in side $L'$.
+Let $R'$ be a concentric unit tile at the angle $\phi$ of $\widehat R$. The
+closed $R'$ are disjoint. Set $X=\Phi^{-1}(\operatorname{center}\widehat R)$
+and let $R$ be the translated copy of $R'$ at $X$. It fits in side $L$
+since distances to the walls can only increase. We shall find a unit
+square $Q$ at $X$ with $\Phi(Q)\subset\operatorname{int}\widehat R$.
+
+\paragraph{Choosing the angle.}
+By symmetry take $0\le\phi\le\pi/4$. Set $H=\max_i h(X_i)$ and choose
+$\theta\in[0,\pi/4]$ with
+\[
+ C=\cos\theta,\quad s=\sin\theta,\quad a=C-s,\quad p=C+s,\qquad
+ z=\frac{tsaH}{1-taCH},\qquad \phi=\theta+\arctan z .
+\]
+The right side is continuous in $\theta$ and fixes both endpoints.
+Use $\theta$ as the angle of $Q$. Put $N_1=C-sz$, $N_2=s+Cz$.
+Then $z=taHN_2$, $N_1\ge N_2\ge0$ and $N_2\le s/(1-t)$.
+For the first comparison use $aC+sp=1$. Also $sa^2<.13$ since
+$x(1-x)^2/(1+x^2)^{3/2}$ for $x=\tan\theta$ is maximized at the
+root of $1-3x-2x^2=0$ in $(.28077,.28078)$.
+
+\paragraph{Projection onto a normal.}
+The normal $(N_1,N_2)$ comes from rotating $(C,s)$ through
+$\arctan z$ and multiplying by $\sqrt{1+z^2}$. Thus an upper bound
+strictly below $1+\delta$ on the projection of the doubled offsets
+is sufficient.
+
+Double offsets about the centers. Coordinate $v$ becomes
+$v-tD_i(v)$ where $D_i(v)=2\int_0^{v/2}h(X_i+u)\dd u$.
+Test against $(N_1,N_2)$.
+Monotonicity reduces the test to the edge
+$-a\le y\le p$, $x=(1-sy)/C\ge a$.
+Indeed moving along $(C,s)$ to the edge increases both coordinates
+weakly. The initial projection is $1+z(y-s)/C$. Put $\Delta=a/(4r)$.
+The loss $\Delta$ comes from averaging the possible drop in ramp height,
+since for $0<d\le a$ we have
+\[
+ \frac2d\int_0^{d/2} h(X_i+u)\dd u\ge h(X_i)-d/(4r).
+\]
+The corresponding upper bound to the left is $h(X_i)+d/(4r)$.
+
+For $y\ge0$, in the coordinate attaining $H$, the slope bound $1/r$
+gives $D_i(v)\ge\min(v,a)(H-\Delta)_+$ for $v\ge0$ by integration
+over the first $\min(v,a)/2$ units. If $x$ attains $H$, the excess
+over one after mapping is at most
+\[
+ z-tN_2a(H-\Delta)_+\le tN_2a\Delta
+ \le esa^2/(4r)<\delta.
+\]
+If $y$ attains $H$, use $(y-s)/C\le y/p$ and
+$\min(y,a)\ge ay/p$ to get the same bound multiplied by $y/p$.
+For $y=-d<0$, $0<d\le a$, we have $(-d-s)/C\le-d/a$ and
+$|D_2(-d)|\le d(H+\Delta)$. Dropping the favorable $x$ contribution
+bounds the excess by
+\[
+ -zd/a+tdN_2(H+\Delta)=tdN_2\Delta<\delta .
+\]
+Quarter turns interchange or reflect the coordinate ramps. This proves
+the strict inclusion on all four sides. Hence the $Q$ are contained
+in the original board and are pairwise disjoint as closed sets.
+
+\newpage
+\section{Comparing two wall profiles}
+
+Form $\nu'$ on the shorter board with the same wall profiles and core
+side $w-tW$. Then $\nu(R)=\nu'(R')$. For $|u_i|\le\sqrt2/2$,
+$X_i+u_i$ and $F(X_i)+u_i$ either belong to the respective central
+intervals or have the same distance to the corresponding wall. Indeed
+$F$ is a translation on each end interval of length $c+.708$ and is
+monotone. The translations preserve both area and line terms.
+
+Sum the residual measure $\mu-\nu$ on the $Q$ and the shorter profile
+$\nu'$ on the $R'$. By disjointness within each family,
+\[
+ n\le\sum_Q\mu(Q)\le U-\|\nu\|+\|\nu'\|+
+                        \sum_Q\big(\nu(Q)-\nu(R)\big).
+\]
+The saving $\|\nu\|-\|\nu'\|$ is $tW(2w+4q-tW)$. For the last sum,
+$H=0$ means no turn. If both coordinates are active, meaning
+$h(X_i)>0$, the two tiles lie in the unit-density region.
+With only $x$ active, both tiles stay in the central $x$ interval.
+The mass difference depends only on the normal coordinate $y$,
+and $H=h(X_1)$. The other direction is identical.
+
+\paragraph{A jump in the area profile.}
+At angle $u\in(0,\pi/4]$, write $s_u=\sin u$, $c_u=\cos u$.
+A cut at signed offset $y$ gives a chord of length $\ell_u$ and
+tangential midpoint $m_u$ measured from the tile center. Intersecting
+the four edges gives
+\[
+ s_uc_u\ell_u=\min\{s_u,((c_u+s_u)/2-|y|)_+\},\qquad
+ |m_u|\le(c_u-s_u)/2 .
+\]
+As the cut turns about the center at fixed offset, the derivative of
+the area on one side has absolute value $\ell_u|m_u|$ by integrating
+normal velocity along the chord. For $\theta\le u\le\phi$,
+the numerator of $\ell_u$ is nondecreasing and
+$\sin\phi\le(1+e)\sin\theta$ since $\phi-\theta\le z\le esaH$.
+Thus $\ell_u\le(1+e)\ell_\phi$. Each unit jump of $f$ costs at most
+\[
+ (\phi-\theta)(a/2)(1+e)\ell_\phi\le .065e(1+e)H\ell_\phi .
+\]
+There is no turn at angle zero. The final chord has the same length
+as the corresponding chord of $R'$ by wall translation.
+
+\paragraph{Line weights and remaining area.}
+For a positive line weight only shortening costs us. Where the chord
+is positive, differentiation with $x=\tan u$ gives
+\[
+ -\partial_u\log\ell_u\le 1/(2x)+1/2-x .
+\]
+On the middle branch the length increases. On the sloping branch
+use $(c_u+s_u)/2-|y|\le s_u$. The right side decreases and at
+$\theta$ its product with $sa$ is
+$(1-\tan\theta)^2(1/2+\tan\theta)/(1+\tan^2\theta)\le1/2$.
+Integrating across the continuous branches and using
+$1-\exp(-v)\le v$ gives $(\ell_\theta-\ell_\phi)_+\le eH\ell_\theta/2$.
+To see the logarithmic comparison explicitly, integrate from $\theta$
+to $\phi$ and use $\phi-\theta\le esaH$. When $\ell_\theta>0$ the
+chord stays positive because $c_u+s_u$ increases. It follows that
+$\ell_\phi/\ell_\theta\ge\exp(-eH/2)$. The same shortening estimate
+applies to $q_a-f$ by integration over $y$.
+
+\newpage
+\section{Summing the chords}
+
+\paragraph{A smaller midpoint displacement.}
+If a chord shortens, $|m_\theta|\le1/4$. On the middle branch
+$|m_\theta|=|y|\tan\theta\le as/(2C)\le1/4$. On the end branch
+$|m_\theta|=|a-(C^2-s^2)\ell_\theta|/2$.
+At $\ell_\theta=1/C$ the negative extreme is the middle-branch
+bound. For the positive extreme, the later chord is on the end
+branch as well, so shortening forces
+\[
+ \ell_\theta>\frac{c_\phi+s_\phi-p}{2(s_\phi c_\phi-sC)}
+             =\frac1{p+c_\phi+s_\phi}.
+\]
+Using $c_\phi+s_\phi-p\le es$ bounds the positive extreme by
+$a(1/4+es/8)\le1/4$.
+
+\paragraph{Two envelopes on each cut.}
+Sum $H$ times the relevant chord length. For area jumps use the
+function $h\circ F^{-1}$ on the shorter board and for shortening use
+$h$ on the original board. In either case $H$ is the value at the
+tangential center. The first integral is
+$\int h(1-th)=W-t(W-r/3)$, and the second is $W$.
+For either function the supremum over shifts of magnitude at most
+$b$ adds $2b$ to the integral by extending the plateau. Since
+$.7075>\sqrt2/2$, integrating this envelope on disjoint chords
+costs at most the original integral plus $1.415$.
+
+Alternatively shift only to each chord midpoint, taking $b=1/2$
+for jumps and $b=1/4$ for shortening. The expanded ramps are convex
+on each flank. Their slopes have magnitude at most $1/[r(1-t)]$
+and $1/r$ respectively. On a chord of length $l$, the midpoint
+rule underestimates the integral of a convex function. At a downward
+slope jump of size $q'$ at $z$, add $q'(x-z)_+$ to restore convexity.
+The hinge contributes at most $q'l^2/8\le q'/4$ beyond its midpoint
+value times $l$. Place this allowance at each end of the plateau.
+Each such atom is counted at most once by disjointness of the closed
+chords. Indeed the translated pointwise envelope has an extended flat top.
+The only downward derivative jumps occur at its two ends. In the
+contracted variable a rising ramp has derivative
+$1/[r(1-th)]$, increasing along the ramp, and reflection handles
+the falling ramp. The two hinge charges are therefore at most
+$1/[2r(1-t)]$ in total, or $1/(2r)$ for the original ramp.
+Adding $2b$ and choosing the cheaper envelope gives exactly $M_0,M_1$.
+
+Summing over the four walls and integrating in the normal coordinate,
+the jumps cost at most $4(.065)e(1+e)M_0T=AT$ and the remaining
+wall mass costs at most $4(e/2)M_1(q-v)=B(q-v)$.
+The preceding comparison now gives $n\le\cost(t)$ for any packing
+at side $\side(t)$. This proves (1) and completes the proof of
+Theorem~\ref{thm:main}.
+
+\section{Evaluating the bounds}
+
+For each base pattern use $j=\lfloor\sqrt n\rfloor-\lfloor b\rfloor$
+when nonnegative. For the affine rule take $t_0=3/400$ and the ramp
+from Section~2. For the iterative rule use $t_0=.01$, four steps,
+and the four fixed ratios
+\[
+   \frac r{w-1.416}\in\left\{\frac{17}{40},\frac7{16},
+                                 \frac9{20},\frac{19}{40}\right\}.
+\]
+Take the maximum of the available lower bounds and $\sqrt n$.
+A choice with $U<n$ gives $L$ directly. At $U=n$ use $L$ only with
+a strictly cheaper trial. Discard other choices unless $\cost(t_0)<n$.
+
+\newpage
+\subsection*{A worked example}
+
+For $n=1040$ the base pattern $b=17.3568$ has $c=7$.
+Adding fifteen periods gives $L=32.3568$ and $w=18.3568$.
+The initial cost $U=1040.325784\ldots$ is too high to certify
+this side directly. For the affine rule $r=7.4116$, $W=9.5292$,
+\[
+   V=1037.571520\ldots,\qquad Y=32.284261\ldots .
+\]
+Interpolating between these two costs and rounding down gives
+$s(1040)\ge32.3482198529$. With $r=7.62336$ the recurrence gives
+$s(1040)\ge32.3482375386$.
+
+\begin{center}
+\begin{tikzpicture}[x=3.05cm,y=1cm,font=\small]
+\draw[->,ink] (-.22,-.24)--(3.36,-.24) node[right] {cost};
+\draw[->,ink] (-.22,-.24)--(-.22,3.48) node[above] {side};
+\draw[dashed,ink!55] (-.22,.28)--(.08,.28)--(.08,-.24)
+ (-.22,3.05)--(2.834,3.05)--(2.834,-.24);
+\draw[dashed,flowgreen] (-.22,2.722)--(2.509,2.722)--(2.509,-.24);
+\draw[thick,ink] (.08,.28)--(2.834,3.05);
+\fill[ink] (.08,.28) circle (1.9pt) node[above=6pt] {$(V,Y)$};
+\fill[ink] (2.834,3.05) circle (1.9pt) node[above right] {$(U,L)$};
+\fill[flowgreen] (2.509,2.722) circle (2.35pt) node[below right=4pt,fill=white,inner sep=1pt] {affine bound};
+\node[below] at (.08,-.24) {$V$};
+\node[below] at (2.509,-.24) {$1040$};
+\node[below] at (2.834,-.24) {$U$};
+\end{tikzpicture}
+\end{center}
+
+\section{An area correction on an interval}
+
+How many counts can one trial settle? Write $V=\cost(t)$ and $Y=\side(t)$.
+The slope of the squared affine bound at $V$ gives a convenient test.
+
+\begin{corollary}\label{cor:area}
+Use the affine rule of Theorem~\ref{thm:main} with $0<t\le .04$ and $V<U$.
+If $V+D\le Y^2$ and $U-V\le 2Y(L-Y)$, then
+\[
+  \boxed{\quad V<n\le L^2-D \quad\Longrightarrow\quad s(n)^2\ge n+D.\quad}
+\]
+\end{corollary}
+\begin{proof}
+For $V<n<U$, put $z=(n-V)(L-Y)/(U-V)$. The affine estimate gives
+$s(n)>Y+z>0$. Hence
+\[
+ s(n)^2>Y^2+2Yz\ge V+D+(n-V)=n+D.
+\]
+For $n=U$ the cheaper trial gives $s(n)\ge L$ by the limit in Section~3.
+For $n>U$ the original cover gives the same conclusion.
+\end{proof}
+
+\paragraph{Nine consecutive counts.}
+Extend the board of side $17.2946$ to $L=282.2946$. With $r=(w-1.416)/2$
+and $t=.000109340658$ we obtain
+\[
+ V=79676.999608\ldots,\quad U=79684.847373\ldots,\quad L^2-5=79685.24118916.
+\]
+Here $Y^2-V-5>6\cdot10^{-10}$ and $2Y(L-Y)-(U-V)>.39$. This trial
+covers $79677$ through $79685$, starting at $m=153$ above $282^2$.
+
+\newpage
+\subsection*{Five units above the area bound}
+
+Write $n=k^2+m$, $1\le m\le2k$ and $K=k+1$. The finite check gives
+\[
+    s(n)^2\ge\min\{K^2,n+5\}
+\]
+in each range below. The cap is necessary for the last four counts
+before $K^2$, since the grid gives $s(n)\le K$.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Minimum $m/k$ & $1/3$ & $1/2$ & $3/5$ & $2/3$ & $1$ & $7/5$\\
+From $k=21$ through & 146 & 286 & 416 & 447 & 496 & 624\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $21\le k\le267$ it suffices that $m\ge124$ or $266m>123k$.
+For $21\le k\le624$ interpolation covers $252\,990$ counts and the
+deletion bounds add $18\,336$, giving $271\,326$ of the $389\,580$
+counts in these rows. The first omission is $442$.
+
+\paragraph{Choosing the trial.}
+Use the extensions in Section~7 with $r=(w-1.416)/2$. Put
+$g(t)=\side(t)^2-\cost(t)-5$. If $g(0)>0$ and $L^2-5\ge k^2+1$, start at $.04$ and
+take three secants through zero, replacing $t$ by $t g(0)/(g(0)-g(t))$
+rounded down to a multiple of $10^{-12}$. Stop if the denominator
+is nonpositive or the next trial leaves $(0,.04]$.
+For all $32\,437$ selected trials the \code{five.py}{interval checker}
+verifies the ramp condition, $V<U$ and both inequalities of
+Corollary~\ref{cor:area} with exact fractions.
+
+\paragraph{Near the next grid.}
+For $h=K^2-n\le8$ use the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/docs/finite-square-packing.md\#eight-deletions-from-a-square-grid}{eight-deletion result}
+$s(K^2-8)=K$ and monotonicity. For $K\ge32$ and
+$9\le h\le7+\lfloor(K-14)/6\rfloor$, de Winter~\cite{contract} gives
+\[
+ s(n)>K-\frac{h-\sigma}{2(K-14)},\qquad
+ \sigma=\frac{2197817169088645079}{312500000000000000}.
+\]
+Keep this bound when the right side is positive and its square is at least $n+5$.
+
+\subsection*{Reproducibility and proof coverage}
+
+The \code{bound.py}{calculator} reads 62 profiles reconstructed
+from the pinned witnesses~\cite{data}. It uses rational arithmetic
+and rounds the displayed side down. The \code{verify.py}{profile checker}
+checks periodicity, the wall infima, the bands and the extension
+coefficients. It can also replay the original C++ coverage checks.
+The \code{geometry.py}{real-arithmetic tests} verify the algebraic
+estimates in the projections and chord calculations.
+
+The \lean{}{Lean proofs} establish the affine, iterative and interval rules
+from the \lean{/Comparison}{geometric inputs}. They include the
+\lean{/Ramp}{inverse coordinate map and ramp integrals},
+\lean{/Angle}{existence of the angle}, the \lean{/Quadrature}{midpoint estimate},
+integration of cut estimates, disjointness under the two lifts and
+the mass comparison. Constructing the wall measures, lifts and
+cut envelopes for the profiles still uses the geometric proof in
+Sections~2 and~4--6.
+
+\begin{thebibliography}{3}
+\bibitem{period} P. Vachharajani,
+\href{https://github.com/jlevy/squares/issues/1261}{Periodic wall patterns}
+and \href{https://github.com/jlevy/squares/issues/1331}{further bounds},
+The Squares Project.
+\bibitem{contract} J. de Winter,
+\href{https://github.com/jlevy/squares/issues/1352}{Contraction and chord estimates}
+and \href{https://squaremath.org/result/t-458.html}{the deletion bounds},
+The Squares Project.
+\bibitem{data} J. de Winter,
+\href{https://github.com/JoostdeWinter/square-packing/tree/d195a28736859a7d4ecf3ee71029f51f2d2808e1/lower_bounds_dec26_walls}{Periodic wall witnesses and geometric checker},
+26 December 2026, revision \texttt{d195a28}.
+\end{thebibliography}
+\end{document}

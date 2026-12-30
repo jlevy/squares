@@ -99,6 +99,11 @@ DECLARED_CONSUMERS = {
         "verified ceilings from reported/claim-only upper bounds; never equates a ceiling "
         "with s(n)"
     ),
+    "packing/devtools/render_asymptotics.py": (
+        "reads verified_upper_bound ceilings alongside verified_lower_bound on finite case "
+        "records to compute live small-k c*(k) staircase brackets and the first open plateau "
+        "without ever equating the ceiling with s(n)"
+    ),
     "packing/devtools/render_n1024_cases.py": (
         "writes staged SquarePackingCase/v2 records for n = 325..1024 where "
         "verified_upper_bound records the certified two-route witness ceiling (never s(n)) "
@@ -107,6 +112,11 @@ DECLARED_CONSUMERS = {
     "packing/tests/test_assemble_n1024_lower_bounds.py": (
         "checks lower-bound assembly against ceilings and parity fixtures; treats "
         "verified_upper_bound strictly as an upper ceiling, never s(n)"
+    ),
+    "packing/tests/test_asymptotics_page.py": (
+        "tests compute_cstar_staircase and compute_first_open_plateau against synthetic "
+        "verified_upper_bound ceilings to enforce that integer ceilings are never equated "
+        "with s(n)"
     ),
     "packing/tests/test_audit_n1024_sources.py": (
         "tests the n = 325..1024 source inventory's separation between verified ceilings "
@@ -509,6 +519,13 @@ DECLARED_CONSUMERS = {
         "to show the house equals it and the candidate is below it; it reads the field as "
         "a ceiling the record proves, never as s(n)"
     ),
+    "packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/programs/"
+    "s4n72_novelty.py": (
+        "T-533's stage 4 review's retained novelty program compares each case's verified "
+        "and reported upper lanes with the new side at 72, to show no larger count's "
+        "ceiling already proves it and no smaller count's lies above it; it reads the "
+        "field as a ceiling the record proves, never as s(n)"
+    ),
     "docs/project/reviews/review-2026-10-13-verification-gaps.md": (
         "the verification-gaps review measures each drawn side and each reported side "
         "against the field as U, the best side the record verifies exactly; it reads it "
@@ -627,17 +644,6 @@ DECLARED_CONSUMERS = {
     "packing/devtools/check_golden_basins.py": (
         "reads the ceiling as an upper limit on a basin side"
     ),
-    "packing/devtools/check_synopsis.py": (
-        "reads the n = 11 case's ceiling from its front matter only to hold the synopsis's "
-        "fact table to it: the table's upper row must be the record's own digits and the gap "
-        "row their difference (D-452). It takes the field to mean exactly what the front "
-        "matter means and asserts nothing about s(n)"
-    ),
-    "packing/tests/test_synopsis_handoff.py": (
-        "names the field in a fixture standing in for the n = 11 front matter, so that the "
-        "fact-table check can be driven on doctored tables; it asserts nothing about the "
-        "bound's value"
-    ),
     "packing/devtools/check_case_prose.py": (
         "reads the field as the ceiling the case's own front matter declares, only to "
         "hold that case's prose to it: a body that quotes an upper bound must quote the "
@@ -695,7 +701,9 @@ DECLARED_CONSUMERS = {
     ),
     "packing/tests/test_frontier_assurance_contract.py": "exercises those comparisons",
     "packing/tests/test_verified_upper_bound_contract.py": "this file",
-    "SYNOPSIS.md": "names the field when describing the reported/verified split",
+    "docs/project/research/research-2026-10-01-s-n-program-chronicle.md": (
+        "archived chronicle that names the field when describing the reported/verified split"
+    ),
     "packing/campaign/agendas/agenda-005-symbolic-promotion-and-identity.md": (
         "plans promotion work that reads the ceiling, never as the value"
     ),

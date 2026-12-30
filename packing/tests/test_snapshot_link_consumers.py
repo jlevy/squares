@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 from cases.kingbird29 import layout as kingbird_layout
-from devtools import check_gate_budgets, check_readme, check_results, check_synopsis
+from devtools import check_gate_budgets, check_readme, check_results
 from devtools import run_negative_controls as controls
 from devtools.check_pr_wall import load_walls
 from sqpack.campaign import ledger
@@ -73,8 +73,7 @@ def test_fragment_links_rescue_their_target(
     ("checked", "pattern"),
     [
         ("campaign", ledger.LINK_TARGET),
-        ("README.md", check_synopsis.LINK_TARGET),
-        ("SYNOPSIS.md", check_synopsis.LINK_TARGET),
+        ("README.md", check_readme.LINK_TARGET),
     ],
 )
 def test_every_pruned_target_a_link_checker_resolves_reaches_a_worker(
@@ -123,13 +122,12 @@ def test_the_link_checked_documents_are_the_ones_registered_controls_check() -> 
     checked = {
         (controls.REPO / document).resolve() for document in controls.LINK_CHECKED_DOCUMENTS
     }
-    assert checked == {check_readme.README.resolve(), check_synopsis.SYNOPSIS.resolve()}
+    assert checked == {check_readme.README.resolve()}
     assert ledger.ROOT.resolve() == (controls.ROOT / "campaign").resolve()
     spec = safe_load((controls.ROOT / "devtools/controls.yaml").read_text(encoding="utf-8"))
     commands = {control["run"] for control in spec["controls"]}
     for checker in (
         "devtools.check_readme",
-        "devtools.check_synopsis",
         "campaign.ledger check",
     ):
         assert any(checker in command for command in commands), checker
@@ -264,9 +262,8 @@ def test_only_the_links_a_control_checks_are_rescued(
     )
     guide = repo / "development.md"
     guide.write_text("[paper](packing/resources/paper.md#a-paper)\n")
-    readme, synopsis = repo / "README.md", repo / "SYNOPSIS.md"
+    readme = repo / "README.md"
     readme.write_text("[review](docs/review.md)\n")
-    synopsis.write_text("Synopsis\n")
     campaign = packing / "campaign/record.md"
     campaign.parent.mkdir()
     campaign.write_text("Campaign\n")
@@ -285,7 +282,7 @@ def test_only_the_links_a_control_checks_are_rescued(
         frozenset({packing / "benchmarks", packing / "benchmarks/math-startup"}),
     )
     monkeypatch.setattr(controls, "LINKED_PRUNE_ROOTS", (runs, archive))
-    monkeypatch.setattr(controls, "ROOT_DOCUMENTS", (readme, synopsis, guide, review.parent))
+    monkeypatch.setattr(controls, "ROOT_DOCUMENTS", (readme, guide, review.parent))
     monkeypatch.setattr(controls, "COPY_SEPARATELY", ())
     monkeypatch.setattr(controls, "LINK_BACK", ())
 
@@ -311,7 +308,6 @@ def test_only_the_links_a_control_checks_are_rescued(
     # The same targets linked from a document a control checks return, fragment or not.
     for document, relative in (
         (readme, "packing/resources/certificate.json"),
-        (synopsis, "packing/resources/certificate.json#digest"),
         (campaign, "../resources/certificate.json#digest"),
     ):
         original = document.read_text()
@@ -383,9 +379,8 @@ def test_linked_directories_follow_the_same_checked_consumer_rule(
         "[observations](../packing/benchmarks/math-startup/runs/historical)\n"
         "[bundle](../packing/resources/bundle)\n"
     )
-    readme, synopsis = repo / "README.md", repo / "SYNOPSIS.md"
+    readme = repo / "README.md"
     readme.write_text("[review](docs/review.md)\n")
-    synopsis.write_text("Synopsis\n")
     campaign = packing / "campaign/record.md"
     campaign.parent.mkdir()
     campaign.write_text("Campaign\n")
@@ -402,7 +397,7 @@ def test_linked_directories_follow_the_same_checked_consumer_rule(
         frozenset({packing / "benchmarks", packing / "benchmarks/math-startup"}),
     )
     monkeypatch.setattr(controls, "LINKED_PRUNE_ROOTS", (runs, archive))
-    monkeypatch.setattr(controls, "ROOT_DOCUMENTS", (readme, synopsis, review.parent))
+    monkeypatch.setattr(controls, "ROOT_DOCUMENTS", (readme, review.parent))
     monkeypatch.setattr(controls, "COPY_SEPARATELY", ())
     monkeypatch.setattr(controls, "LINK_BACK", ())
 
@@ -414,7 +409,7 @@ def test_linked_directories_follow_the_same_checked_consumer_rule(
     assert not (tree / observations.relative_to(repo)).exists()
     assert not (tree / bundle.relative_to(repo)).exists()
 
-    for document, prefix in ((readme, "packing/"), (synopsis, "packing/"), (campaign, "../")):
+    for document, prefix in ((readme, "packing/"), (campaign, "../")):
         original = document.read_text()
         document.write_text(
             original

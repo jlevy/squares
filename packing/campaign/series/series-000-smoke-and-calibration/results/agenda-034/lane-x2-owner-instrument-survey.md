@@ -337,7 +337,7 @@ X-024 §6: “PR 137’s class count after symmetry and pruning is unmeasured, a
 whether any class other than the certified one admits a five-dot or a threshold cover.”
 `gaps-to-global-bound.md`, on certificate reuse across classes: “Their class coverage is
 unmeasured.” Building the ledger is X-024 slice B1 and step 2 of the handoff in
-[`SYNOPSIS.md`](../../../../../../SYNOPSIS.md).
+[`SYNOPSIS.md`](../../../../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md).
 `H-155` lists “a declared uncovered class from PR 137’s covered/uncovered ledger, with
 its rows-complete point value” among its unmet prereqs.
 

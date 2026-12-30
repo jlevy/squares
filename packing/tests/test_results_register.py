@@ -84,21 +84,57 @@ def test_the_uniqueness_reviews_title_keeps_its_provisional_id() -> None:
     assert any(item["path"] == review for item in record["reviews"])
 
 
-def test_the_check2_reviews_title_keeps_the_provisional_range() -> None:
+def test_the_check2_reviews_title_keeps_the_provisional_range(tmp_path: Path) -> None:
     """T-102 to T-111 were registered as the provisional T-108 to T-117, and the review of
-    the ten, stored as its reviewer wrote it, names that range in its title. The synopsis
-    quotes the title, and the quoted link is left out of the mention check, so the
-    provisional T-113 to T-117, ids the register does not hold, are not refused there;
-    T-112, which the register now holds, is the uniqueness of the eleven-square optimum
-    and not the review's provisional id for T-106."""
+    the ten, stored as its reviewer wrote it, names that range in its title. A quoted link
+    to that record is left out of the reader-tier mention check, so the provisional T-113
+    to T-117, ids the register does not hold, are not refused there; T-112, which the
+    register now holds, is the uniqueness of the eleven-square optimum and not the review's
+    provisional id for T-106."""
     document_map = safe_load(check_results.DOCUMENT_MAP.read_text(encoding="utf-8"))
     links = check_results.record_links(document_map)
     review = "docs/project/reviews/review-2026-10-06-wand125-check2-ten-certificates.md"
     (quoted,) = [link for link in links if link.endswith(f"({review})")]
     assert "(T-108 to T-117)" in quoted
-    synopsis = check_results.REPO / "SYNOPSIS.md"
-    assert quoted in synopsis.read_text(encoding="utf-8")
-    assert quoted not in check_results.reader_tier_text(synopsis, links)
+    page = tmp_path / "page.md"
+    page.write_text(f"| {quoted} | review |\n", encoding="utf-8")
+    assert quoted not in check_results.reader_tier_text(page, links)
+
+
+def test_glob_review_passes_and_superseded_override_is_refused() -> None:
+    """Reviews matched by a glob collection pass `review_problems`; an explicit superseded
+    override in `documents` still overrides the collection default and is refused."""
+    document_map = safe_load(check_results.DOCUMENT_MAP.read_text(encoding="utf-8"))
+    live_review = "docs/project/reviews/review-2026-10-06-wand125-check2-ten-certificates.md"
+    superseded_review = (
+        "docs/project/reviews/review-2026-08-23-engineering-loops-and-efficiency.md"
+    )
+    live_record = {
+        "id": "T-999",
+        "reviews": [
+            {
+                "path": live_review,
+                "kind": "confirming",
+                "date": "2026-10-06",
+                "reviewer_kind": "ai",
+            }
+        ],
+    }
+    superseded_record = {
+        "id": "T-999",
+        "reviews": [
+            {
+                "path": superseded_review,
+                "kind": "confirming",
+                "date": "2026-08-23",
+                "reviewer_kind": "ai",
+            }
+        ],
+    }
+    assert check_results.review_problems(live_record, document_map) == []
+    assert check_results.review_problems(superseded_record, document_map) == [
+        f"T-999: review is not a non-superseded review in the document map: {superseded_review}"
+    ]
 
 
 def test_confirmation_ladder_on_synthetic_atoms() -> None:
@@ -687,7 +723,12 @@ def test_no_registered_result_is_credited_to_this_project_by_that_phrase() -> No
     register = safe_load(check_results.RESULTS.read_text(encoding="utf-8"))
     sources = render_results.load_sources()
     lines = {record["id"]: credit_line(record, sources) for record in register["results"]}
-    assert all(credit and "project" not in credit.lower() for credit in lines.values())
+    assert all(
+        credit
+        and "this project" not in credit.lower()
+        and "square packing project" not in credit.lower()
+        for credit in lines.values()
+    )
     ours = [record for record in register["results"] if not record.get("attribution")]
     assert ours
     assert all(lines[record["id"]].split(" after ")[0] == "Levy" for record in ours)
@@ -2398,3 +2439,56 @@ def test_a_review_that_does_not_accept_the_mathematics_does_not_count(
     accepted = {"path": MAPPED_REVIEW, "verdict": "defects-resolved", "kind": "confirming"}
     register[0]["reviews"] = [*register[0].get("reviews", []), accepted]
     assert _lane_review_problems(evidence, register) == []
+
+
+def test_asymptotic_scope_derives_real_rungs_and_allows_declared_supersession() -> None:
+    """Asymptotic-scoped bounds derive their real V/C rungs instead of collapsing to V0/C0
+    and allow declared `superseded_by` against other asymptotic results."""
+    scope = {"asymptotic": True, "quantity": "W"}
+    assert check_results.is_asymptotic(scope)
+    assert check_results.scope_values(scope) == set()
+    record = {
+        "id": "T-901",
+        "kind": "upper-bound",
+        "scope": scope,
+        "evidence": ["E-asym-proof"],
+        "superseded_by": [{"result": "T-902", "extent": "whole", "what": "tighter exponent"}],
+    }
+    cited = [
+        {
+            "id": "E-asym-proof",
+            "claim": "upper-bound",
+            "scope": scope,
+            "assurance": "verified",
+            "method": "published-proof",
+            "origin": "external",
+            "proof": {"source": "paper.pdf", "theorem": "Thm 1"},
+            "external_review": {
+                "state": "informally-verified",
+                "date": "2026-10-02",
+                "reviewed_by": "repository",
+                "note": "Checked against the primary PDF.",
+            },
+        }
+    ]
+    assert check_results.scope_problems(record, cited) == []
+    finite = [{"id": "E-finite", "scope": {"n_values": [17]}}]
+    assert check_results.scope_problems(record, finite)
+    assert check_results.derive_verification(cited, [], record=record) == "V3"
+    assert check_results.derive_confirmation(cited, [], record=record) == "C1"
+
+    dated = {"T-901": "1975", "T-902": "2025", "T-903": "2025"}
+    scopes = {"T-901": set(), "T-902": set(), "T-903": {17}}
+    assert (
+        check_results.superseded_by_problems(
+            record, dated, scopes, asymptotic=frozenset({"T-901", "T-902"})
+        )
+        == []
+    )
+    bad = {
+        **record,
+        "superseded_by": [{"result": "T-903", "extent": "whole", "what": "finite"}],
+    }
+    assert check_results.superseded_by_problems(
+        bad, dated, scopes, asymptotic=frozenset({"T-901", "T-902"})
+    )

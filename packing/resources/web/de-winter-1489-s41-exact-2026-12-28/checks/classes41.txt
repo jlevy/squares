@@ -1,0 +1,6 @@
+# python -I checks/classes41.py trees.txt (the pinned-only file, from the sparse checkout of 8acb498) source/s41_proof/exceptional.txt; Python 3.14.7, 2026-12-29
+input trees.txt 9331c9739c21e4d5dad3a1c172868d615291c95571ad872a0e770cf588c18bee
+input exceptional.txt 2c0cb4b7ffac999852374b2fbccce51fe0375575babbc4cbbf641efd9e602c89
+symmetries of the mark set: 4
+classes by enumeration 37526 by Burnside 37526 of 148995
+exceptional list entries 37 distinct 37

@@ -40,27 +40,33 @@ def test_known_best_chunk_evidence_profile_replays_byte_for_byte() -> None:
     # Winter's improvement of that packing (T-304): 87 squares structured in 13 components,
     # 48 internal slide degrees, unchanged under the sensitivity sweep.
     # T-338 leaves the structured-square count unchanged and gives 47 slide degrees.
+    # The pass of 27 December 2026 (think-307l) moves n = 72 off the exact grid to Ender
+    # Bailey's packet (T-532), the profile's 38th case: 72 squares, 71 structured in 10
+    # components, 39 internal slide degrees, one more square structured under the
+    # sensitivity sweep. The pass of 28 December 2026 (think-vaoh) moves 72 on to the
+    # project's regularization of that packing (T-533): all 72 squares structured in 10
+    # components, 40 internal slide degrees, unchanged under the sensitivity sweep.
     assert profile["aggregate"] == {
-        "case_count": 37,
-        "contact_component_count": 176,
+        "case_count": 38,
+        "contact_component_count": 186,
         "coverage_threshold_cases": {
-            "at_least_50_percent": 36,
-            "at_least_75_percent": 34,
-            "at_least_90_percent": 28,
+            "at_least_50_percent": 37,
+            "at_least_75_percent": 35,
+            "at_least_90_percent": 29,
         },
-        "fully_structured_cases": 9,
-        "internal_slide_dof": 917,
+        "fully_structured_cases": 10,
+        "internal_slide_dof": 957,
         "narrow_partition_status_counts": {
             "established": 3,
-            "not-established": 25,
+            "not-established": 26,
             "not-established-search-limit": 7,
             "outside-registered-budget": 2,
         },
         "sensitivity_comparison": {
             "changed_case_count": 3,
             "changed_ns": [68, 71, 88],
-            "primary_structured_square_count": 1866,
-            "sensitivity_structured_square_count": 1871,
+            "primary_structured_square_count": 1938,
+            "sensitivity_structured_square_count": 1943,
             "within_budget_flip_ns": [],
         },
         "source_strata": [
@@ -75,19 +81,19 @@ def test_known_best_chunk_evidence_profile_replays_byte_for_byte() -> None:
                 "within_six_components_and_three_free_cases": 22,
             },
             {
-                "case_count": 8,
-                "fully_structured_cases": 1,
+                "case_count": 9,
+                "fully_structured_cases": 2,
                 "sensitivity_changed_ns": [68, 88],
                 "source_kind": "packet-derived-facts",
-                "square_count": 566,
-                "structured_fraction": "0.941696113074",
-                "structured_square_count": 533,
+                "square_count": 638,
+                "structured_fraction": "0.948275862069",
+                "structured_square_count": 605,
                 "within_six_components_and_three_free_cases": 5,
             },
         ],
-        "square_count": 1950,
-        "structured_fraction": "0.956923076923",
-        "structured_square_count": 1866,
+        "square_count": 2022,
+        "structured_fraction": "0.958456973294",
+        "structured_square_count": 1938,
         "within_six_components_and_three_free_cases": 27,
     }
     assert "DESCRIPTIVE · NO VERDICT" in rendering

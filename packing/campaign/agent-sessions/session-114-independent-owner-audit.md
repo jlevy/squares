@@ -255,8 +255,8 @@ Session115 continues the unchanged protocol; this is a handoff within the author
 overnight campaign, not the end of that campaign.
 
 **Entry point: W7, pipeline improvement.** This continues the selected
-[think-yhw2 handoff](../../../SYNOPSIS.md#current-handoff) on a fresh branch from
-`e6a014493651ce90840d5045253f48987c9f187d`.
+[think-yhw2 handoff](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md#current-handoff)
+on a fresh branch from `e6a014493651ce90840d5045253f48987c9f187d`.
 [PR137](https://github.com/jlevy/squares/pull/137) is a stable, unmerged milestone with
 matching fast and deferred checks on merge `70cae36142b814c64091136793b56a50568e6f4d`.
 

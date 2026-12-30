@@ -555,6 +555,8 @@ def area_bound(n: int) -> Surd:
 
 
 def covers(scope: Mapping[str, Any], n: int) -> bool:
+    if scope.get("asymptotic"):
+        return False
     if "n_values" in scope:
         return n in scope["n_values"]
     return scope["n_min"] <= n <= scope["n_max"]
@@ -969,7 +971,7 @@ def case_row(
 # ---------------------------------------------------------------------------------------
 
 DOCUMENT_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
-    ("reader", ("README.md", "SYNOPSIS.md", "TUTORIAL.md", "TUTORIAL-ADVANCED.md")),
+    ("reader", ("README.md", "TUTORIAL.md", "TUTORIAL-ADVANCED.md")),
     ("frontier", ("packing/frontier/README.md",)),
     ("case-record", ("packing/frontier/n-*.md",)),
     (

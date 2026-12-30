@@ -26,20 +26,26 @@ def _missing_markers(root: Path) -> list[str]:
 
 
 def configured_project_root() -> Path:
-    """Return the explicit, source-layout, or working-directory project candidate."""
+    """Return the explicit, working-directory, or source-layout project candidate.
+
+    Preferring the working directory (or its ``packing/`` subdirectory when invoked
+    from the repository root) ahead of ``__file__`` keeps a linked Git worktree whose
+    ``.venv`` is symlinked or editable-installed from the main checkout operating on
+    the worktree it was invoked in rather than the main checkout.
+    """
     override = os.environ.get(PROJECT_ROOT_ENV)
     if override:
         return Path(override).expanduser().resolve()
-
-    source_candidate = Path(__file__).resolve().parents[2]
-    if not _missing_markers(source_candidate):
-        return source_candidate
 
     working_directory = Path.cwd().resolve()
     for candidate in (working_directory, *working_directory.parents):
         if not _missing_markers(candidate):
             return candidate
-    return source_candidate
+        nested = candidate / "packing"
+        if not _missing_markers(nested):
+            return nested
+
+    return Path(__file__).resolve().parents[2]
 
 
 def require_project_root(root: Path | None = None) -> Path:

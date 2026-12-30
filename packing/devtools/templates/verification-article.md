@@ -28,10 +28,11 @@ lower bound.
 Finite precision is not enough where squares touch exactly.
 A tolerance that accepts a true zero-gap contact also accepts a small overlap, so a
 contact-heavy packing requires exact algebraic signs or outward-rounded intervals
-([why](synopsis.html#why-exactness-is-not-optional)). Schadt’s $n = 29$ packing passes
-its 300-digit numerical check, while the verified interval witness proves a slightly
-weaker side. Trump’s $n = 11$ packing is verified exactly over a degree-eight number
-field, including fourteen zero-gap contacts.
+([why](conventions.html#why-exactness-is-not-optional)). Schadt’s $n = 29$ packing
+passes its 300-digit numerical check, while the verified interval witness proves a
+slightly weaker side.
+Trump’s $n = 11$ packing is verified exactly over a degree-eight number field, including
+fourteen zero-gap contacts.
 
 These checks also audit published work: T-004 and T-008 check Bentz’s 2010 Theorem 8,
 including both halves of $s(46) = 7$, and T-011 checks Trump’s 1979 packing for eleven

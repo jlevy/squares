@@ -13,7 +13,8 @@ recorded findings and left the wording open, this pass edits
 **Scope:** every checkable claim in the reworked tutorial — numbers, counts,
 attributions, mechanisms, links, and vocabulary — checked against the primary artifacts
 rather than against other prose; plus the record reconciliation the check forced.
-[`SYNOPSIS.md`](../../../SYNOPSIS.md) stays authoritative for status.
+[`SYNOPSIS.md`](../research/research-2026-10-01-s-n-program-chronicle.md) stays
+authoritative for status.
 
 **Basis:** the PR 33 branch after merging current `main` (sessions 012–014, the
 research-ID reconciliation, the Rust toolchain pin, and frontier transparency).

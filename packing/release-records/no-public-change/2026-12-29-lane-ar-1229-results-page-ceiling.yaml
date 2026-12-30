@@ -1,0 +1,29 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/site_urls.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The daily intake pass of 29 December 2026, lane AR (lane-ar-1229, think-tqpp, under
+  think-sy2r): packing/devtools/site_urls.py moves the results.html page budget from
+  1,950,000 to 2,000,000 bytes (HARD_HTML_LIMIT) once T-586 and T-587 take the page to
+  1,955,316 bytes, and adds that measurement to the budget's reason. No paper reads the
+  budget; no case lane, house, drawing, register entry or n = 11 bound changes, and no
+  paper's methods or layout. Against origin/main dcbc2b22db: devtools.compare_paper_renders
+  rendered each paper into empty site directories, the math passes in
+  /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once with that main's
+  copy of site_urls.py swapped in, and every paper is byte-identical across the three
+  renders: 55 files for the explainer and 43 for each of the others. The register's own
+  change to the explainer's count is 2026-12-29-lane-ar-1229-register-t586-t587. Every
+  paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

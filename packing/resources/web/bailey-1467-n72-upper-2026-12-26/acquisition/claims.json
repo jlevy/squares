@@ -1,0 +1,12 @@
+{
+  "format": "upper-bound-report-claims-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1467",
+  "source": "https://github.com/ender-bailey/square-packing-results",
+  "revision": "50b18cdae2e1aac9221c0ec362d213eafeb172c5",
+  "read_on": "2026-12-27",
+  "read_at_main": "8df48af792d2f0117776513e3a7d5136853d36e7",
+  "horizon": 324,
+  "results": [
+    {"n": 72, "certificate": "n072/n072.cert.json", "format": "bailey-cert-json", "requested": true, "replayed": true, "offered_side": "8.999562863581", "printed_in": "https://github.com/jlevy/squares/issues/1467", "exact_side": "89995628635800467964949993500516855554773/10000000000000000000000000000000000000000", "ceiling": "8.9995628635800468", "first_committed": "2026-12-26T19:08:33Z", "grid_side": "9", "case": {"source_key": "[Kingbird]", "holders": "trivial grid", "reported_value": "9.0", "verified_value": "9", "evidence": ["E-basic-grid-upper"], "exact_side": "9", "relation": "below", "difference": "4371364199532035050006499483144445227/10000000000000000000000000000000000000000"}, "pending": [], "smallest": "this certificate"}
+  ]
+}

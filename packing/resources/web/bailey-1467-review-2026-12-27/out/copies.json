@@ -1,0 +1,27 @@
+{
+ "program": "v1467_run.py",
+ "python": "3.14.7",
+ "n": 72,
+ "issue": 1467,
+ "pin": {
+  "file": "n072.pin",
+  "bytes": 14624,
+  "sha256": "393f70e385d35796fe074e58c090cb4ee85badd7373e567e4e7ea34338469306"
+ },
+ "admitted_corners": {
+  "file": "n072-admitted-corners.json",
+  "bytes": 133000,
+  "sha256": "bfc70e43e9def329610413bcb329420a60eca523bc9d2add970d2e0e96278f57",
+  "changes": [
+   "square ids 0 to 71 in file order renumbered 1 to 72",
+   "witness.claim added: reported, exact-algebraic, a limitations line",
+   "softschema.schema, envelope and status added (witness.schema.yaml, witness, enforced)"
+  ],
+  "corner_strings_unchanged": true
+ },
+ "center_basis": {
+  "file": "n072-center-basis.json",
+  "bytes": 36584,
+  "sha256": "80aa76c7f1724f542b3cf929ed4bfa987bd48322793fb3e4286660d7f0f7b36a"
+ }
+}

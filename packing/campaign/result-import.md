@@ -17,8 +17,8 @@ The rest has an owner, and is not repeated here:
   lineage credit, project and tool attribution, and case-specific exceptions.
 - [The frontier README](../frontier/README.md#adding-or-reviewing-a-result) owns the
   rules and fields of the records.
-- [The synopsis](../../SYNOPSIS.md#result-import-and-efficient-confirmation) owns the
-  workflow contracts, and how a W2 phase chooses and prices a check.
+- [The synopsis](../../operating-rules.md#result-import-and-efficient-confirmation) owns
+  the workflow contracts, and how a W2 phase chooses and prices a check.
 - [New Result Publication](documentation-pass.md#new-result-publication) owns the
   commands that render and check a changed record.
 
@@ -773,6 +773,14 @@ credit.
   Credit is read from the source’s own files, now and not after the review, and names
   each person as [epistemics.md](../../epistemics.md#parallel-projects-and-their-credit)
   says: by name, not by a handle.
+  Once the key is in `bibliography.yaml`, run
+  `python -m devtools.contributor_census --reconcile` from `packing/`. It takes no
+  argument: it rewrites `packing/contributors/occurrences.yaml` against every live
+  credit field, enters each new span unresolved for identity review, and exits 3 if it
+  drops a resolved join.
+  The records tier does not run the census test that refuses an unreviewed span, and the
+  hosted pull-request shards do: on 25 December 2026 it was suite-d that failed, when a
+  retention left this step out.
 
 ## Stage 3: Record
 
@@ -860,6 +868,10 @@ register entry or its evidence cites and no coverage entry holds, by its key or 
 citing its evidence (think-g6d5), and `devtools.check_results` an entry whose scope its
 evidence does not cover, or a recent case bound, upper or lower, that no entry covers
 (think-506q).
+
+A result dated into a past week changes the homepage activity chart’s pinned weeks, so
+run `tests/test_news_highlights.py` too: T-595, T-597 and T-600, dated into the week of
+14 December, failed it in hosted CI on 29 December (review F of PR 1504, F1).
 
 ## Stage 4: Validate
 
@@ -1082,7 +1094,7 @@ refuses one in either.
 
 A case record’s two upper lanes hold one certificate, that of the case’s **house best
 packing**, which the synopsis defines under
-[The measurements](../../SYNOPSIS.md#the-measurements).
+[The measurements](../../conventions.md#the-measurements).
 At every count the house best packing is the smallest of the current one and every
 packing whose certificate has passed [stage 4](#stage-4-validate), whoever found it: a
 validated packing smaller than the house best packing replaces it, and a larger one
@@ -1814,9 +1826,27 @@ own score, with the result in its `result_ids`. S3 News stays optional, as
    `uv run --frozen --all-extras --group dev python -m devtools.import_changelog --pr NNN
    --significance-rationale "..." --output "$TMPDIR/changelog-candidate.yaml"` with the
    merged pull request’s number.
-   Bring its delivery row, its coverage number and the reviewed entry into
-   `site-changelog.yaml`, dated the delivery’s merge day as the record requires, and
-   render with `python -m devtools.render_changelog`.
+   Where `gh pr view` is refused, as it is where GitHub GraphQL is, pass `--metadata`
+   instead of `--pr`: a JSON array of that command’s `--json` fields built from
+   `gh api repos/jlevy/squares/pulls/NNN`, so the tool still checks the delivery against
+   `main` (a REST fetch path is `think-zw7u`). Bring its delivery row, its coverage
+   number and the reviewed entry into `site-changelog.yaml`, dated the delivery’s merge
+   day as the record requires, and render with `python -m devtools.render_changelog`.
+   When the new item becomes the newest at its level, update and run
+   `tests/test_news_highlights.py` and `tests/test_changelog_publication.py`, which pin
+   the homepage box by id, and run `tests/test_home_recent.py`, which holds the box and
+   the Changelog log under their byte ceilings.
+   A heavy card is shortened, not the box’s ceiling raised: PR 1495’s News title lost
+   its five math spans for that reason.
+   Those tests do not measure the page itself, so run
+   `uv run --frozen --all-extras --group dev python -m devtools.measure_news_page bytes`
+   too: it prints `news.html`’s bytes against the budget `site_urls.page_budget` gives
+   the page and the trip point `measure_news_page.TRIP_MARGIN` bytes under it (1,000,000
+   and 850,000 bytes on 29 December 2026), and a page near or past the trip point owes
+   the owner the `decision` bead that “The page’s room” in
+   [the News plan’s Process](../../docs/project/specs/active/plan-2026-10-23-news-pr-feed.md#process)
+   asks for. The records tier does not run these tests, and hosted CI does (deriving the
+   lead from the record instead is `think-2umh`).
 3. **The gate is the backstop.** The records tier’s “synopsis agrees with the artifacts”
    step, which pull-request CI runs, passes `--announcement-base` to
    `devtools.render_changelog`. A result registered or raised on the branch under test

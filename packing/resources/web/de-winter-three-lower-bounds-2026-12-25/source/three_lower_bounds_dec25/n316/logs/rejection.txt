@@ -1,0 +1,18 @@
+REJECT wrong spacing | REJECTED: wrong certificate type, board, mesh or scale
+REJECT truncated table | REJECTED: entry missing, negative or too large
+REJECT extra data | REJECTED: extra data or read error
+REJECT negative weight | REJECTED: entry missing, negative or too large
+REJECT out of range | REJECTED: entry missing, negative or too large
+REJECT asymmetric area | REJECTED: diagonal symmetry
+REJECT well-formed over budget | REJECTED: mass must be strictly below 316
+REJECT remove area | root 0: nonpositive lower bound in ticks (-45209577277879)
+REJECT remove lines | root 0: nonpositive lower bound in ticks (-4611686018427387904)
+REJECT halve all weights | root 0: nonpositive lower bound in ticks (-1266634506277045)
+Upright knots per axis 817 unordered pairs 334153
+Upright minimum excess -664076347006186709705/1328165573307087716352 -0.49999515147246204 at starts 49137/16384 16379/16384
+REJECT skip occupied root | root 0: invalid exclusion (0)
+REJECT early leaf | root 0: box too wide (0)
+REJECT unknown opcode | root 0: unknown operation (33)
+REJECT extra root | REJECTED: extra roots
+REJECT truncated tree | root 314927: missing line break (0)
+PASS 15 C rejection tests and 1 Python upright rejection

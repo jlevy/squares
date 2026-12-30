@@ -1,0 +1,19 @@
+K^2 - total mass = 22306929271808 / 2473901162496 = 9.016903993570142..., so c = 9
+start column  0 done: bounds 26684782, accepted boxes 8537492, special 18274, open 0, 26 s
+start column  1 done: bounds 53474826, accepted boxes 17098991, special 36750, open 0, 54 s
+start column  2 done: bounds 81389509, accepted boxes 25796079, special 55337, open 0, 82 s
+start column  3 done: bounds 111577863, accepted boxes 34893276, special 74521, open 0, 110 s
+start column  4 done: bounds 141562049, accepted boxes 43886636, special 94405, open 0, 141 s
+start column  5 done: bounds 170610326, accepted boxes 52816488, special 114256, open 0, 170 s
+start column  6 done: bounds 200168487, accepted boxes 62075979, special 134773, open 0, 202 s
+start column  7 done: bounds 230416215, accepted boxes 71648233, special 155693, open 0, 236 s
+start column  8 done: bounds 262994000, accepted boxes 82016582, special 176984, open 0, 270 s
+start column  9 done: bounds 297829406, accepted boxes 92965321, special 198826, open 0, 306 s
+start column 10 done: bounds 334756675, accepted boxes 104611010, special 221029, open 0, 346 s
+start column 11 done: bounds 373518892, accepted boxes 116859627, special 243524, open 0, 385 s
+start column 12 done: bounds 414128805, accepted boxes 129719851, special 266507, open 0, 424 s
+start column 13 done: bounds 455354253, accepted boxes 142845136, special 289817, open 0, 462 s
+start column 14 done: bounds 493060702, accepted boxes 154581208, special 393732, open 0, 499 s
+start column 15 done: bounds 493135696, accepted boxes 154583528, special 650626, open 0, 499 s
+smallest accepted bound: 87006 ticks of 1/(576*2^44)
+PROVED: s(31^2-9) = s(952) = 31

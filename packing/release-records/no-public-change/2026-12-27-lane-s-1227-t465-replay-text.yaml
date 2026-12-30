@@ -1,0 +1,40 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane S of 27 December 2026 (lane-s-1227, under think-sy2r and think-94pq): record
+  text only. T-465's claim, composition, unfinished_confirmations and next_rung say that
+  the addendum of 24 December 2026 to the stage 4 review of #1357 (#1409) replayed the
+  remaining 18 decide +native evaluations, all 18 returning true, at a measured 14.97
+  CPU-hours, that all 27 were computed within one run with the top theorem's axiom report
+  equal to the producer's, and what V3/C3 and V4/C4 still need, and a dated T-465 notes
+  paragraph records the change; the two T-465 evidence entries, the n = 28 case record,
+  the coverage and bibliography notes and the entry for #1357 in result-requests.yaml
+  carry dated text to the same effect, and RESULTS.md is regenerated. No result is added,
+  and no rung, status, significance, bound, house or credit holder changes. Measured by
+  the coordinator (coord-1225) on the pass's tree at 09272c7ec5 against main at
+  8df48af792: devtools.compare_paper_renders rendered each paper into empty site
+  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
+  this tree and once with 8df48af792's copies of the pass's fifteen changed inputs swapped
+  in. paper:n11-optimality-review, paper:n11-threshold-bound-review and
+  paper:square-packing-methods-survey are byte-identical across the three renders, 43
+  files each; paper:n11-lower-bounds-explainer is deterministic across its 55 files and
+  differs from the baseline only in papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md, in the routine register-total count, from 531 to
+  532, which is T-532's. No PDF is printed, and every paper keeps its version: v0.4.36,
+  v0.1.11, v0.1.4 and v0.2.7.

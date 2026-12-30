@@ -1,0 +1,10 @@
+# Review of issue 1421, lane-r1421: findings and the receipts made after the checker freeze.
+# Frozen 2026-12-24 UTC, before the review document was written.
+# r1421_slabs.py and its receipt were written after the source's programs were read: a diagnostic
+# of the reviewer's own tile test. sha256sum -c from the packet directory.
+91dab51d22506a1dda572384b0483f13d228d4661565e564921930d66b57f256  frozen/findings.txt
+6648e30f195f8f3b2a5c5dce4148568c8b8387cc1d396298fddc14eea7b7bd38  out/custody.txt
+d8472be99ff99d72751192ae4a24789c00d4fa596b899d01e4dc37d9b883e967  out/source-runs.txt
+ccf64f510a59653016e062fb5484cc8c16ec0918a037066e7f00100f2d8c4176  out/slabs.json
+1000f7e6ae7dbefa5c2a4ff18430cf8b22318f2970f2636f56a19eda85932972  programs/r1421_custody.sh
+8fe3e09adefec00a628fe2cd4070b192715659c2baa13616c55ff219482a5b01  programs/r1421_slabs.py

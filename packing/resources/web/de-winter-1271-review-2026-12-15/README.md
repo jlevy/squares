@@ -4,7 +4,9 @@ Clean-room exact verifier, dual-route tamper-control driver, and compact receipt
 Stage 4 mathematical review
 [`docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md`](../../../../docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md).
 
-Subjects: `eight-refinements.zip` (`755,446` bytes, SHA-256
+Subjects:
+[`eight-refinements.zip`](https://github.com/user-attachments/files/36405298/eight-refinements.zip)
+(`755,446` bytes, SHA-256
 `6e5ebf1394c342d3b0c778e20e92619374afe2474c9adeccc4983e1d57fef245`), attached to GitHub
 issue [#1271](https://github.com/jlevy/squares/issues/1271) by Joost de Winter
 (`@JoostdeWinter`), holding eight rational-corner `Witness/v2` refinements of public

@@ -1,0 +1,46 @@
+{
+ "file": "/home/user/wt-s4/packing/cases/regularized_drawings/think-307l-2026-12-27/adopt-2026-12-27-n72-evand/n-072/view-solved.yaml.gz",
+ "sha256": "d7380f1c18400a7195947e7914b3dc55a56e69db5b33ac57306ef126470d9c6b",
+ "form": "Witness/v2 center-basis (own line parser)",
+ "header_comments": [],
+ "accepted": true,
+ "n": 72,
+ "side": "1799912572716001991838837223701/200000000000000000000000000000",
+ "side_float": 8.99956286358001,
+ "non_unit_squares": [],
+ "squares_outside": [],
+ "least_wall_clearance": "1/200000000000000000000",
+ "least_wall_clearance_float": 5e-21,
+ "least_wall_clearance_at": [
+  6,
+  "left"
+ ],
+ "corner_coordinates_on_a_wall": 0,
+ "extent_x": [
+  "1/200000000000000000000",
+  "224989071589500248979729652962618059/25000000000000000000000000000000000"
+ ],
+ "extent_y": [
+  "1/200000000000000000000",
+  "224989071589500248979729652962618059/25000000000000000000000000000000000"
+ ],
+ "slack_x": 1.000000000027764e-20,
+ "slack_y": 1.000000000027764e-20,
+ "pairs_tested_method_a": 2556,
+ "pairs_tested_method_b": 2556,
+ "overlapping_pairs_method_a": [],
+ "overlapping_pairs_method_b": [],
+ "touching_pairs_method_a": [],
+ "method_a_b_disagreements": [],
+ "pairs_decided_by_disc_filter": 2402,
+ "disc_filter_disagreements": [],
+ "least_pair_separation": "662881413213223379257095023533418756446569497344564696029530936901149093102076301397/66288141321322404216036587109425427151804744241457145889191420742752900000000000000000000000000000000000",
+ "least_pair_separation_float": 9.99999999999999e-21,
+ "least_pair_separation_pair_0based": [
+  1,
+  20
+ ],
+ "least_pair_separation_normal": "e_i",
+ "least_pair_euclidean_distance_float": 9.99999999999999e-21,
+ "cpu_seconds": 1.09
+}

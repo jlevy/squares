@@ -1,0 +1,34 @@
+# .venv/bin/python -I resources/web/de-winter-pdf-sources-2026-12-29/checks/pdf_sources.py resources/web/de-winter-pdf-sources-2026-12-29/square-packing resources/web/de-winter-s775-s832-exact-2026-12-29/square-packing/s775_s832_proof resources/web/de-winter-s891-s1671-exact-2026-12-29/square-packing/s891_s1671_proof
+# Python 3.14.7, 2026-12-29
+== s775_s832_proof
+input new README 147212591fce0b84bf7266c35bb633c9de9b537d8efbc720c6aec442368627b1
+input new SHA256SUMS 6100126aef880faa1f2a644611aadc6ea2e8b05c35e189e1fd492de95ff9c949
+input old README 6ebb2e07ccbc68baa864f3692548b3652553e0e29a68742cb6995a0b935d3455
+input old SHA256SUMS 7ed47ca34d390f4ea099e3c06a68130d8bc356fe567ea19a7864712e854b1ced
+input retained PDF 8e939af7cb3876c651440d0e0194b62d4d4046fc60f799bc50b9ebd68300c8d2
+PDF digest at 8323c89 is the retained PDF's: True
+SHA256SUMS lines changed: ['README.md']
+README line at 8323c89 is the retained README's digest: True
+README lines changed: [(5, 5)]
+the change adds only the sentence: True
+control, one more word changed in the README: refused True
+control, the PDF's digest altered in SHA256SUMS: refused True
+== s891_s1671_proof
+input new README cff870d9af61566225466b30b73ad469e6a2e99ebb818949a77eab200143aa92
+input new SHA256SUMS 1157893ea0493556e1e0003933b33d63d27c747a8fb7c8f37b3587f6ee2b77a3
+input old README 120019ca195f8ae5b4b2ca182ff4631c6fae0d45081cffd7f6b8aefb6a8ae050
+input old SHA256SUMS 7d3e1318f1adf8f335ff9dd7cb85ffcffa671a5a781232b94e9c7aca9ff84c5e
+input retained PDF 19f738198a821596a9c3f44e3f05bd2551ccd4cf8ba87377b4c469d00a40436f
+PDF digest at 8323c89 is the retained PDF's: True
+SHA256SUMS lines changed: ['README.md']
+README line at 8323c89 is the retained README's digest: True
+README lines changed: [(54, 54)]
+the change adds only the sentence: True
+control, one more word changed in the README: refused True
+control, the PDF's digest altered in SHA256SUMS: refused True
+== pdf_sources timings against s775_s832_proof/Replay.md
+plain28.json threads, CPU, wall (8, 713.58, 95.12); Replay.md (8, 713.58, 95.12): equal
+plain29.json threads, CPU, wall (8, 723.74, 102.6); Replay.md (8, 723.74, 102.6): equal
+guided28.json threads, CPU, wall (8, 380.34, 48.56); Replay.md (8, 380.34, 48.56): equal
+guided29.json threads, CPU, wall (8, 406.89, 59.31); Replay.md (8, 406.89, 59.31): equal
+PASSED

@@ -36,10 +36,11 @@ if TYPE_CHECKING:
 #: Significance scores ordered from baseline (bottom, darkest) to top (lightest).
 SIGNIFICANCE_ORDER: tuple[int, ...] = (5, 4, 3, 2, 1)
 
-#: Start of the continuous modern research series. Earlier classical literature results
-#: (e.g., 1979-2018) are stated transparently in the subtitle rather than distorting a
-#: uniform weekly/daily calendar axis across nearly five decades.
-SERIES_START = date(2026, 1, 1)
+#: Start of the continuous modern research series (`By Week` and `By Day`). Earlier
+#: historical literature results (1975-Jul 2026) stay visible in the subtitle and on the
+#: all-time `By Year` timeline rather than leaving a half-year empty stretch in weekly/daily
+#: views.
+SERIES_START = date(2026, 8, 1)
 
 
 @dataclass(frozen=True, slots=True)
@@ -452,21 +453,26 @@ def _render_svg(buckets: Sequence[ActivityBucket], *, granularity: str) -> str:
 def _daily_payload_json(
     daily: Sequence[ActivityBucket],
     modern: Sequence[ResultPoint],
+    earlier: Sequence[ResultPoint] = (),
 ) -> str:
-    """Compact JSON payload driving both the lazy Daily SVG and bar tooltip credits.
+    """Compact JSON payload driving the lazy Daily & By-Year SVGs and bar tooltip credits.
 
-    Stores only the start date (`d0`), a frequency-ordered `names` table, and per-day
-    item lists `[[sig, typeIdx, ...nameIndices], ...]`. `activity-chart.js` derives
-    day labels, ISO week indices, and stacked cell tallies on the fly so `news.html`
-    stays comfortably within its 700,000-byte published HTML budget.
+    Stores the modern start date (`d0`), a frequency-ordered `names` table covering both
+    modern and historical contributors, per-day item lists `days` for `day >= SERIES_START`,
+    and a sparse `earlierYears` map keyed by year string for `day < SERIES_START` only.
+    `activity-chart.js` derives day labels, ISO week indices, full-span yearly buckets
+    (`earlierYears` + `days`), and stacked cell tallies on the fly so published HTML stays
+    compact.
     """
     peak = max((bucket.total for bucket in daily), default=0)
     y_max, y_ticks = nice_y_max(peak)
 
+    all_points = [*modern, *earlier]
     name_counts: Counter[str] = Counter()
     points_by_day: dict[date, list[ResultPoint]] = {}
     for point in modern:
         points_by_day.setdefault(point.day, []).append(point)
+    for point in all_points:
         for name in point.credits:
             name_counts[name] += 1
 
@@ -491,6 +497,28 @@ def _daily_payload_json(
         ]
         days_payload.append(items)
 
+    points_by_earlier_year: dict[int, list[ResultPoint]] = {}
+    for point in earlier:
+        points_by_earlier_year.setdefault(point.day.year, []).append(point)
+    earlier_years: dict[str, list[list[int]]] = {}
+    for year in sorted(points_by_earlier_year):
+        year_points = sorted(
+            points_by_earlier_year[year],
+            key=lambda p: (-p.sig, p.day, _result_sort_key(p.result_id), p.order),
+        )
+        earlier_years[str(year)] = [
+            [
+                p.sig,
+                _GROUP_TO_INDEX[p.group_key],
+                *(name_to_idx[name] for name in p.credits),
+            ]
+            for p in year_points
+        ]
+
+    all_years = [p.day.year for p in all_points]
+    y0 = min(all_years) if all_years else SERIES_START.year
+    y_end = max(all_years) if all_years else SERIES_START.year
+
     payload = {
         "view": [VIEW_WIDTH, VIEW_HEIGHT, PAD_LEFT, PAD_RIGHT, PAD_TOP, PAD_BOTTOM],
         "yMax": y_max,
@@ -499,6 +527,9 @@ def _daily_payload_json(
         "d0": daily[0].start.isoformat() if daily else "",
         "names": names,
         "days": days_payload,
+        "y0": y0,
+        "yEnd": y_end,
+        "earlierYears": earlier_years,
     }
     # Escape `</` so the JSON stays safe inside `<script type="application/json">`.
     return json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
@@ -681,13 +712,18 @@ def _render_from_points(points: Iterable[ResultPoint]) -> str:
     if not weekly:
         return ""
 
+    all_points = [*modern, *earlier]
     first_pub = min(p.day for p in modern)
     since_label = first_pub.strftime("%b %Y")
     earlier_note = ""
     if earlier:
         years = [p.day.year for p in earlier]
         min_year, max_year = min(years), max(years)
-        span = f"{min_year}\u2013{max_year}" if min_year != max_year else str(min_year)
+        if max_year == SERIES_START.year and SERIES_START.month > 1:
+            end_label = (SERIES_START - timedelta(days=1)).strftime("%b %Y")
+            span = f"{min_year}\u2013{end_label}"
+        else:
+            span = f"{min_year}\u2013{max_year}" if min_year != max_year else str(min_year)
         earlier_note = f" (+ {len(earlier)} earlier, {span})"
 
     week_peak = max((b.total for b in weekly), default=0)
@@ -700,6 +736,15 @@ def _render_from_points(points: Iterable[ResultPoint]) -> str:
             type_totals[gkey] += n
             sig_totals[sig] += n
 
+    all_type_totals: Counter[str] = Counter(p.group_key for p in all_points)
+    all_sig_totals: Counter[int] = Counter(p.sig for p in all_points)
+    year_counts: Counter[int] = Counter(p.day.year for p in all_points)
+    y0 = min(year_counts)
+    y_end = max(year_counts)
+    year_span_count = y_end - y0 + 1
+    year_span_label = f"{y0}\u2013{y_end}" if y0 != y_end else str(y0)
+    active_years = len(year_counts)
+
     week_summary = (
         f"{len(modern)} published since {since_label}{earlier_note} \u00b7 "
         f"{len(weekly)} weeks \u00b7 peak {week_peak}/wk"
@@ -707,6 +752,10 @@ def _render_from_points(points: Iterable[ResultPoint]) -> str:
     day_summary = (
         f"{len(modern)} published since {since_label}{earlier_note} \u00b7 "
         f"{len(daily)} days ({active_days} active) \u00b7 peak {day_peak}/day"
+    )
+    year_summary = (
+        f"{len(all_points)} published across {year_span_label} \u00b7 "
+        f"{year_span_count} year{'s' if year_span_count != 1 else ''} ({active_years} active)"
     )
 
     legend_buttons = "".join(
@@ -716,7 +765,9 @@ def _render_from_points(points: Iterable[ResultPoint]) -> str:
         f'<span class="site-activity-swatch" data-type="{group.key}" data-s="4" '
         f'aria-hidden="true"></span>'
         f'<span class="site-activity-type-name">{html.escape(group.short_label)}</span>'
-        f'<span class="site-activity-type-count" data-activity-type-count="{group.key}">'
+        f'<span class="site-activity-type-count" data-activity-type-count="{group.key}" '
+        f'data-modern-count="{type_totals[group.key]}" '
+        f'data-all-count="{all_type_totals[group.key]}">'
         f"{type_totals[group.key]}</span>"
         f"</button>"
         for group in TYPE_GROUPS
@@ -728,14 +779,16 @@ def _render_from_points(points: Iterable[ResultPoint]) -> str:
         f'title="Significance S{sig}">'
         f'<span class="site-activity-swatch" data-s="{sig}" aria-hidden="true"></span>'
         f'<span class="site-activity-sig-name">S{sig}</span>'
-        f'<span class="site-activity-type-count" data-activity-sig-count="{sig}">'
+        f'<span class="site-activity-type-count" data-activity-sig-count="{sig}" '
+        f'data-modern-count="{sig_totals[sig]}" '
+        f'data-all-count="{all_sig_totals[sig]}">'
         f"{sig_totals[sig]}</span>"
         f"</button>"
         for sig in SIGNIFICANCE_ORDER
     )
 
     weekly_svg = _render_svg(weekly, granularity="week")
-    daily_json = _daily_payload_json(daily, modern)
+    daily_json = _daily_payload_json(daily, modern, earlier)
 
     return (
         '<figure class="site-activity" data-activity-chart '
@@ -750,6 +803,10 @@ def _render_from_points(points: Iterable[ResultPoint]) -> str:
         "</div>\n"
         '<div class="site-tabs site-chooser-small" role="group" '
         'aria-label="Chart granularity">\n'
+        '<button type="button" data-activity-granularity="year" aria-pressed="false" '
+        f'title="All-time timeline by publication year '
+        f'({html.escape(year_span_label, quote=True)})">'
+        "By Year</button>\n"
         '<button type="button" data-activity-granularity="week" aria-pressed="true">'
         "By Week</button>\n"
         '<button type="button" data-activity-granularity="day" aria-pressed="false">'
@@ -761,12 +818,16 @@ def _render_from_points(points: Iterable[ResultPoint]) -> str:
         '<p class="site-activity-title">Published Results Over Time</p>\n'
         f'<p class="site-activity-summary" data-activity-summary '
         f'data-since-label="{html.escape(since_label, quote=True)}" '
+        f'data-year-span="{html.escape(year_span_label, quote=True)}" '
         f'data-total-modern="{len(modern)}" '
+        f'data-total-all="{len(all_points)}" '
+        f'data-year-summary="{html.escape(year_summary, quote=True)}" '
         f'data-week-summary="{html.escape(week_summary, quote=True)}" '
         f'data-day-summary="{html.escape(day_summary, quote=True)}">'
         f"{html.escape(week_summary)}</p>\n"
         "</div>\n"
         '<div class="site-activity-stage" data-activity-stage>\n'
+        '<div class="site-activity-panel" data-activity-panel="year" hidden></div>\n'
         f'<div class="site-activity-panel" data-activity-panel="week">{weekly_svg}</div>\n'
         '<div class="site-activity-panel" data-activity-panel="day" hidden>'
         f'<script type="application/json" data-activity-daily>{daily_json}</script>'

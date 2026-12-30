@@ -14,6 +14,7 @@ interface SquaresMathLoadControl {
     domContentLoaded: number | null;
     earlyEventsStarted: number | null;
     earlyEventsCompleted: number | null;
+    resizeObserved: number | null;
     released: number | null;
   };
 }

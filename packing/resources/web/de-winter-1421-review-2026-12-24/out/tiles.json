@@ -1,0 +1,2270 @@
+{
+ "cases": [
+  {
+   "k": 28,
+   "j": 1,
+   "n": 775,
+   "w": 1.11,
+   "d": 0.74,
+   "beta": 0.010201,
+   "e": 0.041455,
+   "slabs": 48,
+   "tolerance": 2e-05,
+   "self_tests": {
+    "cost_of_the_board": 1.1253173427845569,
+    "closed_form_2eTS_minus_e2T2": 1.1253173427845538,
+    "cost_difference": 3.1086244689504383e-15,
+    "rectangle_by_pieces": 16.110676125286847,
+    "rectangle_direct": 16.110676125286837,
+    "rectangle_difference": 1.0658141036401503e-14,
+    "passed": true
+   },
+   "tiles": 1880,
+   "by_kind": {
+    "strip": {
+     "tiles": 891,
+     "least_slack_direct": 0.0001989245674036827,
+     "least_slack_price": 0.0001989245674036827,
+     "below": 0
+    },
+    "neither axis interior": {
+     "tiles": 798,
+     "least_slack_direct": 0.00041083993283663094,
+     "least_slack_price": 0.00041083993283663094,
+     "below": 0
+    },
+    "one axis interior": {
+     "tiles": 973,
+     "least_slack_direct": 0.0002045031041662065,
+     "least_slack_price": 0.00028692221015947186,
+     "below": 0
+    },
+    "both axes interior": {
+     "tiles": 109,
+     "least_slack_direct": 2.489418084297701e-06,
+     "least_slack_price": 2.489418084297701e-06,
+     "below": 0
+    },
+    "on the wall": {
+     "tiles": 350,
+     "least_slack_direct": 0.0003046523144860524,
+     "least_slack_price": 0.0003702042349884795,
+     "below": 0
+    },
+    "upright on the wall": {
+     "tiles": 120,
+     "least_slack_direct": 0.0002045031041662065,
+     "least_slack_price": 0.00028692221015947186,
+     "below": 0
+    },
+    "top strip": {
+     "tiles": 36,
+     "least_slack_direct": 0.00040956682729288013,
+     "least_slack_price": 0.00040956682729288013,
+     "below": 0
+    },
+    "left strip": {
+     "tiles": 38,
+     "least_slack_direct": 0.0005666728440620328,
+     "least_slack_price": 0.0005666728440620328,
+     "below": 0
+    },
+    "right strip": {
+     "tiles": 44,
+     "least_slack_direct": 0.00016974349881440642,
+     "least_slack_price": 0.00016974349881440642,
+     "below": 0
+    },
+    "corner": {
+     "tiles": 341,
+     "least_slack_direct": 0.0003397313466197843,
+     "least_slack_price": 0.0003397313466197843,
+     "below": 0
+    },
+    "centre": {
+     "tiles": 60,
+     "least_slack_direct": 2.489418084297701e-06,
+     "least_slack_price": 2.489418084297701e-06,
+     "below": 0
+    }
+   },
+   "inequality_7_sampled_violations": 0,
+   "inequality_7_largest_direct_minus_bound": 1.1102230246251565e-16,
+   "tiles_that_turn": 396,
+   "largest_loss_direct": 0.0025578750758045166,
+   "largest_loss_bound": 0.003749827569081921,
+   "largest_ratio_direct_to_bound": 0.9044724382492865,
+   "descents": [
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 15.396859571011131,
+      "y": 0.5001,
+      "phi": 0.0,
+      "slack_direct": 0.0002045031041662065
+     },
+     "to": {
+      "x": 15.43758222726113,
+      "y": 0.5001,
+      "phi": 0.0001953125,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0004285475987968,
+      "cost": 0.00022912772092716926,
+      "H": 0.015254095893755485,
+      "loss_direct": -8.382849969734707e-12,
+      "loss_price": 5.5187627715431004e-05,
+      "slack_direct": 0.00019941986948682756,
+      "slack_price": 0.0002546075055851085
+     }
+    },
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 15.36374228840508,
+      "y": 0.5001,
+      "phi": 0.0,
+      "slack_direct": 0.00020823349868895124
+     },
+     "to": {
+      "x": 15.437570413405078,
+      "y": 0.5001,
+      "phi": 0.0001953125,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.000428576885187,
+      "cost": 0.0002291571949860642,
+      "H": 0.015256057292798286,
+      "loss_direct": -8.38384917045687e-12,
+      "loss_price": 5.51947238397067e-05,
+      "slack_direct": 0.00019941968181713524,
+      "slack_price": 0.0002546144140406911
+     }
+    },
+    {
+     "from": {
+      "kind": "left strip",
+      "x": 12.524302171329449,
+      "y": 12.849013939734546,
+      "phi": 0.09395992243722785,
+      "slack_direct": 0.0009581034008786437
+     },
+     "to": {
+      "x": 12.522192796329449,
+      "y": 12.545088158484551,
+      "phi": 0.05450679743722785,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0026651714556065,
+      "cost": 0.0018150320566292445,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0008501393989772742,
+      "slack_price": 0.0008501393989772742
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.355684636126634,
+      "y": 13.139972522167751,
+      "phi": 0.6779093197227382,
+      "slack_direct": 0.003455962006390584
+     },
+     "to": {
+      "x": 12.385684636126634,
+      "y": 13.054972522167752,
+      "phi": 0.7760538509727382,
+      "interior": [
+       false,
+       true
+      ],
+      "mu": 1.0124207606869096,
+      "cost": 0.010567042747499155,
+      "H": 0.21764569950039356,
+      "loss_direct": 6.268310992485482e-08,
+      "loss_price": 8.858452616100634e-05,
+      "slack_direct": 0.0018537806225203297,
+      "slack_price": 0.0019423024655714112
+     }
+    },
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 15.484443869997131,
+      "y": 0.5001,
+      "phi": 0.0,
+      "slack_direct": 0.00041083993283663094
+     },
+     "to": {
+      "x": 15.437568869997133,
+      "y": 0.5001,
+      "phi": 0.0001953125,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0004285808826263,
+      "cost": 0.0002291610468981074,
+      "H": 0.015256313546899618,
+      "loss_direct": -8.384071215061795e-12,
+      "loss_price": 5.5195650938634316e-05,
+      "slack_direct": 0.00019941982734413848,
+      "slack_price": 0.000254615486666844
+     }
+    },
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 15.506428325659346,
+      "y": 0.5001,
+      "phi": 0.0,
+      "slack_direct": 0.0005188603630866134
+     },
+     "to": {
+      "x": 15.437580669409346,
+      "y": 0.5001,
+      "phi": 0.0001953125,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.000428551378961,
+      "cost": 0.0002291316069147613,
+      "H": 0.015254354529341018,
+      "loss_direct": -8.382905480885938e-12,
+      "loss_price": 5.518856343030442e-05,
+      "slack_direct": 0.00019941976366336168,
+      "slack_price": 0.00025460833547657157
+     }
+    },
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 15.586430054563632,
+      "y": 0.5001,
+      "phi": 0.0,
+      "slack_direct": 0.0008742465589970425
+     },
+     "to": {
+      "x": 15.437582398313634,
+      "y": 0.5001,
+      "phi": 0.0001953125,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.000428547183733,
+      "cost": 0.00022912729424688183,
+      "H": 0.01525406749563872,
+      "loss_direct": -8.382849969734707e-12,
+      "loss_price": 5.518752497419306e-05,
+      "slack_direct": 0.00019941988110335385,
+      "slack_price": 0.0002546074144603969
+     }
+    },
+    {
+     "from": {
+      "kind": "centre",
+      "x": 13.971497037426422,
+      "y": 13.962544550484175,
+      "phi": 0.050812157211576676,
+      "slack_direct": 2.489418084297701e-06
+     },
+     "to": {
+      "x": 13.96817672492642,
+      "y": 13.968169550484175,
+      "phi": 1.1375961576675417e-05,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.073051942159566,
+      "cost": 0.07306125741046612,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": -9.315250900227001e-06,
+      "slack_price": -9.315250900227001e-06
+     }
+    }
+   ],
+   "least_slack_direct_after_descent": -9.315250900227001e-06,
+   "least_slack_price_sampled": 2.489418084297701e-06,
+   "passed": true,
+   "containment": {
+    "samples": 1500,
+    "least_clearance": 1.9238002187227377e-05,
+    "least_at": {
+     "X": 14.920945934937524,
+     "Y": 1.5253150578982424,
+     "angle": 0.20192819418832125,
+     "with_shift_and_turn": 1.9238002187227377e-05,
+     "turn_without_shift": -0.0003309193539940969,
+     "no_shift_no_turn": -0.0011128066863360653,
+     "shift": -0.0017466480440404553,
+     "turn": 0.0015893186556470984
+    },
+    "fails_without_the_shift": 1036,
+    "fails_with_no_shift_and_no_turn": 1394,
+    "largest_shift": 0.0024736803760987414,
+    "largest_turn": 0.008185026775357429,
+    "neither_samples": 500,
+    "neither_least_clearance": 0.00013005877452987313,
+    "shift_bound_3e_over_16_w_lambda": 0.0073086025836940315,
+    "passed": true
+   }
+  },
+  {
+   "k": 29,
+   "j": 1,
+   "n": 832,
+   "w": 1.6,
+   "d": 0.728,
+   "beta": 0.006958,
+   "e": 0.026232,
+   "slabs": 48,
+   "tolerance": 2e-05,
+   "self_tests": {
+    "cost_of_the_board": 1.0957437253325062,
+    "closed_form_2eTS_minus_e2T2": 1.0957437253325113,
+    "cost_difference": -5.10702591327572e-15,
+    "rectangle_by_pieces": 19.128650292555488,
+    "rectangle_direct": 19.12865029255548,
+    "rectangle_difference": 7.105427357601002e-15,
+    "passed": true
+   },
+   "tiles": 1886,
+   "by_kind": {
+    "strip": {
+     "tiles": 893,
+     "least_slack_direct": 7.66502172053693e-05,
+     "least_slack_price": 7.66502172053693e-05,
+     "below": 0
+    },
+    "one axis interior": {
+     "tiles": 1100,
+     "least_slack_direct": 0.0001761348702046142,
+     "least_slack_price": 0.0003736347107734934,
+     "below": 0
+    },
+    "neither axis interior": {
+     "tiles": 673,
+     "least_slack_direct": 0.0007770599339569362,
+     "least_slack_price": 0.0007770599339569362,
+     "below": 0
+    },
+    "both axes interior": {
+     "tiles": 113,
+     "least_slack_direct": -7.004712447800099e-06,
+     "least_slack_price": -7.004712447800099e-06,
+     "below": 0
+    },
+    "on the wall": {
+     "tiles": 350,
+     "least_slack_direct": 0.00042491802762669833,
+     "least_slack_price": 0.0004938300955904462,
+     "below": 0
+    },
+    "upright on the wall": {
+     "tiles": 120,
+     "least_slack_direct": 0.0001761348702046142,
+     "least_slack_price": 0.0003736347107734934,
+     "below": 0
+    },
+    "left strip": {
+     "tiles": 40,
+     "least_slack_direct": 0.00017517145995253267,
+     "least_slack_price": 0.00017517145995253267,
+     "below": 0
+    },
+    "top strip": {
+     "tiles": 46,
+     "least_slack_direct": 0.00022677638150121748,
+     "least_slack_price": 0.00022677638150121748,
+     "below": 0
+    },
+    "right strip": {
+     "tiles": 34,
+     "least_slack_direct": 0.00031544634142884574,
+     "least_slack_price": 0.00031544634142884574,
+     "below": 0
+    },
+    "corner": {
+     "tiles": 343,
+     "least_slack_direct": 7.606358507682154e-06,
+     "least_slack_price": 7.606358507682154e-06,
+     "below": 0
+    },
+    "centre": {
+     "tiles": 60,
+     "least_slack_direct": -7.004712447800099e-06,
+     "least_slack_price": -7.004712447800099e-06,
+     "below": 0
+    }
+   },
+   "inequality_7_sampled_violations": 0,
+   "inequality_7_largest_direct_minus_bound": 2.220446049250313e-16,
+   "tiles_that_turn": 448,
+   "largest_loss_direct": 0.0016271230357871591,
+   "largest_loss_bound": 0.002215181607816989,
+   "largest_ratio_direct_to_bound": 0.9432333608497668,
+   "descents": [
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.4453610861466,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "slack_direct": 0.0001761348702046142
+     },
+     "to": {
+      "x": 13.4142478048966,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0037762350813606,
+      "cost": 0.0036042314629374044,
+      "H": 0.37542491043774273,
+      "loss_direct": 0.0,
+      "loss_price": 0.0008316343567180399,
+      "slack_direct": 0.0001720036184231972,
+      "slack_price": 0.0010036379751412372
+     }
+    },
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 15.490847912759165,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "slack_direct": 0.00017818610420654692
+     },
+     "to": {
+      "x": 15.534304944009163,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0037761439659618,
+      "cost": 0.0036041443765022145,
+      "H": 0.3754159364677798,
+      "loss_direct": 0.0,
+      "loss_price": 0.000831614477744829,
+      "slack_direct": 0.00017199958945960563,
+      "slack_price": 0.0010036140672044346
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.525128514499245,
+      "y": 13.540120975377162,
+      "phi": 0.2147349104485472,
+      "slack_direct": 0.000973923008217803
+     },
+     "to": {
+      "x": 12.618253514499246,
+      "y": 13.995355350377151,
+      "phi": 0.08106303544854722,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0209718142793935,
+      "cost": 0.02078935483072514,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.00018245944866840044,
+      "slack_price": 0.00018245944866840044
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.52684920897795,
+      "y": 13.19437672089475,
+      "phi": 0.9167513099987804,
+      "slack_direct": 0.0019860465387818533
+     },
+     "to": {
+      "x": 12.706849208977946,
+      "y": 13.834376720894737,
+      "phi": 1.0567513099987804,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0187132806631256,
+      "cost": 0.018510217264239157,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0002030633988864515,
+      "slack_price": 0.0002030633988864515
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.528900845308087,
+      "y": 0.5348155580602849,
+      "phi": 1.4984913598274332,
+      "slack_direct": 0.0007770599339569362
+     },
+     "to": {
+      "x": 11.519936001558087,
+      "y": 0.5348155580602849,
+      "phi": 1.4984913598274332,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0007302620596314,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.000730262059631448,
+      "slack_price": 0.000730262059631448
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.70201771099776,
+      "y": 0.5290970592709563,
+      "phi": 0.06002938766848072,
+      "slack_direct": 0.0010165745907144697
+     },
+     "to": {
+      "x": 11.69356067974776,
+      "y": 0.5290970592709563,
+      "phi": 0.06002938766848072,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0009703134131245,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0009703134131244795,
+      "slack_price": 0.0009703134131244795
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.010439386854934,
+      "y": 0.5390014374561968,
+      "phi": 0.0814020630006226,
+      "slack_direct": 0.0010760305782477886
+     },
+     "to": {
+      "x": 11.082060480604934,
+      "y": 0.5390014374561968,
+      "phi": 0.0814020630006226,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0009395745371295,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0009395745371294506,
+      "slack_price": 0.0009395745371294506
+     }
+    },
+    {
+     "from": {
+      "kind": "centre",
+      "x": 14.508174701462622,
+      "y": 14.659733070606634,
+      "phi": 0.7099467271040704,
+      "slack_direct": -7.004712447800099e-06
+     },
+     "to": {
+      "x": 14.490674701462622,
+      "y": 14.520826820606636,
+      "phi": 0.7369779771040704,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.048923432810824,
+      "cost": 0.04893113385366276,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": -7.701042838863248e-06,
+      "slack_price": -7.701042838863248e-06
+     }
+    }
+   ],
+   "least_slack_direct_after_descent": -7.701042838863248e-06,
+   "least_slack_price_sampled": -7.004712447800099e-06,
+   "passed": true,
+   "containment": {
+    "samples": 1500,
+    "least_clearance": 6.808969352012362e-06,
+    "least_at": {
+     "X": 13.110275278962096,
+     "Y": 10.49899273633843,
+     "angle": 0.19570176373608325,
+     "with_shift_and_turn": 6.808969352012362e-06,
+     "turn_without_shift": -0.00014798314540598323,
+     "no_shift_no_turn": -0.0005191261295236504,
+     "shift": 0.000796176040918084,
+     "turn": 0.0007475319443604467
+    },
+    "fails_without_the_shift": 1036,
+    "fails_with_no_shift_and_no_turn": 1401,
+    "largest_shift": 0.001235585422477925,
+    "largest_turn": 0.00526902528005424,
+    "neither_samples": 500,
+    "neither_least_clearance": 5.3501745201134376e-05,
+    "shift_bound_3e_over_16_w_lambda": 0.00315746544116829,
+    "passed": true
+   }
+  },
+  {
+   "k": 30,
+   "j": 1,
+   "n": 891,
+   "w": 2.09,
+   "d": 0.722,
+   "beta": 0.005282,
+   "e": 0.018525,
+   "slabs": 48,
+   "tolerance": 2e-05,
+   "self_tests": {
+    "cost_of_the_board": 1.081929299691511,
+    "closed_form_2eTS_minus_e2T2": 1.081929299691519,
+    "cost_difference": -7.993605777301127e-15,
+    "rectangle_by_pieces": 22.146624459824128,
+    "rectangle_direct": 22.14662445982413,
+    "rectangle_difference": -3.552713678800501e-15,
+    "passed": true
+   },
+   "tiles": 1886,
+   "by_kind": {
+    "strip": {
+     "tiles": 895,
+     "least_slack_direct": 2.1758702812752634e-05,
+     "least_slack_price": 2.1758702812752634e-05,
+     "below": 0
+    },
+    "one axis interior": {
+     "tiles": 1098,
+     "least_slack_direct": 9.922851238080904e-05,
+     "least_slack_price": 0.00022210910892033446,
+     "below": 0
+    },
+    "neither axis interior": {
+     "tiles": 640,
+     "least_slack_direct": 0.0008317105480173392,
+     "least_slack_price": 0.0008317105480173392,
+     "below": 0
+    },
+    "both axes interior": {
+     "tiles": 148,
+     "least_slack_direct": -6.105163695722948e-06,
+     "least_slack_price": -6.105163695722948e-06,
+     "below": 0
+    },
+    "on the wall": {
+     "tiles": 350,
+     "least_slack_direct": 0.00016281109399648563,
+     "least_slack_price": 0.0005713804718791706,
+     "below": 0
+    },
+    "upright on the wall": {
+     "tiles": 120,
+     "least_slack_direct": 9.922851238080904e-05,
+     "least_slack_price": 0.00022210910892033446,
+     "below": 0
+    },
+    "right strip": {
+     "tiles": 32,
+     "least_slack_direct": 4.8942721661383165e-05,
+     "least_slack_price": 4.8942721661383165e-05,
+     "below": 0
+    },
+    "left strip": {
+     "tiles": 44,
+     "least_slack_direct": 4.274458223135075e-05,
+     "least_slack_price": 4.274458223135075e-05,
+     "below": 0
+    },
+    "top strip": {
+     "tiles": 43,
+     "least_slack_direct": 0.005946085622182418,
+     "least_slack_price": 0.005958738496370323,
+     "below": 0
+    },
+    "corner": {
+     "tiles": 342,
+     "least_slack_direct": 3.0011933513717642e-05,
+     "least_slack_price": 3.0011933513717642e-05,
+     "below": 0
+    },
+    "centre": {
+     "tiles": 60,
+     "least_slack_direct": -6.105163695722948e-06,
+     "least_slack_price": -6.105163695722948e-06,
+     "below": 0
+    }
+   },
+   "inequality_7_sampled_violations": 0,
+   "inequality_7_largest_direct_minus_bound": 3.885780586188048e-16,
+   "tiles_that_turn": 449,
+   "largest_loss_direct": 0.0013519133369411795,
+   "largest_loss_bound": 0.0015005964913152824,
+   "largest_ratio_direct_to_bound": 0.9448854516037587,
+   "descents": [
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.427342165173645,
+      "y": 0.5001,
+      "phi": 0.0,
+      "slack_direct": 9.922851238080904e-05
+     },
+     "to": {
+      "x": 13.415369508923645,
+      "y": 0.50000234375,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0020240286007445,
+      "cost": 0.0019321072596634038,
+      "H": 0.2865194838151318,
+      "loss_direct": 0.0,
+      "loss_price": 0.0004410042337186154,
+      "slack_direct": 9.192134108106141e-05,
+      "slack_price": 0.0005329255747996769
+     }
+    },
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.472529400916656,
+      "y": 0.5001,
+      "phi": 0.0,
+      "slack_direct": 0.00010259574717346245
+     },
+     "to": {
+      "x": 13.415361432166655,
+      "y": 0.50000234375,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0020240017217064,
+      "cost": 0.0019320808833281308,
+      "H": 0.2865155983348026,
+      "loss_direct": 0.0,
+      "loss_price": 0.00044099825327619527,
+      "slack_direct": 9.192083837822806e-05,
+      "slack_price": 0.0005329190916544234
+     }
+    },
+    {
+     "from": {
+      "kind": "left strip",
+      "x": 12.528339831480471,
+      "y": 14.914234690474673,
+      "phi": 0.07504708671707984,
+      "slack_direct": 0.0001191863750195643
+     },
+     "to": {
+      "x": 12.55884764398047,
+      "y": 14.913160471724673,
+      "phi": 0.06184396171707984,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0177138462151256,
+      "cost": 0.01761785676941249,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 9.598944571312731e-05,
+      "slack_price": 9.598944571312731e-05
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.624728530801436,
+      "y": 13.153709244431134,
+      "phi": 0.7619633417537868,
+      "slack_direct": 0.0005754639099008409
+     },
+     "to": {
+      "x": 12.704728530801434,
+      "y": 13.933709244431117,
+      "phi": 0.7219633417537867,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0108690565177652,
+      "cost": 0.010765001820631077,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.00010405469713407542,
+      "slack_price": 0.00010405469713407542
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.555545368906095,
+      "y": 0.5314102365282297,
+      "phi": 1.5058220618389042,
+      "slack_direct": 0.0008317105480173392
+     },
+     "to": {
+      "x": 11.583494587656094,
+      "y": 0.5314102365282297,
+      "phi": 1.5058220618389042,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0007335859080775,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0007335859080774831,
+      "slack_price": 0.0007335859080774831
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.96628740602539,
+      "y": 0.527133151058835,
+      "phi": 0.05585269276171877,
+      "slack_direct": 0.0009009741825027895
+     },
+     "to": {
+      "x": 11.895760062275393,
+      "y": 0.527133151058835,
+      "phi": 0.05585269276171877,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0007840215930013,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0007840215930012828,
+      "slack_price": 0.0007840215930012828
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.003603398501042,
+      "y": 0.5465915687295917,
+      "phi": 0.09815166520879023,
+      "slack_direct": 0.0009427202478313745
+     },
+     "to": {
+      "x": 10.943017461001043,
+      "y": 0.5465915687295917,
+      "phi": 0.09815166520879023,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.000713554299428,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0007135542994280986,
+      "slack_price": 0.0007135542994280986
+     }
+    },
+    {
+     "from": {
+      "kind": "centre",
+      "x": 15.121430441869265,
+      "y": 14.912088895553847,
+      "phi": 1.507393406365187,
+      "slack_direct": -6.105163695722948e-06
+     },
+     "to": {
+      "x": 15.127641379369264,
+      "y": 14.913163114303847,
+      "phi": 1.5067293438651872,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.034832620765215,
+      "cost": 0.03483884411370612,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": -6.22334849113837e-06,
+      "slack_price": -6.22334849113837e-06
+     }
+    }
+   ],
+   "least_slack_direct_after_descent": -6.22334849113837e-06,
+   "least_slack_price_sampled": -6.105163695722948e-06,
+   "passed": true,
+   "containment": {
+    "samples": 1500,
+    "least_clearance": 3.3938756101026257e-06,
+    "least_at": {
+     "X": 13.0882857277397,
+     "Y": 10.39936428611699,
+     "angle": 0.1983998830766641,
+     "with_shift_and_turn": 3.3938756101026257e-06,
+     "turn_without_shift": -7.874520150108477e-05,
+     "no_shift_no_turn": -0.00026862120169934833,
+     "shift": 0.0004167770591667619,
+     "turn": 0.0003811958156591244
+    },
+    "fails_without_the_shift": 1073,
+    "fails_with_no_shift_and_no_turn": 1408,
+    "largest_shift": 0.0007339236566537011,
+    "largest_turn": 0.003757277381837676,
+    "neither_samples": 500,
+    "neither_least_clearance": 2.6409963259421687e-05,
+    "shift_bound_3e_over_16_w_lambda": 0.0016934690364178774,
+    "passed": true
+   }
+  },
+  {
+   "k": 31,
+   "j": 2,
+   "n": 951,
+   "w": 2.5,
+   "d": 0.728,
+   "beta": 0.00446,
+   "e": 0.027207,
+   "slabs": 48,
+   "tolerance": 2e-05,
+   "self_tests": {
+    "cost_of_the_board": 2.1540672322973533,
+    "closed_form_2eTS_minus_e2T2": 2.1540672322973586,
+    "cost_difference": -5.329070518200751e-15,
+    "rectangle_by_pieces": 25.164598627092772,
+    "rectangle_direct": 25.164598627092776,
+    "rectangle_difference": -3.552713678800501e-15,
+    "passed": true
+   },
+   "tiles": 1886,
+   "by_kind": {
+    "strip": {
+     "tiles": 893,
+     "least_slack_direct": 2.3617210549380097e-05,
+     "least_slack_price": 2.3617210549380097e-05,
+     "below": 0
+    },
+    "one axis interior": {
+     "tiles": 1150,
+     "least_slack_direct": 0.00011387947913310201,
+     "least_slack_price": 0.0001340947321099642,
+     "below": 0
+    },
+    "both axes interior": {
+     "tiles": 139,
+     "least_slack_direct": -9.916957194038012e-06,
+     "least_slack_price": -9.916957194038012e-06,
+     "below": 0
+    },
+    "neither axis interior": {
+     "tiles": 597,
+     "least_slack_direct": 0.0007294828939048426,
+     "least_slack_price": 0.0007294828939048426,
+     "below": 0
+    },
+    "on the wall": {
+     "tiles": 350,
+     "least_slack_direct": 0.0003780621597844859,
+     "least_slack_price": 0.00043120967725452134,
+     "below": 0
+    },
+    "upright on the wall": {
+     "tiles": 120,
+     "least_slack_direct": 0.00011387947913310201,
+     "least_slack_price": 0.00024407258569412662,
+     "below": 0
+    },
+    "top strip": {
+     "tiles": 34,
+     "least_slack_direct": 9.927503852190031e-05,
+     "least_slack_price": 9.927503852190031e-05,
+     "below": 0
+    },
+    "left strip": {
+     "tiles": 40,
+     "least_slack_direct": 8.688835669480588e-05,
+     "least_slack_price": 8.688835669480588e-05,
+     "below": 0
+    },
+    "right strip": {
+     "tiles": 46,
+     "least_slack_direct": 3.827851781331576e-05,
+     "least_slack_price": 3.827851781331576e-05,
+     "below": 0
+    },
+    "corner": {
+     "tiles": 343,
+     "least_slack_direct": 2.169867311951207e-05,
+     "least_slack_price": 2.169867311951207e-05,
+     "below": 0
+    },
+    "centre": {
+     "tiles": 60,
+     "least_slack_direct": -9.916957194038012e-06,
+     "least_slack_price": -9.916957194038012e-06,
+     "below": 0
+    }
+   },
+   "inequality_7_sampled_violations": 0,
+   "inequality_7_largest_direct_minus_bound": 0.0,
+   "tiles_that_turn": 472,
+   "largest_loss_direct": 0.001923149159504145,
+   "largest_loss_bound": 0.00239294982136755,
+   "largest_ratio_direct_to_bound": 0.9449412590161477,
+   "descents": [
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.415844948740013,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "slack_direct": 0.00011387947913310201
+     },
+     "to": {
+      "x": 13.415063698740013,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0024911193381283,
+      "cost": 0.0023774228979379463,
+      "H": 0.23973069130923363,
+      "loss_direct": 0.0,
+      "loss_price": 0.0005518854985580284,
+      "slack_direct": 0.00011369644019034288,
+      "slack_price": 0.0006655819387483713
+     }
+    },
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.474575114961809,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "slack_direct": 0.0001202718228591592
+     },
+     "to": {
+      "x": 13.415063396211808,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0024911180493787,
+      "cost": 0.002377421680077942,
+      "H": 0.2397305694886114,
+      "loss_direct": 0.0,
+      "loss_price": 0.0005518852181140249,
+      "slack_direct": 0.00011369636930079561,
+      "slack_price": 0.0006655815874148205
+     }
+    },
+    {
+     "from": {
+      "kind": "right strip",
+      "x": 18.22922134836309,
+      "y": 15.006935908812972,
+      "phi": 0.8341765596018669,
+      "slack_direct": 0.0001340350927911474
+     },
+     "to": {
+      "x": 18.21482681711309,
+      "y": 15.333810908812964,
+      "phi": 0.860992965851867,
+      "interior": [
+       false,
+       true
+      ],
+      "mu": 1.0276180635578382,
+      "cost": 0.02749899027096677,
+      "H": 0.9999750360380301,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.00011907328687147528,
+      "slack_price": 0.00011907328687147528
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.504955706539254,
+      "y": 13.637696724477083,
+      "phi": 0.03383086511101986,
+      "slack_direct": 0.00036257551430055567
+     },
+     "to": {
+      "x": 12.526518206539253,
+      "y": 13.662462349477082,
+      "phi": 2.7401110198608977e-06,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.009811547755115,
+      "cost": 0.009658292042586369,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.00015325571252868854,
+      "slack_price": 0.00015325571252868854
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.339595820956188,
+      "y": 0.5419807335591033,
+      "phi": 0.08793669752131184,
+      "slack_direct": 0.0007294828939048426
+     },
+     "to": {
+      "x": 11.34320910220619,
+      "y": 0.5419807335591033,
+      "phi": 0.08793669752131184,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0006393934155215,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0006393934155215497,
+      "slack_price": 0.0006393934155215497
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.985637649541905,
+      "y": 0.5165791848055401,
+      "phi": 1.5370647035184317,
+      "slack_direct": 0.0008757623169333151
+     },
+     "to": {
+      "x": 12.073059524541904,
+      "y": 0.5165791848055401,
+      "phi": 1.5370647035184317,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0008212446077778,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0008212446077777713,
+      "slack_price": 0.0008212446077777713
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.38685978277757,
+      "y": 0.5307590547288629,
+      "phi": 1.5072169000233502,
+      "slack_direct": 0.0008825098146183485
+     },
+     "to": {
+      "x": 11.38648868902757,
+      "y": 0.5307590547288629,
+      "phi": 1.5072169000233502,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0008806640694936,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0008806640694936085,
+      "slack_price": 0.0008806640694936085
+     }
+    },
+    {
+     "from": {
+      "kind": "centre",
+      "x": 15.237830804570647,
+      "y": 15.271496314810458,
+      "phi": 0.7966555631143895,
+      "slack_direct": -9.916957194038012e-06
+     },
+     "to": {
+      "x": 15.331737054570645,
+      "y": 15.282511939810458,
+      "phi": 0.7854055631143897,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0539333777586535,
+      "cost": 0.053943875225281296,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": -1.049746662781792e-05,
+      "slack_price": -1.049746662781792e-05
+     }
+    }
+   ],
+   "least_slack_direct_after_descent": -1.049746662781792e-05,
+   "least_slack_price_sampled": -9.916957194038012e-06,
+   "passed": true,
+   "containment": {
+    "samples": 1500,
+    "least_clearance": 4.787617132739896e-06,
+    "least_at": {
+     "X": 13.121428668361997,
+     "Y": 0.8904520813846253,
+     "angle": 0.18601601257287514,
+     "with_shift_and_turn": 4.787617132739896e-06,
+     "turn_without_shift": -9.520625743020261e-05,
+     "no_shift_no_turn": -0.0003414736252007611,
+     "shift": 0.0005407334503182426,
+     "turn": 0.0004948124781971874
+    },
+    "fails_without_the_shift": 1028,
+    "fails_with_no_shift_and_no_turn": 1429,
+    "largest_shift": 0.000964083275036387,
+    "largest_turn": 0.0056693596899401455,
+    "neither_samples": 500,
+    "neither_least_clearance": 4.860060641859176e-05,
+    "shift_bound_3e_over_16_w_lambda": 0.0020978559267935243,
+    "passed": true
+   }
+  },
+  {
+   "k": 31,
+   "j": 1,
+   "n": 952,
+   "w": 2.58,
+   "d": 0.719,
+   "beta": 0.004258,
+   "e": 0.013922,
+   "slabs": 48,
+   "tolerance": 2e-05,
+   "self_tests": {
+    "cost_of_the_board": 1.0728888963462424,
+    "closed_form_2eTS_minus_e2T2": 1.0728888963462413,
+    "cost_difference": 1.1102230246251565e-15,
+    "rectangle_by_pieces": 25.164598627092786,
+    "rectangle_direct": 25.164598627092776,
+    "rectangle_difference": 1.0658141036401503e-14,
+    "passed": true
+   },
+   "tiles": 1887,
+   "by_kind": {
+    "strip": {
+     "tiles": 894,
+     "least_slack_direct": 1.2419145250942842e-05,
+     "least_slack_price": 1.2419145250942842e-05,
+     "below": 0
+    },
+    "one axis interior": {
+     "tiles": 1182,
+     "least_slack_direct": 5.62289237001504e-05,
+     "least_slack_price": 6.295883266159083e-05,
+     "below": 0
+    },
+    "both axes interior": {
+     "tiles": 124,
+     "least_slack_direct": -6.391616811186884e-06,
+     "least_slack_price": -6.391616811186884e-06,
+     "below": 0
+    },
+    "neither axis interior": {
+     "tiles": 581,
+     "least_slack_direct": 0.0007431088484624038,
+     "least_slack_price": 0.0007431088484624038,
+     "below": 0
+    },
+    "on the wall": {
+     "tiles": 350,
+     "least_slack_direct": 0.0006163721324416555,
+     "least_slack_price": 0.0007431088484624038,
+     "below": 0
+    },
+    "upright on the wall": {
+     "tiles": 120,
+     "least_slack_direct": 5.62289237001504e-05,
+     "least_slack_price": 0.00018970799171421862,
+     "below": 0
+    },
+    "right strip": {
+     "tiles": 49,
+     "least_slack_direct": 0.0019988871322863975,
+     "least_slack_price": 0.002031432914899978,
+     "below": 0
+    },
+    "top strip": {
+     "tiles": 31,
+     "least_slack_direct": 2.9964939886457237e-05,
+     "least_slack_price": 2.9964939886457237e-05,
+     "below": 0
+    },
+    "left strip": {
+     "tiles": 40,
+     "least_slack_direct": 5.931588872648379e-05,
+     "least_slack_price": 5.931588872648379e-05,
+     "below": 0
+    },
+    "corner": {
+     "tiles": 343,
+     "least_slack_direct": 4.354302339622772e-05,
+     "least_slack_price": 4.354302339622772e-05,
+     "below": 0
+    },
+    "centre": {
+     "tiles": 60,
+     "least_slack_direct": -6.391616811186884e-06,
+     "least_slack_price": -6.391616811186884e-06,
+     "below": 0
+    }
+   },
+   "inequality_7_sampled_violations": 0,
+   "inequality_7_largest_direct_minus_bound": 0.0,
+   "tiles_that_turn": 496,
+   "largest_loss_direct": 0.0009651562956308757,
+   "largest_loss_bound": 0.001145729614084028,
+   "largest_ratio_direct_to_bound": 0.9574236495673126,
+   "descents": [
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.422626065041698,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "slack_direct": 5.62289237001504e-05
+     },
+     "to": {
+      "x": 13.444481533791697,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.001284305890861,
+      "cost": 0.0012282204188465919,
+      "H": 0.24289747968771955,
+      "loss_direct": 0.0,
+      "loss_price": 0.00027829483566458896,
+      "slack_direct": 5.608547201433429e-05,
+      "slack_price": 0.00033438030767892325
+     }
+    },
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.477243558024641,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "slack_direct": 5.873938639238156e-05
+     },
+     "to": {
+      "x": 13.415876370524641,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0012273875948918,
+      "cost": 0.0011717073215858685,
+      "H": 0.23177278965787984,
+      "loss_direct": 0.0,
+      "loss_price": 0.00026554894884989655,
+      "slack_direct": 5.568027330595817e-05,
+      "slack_price": 0.0003212292221558547
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.682525444316207,
+      "y": 13.533004858942984,
+      "phi": 0.6675846701265831,
+      "slack_direct": 0.0001148276475979159
+     },
+     "to": {
+      "x": 12.701900444316207,
+      "y": 14.122379858942972,
+      "phi": 0.6725846701265831,
+      "interior": [
+       false,
+       true
+      ],
+      "mu": 1.0076061098603626,
+      "cost": 0.007545256284826899,
+      "H": 0.5069184579235544,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 6.0853575535687286e-05,
+      "slack_price": 6.0853575535687286e-05
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.523927202261277,
+      "y": 13.519386149636336,
+      "phi": 0.08728195299419467,
+      "slack_direct": 0.0001767084480778034
+     },
+     "to": {
+      "x": 12.591817827261275,
+      "y": 13.985636149636326,
+      "phi": 0.1284538279941947,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.006680324465861,
+      "cost": 0.006619985061319925,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 6.033940454116225e-05,
+      "slack_price": 6.033940454116225e-05
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.231033533517987,
+      "y": 0.5360931172964318,
+      "phi": 1.4957250757455813,
+      "slack_direct": 0.0007431088484624038
+     },
+     "to": {
+      "x": 11.232224939767988,
+      "y": 0.5360931172964318,
+      "phi": 1.4957250757455813,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0007383553641653,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0007383553641653329,
+      "slack_price": 0.0007383553641653329
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.047389423854415,
+      "y": 10.490793660457578,
+      "phi": 1.1039820083020926,
+      "slack_direct": 0.0009932056667933953
+     },
+     "to": {
+      "x": 12.047428486354416,
+      "y": 10.490793660457578,
+      "phi": 1.1244702895520928,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0009745073641279,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0009745073641278523,
+      "slack_price": 0.0009745073641278523
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.180835148837524,
+      "y": 3.5176296398677542,
+      "phi": 0.07920259958402788,
+      "slack_direct": 0.0009947163952541693
+     },
+     "to": {
+      "x": 12.172827336337523,
+      "y": 3.520129639867754,
+      "phi": 0.10170259958402789,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0007819566657072,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0007819566657072397,
+      "slack_price": 0.0007819566657072397
+     }
+    },
+    {
+     "from": {
+      "kind": "centre",
+      "x": 15.436527305891014,
+      "y": 15.4999802660923,
+      "phi": 0.696409601773852,
+      "slack_direct": -6.391616811186884e-06
+     },
+     "to": {
+      "x": 15.457152305891013,
+      "y": 15.502324016092299,
+      "phi": 0.6679721017738519,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0268295350154801,
+      "cost": 0.02683601317090097,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": -6.4781554208366565e-06,
+      "slack_price": -6.4781554208366565e-06
+     }
+    }
+   ],
+   "least_slack_direct_after_descent": -6.4781554208366565e-06,
+   "least_slack_price_sampled": -6.391616811186884e-06,
+   "passed": true,
+   "containment": {
+    "samples": 1500,
+    "least_clearance": 1.9032216669323532e-06,
+    "least_at": {
+     "X": 13.100419395019893,
+     "Y": 7.771774321587782,
+     "angle": 0.20468365381171655,
+     "with_shift_and_turn": 1.9032216669323532e-06,
+     "turn_without_shift": -4.985235333954119e-05,
+     "no_shift_no_turn": -0.00017220522368754931,
+     "shift": 0.0002546457656453782,
+     "turn": 0.0002452762922282581
+    },
+    "fails_without_the_shift": 1075,
+    "fails_with_no_shift_and_no_turn": 1431,
+    "largest_shift": 0.00047708547010039126,
+    "largest_turn": 0.002839954418999091,
+    "neither_samples": 500,
+    "neither_least_clearance": 1.8003491028761864e-05,
+    "shift_bound_3e_over_16_w_lambda": 0.0010261197228453377,
+    "passed": true
+   }
+  },
+  {
+   "k": 32,
+   "j": 2,
+   "n": 1014,
+   "w": 2.97,
+   "d": 0.724,
+   "beta": 0.00373,
+   "e": 0.021262,
+   "slabs": 48,
+   "tolerance": 2e-05,
+   "self_tests": {
+    "cost_of_the_board": 2.1392206630978685,
+    "closed_form_2eTS_minus_e2T2": 2.1392206630978694,
+    "cost_difference": -8.881784197001252e-16,
+    "rectangle_by_pieces": 28.182572794361455,
+    "rectangle_direct": 28.182572794361427,
+    "rectangle_difference": 2.842170943040401e-14,
+    "passed": true
+   },
+   "tiles": 1891,
+   "by_kind": {
+    "strip": {
+     "tiles": 896,
+     "least_slack_direct": 1.5678587383573944e-05,
+     "least_slack_price": 1.5678587383573944e-05,
+     "below": 0
+    },
+    "one axis interior": {
+     "tiles": 1192,
+     "least_slack_direct": 8.052186355689316e-05,
+     "least_slack_price": 8.184287913117275e-05,
+     "below": 0
+    },
+    "both axes interior": {
+     "tiles": 110,
+     "least_slack_direct": -9.224300158761078e-06,
+     "least_slack_price": -9.224300158761078e-06,
+     "below": 0
+    },
+    "neither axis interior": {
+     "tiles": 589,
+     "least_slack_direct": 0.0006372661319378192,
+     "least_slack_price": 0.0006372661319378192,
+     "below": 0
+    },
+    "on the wall": {
+     "tiles": 350,
+     "least_slack_direct": 0.0006564641349813272,
+     "least_slack_price": 0.0006564641349813272,
+     "below": 0
+    },
+    "upright on the wall": {
+     "tiles": 120,
+     "least_slack_direct": 8.052186355689316e-05,
+     "least_slack_price": 0.00016226803691629893,
+     "below": 0
+    },
+    "left strip": {
+     "tiles": 34,
+     "least_slack_direct": 0.00010504482024396942,
+     "least_slack_price": 0.00010504482024396942,
+     "below": 0
+    },
+    "top strip": {
+     "tiles": 40,
+     "least_slack_direct": 0.00016131227134708677,
+     "least_slack_price": 0.00016131227134708677,
+     "below": 0
+    },
+    "right strip": {
+     "tiles": 44,
+     "least_slack_direct": 6.130745620830727e-05,
+     "least_slack_price": 6.130745620830727e-05,
+     "below": 0
+    },
+    "corner": {
+     "tiles": 347,
+     "least_slack_direct": 1.7471996038968124e-05,
+     "least_slack_price": 1.7471996038968124e-05,
+     "below": 0
+    },
+    "centre": {
+     "tiles": 60,
+     "least_slack_direct": -9.224300158761078e-06,
+     "least_slack_price": -9.224300158761078e-06,
+     "below": 0
+    }
+   },
+   "inequality_7_sampled_violations": 0,
+   "inequality_7_largest_direct_minus_bound": 2.7755575615628914e-17,
+   "tiles_that_turn": 498,
+   "largest_loss_direct": 0.0015250521741395628,
+   "largest_loss_bound": 0.0018989030415248896,
+   "largest_ratio_direct_to_bound": 0.897927899726632,
+   "descents": [
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.421618756621482,
+      "y": 0.5001,
+      "phi": 0.0,
+      "slack_direct": 8.052186355689316e-05
+     },
+     "to": {
+      "x": 13.415622662871481,
+      "y": 0.50000234375,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0016312751567646,
+      "cost": 0.0015574477110172691,
+      "H": 0.20148689727612154,
+      "loss_direct": 0.0,
+      "loss_price": 0.0003579719414007464,
+      "slack_direct": 7.382744574737526e-05,
+      "slack_price": 0.0004317993871481217
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 15.279330710913948,
+      "y": 12.697701098996461,
+      "phi": 0.6696960275052265,
+      "slack_direct": 8.178758379908183e-05
+     },
+     "to": {
+      "x": 15.325209617163948,
+      "y": 12.70354094274646,
+      "phi": 0.6998132150052264,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0190662580733132,
+      "cost": 0.018985500216321234,
+      "H": 0.851629722430948,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 8.075785699195731e-05,
+      "slack_price": 8.075785699195731e-05
+     }
+    },
+    {
+     "from": {
+      "kind": "right strip",
+      "x": 19.30997069504514,
+      "y": 13.266022127044717,
+      "phi": 0.33963918939184906,
+      "slack_direct": 0.0003407623619640426
+     },
+     "to": {
+      "x": 19.30997069504514,
+      "y": 14.0460221270447,
+      "phi": 0.219639189391849,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.009387015191067,
+      "cost": 0.009305463116609842,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 8.155207445726363e-05,
+      "slack_price": 8.155207445726363e-05
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.625923091898194,
+      "y": 12.870321148199121,
+      "phi": 0.6744708827392913,
+      "slack_direct": 0.0007359918892310053
+     },
+     "to": {
+      "x": 12.705923091898192,
+      "y": 13.630321148199105,
+      "phi": 0.6744708827392913,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.006535653116066,
+      "cost": 0.006431615281488142,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.00010403783457793407,
+      "slack_price": 0.00010403783457793407
+     }
+    },
+    {
+     "from": {
+      "kind": "corner",
+      "x": 4.51061212219829,
+      "y": 11.969245686547207,
+      "phi": 0.16504409788646546,
+      "slack_direct": 0.0006372661319378192
+     },
+     "to": {
+      "x": 4.51061212219829,
+      "y": 11.975124592797208,
+      "phi": 0.16557144163646545,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0006189393397165,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0006189393397164622,
+      "slack_price": 0.0006189393397164622
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 12.292114816491873,
+      "y": 0.5173305676477875,
+      "phi": 1.5355072735872284,
+      "slack_direct": 0.0006564641349813272
+     },
+     "to": {
+      "x": 12.315064035241871,
+      "y": 0.5173305676477875,
+      "phi": 1.5355072735872284,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.000592302893938,
+      "cost": 1.591878883174354e-07,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0005921437060497618,
+      "slack_price": 0.0005921437060497618
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 12.300782046672373,
+      "y": 0.5242219716024453,
+      "phi": 1.5210992853689964,
+      "slack_direct": 0.000666824488462222
+     },
+     "to": {
+      "x": 12.308164859172374,
+      "y": 0.5242219716024453,
+      "phi": 1.5210992853689964,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0006532273990882,
+      "cost": 1.4373872884118626e-07,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0006530836603593997,
+      "slack_price": 0.0006530836603593997
+     }
+    },
+    {
+     "from": {
+      "kind": "centre",
+      "x": 16.084161200010403,
+      "y": 16.114135946794796,
+      "phi": 0.7138721560085637,
+      "slack_direct": -9.224300158761078e-06
+     },
+     "to": {
+      "x": 16.111348700010403,
+      "y": 16.111323446794795,
+      "phi": 0.7004346560085636,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0424238484103654,
+      "cost": 0.04243319220178315,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": -9.343791417752711e-06,
+      "slack_price": -9.343791417752711e-06
+     }
+    }
+   ],
+   "least_slack_direct_after_descent": -9.343791417752711e-06,
+   "least_slack_price_sampled": -9.224300158761078e-06,
+   "passed": true,
+   "containment": {
+    "samples": 1500,
+    "least_clearance": 2.847718084231232e-06,
+    "least_at": {
+     "X": 13.096690309948045,
+     "Y": 8.808765381461763,
+     "angle": 0.19632702831833906,
+     "with_shift_and_turn": 2.847718084231232e-06,
+     "turn_without_shift": -6.362173233143142e-05,
+     "no_shift_no_turn": -0.00021991054870218463,
+     "shift": 0.00034077675412191866,
+     "turn": 0.0003135356804704337
+    },
+    "fails_without_the_shift": 1048,
+    "fails_with_no_shift_and_no_turn": 1446,
+    "largest_shift": 0.0006648164466795947,
+    "largest_turn": 0.004435356883858266,
+    "neither_samples": 500,
+    "neither_least_clearance": 2.6269203143303166e-05,
+    "shift_bound_3e_over_16_w_lambda": 0.0013715690564602052,
+    "passed": true
+   }
+  },
+  {
+   "k": 32,
+   "j": 1,
+   "n": 1015,
+   "w": 3.07,
+   "d": 0.716,
+   "beta": 0.003567,
+   "e": 0.010906,
+   "slabs": 48,
+   "tolerance": 2e-05,
+   "self_tests": {
+    "cost_of_the_board": 1.0661737716280415,
+    "closed_form_2eTS_minus_e2T2": 1.0661737716280393,
+    "cost_difference": 2.220446049250313e-15,
+    "rectangle_by_pieces": 28.182572794361434,
+    "rectangle_direct": 28.182572794361427,
+    "rectangle_difference": 7.105427357601002e-15,
+    "passed": true
+   },
+   "tiles": 1883,
+   "by_kind": {
+    "strip": {
+     "tiles": 889,
+     "least_slack_direct": 1.2342370401759867e-05,
+     "least_slack_price": 1.2342370401759867e-05,
+     "below": 0
+    },
+    "one axis interior": {
+     "tiles": 1166,
+     "least_slack_direct": 3.768792912472844e-05,
+     "least_slack_price": 7.850266655778371e-05,
+     "below": 0
+    },
+    "both axes interior": {
+     "tiles": 129,
+     "least_slack_direct": -3.2033876890963375e-06,
+     "least_slack_price": -3.2033876890963375e-06,
+     "below": 0
+    },
+    "neither axis interior": {
+     "tiles": 588,
+     "least_slack_direct": 0.0006763115506249751,
+     "least_slack_price": 0.0006763115506249751,
+     "below": 0
+    },
+    "on the wall": {
+     "tiles": 350,
+     "least_slack_direct": 0.00013621754823410395,
+     "least_slack_price": 0.0001558375811369263,
+     "below": 0
+    },
+    "upright on the wall": {
+     "tiles": 120,
+     "least_slack_direct": 3.768792912472844e-05,
+     "least_slack_price": 7.850266655778371e-05,
+     "below": 0
+    },
+    "top strip": {
+     "tiles": 37,
+     "least_slack_direct": 1.1168560781080195e-05,
+     "least_slack_price": 1.1168560781080195e-05,
+     "below": 0
+    },
+    "left strip": {
+     "tiles": 47,
+     "least_slack_direct": 7.643934305903363e-06,
+     "least_slack_price": 7.643934305903363e-06,
+     "below": 0
+    },
+    "right strip": {
+     "tiles": 36,
+     "least_slack_direct": 5.440474008244333e-05,
+     "least_slack_price": 5.440474008244333e-05,
+     "below": 0
+    },
+    "corner": {
+     "tiles": 344,
+     "least_slack_direct": 2.2146841696699116e-05,
+     "least_slack_price": 2.2146841696699116e-05,
+     "below": 0
+    },
+    "centre": {
+     "tiles": 60,
+     "least_slack_direct": -3.2033876890963375e-06,
+     "least_slack_price": -3.2033876890963375e-06,
+     "below": 0
+    }
+   },
+   "inequality_7_sampled_violations": 0,
+   "inequality_7_largest_direct_minus_bound": 0.0,
+   "tiles_that_turn": 472,
+   "largest_loss_direct": 0.0007060855191349247,
+   "largest_loss_bound": 0.000949948518006745,
+   "largest_ratio_direct_to_bound": 0.9296616877669854,
+   "descents": [
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.45323637930191,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "slack_direct": 3.768792912472844e-05
+     },
+     "to": {
+      "x": 13.46835356680191,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.0008747894721195,
+      "cost": 0.0008375084159567428,
+      "H": 0.21167742708083462,
+      "loss_direct": 0.0,
+      "loss_price": 0.0001888099901138193,
+      "slack_direct": 3.7281056162754254e-05,
+      "slack_price": 0.00022609104627657354
+     }
+    },
+    {
+     "from": {
+      "kind": "upright on the wall",
+      "x": 13.45035394649394,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "slack_direct": 3.776530175001662e-05
+     },
+     "to": {
+      "x": 13.468342227743939,
+      "y": 0.5000001,
+      "phi": 0.0,
+      "interior": [
+       true,
+       false
+      ],
+      "mu": 1.00087477497154,
+      "cost": 0.0008374937138152956,
+      "H": 0.21167372488594435,
+      "loss_direct": 0.0,
+      "loss_price": 0.00018880668786572287,
+      "slack_direct": 3.728125772479757e-05,
+      "slack_price": 0.00022608794559052044
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.498365146891603,
+      "y": 13.339031907705966,
+      "phi": 1.2062045411689997,
+      "slack_direct": 0.0006722609282888985
+     },
+     "to": {
+      "x": 12.521001865641603,
+      "y": 13.339031907705966,
+      "phi": 1.2149350099189995,
+      "interior": [
+       false,
+       true
+      ],
+      "mu": 1.002441795914926,
+      "cost": 0.0019458248689584044,
+      "H": 0.16943862956669306,
+      "loss_direct": 6.494928593614446e-06,
+      "loss_price": 1.1335067612512666e-05,
+      "slack_direct": 0.0005024659745613137,
+      "slack_price": 0.000507306113580212
+     }
+    },
+    {
+     "from": {
+      "kind": "strip",
+      "x": 12.596846722398045,
+      "y": 13.234757406667537,
+      "phi": 0.5540821693958603,
+      "slack_direct": 0.0008990273999642758
+     },
+     "to": {
+      "x": 13.036846722398035,
+      "y": 13.954757406667522,
+      "phi": 0.5940821693958603,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0050554946637213,
+      "cost": 0.005017882973370053,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 3.761169035129599e-05,
+      "slack_price": 3.761169035129599e-05
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.033636174623116,
+      "y": 0.5270635322919399,
+      "phi": 0.055704991164299854,
+      "slack_direct": 0.0006763115506249751
+     },
+     "to": {
+      "x": 11.082874455873116,
+      "y": 0.5270635322919399,
+      "phi": 0.055704991164299854,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.000617327322383,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0006173273223830655,
+      "slack_price": 0.0006173273223830655
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.218713488387017,
+      "y": 0.54413557796059,
+      "phi": 1.4781013822132907,
+      "slack_direct": 0.0006989706319262545
+     },
+     "to": {
+      "x": 11.228811144637017,
+      "y": 0.54413557796059,
+      "phi": 1.4781013822132907,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0005905039431562,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0005905039431561843,
+      "slack_price": 0.0005905039431561843
+     }
+    },
+    {
+     "from": {
+      "kind": "on the wall",
+      "x": 11.143895523975822,
+      "y": 0.5326877763747856,
+      "phi": 0.06771723081466664,
+      "slack_direct": 0.0007400296074611123
+     },
+     "to": {
+      "x": 11.08239161772582,
+      "y": 0.5326877763747856,
+      "phi": 0.06771723081466664,
+      "interior": [
+       false,
+       false
+      ],
+      "mu": 1.0005653753536061,
+      "cost": 0.0,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": 0.0005653753536061235,
+      "slack_price": 0.0005653753536061235
+     }
+    },
+    {
+     "from": {
+      "kind": "centre",
+      "x": 16.255868489930982,
+      "y": 14.368087769641198,
+      "phi": 0.037643630818026165,
+      "slack_direct": -3.2033876890963375e-06
+     },
+     "to": {
+      "x": 16.26651302118098,
+      "y": 14.3586541758912,
+      "phi": 6.9120680261642246e-06,
+      "interior": [
+       true,
+       true
+      ],
+      "mu": 1.0158139494036789,
+      "cost": 0.01581858255328022,
+      "H": 0.0,
+      "loss_direct": 0.0,
+      "loss_price": 0.0,
+      "slack_direct": -4.633149601359493e-06,
+      "slack_price": -4.633149601359493e-06
+     }
+    }
+   ],
+   "least_slack_direct_after_descent": -4.633149601359493e-06,
+   "least_slack_price_sampled": -3.2033876890963375e-06,
+   "passed": true,
+   "containment": {
+    "samples": 1500,
+    "least_clearance": 1.2574689242650372e-06,
+    "least_at": {
+     "X": 13.077043724134318,
+     "Y": 5.622703898288214,
+     "angle": 0.20371832973217627,
+     "with_shift_and_turn": 1.2574689242650372e-06,
+     "turn_without_shift": -3.173571008263654e-05,
+     "no_shift_no_turn": -0.0001065595977822742,
+     "shift": 0.00016308689797561726,
+     "turn": 0.00014987591355045127
+    },
+    "fails_without_the_shift": 1089,
+    "fails_with_no_shift_and_no_turn": 1431,
+    "largest_shift": 0.00033002680516958094,
+    "largest_turn": 0.0022344714179903247,
+    "neither_samples": 500,
+    "neither_least_clearance": 1.2096536221639642e-05,
+    "shift_bound_3e_over_16_w_lambda": 0.000673453949163671,
+    "passed": true
+   }
+  }
+ ],
+ "N5_planted": {
+  "k": 28,
+  "line_mass_removed_in_units_of_2^-32_per_cell": 1083185413370,
+  "tiles": 946,
+  "tiles_below_the_claim": 741,
+  "least_slack_price": -0.41437529555642993,
+  "test_can_fail": true
+ },
+ "tiles_total": 13199,
+ "containment_samples_total": 14000,
+ "all_passed": true,
+ "cpu_seconds": 145.1
+}

@@ -118,6 +118,26 @@ poster_credits:
           sources:
             - "[Kaggle competition notebook]"
 
+    - label: "Bailey"
+      entity_kind: "person"
+      aliases:
+        - "Ender Bailey"
+        - "ender-bailey"
+      credits:
+        - category: "packings"
+          first_date: "2026-12-26"
+          horizon_min_n: 72
+          sources:
+            - "[Bailey issue 1467 n72 2026-12-26]"
+            - "T-532"
+            - "[squares project regularized n72 2026-12-27]"
+        - category: "lower_bounds"
+          first_date: "2026-12-26"
+          horizon_min_n: 41
+          sources:
+            - "[Bailey issue 1468 n41 n42 2026-12-26]"
+            - "T-553"
+
     - label: "Bentz"
       contributor_id: "wolfram-bentz"
       entity_kind: "person"
@@ -338,6 +358,23 @@ poster_credits:
           sources:
             - "[Kingbird]"
           note: "Catalogue improver on n = 54; improvement year is not recorded."
+
+    - label: "Dewever"
+      entity_kind: "person"
+      aliases:
+        - "Jeoffrey Dewever"
+        - "Nevska"
+        - "nevska"
+      credits:
+        - category: "packings"
+          first_date: "2026-12-24"
+          horizon_min_n: 304
+          sources:
+            - "[Nevska issue 1443 n304 2026-12-24]"
+            - "T-575"
+            - "[Nevska issue 1443 2026-12-24]"
+            - "T-567"
+          note: "Exact rational house packing at n = 304 (T-575) and beyond-horizon packings across n = 334..992 (T-567), published under the Kaggle handle Nevska."
 
     - label: "DrTorkal"
       contributor_id: "drtorkal"

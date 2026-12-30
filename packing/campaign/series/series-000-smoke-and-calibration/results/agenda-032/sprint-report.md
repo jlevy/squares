@@ -245,8 +245,10 @@ from $2208.02$ to $1840.904$. No new delta receipt or cost total was accepted.
 `think-86ax` tracks the accounting repair and subsequent remeasurement; the frozen
 sprint receipt remains unchanged.
 The completed [Agenda032](../../../../agendas/agenda-032-conditional-owner-sprint.md)
-and [current handoff](../../../../../../SYNOPSIS.md#current-handoff) assign the next
-ordered slice to `think-yhw2`, with fresh preregistration and separately tallied usage.
+and
+[current handoff](../../../../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md#current-handoff)
+assign the next ordered slice to `think-yhw2`, with fresh preregistration and separately
+tallied usage.
 
 The committed figure is a static SVG with no JavaScript.
 From `packing/`, regenerate it and its PNG preview with:

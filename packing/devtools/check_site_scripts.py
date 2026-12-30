@@ -325,14 +325,50 @@ def inventory(directory: Path) -> tuple[list[Script], list[str]]:
     return list(declarations.values()), sorted(set(failures))
 
 
+def source_inventory(directory: Path | None = None) -> tuple[list[Script], list[str]]:
+    """Classify every shipped overview source script without building the full site."""
+    root = (
+        Path(__file__).resolve().parent / "overview"
+        if directory is None
+        else directory.resolve()
+    )
+    if not root.is_dir():
+        return [], [f"site script source directory not found: {root}"]
+    records: list[Script] = []
+    failures: list[str] = []
+    for path in sorted(root.glob("*.js")):
+        text = path.read_text(encoding="utf-8")
+        try:
+            records.append(classify(path.name, text))
+        except ValueError:
+            try:
+                records.append(classify(path.name, text, inline=True))
+            except ValueError as error:
+                failures.append(str(error))
+    return records, sorted(set(failures))
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("directory", type=Path)
+    parser.add_argument("directory", type=Path, nargs="?")
+    parser.add_argument(
+        "--sources",
+        action="store_true",
+        help=(
+            "Check shipped overview script sources under packing/devtools/overview/ "
+            "without building the site"
+        ),
+    )
     parser.add_argument(
         "--json", action="store_true", help="Emit the complete shipped inventory"
     )
     args = parser.parse_args(argv)
-    records, failures = inventory(args.directory)
+    if args.sources:
+        records, failures = source_inventory(args.directory)
+    else:
+        if args.directory is None:
+            parser.error("the following arguments are required: directory (or pass --sources)")
+        records, failures = inventory(args.directory)
     if args.json:
         print(
             json.dumps(

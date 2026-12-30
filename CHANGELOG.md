@@ -9,6 +9,98 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-29"></a>
+
+### 2026-12-29
+
+<a id="changelog-entry-intake-2026-12-29-de-winter-karakus-reported"></a>
+
+#### Reported exact values at 41, 58, 93, 217 and 952, with 229 raised lower bounds and 23 verified packings (T-576 to T-585)
+
+Significance S5: Registers as reported, under owner decision A3, Joost de Winter’s computer-assisted proofs of s(58) = 8, s(93) = 10, s(217) = 15 and s(952) = 31 (T-576 to T-579, S5) and that the known packing of 41 is optimal (T-580, S5), with Hakan Karakuş’s 229 raised lower bounds (T-585, S4) and general lower bound (T-584, S3), and FFMeat’s uniqueness proof at 40 (T-583, S3). It also registers 23 Kaggle packings verified exactly at V3/C3 under owner decision A2 (T-581, T-582, S2).
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md) reports $s(58) = 8$, $s(93) = 10$, $s(217) = 15$ and $s(952) = 31$, and that the known packing of 41 is optimal; [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) reports 229 raised lower bounds. All are registered at `V0/C0` pending audits and replays; 23 public Kaggle packings are verified exactly at `V3/C3`.
+
+Issues, PRs and supporting records: [Issue \#1462](https://github.com/jlevy/squares/issues/1462) · [Issue \#1485](https://github.com/jlevy/squares/issues/1485) · [Issue \#1486](https://github.com/jlevy/squares/issues/1486) · [Issue \#1488](https://github.com/jlevy/squares/issues/1488) · [Issue \#1489](https://github.com/jlevy/squares/issues/1489) · [Issue \#1490](https://github.com/jlevy/squares/issues/1490) · [Issue \#1494](https://github.com/jlevy/squares/issues/1494) · [PR \#1495](https://github.com/jlevy/squares/pull/1495) · [The exact value at 41 (T-580)](https://squaremath.org/result/t-580.html) · [The exact value at 952 (T-579)](https://squaremath.org/result/t-579.html) · [Karakuş’s 229 lower bounds (T-585)](https://squaremath.org/result/t-585.html) · [The retained selector tables at 58, 93 and 217](packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md).
+
+<a id="changelog-entry-intake-2026-12-29-de-winter-s1590"></a>
+
+#### Reported exact value at 1590 (T-590)
+
+Significance S4: Registers Joost de Winter’s reported cell-and-segment proof, after asa.jp’s method and checker, of s(1590) = 40 (T-590, S4), which with T-587 and T-555 would give s(k^2 - 10) = k for every k of at least 40. It is unaudited, at V0/C0 under owner decision A3.
+
+A reported proof by [Joost de Winter](packing/contributors/people/joost-de-winter.md) of $s(1590) = 40$ (`T-590`). It puts a weight table on cells of side 1/24 and on grid-line segments of the $40 \times 40$ square, with exact mass $1589.988\ldots$ below 1590; the source's program, whose part before `main` is byte for byte that of the checker of $s(1671) = 41$ (`T-587`), reports the covering. With `T-587` and asa.jp’s reported proof for $k \ge 42$ (`T-555`) it would extend $s(k^2 - 10) = k$ to every $k \ge 40$. It is registered at `V0/C0` under decision A3; the audit and replay are pending (`think-6uza`).
+
+Issues, PRs and supporting records: [Issue \#1500](https://github.com/jlevy/squares/issues/1500) · [PR \#1503](https://github.com/jlevy/squares/pull/1503) · [The exact value at 1590 (T-590)](https://squaremath.org/result/t-590.html) · [The retained table and checker at 1590](packing/resources/web/de-winter-s1590-exact-2026-12-29/README.md).
+
+<a id="changelog-entry-intake-2026-12-29-de-winter-s775-s832"></a>
+
+#### Reported exact values at 775 and 832 (T-588, T-589)
+
+Significance S5: Registers Joost de Winter’s cell-and-segment proofs, after asa.jp’s method and checker, of s(775) = 28 (T-588, S5) and s(832) = 29 (T-589, S5), which with T-586, T-579 and T-548 would give s(k² − 9) = k for every k ≥ 28. Both are unaudited, at V0/C0 under owner decision A3.
+
+Two reported proofs by [Joost de Winter](packing/contributors/people/joost-de-winter.md), $s(775) = 28$ (`T-588`) and $s(832) = 29$ (`T-589`). Each puts weight tables on cells of side 1/24 and on grid-line segments, with exact mass below 775 and 832; the source's program, which shares its code before `main` with the checker of $s(891) = 30$ (`T-586`), reports the covering. With `T-586`, `T-579` and `T-548` they would extend $s(k^2 - 9) = k$ to every $k \ge 28$. Both are registered at `V0/C0` under decision A3; the audit and replay are pending (`think-6uza`).
+
+Issues, PRs and supporting records: [Issue \#1498](https://github.com/jlevy/squares/issues/1498) · [PR \#1502](https://github.com/jlevy/squares/pull/1502) · [The exact value at 775 (T-588)](https://squaremath.org/result/t-588.html) · [The exact value at 832 (T-589)](https://squaremath.org/result/t-589.html) · [The retained tables and checker at 775 and 832](packing/resources/web/de-winter-s775-s832-exact-2026-12-29/README.md).
+
+<a id="changelog-entry-intake-2026-12-29-de-winter-s891-s1671"></a>
+
+#### Reported exact values at 891 and 1671 (T-586, T-587)
+
+Significance S5: Registers Joost de Winter’s cell-and-segment proofs, after asa.jp’s method and checker, of s(891) = 30 (T-586, S5), which with T-579 and T-548 would give s(k² − 9) = k for every k ≥ 30, and of s(1671) = 41 (T-587, S4), which with T-555 would give s(k² − 10) = k for every k ≥ 41. Both are unaudited, at V0/C0 under owner decision A3.
+
+Two reported proofs by [Joost de Winter](packing/contributors/people/joost-de-winter.md), $s(891) = 30$ (`T-586`) and $s(1671) = 41$ (`T-587`). Each puts weight tables on cells of side 1/24 and on grid-line segments, with exact mass below 891 and 1671, and is checked by an adaptation of asa.jp’s exact checker. With `T-579`, `T-548` and `T-555` they would extend $s(k^2 - 9) = k$ to every $k \ge 30$ and $s(k^2 - 10) = k$ to every $k \ge 41$. Both are registered at `V0/C0` under decision A3; the audit and replay are pending (`think-6uza`).
+
+Issues, PRs and supporting records: [Issue \#1496](https://github.com/jlevy/squares/issues/1496) · [PR \#1499](https://github.com/jlevy/squares/pull/1499) · [The exact value at 891 (T-586)](https://squaremath.org/result/t-586.html) · [The exact value at 1671 (T-587)](https://squaremath.org/result/t-587.html) · [The retained tables and checker at 891 and 1671](packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/README.md).
+
+<a id="changelog-date-2026-12-28"></a>
+
+### 2026-12-28
+
+<a id="changelog-entry-wave6-pr2-beyond-horizon-and-a3-registrations"></a>
+
+#### Confirmed $s(k^2 - 8) = k$ ($k \ge 24$), $s(476) = 22$, and $s(521) = 23$ (T-540 to T-555)
+
+Significance S5: Registers five Stage-4-verified beyond-horizon milestones at V3/C2 — asa.jp’s full 54/54 compiled-evaluation Lean 4 replay for s(k squared minus 8) = k (k at least 24, T-540, S5), Joost de Winter’s complete 11-column C replay for s(476) = 22 (T-541, S5), Tessera’s complete 12-column Apple Clang UBSan replay for s(521) = 23 (T-542, S5), de Winter’s seven strip-contraction lower bounds (T-543, S4), and Tessera’s four unconditional contraction lower bounds (T-544, S3) — alongside eleven un-audited C/Lean reports registered immediately at V0/C0 or V0/C1 under owner decision A3 (T-545 to T-555).
+
+Five Stage-4-verified beyond-horizon milestones reached confirmed status at `V3/C2`: `asa.jp`’s infinite optimality family (`T-540`), Joost de Winter’s 476-square proof (`T-541`), Tessera’s 521-square proof (`T-542`), and eleven raised lower bounds (`T-543`, `T-544`). Eleven further C and Lean reports (`T-545` to `T-555`) are registered at `V0/C0` or `V0/C1` under decision A3 pending local replays.
+
+Issues, PRs and supporting records: [Issue \#1399](https://github.com/jlevy/squares/issues/1399) · [Issue \#1402](https://github.com/jlevy/squares/issues/1402) · [Issue \#1405](https://github.com/jlevy/squares/issues/1405) · [Issue \#1416](https://github.com/jlevy/squares/issues/1416) · [Issue \#1421](https://github.com/jlevy/squares/issues/1421) · [Issue \#1424](https://github.com/jlevy/squares/issues/1424) · [Issue \#1444](https://github.com/jlevy/squares/issues/1444) · [Issue \#1447](https://github.com/jlevy/squares/issues/1447) · [Issue \#1450](https://github.com/jlevy/squares/issues/1450) · [Issue \#1461](https://github.com/jlevy/squares/issues/1461) · [Issue \#1462](https://github.com/jlevy/squares/issues/1462) · [Issue \#1463](https://github.com/jlevy/squares/issues/1463) · [Issue \#1466](https://github.com/jlevy/squares/issues/1466) · [Issue \#1468](https://github.com/jlevy/squares/issues/1468) · [PR \#1478](https://github.com/jlevy/squares/pull/1478).
+
+<a id="changelog-date-2026-12-27"></a>
+
+### 2026-12-27
+
+<a id="changelog-entry-wave6-pr1-lean-formalizations-t465-t537-t538"></a>
+
+#### Confirmed Lean 4 Milestones at $n = 17$, $n = 19$, and $n = 28$ (T-465, T-537, T-538)
+
+Significance S5: Promotes FFMeat’s complete 27/27 compiled-evaluation replay of Ellsworth’s n = 28 optimality and uniqueness proof to V3/C2 (T-465, S5) under owner decision A3, and registers Marc Leonard Overbeck’s kernel-checked Lean 4.36.0 formalizations without compiled evaluations for s(17) optimality plus the 6-DOF allBest family (T-537, V3/C3, S4) and s(19) = 3 + (4/3) sqrt(2) (T-538, V3/C3, S4), alongside eleven raised verified lower bounds (T-534, T-535), Ender Bailey’s n = 72 Lean formalization (T-536), and Mohsen Karimi’s n = 5 global uniqueness proof (T-539).
+
+Three high-significance Lean 4 milestones reached confirmed status: FFMeat’s full 27/27 `decide +native` replay for $s(28)$ optimality and uniqueness (`T-465`, `V3/C2`, `S5`) and [Marc Leonard Overbeck](packing/contributors/people/marc-leonard-overbeck.md)’s kernel-checked Lean 4 formalizations without `native_decide` for $s(17)$ and `allBest` (`T-537`, `V3/C3`, `S4`) and $s(19) = 3 + 4\sqrt{2}/3$ (`T-538`, `V3/C3`, `S4`), joined by eleven raised lower bounds (`T-534`, `T-535`), Ender Bailey’s $n = 72$ Lean formalization (`T-536`), and Mohsen Karimi’s $n = 5$ global uniqueness proof (`T-539`).
+
+**Kernel-checked Lean 4 without `native_decide` (`V3/C3`).** Both `Kleddamag/seventeen-squares-lean` (`T-537`, reviewed under narrow owner exception `think-v5er` without reopening `#557`) and `Kleddamag/nineteen-squares-lean` (`T-538`), together with Ender Bailey’s `Packings.N072.packs` (`T-536`), passed isolated Lean 4.36.0 builds and standalone `leanchecker` runs on standard axioms only. **Compiled `decide +native` replay (`V3/C2`).** With all 27/27 `decide +native` evaluations replayed in PR `#1409`, `T-465` moves to `V3/C2` disclosing Lean 4.36.0 compiler trust while keeping $n = 28$ open on the `C3` verified lane. **Lower bounds and uniqueness.** Joost de Winter raised eleven open verified lower bounds across $n = 52..90$ (`T-534`) and $n = 281, 315, 316$ (`T-535`), and Mohsen Karimi’s audited analytic proof (`T-539`, `V3/C2`) establishes global uniqueness of Göbel’s five-square packing.
+
+Issues, PRs and supporting records: [Issue \#1357](https://github.com/jlevy/squares/issues/1357) · [Issue \#1440](https://github.com/jlevy/squares/issues/1440) · [Issue \#1453](https://github.com/jlevy/squares/issues/1453) · [Issue \#1454](https://github.com/jlevy/squares/issues/1454) · [Issue \#1464](https://github.com/jlevy/squares/issues/1464) · [Issue \#1465](https://github.com/jlevy/squares/issues/1465) · [Issue \#1467](https://github.com/jlevy/squares/issues/1467) · [PR \#1477](https://github.com/jlevy/squares/pull/1477).
+
+<a id="changelog-date-2026-12-25"></a>
+
+### 2026-12-25
+
+<a id="changelog-entry-vachharajani-t530-t531-s43-s248-lean"></a>
+
+#### Reported Lean 4 Proofs of $s(43) = 7$ and $s(248) = 16$ (T-530, T-531)
+
+Significance S5: Registers as reported Poojan Vachharajani’s Apache-2.0 Lean 4 proofs (issue 1444, release v1.5.1) that s(43) = 7, the case k = 7, and s(248) = 16, the case k = 16 of s(k squared minus 8) = k (T-530 and T-531, V0/C0, S5), each met by the grid with squares left out; both rest on compiled evaluations (269 and 6,145, recorded at 361.5 and 39 CPU-hours) that no one here has replayed, so counts 43 and 248 stay open on the verified lane at T-441.
+
+[Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) reports Lean 4 proofs that $s(43) = 7$ (`T-530`) and $s(248) = 16$ (`T-531`), both `S5`, each met by the square grid with squares left out. Both are registered as reported (`V0/C0`): the source is retained at release `v1.5.1`, and neither proof has been rebuilt or reviewed here.
+
+**Reported, retained, not yet rebuilt (`V0/C0`).** For 43 squares (`T-530`), W. Bentz’s 45 marks give 269 cases up to symmetry, each excluded by a search program proved correct in Lean and run as 269 `native_decide` evaluations (361.5 CPU-hours by the source). For 248 squares (`T-531`), a weight table in the square of side 16 of total mass below 248, after H. Karakuş’s directional selectors, is checked by a program proved sound in Lean in 6,145 evaluations (39 CPU-hours). Both theorems trust Lean’s compiler and runtime for those answers as well as its kernel. The packet keeps 989 source files at `f086496`; each folder’s manifest holds, and no retained Lean file contains `sorry`, `admit` or an `axiom` declaration. The verified lanes stay at `T-441` ($6.94363044577 < s(43) \le 7$, $15.9645 \le s(248) \le 16$) until a replay or review lands. The release’s third claim, $s(521) = 23$, which issue 1405 reported first, waits on the owner’s decision on order and kind.
+
+Issues, PRs and supporting records: [Issue \#1444](https://github.com/jlevy/squares/issues/1444) · [PR \#1445](https://github.com/jlevy/squares/pull/1445) · [Retained source packet of Vachharajani’s Lean 4 proofs for s(43), s(248) and s(521), release v1.5.1 (issue 1444)](packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md).
+
+License: Apache-2.0.
+
 <a id="changelog-date-2026-12-23"></a>
 
 ### 2026-12-23
@@ -45,15 +137,15 @@ License: MIT.
 
 #### Reported Lean 4 Optimality and Uniqueness Proof for Ellsworth’s 28-Square Packing (T-465)
 
-Significance S5: Registers FFMeat’s Lean 4 formalization of exact optimality and uniqueness for David Ellsworth’s 28-square packing (issue 1357, side (7 + 6t - t squared)/(1 + 2t - t squared) near 5.8244446) at V0/C1 after a blind distinct-family Claude Stage 4 audit verified statement fidelity, checked the packing in Q(t), rebuilt all 86/86 kernel proof modules on standard axioms only, and recomputed 9/27 compiled evaluations; keeps n = 28 open on the verified lane while 18/27 evaluations (~11 to 15 CPU-hours) and licence clarification remain pending.
+Significance S5: Registers FFMeat’s Lean 4 formalization of exact optimality and uniqueness for David Ellsworth’s 28-square packing (issue 1357, side (7 + 6t - t squared)/(1 + 2t - t squared) near 5.8244446) at V0/C1 after a blind distinct-family Claude Stage 4 audit verified statement fidelity, checked the packing in Q(t), rebuilt all 86/86 kernel proof modules on standard axioms only, and recomputed 9/27 compiled evaluations; keeps n = 28 open on the verified lane while 18/27 evaluations (~11 to 15 CPU-hours) remain pending.
 
 `FFMeat` reports a Lean 4 formalization proving exact optimality and uniqueness of David Ellsworth’s 2025 packing of 28 unit squares, $s(28) = (7 + 6t - t^2)/(1 + 2t - t^2) \approx 5.8244446$ (`T-465`). All 86 kernel proof modules and 9 of 27 compiled evaluations rebuilt locally, so the result is registered at `V0/C1` while the remaining evaluations await replay and count 28 stays open on the verified lane (`T-440`).
 
-**Kernel-checked conditional reduction and partial evaluation replay (`V0/C1`).** In a blind distinct-family Claude Stage 4 review, a Mathlib statement bridge confirmed that `Sq28.squares_in_squares_28` expresses unrestricted optimality and uniqueness, Ellsworth’s packing was checked independently in $\mathbb{Q}(t)$, all 86 non-evaluation modules and 5 test files rebuilt in Lean 4.36.0 on standard axioms only with zero escape tokens across all 121 files, C-emission digests matched on all 6 computational modules, and 9 of 27 `decide +native` evaluations returned `true`. Replaying the remaining 18 evaluations (about 11–15 CPU-hours) and clarifying the upstream source license are the next steps toward verified confirmation.
+**Kernel-checked conditional reduction and partial evaluation replay (`V0/C1`).** In a blind distinct-family Claude Stage 4 review, a Mathlib statement bridge confirmed that `Sq28.squares_in_squares_28` expresses unrestricted optimality and uniqueness, Ellsworth’s packing was checked independently in $\mathbb{Q}(t)$, all 86 non-evaluation modules and 5 test files rebuilt in Lean 4.36.0 on standard axioms only with zero escape tokens across all 121 files, C-emission digests matched on all 6 computational modules, and 9 of 27 `decide +native` evaluations returned `true`. Replaying the remaining 18 evaluations (about 11–15 CPU-hours) is the next step toward verified confirmation. On 25 December 2026 `FFMeat` added the MIT licence at `c3952fcc` (issue 1357).
 
 Issues, PRs and supporting records: [Issue \#1357](https://github.com/jlevy/squares/issues/1357) · [PR \#1377](https://github.com/jlevy/squares/pull/1377) · [Blind Stage 4 mathematical review of FFMeat’s Lean 4 proof for s(28) (issue 1357)](docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md).
 
-License: Unspecified (clarification requested).
+License: MIT.
 
 <a id="changelog-entry-vachharajani-t466-t467-s38-families-lean"></a>
 

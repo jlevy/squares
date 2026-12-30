@@ -6,6 +6,293 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: intake-2026-12-29-de-winter-s1590
+  date: '2026-12-29'
+  title: 'Reported exact value at 1590 (T-590)'
+  significance:
+    score: 4
+    rationale: >-
+      Registers Joost de Winter’s reported cell-and-segment proof, after asa.jp’s method
+      and checker, of s(1590) = 40 (T-590, S4), which with T-587 and T-555 would give
+      s(k^2 - 10) = k for every k of at least 40. It is unaudited, at V0/C0 under owner
+      decision A3.
+  topics: [optimality]
+  categories: [records]
+  pull_requests: [1503]
+  issues: [1500]
+  result_ids: [T-590]
+  summary: >-
+    A reported proof by [Joost de Winter](packing/contributors/people/joost-de-winter.md)
+    of $s(1590) = 40$ (`T-590`). It puts a weight table on cells of side 1/24 and on
+    grid-line segments of the $40 \times 40$ square, with exact mass $1589.988\ldots$ below
+    1590; the source's program, whose part before `main` is byte for byte that of the
+    checker of $s(1671) = 41$ (`T-587`), reports the covering. With `T-587` and asa.jp’s reported proof for $k \ge 42$
+    (`T-555`) it would extend $s(k^2 - 10) = k$ to every $k \ge 40$. It is registered at
+    `V0/C0` under decision A3; the audit and replay are pending (`think-6uza`).
+  references:
+  - label: The exact value at 1590 (T-590)
+    target: https://squaremath.org/result/t-590.html
+  - label: The retained table and checker at 1590
+    target: packing/resources/web/de-winter-s1590-exact-2026-12-29/README.md
+- id: intake-2026-12-29-de-winter-s775-s832
+  date: '2026-12-29'
+  title: 'Reported exact values at 775 and 832 (T-588, T-589)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers Joost de Winter’s cell-and-segment proofs, after asa.jp’s method and
+      checker, of s(775) = 28 (T-588, S5) and s(832) = 29 (T-589, S5), which with T-586,
+      T-579 and T-548 would give s(k² − 9) = k for every k ≥ 28. Both are unaudited, at
+      V0/C0 under owner decision A3.
+  topics: [optimality]
+  categories: [records]
+  pull_requests: [1502]
+  issues: [1498]
+  result_ids: [T-588, T-589]
+  summary: >-
+    Two reported proofs by [Joost de Winter](packing/contributors/people/joost-de-winter.md),
+    $s(775) = 28$ (`T-588`) and $s(832) = 29$ (`T-589`). Each puts weight tables on cells
+    of side 1/24 and on grid-line segments, with exact mass below 775 and 832; the
+    source's program, which shares its code before `main` with the checker of
+    $s(891) = 30$ (`T-586`), reports the covering. With `T-586`, `T-579` and `T-548` they would extend
+    $s(k^2 - 9) = k$ to every $k \ge 28$. Both are registered at `V0/C0` under decision
+    A3; the audit and replay are pending (`think-6uza`).
+  references:
+  - label: The exact value at 775 (T-588)
+    target: https://squaremath.org/result/t-588.html
+  - label: The exact value at 832 (T-589)
+    target: https://squaremath.org/result/t-589.html
+  - label: The retained tables and checker at 775 and 832
+    target: packing/resources/web/de-winter-s775-s832-exact-2026-12-29/README.md
+- id: intake-2026-12-29-de-winter-s891-s1671
+  date: '2026-12-29'
+  title: 'Reported exact values at 891 and 1671 (T-586, T-587)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers Joost de Winter’s cell-and-segment proofs, after asa.jp’s method and
+      checker, of s(891) = 30 (T-586, S5), which with T-579 and T-548 would give
+      s(k² − 9) = k for every k ≥ 30, and of s(1671) = 41 (T-587, S4), which with T-555
+      would give s(k² − 10) = k for every k ≥ 41. Both are unaudited, at V0/C0 under
+      owner decision A3.
+  topics: [optimality]
+  categories: [records]
+  pull_requests: [1499]
+  issues: [1496]
+  result_ids: [T-586, T-587]
+  summary: >-
+    Two reported proofs by [Joost de Winter](packing/contributors/people/joost-de-winter.md),
+    $s(891) = 30$ (`T-586`) and $s(1671) = 41$ (`T-587`). Each puts weight tables on cells
+    of side 1/24 and on grid-line segments, with exact mass below 891 and 1671, and is
+    checked by an adaptation of asa.jp’s exact checker. With `T-579`, `T-548` and `T-555`
+    they would extend $s(k^2 - 9) = k$ to every $k \ge 30$ and $s(k^2 - 10) = k$ to every
+    $k \ge 41$. Both are registered at `V0/C0` under decision A3; the audit and replay are
+    pending (`think-6uza`).
+  references:
+  - label: The exact value at 891 (T-586)
+    target: https://squaremath.org/result/t-586.html
+  - label: The exact value at 1671 (T-587)
+    target: https://squaremath.org/result/t-587.html
+  - label: The retained tables and checker at 891 and 1671
+    target: packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/README.md
+- id: intake-2026-12-29-de-winter-karakus-reported
+  date: '2026-12-29'
+  title: 'Reported exact values at 41, 58, 93, 217 and 952, with 229 raised lower bounds and 23 verified packings (T-576 to T-585)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers as reported, under owner decision A3, Joost de Winter’s computer-assisted
+      proofs of s(58) = 8, s(93) = 10, s(217) = 15 and s(952) = 31 (T-576 to T-579, S5)
+      and that the known packing of 41 is optimal (T-580, S5), with Hakan Karakuş’s 229
+      raised lower bounds (T-585, S4) and general lower bound (T-584, S3), and FFMeat’s
+      uniqueness proof at 40 (T-583, S3). It also registers 23 Kaggle packings verified
+      exactly at V3/C3 under owner decision A2 (T-581, T-582, S2).
+  topics: [optimality, lower-bound, upper-bound, uniqueness, formalization]
+  categories: [records]
+  pull_requests: [1495]
+  issues: [1462, 1485, 1486, 1488, 1489, 1490, 1494]
+  result_ids: [T-576, T-577, T-578, T-579, T-580, T-581, T-582, T-583, T-584, T-585]
+  summary: >-
+    [Joost de Winter](packing/contributors/people/joost-de-winter.md) reports
+    $s(58) = 8$, $s(93) = 10$, $s(217) = 15$ and $s(952) = 31$, and that the known packing
+    of 41 is optimal; [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) reports
+    229 raised lower bounds.
+    All are registered at `V0/C0` pending audits and replays; 23 public Kaggle packings
+    are verified exactly at `V3/C3`.
+  references:
+  - label: The exact value at 41 (T-580)
+    target: https://squaremath.org/result/t-580.html
+  - label: The exact value at 952 (T-579)
+    target: https://squaremath.org/result/t-579.html
+  - label: Karakuş’s 229 lower bounds (T-585)
+    target: https://squaremath.org/result/t-585.html
+  - label: The retained selector tables at 58, 93 and 217
+    target: packing/resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/README.md
+- id: wave6-pr2-beyond-horizon-and-a3-registrations
+  date: '2026-12-28'
+  title: 'Confirmed $s(k^2 - 8) = k$ ($k \ge 24$), $s(476) = 22$, and $s(521) = 23$ (T-540 to T-555)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers five Stage-4-verified beyond-horizon milestones at V3/C2 — asa.jp’s full
+      54/54 compiled-evaluation Lean 4 replay for s(k squared minus 8) = k (k at least 24,
+      T-540, S5), Joost de Winter’s complete 11-column C replay for s(476) = 22 (T-541,
+      S5), Tessera’s complete 12-column Apple Clang UBSan replay for s(521) = 23 (T-542,
+      S5), de Winter’s seven strip-contraction lower bounds (T-543, S4), and Tessera’s
+      four unconditional contraction lower bounds (T-544, S3) — alongside eleven
+      un-audited C/Lean reports registered immediately at V0/C0 or V0/C1 under owner
+      decision A3 (T-545 to T-555).
+  topics:
+  - optimality
+  - formalization
+  - lower-bound
+  categories:
+  - records
+  pull_requests:
+  - 1478
+  issues:
+  - 1399
+  - 1402
+  - 1405
+  - 1416
+  - 1421
+  - 1424
+  - 1444
+  - 1447
+  - 1450
+  - 1461
+  - 1462
+  - 1463
+  - 1466
+  - 1468
+  result_ids:
+  - T-540
+  - T-541
+  - T-542
+  - T-543
+  - T-544
+  - T-545
+  - T-546
+  - T-547
+  - T-548
+  - T-549
+  - T-550
+  - T-551
+  - T-552
+  - T-553
+  - T-554
+  - T-555
+  summary: >-
+    Five Stage-4-verified beyond-horizon milestones reached confirmed status at `V3/C2`:
+    `asa.jp`’s infinite optimality family (`T-540`), Joost de Winter’s 476-square proof
+    (`T-541`), Tessera’s 521-square proof (`T-542`), and eleven raised lower bounds
+    (`T-543`, `T-544`). Eleven further C and Lean reports (`T-545` to `T-555`) are
+    registered at `V0/C0` or `V0/C1` under decision A3 pending local replays.
+- id: wave6-pr1-lean-formalizations-t465-t537-t538
+  date: '2026-12-27'
+  title: 'Confirmed Lean 4 Milestones at $n = 17$, $n = 19$, and $n = 28$ (T-465, T-537, T-538)'
+  significance:
+    score: 5
+    rationale: >-
+      Promotes FFMeat’s complete 27/27 compiled-evaluation replay of Ellsworth’s n = 28
+      optimality and uniqueness proof to V3/C2 (T-465, S5) under owner decision A3, and
+      registers Marc Leonard Overbeck’s kernel-checked Lean 4.36.0 formalizations without
+      compiled evaluations for s(17) optimality plus the 6-DOF allBest family (T-537,
+      V3/C3, S4) and s(19) = 3 + (4/3) sqrt(2) (T-538, V3/C3, S4), alongside eleven
+      raised verified lower bounds (T-534, T-535), Ender Bailey’s n = 72 Lean
+      formalization (T-536), and Mohsen Karimi’s n = 5 global uniqueness proof (T-539).
+  topics:
+  - optimality
+  - formalization
+  - lower-bound
+  categories:
+  - records
+  pull_requests:
+  - 1477
+  issues:
+  - 1357
+  - 1440
+  - 1453
+  - 1454
+  - 1464
+  - 1465
+  - 1467
+  result_ids:
+  - T-465
+  - T-534
+  - T-535
+  - T-536
+  - T-537
+  - T-538
+  - T-539
+  summary: >-
+    Three high-significance Lean 4 milestones reached confirmed status: FFMeat’s full
+    27/27 `decide +native` replay for $s(28)$ optimality and uniqueness (`T-465`,
+    `V3/C2`, `S5`) and [Marc Leonard Overbeck](packing/contributors/people/marc-leonard-overbeck.md)’s
+    kernel-checked Lean 4 formalizations without `native_decide` for $s(17)$ and `allBest`
+    (`T-537`, `V3/C3`, `S4`) and $s(19) = 3 + 4\sqrt{2}/3$ (`T-538`, `V3/C3`, `S4`),
+    joined by eleven raised lower bounds (`T-534`, `T-535`), Ender Bailey’s $n = 72$
+    Lean formalization (`T-536`), and Mohsen Karimi’s $n = 5$ global uniqueness proof
+    (`T-539`).
+  details: >-
+    **Kernel-checked Lean 4 without `native_decide` (`V3/C3`).** Both `Kleddamag/seventeen-squares-lean`
+    (`T-537`, reviewed under narrow owner exception `think-v5er` without reopening `#557`)
+    and `Kleddamag/nineteen-squares-lean` (`T-538`), together with Ender Bailey’s
+    `Packings.N072.packs` (`T-536`), passed isolated Lean 4.36.0 builds and standalone
+    `leanchecker` runs on standard axioms only. **Compiled `decide +native` replay
+    (`V3/C2`).** With all 27/27 `decide +native` evaluations replayed in PR `#1409`,
+    `T-465` moves to `V3/C2` disclosing Lean 4.36.0 compiler trust while keeping $n = 28$
+    open on the `C3` verified lane. **Lower bounds and uniqueness.** Joost de Winter
+    raised eleven open verified lower bounds across $n = 52..90$ (`T-534`) and
+    $n = 281, 315, 316$ (`T-535`), and Mohsen Karimi’s audited analytic proof (`T-539`,
+    `V3/C2`) establishes global uniqueness of Göbel’s five-square packing.
+- id: vachharajani-t530-t531-s43-s248-lean
+  date: '2026-12-25'
+  title: 'Reported Lean 4 Proofs of $s(43) = 7$ and $s(248) = 16$ (T-530, T-531)'
+  significance:
+    score: 5
+    rationale: >-
+      Registers as reported Poojan Vachharajani’s Apache-2.0 Lean 4 proofs (issue 1444,
+      release v1.5.1) that s(43) = 7, the case k = 7, and s(248) = 16, the case k = 16 of
+      s(k squared minus 8) = k (T-530 and T-531, V0/C0, S5), each met by the grid with
+      squares left out; both rest on compiled evaluations (269 and 6,145, recorded at
+      361.5 and 39 CPU-hours) that no one here has replayed, so counts 43 and 248 stay open
+      on the verified lane at T-441.
+  topics:
+  - optimality
+  - formalization
+  categories:
+  - records
+  pull_requests:
+  - 1445
+  issues:
+  - 1444
+  result_ids:
+  - T-530
+  - T-531
+  summary: >-
+    [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) reports
+    Lean 4 proofs that $s(43) = 7$ (`T-530`) and $s(248) = 16$ (`T-531`), both `S5`,
+    each met by the square grid with squares left out. Both are registered as reported
+    (`V0/C0`): the source is retained at release `v1.5.1`, and neither proof has been
+    rebuilt or reviewed here.
+  details: >-
+    **Reported, retained, not yet rebuilt (`V0/C0`).** For 43 squares (`T-530`), W.
+    Bentz’s 45 marks give 269 cases up to symmetry, each excluded by a search program
+    proved correct in Lean and run as 269 `native_decide` evaluations (361.5 CPU-hours by
+    the source). For 248 squares (`T-531`), a weight table in the square of side 16 of
+    total mass below 248, after H. Karakuş’s directional selectors, is checked by a
+    program proved sound in Lean in 6,145 evaluations (39 CPU-hours). Both theorems trust
+    Lean’s compiler and runtime for those answers as well as its kernel. The packet keeps
+    989 source files at `f086496`; each folder’s manifest holds, and no retained Lean file
+    contains `sorry`, `admit` or an `axiom` declaration. The verified lanes stay at `T-441`
+    ($6.94363044577 < s(43) \le 7$, $15.9645 \le s(248) \le 16$) until a replay or review
+    lands. The release’s third claim, $s(521) = 23$, which issue 1405 reported first, waits
+    on the owner’s decision on order and kind.
+  license: Apache-2.0
+  references:
+  - label: 'Retained source packet of Vachharajani’s Lean 4 proofs for s(43), s(248) and s(521), release v1.5.1 (issue 1444)'
+    target: packing/resources/web/vachharajani-s43-s248-s521-lean-2026-12-24/README.md
 - id: de-winter-t464-s30-audited
   date: '2026-12-23'
   title: 'Audited Computer-Assisted Proof for Thirty Squares, $s(30) = 6$ (T-464)'
@@ -69,7 +356,7 @@ entries:
       verified statement fidelity, checked the packing in Q(t), rebuilt all 86/86 kernel
       proof modules on standard axioms only, and recomputed 9/27 compiled evaluations;
       keeps n = 28 open on the verified lane while 18/27 evaluations (~11 to 15 CPU-hours)
-      and licence clarification remain pending.
+      remain pending.
   topics:
   - optimality
   - formalization
@@ -96,9 +383,10 @@ entries:
     non-evaluation modules and 5 test files rebuilt in Lean 4.36.0 on standard axioms only
     with zero escape tokens across all 121 files, C-emission digests matched on all 6
     computational modules, and 9 of 27 `decide +native` evaluations returned `true`.
-    Replaying the remaining 18 evaluations (about 11–15 CPU-hours) and clarifying the
-    upstream source license are the next steps toward verified confirmation.
-  license: Unspecified (clarification requested)
+    Replaying the remaining 18 evaluations (about 11–15 CPU-hours) is the next step
+    toward verified confirmation. On 25 December 2026 `FFMeat` added the MIT licence at
+    `c3952fcc` (issue 1357).
+  license: MIT
   references:
   - label: 'Blind Stage 4 mathematical review of FFMeat’s Lean 4 proof for s(28) (issue 1357)'
     target: docs/project/reviews/review-2026-12-23-ffmeat-1357-s28-exact-lean.md
@@ -4534,6 +4822,61 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1503
+  title: "Intake of #1500 and #1501: register de Winter's s(1590) = 40 as T-590 and his five-unit bound and 22 lower bounds as T-591 and T-592, with PR 1502's stage 7"
+  merged_at: '2026-12-29T19:08:42Z'
+  base_ref: main
+  merge_commit: e73b9c946a4bb6ab2d9621b5af7766e92c77fb38
+- number: 1502
+  title: "Intake of #1498: register de Winter's s(775) = 28 and s(832) = 29 as T-588 and T-589, with PR 1499's stage 7"
+  merged_at: '2026-12-29T16:03:41Z'
+  base_ref: main
+  merge_commit: 695291a0c01fa170e024cb74e089fb8630ccb703
+- number: 1499
+  title: "Intake of #1496: register de Winter's s(891) = 30 and s(1671) = 41 as T-586 and T-587"
+  merged_at: '2026-12-29T13:37:15Z'
+  base_ref: main
+  merge_commit: 6cc935fb86e48cd28c7283a719caebcd56587584
+- number: 1497
+  title: "Stage 7 for PR 1495: the thirteen replies, five closes and PR 1495's News item"
+  merged_at: '2026-12-29T10:20:24Z'
+  base_ref: main
+  merge_commit: 745fbc471c0e8c5271c38b91d5fc8af348d6df74
+- number: 1495
+  title: 'Intake pass of 29 December: register T-576 to T-585 (#1485 to #1494), triage #1487, three comments'
+  merged_at: '2026-12-29T07:56:18Z'
+  base_ref: main
+  merge_commit: dcbc2b22dbf85e4b328dc9200e44265d773f4a4b
+- number: 1484
+  title: "Fix think-0coc: the transcriber test's 0.2 s timeout bounds only the hang case; PR 1483's coverage"
+  merged_at: '2026-12-28T06:54:51Z'
+  base_ref: main
+  merge_commit: ac303ae4aff3e0636fd167351096d3ccdecbae0a
+- number: 1483
+  title: "Stage 7 for PR 1481: the #1467 follow-up reply and PR 1481's changelog coverage"
+  merged_at: '2026-12-28T05:55:16Z'
+  base_ref: main
+  merge_commit: 53dbcf5fe7f60368b6ae5e52dace51a920e408f3
+- number: 1481
+  title: "Daily intake pass of 28 December 2026: T-533 adopted at 72, the sweep's reads and #1467's comment"
+  merged_at: '2026-12-28T04:50:27Z'
+  base_ref: main
+  merge_commit: 19f942ef8506a6e9e063124382d05477d7ae1e67
+- number: 1478
+  title: 'Wave 6 PR 2: register T-540..T-555 (beyond-horizon V3/C2 and A3 C/Lean)'
+  merged_at: '2026-12-28T00:07:50Z'
+  base_ref: main
+  merge_commit: cd7d18918c877cb7a30e1f86de7d469c5cbd3515
+- number: 1475
+  title: "Register T-533, the project's regularization of T-532 at 72 (3.684e-14 below), and stage 72 for its adoption of 28 December"
+  merged_at: '2026-12-27T20:07:10Z'
+  base_ref: main
+  merge_commit: 2b48a9d3c51b9a7bd89470f05e8d6b14a7c5f61c
+- number: 1445
+  title: 'intake: pass of 2026-12-25 — T-530 and T-531 (s(43) = 7, s(248) = 16, reported), nine new issues, follow-ups and closes'
+  merged_at: '2026-12-25T16:17:34Z'
+  base_ref: main
+  merge_commit: f259be8078f4c3bd0d1c2128ec93dbbf298de63a
 - number: 1386
   title: 'Intake Wave 5A: adopt n=110 house T-460 (#1372), register T-461 (#1363 n=29 LB) & T-462 (#1379)'
   merged_at: '2026-12-23T12:52:02Z'
@@ -5505,6 +5848,11 @@ deliveries:
   merged_at: '2026-09-30T17:41:19Z'
   base_ref: main
   merge_commit: d44ec04086cffd5498fd69e54ee58415365910c7
+- number: 1477
+  title: 'Wave 6 PR 1: promote T-465 to V3/C2 and register T-534..T-539'
+  merged_at: '2026-12-27T23:05:50Z'
+  base_ref: main
+  merge_commit: ae6c8fae0088e746cc86383973db392ab2d51f9d
 stacks:
 - id: 632
   pull_requests: [627, 628, 631]
@@ -5532,6 +5880,18 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1503
+  - 1502
+  - 1499
+  - 1497
+  - 1495
+  - 1484
+  - 1483
+  - 1481
+  - 1478
+  - 1477
+  - 1475
+  - 1445
   - 1386
   - 1384
   - 1383
@@ -5844,6 +6204,24 @@ coverage:
     reason: 'S1: A fix to a just-shipped interaction and a page title: the following Atlas pans by
       hand again at the end of its journey, and the homepage is titled The Squares Project. No new
       capability.'
+  - pull_request: 1475
+    reason: 'S1: Registers T-533 at V3/C3, S1, the project’s exact re-solve of Bailey’s T-532 at 72,
+      3.684e-14 below it and the same at 12 places, with its stage 4 review, and stages 72 for its
+      adoption of 28 December 2026, which PR 1481 makes; it adopts nothing.'
+  - pull_request: 1481
+    reason: 'S1: Adopts T-533, the project’s regularization of Bailey’s packing at 72, as the house,
+      3.684e-14 below T-532, so the case page and its drawing follow; T-532 stays retained as an
+      earlier house. Also the sweep’s reads of three watched repositories and of main, and the
+      mapping of #1467’s new comment. S1, as T-533 is: its side prints as T-532’s does at 12 places.'
+  - pull_request: 1483
+    reason: 'S1: Records the follow-up reply on #1467 after PR 1481’s deploy and corrects the issue’s
+      summary to name T-536, and records PR 1481’s coverage; no page a reader sees changes.'
+  - pull_request: 1484
+    reason: 'S1: Fixes a timing-sensitive test of the catalogue transcriber and records PR 1483’s
+      coverage; no page a reader sees changes.'
+  - pull_request: 1497
+    reason: 'S1: Records the thirteen replies and five closes of PR 1495’s stage 7 and carries PR
+      1495’s News item, which is its own coverage; no result or record value changes.'
 frozen_entries:
 - id: october-fourteen-reviewed-packing-adoptions
   date: '2026-10-15'

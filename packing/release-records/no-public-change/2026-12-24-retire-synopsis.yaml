@@ -1,0 +1,42 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - TUTORIAL.md
+  - packing/devtools/artifact_dates.py
+  - packing/devtools/check_documentation.py
+  - packing/devtools/check_results.py
+  - packing/devtools/overview_sections.py
+  - packing/devtools/render_n11_lower_bounds_explainer.py
+  - packing/devtools/render_overview.py
+  - packing/devtools/repo_links.py
+  - packing/devtools/run_negative_controls.py
+  - packing/devtools/site_documents.py
+  - packing/devtools/site_navigation.py
+  - packing/devtools/site_urls.py
+  - packing/frontier/README.md
+  - packing/src/sqpack/campaign/ledger.py
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Archives the frozen August-October 2026 chronicle from SYNOPSIS.md to
+  docs/project/research/research-2026-10-01-s-n-program-chronicle.md, relocates
+  Workflow Entry Contracts to operating-rules.md and Terminology / exactness /
+  verification capability ladder to conventions.md, converts all 19 published
+  synopsis*.html URLs into MOVED_PAGES forwarders, and retires SYNOPSIS.md,
+  check_synopsis.py, render_results_headline.py, and synopsis_parts() (think-6o6w,
+  think-y10b). Updates the Workflows repository link target in
+  render_n11_lower_bounds_explainer.py from SYNOPSIS.md#workflow-entry-contracts to
+  operating-rules.md#workflow-entry-contracts so the link stays live; no paper theorem,
+  claim, figure, proof argument, or layout changes. All four papers keep their current
+  versions (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).

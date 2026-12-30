@@ -1,0 +1,21 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Reads in on issue 1450's entry in packing/campaign/result-requests.yaml the author's
+  comment of 05:45:42Z on 26 December 2026 (lane-r-1227, under think-sy2r): two results
+  queued on think-o9hf, the theorem extended to every k ≥ 32 with s(1015) = 32 and s(1080)
+  = 33, and a limit of single covering measures, with the summary updated, read_through
+  moved to the comment, and a dated note giving the bearing on the open lower bounds of
+  issues 1402 and 1421 at 1015 and the follow-up owed after merge. The triage state stays
+  pending; nothing is registered, and no rung, register field or claim status changes, and
+  no paper content or layout. Measured by the coordinator (coord-1225) on the pass's tree
+  at 09272c7ec5 against main at 8df48af792: devtools.compare_paper_renders rendered the
+  survey into empty site directories, the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with 8df48af792's copies of the pass's
+  fifteen changed inputs swapped in. Its 43 files are byte-identical across the three
+  renders. No PDF is printed, and the paper keeps its version, v0.2.7.

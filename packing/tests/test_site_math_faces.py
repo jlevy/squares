@@ -19,9 +19,16 @@ from typing import Any
 
 import pytest
 
-from devtools import render_case_pages, render_overview
+from devtools import (
+    overview_data,
+    overview_sections,
+    render_case_pages,
+    render_overview,
+    site_math,
+)
 from devtools.measure_site_pages import MATH_FACES
 from devtools.preview_site import MATH_FACE, press, serve, settle_math
+from sqpack.yamlio import safe_load
 from tests import site_browser, site_renders
 
 SANS_TEXT = "Source Sans 3 Variable"
@@ -41,10 +48,67 @@ ROW_HEADLINE = re.compile(
 FORMULA = re.compile(
     r'<span class="kpress-math-semantic">(<math\b.*?</math>)</span>', re.DOTALL
 )
+#: A popover headline the writer marks as mathematics alone (`headline_math_face`), on a
+#: card's popover or a result row's: the headline's HTML.
+MARKED_HEADLINE = re.compile(
+    r'<p class="site-popover-value" data-math-face="serif"[^>]*>(.*?)</p>', re.DOTALL
+)
+#: A popover's headline element, whole, as `row_detail` writes it.
+HEADLINE_ELEMENT = re.compile(r'<p class="site-popover-value"[^>]*>.*?</p>', re.DOTALL)
+#: A register result whose summary is one bound, `s(11) ≥ 381/100 = 3.81`, so the rows'
+#: writer marks its headline as mathematics alone; any of the register's one-bound
+#: summaries would do. The `one_bound` fixture checks that this is still so.
+ONE_BOUND = "T-018"
+#: A register summary that is one code span and nothing outside it, as the register
+#: writes it: the formula's text.
+LONE_SPAN = re.compile(r"`([^`]+)`")
+#: A formula that is one bound on one count: `s(n)`, one relation, then the value, which
+#: may be written two ways (`381/100 = 3.81`) but bounds nothing else.
+SINGLE_BOUND = re.compile(r"s\(\d+\) [≥≤<>] [^≥≤<>]+")
 
 #: A walk's findings: the formulas set in the wrong face, and every formula counted by
 #: (surface, text face, math face).
 Walk = tuple[list[str], dict[tuple[str, str, str], dict[str, Any]]]
+
+
+def marked_formulas(page: str) -> int:
+    """The formulas in the popover headlines `page` marks as mathematics alone. The walk
+    counts formulas, one per `.kpress-math`, and a marked headline can hold more than one
+    (`is_all_math` takes two formulas with nothing between them), so this counts the same
+    things rather than the headlines."""
+    return sum(len(FORMULA.findall(headline)) for headline in MARKED_HEADLINE.findall(page))
+
+
+@pytest.fixture(scope="module")
+def one_bound() -> overview_data.Result:
+    """`ONE_BOUND` as a result row reads it: its register record, which is all the row's
+    headline is written from. Parsing the register takes a fraction of a second, where
+    the overview's whole load takes seconds.
+
+    The control's premise is a fact about the data, so it is checked here, from the
+    register's text alone and without the writer: the result is in the register once,
+    and its summary is one code span, with nothing outside it, holding a single bound.
+    A register change that breaks the premise fails in setup and names `ONE_BOUND`,
+    where the control's own assertions would report it as a writer regression.
+    """
+    register = safe_load(overview_data.RESULTS.read_text(encoding="utf-8"))
+    matches = [entry for entry in register["results"] if entry["id"] == ONE_BOUND]
+    assert len(matches) == 1, (
+        f"data: {ONE_BOUND} is in the register {len(matches)} times, not once; "
+        "set ONE_BOUND to another result whose summary is one bound alone"
+    )
+    result = overview_data.Result(matches[0], group="", credit="", ours=False)
+    alone = LONE_SPAN.fullmatch(result.summary)
+    assert alone, (
+        f"data: {ONE_BOUND}'s summary {result.summary!r} is no longer one formula with "
+        "nothing outside it; set ONE_BOUND to another result whose summary is one bound "
+        "alone"
+    )
+    assert SINGLE_BOUND.fullmatch(alone.group(1)), (
+        f"data: {ONE_BOUND}'s summary {result.summary!r} is no longer a single bound; "
+        "set ONE_BOUND to another result whose summary is one bound alone"
+    )
+    return result
 
 
 @pytest.fixture(scope="module")
@@ -170,16 +234,24 @@ def frontier_popover(browser: Any, served: str) -> Walk:
 def test_the_overviews_sans_surfaces_set_sans_math_and_its_math_headline_serif(
     overview: Walk,
 ) -> None:
-    """The overview's cards, notes, popovers and tables are sans text with sans math; a
-    popover headline that is mathematics alone is serif, each result row's whose summary
-    is one bound; and nothing is set wrongly."""
+    """The overview's cards, notes, popovers and tables are sans text with sans math; each
+    formula of a popover headline that is mathematics alone is serif, such as a result
+    row's whose summary is one bound; and nothing is set wrongly. How many such headlines
+    the page holds is a fact about the data, which can be none, so
+    `test_a_row_headline_of_math_alone_sets_its_math_serif` holds the serif half with one
+    the test writes itself."""
     wrong, rows = overview
     assert wrong == []
     for surface in ("card headline", "card note", "popover headline", "table cell"):
         assert rows[(surface, SANS_TEXT, SANS_MATH)]["count"] > 0, surface
         assert rows[(surface, SANS_TEXT, SANS_MATH)]["alone"] == 0, surface
-    headline = rows[("popover headline", SANS_TEXT, SERIF_MATH)]
-    assert headline["count"] == headline["alone"] >= 1
+    # The overview lists the register's most recent rows, so how many of their headlines
+    # are mathematics alone is a fact about the data, read from the page as written: on
+    # 2026-12-25 T-530 and T-531 moved T-436's `s(19) = ...` off it and left none. Every
+    # formula of a headline the writer marks is set serif and alone, and nothing else is.
+    marked = marked_formulas(site_renders.html("index.html"))
+    headline = rows.get(("popover headline", SANS_TEXT, SERIF_MATH), {"count": 0, "alone": 0})
+    assert headline["count"] == headline["alone"] == marked
     assert ("card headline", SANS_TEXT, SERIF_MATH) not in rows
 
 
@@ -250,6 +322,85 @@ def test_a_case_records_panels_set_sans_math(case_records: dict[int, Walk], n: i
         for key in rows
         if key[0].startswith("case") and key[2] != SANS_MATH and key not in allowed_serif_case
     ]
+
+
+def test_a_row_headline_of_math_alone_sets_its_math_serif(
+    browser: Any, root: Path, one_bound: overview_data.Result
+) -> None:
+    """The overview's serif half, whatever rows the register puts on the page. One result
+    row's headline becomes `ONE_BOUND`'s, a single bound, written by `result_row` from
+    its register summary as the page's rows are, and prepared by `site_math` as the
+    page is; its real row trigger opens it. The walk counts every formula of a marked
+    headline serif and alone, this one included, and finds nothing set wrongly. A row
+    writer that leaves a one-bound summary unmarked, a marked headline whose math the
+    site sets sans, or the walk's failing to see it alone, fails here even on a page
+    whose data marks none.
+
+    `one_bound` has already checked the data, so each failure here is in the code, and
+    its message names the step: the page (`site_renders`), the row writer
+    (`result_row`, through `row_detail`, `tex_bounds`, `link_prose` and
+    `headline_math_face`), `site_math.prepare`, or the site's faces as the walk sees them.
+    """
+    overview_html = site_renders.html("index.html")
+    target, headline = ROW_HEADLINE.findall(overview_html)[0]
+    plain = f'<p class="site-popover-value" id="{target}-title">{headline}</p>'
+    assert overview_html.count(plain) == 1, (
+        f"page: the overview does not write {target}'s headline once as a plain popover value"
+    )
+    popover = overview_sections.result_row(one_bound, trigger=one_bound.id).popover
+    written = HEADLINE_ELEMENT.findall(popover)
+    assert len(written) == 1, (
+        f"writer: result_row wrote {len(written)} headline elements for {ONE_BOUND}, not one"
+    )
+    assert overview_sections.SERIF_MATH in written[0], (
+        f"writer: result_row left {ONE_BOUND}'s headline, a single bound alone, "
+        f"unmarked: {written[0]!r}"
+    )
+    marked = MARKED_HEADLINE.findall(written[0])
+    assert len(marked) == 1, (
+        f"writer: result_row's headline for {ONE_BOUND} is not one marked headline: "
+        f"{written[0]!r}"
+    )
+    assert overview_sections.is_all_math(marked[0]), (
+        f"writer: result_row marked {ONE_BOUND}'s headline as math alone, but it holds "
+        f"more: {marked[0]!r}"
+    )
+    # The headline takes the place of the target row's, so it takes that row's id.
+    own = f'id="pop-result-{one_bound.id.lower()}-title"'
+    assert written[0].count(own) == 1, (
+        f"writer: result_row's headline for {ONE_BOUND} does not carry its {own} once"
+    )
+    element = written[0].replace(own, f'id="{target}-title"')
+    # A fragment comes back behind a stylesheet of its own; the page links the site's.
+    style, prepared = site_math.prepare(element).split("</style>", 1)
+    assert style.startswith("<style>"), (
+        "prepare: site_math.prepare no longer returns a fragment behind its own stylesheet"
+    )
+    assert 'data-site-math="serif"' in prepared, (
+        "prepare: site_math.prepare did not set the marked headline's math serif: "
+        f"{prepared[:200]!r}"
+    )
+    page = overview_html.replace(plain, prepared, 1)
+    assert marked_formulas(page) == marked_formulas(overview_html) + 1, (
+        f"prepare: the page with {ONE_BOUND}'s headline does not mark exactly one more "
+        "formula than the overview"
+    )
+    site_renders.write(root, "index.html")
+    alone = root / "math-alone.html"
+    alone.write_text(page, encoding="utf-8")
+    wrong, rows = walk(
+        browser,
+        alone.as_uri(),
+        presses=(f'tr[aria-controls="{target}"] td.site-col-date',),
+        whole=False,
+        shown_popover=f"#{target}",
+    )
+    assert wrong == [], f"faces: the site sets these formulas in the wrong face: {wrong}"
+    serif = rows[("popover headline", SANS_TEXT, SERIF_MATH)]
+    assert serif["count"] == serif["alone"] == marked_formulas(page), (
+        f"walk: of the page's {marked_formulas(page)} marked formulas, the walk saw "
+        f"{serif['count']} serif in a sans headline and {serif['alone']} of them alone"
+    )
 
 
 def test_the_walk_catches_serif_math_in_a_sans_headline(browser: Any, root: Path) -> None:

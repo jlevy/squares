@@ -1,0 +1,15 @@
+11:25:39 [0 s] stage 0: install elan and the toolchain; 192 cores
+11:26:04 [25 s] stage 0 done: Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+11:26:04 [25 s] A: lake build, 3 targets of BASE.txt (limit 900 s)
+11:26:06 [27 s] A rc=0; modules built 3; error lines 0; sorry warnings 0
+11:26:14 [35 s] L: library 410904 bytes from 3 C files; a second compile and link gives the same bytes; all copies and SHA256.txt read back
+11:26:14 [35 s] L: a process that loads it maps the file: 00:35 7752352 /tmp/t2o_n43/nat/libN43.so
+11:26:14 [35 s] B: lake build, 46 targets of RUNS.txt (limit 6300 s)
+11:49:34 [1435 s] B rc=0; modules built 46; error lines 0; sorry warnings 0
+11:49:55 [1456 s] VERDICT: 46 of 46 runs PROVED by a compiled evaluation (object, sealed library, one expected axiom report each)
+11:49:55 [1456 s] library: 46 native processes looked at, 0 with another file
+11:49:55 [1456 s] library: the file that the runs loaded is still the sealed one: same inode, no write and no change since the seal, bytes equal to out/link/libN43.so
+11:49:55 [1456 s] processes seen: 46; largest private memory of a native run 3264 MB; sum of run times 13.4 h
+11:49:55 [1456 s] objects.tgz: 245 files, 1182334 bytes, read back
+11:49:55 [1456 s] busy cores: 156 on average over 70 samples
+11:49:55 [1456 s] job end: exit 0

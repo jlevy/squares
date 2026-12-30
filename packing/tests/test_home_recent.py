@@ -67,6 +67,12 @@ ENTRY = re.compile(
     r'href="results\.html#(t-\d{3})"(?: title="Superseded")?>(T-\d{3})</a> '
     r".*?<small>[^<]* · (V\d) (C\d) (?:<b>)?(S\d)"
 )
+#: Collapsed historical-backfill summary line for `>= BACKFILL_COLLAPSE_MIN` pre-project
+#: results landing on the same day.
+BACKFILL = re.compile(
+    r'<li class="site-rollup-backfill" data-backfill-count="(\d+)">.*?'
+    r'href="results\.html\?added=(\d{4}-\d{2}-\d{2})#all-results"'
+)
 #: One house move: the result and the rest of the line, its counts' case links. The line
 #: calls it the record packing (`house_entry`, the owner, 26 October 2026).
 HOUSE = re.compile(
@@ -162,7 +168,22 @@ def test_every_result_of_the_seven_days_is_listed_on_its_day_with_its_rungs(
 ) -> None:
     since, until = _window(overview)
     expected = {r.id: r for r in overview.results if since <= landed_day(r) <= until}
+    by_day: dict[str, list[overview_data.Result]] = {}
+    for result in expected.values():
+        by_day.setdefault(landed_day(result).isoformat(), []).append(result)
+
+    expected_individual: set[str] = set()
+    expected_collapsed: dict[str, int] = {}
+    for day, results in by_day.items():
+        modern, historical = overview_sections.partition_day_results(results)
+        if len(historical) >= overview_sections.BACKFILL_COLLAPSE_MIN:
+            expected_individual.update(r.id for r in modern)
+            expected_collapsed[day] = len(historical)
+        else:
+            expected_individual.update(r.id for r in results)
+
     seen: Counter[str] = Counter()
+    seen_collapsed: dict[str, int] = {}
     for day, (_, body) in days.items():
         for anchor, result_id, verification, confirmation, score in ENTRY.findall(body):
             result = expected[result_id]
@@ -172,7 +193,12 @@ def test_every_result_of_the_seven_days_is_listed_on_its_day_with_its_rungs(
             assert confirmation == result.record["confirmation"]
             assert score == f"S{overview_sections.significance(result)}"
             seen[result_id] += 1
-    assert seen == Counter(set(expected))
+        for count_str, linked_day in BACKFILL.findall(body):
+            assert linked_day == day
+            seen_collapsed[day] = int(count_str)
+    assert seen == Counter(expected_individual)
+    assert seen_collapsed == expected_collapsed
+    assert expected_collapsed, "historical backfill should exercise collapsed summary lines"
 
 
 def test_house_moves_are_listed_on_the_day_main_took_them_in(
@@ -420,7 +446,7 @@ def test_the_section_links_all_results_and_news(
     offered = set(re.findall(r'<option value="(\d{4}-\d{2}-\d{2})"', preset[1]))
     linked = 0
     for day, (_, body) in days.items():
-        if ENTRY.search(body):
+        if ENTRY.search(body) or BACKFILL.search(body):
             assert f'href="results.html?added={day}#all-results"' in body, day
             assert day in offered, day
             linked += 1

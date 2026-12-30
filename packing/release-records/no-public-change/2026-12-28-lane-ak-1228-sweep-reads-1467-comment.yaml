@@ -1,0 +1,23 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Moves #1467's read_through in packing/campaign/result-requests.yaml to Fivebee2's comment
+  of 22:37:14Z on 27 December 2026 (issuecomment-8132217214) and adds one paragraph to the
+  entry's notes mapping it as a question about the site that reports no result (lane-ak-1228,
+  under think-sy2r; the reply rides with the adoption at 72, think-vaoh). The same commit
+  adds to packing/campaign/intake-watch.yaml, which is no paper input, the reads of
+  asa20261224/squares-k2-minus-9, cubres/unit-square-certificates,
+  FFMeat/packing-29-unit-squares and jlevy/squares through
+  cd97d3b5ae. Registers no result, changes no entry's triage state, results, rung, register
+  field, claim status, bead or reply, and modifies no paper content or layout. Measured on
+  the lane's tree, with the two files as this commit holds them, against origin/main
+  cd97d3b5ae with compare_paper_renders, swapping in cd97d3b5ae's result-requests.yaml and
+  intake-watch.yaml: all four papers are
+  byte-identical across the three renders (55, 43, 43 and 43 files), with the math passes
+  in /usr/bin/google-chrome (SQPACK_CHROMIUM), so the disposition stands. No PDF is printed,
+  and the survey keeps its version, v0.2.7.

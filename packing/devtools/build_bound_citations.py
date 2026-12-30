@@ -446,6 +446,8 @@ def credit(
 
 
 def in_scope(scope: Mapping[str, Any], n: int) -> bool:
+    if scope.get("asymptotic"):
+        return False
     if "n_values" in scope:
         return n in scope["n_values"]
     return int(scope["n_min"]) <= n <= int(scope["n_max"])

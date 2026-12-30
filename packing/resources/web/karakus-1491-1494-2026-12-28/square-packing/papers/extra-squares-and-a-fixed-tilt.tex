@@ -1,0 +1,438 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{squarepacking}
+\usepackage{tikz}
+\paperdetails{Extra squares and a fixed tilt}
+  {Uniform additive gaps above a grid and one pair of orientations for all large grids}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
+\newcommand{\lean}[2]{\href{\repo/SquarePacking/#1.lean}{#2}}
+\newcommand{\ws}[2]{\lean{WastedSpace/#1}{#2}}
+\newcommand{\band}[2]{\lean{Finite/Goebel/#1}{#2}}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How much room do the first $m$ extra unit squares need above a $k\times k$
+grid? After subtracting $k+m/(2k)$, the positive remainder has order
+$k^{-2/5}$ with unrestricted orientations or with three, and $k^{-1/3}$
+with two. The estimates hold uniformly up to $m=(2-\eta)k$ for fixed
+$\eta>0$. For $m=\lfloor\alpha k\rfloor$, a single pair of orientations
+suffices below side $k+\alpha/2+\Delta$ once
+$2k+\alpha\ge27(1-\alpha/2)/\Delta^3$. We give the pair explicitly and
+prove that the leading coefficient is sharp for two bands of parallel stacks.
+\end{abstract}
+
+\section{The additive gap}
+Let $\withangles{s}{j}(n)$ be the least side of a square containing $n$ closed unit
+squares with disjoint interiors and at most $j$ orientations modulo
+$\pi/2$. At side $L$ the maximum count $\withangles{P}{j}(L)$ gives the
+minimum waste $\withangles{W}{j}(L)=L^2-\withangles{P}{j}(L)$.
+For $j=\infty$ all angles are allowed and we omit the superscript,
+writing $s(n)$, $P(L)$ and $W(L)$.
+
+\begin{theorem}\label{gap}
+Fix $0<\eta<2$. For integers $1\le m\le(2-\eta)k$, put $n=k^2+m$
+and $y=k+m/(2k)$. As $k\to\infty$, uniformly in $m$,
+\[
+\begin{aligned}
+s(n)-y&\asymp_\eta \withangles{s}{3}(n)-y\asymp_\eta k^{-2/5},\\
+\withangles{s}{2}(n)-y&\asymp_\eta k^{-1/3}.
+\end{aligned}
+\]
+The same estimates hold with $\sqrt n$ in place of $y$.
+\end{theorem}
+
+For $m$ much larger than $k^{3/5}$, a bound of order $m/k+k^{-2/5}$
+for $s(n)-k$ leaves the coefficient of $m/k$ undetermined. The theorem
+fixes that coefficient at $1/2$. For $1\le m\le k$ one may take $\eta=1$.
+The exclusion near the next grid matters. At $m=2k$, that grid gives
+$\withangles{s}{j}(n)\le k+1=y$ and $y-\sqrt n=1/(y+\sqrt n)$.
+
+\paragraph{Upper bounds.}
+The \band{Upper}{two-band and staircase bounds} for every $n\ge1$ give
+\[
+\withangles{s}{2}(n)\le\sqrt n+\frac{3}{(2\sqrt n)^{1/3}},\qquad
+s(n)\le \withangles{s}{3}(n)\le\sqrt n+\frac{1000}{n^{1/5}} .
+\]
+Since $k\le\sqrt n\le y$, these give the upper estimates for both
+choices of baseline. The main question is how much waste survives
+at the least possible side when $m/k$ tends to zero.
+
+For a fixed proportion $m=\lfloor\alpha k\rfloor$, the two-orientation
+bound tends to the optimal offset $\alpha/2$. It allows the angle to
+change with $k$. Section~3 shows how to choose a single tilt once
+the tolerance is specified. Section~4 gives the matching obstruction for
+parallel stacks. Section~5 compares the different orientation budgets.
+
+\newpage
+\section{Waste just above the grid}
+
+For large $k$ and $0<r\le1/2$ we use
+\begin{equation}\label{near}
+ W(k+r)\asymp\min\{kr,k^{3/5}\},\qquad
+ \withangles{W}{2}(k+r)\asymp\min\{kr,k^{2/3}\}.
+\end{equation}
+The first estimate is Gerko's Theorem~3(a)~\cite{gerko}. We give a
+\ws{AboveGridWaste}{derivation from the grid and diagonal estimates}.
+The second is the \ws{TwoOrientationAbove}{two-orientation transition bound}.
+
+Write $L=k+r$ and let $E=L^2-N$ be the waste of a packing. If $E\ge kr$,
+the desired lower bound follows. Otherwise $N-k^2>Lr$. Put
+$A(t)=\sum_{\gamma_i\le t}\gamma_i^2$, where $\gamma_i$ is the
+inclination of tile $i$ to the nearest axis.
+
+\paragraph{Why the factor $r$ matters.}
+In each coordinate give the first $r$ units of every unit interval
+weight zero and the rest weight $1/(1-r)$. The product weight integrates
+to $k^2$ on the board, since the last fractional interval has weight
+zero. Each upright tile has mass one. The
+\ws{TiltScales/GridEnergy}{grid estimate} bounds the total deficit in
+tile mass. It charges inclinations at most $t$ to their squared angles
+and bounds the remaining error using the uncovered area. Dropping a
+nonnegative term on the left gives
+\[
+ N-k^2\le8rA(t)+DrE/t\qquad(t>0).
+\]
+Both terms on the right contain $r$, even if $t$ is much smaller than
+$r$. Take $x=k^{1/5}$ and $t=x^{-2}$. Cancel $r$ and use the
+\lean{Fourier/DiagonalRigidity}{diagonal energy bound} at scale $1/x$ to obtain
+\[
+ k\le 8A(x^{-2})+DEx^2
+ \le 8C(1+Ex^2+E^2/x)+DEx^2.
+\]
+On division by $k=x^5$ the right side becomes
+$8C/k+(8C+D)u+8Cu^2$, where $u=E/x^3$. Thus $u$ is bounded away from
+zero. The grid and the \ws{Orientations}{three-orientation construction}
+supply the matching upper bounds.
+
+\begin{proof}[Lower bounds in Theorem~\ref{gap}]
+Take $(j,p)=(\infty,2/5)$ or $(2,1/3)$ and set $L=\withangles{s}{j}(n)=k+r$.
+The \ws{GridThreshold}{unrestricted} and
+\ws{OrientationThreshold/Cap}{two-orientation} first-extra-tile
+bounds give $r\gtrsim k^{-p}$. The upper bounds on page~1 give
+$r\le1-\eta/2+O(k^{-p})\le1-\eta/4$ for large $k$.
+
+If $r\le1/2$, then $kr\gtrsim k^{1-p}$, so \eqref{near} gives
+$\withangles{W}{j}(L)\gtrsim k^{1-p}$. Otherwise $\dist(L,\mathbb Z)\ge\eta/4$,
+and the waste bounds away from integers for
+\ws{RealSides}{arbitrary rotations} and \ws{TwoOrientationLower}{two angles}
+give $\withangles{W}{j}(L)\gtrsim_\eta k^{1-p}$.
+
+An optimal side may accommodate more than $n$ tiles. Hence the
+inequality we need is $L^2-n\ge \withangles{W}{j}(L)$. Since $y^2-n=m^2/(4k^2)\le1$,
+\[
+ L-y=\frac{L^2-n-(y^2-n)}{L+y}
+ \ge \frac{\withangles{W}{j}(L)-1}{L+y}\gtrsim_\eta k^{-p}.
+\]
+This also bounds $L-\sqrt n$ from below. Finally $\withangles{s}{3}(n)\ge s(n)$.
+\end{proof}
+
+\newpage
+\section{One tilt for every sufficiently large grid}
+
+Put $y=\alpha/2$ and $D=1-y$. The distance $D$ to the next integer
+determines how many squares to put in a tilted stack.
+\begin{theorem}\label{fixed}
+Let $0<\alpha<2$ and $0<\Delta<D$. Choose
+\[
+ K=\left\lceil\frac{27D}{2\Delta^3}-y\right\rceil,\qquad
+ q=\left\lceil\frac{9D}{2\Delta^2}\right\rceil,\qquad
+ h=y+\Delta-\frac{\Delta^3}{27D}.
+\]
+For every integer $k\ge K$ we can pack at least $(k+y)^2$ unit squares
+at side $k+h<k+y+\Delta$ using the same two orientations $0,\theta$.
+In particular the packing accommodates $k^2+\lfloor\alpha k\rfloor$ tiles.
+With $H=q-1+h$ and $B=q^2+1-H^2$ the angle is given by
+\[
+ c=\cos\theta=\frac{qH-\sqrt B}{q^2+1},\qquad
+ s=\sin\theta=\frac{H+q\sqrt B}{q^2+1}.
+\]
+\end{theorem}
+
+\paragraph{Counting the stacks.}
+Put $L=k+h$ and $a=k+1-q$. A corner grid of side $a$ leaves two bands
+of height $H=L-a=qc+s$ and widths $W=L,a$, after turning one by a
+quarter turn. This turn preserves the orientations. In each band use
+coordinates $z=cx+sy'$ and $v=-sx+cy'$, where $(x,y')$ are the local
+Cartesian coordinates. A stack of $i$ squares occupies a rectangle
+$[z,z+1]\times[v,v+i]$ in the rotated coordinates. Its four wall tests give
+\[
+ \max\left\{\frac{c(z+1)-W}{s},-\frac{sz}{c}\right\}
+ \le v\le
+ \min\left\{\frac{cz}{s},\frac{H-s(z+1)}{c}\right\}-i.
+\]
+For $1\le i\le q$ and $c+qs\le W$ this interval is nonempty exactly when
+\begin{equation}\label{levels}
+  i cs\le z\le cW+sH-1-i cs .
+\end{equation}
+Choose starts in $\mathbb Z-\lambda$ for a shift $\lambda$ uniform on
+$[0,1)$. At each start use the largest permitted height. The mean count
+at level $i$ equals the length of~\eqref{levels}. Summing gives
+$qcW-q(1+sc-s^2)$ tiles on average. Add the two means and $a^2$ to get
+\begin{equation}\label{count}
+ M=(L-s)^2-q(2+sc-2s^2).
+\end{equation}
+Some pair of shifts attains at least $M$. See the
+\band{Assembly}{two-band packing lemma}.
+
+\paragraph{Choosing the scale.}
+We have $q(1-c)=1-h+s$. For small $\Delta$ and $s$, this suggests
+$qs^2\sim2D$. The leading cost in side length is $s+q/k$.
+Minimizing $s+2D/(ks^2)$ makes $q/k$ about half of $s$. At the first
+grid we therefore aim for $s$ close to $2\Delta/3$.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+Write $r=\Delta/3$, $t=1/r$, $u=r/D$ and $z=(2-u)r$.
+Then $t>3$, $Dt>3$, $u<1/3$ and $h=y+3r-r^2u$.
+Since $q=\lceil Dt^2/2\rceil$ and $X=k+y\ge Dt^3/2$,
+\[
+ 2q+1<Dt^2+3<Dt^3/2\le X<k+1 .
+\]
+Thus $a>q+1$ and both bands are wide enough.
+
+We have $0<z<1<H<q$. At $z$,
+\[
+ q(1-\sqrt{1-z^2})\ge qz^2/2\ge D(2-u)^2/4
+ \ge D-r>q-H+z .
+\]
+The last step uses $r^2u<ru$. Hence $q\sqrt{1-s^2}+s=H$ has a solution
+in $(0,z)$. Solving gives the displayed coordinates, since the other root
+for $s$ is negative.
+
+To control the cost of rounding $q$ up, put
+$F(v)=Dt^3v+q(2+v-2v^2)$. Its derivative is positive on $[0,1]$ since
+$Dt^3>3q$. Substituting $tz=2-u$ and $Du=r$ gives
+\[
+\begin{aligned}
+ F(s)&<F(z)<2Dt^2-t+(Dt^2/2+1)(2+z-2z^2)\\
+ &=3Dt^2-(1-D)t-D(2-u)^2+\tfrac32+z-2z^2\\
+ &<3Dt^2-1=Dt^3(h-y).
+\end{aligned}
+\]
+Indeed $(1-D)t+D(2-u)^2>25/9$ and $z-2z^2\le1/8$.
+Since $h-y-s>0$ and $c\le1$, equation~\eqref{count} gives
+\[
+ M-X^2=2X(h-y-s)+(h-y-s)^2-q(2+sc-2s^2)
+ \ge Dt^3(h-y)-F(s)>0 .
+\]
+\end{proof}
+
+\begin{corollary}\label{fraction}
+For $N\ge1$, put $X=\sqrt N$ and $d=\lfloor X\rfloor+1-X$. Then
+\[
+ \withangles{s}{2}(N)-X\le\min\{d,3(d/(2X))^{1/3}\}.
+\]
+For every fixed $0<y<1$,
+$\displaystyle\limsup_{k\to\infty}\frac{\withangles{W}{2}(k+y)}{k^{2/3}}
+ \le 3\bigl(4(1-y)\bigr)^{1/3}$.
+\end{corollary}
+\begin{proof}
+Use a grid at integer $X$, or if $3(d/(2X))^{1/3}\ge d$. Otherwise
+take $k=\lfloor X\rfloor$, $y=X-k$ and $\Delta=3(d/(2X))^{1/3}$ in
+Theorem~\ref{fixed}. For the waste claim choose any
+$w>(27(1-y)/2)^{1/3}$ and set $\delta=w k^{-1/3}$. Eventually
+$\delta<y$ and $2k\delta^3\ge27(1-y+\delta)$. With fraction $y-\delta$
+and tolerance $\delta$ we fit at least $(k+y-\delta)^2$ tiles below
+$k+y$. Thus the limit superior is at most $2w$. Let $w$ decrease to the
+stated threshold.
+\end{proof}
+
+\newpage
+\section{The limit of the parallel-stack construction}
+
+Allow an upright rectangular core $a\times b$ in a corner, with $a,b$
+integers. At side $L=k+h$ the bands have dimensions
+$(W_1,H_1)=(L,L-b)$ and $(W_2,H_2)=(b,L-a)$ after a quarter turn.
+Use a common tilt with $0<s\le c$ in the bands. Each band consists only
+of stacks as in Section~3 with disjoint unit intervals in $z$. Their
+starts may be irregular. In each band choose a height limit $q$ that
+accommodates all its stacks, with $qs+c\le W$ and $qc+s\le H$.
+Write $e=H-qc-s$ for the spare height.
+
+Let $K_{\rm stack}$ be the first grid from which the desired counts
+$k^2+\lfloor\alpha k\rfloor$ always fit in this model with
+$0\le h<y+\Delta$. All choices may depend on $k$.
+\begin{theorem}\label{optimal}
+If $64\Delta\le\min(y,D)$, then
+\[
+ \left\lceil\frac{27(D-2\Delta)}{2\Delta^3}\right\rceil
+ \le K_{\rm stack}\le
+ \left\lceil\frac{27D}{2\Delta^3}-y\right\rceil .
+\]
+Thus $\Delta^3K_{\rm stack}\to27D/2$ for fixed $\alpha$ as
+$\Delta\downarrow0$. The same bounds hold if both $h$ and $\theta$
+must be fixed for the whole tail.
+\end{theorem}
+
+\begin{lemma}\label{rounding}
+Write $T=cW+sH-1$ and $\beta=cs$. The total number of tiles in one
+band is at most
+\[
+ qT-q(q+1)\beta+q\beta+\frac1{4\beta}.
+\]
+\end{lemma}
+\begin{proof}
+The intervals~\eqref{levels} have common centre $T/2$. For sorted starts
+$z_i$, indexed from zero, define $\ell_i=\min(z_i,T-z_i)-i$ and
+$u_i=\max(z_i,T-z_i)-i$. For $i\le j$ we have
+$\ell_i\le z_i-i\le z_j-j\le u_j$ by separation. For $i>j$ use
+$\ell_i\le T/2-i\le T/2-j\le u_j$. Thus one number $\lambda$ lies in
+all $[\ell_i,u_i]$. The new starts $i+\lambda$ lie at least as close to
+the centre as the old ones. Every old stack height is still allowed.
+
+For a closed interval $[a,b]$ the number of integers in it minus its length
+is $1-\{b\}-\{-a\}$, with braces denoting fractional parts. Set
+$P(x)=\{x\}(1-\{x\})$. Then
+\[
+ 2\beta(1/2-\{x\})\le \beta^2+P(x+\beta)-P(x).
+\]
+Indeed wrapping $\{x\}+\beta$ back into $[0,1)$ can only increase its
+quadratic value. Read the levels in reverse order. Each endpoint gives
+a progression of step $\beta$, so summing telescopes. Since
+$0\le P\le1/4$, the combined excess is at most $q\beta+1/(4\beta)$.
+The interval lengths sum to $qT-q(q+1)\beta$.
+\end{proof}
+
+\begin{center}
+\captionsetup{type=figure}
+\begin{tikzpicture}[x=1.85cm,y=.47cm,font=\small]
+  \draw[dashed,ink!45] (2.8,-1.6) -- (2.8,5.55);
+  \foreach \j in {1,...,5} {
+    \draw[flowgreen,line width=1.3pt] ({.4*\j},\j) -- ({5.6-.4*\j},\j);
+    \node[anchor=east,ink] at (-.06,\j) {$j=\j$};
+    \foreach \x in {.8,1.8,2.8,3.8,4.8} {
+      \pgfmathtruncatemacro{\ok}{abs(\x-2.8)+.4*\j<2.801}
+      \ifnum\ok=1 \fill[ink] (\x,\j) circle (2pt);\fi
+    }
+  }
+  \node[anchor=east,ink] at (-.06,0) {Lattice};
+  \node[anchor=east,ink] at (-.06,-1.45) {Original};
+  \foreach \a/\b in {.4/.8,1.45/1.8,3.1/2.8,4.2/3.8,5.2/4.8} {
+    \draw[->,gaporange,thick,shorten >=3pt] (\a,-1.45) -- (\b,0);
+    \fill[gaporange] (\a,-1.45) circle (2pt);
+    \fill[ink] (\b,0) circle (2pt);
+  }
+\end{tikzpicture}
+\caption{Five starts move toward the common centre. Each green
+interval shows the starts that allow level $j$. The dots on it count
+the stacks reaching that level after the move.}
+\end{center}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{optimal}]
+The upper bound follows from Theorem~\ref{fixed}, where $s<2\Delta/3$
+ensures $s<c$. For the converse consider a successful grid with
+$k\Delta\ge1$. Let $E_i$ be the uncovered area in band $i$. The count
+assumption gives
+\[
+ E_1+E_2\le 2k(h-y)+2\le 2k\Delta+2\le4k\Delta .
+\]
+Consequently $h\ge y-\Delta$. Substituting $H=qc+s+e$ in
+Lemma~\ref{rounding} yields the first bound below. Counting at most the
+interval length plus one per level gives the second, since $s\le c$.
+\begin{equation}\label{loss}
+ E_i\ge sW_i+e_i(W_i-q_i s)+q_i c^2-\frac1{4cs},\qquad
+ E_i\ge sW_i+e_i(W_i-q_i s).
+\end{equation}
+
+The long band gives $s\le4\Delta\le1/16$, so $c\ge1/2$.
+For any band with $W_i\ge k/2$ we have $q_i\le4k$, hence
+$W_i-q_i s\ge k/4$ and $e_i\le16\Delta$.
+Write $H_i=k+h-m$ with $m$ integral. Then
+$q_i c=k-m+h-s-e_i>k-m$, so $q_i\ge k-m+1$. It follows that
+\[
+ q_i s^2=(1+c)q_i(1-c)\ge(1+c)(D-\Delta)\ge D .
+\]
+In particular $q_i cs\ge1$, so~\eqref{loss} implies $E_i\ge q_i/2$.
+Apply this first to band 1. Then $q_1\le8k\Delta$, and
+$b=L-q_1c-s-e_1\ge k-8k\Delta-20\Delta\ge k/2$.
+This justifies applying the same argument to band 2.
+
+Sum the first estimates in~\eqref{loss} and substitute the expression
+for $b$. Since $L-q_1s\ge c\ge s$, the terms in $e_1$ have nonnegative
+sum. We obtain
+\[
+ 2k\Delta+2\ge 2ks-s^2+(c^2-cs)q_1+c^2q_2-\frac1{2cs}.
+\]
+Multiply by $s^2$ and use the bounds for $q_i s^2$ to find
+\begin{align*}
+ 2k(\Delta-s)s^2
+ &\ge(2c^2-cs)(1+c)(D-\Delta)-\frac{s}{2c}-(s^2+2)s^2\\
+ &\ge4D-4\Delta-4s .
+\end{align*}
+For the last step, $s\le1/16$ gives $1-s/16\le c\le1$ and
+$(2c^2-cs)(1+c)\ge4-5s/2$. Also $s/(2c)\le s$ and $(s^2+2)s^2\le s/4$.
+
+Since $s\le4\Delta$ and $D\ge64\Delta$, the right side is positive.
+Thus $s<\Delta$. The maximum of $(\Delta-s)s^2$ is $4\Delta^3/27$,
+so $2k\Delta^3\ge27(D-2\Delta)$. Test the tail at
+$k=\max(K_{\rm stack},\lceil1/\Delta\rceil)$. The lower bound for $k$
+exceeds $\lceil1/\Delta\rceil$, proving the claim.
+\end{proof}
+
+The maximizer is unique. Along any sequence of successful layouts with
+$\Delta\to0$ and $k\Delta^3\to27D/2$, the same inequality forces
+$s/\Delta\to2/3$.
+
+\newpage
+\section{The starting grid}
+
+For fixed $\alpha$, write $K_{\rm free},K_{\rm pair},K_{\rm fixed}$ for the
+least indices from which all the counts in Theorem~\ref{fixed} fit
+strictly below $k+\alpha/2+\Delta$, respectively with arbitrary
+orientations, with two chosen for each $k$, and with a common pair
+$\{0,\theta\}$.
+\begin{corollary}
+As $\Delta\downarrow0$,
+\[
+ K_{\rm free}\asymp_\alpha\Delta^{-5/2},\qquad
+ K_{\rm pair}\asymp_\alpha K_{\rm fixed}\asymp_\alpha\Delta^{-3}.
+\]
+\end{corollary}
+\begin{proof}
+Take $\eta=2-\alpha$ in Theorem~\ref{gap}. Rounding $\alpha k$ down
+changes the linear term by at most $1/(2k)$. The residual above
+$k+\alpha/2$ therefore lies between $a k^{-p}$ and $b k^{-p}$ for large
+$k$, with $p=2/5$ or $1/3$. Testing $k=\lfloor(a/\Delta)^{1/p}\rfloor$
+gives a failure, while every $k>(b/\Delta)^{1/p}$ succeeds. Use
+$K_{\rm pair}\le K_{\rm fixed}$ and Theorem~\ref{fixed} for the common pair.
+\end{proof}
+
+\paragraph{Examples at tolerance $1/10$.}
+Theorem~\ref{fixed} uses fewer stack levels as the target fraction approaches
+the next integer. The last column gives the same side increment for every
+grid from $K$ onward.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\alpha$ & Starting grid $K$ & Stack limit $q$ & Offset $h$\\
+\midrule
+$1/2$ & 10\,125 & 338 & $14173/40500$\\
+$1$   & 6\,750  & 225 & $8099/13500$\\
+$3/2$ & 3\,375  & 113 & $11473/13500$\\
+$7/4$ & 1\,687  & 57  & $26317/27000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\alpha=1$, the
+\href{\repo/papers/tilted-rows-above-a-square-grid.pdf}{tilted-row construction}
+with upright columns at the ends works from $6187$. Such fillers lie
+outside the model of Theorem~\ref{optimal}. Whether the leading coefficient
+$27D/2$ can be reduced for general packings with one fixed tilt remains open.
+
+\paragraph{Verification.}
+Lean proves the \lean{Finite/UniformGap}{uniform gap},
+\band{FixedTilt}{explicit tilt}, \band{Upper}{bound for each count},
+\band{FixedFraction}{waste estimate} and \lean{Finite/GridCutoffs}{cutoff inequalities}.
+The lower bound uses \band{StackLayout}{compression to a lattice},
+\band{StackRounding}{rounding} and \band{StackCutoff}{the band losses}.
+The \href{\repo/verification/external/orientations/fixed_tilt.py}{calculator}
+evaluates the examples exactly for rational inputs.
+
+\begin{thebibliography}{1}
+\bibitem{gerko} A. Gerko (contributor), \emph{Wasted area in a square packed
+with unit squares}, \href{https://hexagonmath.org/2611.01452v1}{Hexagon 2611.01452v1}
+(2026), Theorem~3(a).
+\end{thebibliography}
+\end{document}

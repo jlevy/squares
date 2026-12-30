@@ -1,0 +1,402 @@
+jlevy/squares#1501, rows 6 <= k <= 20 against the record's verified sources, lane-ba-1229
+
+390 nonsquares from 37 to 440.
+  Not settled in the strict form: none.
+  Below the side family.csv cites: none.
+  Equal to the side family.csv cites, weak where family.csv's relation is strict: 15, [37, 39, 40, 41, 50, 51, 55, 65, 66, 67, 68, 69, 70, 71, 72].
+  First holder: the case records' verified lanes 276, T-454 (V3/C3) 93, T-442 (V3/C3) 21.
+  family.csv's justifications: #1325 and #1344 276, six deletions / #1290 and s(190) 72, #1325 26, s(75) = 9 / #1309 6, s(44) = 7 5, s(59) = 8 5.
+  Case lanes read from the decimal, less 1e-9: [5, 10, 11, 17, 18, 19, 27].
+  Control, the same sources without the case records' lanes: 146 counts left unsettled, so the test can fail (refused).
+
+Each count (the held bound, its source, family.csv's relation and side):
+  37: >= 6.5003172346 from n-037.md verified lane; family.csv > 6.5003172346 (#1325); strict form settled
+  38: >= 6.5800661280 from n-038.md verified lane; family.csv > 6.58003710758 (#1325); strict form settled
+  39: >= 6.6638618859 from n-039.md verified lane; family.csv > 6.66386188592 (#1325); strict form settled
+  40: >= 6.7362429770 from n-040.md verified lane; family.csv > 6.736242977 (#1325); strict form settled
+  41: >= 6.8039145590 from n-041.md verified lane; family.csv > 6.80391455904 (#1325); strict form settled
+  42: >= 6.8750000000 from n-042.md verified lane; family.csv > 6.87389647894 (#1325); strict form settled
+  43: >= 6.9436304458 from n-043.md verified lane; family.csv > 6.94337623777 (#1325); strict form settled
+  44: >= 7.0000000000 from n-044.md verified lane; family.csv = 7 (s(44) = 7); strict form settled
+  45: >= 7.0000000000 from n-045.md verified lane; family.csv = 7 (s(44) = 7); strict form settled
+  46: >= 7.0000000000 from n-046.md verified lane; family.csv = 7 (s(44) = 7); strict form settled
+  47: >= 7.0000000000 from n-047.md verified lane; family.csv = 7 (s(44) = 7); strict form settled
+  48: >= 7.0000000000 from n-048.md verified lane; family.csv = 7 (s(44) = 7); strict form settled
+  50: >= 7.4375955145 from n-050.md verified lane; family.csv > 7.43759551448 (#1325); strict form settled
+  51: >= 7.5286401791 from n-051.md verified lane; family.csv > 7.52864017908 (#1325); strict form settled
+  52: >= 7.5978851800 from n-052.md verified lane; family.csv > 7.58754859 (#1325); strict form settled
+  53: >= 7.6759942600 from n-053.md verified lane; family.csv > 7.6519366 (#1325); strict form settled
+  54: >= 7.7385613200 from n-054.md verified lane; family.csv > 7.71552654 (#1325); strict form settled
+  55: >= 7.7839022400 from n-055.md verified lane; family.csv > 7.78390224 (#1325); strict form settled
+  56: >= 7.8612148000 from n-056.md verified lane; family.csv > 7.84593232 (#1325); strict form settled
+  57: >= 7.9140000000 from n-057.md verified lane; family.csv > 7.90830725 (#1325); strict form settled
+  58: >= 7.9803500000 from n-058.md verified lane; family.csv >= 7.975 (#1325); strict form settled
+  59: >= 8.0000000000 from n-059.md verified lane; family.csv = 8 (s(59) = 8); strict form settled
+  60: >= 8.0000000000 from n-060.md verified lane; family.csv = 8 (s(59) = 8); strict form settled
+  61: >= 8.0000000000 from n-061.md verified lane; family.csv = 8 (s(59) = 8); strict form settled
+  62: >= 8.0000000000 from n-062.md verified lane; family.csv = 8 (s(59) = 8); strict form settled
+  63: >= 8.0000000000 from n-063.md verified lane; family.csv = 8 (s(59) = 8); strict form settled
+  65: >= 8.4235006700 from n-065.md verified lane; family.csv > 8.42350067 (#1325); strict form settled
+  66: >= 8.4868579200 from n-066.md verified lane; family.csv > 8.48685792 (#1325); strict form settled
+  67: >= 8.5469003600 from n-067.md verified lane; family.csv > 8.54690036 (#1325); strict form settled
+  68: >= 8.6082161800 from n-068.md verified lane; family.csv > 8.60821618 (#1325); strict form settled
+  69: >= 8.6637174500 from n-069.md verified lane; family.csv > 8.66371745 (#1325); strict form settled
+  70: >= 8.7204139600 from n-070.md verified lane; family.csv > 8.72041396 (#1325); strict form settled
+  71: >= 8.7793062600 from n-071.md verified lane; family.csv > 8.77930626 (#1325); strict form settled
+  72: >= 8.8330062900 from n-072.md verified lane; family.csv > 8.83300629 (#1325); strict form settled
+  73: >= 8.8928467800 from n-073.md verified lane; family.csv > 8.88943193 (#1325); strict form settled
+  74: >= 8.9465000000 from n-074.md verified lane; family.csv > 8.94596047 (#1325); strict form settled
+  75: >= 9.0000000000 from n-075.md verified lane; family.csv = 9 (s(75) = 9 / #1309); strict form settled
+  76: >= 9.0000000000 from n-076.md verified lane; family.csv = 9 (s(75) = 9 / #1309); strict form settled
+  77: >= 9.0000000000 from n-077.md verified lane; family.csv = 9 (s(75) = 9 / #1309); strict form settled
+  78: >= 9.0000000000 from n-078.md verified lane; family.csv = 9 (s(75) = 9 / #1309); strict form settled
+  79: >= 9.0000000000 from n-079.md verified lane; family.csv = 9 (s(75) = 9 / #1309); strict form settled
+  80: >= 9.0000000000 from n-080.md verified lane; family.csv = 9 (s(75) = 9 / #1309); strict form settled
+  82: >= 9.3875449400 from n-082.md verified lane; family.csv > sqrt(705/8) (#1325 and #1344); strict form settled
+  83: >= 9.4406567600 from n-083.md verified lane; family.csv > sqrt(713/8) (#1325 and #1344); strict form settled
+  84: >= 9.4963512800 from n-084.md verified lane; family.csv > sqrt(721/8) (#1325 and #1344); strict form settled
+  85: >= 9.5477675200 from n-085.md verified lane; family.csv > sqrt(729/8) (#1325 and #1344); strict form settled
+  86: >= 9.6026905900 from n-086.md verified lane; family.csv > sqrt(737/8) (#1325 and #1344); strict form settled
+  87: >= 9.6595568600 from n-087.md verified lane; family.csv > sqrt(745/8) (#1325 and #1344); strict form settled
+  88: >= 9.7260436400 from n-088.md verified lane; family.csv > sqrt(753/8) (#1325 and #1344); strict form settled
+  89: >= 9.7775365000 from n-089.md verified lane; family.csv > sqrt(761/8) (#1325 and #1344); strict form settled
+  90: >= 9.8254528200 from n-090.md verified lane; family.csv > sqrt(769/8) (#1325 and #1344); strict form settled
+  91: >= 9.8595553500 from n-091.md verified lane; family.csv > sqrt(777/8) (#1325 and #1344); strict form settled
+  92: >= 9.9073456800 from n-092.md verified lane; family.csv > sqrt(785/8) (#1325 and #1344); strict form settled
+  93: >= 9.9750000000 from n-093.md verified lane; family.csv > sqrt(793/8) (#1325 and #1344); strict form settled
+  94: >= 10.0000000000 from n-094.md verified lane; family.csv = 10 (six deletions / #1290 and s(190)); strict form settled
+  95: >= 10.0000000000 from n-095.md verified lane; family.csv = 10 (six deletions / #1290 and s(190)); strict form settled
+  96: >= 10.0000000000 from n-096.md verified lane; family.csv = 10 (six deletions / #1290 and s(190)); strict form settled
+  97: >= 10.0000000000 from n-097.md verified lane; family.csv = 10 (six deletions / #1290 and s(190)); strict form settled
+  98: >= 10.0000000000 from n-098.md verified lane; family.csv = 10 (six deletions / #1290 and s(190)); strict form settled
+  99: >= 10.0000000000 from n-099.md verified lane; family.csv = 10 (six deletions / #1290 and s(190)); strict form settled
+  101: >= 10.3556090600 from n-101.md verified lane; family.csv > sqrt(857/8) (#1325 and #1344); strict form settled
+  102: >= 10.3993541200 from n-102.md verified lane; family.csv > sqrt(865/8) (#1325 and #1344); strict form settled
+  103: >= 10.4470856200 from n-103.md verified lane; family.csv > sqrt(873/8) (#1325 and #1344); strict form settled
+  104: >= 10.4940542100 from n-104.md verified lane; family.csv > sqrt(881/8) (#1325 and #1344); strict form settled
+  105: >= 10.5477584700 from n-105.md verified lane; family.csv > sqrt(889/8) (#1325 and #1344); strict form settled
+  106: >= 10.5918388000 from n-106.md verified lane; family.csv > sqrt(897/8) (#1325 and #1344); strict form settled
+  107: >= 10.6373398900 from n-107.md verified lane; family.csv > sqrt(905/8) (#1325 and #1344); strict form settled
+  108: >= 10.6842407300 from n-108.md verified lane; family.csv > sqrt(913/8) (#1325 and #1344); strict form settled
+  109: >= 10.7309365900 from n-109.md verified lane; family.csv > sqrt(921/8) (#1325 and #1344); strict form settled
+  110: >= 10.7846253000 from n-110.md verified lane; family.csv > sqrt(929/8) (#1325 and #1344); strict form settled
+  111: >= 10.8294898000 from n-111.md verified lane; family.csv > sqrt(937/8) (#1325 and #1344); strict form settled
+  112: >= 10.8743000000 from n-112.md verified lane; family.csv > sqrt(945/8) (#1325 and #1344); strict form settled
+  113: >= 10.9150000000 from n-113.md verified lane; family.csv > sqrt(953/8) (#1325 and #1344); strict form settled
+  114: >= 11.0000000000 from n-114.md verified lane; family.csv > sqrt(961/8) (#1325 and #1344); strict form settled
+  115: >= 11.0000000000 from n-115.md verified lane; family.csv = 11 (six deletions / #1290 and s(190)); strict form settled
+  116: >= 11.0000000000 from n-116.md verified lane; family.csv = 11 (six deletions / #1290 and s(190)); strict form settled
+  117: >= 11.0000000000 from n-117.md verified lane; family.csv = 11 (six deletions / #1290 and s(190)); strict form settled
+  118: >= 11.0000000000 from n-118.md verified lane; family.csv = 11 (six deletions / #1290 and s(190)); strict form settled
+  119: >= 11.0000000000 from n-119.md verified lane; family.csv = 11 (six deletions / #1290 and s(190)); strict form settled
+  120: >= 11.0000000000 from n-120.md verified lane; family.csv = 11 (six deletions / #1290 and s(190)); strict form settled
+  122: >= 11.3195090300 from n-122.md verified lane; family.csv > sqrt(1025/8) (#1325 and #1344); strict form settled
+  123: >= 11.3688244000 from n-123.md verified lane; family.csv > sqrt(1033/8) (#1325 and #1344); strict form settled
+  124: >= 11.4072783800 from n-124.md verified lane; family.csv > sqrt(1041/8) (#1325 and #1344); strict form settled
+  125: >= 11.4538899200 from n-125.md verified lane; family.csv > sqrt(1049/8) (#1325 and #1344); strict form settled
+  126: >= 11.5037750100 from n-126.md verified lane; family.csv > sqrt(1057/8) (#1325 and #1344); strict form settled
+  127: >= 11.5404731800 from n-127.md verified lane; family.csv > sqrt(1065/8) (#1325 and #1344); strict form settled
+  128: >= 11.5894389600 from n-128.md verified lane; family.csv > sqrt(1073/8) (#1325 and #1344); strict form settled
+  129: >= 11.6369284000 from n-129.md verified lane; family.csv > sqrt(1081/8) (#1325 and #1344); strict form settled
+  130: >= 11.6706682500 from n-130.md verified lane; family.csv > sqrt(1089/8) (#1325 and #1344); strict form settled
+  131: >= 11.7165441500 from n-131.md verified lane; family.csv > sqrt(1097/8) (#1325 and #1344); strict form settled
+  132: >= 11.7588788500 from n-132.md verified lane; family.csv > sqrt(1105/8) (#1325 and #1344); strict form settled
+  133: >= 11.8100313300 from n-133.md verified lane; family.csv > sqrt(1113/8) (#1325 and #1344); strict form settled
+  134: >= 11.8523591000 from n-134.md verified lane; family.csv > sqrt(1121/8) (#1325 and #1344); strict form settled
+  135: >= 11.8965000000 from n-135.md verified lane; family.csv > sqrt(1129/8) (#1325 and #1344); strict form settled
+  136: >= 11.9330000000 from n-136.md verified lane; family.csv > sqrt(1137/8) (#1325 and #1344); strict form settled
+  137: >= 12.0000000000 from n-137.md verified lane; family.csv > sqrt(1145/8) (#1325 and #1344); strict form settled
+  138: >= 12.0000000000 from n-138.md verified lane; family.csv = 12 (six deletions / #1290 and s(190)); strict form settled
+  139: >= 12.0000000000 from n-139.md verified lane; family.csv = 12 (six deletions / #1290 and s(190)); strict form settled
+  140: >= 12.0000000000 from n-140.md verified lane; family.csv = 12 (six deletions / #1290 and s(190)); strict form settled
+  141: >= 12.0000000000 from n-141.md verified lane; family.csv = 12 (six deletions / #1290 and s(190)); strict form settled
+  142: >= 12.0000000000 from n-142.md verified lane; family.csv = 12 (six deletions / #1290 and s(190)); strict form settled
+  143: >= 12.0000000000 from n-143.md verified lane; family.csv = 12 (six deletions / #1290 and s(190)); strict form settled
+  145: >= 12.2964585400 from n-145.md verified lane; family.csv > sqrt(1209/8) (#1325 and #1344); strict form settled
+  146: >= 12.3339369300 from n-146.md verified lane; family.csv > sqrt(1217/8) (#1325 and #1344); strict form settled
+  147: >= 12.3877199600 from n-147.md verified lane; family.csv > sqrt(1225/8) (#1325 and #1344); strict form settled
+  148: >= 12.4184739900 from n-148.md verified lane; family.csv > sqrt(1233/8) (#1325 and #1344); strict form settled
+  149: >= 12.4638182400 from n-149.md verified lane; family.csv > sqrt(1241/8) (#1325 and #1344); strict form settled
+  150: >= 12.5110535900 from n-150.md verified lane; family.csv > sqrt(1249/8) (#1325 and #1344); strict form settled
+  151: >= 12.5449095100 from n-151.md verified lane; family.csv > sqrt(1257/8) (#1325 and #1344); strict form settled
+  152: >= 12.5879848700 from n-152.md verified lane; family.csv > sqrt(1265/8) (#1325 and #1344); strict form settled
+  153: >= 12.6173592800 from n-153.md verified lane; family.csv > sqrt(1273/8) (#1325 and #1344); strict form settled
+  154: >= 12.6727652300 from n-154.md verified lane; family.csv > sqrt(1281/8) (#1325 and #1344); strict form settled
+  155: >= 12.7039786500 from n-155.md verified lane; family.csv > sqrt(1289/8) (#1325 and #1344); strict form settled
+  156: >= 12.7484748900 from n-156.md verified lane; family.csv > sqrt(1297/8) (#1325 and #1344); strict form settled
+  157: >= 12.7841613200 from n-157.md verified lane; family.csv > sqrt(1305/8) (#1325 and #1344); strict form settled
+  158: >= 12.8221672500 from n-158.md verified lane; family.csv > sqrt(1313/8) (#1325 and #1344); strict form settled
+  159: >= 12.8714316500 from n-159.md verified lane; family.csv > sqrt(1321/8) (#1325 and #1344); strict form settled
+  160: >= 12.9095000000 from n-160.md verified lane; family.csv > sqrt(1329/8) (#1325 and #1344); strict form settled
+  161: >= 12.9434000000 from n-161.md verified lane; family.csv > sqrt(1337/8) (#1325 and #1344); strict form settled
+  162: >= 13.0000000000 from n-162.md verified lane; family.csv > sqrt(1345/8) (#1325 and #1344); strict form settled
+  163: >= 13.0000000000 from n-163.md verified lane; family.csv = 13 (six deletions / #1290 and s(190)); strict form settled
+  164: >= 13.0000000000 from n-164.md verified lane; family.csv = 13 (six deletions / #1290 and s(190)); strict form settled
+  165: >= 13.0000000000 from n-165.md verified lane; family.csv = 13 (six deletions / #1290 and s(190)); strict form settled
+  166: >= 13.0000000000 from n-166.md verified lane; family.csv = 13 (six deletions / #1290 and s(190)); strict form settled
+  167: >= 13.0000000000 from n-167.md verified lane; family.csv = 13 (six deletions / #1290 and s(190)); strict form settled
+  168: >= 13.0000000000 from n-168.md verified lane; family.csv = 13 (six deletions / #1290 and s(190)); strict form settled
+  170: >= 13.2756295700 from n-170.md verified lane; family.csv > sqrt(1409/8) (#1325 and #1344); strict form settled
+  171: >= 13.3091267900 from n-171.md verified lane; family.csv > sqrt(1417/8) (#1325 and #1344); strict form settled
+  172: >= 13.3524897100 from n-172.md verified lane; family.csv > sqrt(1425/8) (#1325 and #1344); strict form settled
+  173: >= 13.3989291100 from n-173.md verified lane; family.csv > sqrt(1433/8) (#1325 and #1344); strict form settled
+  174: >= 13.4303810700 from n-174.md verified lane; family.csv > sqrt(1441/8) (#1325 and #1344); strict form settled
+  175: >= 13.4738514500 from n-175.md verified lane; family.csv > sqrt(1449/8) (#1325 and #1344); strict form settled
+  176: >= 13.5160746400 from n-176.md verified lane; family.csv > sqrt(1457/8) (#1325 and #1344); strict form settled
+  177: >= 13.5449778700 from n-177.md verified lane; family.csv > sqrt(1465/8) (#1325 and #1344); strict form settled
+  178: >= 13.5853764900 from n-178.md verified lane; family.csv > sqrt(1473/8) (#1325 and #1344); strict form settled
+  179: >= 13.6253881200 from n-179.md verified lane; family.csv > sqrt(1481/8) (#1325 and #1344); strict form settled
+  180: >= 13.6647229300 from n-180.md verified lane; family.csv > sqrt(1489/8) (#1325 and #1344); strict form settled
+  181: >= 13.6999702200 from n-181.md verified lane; family.csv > sqrt(1497/8) (#1325 and #1344); strict form settled
+  182: >= 13.7343911000 from n-182.md verified lane; family.csv > sqrt(1505/8) (#1325 and #1344); strict form settled
+  183: >= 13.7691550600 from n-183.md verified lane; family.csv > sqrt(1513/8) (#1325 and #1344); strict form settled
+  184: >= 13.8037043800 from n-184.md verified lane; family.csv > sqrt(1521/8) (#1325 and #1344); strict form settled
+  185: >= 13.8382592300 from n-185.md verified lane; family.csv > sqrt(1529/8) (#1325 and #1344); strict form settled
+  186: >= 13.8618587700 from n-186.md verified lane; family.csv > sqrt(1537/8) (#1325 and #1344); strict form settled
+  187: >= 13.9070000000 from n-187.md verified lane; family.csv > sqrt(1545/8) (#1325 and #1344); strict form settled
+  188: >= 13.9523000000 from n-188.md verified lane; family.csv > sqrt(1553/8) (#1325 and #1344); strict form settled
+  189: >= 14.0000000000 from n-189.md verified lane; family.csv > sqrt(1561/8) (#1325 and #1344); strict form settled
+  190: >= 14.0000000000 from n-190.md verified lane; family.csv = 14 (six deletions / #1290 and s(190)); strict form settled
+  191: >= 14.0000000000 from n-191.md verified lane; family.csv = 14 (six deletions / #1290 and s(190)); strict form settled
+  192: >= 14.0000000000 from n-192.md verified lane; family.csv = 14 (six deletions / #1290 and s(190)); strict form settled
+  193: >= 14.0000000000 from n-193.md verified lane; family.csv = 14 (six deletions / #1290 and s(190)); strict form settled
+  194: >= 14.0000000000 from n-194.md verified lane; family.csv = 14 (six deletions / #1290 and s(190)); strict form settled
+  195: >= 14.0000000000 from n-195.md verified lane; family.csv = 14 (six deletions / #1290 and s(190)); strict form settled
+  197: >= 14.2559372500 from n-197.md verified lane; family.csv > sqrt(1625/8) (#1325 and #1344); strict form settled
+  198: >= 14.2881309900 from n-198.md verified lane; family.csv > sqrt(1633/8) (#1325 and #1344); strict form settled
+  199: >= 14.3295691200 from n-199.md verified lane; family.csv > sqrt(1641/8) (#1325 and #1344); strict form settled
+  200: >= 14.3634051800 from n-200.md verified lane; family.csv > sqrt(1649/8) (#1325 and #1344); strict form settled
+  201: >= 14.4022321300 from n-201.md verified lane; family.csv > sqrt(1657/8) (#1325 and #1344); strict form settled
+  202: >= 14.4399741000 from n-202.md verified lane; family.csv > sqrt(1665/8) (#1325 and #1344); strict form settled
+  203: >= 14.4783458500 from n-203.md verified lane; family.csv > sqrt(1673/8) (#1325 and #1344); strict form settled
+  204: >= 14.5196620300 from n-204.md verified lane; family.csv > sqrt(1681/8) (#1325 and #1344); strict form settled
+  205: >= 14.5554409600 from n-205.md verified lane; family.csv > sqrt(1689/8) (#1325 and #1344); strict form settled
+  206: >= 14.5818647600 from n-206.md verified lane; family.csv > sqrt(1697/8) (#1325 and #1344); strict form settled
+  207: >= 14.6194757000 from n-207.md verified lane; family.csv > sqrt(1705/8) (#1325 and #1344); strict form settled
+  208: >= 14.6531904600 from n-208.md verified lane; family.csv > sqrt(1713/8) (#1325 and #1344); strict form settled
+  209: >= 14.6894661700 from n-209.md verified lane; family.csv > sqrt(1721/8) (#1325 and #1344); strict form settled
+  210: >= 14.7224100900 from n-210.md verified lane; family.csv > sqrt(1729/8) (#1325 and #1344); strict form settled
+  211: >= 14.7539619300 from n-211.md verified lane; family.csv > sqrt(1737/8) (#1325 and #1344); strict form settled
+  212: >= 14.7874646800 from n-212.md verified lane; family.csv > sqrt(1745/8) (#1325 and #1344); strict form settled
+  213: >= 14.8190081000 from n-213.md verified lane; family.csv > sqrt(1753/8) (#1325 and #1344); strict form settled
+  214: >= 14.8516329400 from n-214.md verified lane; family.csv > sqrt(1761/8) (#1325 and #1344); strict form settled
+  215: >= 14.8749206600 from n-215.md verified lane; family.csv > sqrt(1769/8) (#1325 and #1344); strict form settled
+  216: >= 14.9038921100 from n-216.md verified lane; family.csv > sqrt(1777/8) (#1325 and #1344); strict form settled
+  217: >= 14.9600000000 from n-217.md verified lane; family.csv > sqrt(1785/8) (#1325 and #1344); strict form settled
+  218: >= 15.0000000000 from n-218.md verified lane; family.csv > sqrt(1793/8) (#1325 and #1344); strict form settled
+  219: >= 15.0000000000 from n-219.md verified lane; family.csv = 15 (six deletions / #1290 and s(190)); strict form settled
+  220: >= 15.0000000000 from n-220.md verified lane; family.csv = 15 (six deletions / #1290 and s(190)); strict form settled
+  221: >= 15.0000000000 from n-221.md verified lane; family.csv = 15 (six deletions / #1290 and s(190)); strict form settled
+  222: >= 15.0000000000 from n-222.md verified lane; family.csv = 15 (six deletions / #1290 and s(190)); strict form settled
+  223: >= 15.0000000000 from n-223.md verified lane; family.csv = 15 (six deletions / #1290 and s(190)); strict form settled
+  224: >= 15.0000000000 from n-224.md verified lane; family.csv = 15 (six deletions / #1290 and s(190)); strict form settled
+  226: >= 15.2439293600 from n-226.md verified lane; family.csv > sqrt(1857/8) (#1325 and #1344); strict form settled
+  227: >= 15.2802356900 from n-227.md verified lane; family.csv > sqrt(1865/8) (#1325 and #1344); strict form settled
+  228: >= 15.3180225600 from n-228.md verified lane; family.csv > sqrt(1873/8) (#1325 and #1344); strict form settled
+  229: >= 15.3451387200 from n-229.md verified lane; family.csv > sqrt(1881/8) (#1325 and #1344); strict form settled
+  230: >= 15.3767550100 from n-230.md verified lane; family.csv > sqrt(1889/8) (#1325 and #1344); strict form settled
+  231: >= 15.4121922400 from n-231.md verified lane; family.csv > sqrt(1897/8) (#1325 and #1344); strict form settled
+  232: >= 15.4477329300 from n-232.md verified lane; family.csv > sqrt(1905/8) (#1325 and #1344); strict form settled
+  233: >= 15.4836313600 from n-233.md verified lane; family.csv > sqrt(1913/8) (#1325 and #1344); strict form settled
+  234: >= 15.5219425300 from n-234.md verified lane; family.csv > sqrt(1921/8) (#1325 and #1344); strict form settled
+  235: >= 15.5549858700 from n-235.md verified lane; family.csv > sqrt(1929/8) (#1325 and #1344); strict form settled
+  236: >= 15.5794947100 from n-236.md verified lane; family.csv > sqrt(1937/8) (#1325 and #1344); strict form settled
+  237: >= 15.6130073000 from n-237.md verified lane; family.csv > sqrt(1945/8) (#1325 and #1344); strict form settled
+  238: >= 15.6462461600 from n-238.md verified lane; family.csv > sqrt(1953/8) (#1325 and #1344); strict form settled
+  239: >= 15.6795023700 from n-239.md verified lane; family.csv > sqrt(1961/8) (#1325 and #1344); strict form settled
+  240: >= 15.7099191800 from n-240.md verified lane; family.csv > sqrt(1969/8) (#1325 and #1344); strict form settled
+  241: >= 15.7406424500 from n-241.md verified lane; family.csv > sqrt(1977/8) (#1325 and #1344); strict form settled
+  242: >= 15.7723000900 from n-242.md verified lane; family.csv > sqrt(1985/8) (#1325 and #1344); strict form settled
+  243: >= 15.8024974800 from n-243.md verified lane; family.csv > sqrt(1993/8) (#1325 and #1344); strict form settled
+  244: >= 15.8314688000 from n-244.md verified lane; family.csv > sqrt(2001/8) (#1325 and #1344); strict form settled
+  245: >= 15.8534577700 from n-245.md verified lane; family.csv > sqrt(2009/8) (#1325 and #1344); strict form settled
+  246: >= 15.8883584000 from n-246.md verified lane; family.csv > sqrt(2017/8) (#1325 and #1344); strict form settled
+  247: >= 15.9351232800 from n-247.md verified lane; family.csv > sqrt(2025/8) (#1325 and #1344); strict form settled
+  248: >= 15.9645000000 from n-248.md verified lane; family.csv > sqrt(2033/8) (#1325 and #1344); strict form settled
+  249: >= 16.0000000000 from n-249.md verified lane; family.csv > sqrt(2041/8) (#1325 and #1344); strict form settled
+  250: >= 16.0000000000 from n-250.md verified lane; family.csv = 16 (six deletions / #1290 and s(190)); strict form settled
+  251: >= 16.0000000000 from n-251.md verified lane; family.csv = 16 (six deletions / #1290 and s(190)); strict form settled
+  252: >= 16.0000000000 from n-252.md verified lane; family.csv = 16 (six deletions / #1290 and s(190)); strict form settled
+  253: >= 16.0000000000 from n-253.md verified lane; family.csv = 16 (six deletions / #1290 and s(190)); strict form settled
+  254: >= 16.0000000000 from n-254.md verified lane; family.csv = 16 (six deletions / #1290 and s(190)); strict form settled
+  255: >= 16.0000000000 from n-255.md verified lane; family.csv = 16 (six deletions / #1290 and s(190)); strict form settled
+  257: >= 16.2219912500 from n-257.md verified lane; family.csv > sqrt(2105/8) (#1325 and #1344); strict form settled
+  258: >= 16.2519537300 from n-258.md verified lane; family.csv > sqrt(2113/8) (#1325 and #1344); strict form settled
+  259: >= 16.2885965400 from n-259.md verified lane; family.csv > sqrt(2121/8) (#1325 and #1344); strict form settled
+  260: >= 16.3246020300 from n-260.md verified lane; family.csv > sqrt(2129/8) (#1325 and #1344); strict form settled
+  261: >= 16.3577225600 from n-261.md verified lane; family.csv > sqrt(2137/8) (#1325 and #1344); strict form settled
+  262: >= 16.3874965400 from n-262.md verified lane; family.csv > sqrt(2145/8) (#1325 and #1344); strict form settled
+  263: >= 16.4207164400 from n-263.md verified lane; family.csv > sqrt(2153/8) (#1325 and #1344); strict form settled
+  264: >= 16.4533851200 from n-264.md verified lane; family.csv > sqrt(2161/8) (#1325 and #1344); strict form settled
+  265: >= 16.4891052100 from n-265.md verified lane; family.csv > sqrt(2169/8) (#1325 and #1344); strict form settled
+  266: >= 16.5202797600 from n-266.md verified lane; family.csv > sqrt(2177/8) (#1325 and #1344); strict form settled
+  267: >= 16.5485724000 from n-267.md verified lane; family.csv > sqrt(2185/8) (#1325 and #1344); strict form settled
+  268: >= 16.5759550300 from n-268.md verified lane; family.csv > sqrt(2193/8) (#1325 and #1344); strict form settled
+  269: >= 16.6075229000 from n-269.md verified lane; family.csv > sqrt(2201/8) (#1325 and #1344); strict form settled
+  270: >= 16.6362120800 from n-270.md verified lane; family.csv > sqrt(2209/8) (#1325 and #1344); strict form settled
+  271: >= 16.6682657700 from n-271.md verified lane; family.csv > sqrt(2217/8) (#1325 and #1344); strict form settled
+  272: >= 16.7001804100 from n-272.md verified lane; family.csv > sqrt(2225/8) (#1325 and #1344); strict form settled
+  273: >= 16.7291820000 from n-273.md verified lane; family.csv > sqrt(2233/8) (#1325 and #1344); strict form settled
+  274: >= 16.7581067100 from n-274.md verified lane; family.csv > sqrt(2241/8) (#1325 and #1344); strict form settled
+  275: >= 16.7865107600 from n-275.md verified lane; family.csv > sqrt(2249/8) (#1325 and #1344); strict form settled
+  276: >= 16.8156608200 from n-276.md verified lane; family.csv > sqrt(2257/8) (#1325 and #1344); strict form settled
+  277: >= 16.8316752500 from n-277.md verified lane; family.csv > sqrt(2265/8) (#1325 and #1344); strict form settled
+  278: >= 16.8638434700 from n-278.md verified lane; family.csv > sqrt(2273/8) (#1325 and #1344); strict form settled
+  279: >= 16.8927279700 from n-279.md verified lane; family.csv > sqrt(2281/8) (#1325 and #1344); strict form settled
+  280: >= 16.9233239800 from n-280.md verified lane; family.csv > sqrt(2289/8) (#1325 and #1344); strict form settled
+  281: >= 16.9782104492 from n-281.md verified lane; family.csv > sqrt(2297/8) (#1325 and #1344); strict form settled
+  282: >= 17.0000000000 from n-282.md verified lane; family.csv > sqrt(2305/8) (#1325 and #1344); strict form settled
+  283: >= 17.0000000000 from n-283.md verified lane; family.csv = 17 (six deletions / #1290 and s(190)); strict form settled
+  284: >= 17.0000000000 from n-284.md verified lane; family.csv = 17 (six deletions / #1290 and s(190)); strict form settled
+  285: >= 17.0000000000 from n-285.md verified lane; family.csv = 17 (six deletions / #1290 and s(190)); strict form settled
+  286: >= 17.0000000000 from n-286.md verified lane; family.csv = 17 (six deletions / #1290 and s(190)); strict form settled
+  287: >= 17.0000000000 from n-287.md verified lane; family.csv = 17 (six deletions / #1290 and s(190)); strict form settled
+  288: >= 17.0000000000 from n-288.md verified lane; family.csv = 17 (six deletions / #1290 and s(190)); strict form settled
+  290: >= 17.2129360100 from n-290.md verified lane; family.csv > sqrt(2369/8) (#1325 and #1344); strict form settled
+  291: >= 17.2381263500 from n-291.md verified lane; family.csv > sqrt(2377/8) (#1325 and #1344); strict form settled
+  292: >= 17.2762127100 from n-292.md verified lane; family.csv > sqrt(2385/8) (#1325 and #1344); strict form settled
+  293: >= 17.3051924400 from n-293.md verified lane; family.csv > sqrt(2393/8) (#1325 and #1344); strict form settled
+  294: >= 17.3381644900 from n-294.md verified lane; family.csv > sqrt(2401/8) (#1325 and #1344); strict form settled
+  295: >= 17.3651789200 from n-295.md verified lane; family.csv > sqrt(2409/8) (#1325 and #1344); strict form settled
+  296: >= 17.3963015800 from n-296.md verified lane; family.csv > sqrt(2417/8) (#1325 and #1344); strict form settled
+  297: >= 17.4278627500 from n-297.md verified lane; family.csv > sqrt(2425/8) (#1325 and #1344); strict form settled
+  298: >= 17.4581493000 from n-298.md verified lane; family.csv > sqrt(2433/8) (#1325 and #1344); strict form settled
+  299: >= 17.4892436200 from n-299.md verified lane; family.csv > sqrt(2441/8) (#1325 and #1344); strict form settled
+  300: >= 17.5100885800 from n-300.md verified lane; family.csv > sqrt(2449/8) (#1325 and #1344); strict form settled
+  301: >= 17.5470324100 from n-301.md verified lane; family.csv > sqrt(2457/8) (#1325 and #1344); strict form settled
+  302: >= 17.5719089700 from n-302.md verified lane; family.csv > sqrt(2465/8) (#1325 and #1344); strict form settled
+  303: >= 17.6020866500 from n-303.md verified lane; family.csv > sqrt(2473/8) (#1325 and #1344); strict form settled
+  304: >= 17.6316953900 from n-304.md verified lane; family.csv > sqrt(2481/8) (#1325 and #1344); strict form settled
+  305: >= 17.6593820400 from n-305.md verified lane; family.csv > sqrt(2489/8) (#1325 and #1344); strict form settled
+  306: >= 17.6896674700 from n-306.md verified lane; family.csv > sqrt(2497/8) (#1325 and #1344); strict form settled
+  307: >= 17.7176204100 from n-307.md verified lane; family.csv > sqrt(2505/8) (#1325 and #1344); strict form settled
+  308: >= 17.7442434900 from n-308.md verified lane; family.csv > sqrt(2513/8) (#1325 and #1344); strict form settled
+  309: >= 17.7725922100 from n-309.md verified lane; family.csv > sqrt(2521/8) (#1325 and #1344); strict form settled
+  310: >= 17.7995865500 from n-310.md verified lane; family.csv > sqrt(2529/8) (#1325 and #1344); strict form settled
+  311: >= 17.8266913800 from n-311.md verified lane; family.csv > sqrt(2537/8) (#1325 and #1344); strict form settled
+  312: >= 17.8368438900 from n-312.md verified lane; family.csv > sqrt(2545/8) (#1325 and #1344); strict form settled
+  313: >= 17.8743041800 from n-313.md verified lane; family.csv > sqrt(2553/8) (#1325 and #1344); strict form settled
+  314: >= 17.9039144600 from n-314.md verified lane; family.csv > sqrt(2561/8) (#1325 and #1344); strict form settled
+  315: >= 17.9362792969 from n-315.md verified lane; family.csv > sqrt(2569/8) (#1325 and #1344); strict form settled
+  316: >= 17.9945068359 from n-316.md verified lane; family.csv > sqrt(2577/8) (#1325 and #1344); strict form settled
+  317: >= 18.0000000000 from n-317.md verified lane; family.csv > sqrt(2585/8) (#1325 and #1344); strict form settled
+  318: >= 18.0000000000 from n-318.md verified lane; family.csv = 18 (six deletions / #1290 and s(190)); strict form settled
+  319: >= 18.0000000000 from n-319.md verified lane; family.csv = 18 (six deletions / #1290 and s(190)); strict form settled
+  320: >= 18.0000000000 from n-320.md verified lane; family.csv = 18 (six deletions / #1290 and s(190)); strict form settled
+  321: >= 18.0000000000 from n-321.md verified lane; family.csv = 18 (six deletions / #1290 and s(190)); strict form settled
+  322: >= 18.0000000000 from n-322.md verified lane; family.csv = 18 (six deletions / #1290 and s(190)); strict form settled
+  323: >= 18.0000000000 from n-323.md verified lane; family.csv = 18 (six deletions / #1290 and s(190)); strict form settled
+  325: > 18.1968600000 from T-454 (370c42de); family.csv > sqrt(2649/8) (#1325 and #1344); strict form settled
+  326: > 18.2243200000 from T-454 (370c42de); family.csv > sqrt(2657/8) (#1325 and #1344); strict form settled
+  327: > 18.2517300000 from T-454 (370c42de); family.csv > sqrt(2665/8) (#1325 and #1344); strict form settled
+  328: > 18.2800000000 from T-454 (370c42de); family.csv > sqrt(2673/8) (#1325 and #1344); strict form settled
+  329: > 18.3070000000 from T-454 (370c42de); family.csv > sqrt(2681/8) (#1325 and #1344); strict form settled
+  330: > 18.3360000000 from T-454 (370c42de); family.csv > sqrt(2689/8) (#1325 and #1344); strict form settled
+  331: > 18.3610000000 from T-454 (370c42de); family.csv > sqrt(2697/8) (#1325 and #1344); strict form settled
+  332: > 18.3890000000 from T-454 (370c42de); family.csv > sqrt(2705/8) (#1325 and #1344); strict form settled
+  333: > 18.4180000000 from T-454 (370c42de); family.csv > sqrt(2713/8) (#1325 and #1344); strict form settled
+  334: > 18.4430000000 from T-454 (370c42de); family.csv > sqrt(2721/8) (#1325 and #1344); strict form settled
+  335: > 18.4700000000 from T-454 (370c42de); family.csv > sqrt(2729/8) (#1325 and #1344); strict form settled
+  336: > 18.4980000000 from T-454 (370c42de); family.csv > sqrt(2737/8) (#1325 and #1344); strict form settled
+  337: > 18.5240000000 from T-454 (370c42de); family.csv > sqrt(2745/8) (#1325 and #1344); strict form settled
+  338: > 18.5510000000 from T-454 (370c42de); family.csv > sqrt(2753/8) (#1325 and #1344); strict form settled
+  339: > 18.5780000000 from T-454 (370c42de); family.csv > sqrt(2761/8) (#1325 and #1344); strict form settled
+  340: > 18.6060000000 from T-454 (370c42de); family.csv > sqrt(2769/8) (#1325 and #1344); strict form settled
+  341: > 18.6360000000 from T-454 (370c42de); family.csv > sqrt(2777/8) (#1325 and #1344); strict form settled
+  342: > 18.6590000000 from T-454 (370c42de); family.csv > sqrt(2785/8) (#1325 and #1344); strict form settled
+  343: > 18.6850000000 from T-454 (370c42de); family.csv > sqrt(2793/8) (#1325 and #1344); strict form settled
+  344: > 18.7120000000 from T-454 (370c42de); family.csv > sqrt(2801/8) (#1325 and #1344); strict form settled
+  345: > 18.7390000000 from T-454 (370c42de); family.csv > sqrt(2809/8) (#1325 and #1344); strict form settled
+  346: > 18.7650000000 from T-454 (370c42de); family.csv > sqrt(2817/8) (#1325 and #1344); strict form settled
+  347: > 18.7920000000 from T-454 (370c42de); family.csv > sqrt(2825/8) (#1325 and #1344); strict form settled
+  348: > 18.8190000000 from T-454 (370c42de); family.csv > sqrt(2833/8) (#1325 and #1344); strict form settled
+  349: > 18.8450000000 from T-454 (370c42de); family.csv > sqrt(2841/8) (#1325 and #1344); strict form settled
+  350: > 18.8713000000 from T-454 (370c42de); family.csv > sqrt(2849/8) (#1325 and #1344); strict form settled
+  351: > 18.8980000000 from T-454 (370c42de); family.csv > sqrt(2857/8) (#1325 and #1344); strict form settled
+  352: > 18.9320000000 from T-454 (370c42de); family.csv > sqrt(2865/8) (#1325 and #1344); strict form settled
+  353: > 18.9710000000 from T-454 (370c42de); family.csv > sqrt(2873/8) (#1325 and #1344); strict form settled
+  354: >= 19.0000000000 from T-442 stated; family.csv > sqrt(2881/8) (#1325 and #1344); strict form settled
+  355: >= 19.0000000000 from T-442 stated at 354 (G-006); family.csv = 19 (six deletions / #1290 and s(190)); strict form settled
+  356: >= 19.0000000000 from T-442 stated at 354 (G-006); family.csv = 19 (six deletions / #1290 and s(190)); strict form settled
+  357: >= 19.0000000000 from T-442 stated at 354 (G-006); family.csv = 19 (six deletions / #1290 and s(190)); strict form settled
+  358: >= 19.0000000000 from T-442 stated at 354 (G-006); family.csv = 19 (six deletions / #1290 and s(190)); strict form settled
+  359: >= 19.0000000000 from T-442 stated at 354 (G-006); family.csv = 19 (six deletions / #1290 and s(190)); strict form settled
+  360: >= 19.0000000000 from T-442 stated at 354 (G-006); family.csv = 19 (six deletions / #1290 and s(190)); strict form settled
+  362: > 19.1867000000 from T-454 (370c42de); family.csv > sqrt(2945/8) (#1325 and #1344); strict form settled
+  363: > 19.2127000000 from T-454 (370c42de); family.csv > sqrt(2953/8) (#1325 and #1344); strict form settled
+  364: > 19.2387000000 from T-454 (370c42de); family.csv > sqrt(2961/8) (#1325 and #1344); strict form settled
+  365: > 19.2647000000 from T-454 (370c42de); family.csv > sqrt(2969/8) (#1325 and #1344); strict form settled
+  366: > 19.2906000000 from T-454 (370c42de); family.csv > sqrt(2977/8) (#1325 and #1344); strict form settled
+  367: > 19.3197000000 from T-454 (370c42de); family.csv > sqrt(2985/8) (#1325 and #1344); strict form settled
+  368: > 19.3455000000 from T-454 (370c42de); family.csv > sqrt(2993/8) (#1325 and #1344); strict form settled
+  369: > 19.3714000000 from T-454 (370c42de); family.csv > sqrt(3001/8) (#1325 and #1344); strict form settled
+  370: > 19.3972000000 from T-454 (370c42de); family.csv > sqrt(3009/8) (#1325 and #1344); strict form settled
+  371: > 19.4220000000 from T-454 (370c42de); family.csv > sqrt(3017/8) (#1325 and #1344); strict form settled
+  372: > 19.4486000000 from T-454 (370c42de); family.csv > sqrt(3025/8) (#1325 and #1344); strict form settled
+  373: > 19.4730000000 from T-454 (370c42de); family.csv > sqrt(3033/8) (#1325 and #1344); strict form settled
+  374: > 19.4980000000 from T-454 (370c42de); family.csv > sqrt(3041/8) (#1325 and #1344); strict form settled
+  375: > 19.5256000000 from T-454 (370c42de); family.csv > sqrt(3049/8) (#1325 and #1344); strict form settled
+  376: > 19.5512000000 from T-454 (370c42de); family.csv > sqrt(3057/8) (#1325 and #1344); strict form settled
+  377: > 19.5768000000 from T-454 (370c42de); family.csv > sqrt(3065/8) (#1325 and #1344); strict form settled
+  378: > 19.6023000000 from T-454 (370c42de); family.csv > sqrt(3073/8) (#1325 and #1344); strict form settled
+  379: > 19.6278000000 from T-454 (370c42de); family.csv > sqrt(3081/8) (#1325 and #1344); strict form settled
+  380: > 19.6532000000 from T-454 (370c42de); family.csv > sqrt(3089/8) (#1325 and #1344); strict form settled
+  381: > 19.6787000000 from T-454 (370c42de); family.csv > sqrt(3097/8) (#1325 and #1344); strict form settled
+  382: > 19.7041000000 from T-454 (370c42de); family.csv > sqrt(3105/8) (#1325 and #1344); strict form settled
+  383: > 19.7294000000 from T-454 (370c42de); family.csv > sqrt(3113/8) (#1325 and #1344); strict form settled
+  384: > 19.7547000000 from T-454 (370c42de); family.csv > sqrt(3121/8) (#1325 and #1344); strict form settled
+  385: > 19.7770000000 from T-454 (370c42de); family.csv > sqrt(3129/8) (#1325 and #1344); strict form settled
+  386: > 19.8022000000 from T-454 (370c42de); family.csv > sqrt(3137/8) (#1325 and #1344); strict form settled
+  387: > 19.8275000000 from T-454 (370c42de); family.csv > sqrt(3145/8) (#1325 and #1344); strict form settled
+  388: > 19.8527000000 from T-454 (370c42de); family.csv > sqrt(3153/8) (#1325 and #1344); strict form settled
+  389: > 19.8778000000 from T-454 (370c42de); family.csv > sqrt(3161/8) (#1325 and #1344); strict form settled
+  390: > 19.9030000000 from T-454 (370c42de); family.csv > sqrt(3169/8) (#1325 and #1344); strict form settled
+  391: > 19.9360000000 from T-454 (370c42de); family.csv > sqrt(3177/8) (#1325 and #1344); strict form settled
+  392: > 19.9750000000 from T-454 (370c42de); family.csv > sqrt(3185/8) (#1325 and #1344); strict form settled
+  393: >= 20.0000000000 from T-442 stated; family.csv > sqrt(3193/8) (#1325 and #1344); strict form settled
+  394: >= 20.0000000000 from T-442 stated at 393 (G-006); family.csv = 20 (six deletions / #1290 and s(190)); strict form settled
+  395: >= 20.0000000000 from T-442 stated at 393 (G-006); family.csv = 20 (six deletions / #1290 and s(190)); strict form settled
+  396: >= 20.0000000000 from T-442 stated at 393 (G-006); family.csv = 20 (six deletions / #1290 and s(190)); strict form settled
+  397: >= 20.0000000000 from T-442 stated at 393 (G-006); family.csv = 20 (six deletions / #1290 and s(190)); strict form settled
+  398: >= 20.0000000000 from T-442 stated at 393 (G-006); family.csv = 20 (six deletions / #1290 and s(190)); strict form settled
+  399: >= 20.0000000000 from T-442 stated at 393 (G-006); family.csv = 20 (six deletions / #1290 and s(190)); strict form settled
+  401: > 20.1774000000 from T-454 (370c42de); family.csv > sqrt(3257/8) (#1325 and #1344); strict form settled
+  402: > 20.2022000000 from T-454 (370c42de); family.csv > sqrt(3265/8) (#1325 and #1344); strict form settled
+  403: > 20.2269000000 from T-454 (370c42de); family.csv > sqrt(3273/8) (#1325 and #1344); strict form settled
+  404: > 20.2516000000 from T-454 (370c42de); family.csv > sqrt(3281/8) (#1325 and #1344); strict form settled
+  405: > 20.2763000000 from T-454 (370c42de); family.csv > sqrt(3289/8) (#1325 and #1344); strict form settled
+  406: > 20.3009000000 from T-454 (370c42de); family.csv > sqrt(3297/8) (#1325 and #1344); strict form settled
+  407: > 20.3270000000 from T-454 (370c42de); family.csv > sqrt(3305/8) (#1325 and #1344); strict form settled
+  408: > 20.3528000000 from T-454 (370c42de); family.csv > sqrt(3313/8) (#1325 and #1344); strict form settled
+  409: > 20.3774000000 from T-454 (370c42de); family.csv > sqrt(3321/8) (#1325 and #1344); strict form settled
+  410: > 20.4019000000 from T-454 (370c42de); family.csv > sqrt(3329/8) (#1325 and #1344); strict form settled
+  411: > 20.4264000000 from T-454 (370c42de); family.csv > sqrt(3337/8) (#1325 and #1344); strict form settled
+  412: > 20.4508000000 from T-454 (370c42de); family.csv > sqrt(3345/8) (#1325 and #1344); strict form settled
+  413: > 20.4753000000 from T-454 (370c42de); family.csv > sqrt(3353/8) (#1325 and #1344); strict form settled
+  414: > 20.5020000000 from T-454 (370c42de); family.csv > sqrt(3361/8) (#1325 and #1344); strict form settled
+  415: > 20.5241000000 from T-454 (370c42de); family.csv > sqrt(3369/8) (#1325 and #1344); strict form settled
+  416: > 20.5484000000 from T-454 (370c42de); family.csv > sqrt(3377/8) (#1325 and #1344); strict form settled
+  417: > 20.5727000000 from T-454 (370c42de); family.csv > sqrt(3385/8) (#1325 and #1344); strict form settled
+  418: > 20.5970000000 from T-454 (370c42de); family.csv > sqrt(3393/8) (#1325 and #1344); strict form settled
+  419: > 20.6213000000 from T-454 (370c42de); family.csv > sqrt(3401/8) (#1325 and #1344); strict form settled
+  420: > 20.6455000000 from T-454 (370c42de); family.csv > sqrt(3409/8) (#1325 and #1344); strict form settled
+  421: > 20.6697000000 from T-454 (370c42de); family.csv > sqrt(3417/8) (#1325 and #1344); strict form settled
+  422: > 20.6939000000 from T-454 (370c42de); family.csv > sqrt(3425/8) (#1325 and #1344); strict form settled
+  423: > 20.7180000000 from T-454 (370c42de); family.csv > sqrt(3433/8) (#1325 and #1344); strict form settled
+  424: > 20.7422000000 from T-454 (370c42de); family.csv > sqrt(3441/8) (#1325 and #1344); strict form settled
+  425: > 20.7662000000 from T-454 (370c42de); family.csv > sqrt(3449/8) (#1325 and #1344); strict form settled
+  426: > 20.7903000000 from T-454 (370c42de); family.csv > sqrt(3457/8) (#1325 and #1344); strict form settled
+  427: > 20.8143000000 from T-454 (370c42de); family.csv > sqrt(3465/8) (#1325 and #1344); strict form settled
+  428: > 20.8384000000 from T-454 (370c42de); family.csv > sqrt(3473/8) (#1325 and #1344); strict form settled
+  429: > 20.8597000000 from T-454 (370c42de); family.csv > sqrt(3481/8) (#1325 and #1344); strict form settled
+  430: > 20.8837000000 from T-454 (370c42de); family.csv > sqrt(3489/8) (#1325 and #1344); strict form settled
+  431: > 20.9076000000 from T-454 (370c42de); family.csv > sqrt(3497/8) (#1325 and #1344); strict form settled
+  432: > 20.9390000000 from T-454 (370c42de); family.csv > sqrt(3505/8) (#1325 and #1344); strict form settled
+  433: > 20.9740000000 from T-454 (370c42de); family.csv > sqrt(3513/8) (#1325 and #1344); strict form settled
+  434: >= 21.0000000000 from T-442 stated; family.csv > sqrt(3521/8) (#1325 and #1344); strict form settled
+  435: >= 21.0000000000 from T-442 stated at 434 (G-006); family.csv = 21 (six deletions / #1290 and s(190)); strict form settled
+  436: >= 21.0000000000 from T-442 stated at 434 (G-006); family.csv = 21 (six deletions / #1290 and s(190)); strict form settled
+  437: >= 21.0000000000 from T-442 stated at 434 (G-006); family.csv = 21 (six deletions / #1290 and s(190)); strict form settled
+  438: >= 21.0000000000 from T-442 stated at 434 (G-006); family.csv = 21 (six deletions / #1290 and s(190)); strict form settled
+  439: >= 21.0000000000 from T-442 stated at 434 (G-006); family.csv = 21 (six deletions / #1290 and s(190)); strict form settled
+  440: >= 21.0000000000 from T-442 stated at 434 (G-006); family.csv = 21 (six deletions / #1290 and s(190)); strict form settled

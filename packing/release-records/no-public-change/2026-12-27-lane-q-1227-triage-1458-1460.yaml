@@ -1,0 +1,21 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issues 1458, 1459 and 1460 in packing/campaign/result-requests.yaml with triage
+  pending (lane-q-1227, under think-sy2r): Joost de Winter's exact packings of 378, 412,
+  413 and 547 squares (think-1img) and of 342, 457, 553, 602, 653 and 802 squares
+  (think-hrj5), and his pointer to public Kaggle packings at 414, 644, 806 and 871
+  (think-4600), and adds to packing/campaign/intake-watch.yaml the reads of
+  JoostdeWinter/square-packing through d195a28. Registers no result, changes no other
+  entry's triage state, and no rung, register field or claim status, and modifies no paper
+  content or layout. Measured by the coordinator (coord-1225) on the pass's tree at
+  09272c7ec5 against main at 8df48af792: devtools.compare_paper_renders rendered the
+  survey into empty site directories, the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with 8df48af792's copies of the pass's
+  fifteen changed inputs swapped in. Its 43 files are byte-identical across the three
+  renders. No PDF is printed, and the paper keeps its version, v0.2.7.

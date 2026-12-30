@@ -1,0 +1,19 @@
+# GPT-6.3 Astra
+K^2 - total mass = 22450652377648 / 2473901162496 = 9.074999728362955..., so c = 9
+start column  0 done: bounds 8194083, accepted boxes 4204722, special 17919, open 0, 23 s
+start column  1 done: bounds 16795648, accepted boxes 8612983, special 36242, open 0, 38 s
+start column  2 done: bounds 26031159, accepted boxes 13338255, special 54489, open 0, 50 s
+start column  3 done: bounds 36239340, accepted boxes 18549637, special 73186, open 0, 61 s
+start column  4 done: bounds 47510840, accepted boxes 24292428, special 92384, open 0, 78 s
+start column  5 done: bounds 59440266, accepted boxes 30364375, special 111196, open 0, 96 s
+start column  6 done: bounds 72021825, accepted boxes 36761989, special 130807, open 0, 115 s
+start column  7 done: bounds 85036414, accepted boxes 43376219, special 150216, open 0, 136 s
+start column  8 done: bounds 98944653, accepted boxes 50437355, special 169463, open 0, 158 s
+start column  9 done: bounds 112907245, accepted boxes 57525232, special 189581, open 0, 182 s
+start column 10 done: bounds 127069722, accepted boxes 64713246, special 209310, open 0, 204 s
+start column 11 done: bounds 141631501, accepted boxes 72100529, special 229803, open 0, 229 s
+start column 12 done: bounds 155973854, accepted boxes 79378406, special 249682, open 0, 253 s
+start column 13 done: bounds 161972221, accepted boxes 82459293, special 319555, open 0, 264 s
+start column 14 done: bounds 161979626, accepted boxes 82461065, special 556696, open 0, 264 s
+smallest accepted bound: 10426 ticks of 1/(576*2^44)
+PROVED: s(29^2-9) = s(832) = 29

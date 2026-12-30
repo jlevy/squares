@@ -81,7 +81,10 @@ $defs:
   collection:
     type: object
     additionalProperties: false
-    required: [pattern, role, authority, lifecycle, contract, schema]
+    required: [pattern, role, authority, lifecycle]
+    dependentRequired:
+      contract: [schema]
+      schema: [contract]
     properties:
       pattern: {type: string, minLength: 1}
       role: {$ref: '#/$defs/role'}

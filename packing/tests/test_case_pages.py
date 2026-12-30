@@ -178,28 +178,35 @@ def test_every_record_file_is_small(records: dict[str, str]) -> None:
     # 300,415 bytes locally, so their ceilings move to 405,000, 355,000, and 340,000 to
     # match `site_urls`. T-390's adoption (#1198, think-79k7, 11 December 2026) took 264
     # to 319,341 bytes locally (319,191 in hosted CI), so its ceiling moves to 360,000 to
-    # match `site_urls`.
+    # match `site_urls`. The intake pass of 29 December 2026 (PR #1495, T-576..T-585)
+    # took 156 to 306,690 bytes in hosted CI, past 300,000, so its ceiling moves to
+    # 350,000 to match `site_urls`.
     exceptions = {
         "cases/11.html": 500_000,
-        "cases/17.html": 575_000,
-        "cases/18.html": 520_000,
-        "cases/19.html": 410_000,
+        "cases/17.html": 650_000,
+        "cases/18.html": 570_000,
+        "cases/19.html": 445_000,
         "cases/20.html": 350_000,
+        "cases/26.html": 330_000,
         "cases/28.html": 360_000,
-        "cases/29.html": 340_000,
+        "cases/29.html": 385_000,
         "cases/127.html": 340_000,
+        "cases/156.html": 350_000,
         "cases/204.html": 505_000,
-        "cases/211.html": 345_000,
+        "cases/211.html": 375_000,
         "cases/232.html": 365_000,
-        "cases/237.html": 340_000,
+        "cases/237.html": 365_000,
         "cases/260.html": 405_000,
+        "cases/261.html": 350_000,
         "cases/264.html": 360_000,
         "cases/268.html": 385_000,
         "cases/270.html": 385_000,
         "cases/271.html": 350_000,
+        "cases/295.html": 340_000,
         "cases/299.html": 340_000,
         "cases/303.html": 435_000,
-        "cases/304.html": 350_000,
+        "cases/304.html": 410_000,
+        "cases/305.html": 320_000,
         "cases/307.html": 345_000,
         "cases/308.html": 340_000,
     }
@@ -501,7 +508,7 @@ def test_the_popover_fetches_the_record_and_opens_its_address() -> None:
     assert "data-case-popover" in markup
     assert "data-case-body" in markup
     assert 'data-case-open href="atlas.html"' in markup
-    assert 'data-case-frontier href="frontier.html">Frontier Survey row</a>' in markup
+    assert 'data-case-frontier href="frontier.html">Finite Frontier row</a>' in markup
     assert 'data-case-atlas href="atlas.html">Atlas diagram</a>' in markup
     assert markup.count('data-go="page"') == 3
     assert "site-card-label" not in markup

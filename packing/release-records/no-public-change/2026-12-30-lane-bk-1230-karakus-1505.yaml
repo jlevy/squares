@@ -1,0 +1,27 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane BK of 30 December 2026 (lane-bk-1230, think-6eev, under think-sy2r and
+  coord-1225): enters Hakan Karakuş's #1505 in packing/campaign/result-requests.yaml with
+  three results, none registered: the sharp lower bound and the limit, held as pending
+  intake A-049 and A-050 in packing/frontier/asymptotic-waste-bounds.yaml, and Hosono's
+  upper estimate, already held as A-024; notes them in Q-010 of
+  packing/frontier/open-questions.yaml and in A-046's status note; adds one bibliography
+  key with its README entry and census spans, the packet karakus-1505-2026-12-29 and a
+  watch read in packing/campaign/intake-watch.yaml. No register entry, evidence entry,
+  rung, case record, house, drawing, verified lane or n = 11 bound changes, and no
+  paper's methods or layout. Measured at 621494c738, the lane's head, against origin/main
+  6bccd857cf: devtools.compare_paper_renders rendered each paper into empty site
+  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
+  this tree and once with main's copies swapped in of the seven files the branch changes
+  outside the new packet. All four papers are byte-identical across the three renders,
+  the explainer's 55 files and 43 for each of the others; release impact names only the
+  survey, through the requests record. The site deploys continuously
+  from main and needs no disposition (think-wdqo); its pages that read the requests
+  record and the asymptotics source change with it. No PDF is printed, and every paper
+  keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

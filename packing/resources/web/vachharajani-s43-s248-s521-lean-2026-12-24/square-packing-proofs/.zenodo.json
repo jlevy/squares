@@ -1,0 +1,27 @@
+{
+  "title": "Square packing proofs: machine-checked Lean 4 proofs of optimal packings of unit squares in a square (v1.5.1: s(43) = 7, s(248) = 16 and s(521) = 23 in Lean)",
+  "upload_type": "software",
+  "description": "Proofs about packing unit squares in a square. v1.5.1 adds three exact values, each a Lean 4 proof that trusts Lean's compiler for native_decide evaluations and otherwise depends only on propext, Classical.choice and Quot.sound: s43/: SqPack.T2.N43Join.isOptimal_43, s(43) = 7 (269 evaluations of a search program written and proved correct in Lean); s248/: H248c0.isOptimal_248, s(248) = 16, and s521/: Astra521.isOptimal_521, s(521) = 23 (6,145 and 1,537 evaluations of a program, proved sound in Lean, that checks a table of weights). Earlier releases: v1.5.0 added k2minus7-family-lean/: s(k^2 - 7) = k for every natural k >= 22, complete in Lean 4 (SqPack.isOptimal_sq_sub_seven_from_twentytwo, checked by the Lean kernel; axioms propext, Classical.choice, Quot.sound; no native_decide), and four theorems about a*b - 7 unit squares in a rectangle (two for a, b >= 22, one for a >= 2, b >= 75, one for a, b >= 75). v1.4.0 added s38/: SqPack.isOptimal_38, s(38) = 6 + sqrt(2)/2 (Goebel's packing is optimal): 11,349,632 cases excluded by a search program written and proved correct in Lean 4, evaluated with native_decide (12,031 evaluations; the proof trusts Lean's compiler for these); k2minus7-cells-317-477/: SqPack.isOptimal_317 (s(317) = 18) and SqPack.isOptimal_477 (s(477) = 22), checked by the Lean kernel (axioms propext, Classical.choice, Quot.sound); k2minus5/: SqPack.T2.isOptimal_sq_sub_five_from_nine, s(k^2 - 5) = k for every natural k >= 9, a kernel-checked corollary of the deficit-six theorem. v1.3.0 (k2minus7-family/): s(k^2 - 7) = k for every k >= 22, computer-assisted; v1.2.0: s(354) = 19, s(393) = 20, s(434) = 21; v1.1.1: s(k^2 - 6) = k for every k >= 9; v1.1.0: every k >= 11; v1.0.0: s(190) = 14. Lean v4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.",
+  "creators": [
+    {
+      "name": "Vachharajani, Poojan"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "square packing",
+    "Lean 4",
+    "formal verification",
+    "Mathlib"
+  ],
+  "version": "1.5.1",
+  "publication_date": "2026-12-24",
+  "notes": "Developed with AI assistance: Anthropic Claude Fable 5.2 (prover and lead), Anthropic Claude Opus 5.6 (prover) and OpenAI GPT-6.2 Astra (reviewer and second prover), directed and reviewed by Poojan Vachharajani. Each folder's README or AUDIT states what its proof rests on (kernel only, native_decide, or an exact computation outside Lean).",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/pj-mathematician/square-packing-proofs",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

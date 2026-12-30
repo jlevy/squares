@@ -1,0 +1,30 @@
+side 30: starting boxes ((K + 1)//2 * 24)^2 * 27 = 3,499,200
+side 41: starting boxes ((K + 1)//2 * 24)^2 * 27 = 6,858,432
+side30.log: columns 0..14 once each: True; open 0; bounds 142,601,987, accepted 72,882,884, outside 335,419; minimum 4863 ticks; 'PROVED: s(30^2-9) = s(891) = 30'
+  Proof.pdf page 5 totals: agree
+  PASS
+side41.log: columns 0..20 once each: True; open 0; bounds 440,820,572, accepted 223,447,320, outside 784,364; minimum 1635 ticks; 'PROVED: s(41^2-10) = s(1671) = 41'
+  Proof.pdf page 5 totals: agree
+  PASS
+scalar30.log: columns 0..14 once each: True; open 0; bounds 156,848,596, accepted 80,002,684, outside 342,428; minimum 1713 ticks; 'PROVED: s(30^2-9) = s(891) = 30'
+  PASS
+scalar41.log: columns 0..20 once each: True; open 0; bounds 484,486,350, accepted 245,275,869, outside 793,044; minimum 364 ticks; 'PROVED: s(41^2-10) = s(1671) = 41'
+  PASS
+upstream side 30: 4 invocations; columns once each: True; open 0; combined bounds 2,990,378,862 (stated 2,990,378,862)
+  upstream30a.log 0..11: start column 11 done: bounds 2337168141,
+  upstream30b.log 12..12: start column 12 done: bounds 273891830, 
+  upstream30c.log 13..13: PARTIAL RUN: columns 13 to 13 accepted, 
+  upstream30c.log 14..14: PARTIAL RUN: columns 14 to 14 accepted, 
+  PASS
+upstream side 41: 10 invocations; columns once each: True; open 0; combined bounds 9,123,315,302 (stated 9,123,315,302)
+  upstream41a.log 0..11: start column 11 done: bounds 5101508112,
+  upstream41b.log 12..12: start column 12 done: bounds 468508198, 
+  upstream41c.log 13..13: PARTIAL RUN: columns 13 to 13 accepted, 
+  upstream41c.log 14..14: PARTIAL RUN: columns 14 to 14 accepted, 
+  upstream41c.log 15..15: PARTIAL RUN: columns 15 to 15 accepted, 
+  upstream41c.log 16..16: PARTIAL RUN: columns 16 to 16 accepted, 
+  upstream41c.log 17..17: PARTIAL RUN: columns 17 to 17 accepted, 
+  upstream41c.log 18..18: PARTIAL RUN: columns 18 to 18 accepted, 
+  upstream41c.log 19..19: PARTIAL RUN: columns 19 to 19 accepted, 
+  upstream41c.log 20..20: PARTIAL RUN: columns 20 to 20 accepted, 
+  PASS

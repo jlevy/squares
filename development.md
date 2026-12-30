@@ -1,7 +1,8 @@
 # Packing Development Guide
 
 This is the engineering entry point for `packing/`. Read [`TUTORIAL.md`](TUTORIAL.md)
-for the mathematics, [`SYNOPSIS.md`](SYNOPSIS.md) for research status, and
+for the mathematics, [`RESULTS.md`](packing/frontier/RESULTS.md) and
+[`STATUS.md`](packing/frontier/STATUS.md) for research status, and
 [`campaign/README.md`](packing/campaign/README.md) before operating the research loop.
 This guide owns runtime support, code placement, validation, and refactoring practice.
 
@@ -262,6 +263,7 @@ stands, as [the deep gate](#the-deep-gate-the-deferred-surface-before-the-merge)
 | Tier | Who runs it, and when | Steps | Ceiling | Cost when last measured |
 | --- | --- | ---: | ---: | --- |
 | `--records` | contributor, before touching a registry, and before a draft push of a record change; also every pull request | 51 of 109 | 300 s | 11.0 s |
+| `--pre-push` | contributor, before pushing a branch: fast non-short-circuiting pass (`packing-validate --pre-push`) running Ruff check/format, BasedPyright, Biome, `tsc`, site scripts, colour tokens, embedded JavaScript, suite shard balance, documentation, release impact, and `news.html`/`changelog.html` HTML byte budgets concurrently, printing every failure together | 12 fast checks | 120 s | local-only (warm target < 25 s; unmeasured on CI) |
 | `--edit` | contributor, in the edit loop, and before a draft push of a code change | 67 of 109 | 240 s | 59.4 s |
 | `--push` | contributor, optional: not required before a draft push, which hosted CI gates; recommended before a push straight to a non-draft branch — affected edit-tier prerequisites and reachable quick tests (`--since`), and the added-blob guard against that base; add `--include-reachable-slow` for selected slow tests | varies with the diff | 1800 s | 30 to 65 minutes on the shared four-core host by 2026-10-22, often at its ceiling ([above](#hosted-ci-gates-a-draft-pull-request)); large implicit selections run after prerequisites, subject to the load lock, see below |
 | `--fast` | contributor, at a block boundary; the union of the ten tiers below | 96 of 109 | 600 s | record cleared 2026-09-07 when the corpus widened; 229.1 s locally, only the ceiling applies |
@@ -2909,24 +2911,22 @@ uv run --frozen packing-ledger check
 uv run --frozen packing-ledger render
 uv run --frozen python -m devtools.render_defects --check
 uv run --frozen python -m devtools.render_research_tables --check
-uv run --frozen python -m devtools.render_document_map
 uv run --frozen python -m devtools.render_results --update
-uv run --frozen python -m devtools.render_results_headline
 ```
 
 README carries no results tables; the site’s overview renders the results from the
 register, the case records and the bibliography (`devtools.render_overview`). Edit the
 records and re-render; a hand edit to a generated view fails its `--check`.
 
-**Creating any durable Markdown file is a two-step change.** Register it in
-[`docs/project/document-map.yaml`](docs/project/document-map.yaml) with its `role`,
-`authority` and `lifecycle`, then run `devtools.render_document_map`, because SYNOPSIS
-carries a generated copy of that map.
-Skipping either step fails `check_documentation` — first with
-`unmapped durable document`, then with `SYNOPSIS.md document map is stale`. This is
-listed here because the requirement is not discoverable from the Markdown: the registry
-is YAML, so grepping `*.md` for a sibling document finds the *rendered* map and not the
-source, which is exactly how it gets missed.
+**Every durable Markdown file is governed by
+[`docs/project/document-map.yaml`](docs/project/document-map.yaml).** Standardized dated
+and subdirectory families (`docs/project/reviews/review-*.md`,
+`docs/project/research/research-*.md`, `docs/project/specs/active/*.md`, and the rest)
+are covered automatically by glob `collections` rules, so adding a file in an existing
+family needs no manual map edit.
+Standalone guides, generated views, and per-file `superseded_by` overrides live under
+`documents:` (where an explicit entry overrides any matching collection default).
+Unmapped files fail `check_documentation` with `unmapped durable document`.
 
 ## Shell Policy
 

@@ -1,0 +1,22 @@
+13:31:13 [0 s] R: restore 7 returns for 269 classes (mode final)
+13:31:15 [2 s] R: the fourth program object Deep43 from t2o_n43g: 508a4c4a81e5
+13:31:15 [2 s] R done: 269 class objects, each the one of its VERDICT.tsv line, from 7 producers, each with its own return list, exit 0 and the service's final record; program objects the same on all: Prog43 27700844700c Search43 df5f44eebee3 Wide43 b37b049246e2 
+13:31:15 [2 s] stage 0: the toolchain
+13:31:27 [14 s] stage 0 done: Lake version 5.0.0-src+611c117 (Lean version 4.36.0); stage 1: lake exe cache get
+13:32:29 [76 s] stage 1 done: packages 7.3G
+13:32:29 [76 s] C: lake build SqPack.T2.Opus.Root43 (limit 1500 s)
+13:33:24 [131 s] C rc=0; modules built 13; error lines 0; sorry warnings 0
+13:33:24 [131 s] J: farm of 173 links; program objects and 269 class objects from the returns
+13:33:24 [131 s] J: lake build SqPack.T2.Opus.N43.Sound43 N43Join.Final N43Join.Audit (limit 2400 s)
+13:33:53 [160 s] J rc=0; modules built 7; error lines 0; sorry warnings 0
+13:33:53 [160 s] A: the report of SqPack.T2.N43Join.isOptimal_43 is EXPECTED.txt name by name: 272 axioms, the three standard ones and 269 compiled evaluations
+13:33:53 [160 s] A: the statement: SqPack.T2.N43Join.isOptimal_43 : SqPack.IsOptimal 43 7
+13:33:53 [160 s] A: the audit inside Lean passed: the theorem's type is the written statement as an expression; AUDIT43 AXIOMS 272 = 3 standard + 269 leaves
+13:33:53 [160 s] A: the three standard axioms and the 269 native axioms have the types of EXPECTED_TYPES.txt, as printed by the audit, line by line
+13:33:53 [160 s] J: compiled here: N43Join.Audit N43Join.Final SqPack.T2.Opus.N43.Cut43 SqPack.T2.Opus.N43.Lines43 SqPack.T2.Opus.N43.Marks43 SqPack.T2.Opus.N43.Pair43 SqPack.T2.Opus.N43.Sound43 
+13:33:55 [162 s] I: 11834 modules in the environment of the audit, each with the file it resolved to and its sha256 (IMPORTS.sha256); 273 of them are the restored returns (classes and program, digests as at R), 13 the carrier objects under /tmp/t2_n43join/carrier/.lake/build/lib/lean, 6 this build
+13:33:55 [162 s] L: the 1365 restored files have their digests still
+13:33:55 [162 s] objects_join.tgz: 35 files, read back
+13:33:56 [163 s] objects_carrier.tgz: 65 files of the 13 carrier modules (objects, traces), read back
+13:33:56 [163 s] VERDICT SqPack.T2.N43Join.isOptimal_43: PROVED over the returned objects (mode final)
+13:33:56 [163 s] job end: exit 0

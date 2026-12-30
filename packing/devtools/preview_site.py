@@ -88,7 +88,7 @@ OTHER_PAPERS = tuple(
 BUILDS = (render_overview.N11_LOWER_BOUNDS_EXPLAINER, "pages", "workbench", *OTHER_PAPERS)
 WIDTHS = (1280, 390)
 PROBES = PACKING / "devtools" / "probes"
-_OVERFLOW = probe(PROBES, "preview_site/overflow")
+OVERFLOW = probe(PROBES, "preview_site/overflow")
 _MATH_PENDING = probe(PROBES, "preview_site/math_pending")
 MATH_FACE = probe(PROBES, "preview_site/math_face")
 _SCROLL_TOP = probe(PROBES, "preview_site/scroll_top")
@@ -196,6 +196,7 @@ def build(
     available_max_n: int | None = None,
     default_max_n: int | None = None,
     case_workers: int = 8,
+    poster_1024_dir: Path | None = None,
 ) -> int | None:
     output.mkdir(parents=True, exist_ok=True)
     effective_available_max_n: int | None = available_max_n
@@ -218,10 +219,18 @@ def build(
                 regularized_dir=regularized_dir,
             )
         )
+        poster_1024_files = (
+            render_overview.load_poster_1024_files(poster_1024_dir)
+            if poster_1024_dir is not None
+            else None
+        )
+        include_1024 = poster_1024_files is not None
         pages = render_overview.render_all(
             available_max_n=bundle.available_max_n,
             default_max_n=bundle.default_max_n,
             pose_bundle=bundle.pose_bundle_url,
+            include_1024=include_1024,
+            poster_1024_dir=poster_1024_dir,
         )
         fragments = render_overview.result_fragments()
         records = render_overview.case_records(
@@ -240,12 +249,17 @@ def build(
         from devtools.render_contributors import contributor_pages  # noqa: PLC0415
 
         contributors = contributor_pages()
-        forwarders = render_overview.forwarder_pages()
+        forwarders = (
+            render_overview.forwarder_pages()
+            if bundle.available_max_n is None
+            else render_overview.forwarder_pages(available_max_n=bundle.available_max_n)
+        )
         render_overview.write_site(
             output,
             [*pages, *fragments, *records, *contributors, *forwarders],
             pose_bundle_files=bundle.files,
             atlas_extra_files=extra_frontier or None,
+            poster_1024_files=poster_1024_files,
         )
         for page in pages:
             print(f"wrote {output / page.name}")
@@ -254,6 +268,8 @@ def build(
                 f"wrote {len(bundle.files)} pose bundle files under "
                 f"{output / render_overview.ATLAS_DATA_DIR}/"
             )
+        if poster_1024_files is not None:
+            print(f"wrote {len(poster_1024_files)} staged 1..1024 poster files under {output}/")
         print(f"wrote {len(fragments)} result overviews beside them")
         print(f"wrote {len(records)} case record files under {output / 'cases'}")
         profiles = output / render_overview.PROFILES_DIR
@@ -768,7 +784,7 @@ def screenshots(
                     errors.extend(
                         f"{where}: {problem}" for problem in off_centre(page.evaluate(_CARDS))
                     )
-                    overflow = page.evaluate(_OVERFLOW)
+                    overflow = page.evaluate(OVERFLOW)
                     if overflow > 0:
                         errors.append(f"{where}: {overflow}px wider than the viewport")
                     header = page.evaluate(HEADER)
@@ -938,6 +954,16 @@ def main(argv: list[str] | None = None) -> int:
         default=8,
         help="worker processes for rendering extended cases/325..max_n.html pages (default 8)",
     )
+    parser.add_argument(
+        "--poster-1024-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help=(
+            "optional staged directory containing 1..1024 poster PDF/SVG/PNG to copy into "
+            "the site root and wire as the third PDF poster on posters.html and index.html"
+        ),
+    )
     args = parser.parse_args(argv)
     output = args.output.resolve()
     if output == (PACKING / "site").resolve():
@@ -954,6 +980,7 @@ def main(argv: list[str] | None = None) -> int:
         available_max_n=args.available_max_n,
         default_max_n=args.default_max_n,
         case_workers=args.case_workers,
+        poster_1024_dir=args.poster_1024_dir,
     )
     status = 0
     for problem in missing_links(output):

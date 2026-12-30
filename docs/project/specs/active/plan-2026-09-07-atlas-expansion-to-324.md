@@ -6,9 +6,9 @@
 
 **Status:** Implemented through Phase 5, owner-directed; the open questions below await
 the owner. Epic `think-0juv` is created by this plan; the handoff in
-[`SYNOPSIS.md`](../../../../SYNOPSIS.md#current-handoff) still selects `think-qv73`, and
-this work does not preempt agendas 024–028. It runs beside them as a W7 line with a W1
-opening phase, recorded in
+[`SYNOPSIS.md`](../../research/research-2026-10-01-s-n-program-chronicle.md#current-handoff)
+still selects `think-qv73`, and this work does not preempt agendas 024–028. It runs
+beside them as a W7 line with a W1 opening phase, recorded in
 [session-099](../../../../packing/campaign/agent-sessions/session-099-atlas-expansion-to-324.md).
 
 **Owns:** The sequence, decisions, and acceptance criteria for widening the frontier
