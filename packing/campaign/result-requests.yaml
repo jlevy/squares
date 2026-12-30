@@ -65000,7 +65000,7 @@ issues:
     FFMeat's #1463 and #1462, and says AI models made the proof under his direction: GPT-6.3
     Astra completed it, building on Claude Opus 5.6 and Gemini Neon. Registered as reported
     at V0/C0 (T-580).
-  read_through: '2026-12-29T08:40:41Z'
+  read_through: '2026-12-30T02:28:07Z'
   results:
   - key: n41-exact-value
     claim: >-
@@ -65028,6 +65028,20 @@ issues:
     date: '2026-12-29'
     by: jlevy
     kind: final
+    reported:
+    - result: n41-exact-value
+      id: T-580
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-sqlc
+    - think-rojb
+  - url: https://github.com/jlevy/squares/issues/1489#issuecomment-8207380592
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
     reported:
     - result: n41-exact-value
       id: T-580
@@ -65124,6 +65138,28 @@ issues:
     named. The run is reported and not made here: no source program was built or run.
     T-580's notes, next rung and evidence now say so; its rungs do not move, and the review
     (think-sqlc) and the replay (think-rojb) stay open. Nothing is asked back.
+
+    Joost de Winter's comment of 29 December 2026 (23:16:23Z, issuecomment-8203080573)
+    answers the final reply's question: 21 of the 37 exceptional classes have been checked
+    by a second program, the s41_proof/second_check/ of 79b8aca read above, which he says
+    runs with one command in under a minute; the other 16 and the exact side, by the
+    comment, have been checked only by the programs in gpt/. It names the AI model that
+    made the second check, as second_check/README.md does. It adds no fact the paragraph
+    above does not record.
+
+    The project's follow-up comment of 30 December 2026 (02:28:07Z,
+    issuecomment-8207380592), posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of 6bccd857cf, the merge of pull request 1504 (Pages deployment
+    8947819938, success 02:15:31Z; `check_published_site --commit 6bccd857cf` 11,589 of
+    11,589), answers it; read_through moves to it, past the author's comment. The issue
+    stays closed. The comment states T-580 at V0/C0, recorded and current, and names
+    think-sqlc and think-rojb. It says that the six files 79b8aca adds or changes are
+    retained in de-winter-1489-s41-second-check-2026-12-29; that checks/second41.py there
+    finds trees.txt's 21 cases in 21 distinct classes among the 37, with the nine single
+    cases among them, which leaves 16 with no second check; and that T-580's notes and next
+    rung now say so, the next rung asking for an exact program at the exact side for the
+    classes the known packing belongs to, and for an independent route written apart from
+    the producer's programs. It names no model and asks nothing.
 - number: 1490
   title: 's(952) = 31, so s(k² − 9) = k for every k ≥ 31: registration request'
   author: JoostdeWinter
