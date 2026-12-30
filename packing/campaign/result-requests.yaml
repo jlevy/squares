@@ -49286,6 +49286,8 @@ issues:
     636. It names think-31o1 and asks nothing. Its items state no position: above 324 the record
     states a supersession in the claim rather than deriving it, and check_requests reads T-594 as
     current where the comment says superseded, so an item stating it would read as a reply owed.
+    think-4m7l tracks that reading of check_requests, and the items record the position once it
+    is fixed.
 - number: 1271
   title: 'Pointer: Public Kaggle layouts beat the current bounds for 328, 335, 374, 379, 423, 737,
     908 and 971'
@@ -50302,6 +50304,8 @@ issues:
     items state no position: above 324 the record states a supersession in the claim rather than
     deriving it, and check_requests reads T-596 as current where the comment says superseded at 707
     and 999, so an item stating it would read as a reply owed.
+    think-4m7l tracks that reading of check_requests, and the items record the position once it
+    is fixed.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -50739,6 +50743,8 @@ issues:
     adoption. It asks the author nothing. Its items state no position: above 324 the record states a
     supersession in the claim rather than deriving it, and check_requests reads T-597 as current
     where the comment says superseded at 911, so an item stating it would read as a reply owed.
+    think-4m7l tracks that reading of check_requests, and the items record the position once it
+    is fixed.
 - number: 1286
   title: 's(38) > 6.580002039 by near-axis refinement and shrinking, with a restricted Göbel staircase
     theorem: registration request'
@@ -54648,7 +54654,9 @@ issues:
     think-31o1, where the partition would take the shorter packings at the 14. It names think-31o1
     and asks nothing. Its items state no position: above 324 the record states a supersession in the
     claim rather than deriving it, and check_requests reads T-601 as current where the comment says
-    superseded at 14 counts, so an item stating it would read as a reply owed.'
+    superseded at 14 counts, so an item stating it would read as a reply owed.
+    think-4m7l tracks that reading of check_requests, and the items record the position once it
+    is fixed.'
 - number: 1363
   title: 's(29) > 5849/1000 = 5.849: a computer-assisted lower bound'
   author: JoostdeWinter
@@ -65404,8 +65412,9 @@ issues:
       coordinates are not public, and that one AI model made the comparison and an exact rational
       version of each packing and another checked all 19 with a separate exact program.'
     source: https://github.com/jlevy/squares/issues/1488#issuecomment-8203103345
-    not_registered: 'Checked here, not registered. Version 335 (created 17:24:46Z on 29 December) was
-      fetched from the Kaggle API on 30 December 2026: submission.csv, 26,342,855 bytes, SHA-256
+    not_registered: 'Read here, five decided, not registered. Version 335 (created 17:24:46Z on 29
+      December) was fetched from the Kaggle API on 30 December 2026: submission.csv, 26,342,855
+      bytes, SHA-256
       759d5905428f72042486d0e31bb60d90c33b9e1e8964bf38f34e0625c2460944, the comment''s, and
       per_n.csv, 387,162 bytes, SHA-256
       9433f0d52a68d6be25e09810442ff5719d19180a4c27410eb02e0d041f9953b0. Each count''s rows, contiguous
@@ -65417,11 +65426,14 @@ issues:
       both. The other 14 were not run. Every side is below what the record holds at its count: T-401
       at 303, T-581 at 366, 627, 786, 842 and 901, T-601 at 877, T-582 at 962 and 990 and T-569 at
       966, all V3/C3, and at the other nine, where nothing is registered, the standing witness of the
-      published partition. Whether A2 (think-752p) covers these packings, and their credit, are the
-      owner''s (think-pu2m), and adoption waits on think-m4ot, as for the version 330 packing at
-      818.'
+      published partition. So ten of the counts would supersede V3/C3 results if decided and
+      registered, and three of those ten are decided (303, 366 and 627). Whether A2 (think-752p)
+      covers these packings, and their credit, are the owner''s (think-pu2m), and adoption waits
+      on think-m4ot, as for the version 330 packing at 818.'
     queued: true
     bead: think-pu2m
+    blocked_on:
+    - think-m4ot
   beads:
   - think-pu2m
   - think-m4ot
@@ -65540,12 +65552,12 @@ issues:
     goodpjw2008-v335-19-counts and queued on think-pu2m. It points to version 335 of goodpjw2008''s
     dataset for shorter sides at 19 counts, gives the SHA-256 of its submission.csv and asks no
     credit; it names the two AI models it says made and checked the exact versions, and this record
-    does not repeat them. Checked here as that result says, with the drivers and receipts in a
-    packet of their own, packing/resources/web/kaggle-1488-v335-review-2026-12-30/
+    does not repeat them. Read here and five counts decided, as that result says, with the drivers
+    and receipts in a packet of their own, packing/resources/web/kaggle-1488-v335-review-2026-12-30/
     (programs/check_v335.py and programs/summarize.py; out/runs/ and out/summary.json, which copies
-    per_n.csv''s credit, origin and improved_here columns at the 19 counts); nothing of the source
-    is retained. The five decided counts took 1,575.1 CPU-seconds in 15 jobs; at that rate the
-    other 14 would take about 9,990 more, about 3,330 for their positives alone.
+    per_n.csv''s credit, origin, improved_here and L_ours columns at the 19 counts); nothing else of
+    the source is retained. The five decided counts took 1,575.1 CPU-seconds in 15 jobs; at that
+    rate the other 14 would take about 9,990 more, about 3,330 for their positives alone.
 
     Against the record, as facts, each margin the record''s side less the exact side. Registered:
     T-401 at 303 by 0.002484309; T-581 at 366 by 0.000239884, at 627 by 0.000939340, at 786 by
@@ -65562,8 +65574,9 @@ issues:
     body and #1422 only one, at 738, both queued (think-224f, think-dil7). per_n.csv''s leaderboard
     column L_lb is below its L_ours at 16 of the 19 counts, all but 366, 909 and 917; those sides
     have no coordinates there and are not checked. Open for the owner on think-pu2m, as for 818:
-    whether A2 covers these packings, which would supersede T-401, T-581, T-582, T-569 and T-601
-    at ten of the counts, and the credit at each count, which per_n.csv gives as a chain of files
+    whether A2 covers these packings, which, if decided and registered, would supersede T-401,
+    T-581, T-582, T-569 and T-601 at ten of the counts, three of them decided (303, 366 and 627),
+    and the credit at each count, which per_n.csv gives as a chain of files
     with an origin (jazivxt at 730 and 877, alikarbala at 754, samanyu1808 at 627 and 809, JoeGun
     at 842, 901 and 962, and goodpjw2008''s own notebook, Ross Wade''s hopper from others''
     layouts, at the other eleven). Adoption waits on think-m4ot.'
@@ -66769,7 +66782,7 @@ issues:
     liminf c*(k)/k^{3/8} ≥ 64/18^{3/8} = 21.649744958…, first for D(k) = c*(k) + 1, so that
     s(k² − ⌊21k^{3/8}⌋) = k for all sufficiently large k; with Hiroaki Hosono's Theorem 2
     (#1249, held as A-024) as the matching upper estimate, lim c*(k)/k^{3/8} = 64/18^{3/8},
-    which Lean proves taking that estimate as an explicit hypothesis. No explicit starting
+    which the Lean states taking that estimate as an explicit hypothesis. No explicit starting
     k. At Hakkush-07/square-packing fb098468dd0c894b28db1ca261bce46affb1d104. Retained and
     held as pending intake A-049 and A-050, not registered; the review and the build are
     owed.
@@ -66787,10 +66800,11 @@ issues:
       An asymptotic theorem whose threshold is not given, so no finite case the register
       holds; the record keeps such theorems as rows of asymptotic-waste-bounds.yaml, and
       this one is pending intake A-049 on the asymptotics page (with Q-010). It would give
-      #1117's A-014 the constant 64/18^{3/8}, and it supersedes the 8.21721907 of A-046's
-      unreviewed report. Whether modern asymptotic theorems also enter results.yaml is the
-      owner's (think-kqi1 keeps results.yaml and evidence.yaml finite). Its review and the
-      build of its Lean library are owed, on think-6eev until the owner opens their beads.
+      #1117's A-014 every constant below 64/18^{3/8} (21, by SharpLimit.below). It would
+      supersede, if it holds, the 8.21721907 of A-046's unreviewed report. Whether modern
+      asymptotic theorems also enter results.yaml is the owner's (think-kqi1 keeps
+      results.yaml and evidence.yaml finite). Its review is think-is5b. The build of its Lean
+      library is owed on think-6eev until the owner opens its bead.
     queued: true
     bead: think-6eev
   - key: limit-three-eighths
@@ -66806,8 +66820,8 @@ issues:
       conditional on A-024's Theorem 2, review-audited at V3/C1 (S4) by the ladder, not
       formalized and not registered, so it stands no higher than A-049 and A-024 together.
       If both hold, it answers the limiting-ratio part of Q-010; the effective constant
-      that question also asks for stays open. Registration is the owner's (think-kqi1), and
-      its review and build are owed with A-049's, on think-6eev.
+      that question also asks for stays open. Registration is the owner's (think-kqi1); its
+      review is think-is5b, with A-049's, and its build is owed with A-049's, on think-6eev.
     queued: true
     bead: think-6eev
   - key: hosono-matching-upper-bound
@@ -66820,7 +66834,7 @@ issues:
       Already held: it is A-024 (#1249), review-audited at V3/C1 (S4) by the ladder and not
       registered (think-kqi1). The issue does not claim it as new.
     queued: false
-  beads: [think-6eev]
+  beads: [think-6eev, think-is5b]
   answer_bead: think-6eev
   replies: []
   close_when: >-
@@ -66850,3 +66864,7 @@ issues:
     The issue also leaves unmentioned what the same modules state about the fixed-deletion
     thresholds K(d) (limsup K(d)/d^{8/3} ≤ 9/32768 with no hypothesis, and K(d) ~
     (9/32768)d^{8/3} under it), which overlaps the import on think-mbrl.
+
+    The Stage 4 review is think-is5b, opened on 30 December 2026 from review A of pull
+    request 1507 (A3), as think-5u5y, think-9mpy and think-hd1g were for #1491 to #1493; the
+    build and the registration decision stay with think-6eev and think-kqi1.

@@ -1753,7 +1753,7 @@ pending_intake:
     date: "2026-12-24"
     source_ref: "Hakkush-07/square-packing@e00f2f5c7b7fa3924c8d628f318e2586b1ad5581"
     bead: think-c2ve
-    status_note: "Read only from the commit log and diff summary on 24 December 2026; nothing imported, checked or run. jlevy/squares#1505 reports at the later pin fb098468dd0c the sharp liminf D(k)/k^{3/8} >= 64/18^{3/8} = 21.6497... (A-049), whose proof the source states is independent of the 8.21721907 recurrence and of the signed-block upper error term; the other claims here stand as reported."
+    status_note: "Read only from the commit log and diff summary on 24 December 2026; nothing imported, checked or run. jlevy/squares#1505 reports at the later pin fb098468dd0c the sharp liminf D(k)/k^{3/8} >= 64/18^{3/8} = 21.6497... (A-049), whose proof the source states is independent of the 8.21721907 recurrence and of the signed-block upper error term, and which would supersede the 8.21721907 here if it holds; the other claims here stand as reported."
 
   - id: A-047
     actor: W
@@ -1787,9 +1787,9 @@ pending_intake:
     contributors: [hakan-karakus]
     date: "2026-12-29"
     source_ref: "Hakkush-07/square-packing@fb098468dd0c894b28db1ca261bce46affb1d104 (jlevy/squares#1505)"
-    bead: think-6eev
+    bead: think-is5b
     issue: 1505
-    status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. If it holds, it gives A-014 the constant 64/18^{3/8}, equal to the leading coefficient of A-024's Theorem 2, and supersedes A-046's 8.21721907."
+    status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. If it holds, it gives A-014 every constant below 64/18^{3/8} (21, by SharpLimit.below), with the liminf bound itself equal to the leading coefficient of A-024's Theorem 2, and supersedes A-046's 8.21721907."
 
   - id: A-050
     actor: c_star
@@ -1799,7 +1799,7 @@ pending_intake:
     contributors: [hakan-karakus]
     date: "2026-12-29"
     source_ref: "Hakkush-07/square-packing@fb098468dd0c894b28db1ca261bce46affb1d104 (jlevy/squares#1505)"
-    bead: think-6eev
+    bead: think-is5b
     issue: 1505
     status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. Conditional on A-024's Theorem 2, which is review-audited but neither formalized nor registered. If A-049 and A-024 both hold, it answers the limiting-ratio part of Q-010; the threshold is not effective."
 

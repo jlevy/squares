@@ -259,9 +259,9 @@ questions:
       Karakuş's jlevy/squares#1505 (29 December 2026) reports a Lean proof with no
       hypothesis that liminf c*(k)/k^{3/8} >= 64/18^{3/8} = 21.6497... (A-049), and a Lean
       deduction from Hosono's Theorem 2 (A-024), taken as an explicit hypothesis, that the
-      limit exists and equals 64/18^{3/8} (A-050). If both hold, the limiting-ratio part is
-      answered; the lower constant is still not effective, since no starting k is given. They
-      await Stage 4 review and a build (think-6eev).
+      limit exists and equals 64/18^{3/8} (A-050). If A-049 and A-024 both hold, A-050
+      answers the limiting-ratio part; the lower constant is still not effective, since no
+      starting k is given. They await Stage 4 review (think-is5b) and a build (think-6eev).
     related_ids: [A-011, A-014, A-024, A-046, A-049, A-050]
 
   - id: Q-011
