@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 372
+version: 373
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -201,7 +201,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T22:55:30.807Z
+updated_at: 2026-12-30T23:29:13.587Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -388,3 +388,15 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   constants and "Lean build pending"; eight owner questions in the review (pin move, which constants,
   second review, rung, A-054's three forms, think-wi9d, credit/Gemini disclosure, who answers the author).
 - Sweep (o) at 18:52Z: no new item. PR 1519 still held as draft, clean.
+
+## 30 Dec ~23:35Z
+
+- Sweeps 19:52Z to 21:52Z: no new item. 22:52Z: de Winter repo one commit (cd3585e).
+- PR 1522 merged (records, lane-rec1230d, head 06637bd0, 15 success / 44 skipped, packing-required success,
+  clean, one file intake-watch.yaml): reads of main through 5c6f443 and de Winter cd3585e. The commit
+  changes only the authorship statement for n327: "The work was done by GPT-6.3 Astra (OpenAI) under the
+  direction of Joost de Winter, with a further check by Claude Opus 5.6 (Anthropic)"; n327/README adds that
+  it "had the idea for the construction, found the packing, derived the exact formula, and wrote the
+  certificates and the programs that check them". Author's statement, not checked; bears on think-edg3
+  (title still names 23780a2). think-9dn0 closed.
+- PR 1519 still held as draft, clean, awaiting the owner on the control rule.
