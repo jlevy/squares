@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 355
+version: 356
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -193,7 +193,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T09:02:54.896Z
+updated_at: 2026-12-30T09:34:08.538Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -361,3 +361,18 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
 - Owned: records lane think-35bc (lane-rec1230a, branch claude/intake-records-1230a), review of issue 1512
   think-jxhi (lane-r1512), review of issue 1513 think-o5i2 (lane-r1513). Review of issue 1434 still
   running on draft PR 1509; told to separate counts superseded only by unverified results (T-592 V0/C0).
+
+## 30 Dec ~09:50Z
+
+- PR 1514 merged (records, lane-rec1230a, head ee8341fa, 16 success / 43 skipped, packing-required success,
+  clean, three files): issues 1512 and 1513 at triage pending (import beads think-scef, think-ss8o; review
+  beads think-jxhi, think-o5i2), comment on issue 1501 read (six bounds 1,001..1,013, queued on think-cq12),
+  watch reads of main, de Winter 7577cdc, Mira-Cult/math b2b8e04. think-35bc closed.
+- Facts recorded: s(721) = 27 is already T-540, so only 720 is new in 720..729; all other cases of
+  s(k^2-9) = k are V0/C0; all 26 bounds of issue 1513 exceed main; count 50 would move a case record
+  (main 7.43759551448, T-440 V3/C3, against 7.45); 11 of T-592's 22 counts are raised again.
+- Owed on GitHub, not done by me (owner's account posts): intake label and acknowledgement on issues 1512
+  and 1513; a follow-up reply on closed issue 1501.
+- For the owner: register 1512/1513 at V0/C0 before review under A3?; where the structure statements live;
+  scope of a registered 5.5 statement and marking of T-591/T-592; count 50; the six bounds at 1,001..1,013
+  and which import carries them; credit.
