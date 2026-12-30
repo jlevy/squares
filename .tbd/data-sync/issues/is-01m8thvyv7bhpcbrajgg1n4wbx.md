@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 353
+version: 355
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -188,10 +188,12 @@ child_order_hints:
   - is-01mb32kdjc792cpybj6qe7xxy4
   - is-01mb32ke945sy0csz1nzdjwkxs
   - is-01mb32kezcmja0wfht08a5va4y
+  - is-01mb32zbx182zvv51tfsv5hvsv
+  - is-01mb330adhnc9j9wzfbedmw0wp
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T08:57:00.593Z
+updated_at: 2026-12-30T09:02:54.896Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
