@@ -65489,8 +65489,10 @@ issues:
     and Miranda''s version 4 (created 18:17:29Z on 28 December, CC BY 4.0; the zip 574,250 bytes, SHA-256
     16292dfb6e94abe1bbd02f3558b207c71c6415927d3dd47e0d8a18dc9133f2e6, holding packings.csv, SHA-256 56044decc8e8a26d8a384b17a7ef3d9e545167368abd861d66c7322f0ac6640b,
     records.csv and sis_verify.py, which was read and not run). Both datasets have later versions (326
-    and 6 when read); the versions the issue names are pinned. Nothing of either is retained (OR-18): packing/resources/web/kaggle-1488-review-2026-12-29/
-    holds the receipts and the digests.
+    and 6 when read); the versions the issue names are pinned. Of either, only four per_n.csv columns at the 17 counts
+    (credit, origin, improved_here and L_ours) are retained, copied into out/summary.json for the credit;
+    nothing else is (OR-18): packing/resources/web/kaggle-1488-review-2026-12-29/ holds the receipts and
+    the digests.
 
     Each count''s rows were read through devtools.upper_bound_reports.kaggle_csv, as T-335 was, and the
     rational fact decided on both maintained exact routes (sqpack.witness.exact_verify with GMP and devtools.check_rational_witness_independent):
