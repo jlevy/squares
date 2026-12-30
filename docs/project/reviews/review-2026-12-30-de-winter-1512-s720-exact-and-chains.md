@@ -25,8 +25,11 @@ folder of `JoostdeWinter/square-packing`.
 `out/identity.txt` of the packet has every digest of the folder.
 
 **Reviewed at:** `main` at `57f524a7e9`, where the plan was frozen.
-`main` at `dd9a1b1275` was merged before the last push; it adds the intake’s triage of
-this issue and of #1513 in three campaign files, and no review of either.
+`main` at `e9efff9b6e` was merged before the last push.
+Since the plan it adds the intake’s triage of this issue and of #1513 in three campaign
+files and the review of #1513, which does not mention this issue or its checker and was
+not read for this review.
+It adds no review of this issue.
 
 **Reviewer:** Claude, at the tier and reasoning setting its coordinator assigned, run as
 the blind Stage 4 review lane `lane-r1512` (bead `think-jxhi`). The issue says GPT-6.3
