@@ -1,0 +1,171 @@
+{
+ "plan": "programs/controls-plan.json",
+ "run": "2026-12-30",
+ "controls": [
+  {
+   "id": "T1",
+   "what": "r1434_claim.py --selftest: a bound equal to the registered one, a bound 1e-9 above the standing side, a row at a count outside the issue's list",
+   "outcome": {
+    "equal_to_registered_flagged": true,
+    "above_upper_flagged": true,
+    "count_outside_list_flagged": true
+   },
+   "passed": true
+  },
+  {
+   "id": "T2",
+   "specialized": "run on r1434_record.py, which replaces r1434_standing.py: count 800 added to the scope of T-458 in a copy of results.yaml",
+   "outcome": "exit 1: entries naming claimed counts with no candidate: ['T-458']",
+   "passed": true
+  },
+  {
+   "id": "R0",
+   "what": "verify.py --replay best --fast --jobs 1, unmodified, offline, empty environment (the plan allowed two jobs)",
+   "outcome": "PASS 310 shared certificates CPU 2839.89 s wall 2918.75 s; exit 0; tree unchanged",
+   "receipt": "out/replay/replay-full.log",
+   "passed": true
+  },
+  {
+   "id": "R0, restricted",
+   "what": "the same with --case and the 19 counts",
+   "outcome": "PASS 10 shared certificates CPU 188.85 s wall 190.84 s; exit 0; tree unchanged",
+   "receipt": "out/replay/replay-19.log",
+   "passed": true
+  },
+  {
+   "id": "R1",
+   "what": "the field that serves 800 (period/CQP370000000-7-12w0.022-11400-158-26): density at folded index 14 halved; sha256, mass0, c1, c2 and trim of its JSON record recomputed with the folder's own Witness so that no stored value refuses",
+   "source_verifier": {
+    "exit": 1,
+    "refused_at": "the covering check of the stored board (cert.prove): unresolved at root 0, a tile in the corner",
+    "receipt": "out/controls/source-verifier-r1-800.txt"
+   },
+   "clean_room": {
+    "status": "NOT_DECIDED",
+    "premises_ok": true,
+    "count_minus_mass_positive": true,
+    "first_undecided_interval": 0,
+    "at_t": [
+     "0",
+     "83/26214400"
+    ],
+    "intervals_decided_before_it": 0,
+    "cpu_s": 0.4,
+    "receipt": "out/controls/clean-room-CQP370-26_halved.json"
+   },
+   "passed": true
+  },
+  {
+   "id": "R1, on a grid of the 19",
+   "what": "micro/G962_31.086826: the largest density (folded pair [5, 5]) halved; receipt digest updated",
+   "source_verifier": {
+    "exit": 1,
+    "refused_at": "the covering check, window b00: unresolved at root 0, a tile in the corner",
+    "receipt": "out/controls/source-verifier-r1-g962.txt"
+   },
+   "clean_room": {
+    "status": "NOT_DECIDED",
+    "premises_ok": true,
+    "count_minus_mass_positive": true,
+    "first_undecided_interval": 0,
+    "at_t": [
+     "0",
+     "83/26214400"
+    ],
+    "intervals_decided_before_it": 0,
+    "cpu_s": 0.6,
+    "receipt": "out/controls/clean-room-G962_halved.json"
+   },
+   "passed": true
+  },
+  {
+   "id": "R2",
+   "what": "best.csv: the side and gain at 800 raised by 1e-3",
+   "source_verifier": {
+    "exit": 1,
+    "refused_at": "verify.py periodic(): assert L == k + w.alpha + Q(d, w.S), before any geometry",
+    "receipt": "out/controls/source-verifier-r2-800.txt"
+   },
+   "passed": true
+  },
+  {
+   "id": "R2, on a count of the 19",
+   "what": "best.csv: the side and gain at 962 raised by 1e-3",
+   "source_verifier": {
+    "exit": 1,
+    "refused_at": "verify.py check(): assert claims == {(n, L)}, after the grid's own geometry passed",
+    "receipt": "out/controls/source-verifier-r2-962.txt"
+   },
+   "passed": true
+  },
+  {
+   "id": "R3",
+   "what": "the folder's SHA256SUMS",
+   "outcome": "2681 of 2681 lines equal the files written out of Git at the pin",
+   "receipt": "out/custody.txt",
+   "passed": true
+  },
+  {
+   "id": "K1",
+   "what": "the clean room on unmodified boards",
+   "outcome": "see out/decide/ and out/evidence.json",
+   "passed": null
+  },
+  {
+   "id": "K2, K3",
+   "specialized": "moved from the certificate for 800 to micro/G485_22.120632, a grid of the 19",
+   "what": "every density scaled by 999/1000; receipt digest updated",
+   "source_verifier": {
+    "exit": 1,
+    "refused_at": "the covering check, window b00: unresolved at root 26, after roots 0 to 25 passed",
+    "receipt": "out/controls/source-verifier-k3-g485-scaled.txt"
+   },
+   "clean_room": {
+    "status": "NOT_DECIDED",
+    "premises_ok": true,
+    "count_minus_mass_positive": true,
+    "first_undecided_interval": 45,
+    "at_t": [
+     "747/5120",
+     "3824723/26214400"
+    ],
+    "intervals_decided_before_it": 1,
+    "cpu_s": 14.0,
+    "receipt": "out/controls/clean-room-G485_scaled.json"
+   },
+   "same_verdict": true,
+   "passed": true
+  },
+  {
+   "id": "K2, K3",
+   "specialized": "as above",
+   "what": "a zero-density cell of 0.0005 added at each end, so the same density sits concentric in a board wider by 1e-3; receipt digest updated",
+   "source_verifier": {
+    "exit": 1,
+    "refused_at": "the covering check, window b00: unresolved at root 0, a tile on the wall",
+    "receipt": "out/controls/source-verifier-k3-g485-margin.txt"
+   },
+   "clean_room": {
+    "status": "NOT_DECIDED",
+    "premises_ok": true,
+    "count_minus_mass_positive": true,
+    "first_undecided_interval": 0,
+    "at_t": [
+     "0",
+     "83/26214400"
+    ],
+    "intervals_decided_before_it": 2,
+    "cpu_s": 16.4,
+    "receipt": "out/controls/clean-room-G485_margin.json"
+   },
+   "same_verdict": true,
+   "passed": true
+  },
+  {
+   "id": "K4",
+   "what": "the transfer inequality m <= n + (j + t)^2 - j^2 at every row that rests on another count's certificate",
+   "outcome": "holds at all 17 such rows (13 with borders, 4 by deletion); see out/evidence.json, transfers_failing",
+   "passed": true
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{"mode": "grid", "grid": "G962_31.086826", "sha256_before": "3388479559a9b62441cc59ce34f5f85c9fbe875be5630cdae4419257b2ba4556", "sha256_after": "9eb8dda5017642fed1bbb40847bc58405d3be439e2772f027174399afa855415"}
+{"mode": "grid", "grid": "G485_22.120632", "sha256_before": "61c7c2e3f9c279721c4cd5bb698d48a8bbee52a3d394714c15e38d163cc6289a", "sha256_after": "5a3e5a04317b05da8c422bdc5106a3ee13793a6fd5b8faac2a237f4152e5d050"}
+{"mode": "grid", "grid": "G485_22.120632", "sha256_before": "61c7c2e3f9c279721c4cd5bb698d48a8bbee52a3d394714c15e38d163cc6289a", "sha256_after": "b676e0825bf09708616ed21b1fdbda650d70a057e83a3cb41b39182bb1dab09a"}
+{"mode": "table", "count": "962", "side_before": "31.086826", "side_after": "31.087826"}
+{"mode": "table", "count": "800", "side_before": "28.364130123", "side_after": "28.365130123"}
+{"mode": "field", "field": "CQP370000000-7-12w0.022-11400-158-26", "folded_index": 14, "density_before": 5279376070690, "mass0_before": "148338946847570561/500000000000000", "mass0_after": "29616685009149833/100000000000000"}
