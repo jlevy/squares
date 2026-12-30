@@ -77761,12 +77761,13 @@ results:
       From JoostdeWinter/square-packing (n636/, MIT licence, with Evan Daniel's and the Squares
       project's notices in n636/notices/ and CC BY 4.0 for goodpjw2008's Union Register v179
       coordinates as n636/SOURCES.md gives them, with "Other" for the merged coordinates of Alex
-      Chilton's starter kit v193 and CC0 for its code (the 22-square corner rebuilt by the author
-      from scratch), jlevy/squares#1270; a four-block
-      partition 22 + 408 + 126 + 80 = 636, with the construction credits the record preserves to
-      samanyu1808, goodpjw2008, Alex Chilton, Sergio Fernández Rubio and Evan Daniel; GPT-6.3 Astra
-      disclosed). The exact side 502488722723207230897/19531250000000000000 is below Frits Göbel’s
-      1979 bound 13 + 9*sqrt(2) by 0.000499458.
+      Chilton's starter kit v193 and CC0 for its code (the 22-square corner, its pattern from the
+      kit's 493-square layout, rebuilt by the author with rational centres and rotations),
+      jlevy/squares#1270; a four-block partition 22 + 408 + 126 + 80 = 636, with the construction
+      credits the record preserves to samanyu1808, goodpjw2008, Alex Chilton, Sergio Fernández
+      Rubio and Evan Daniel; GPT-6.3 Astra disclosed). The exact side
+      502488722723207230897/19531250000000000000 is below Frits Göbel’s 1979 bound 13 + 9*sqrt(2) by
+      0.000499458.
 
 
       Stage 4 (docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md)
