@@ -3,9 +3,9 @@ type: is
 id: is-01mb1e32e02tp2zsdznpdvb3nt
 title: "Register the nine checked packings #1269 asks for (#1269, #1270, #1271, #1278, #1281, #1302, #1332, #1358, #1362) under owner decision A2"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 6
+version: 7
 delegate: lane-ay-1229
 labels:
   - result-import
@@ -13,8 +13,12 @@ dependencies: []
 hold: null
 hold_until: null
 created_at: 2026-12-29T17:38:10.496Z
-updated_at: 2026-12-29T23:14:41.713Z
+updated_at: 2026-12-30T02:28:20.718Z
 started_at: 2026-12-29T17:38:15.575Z
+closed_at: 2026-12-30T02:28:20.718Z
+close_reason: "PR 1504 merged as 6bccd857cf on 30 December; stage 7 posted at 02:26-02:28Z after the site check (11,589 of 11,589): the nine registered as T-593 to T-601 under A2. #1269, #1270, #1271, #1332, #1358 and #1362 closed with their replies; #1278, #1281 and #1302 stay open on the owner's decisions (think-8f45, think-6502, think-505i), labelled blocked:owner-decision."
+resolution: null
+duplicate_of: null
 ---
 Joost de Winter's comment on #1269 (issuecomment-8183202001, 29 December 2026 10:58:19Z, to the owner) asks that the packings of nine issues, #1269, #1270, #1271, #1278, #1281, #1302, #1332, #1358 and #1362, which passed the project's exact checks between 15 and 23 December and wait for the batched n = 325..1024 partition upload (think-31o1), be registered as #1318 (T-556), #1367 (T-560) and #1395 (T-565) were on 28 December. Where a shorter packing is already registered (636, T-561; 707, T-564) the entry is recorded as superseded, and for #1278 the counts 735, 912 and 978 are left out as the author asked on 26 December.
 

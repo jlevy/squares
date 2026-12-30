@@ -3,9 +3,9 @@ type: is
 id: is-01mb1ca0b3kt0brk53ek0zhxab
 title: "Intake de Winter's follow-ups of 29 December: answers on #1485 and #1486, #1498's PDF sources, #1489's second check of 21 exceptional cases"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-ax-1229
 labels:
   - result-import
@@ -13,8 +13,12 @@ dependencies: []
 hold: null
 hold_until: null
 created_at: 2026-12-29T17:07:00.578Z
-updated_at: 2026-12-29T17:54:10.361Z
+updated_at: 2026-12-30T02:28:19.158Z
 started_at: 2026-12-29T17:07:06.113Z
+closed_at: 2026-12-30T02:28:19.155Z
+close_reason: "PR 1504 merged as 6bccd857cf on 30 December; stage 7 posted at 02:26-02:28Z after the site check (11,589 of 11,589): the replies on #1485 (8207363283), #1486 (8207364185), #1498 (8207366058) and #1489 (8207380592, the second check of 21 exceptional classes) are posted."
+resolution: null
+duplicate_of: null
 ---
 Intake the author's follow-ups of 29 December 2026 to issues whose final replies were posted that day:
 

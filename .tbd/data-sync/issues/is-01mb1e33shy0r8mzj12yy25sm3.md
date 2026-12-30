@@ -3,9 +3,9 @@ type: is
 id: is-01mb1e33shy0r8mzj12yy25sm3
 title: "Read the 29 December comments on #405, #1357, #1440 and #1488 into the record, owner decisions held"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-az-1229
 labels:
   - result-import
@@ -13,8 +13,12 @@ dependencies: []
 hold: null
 hold_until: null
 created_at: 2026-12-29T17:38:11.889Z
-updated_at: 2026-12-29T18:31:42.809Z
+updated_at: 2026-12-30T02:28:19.543Z
 started_at: 2026-12-29T17:38:16.556Z
+closed_at: 2026-12-30T02:28:19.543Z
+close_reason: "PR 1504 merged as 6bccd857cf on 30 December; stage 7 posted at 02:26-02:28Z after the site check (11,589 of 11,589): the 29 December comments on #405, #1357, #1440 and #1488 are in the record and #405 (8207360490), #1357 (8207361482) and #1440 (8207362389) are answered. #1488's reply waits for the next slice, which reads its 23:17Z comment (version 335, 19 counts); #1488 is labelled blocked:owner-decision."
+resolution: null
+duplicate_of: null
 ---
 Read four comments of 29 December 2026 into the record, each owner decision held:
 
