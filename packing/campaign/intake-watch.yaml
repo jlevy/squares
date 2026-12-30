@@ -6281,3 +6281,60 @@ repositories:
       README.md, and `git show` of n327/README.md, credits.csv, notices/NOTICE.txt,
       verification/n327.log and the first line of certificates/n327.pin, and of
       n327_n580/README.md at 53e0dae; nothing retained, nothing built, nothing run.
+  # The records lane of 30 December 2026 (d) (lane-rec1230d, think-9dn0): the reads of
+  # main through #1521 and of JoostdeWinter/square-packing through a commit that rewords
+  # who did the work on its packing of 327 squares.
+  - url: https://github.com/jlevy/squares
+    read_through: 5c6f4437094a7205f6edc0d05666c511db3b33a1
+    read_on: '2026-12-30'
+    note: >-
+      Main through #1521: the five commits past the bf351be2e1 read (three by Claude, two
+      by Joshua Levy), whose first-parent history is two merges. #1520 (b39d0f1625,
+      18:38:08Z on 30 December 2026) reads Xingchen Li's comment of 17:44:16Z on #1506 into
+      that issue's entry in the requests record, extends the watch reads, and adds its
+      release record: 3 files, 192 lines added and 2 removed. #1521 (5c6f443709,
+      19:15:03Z) adds this project's follow-up review of #1506 at the author's commit
+      a6a3603, docs/project/reviews/review-2026-12-30-li-1506-response.md, and its packet
+      packing/resources/web/li-1506-response-review-2026-12-30/, a README, 11 programs
+      and 15 receipts: 28 files, 3,223 lines added and none removed. Together: 31 files,
+      3,415 lines added and 2 removed. results.yaml and the evidence are unchanged, and
+      none of the commits carries a report from outside the project that the record
+      lacks. Nothing to import. Read by `git log --first-parent`, `git rev-list --count`,
+      `git diff --shortstat` and `--stat` from bf351be2e1 to 5c6f443709 and across each
+      merge.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: cd3585e022f9742b1cfe6e0db03a8eb743bcd8ba
+    read_on: '2026-12-30'
+    bead: think-edg3
+    note: >-
+      One commit past the 23780a2 read, which is its parent: the head cd3585e (17:15:59Z
+      on 30 December 2026, "State more clearly that GPT-6.3 Astra did the work on 327
+      squares", by Joost de Winter, with a Co-Authored-By trailer naming Claude Opus 5.6),
+      3 files, 5 lines added and 3 removed: README.md, n327/README.md and
+      n327/SHA256SUMS. It changes only the statement of who did the work on the packing
+      of 327 squares. In the root README's paragraph on n327/, the sentence "GPT-6.3
+      Astra (OpenAI) made the packing, and Claude Opus 5.6 (Anthropic) checked it, under
+      the direction of Joost de Winter." becomes "The work was done by GPT-6.3 Astra
+      (OpenAI) under the direction of Joost de Winter, with a further check by Claude
+      Opus 5.6 (Anthropic)." n327/README.md gains, after the statement of the bound, the
+      paragraph "The work was done by GPT-6.3 Astra (OpenAI), under the direction of
+      Joost de Winter. It had the idea for the construction, found the packing, derived
+      the exact formula, and wrote the certificates and the programs that check them."
+      and its closing sentences "GPT-6.3 Astra (OpenAI) made the new layers, the exact
+      formula and the certificates under the direction of Joost de Winter. Claude Opus
+      5.6 (Anthropic) checked them and prepared this folder." become "Claude Opus 5.6
+      (Anthropic) checked the packing once more."; "No optimality or priority claim is
+      made." stays. n327/SHA256SUMS changes its README.md line to 2e2672b4…, which is
+      the SHA-256 of n327/README.md at the head. The new wording covers n327/ alone; the
+      statements for n412_n591_n654_n746/, n460_n984/, above1000/ and every other folder
+      are untouched. The side, the polynomial, the packing, the certificate, the
+      witness, the log, the credits and the notices are byte for byte as at 23780a2, so
+      the claim s(327) ≤ 18 + f ≈ 18.58089876587407 and what main holds at 327 (T-601,
+      s(327) ≤ 18.583291474398, V3/C3) are as the 23780a2 read says. The statement of
+      who did the work is the author's, quoted and not checked. It bears on think-edg3
+      alone, the unclaimed import bead under think-pinx: a packet that pins the head, not
+      23780a2, takes the credit wording from there. No new result; nothing else to
+      import. Read from a blobless clone made without a checkout, by `git ls-remote`,
+      `git log`, `git show --stat` and `git show` of cd3585e, `git diff --shortstat` from
+      23780a2, and `git show` of n327/README.md piped to `sha256sum`; nothing retained,
+      nothing built, nothing run.
