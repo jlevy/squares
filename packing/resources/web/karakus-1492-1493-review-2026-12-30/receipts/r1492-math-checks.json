@@ -1,0 +1,88 @@
+{
+  "kind": "stage4-review-1492-math-checks/v1",
+  "q005_all_l_splice": {
+    "threshold_L": 32000000000000000,
+    "exact_50_cubed_times_2": 250000,
+    "exact_63_cubed": 250047,
+    "integer_margin_below_63_cubed": 47,
+    "five_times_2000_cuberoot_50dps": "62.9960524947436582383605303639",
+    "strictly_below_63": true,
+    "strictly_below_1800": true,
+    "negative_control_62_cubed_fails": true,
+    "goebel_side_three_13_pow_15": 51185893014090757,
+    "goebel_side_three_margin": 19185893014090757,
+    "goebel_side_three_3_sqrt_13": "10.816653826391967879"
+  },
+  "two_orientation_all_sides": {
+    "cube_ratio_512_over_125_gt_4": "512/125",
+    "small_t_identity_verified": true,
+    "large_t_identity_verified": true,
+    "unit_interval_verified": true
+  },
+  "staircase_quintic_and_block": {
+    "ivt_checks": [
+      {
+        "x": "4",
+        "h": "16",
+        "g_left_le_0": "True",
+        "g_right_ge_0": "True"
+      },
+      {
+        "x": "4",
+        "h": "17",
+        "g_left_le_0": "True",
+        "g_right_ge_0": "True"
+      },
+      {
+        "x": "10",
+        "h": "100",
+        "g_left_le_0": "True",
+        "g_right_ge_0": "True"
+      },
+      {
+        "x": "10",
+        "h": "101",
+        "g_left_le_0": "True",
+        "g_right_ge_0": "True"
+      },
+      {
+        "x": "4000000",
+        "h": "16000000000000",
+        "g_left_le_0": "True",
+        "g_right_ge_0": "True"
+      },
+      {
+        "x": "4000000",
+        "h": "16000000000001",
+        "g_left_le_0": "True",
+        "g_right_ge_0": "True"
+      }
+    ],
+    "quintic_frame_exact_cost_coeff": 1736,
+    "quintic_frame_margin_below_1800": 64,
+    "demo_staircase_upper_layer_tiles": 104,
+    "demo_staircase_pairs_checked": 5356,
+    "demo_staircase_min_sat_clearance": "-8.5528470723e-50",
+    "negative_control_nudged_clearance": "-9.75e-5",
+    "negative_control_overlap_caught": true
+  },
+  "noninteger_optima_and_compression": {
+    "noninteger_optima_6752_eq_422x16": true,
+    "branch1_cube_exponent": "10/7",
+    "branch1_strictly_below_3_over_2": true,
+    "branch2_exponents_k_r": [
+      "2",
+      "1"
+    ],
+    "uniform_decay_exponent": "1/33",
+    "compression_three_small_max_ratio": "19.6098068312",
+    "compression_three_small_worst_t": "12.0",
+    "compression_three_crossover_t12_lhs": "2842.56",
+    "compression_three_crossover_t12_rhs": "2880.0",
+    "three_witness_146_x_1p01_sq": "148.9346",
+    "four_witness_17000_x_1p01_cube": "17515.117",
+    "three_angle_sharp_ratio_50dps": "1.03456371594357311618223009034",
+    "three_angle_ratio_lt_1p0346": true,
+    "negative_control_1p0345_too_small": true
+  }
+}
