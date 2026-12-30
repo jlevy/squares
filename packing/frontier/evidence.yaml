@@ -86244,7 +86244,8 @@ evidence:
       docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md: all 8/8 packings
       passed Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
       verify_cleanroom_1271.py), with exact agreement on the side and all negative controls
-      rejected. Bulk beyond-horizon coordinate files stay outside Git under OR-18.
+      rejected (run at four representative counts, 328, 374, 737 and 971). Bulk
+      beyond-horizon coordinate files stay outside Git under OR-18.
     replay_status: passed
     verifiers:
     - V-sqpack-verify
@@ -86272,7 +86273,8 @@ evidence:
         extent: full
         unit: >-
           All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
-          verify_cleanroom_1271.py), with negative controls.
+          verify_cleanroom_1271.py), with negative controls at four representative counts (328, 374,
+          737 and 971).
         checked: 8
         of: 8
     limitations: >-
@@ -86444,7 +86446,8 @@ evidence:
         extent: full
         unit: >-
           All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a
-          clean-room GMP separating-axis verifier), with negative controls.
+          clean-room GMP separating-axis verifier), with negative controls run on the first
+          archive's witnesses.
         checked: 3
         of: 3
     limitations: >-
@@ -86650,7 +86653,8 @@ evidence:
       docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md: all 3/3
       packings passed Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py,
       on both the Witness/v2 file and the integer JSON certificate), with exact agreement on the
-      side and all negative controls rejected. Bulk beyond-horizon coordinate files stay outside Git
+      side and all negative controls rejected (run at 934, one of six representative counts across
+      #1358 and #1362). Bulk beyond-horizon coordinate files stay outside Git
       under OR-18.
     replay_status: passed
     verifiers:
@@ -86681,7 +86685,7 @@ evidence:
         unit: >-
           All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
           r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with
-          negative controls.
+          negative controls at 934 (one of six representative counts across #1358 and #1362).
         checked: 3
         of: 3
     limitations: >-
@@ -86810,8 +86814,9 @@ evidence:
       docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md: all
       43/43 packings passed Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room
       r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with exact
-      agreement on the side and all negative controls rejected. Bulk beyond-horizon coordinate files
-      stay outside Git under OR-18.
+      agreement on the side and all negative controls rejected (run at 327, 456, 605, 738 and 912,
+      five of six representative counts across #1358 and #1362). Bulk beyond-horizon
+      coordinate files stay outside Git under OR-18.
     replay_status: passed
     verifiers:
     - V-sqpack-verify
@@ -86841,7 +86846,8 @@ evidence:
         unit: >-
           All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2
           (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate),
-          with negative controls.
+          with negative controls at 327, 456, 605, 738 and 912 (five of six representative counts
+          across #1358 and #1362).
         checked: 43
         of: 43
     limitations: >-

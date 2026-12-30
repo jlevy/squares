@@ -1,0 +1,35 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Review I's fixes on pull request 1504, made on lane-bb-1229 over 1f94752ba0 (under
+  think-sy2r and coord-1225). T-594's claim in packing/frontier/results.yaml, and its note in
+  packing/resources/bibliography.yaml, add the other term n636/SOURCES.md gives: "Other" for
+  the merged coordinates of Alex Chilton's starter kit v193 and CC0 for its code, the
+  22-square corner rebuilt from scratch, as the Stage 4 review's Custody and Licences section
+  records (I3). The replays and coverage units of E-kaggle-1271, E-kaggle-1358 and
+  E-kaggle-1362, and the coverage unit of E-kaggle-1281, in packing/frontier/evidence.yaml
+  say where the negative controls ran, as the claims do since review H (I1). Neither the
+  bibliography nor the evidence file is a paper's input. No id, rung, status, claim number,
+  case lane, house, drawing or n = 11 bound changes, and no paper's methods or layout. On the
+  tree with this change, devtools.compare_paper_renders --baseline 1f94752ba0 --path
+  packing/frontier/results.yaml --path packing/frontier/evidence.yaml --path
+  packing/resources/bibliography.yaml rendered each paper into empty site directories, with
+  the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
+  with 1f94752ba0's copies of the three paths swapped in: all four papers are byte-identical
+  across the three renders, the explainer's 55 files and 43 for each of the others. No PDF
+  was printed; each prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11,
+  v0.1.4 and v0.2.7.

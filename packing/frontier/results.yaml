@@ -77760,7 +77760,9 @@ results:
 
       From JoostdeWinter/square-packing (n636/, MIT licence, with Evan Daniel's and the Squares
       project's notices in n636/notices/ and CC BY 4.0 for goodpjw2008's Union Register v179
-      coordinates as n636/SOURCES.md gives them, jlevy/squares#1270; a four-block
+      coordinates as n636/SOURCES.md gives them, with "Other" for the merged coordinates of Alex
+      Chilton's starter kit v193 and CC0 for its code (the 22-square corner rebuilt here from
+      scratch), jlevy/squares#1270; a four-block
       partition 22 + 408 + 126 + 80 = 636, with the construction credits the record preserves to
       samanyu1808, goodpjw2008, Alex Chilton, Sergio Fernández Rubio and Evan Daniel; GPT-6.3 Astra
       disclosed). The exact side 502488722723207230897/19531250000000000000 is below Frits Göbel’s

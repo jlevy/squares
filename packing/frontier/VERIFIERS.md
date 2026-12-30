@@ -1881,13 +1881,13 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
 | `E-de-winter-1269-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-593 |
 | `E-de-winter-1270-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-594 |
-| `E-kaggle-1271-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room verify_cleanroom_1271.py), with negative controls. | T-595 |
+| `E-kaggle-1271-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room verify_cleanroom_1271.py), with negative controls at four representative counts (328, 374, 737 and 971). | T-595 |
 | `E-de-winter-1278-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-596 |
-| `E-kaggle-1281-exact-feasibility` | replayed here | independently re-implemented | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis verifier), with negative controls. | T-597 |
+| `E-kaggle-1281-exact-feasibility` | replayed here | independently re-implemented | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis verifier), with negative controls run on the first archive's witnesses. | T-597 |
 | `E-de-winter-1302-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-598 |
 | `E-de-winter-1332-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis verifier), with negative controls. | T-599 |
-| `E-kaggle-1358-goodpjw2008-v234-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls. | T-600 |
-| `E-kaggle-1362-goodpjw2008-v245-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 43 of 43: All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls. | T-601 |
+| `E-kaggle-1358-goodpjw2008-v234-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 934 (one of six representative counts across #1358 and #1362). | T-600 |
+| `E-kaggle-1362-goodpjw2008-v245-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 43 of 43: All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 327, 456, 605, 738 and 912 (five of six representative counts across #1358 and #1362). | T-601 |
 
 ### `V-check-rational-witness-independent`
 
@@ -8864,8 +8864,8 @@ Clean-room exact rational unit-square packing feasibility verifier using Python 
 | `E-de-winter-1472-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-572 |
 | `E-de-winter-1474-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-573 |
 | `E-nevska-1443-n304-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | T-575 |
-| `E-kaggle-1358-goodpjw2008-v234-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls. | T-600 |
-| `E-kaggle-1362-goodpjw2008-v245-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 43 of 43: All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls. | T-601 |
+| `E-kaggle-1358-goodpjw2008-v234-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 934 (one of six representative counts across #1358 and #1362). | T-600 |
+| `E-kaggle-1362-goodpjw2008-v245-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 43 of 43: All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 327, 456, 605, 738 and 912 (five of six representative counts across #1358 and #1362). | T-601 |
 
 ### `V-check-algebraic-witness-independent`
 
@@ -8911,7 +8911,7 @@ Clean-room standard-library exact rational unit-square packing verifier with syn
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-kaggle-1271-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room verify_cleanroom_1271.py), with negative controls. | T-595 |
+| `E-kaggle-1271-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room verify_cleanroom_1271.py), with negative controls at four representative counts (328, 374, 737 and 971). | T-595 |
 
 ### `V-r1278-exact-cleanroom`
 
