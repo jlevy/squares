@@ -1,0 +1,759 @@
+{
+  "kind": "r1491-static-audit-summary/v1",
+  "source_url": "https://github.com/Hakkush-07/square-packing",
+  "commit": "67b915fc4a47e7d2af7c763e2f30c10cb22c62d8",
+  "tree": "0b8e3d242fef9506cad55dd522de878538e3f161",
+  "ws_row_closure": {
+    "targets": [
+      "SquarePacking.WastedSpace",
+      "SquarePacking.WastedSpace.Row"
+    ],
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "packages": [
+      {
+        "name": "mathlib",
+        "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "input_rev": "v4.36.0"
+      },
+      {
+        "name": "plausible",
+        "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "input_rev": "main"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "input_rev": "main"
+      },
+      {
+        "name": "importGraph",
+        "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "input_rev": "main"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "input_rev": "main"
+      },
+      {
+        "name": "aesop",
+        "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "input_rev": "master"
+      },
+      {
+        "name": "Qq",
+        "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "input_rev": "master"
+      },
+      {
+        "name": "batteries",
+        "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "input_rev": "main"
+      },
+      {
+        "name": "Cli",
+        "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+        "input_rev": "v4.36.0"
+      }
+    ],
+    "libraries": [
+      "AboveInt",
+      "FineGridTable",
+      "Sqpack",
+      "SquarePacking"
+    ],
+    "module_count": 929,
+    "total_lines": 112307,
+    "total_bytes": 5384036,
+    "missing": [],
+    "external": {
+      "Mathlib": 1834
+    },
+    "escapes": {
+      "\\bsorry\\b": 0,
+      "^\\s*axiom\\b": 0,
+      "\\bnative_decide\\b": 0,
+      "\\bofReduceBool\\b": 0,
+      "\\bimplemented_by\\b": 0,
+      "@\\[extern": 0,
+      "debug\\.skipKernelTC": 0,
+      "\\bunsafe\\b": 0,
+      "\\+native\\b": 0,
+      "\\bnative\\s*:=\\s*true\\b": 0,
+      "\\breduce(?:Bool|Nat)\\b": 0,
+      "\\btrustCompiler\\b": 0
+    },
+    "total_escape_hits": 0,
+    "by_library": {
+      "AboveInt": 7,
+      "SquarePacking": 922
+    },
+    "by_namespace_2": {
+      "AboveInt": 1,
+      "AboveInt.CoarseAboveInteger": 1,
+      "AboveInt.RigidityAboveInteger": 1,
+      "AboveInt.SignedTileBound": 1,
+      "AboveInt.SlitEnergy": 1,
+      "AboveInt.SlitStability": 1,
+      "AboveInt.SqrtAboveInteger": 1,
+      "SquarePacking.Deficiency": 6,
+      "SquarePacking.Finite": 20,
+      "SquarePacking.Fourier": 36,
+      "SquarePacking.Geometry": 17,
+      "SquarePacking.Transport": 31,
+      "SquarePacking.WastedSpace": 812
+    },
+    "top_subtrees": {
+      "SquarePacking.WastedSpace.SharpWaste": 516,
+      "SquarePacking.WastedSpace.Transition": 72,
+      "SquarePacking.WastedSpace.FourAngles": 65,
+      "SquarePacking.WastedSpace.GridThreshold": 32,
+      "SquarePacking.WastedSpace.CompressionAngles": 28,
+      "SquarePacking.WastedSpace.OrientationThreshold": 21,
+      "SquarePacking.WastedSpace.TiltScales": 20,
+      "SquarePacking.Finite.Goebel": 13,
+      "SquarePacking.WastedSpace.Staircase": 12,
+      "SquarePacking.WastedSpace.Row": 10,
+      "SquarePacking.WastedSpace.Chords": 8,
+      "SquarePacking.WastedSpace.Slicing": 8
+    }
+  },
+  "all_1491_closure": {
+    "targets": [
+      "SquarePacking.WastedSpace",
+      "SquarePacking.WastedSpace.Row",
+      "SquarePacking.WastedSpace.BelowInteger.Relative",
+      "SquarePacking.WastedSpace.ThreeAngles",
+      "SquarePacking.WastedSpace.SharpWaste.Gap.Strict",
+      "SquarePacking.WastedSpace.Transition",
+      "SquarePacking.WastedSpace.FourAngles.Envelope"
+    ],
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "packages": [
+      {
+        "name": "mathlib",
+        "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "input_rev": "v4.36.0"
+      },
+      {
+        "name": "plausible",
+        "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+        "input_rev": "main"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+        "input_rev": "main"
+      },
+      {
+        "name": "importGraph",
+        "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+        "input_rev": "main"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+        "input_rev": "main"
+      },
+      {
+        "name": "aesop",
+        "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+        "input_rev": "master"
+      },
+      {
+        "name": "Qq",
+        "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+        "input_rev": "master"
+      },
+      {
+        "name": "batteries",
+        "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+        "input_rev": "main"
+      },
+      {
+        "name": "Cli",
+        "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+        "input_rev": "v4.36.0"
+      }
+    ],
+    "libraries": [
+      "AboveInt",
+      "FineGridTable",
+      "Sqpack",
+      "SquarePacking"
+    ],
+    "module_count": 1468,
+    "total_lines": 163988,
+    "total_bytes": 7761999,
+    "missing": [],
+    "external": {
+      "Mathlib": 2891
+    },
+    "escapes": {
+      "\\bsorry\\b": 0,
+      "^\\s*axiom\\b": 0,
+      "\\bnative_decide\\b": 0,
+      "\\bofReduceBool\\b": 0,
+      "\\bimplemented_by\\b": 0,
+      "@\\[extern": 0,
+      "debug\\.skipKernelTC": 0,
+      "\\bunsafe\\b": 0,
+      "\\+native\\b": 0,
+      "\\bnative\\s*:=\\s*true\\b": 0,
+      "\\breduce(?:Bool|Nat)\\b": 0,
+      "\\btrustCompiler\\b": 0
+    },
+    "total_escape_hits": 0,
+    "by_library": {
+      "AboveInt": 7,
+      "SquarePacking": 1461
+    },
+    "by_namespace_2": {
+      "AboveInt": 1,
+      "AboveInt.CoarseAboveInteger": 1,
+      "AboveInt.RigidityAboveInteger": 1,
+      "AboveInt.SignedTileBound": 1,
+      "AboveInt.SlitEnergy": 1,
+      "AboveInt.SlitStability": 1,
+      "AboveInt.SqrtAboveInteger": 1,
+      "SquarePacking.Deficiency": 7,
+      "SquarePacking.Finite": 20,
+      "SquarePacking.Fourier": 36,
+      "SquarePacking.Geometry": 17,
+      "SquarePacking.Transport": 31,
+      "SquarePacking.WastedSpace": 1350
+    },
+    "top_subtrees": {
+      "SquarePacking.WastedSpace.SharpWaste": 974,
+      "SquarePacking.WastedSpace.Transition": 72,
+      "SquarePacking.WastedSpace.FourAngles": 65,
+      "SquarePacking.WastedSpace.BelowInteger": 52,
+      "SquarePacking.WastedSpace.GridThreshold": 32,
+      "SquarePacking.WastedSpace.ThreeAngles": 29,
+      "SquarePacking.WastedSpace.CompressionAngles": 28,
+      "SquarePacking.WastedSpace.OrientationThreshold": 21,
+      "SquarePacking.WastedSpace.TiltScales": 20,
+      "SquarePacking.Finite.Goebel": 13,
+      "SquarePacking.WastedSpace.Staircase": 12,
+      "SquarePacking.WastedSpace.Row": 10
+    }
+  },
+  "extra_construct_scan": {
+    "admit": {
+      "total_hits": 0,
+      "module_count": 0,
+      "entries": []
+    },
+    "opaque": {
+      "total_hits": 0,
+      "module_count": 0,
+      "entries": []
+    },
+    "partial": {
+      "total_hits": 0,
+      "module_count": 0,
+      "entries": []
+    },
+    "csimp": {
+      "total_hits": 0,
+      "module_count": 0,
+      "entries": []
+    },
+    "notation": {
+      "total_hits": 0,
+      "module_count": 0,
+      "entries": []
+    },
+    "syntax_macro_elab": {
+      "total_hits": 0,
+      "module_count": 0,
+      "entries": []
+    },
+    "set_option": {
+      "total_hits": 14,
+      "module_count": 14,
+      "entries": [
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.ClockRetest",
+          "count": 1,
+          "lines": [
+            "L39: set_option maxHeartbeats 1100000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.FamilyPrice",
+          "count": 1,
+          "lines": [
+            "L47: set_option maxHeartbeats 800000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.FlightLower",
+          "count": 1,
+          "lines": [
+            "L24: set_option maxHeartbeats 600000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.HistoryRuns",
+          "count": 1,
+          "lines": [
+            "L53: set_option maxHeartbeats 800000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.OrdinaryPrice",
+          "count": 1,
+          "lines": [
+            "L25: set_option maxHeartbeats 600000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.RestartBand",
+          "count": 1,
+          "lines": [
+            "L56: set_option maxHeartbeats 800000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.RestartRuns",
+          "count": 1,
+          "lines": [
+            "L43: set_option maxHeartbeats 900000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.SpanTest",
+          "count": 1,
+          "lines": [
+            "L33: set_option maxHeartbeats 600000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.Strict",
+          "count": 1,
+          "lines": [
+            "L24: set_option maxHeartbeats 1600000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.StripRuns",
+          "count": 1,
+          "lines": [
+            "L42: set_option maxHeartbeats 1000000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Gap.StripTolerance",
+          "count": 1,
+          "lines": [
+            "L30: set_option maxHeartbeats 800000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Spans.Distortion",
+          "count": 1,
+          "lines": [
+            "L52: set_option maxHeartbeats 600000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Spans.ScaledEnergy",
+          "count": 1,
+          "lines": [
+            "L24: set_option maxHeartbeats 1600000 in"
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Spans.ScaledJump",
+          "count": 1,
+          "lines": [
+            "L25: set_option maxHeartbeats 1200000 in"
+          ]
+        }
+      ]
+    },
+    "instance": {
+      "total_hits": 11,
+      "module_count": 11,
+      "entries": [
+        {
+          "module": "SquarePacking.Fourier.MixedConvolution",
+          "count": 1,
+          "lines": [
+            "L17: local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+          ]
+        },
+        {
+          "module": "SquarePacking.Fourier.PackingMoments",
+          "count": 1,
+          "lines": [
+            "L16: local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+          ]
+        },
+        {
+          "module": "SquarePacking.Fourier.WeightedConvolution",
+          "count": 1,
+          "lines": [
+            "L16: local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+          ]
+        },
+        {
+          "module": "SquarePacking.Geometry.ExteriorGrid",
+          "count": 1,
+          "lines": [
+            "L52: instance (a b : ℕ) : Countable (ExteriorIndex a b) := by"
+          ]
+        },
+        {
+          "module": "SquarePacking.Geometry.RealExteriorGrid",
+          "count": 1,
+          "lines": [
+            "L19: instance : Fintype ExteriorQuadrant :="
+          ]
+        },
+        {
+          "module": "SquarePacking.Transport.RescaledFields",
+          "count": 1,
+          "lines": [
+            "L17: local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.Chords.Background",
+          "count": 1,
+          "lines": [
+            "L20: local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.GridThreshold.FourCorners",
+          "count": 1,
+          "lines": [
+            "L18: private instance : Fintype Quarter :="
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.GridThreshold.PhaseDerivatives",
+          "count": 1,
+          "lines": [
+            "L16: local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.GridThreshold.TileDissection",
+          "count": 1,
+          "lines": [
+            "L16: local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+          ]
+        },
+        {
+          "module": "SquarePacking.WastedSpace.SharpWaste.Spans.PathArea",
+          "count": 1,
+          "lines": [
+            "L20: instance pathMeasureSFinite (I G : Set ℝ) : SFinite (pathMeasure I G) := by"
+          ]
+        }
+      ]
+    }
+  },
+  "axioms_and_signatures": {
+    "axioms_lean_blob": "a2da568d54cf099f613c03e26bce88616724ea54",
+    "signatures_lean_blob": "aea2eea8edb4b949ed921bbbf585f1c33a99a197",
+    "imports_lean_blob": "4c35567fd5e6bc481ac533de1138bc6959d4a331",
+    "total_axiom_blocks": 2420,
+    "non_standard_axiom_blocks": [],
+    "signatures_lean_lines": 6258,
+    "target_theorem_count": 35,
+    "targets_in_axioms": 35,
+    "targets_in_signatures": 35,
+    "targets": {
+      "SquarePacking.WastedSpace.uniform_row_waste": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.uniform_row_waste' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          292
+        ]
+      },
+      "SquarePacking.WastedSpace.moving_fraction_waste_limits": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.moving_fraction_waste_limits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          301
+        ]
+      },
+      "SquarePacking.WastedSpace.uniform_side_limits": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.uniform_side_limits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          310
+        ]
+      },
+      "SquarePacking.WastedSpace.later_jumps_small": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.later_jumps_small' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          316
+        ]
+      },
+      "SquarePacking.WastedSpace.first_jump_largest": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.first_jump_largest' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          322
+        ]
+      },
+      "SquarePacking.WastedSpace.linear_addition_limit": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.linear_addition_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          329
+        ]
+      },
+      "SquarePacking.WastedSpace.starting_grid_least": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.starting_grid_least' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          334
+        ]
+      },
+      "SquarePacking.WastedSpace.starting_grid_limit": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.starting_grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          340
+        ]
+      },
+      "SquarePacking.WastedSpace.waste_envelope": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.waste_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          348
+        ]
+      },
+      "SquarePacking.WastedSpace.four_orientation_waste_envelope": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.four_orientation_waste_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          356
+        ]
+      },
+      "SquarePacking.WastedSpace.minimumWaste_fixed_fraction_asymptotic": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.minimumWaste_fixed_fraction_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          154
+        ]
+      },
+      "SquarePacking.WastedSpace.fixed_fraction_waste_limits": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.fixed_fraction_waste_limits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          162
+        ]
+      },
+      "SquarePacking.WastedSpace.halfInteger_waste_limit": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.halfInteger_waste_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          167
+        ]
+      },
+      "SquarePacking.WastedSpace.critical_waste_limsup": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.critical_waste_limsup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          183
+        ]
+      },
+      "SquarePacking.WastedSpace.critical_grid_interval": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.critical_grid_interval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          194
+        ]
+      },
+      "SquarePacking.WastedSpace.critical_waste_of_selection": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.critical_waste_of_selection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          204
+        ]
+      },
+      "SquarePacking.WastedSpace.critical_waste_limit": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.critical_waste_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          219
+        ]
+      },
+      "SquarePacking.WastedSpace.critical_grid_uniform": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.critical_grid_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          235
+        ]
+      },
+      "SquarePacking.WastedSpace.critical_grid_exact": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.critical_grid_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          243
+        ]
+      },
+      "SquarePacking.WastedSpace.first_extra_limit": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.first_extra_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          249
+        ]
+      },
+      "SquarePacking.WastedSpace.first_extra_asymptotic": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.first_extra_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          255
+        ]
+      },
+      "SquarePacking.WastedSpace.above_critical_waste_limit": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.above_critical_waste_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          265
+        ]
+      },
+      "SquarePacking.WastedSpace.sublinear_extra_limit": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.sublinear_extra_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          275
+        ]
+      },
+      "SquarePacking.WastedSpace.critical_count_limit": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.critical_count_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          284
+        ]
+      },
+      "SquarePacking.WastedSpace.BelowInteger.relative_lower": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.BelowInteger.relative_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          793
+        ]
+      },
+      "SquarePacking.WastedSpace.BelowInteger.relative_waste": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.BelowInteger.relative_waste' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          801
+        ]
+      },
+      "SquarePacking.WastedSpace.FourAngles.envelope": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.FourAngles.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          618,
+          4693,
+          4696,
+          4699,
+          4838,
+          4839
+        ]
+      },
+      "SquarePacking.WastedSpace.ThreeAngles.coefficient_eq": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.ThreeAngles.coefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          477
+        ]
+      },
+      "SquarePacking.WastedSpace.three_orientation_comparison": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.three_orientation_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          490
+        ]
+      },
+      "SquarePacking.WastedSpace.three_orientation_excess_bound": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.three_orientation_excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          494
+        ]
+      },
+      "SquarePacking.WastedSpace.SharpWaste.Gap.no_sharp_sequence": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.SharpWaste.Gap.no_sharp_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          2137
+        ]
+      },
+      "SquarePacking.WastedSpace.SharpWaste.Gap.strict_gap": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.SharpWaste.Gap.strict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          2141,
+          2170
+        ]
+      },
+      "SquarePacking.WastedSpace.SharpWaste.Gap.count_gain": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.SharpWaste.Gap.count_gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          2153
+        ]
+      },
+      "SquarePacking.WastedSpace.SharpWaste.Gap.many_outside": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.SharpWaste.Gap.many_outside' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          2161
+        ]
+      },
+      "SquarePacking.WastedSpace.SharpWaste.Gap.strict_comparison": {
+        "in_axioms_lean": true,
+        "axioms_entry": "'SquarePacking.WastedSpace.SharpWaste.Gap.strict_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "in_signatures_lean": true,
+        "signatures_lines": [
+          2145
+        ]
+      }
+    }
+  }
+}
