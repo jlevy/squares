@@ -1,0 +1,16 @@
+Rejected negative density
+Rejected asymmetric knots
+Rejected coincident knots
+Rejected overweight symmetric grid
+Rejected bad scale
+Rejected wrong count of knots
+Rejected broken unit translation
+Rejected unresolved root
+Rejected one tick short
+Rejected out-of-order result
+Rejected no leaves
+Rejected inadmissible tile index
+Rejected changed n=50 side
+Rejected changed n=50 tile count
+Rejected failed plain coverage
+PASS 15 rejection tests and positive controls
