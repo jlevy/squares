@@ -5921,3 +5921,30 @@ repositories:
       revisions of seven earlier papers. Read by `git log`, `git diff --stat` from 5debee2
       to 67b915f, the abstracts of the new papers and the statements the issues link;
       nothing of the source ran.
+  # The intake pass of 30 December 2026, lane BK (lane-bk-1230, under the epic think-sy2r):
+  # the read of Hakkush-07/square-packing past 67b915f.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: fb098468dd0c894b28db1ca261bce46affb1d104
+    read_on: '2026-12-30'
+    bead: think-6eev
+    note: >-
+      One commit past the 67b915f read (think-mbrl): the head fb09846 (22:41:36Z on 29
+      December 2026, "lim c*(k)/k^(3/8) result, and reorganization of the papers and
+      documents"), 412 files, 38,663 lines added and 1,247 removed; 333 files are new, 318
+      of them under SquarePacking/Deficiency/ (the wall, window, ordered-cover and
+      SharpLimit modules), 77 are revised and 2 removed. #1505 pins it, and the packet
+      karakus-1505-2026-12-29 retains what it cites: the sharp lower bound
+      liminf c*(k)/k^(3/8) >= 64/18^(3/8) (pending intake A-049) and the limit, given
+      Hosono's Theorem 2 as a hypothesis (A-050), with the new manuscript The limiting
+      grid deficiency in square packing. The reorganization removes Five units above the
+      area bound, whose theorem A growing area correction for square packing now includes;
+      the revised A simple lower bound for square packing (#1494, T-584) cites Theorem 1 of
+      that paper in its place, so one of the two inputs held on think-mbrl moved. Twenty
+      papers are revised in LaTeX and PDF, among them the fixed-deletion thresholds paper
+      (187 lines changed), From square packing to cube packing and the signed-block
+      manuscript of A-046, and 17 documents. What #1505 does not report, that the same
+      modules state limsup K(d)/d^(8/3) <= 9/32768 for the fixed-deletion thresholds and,
+      under the hypothesis, K(d) ~ (9/32768) d^(8/3), overlaps the thresholds held on
+      think-mbrl. Read by `git log`, `git diff --shortstat` and `--name-status` from
+      67b915f to fb09846, the statements the issue links and the import closure of the
+      limit module from Git objects; nothing of the source ran.
