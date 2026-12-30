@@ -8,7 +8,7 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1478** evidence records. **841** are formal; **799** of those were established here. **29** are samples, counted separately.
+- **1479** evidence records. **842** are formal; **800** of those were established here. **29** are samples, counted separately.
 - **627** rest on an argument made elsewhere, of which **14** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **22** make no novelty statement at all - not assessed, which is not the same as not novel.
@@ -1185,6 +1185,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-lee-1142-hol-light-source-audit` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
 | `E-karakus-1144-lean-report` | 0 | exact-value | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-karakus-1144-lean-source-audit` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
+| `E-karakus-1144-lean-replay` | 0 | exact-value | verified | its theorem, within the recorded execution trust boundary | here | - | previously-published | producer’s code | full, 102 of 102: project modules of the Lean library at the pin (SquarePacking.lean and the 101 modules under SquarePacking/), each built from source by lake build and each replayed by verification/replay.sh | `V-karakus-strip-measure-lean`, `V-karakus-1144-replay-probes` |
 | `E-de-winter-1042-t180-conditional-report` | 0 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1060-v0-conditional-report` | 0 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-n209-evand-1194-exact-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
@@ -1504,10 +1505,10 @@ results, it is a statement about what this repository has itself examined.
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 600, verified 866
-- **method**: exact-algebraic 526, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 11, proof-audited 20, published-proof 38, reported 600
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1409
-- **relationship to the producer's code**: generator 9, independent-implementation 531, not-applicable 97, same-implementation 750, shared-components 70, unknown-historical 21
+- **assurance**: numerically-checked 12, reported 600, verified 867
+- **method**: exact-algebraic 526, interval-certified 271, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 12, proof-audited 20, published-proof 38, reported 600
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 22, previously-published 1410
+- **relationship to the producer's code**: generator 9, independent-implementation 531, not-applicable 97, same-implementation 751, shared-components 70, unknown-historical 21
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

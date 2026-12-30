@@ -10731,6 +10731,91 @@ verifiers:
     note: >-
       Written and run on 2 December 2026 by the blind stage 4 review of issue #1117
       (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
+  - id: V-karakus-strip-measure-lean
+    program: >-
+      Hakkush-07/square-packing Lean 4 development (SquarePacking) with its StripMeasure
+      modules, built by lake at leanprover/lean4:v4.36.0 with verification/Axioms.lean
+      and verification/replay.sh
+    author: Hakan Karakuş
+    provenance: external
+    language: [Lean 4, Shell]
+    methods: [proof-assistant-checked]
+    role: decides
+    summary: >-
+      Kernel-checks SquarePacking.StripMeasure.minimumSide_sq_sub_one (s(k^2 - 1) = k
+      for every natural k >= 2), minimumSide_lower (s(N) >= 1/2 + sqrt(N -
+      floor(sqrt(N)) + 1/4) > sqrt(N) for every nonsquare N >= 8), rectangle_bound and
+      rectangle_bound_symmetric across 102 project modules against Mathlib v4.36.0
+      (fc4f59e5); verification/Axioms.lean guards the three standard axioms on eleven
+      theorems, six of them in StripMeasure, and verification/replay.sh runs
+      replayFromImports on every module.
+    source:
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Profile.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/CapArea.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/TileMass.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Sections.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Measure.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Rectangle.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/SmallBox.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/verification/Axioms.lean
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/verification/replay.sh
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/lakefile.toml
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/lean-toolchain
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/lake-manifest.json
+      - packing/resources/web/karakus-strip-measure-lean-2026-11-29/acquisition/sources.json
+    versions:
+      - revision: 07ca71838f80616c9dafb20c8385cfc28ef3f78a
+        sha256: 4c91c675fc7a7144876b3a7f77c218a74b38e2876279491026ffba829259c6d2
+        note: >-
+          built and replayed here on 30 December 2026 (think-ty1k, Lean 4.36.0 commit
+          611c117b, Mathlib fc4f59e5 from its public cache; 102 modules, lake build exit
+          0 with no warning, Axioms.lean exit 0, replay.sh exit 0 over 102 modules;
+          receipts in web/karakus-1144-replay-2026-12-30/receipts/). The digest is of
+          SquarePacking/StripMeasure.lean, which states the theorems of record
+      - sha256: e119addfd95ea4acbd63e7b0c07e69df5413c476086e849ace446cda684a2f32
+        path: packing/resources/web/karakus-strip-measure-lean-2026-11-29/acquisition/upstream-subtree.sha256
+        note: >-
+          the SHA-256 listing of all 123 files at the pin; the replay's listing of the
+          tree it built, web/karakus-1144-replay-2026-12-30/receipts/source-files.sha256,
+          is the same bytes
+    note: >-
+      Apache-2.0. The same development as V-karakus-asymptotic-lean, one commit later.
+      The 20 files that define the build or that the commit added or changed are retained
+      byte for byte in web/karakus-strip-measure-lean-2026-11-29/square-packing/; the
+      other 93 Lean modules are unchanged from 258736fc, and acquisition/sources.json
+      names for each its byte-identical copy in
+      web/karakus-asymptotic-lean-2026-11-29/square-packing/. The replay's scan of all
+      103 .lean files found none of its 19 escape tokens outside four doc comments.
+  - id: V-karakus-1144-replay-probes
+    program: >-
+      r1144_build.sh with r1144_setup.sh, r1144_axioms.lean, r1144_instances.lean and
+      r1144_control_sorry.lean
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Shell, Lean 4]
+    methods: [proof-assistant-checked]
+    role: premises
+    summary: >-
+      The replay lane's driver and probes for issue 1144: fetches the pinned toolchain,
+      the packages and Mathlib's cache once, runs the source's build, axiom check and
+      kernel replay offline in an empty environment, prints the axioms and the
+      statements of the StripMeasure theorems of record and the packing definitions,
+      derives minimumSide 3 = 2, minimumSide 8 = 3 and minimumSide 323 = 18 from
+      minimumSide_sq_sub_one, and runs one control, a false statement proved by sorry
+      that the source's guard form refuses.
+    source:
+      - packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_build.sh
+      - packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_setup.sh
+      - packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_axioms.lean
+      - packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_instances.lean
+      - packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_control_sorry.lean
+    note: >-
+      Written and run on 30 December 2026 by the replay lane of issue 1144 (think-ty1k,
+      packing/resources/web/karakus-1144-replay-2026-12-30/README.md). It states no
+      theorem of its own beyond the three instances and decides nothing: proof checking
+      is Lean's kernel on V-karakus-strip-measure-lean.
   - id: V-evand-1135-review-check
     program: cleanroom_verify.py
     author: Squares Project (Levy)

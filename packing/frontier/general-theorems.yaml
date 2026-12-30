@@ -55,7 +55,7 @@ theorems:
     alternate_result_ids: [T-386]
     review_artifact: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
     repo_refs: [packing/resources/papers/karakus-2026-counterexample-nagamochi-scoring-lemma.md]
-    note: Replaced Nagamochi's refuted Lemma 1 (T-007) as the project's verified universal closed-form floor; also formalized in Lean (T-386, V0/C1 pending local Lean replay).
+    note: Replaced Nagamochi's refuted Lemma 1 (T-007) as the project's verified universal closed-form floor; also formalized in Lean (T-386, V3/C3, the Lean build reproduced with the producer's code here on 30 December 2026).
 
   - id: G-002
     theme: universal_bounds

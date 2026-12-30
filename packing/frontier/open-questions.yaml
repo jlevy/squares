@@ -657,7 +657,7 @@ questions:
     attributed_to: Squares Project (epistemics.md)
     current_state: >
       Short-wall local Lean replays (~2-15 min each) can promote Daniel #1245 (A-031), Bian
-      #1143 (A-015), Li #1506 (A-051 to A-054, ~13 min, think-wi9d), Karakuş T-386, and
+      #1143 (A-015), Li #1506 (A-051 to A-054, ~13 min, think-wi9d), and
       selective Karakuş closures for Q-005 (104 modules, A-048) and order-sharp Q-015 (228
       modules, A-032), and independently compile the Lean companion to already-verified T-395
       (V3/C3, think-iie2). Larger local Lean builds remain pending for Karakuş's full December

@@ -1,0 +1,98 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "karakus-strip-measure-lean",
+  "source_url": "https://github.com/Hakkush-07/square-packing",
+  "source_ref": "07ca71838f80616c9dafb20c8385cfc28ef3f78a",
+  "source_commit": "07ca71838f80616c9dafb20c8385cfc28ef3f78a",
+  "retrieved_at_utc": "2026-12-30T15:48Z",
+  "git_scope": "Full clone of Hakkush-07/square-packing made without a checkout, then checked out at the issue 1144 pin 07ca71838f80616c9dafb20c8385cfc28ef3f78a (2026-11-29T17:50:58Z, 'add s(k^2-1)=k paper and formalization'), one commit after the issue 1117 pin 258736fca644fadeb8b562fccb0b3fea76d844e6. The manifest covers all 123 tracked files at the pin, 103 of them Lean. Retained here are the 20 files that define the build or that the commit added or changed: the eight new StripMeasure modules, SquarePacking.lean, verification/Axioms.lean, verification/replay.sh, lakefile.toml, lean-toolchain, lake-manifest.json, both licence files, README.md, CITATION.cff, papers/citations.bib and .github/workflows/verify.yml. The 100 other files unchanged since 258736fc, 93 of them Lean modules, are pinned by digest and name the byte-identical copy the packet karakus-asymptotic-lean-2026-11-29 retains; the manuscript papers/strip-measure.pdf and the two README animations are pinned by digest only. Nothing in this acquisition ran upstream code.",
+  "archived_dir": "square-packing",
+  "license": "Apache-2.0 for the Lean source, verification scripts and build configuration (LICENSE); Creative Commons Attribution 4.0 International (CC BY 4.0) for the manuscripts, README.md, the proof overview and original figures and animations (LICENSE-CC-BY-4.0), by Hakan Karakuş (README.md). README.md states: 'ChatGPT assisted in developing the mathematical argument. Codex assisted with the Lean formalization.'",
+  "claims": [
+    "SquarePacking/StripMeasure.lean states theorem SquarePacking.StripMeasure.rectangle_bound: for a packing of n unit squares in a rectangle a' x b' with a' < a, b' < b, 2 <= a and 3 <= b, n < a(b - 1) + (ceil(a) - 1) (Karakuş 2026, Theorem 1.1), and rectangle_bound_symmetric.",
+    "SquarePacking/StripMeasure.lean states theorem SquarePacking.StripMeasure.minimumSide_lower: for every nonsquare natural N >= 8, t = 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) satisfies t <= minimumSide N and sqrt(N) < t (Corollary 6.2).",
+    "SquarePacking/StripMeasure.lean states theorem SquarePacking.StripMeasure.minimumSide_sq_sub_one: minimumSide (k^2 - 1) = k for every natural k >= 2 (Corollary 1.2).",
+    "verification/Axioms.lean asserts by #guard_msgs that eleven public theorems, six of them in StripMeasure, depend only on [propext, Classical.choice, Quot.sound]; verification/replay.sh runs Lean's replayFromImports on every project module in a fresh process. Build pins: leanprover/lean4:v4.36.0 and Mathlib v4.36.0 (fc4f59e5)."
+  ],
+  "scope": [
+    ".github",
+    ".gitignore",
+    "CITATION.cff",
+    "LICENSE",
+    "LICENSE-CC-BY-4.0",
+    "README.md",
+    "SquarePacking.lean",
+    "SquarePacking",
+    "docs",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "papers",
+    "verification"
+  ],
+  "pinned_only": [
+    {
+      "match": "docs/assets/*.gif",
+      "reason": "Decorative README animated GIFs (packing-sweep.gif is 2,009,062 bytes, above 1 MiB), unchanged from 258736fc and pinned by SHA-256 there too, to keep bulk binary media out of Git (OR-18)"
+    },
+    {
+      "match": "papers/strip-measure.pdf",
+      "reason": "The author's manuscript of the strip-measure paper as this commit adds it (CC BY 4.0), no part of the Lean build; pinned by SHA-256. The paper's arXiv preprint 2609.37410v1 is archived at packing/resources/papers/karakus-2026-counterexample-nagamochi-scoring-lemma.pdf, and the two files were not compared"
+    },
+    {
+      "match": ".gitignore",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing"
+    },
+    {
+      "match": "SquarePacking/Deficiency.lean",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking"
+    },
+    {
+      "match": "SquarePacking/WastedSpace.lean",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking"
+    },
+    {
+      "match": "SquarePacking/Deficiency/*.lean",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Deficiency"
+    },
+    {
+      "match": "SquarePacking/Fourier/*.lean",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier"
+    },
+    {
+      "match": "SquarePacking/Geometry/*.lean",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry"
+    },
+    {
+      "match": "SquarePacking/Transport/*.lean",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport"
+    },
+    {
+      "match": "SquarePacking/WastedSpace/*.lean",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/WastedSpace"
+    },
+    {
+      "match": "docs/wasted-space.md",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/docs"
+    },
+    {
+      "match": "docs/assets/four-copy-seam.png",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/docs/assets"
+    },
+    {
+      "match": "papers/the-cost-*",
+      "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+      "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/papers"
+    }
+  ]
+}

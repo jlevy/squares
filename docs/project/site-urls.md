@@ -2240,7 +2240,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-383.html | result/t-383.html | result | overview | 2026-12-10 | 2026-12-20 | live |
 | result/t-384.html | result/t-384.html | result | overview | 2026-12-10 | 2026-12-19 | live |
 | result/t-385.html | result/t-385.html | result | overview | 2026-12-10 | 2026-12-10 | live |
-| result/t-386.html | result/t-386.html | result | overview | 2026-12-10 | 2026-12-10 | live |
+| result/t-386.html | result/t-386.html | result | overview | 2026-12-10 | 2026-12-30 | live |
 | result/t-387.html | result/t-387.html | result | overview | 2026-12-10 | 2026-12-10 | live |
 | result/t-388.html | result/t-388.html | result | overview | 2026-12-10 | 2026-12-10 | live |
 | result/t-389.html | result/t-389.html | result | overview | 2026-12-11 | 2026-12-11 | live |
