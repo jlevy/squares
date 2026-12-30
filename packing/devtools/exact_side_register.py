@@ -627,10 +627,8 @@ def t193_entries(
         side = t193_side(n)
         if not isinstance(side, Algebraic):
             raise RegisterError(f"n={n}: T-193's side is rational")
-        if n in houses:
-            if T193 not in houses[n]["house"]["results"] or (
-                exact_sides.compare(side, record.house_side(n)) != 0
-            ):
+        if n in houses and T193 in houses[n]["house"]["results"]:
+            if exact_sides.compare(side, record.house_side(n)) != 0:
                 raise RegisterError(f"n={n}: the house is not T-193's side")
             continue
         pending = select_houses.PENDING_ADOPTION.get(n)

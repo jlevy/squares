@@ -188,10 +188,14 @@ def test_the_checkbox_starts_at_its_pages_default_and_the_table_with_it(
         render_recent_results.NO_STANDING,
         render_recent_results.SUPERSEDED,
     }
+    # T-536, from 2026-12-27 (Wave 6 PR 1, #1467), formalizes the 12-place ceiling
+    # 8.999562863581 of T-532 at n = 72, strictly above T-532's exact rational side
+    # 8.9995628635800468..., so its standing is superseded while it stays on the page.
     assert [result.id for result in kept if result.standing == "superseded"] == [
         "T-003",
         "T-236",
         "T-249",
+        "T-536",
     ]
     pending = render_recent_results.PENDING_ADOPTION
     # T-128 holds its cases since the house adoption of 11 October 2026 (think-fvz4);
@@ -290,9 +294,11 @@ def test_it_composes_with_status_and_neither_sets_the_other(
     # report read with a defect (C-1, repaired in that review) and gradec.py's replay of
     # all 233 not yet run (think-mtah); T-397 joined on 13 December 2026 at V0/C1 with F7
     # open and left on 15 December 2026 when Wave 4's clean-room W1-W4 addendum promoted
-    # it to V3/C3. Status offers only the statuses some result has.
+    # it to V3/C3; T-485, T-487 and T-497 joined on 24 December 2026 as historical
+    # pre-project records with documented defects (think-pz9e). Status offers only the
+    # statuses some result has.
     assert set(by_status) == set(result_status.STATUSES)
-    assert by_status[result_status.INCOMPLETE] == ["t-261", "t-007"]
+    assert by_status[result_status.INCOMPLETE] == ["t-261", "t-007", "t-485", "t-487", "t-497"]
     offered = [status for status in result_status.STATUSES if status in by_status]
     # Some confirmed results are superseded and some are not, so the two controls differ.
     assert set(by_status["confirmed"]) & superseded

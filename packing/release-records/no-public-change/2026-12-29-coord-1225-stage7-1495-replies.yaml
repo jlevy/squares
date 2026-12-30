@@ -1,0 +1,20 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 7 of the daily intake pass of 29 December 2026 (coord-1225, under think-sy2r), after
+  pull request 1495 merged: packing/campaign/result-requests.yaml records the thirteen replies
+  posted that morning on issues 1278, 1446, 1462 and 1485 to 1494, moves each issue's
+  read_through to its reply, sets 1485, 1486, 1489, 1490 and 1494 closed on 29 December
+  after their final comments, and adds a note to each; no other entry, register field, rung
+  or claim changes. The survey links to this file and states nothing it holds. Measured on
+  the branch's tree against origin/main at dcbc2b22db with devtools.compare_paper_renders,
+  swapping in main's copy of the file, with the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM): the survey is byte-identical across the three renders (43 files), as
+  are the other three papers it measured (55, 43 and 43 files), so the disposition stands.
+  The site deploys continuously from main and needs no disposition (think-wdqo). No PDF is
+  printed, and the survey keeps its version, v0.2.7.

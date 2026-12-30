@@ -287,8 +287,9 @@ GOLDEN_UNSTABLE = {
         # 15 December 2026 (Wave 3 Stage 5A, T-407, #1243): stable across tolerances.
         272,
         293,
-        # 295 joined on 7 December 2026 with T-370's issue-1037 certificate (think-36ui).
-        295,
+        # 295 joined on 7 December 2026 with T-370's issue-1037 certificate (think-36ui)
+        # and left on 28 December 2026 with T-574's exact Q(sqrt(2)) house (#1449):
+        # stable across tolerances.
         297,
         # 298 joined on 11 December 2026 with Joost de Winter's issue-1198 certificate
         # (T-390, think-79k7); 264 stays out as T-390 there is stable across tolerances.

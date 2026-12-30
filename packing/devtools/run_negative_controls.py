@@ -1711,7 +1711,6 @@ ROOT_DOCUMENTS = (
     # red exactly this way on 2026-08-31).
     REPO / ".agents",
     REPO / "README.md",
-    REPO / "SYNOPSIS.md",
     REPO / "TUTORIAL.md",
     REPO / "TUTORIAL-ADVANCED.md",
     REPO / "conventions.md",
@@ -1983,11 +1982,10 @@ def registered_mentions(
 
 
 #: The documents outside the campaign record whose links a registered control resolves in
-#: a worker, relative to `REPO`: `check_readme` and `check_synopsis` run
-#: `check_synopsis.check_links` over these two, and `ledger check`'s `dead_links` covers
-#: `campaign/`. Nothing a control runs follows a link out of any other document, so no
-#: other document's links are rescued.
-LINK_CHECKED_DOCUMENTS = (Path("README.md"), Path("SYNOPSIS.md"))
+#: a worker, relative to `REPO`: `check_readme` runs `check_readme.check_links` over
+#: `README.md`, and `ledger check`'s `dead_links` covers `campaign/`. Nothing a control
+#: runs follows a link out of any other document, so no other document's links are rescued.
+LINK_CHECKED_DOCUMENTS = (Path("README.md"),)
 
 
 def _linked_documents() -> list[Path]:
@@ -2148,6 +2146,25 @@ def contributor_pruned_targets(*, roots: Sequence[Path] | None = None) -> list[P
     return sorted(targets)
 
 
+def document_map_pruned_targets(*, roots: Sequence[Path] | None = None) -> list[Path]:
+    """Pruned Markdown files mapped in `docs/project/document-map.yaml`.
+
+    `check_results.record_links` opens every mapped document to read its title, and
+    `sqpack.campaign.ledger check` checks that closed agendas' mapped result READMEs exist.
+    Until `SYNOPSIS.md` was retired (`think-6o6w`), those files rode into every worker via
+    the synopsis's document-map links; reading the map directly keeps both checkers green.
+    """
+    map_path = REPO / "docs/project/document-map.yaml"
+    if not map_path.is_file():
+        return []
+    from devtools import check_documentation  # noqa: PLC0415
+
+    resolved = check_documentation.resolved_documents(
+        check_documentation.load_map(map_path), REPO
+    )
+    return _declared_pruned_targets(list(resolved), roots)
+
+
 def snapshot_pruned_targets() -> list[Path]:
     """All pruned source files needed by checks that run inside a worker."""
     return sorted(
@@ -2156,6 +2173,7 @@ def snapshot_pruned_targets() -> list[Path]:
             *result_pruned_targets(),
             *defect_pruned_targets(),
             *contributor_pruned_targets(),
+            *document_map_pruned_targets(),
         }
     )
 

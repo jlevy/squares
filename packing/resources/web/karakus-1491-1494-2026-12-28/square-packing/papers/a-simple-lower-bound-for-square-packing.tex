@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{squarepacking}
+\paperdetails[Simple lower bound]{A simple lower bound for square packing}
+  {Two area estimates and a comparison with Hosono's bound}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
+\newcommand{\paper}[2]{\href{\repo/papers/#1.pdf}{\emph{#2}}}
+\newcommand{\files}[2]{\href{\repo/verification/external/interpolation/#1}{\texttt{#2}}}
+\newcommand{\hosono}{\href{https://squaremath.org/result/t-180.html}{T-180}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a lower bound for the side needed to pack $n$ unit squares,
+valid for every $n\ge36$. Evaluating it takes an integer square root
+and two ordinary square roots. On the nonsquare counts covered by
+Hosono's formula it gives a strict improvement except at the last
+three counts before each square, where both bounds are exact.
+\end{abstract}
+
+\section{The bound}
+Let $s(n)$ be the least side of a square containing $n$ freely rotated
+unit squares with disjoint interiors. Write
+\[
+ k=\lfloor\sqrt n\rfloor,\qquad m=n-k^2,\qquad K=k+1.
+\]
+\begin{theorem}\label{main}
+For every integer $n\ge36$,
+\[
+ \boxed{\displaystyle s(n)\ge B(n):=
+   \min\left\{K,\ \sqrt{n+5},\ 4+\sqrt{(k-4)^2+m}\right\}.}
+\]
+\end{theorem}
+The shifted square root is most useful just above $k^2$. It starts
+at $k$ and reaches $k+5/8$ at the same count as the other square root
+if we allow real $m$. Near $K^2$, a grid of side $K$ gives the matching
+upper bound whenever $B(n)=K$. In particular the formula gives $s(59)=8$.
+
+To see where the shift comes from, take $m>0$ and suppose a packing
+fits at side $L=k+r<K$. Area gives $r>0$. With $E=L^2-n$ we have
+\[
+ E-8r=(L-4)^2-(k-4)^2-m.
+\]
+Thus Theorem~\ref{main} says exactly that every such packing satisfies
+\[
+ E\ge\min\{5,8r\}.                                                   \tag{1}
+\]
+Indeed $L>4$, so taking square roots preserves the order. For $m=0$
+area and the grid give $s(n)=B(n)=k$.
+
+Equivalently, the minimum wasted area satisfies
+\[
+ W(k+r)\ge\min\{5,8r\}\qquad(k\ge6,\ 0\le r<1).
+\]
+With at most $k^2$ tiles the waste is at least $2kr+r^2\ge8r$.
+With more tiles, area forces the count below $K^2$ and (1) applies.
+
+The correction decreases linearly as the side approaches the smaller
+integer. A single unweighted perimeter
+estimate then deals with all sufficiently large grids. The remaining
+small offsets use just one periodic cover. Section~\ref{comparison}
+compares the resulting formula with Hosono's.
+
+\newpage
+\section{A bound on the grid size}
+Assume that a packing violates (1). Then $E<5$ and $E<8r$, so
+\[
+ (2k-8)r+r^2<m.                                                       \tag{2}
+\]
+For $6\le k\le9$ the grid theorem in
+\paper{how-little-can-half-a-unit-cost}{How little can half a unit cost?}
+rules out $E\le5$ above grid capacity.
+For $10\le k\le20$ and $n\le K^2-7$, de Winter's
+\href{https://squaremath.org/result/t-454.html}{T-454 and the earlier
+bounds it collects} give $s(n)^2>n+49/8$. For the last six counts use
+$s(K^2-6)=K$ from
+\paper{six-deletions-from-a-square-grid}{Six deletions from a square grid}
+and monotonicity.
+
+We may now assume $k\ge21$. By
+\paper{five-units-above-the-area-bound}{Five units above the area bound},
+we can discard the ranges with $s(n)^2\ge\min\{K^2,n+5\}$.
+In particular, using also the finite interval check in
+\files{layers.py}{layers.py}, we have
+\[
+ 266m\le123k,\qquad 3m<k\quad\text{if }k\le146.
+\]
+Consequently $r<.24$. In (2) use $m<k/3$ for $21\le k<120$ and
+$m\le123k/266$ for $k\ge120$.
+
+\paragraph{The perimeter estimate.}
+Use row 0 of Section~2 of
+\paper{a-growing-area-correction-for-square-packing}{A growing area
+correction for square packing}. At level $0<t<u=.047$, take disks of
+radius $.8853$ centered at the tiles with $|\cos\theta\sin\theta|>t$,
+where $\theta$ is the tile angle. Let $p(t)$ be one quarter of the
+integral of $|\nu_x|+|\nu_y|$ around the union, with outer normal $\nu$.
+Equations (2) and (3) there give
+\[
+ \int_0^u p(t)\,\mathrm dt\le2.2E,\qquad
+ L-\frac Er\le (1+2.006t)p(t)+\frac{.502(2.2E)^2}{1-r}.
+\]
+We dropped a nonnegative term on the left and used the product of
+the two clipped projection integrals to bound the energy by
+$(\int_0^t p)^2$. These local estimates apply also for $E<5$.
+
+Since $E<8r$ and $1-r>.76$, the last term is at most $205r^2$.
+Averaging over $t$ and using $1+2.006u<1.095$ gives
+\[
+ L\le 8+\frac{1.095\cdot2.2\cdot8}{.047}r+205r^2
+     \le8+411r+205r^2.
+\]
+Hence $k<8+464r<120$. If $m=1$, (2) gives $r<1/34<.03$, and the
+quadratic estimate would give $L<21$. Multiplying $k-8<464r$ by
+$2k-8$ and using (2) leaves only
+\[
+ 21\le k<120,\quad 2\le m<k/3,\quad (k-8)(2k-8)<464m.                \tag{3}
+\]
+
+\newpage
+\section{One cover for the remaining counts}
+Use de Winter's \files{winter/witnesses/21.1936.txt}{21.1936} cover
+of depth nine, extended by $k-21$ periods to side $A=k+.1936$.
+In the notation of
+\paper{tapered-interpolation}{Tapered interpolation for square packing},
+take $w=A-18$, ramp width $\rho=(w-1.416)/2$ and contraction $t=.04$.
+Write $U$ for the original mass, $V$ for the trial cost and $Y$ for
+the trial side. The ramp condition is $\rho\le(1-.0325/\rho)A$.
+
+For each pair in (3), \files{simple.py}{simple.py} checks the ramp
+condition and $V<n$. It also verifies both inequalities for $y$ below
+using rational arithmetic.
+\[
+ y=\begin{cases}
+ A & (U<n),\\[2pt]
+ A-\dfrac{U-n}{U-V}(A-Y)& (n<U),
+ \end{cases}
+ \qquad y>4,\qquad (y-4)^2>(k-4)^2+m.
+\]
+Of the 423 pairs, 193 use the original cover and 230 use the chord.
+There are no equalities $n=U$. For example, at $k=22$, $m=7$ the
+original mass is below $487$ and the squared margin is $.00708096$.
+In each case the cover or the interpolation theorem gives $s(n)\ge y$.
+This contradicts (2) and proves Theorem~\ref{main}.
+
+\section{Comparison with Hosono}\label{comparison}
+For nonsquare $n\ge49$, Hosono's \hosono{} gives $s(n)\ge a_H$ with
+\[
+ a_H=k+\sup\{r\in(0,1]:(k+r)^2-H(r)<n\},\qquad H=4S^*.
+\]
+Here $S^*$ is the maximum of the applicable affine savings in
+\href{https://wand125.github.io/square-packing/paper-closed-form.html}{Hosono's article}.
+Checking both endpoints of the 34 pieces in
+\files{hosono.tsv}{hosono.tsv}, taken from the
+\href{https://raw.githubusercontent.com/wand125/square-packing/main/problems/closed-form/intervals.json}{exact interval data}, gives
+\[
+ 0\le H(r)\le\min\{3.412,6.918r\},\qquad H(1)>3.
+\]
+Each comparison is affine on each piece, so these tests include both
+choices at shared endpoints. Small positive $r$ are admissible.
+Taking limits of the two polynomial inequalities along admissible
+offsets tending to $a_H-k$ gives
+\[
+ a_H^2-n\le3.412<5,\qquad a_H^2-n\le6.918(a_H-k)<8(a_H-k).
+\]
+Thus $a_H$ is strictly below both radicals in Theorem~\ref{main}.
+If $n\le K^2-4$, the first inequality also gives $a_H<K$, whence
+$a_H<B(n)$. If $K^2-3\le n<K^2$, the offset $1$ is admissible, so
+$a_H=B(n)=s(n)=K$. This comparison requires no continuity of $S^*$.
+\end{document}

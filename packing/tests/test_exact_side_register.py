@@ -318,3 +318,18 @@ def test_the_n83_receipt_names_the_pinned_picture_and_the_records_degree(
     assert receipt["bytes"] == picture["bytes"]
     assert receipt["polynomial"]["degree"] == record.cases[83].reported["algebraic_degree"]
     assert receipt["root"]["index"] == 27
+
+
+def test_non_t193_algebraic_house_keeps_t193_as_historical_configuration(
+    committed: dict[str, Any],
+) -> None:
+    """When a non-T-193 algebraic house occupies a T-193 count (n = 295, T-574), both
+    (295, house) for T-574 and (295, configuration) for T-193 coexist cleanly."""
+    by_key = {(entry["n"], entry["subject"]): entry for entry in committed["entries"]}
+    house = by_key[295, register.HOUSE]
+    historical = by_key[295, register.CONFIGURATION]
+    assert house["form"] == "(17+13*sqrt(2))/2"
+    assert house["degree"] == 2
+    assert house["house"]["results"] == ["T-574"]
+    assert historical["house"]["relation"] == register.ABOVE
+    assert [item["id"] for item in historical["stated_by"]["results"]] == [register.T193]

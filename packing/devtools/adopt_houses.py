@@ -159,9 +159,12 @@ VERIFIER_TABLE = re.compile(
 #: intake's staging paragraph, grid sentence and packing section at 183 (T-220), and lane
 #: L104's pass of 11 November 2026 the grid sentence and packing section at 157 (T-293) and
 #: the packing section's opening at 132 (T-292), review F14 of #958, and lane L170's pass of
-#: 15 November 2026 the grid sentence and packing section at 90 (T-303), as at 157. Only
-#: their owned parts are the writer's.
-HAND_MARKED = frozenset({90, 132, 155, 157, 183, 258, 263, 302, 308})
+#: 15 November 2026 the grid sentence and packing section at 90 (T-303), as at 157, and the
+#: pass of 27 December 2026 (think-307l) the intake's staging paragraph, the interval
+#: sentence and the packing section at 72 (T-532), as at 90, and the pass of 28 December
+#: 2026 (think-vaoh) the staging paragraph, the interval sentence and the packing section
+#: there again, for T-533. Only their owned parts are the writer's.
+HAND_MARKED = frozenset({72, 90, 132, 155, 157, 183, 258, 263, 302, 308})
 #: The first pass whose writer also marks the closing sentence of a T-155 view's section as
 #: history (`_regularized_certificate`); earlier passes' records read as they wrote them.
 VIEW_SECTION_FROM = "2026-10-19"
@@ -4599,6 +4602,148 @@ RESULTS: dict[str, Prose] = {
         ),
         retained="the exact fact derived from it",
     ),
+    "T-532": Prose(
+        author="Ender Bailey",
+        reported=(
+            "on [jlevy/squares#1467](https://github.com/jlevy/squares/issues/1467), "
+            "pinned at [ender-bailey/square-packing-results]"
+            "(https://github.com/ender-bailey/square-packing-results/tree/"
+            "50b18cdae2e1aac9221c0ec362d213eafeb172c5/n072)"
+        ),
+        producer_route=True,
+        ai=(
+            "Issue 1467’s AI assistance paragraph reads: “Claude Opus 5.6 (Anthropic) did "
+            "the search, the checks and this text, in a project of Ender Bailey. De "
+            "Winter’s search for the 90 used GPT-6.1 Sol Max and Claude Fable 5.2.”"
+        ),
+        routes=(
+            "The issue reports that the independent rational corner checker accepts the "
+            "source’s witness, which it does here too. Both maintained routes read the same "
+            "exact rational certificate and share rational arithmetic and the "
+            "separating-axis method; the 27 December Stage 4 review’s clean-room verifier "
+            "(`r1318_exact.py`) shares no code with either route or the source."
+        ),
+        lineage=(
+            "The source says it made the packing by shrinking Joost de Winter’s packing of "
+            "90 squares (T-338), which improves jazivxt’s (T-303), built from a crop of de "
+            "Winter’s packing of 157 squares. Against the grid, measured by "
+            "`devtools.measure_identity`, no symmetry pairs the two one to one (45 squares "
+            "moved beyond 0.1), 32 squares are tilted by 23.50 to 29.59 degrees, all one "
+            "way, and one is turned by under $10^{-3}$ degrees; `devtools.contraction_margin` "
+            "reports `within_margin: false`. Against T-338’s 90, the review’s retained "
+            "cross-count programs find 64 of the 72 squares, and 27 of the 32 tilted ones, "
+            "within 0.1 of a square of the 90 under one reflection of the box, against 44 "
+            "and none for the grid. Whether that makes it a new arrangement or one derived "
+            "from the 90 is not decided here. The credit stays as registered: Ender Bailey, "
+            "after Joost de Winter and jazivxt. MIT licensed."
+        ),
+        third_route=(
+            ", and the 27 December Stage 4 review’s clean-room verifier (`r1318_exact.py`) "
+            "decided all 2,556 pairs on the certificate’s integer pin form and on the "
+            "source’s witness by separating axes and exact polygon clipping (0 "
+            "disagreements), with 9/9 controls as expected"
+        ),
+        diversity=(
+            "by a Claude agent (lane-v-1227), sharing a system family with the AI "
+            "assistance the producer discloses (finding F12)"
+        ),
+    ),
+    "T-533": Prose(
+        author="Joshua Levy",
+        reported="in this project’s intake pass of 27 December 2026 (think-vaoh)",
+        producer_route=True,
+        ai=(
+            "A Claude agent of the pass (lane-y-1227) ran Evan Daniel’s vendored solver and "
+            "regularizer on T-532’s witness, and another (lane-ac-1227) replayed the "
+            "retained certificate."
+        ),
+        routes=(
+            "The producing run used these project checkers, and a separate replay checked "
+            "the retained certificate again on both of them."
+        ),
+        confirmation="independently re-implemented",
+        lineage=(
+            "The input was Ender Bailey’s T-532 packing, which the source says he made by "
+            "shrinking Joost de Winter’s packing of 90 squares (T-338), which improves "
+            "jazivxt’s (T-303). Evan Daniel’s solver took T-532’s witness to a KKT local "
+            "minimum, as the run’s report records it, and his regularizer’s view at that "
+            "side is this certificate, one to one with T-532 under the identity with two "
+            "squares moved beyond 0.001. The new side is about 3.684e-14 below T-532, far "
+            "beyond its 6.281e-40 contraction margin, so it is new under option D "
+            "(think-b0w5)."
+        ),
+        third_route=(
+            ", and the 27 December stage 4 review’s clean-room programs decided it again by "
+            "two exact methods of their own over every wall and all 2,556 pairs, with its "
+            "eight controls as planned"
+        ),
+        retained="the rational half-angle certificate",
+    ),
+    "T-574": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1449](https://github.com/jlevy/squares/issues/1449), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "4d6eee8452be668e85e58aa1da9be3ebe4be094e/n295_dec25)"
+        ),
+        producer_route=True,
+        ai=(
+            "Issue 1449 discloses Claude Opus 5.6 assistance under Joost de Winter’s "
+            "direction in finding and checking the exact Q(sqrt(2)) packing."
+        ),
+        routes=(
+            "Decided here on `sqpack.witness.exact_verify` over Q(sqrt(2)) across all "
+            "43,365 pairs with two gross controls refused, and independently confirmed on "
+            "`devtools.check_algebraic_witness_independent` (1,206 pairs decided exactly, "
+            "42,159 separated by sweep) plus the audited 37-line source checker "
+            "`n295_dec25/verify.py`, with 3/3 planted negative controls refused on both "
+            "maintained routes."
+        ),
+        lineage=(
+            "Exact Q(sqrt(2)) packing of 139 axis-parallel and 156 45-degree-tilted unit "
+            "squares with side (17 + 13*sqrt(2))/2 = 17.6923881554251178… (minimal "
+            "polynomial 4s^2 - 68s - 49 = 0), beating standing T-370 (17.6980429293570371) "
+            "by 5.654774e-3. The source notes an earlier unverified Kaggle per-puzzle "
+            "leaderboard score at 17.692388155425 with no public coordinates and claims "
+            "feasibility only (no priority or optimality claim). MIT licensed."
+        ),
+        retained="the exact algebraic fact derived from it",
+    ),
+    "T-575": Prose(
+        author="Jeoffrey Dewever (Nevska)",
+        reported=(
+            "on [jlevy/squares#1443](https://github.com/jlevy/squares/issues/1443), "
+            "submitted by Joost de Winter from Nevska-Seven-Refined.zip (upstream "
+            "Kaggle dataset nevska/squares-in-squares-explorer-files v22, CC BY 4.0)"
+        ),
+        producer_route=False,
+        ai=(
+            "The n = 304 packing comes directly from Nevska’s (Jeoffrey Dewever’s) public "
+            "Kaggle dataset; Joost de Winter packaged and submitted the archive."
+        ),
+        routes=(
+            "Decided here on `sqpack.witness.exact_verify` with `rational_backend='gmp'` "
+            "(gmpy2 2.3.1, all three standard controls passing) and independently verified "
+            "on clean-room `r1318_exact.py --pin` (all 46,056 unordered pairs, 0 Method "
+            "A/B disagreements, 13/13 self-tests passing)."
+        ),
+        lineage=(
+            "Exact 60-digit rational packing of 304 unit squares at side "
+            "17.9180054728258519… (12-place ceiling 17.918005472826), beating standing "
+            "T-369 (17.92094409334024207) by 2.938621e-3. Option-D `contraction_margin` "
+            "and `measure_identity` (`option-d-n304.json`) confirm T-369 is at exact "
+            "contact (`lambda_star = 1`, `margin = 0`) and T-575 is a distinct arrangement "
+            "(`nearest_centre.one_to_one = false`, largest move 0.920949, 48 tilts reversed "
+            "beyond 1 degree). CC BY 4.0 licensed."
+        ),
+        third_route=(
+            ", and the 27 December Stage 4 review’s clean-room verifier (`r1318_exact.py`) "
+            "decided all 46,056 pairs on `n304.pin` by separating axes and exact polygon "
+            "clipping (0 disagreements)"
+        ),
+        retained="the exact fact derived from it",
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -5337,6 +5482,7 @@ SQUISH = "Nate Chaoweeraprasit (itsnaka)"
 COUZO = "Francisco Couzo"
 DANIEL = "Evan Daniel"
 DE_WINTER = "Joost de Winter"
+DEWEVER = "Jeoffrey Dewever"
 PINGYOU = "PingYou Ltd"
 OSTASHEV = "Daniil Ostashev"
 BARNETT = "Robert Barnett"
@@ -5461,6 +5607,23 @@ CREDITS: dict[int, Credit] = {
         (XU,),
         (COUZO, PINGYOU),
         "PingYou Ltd’s refinement of Francisco Couzo’s refinement of Ryan Xu’s packing",
+    ),
+    # T-532 (adopted in the pass of 27 December 2026, think-307l, the first adoption at 72),
+    # Ender Bailey's issue 1467: the first packing of 72 squares below the 9 x 9 grid, which
+    # the source says it made by shrinking Joost de Winter's packing of 90 (T-338, which
+    # improves jazivxt's T-303). The credit is T-532's as registered, Bailey after de Winter
+    # and jazivxt, in the form of 90's T-303 (its finder after de Winter's 157): whether the
+    # 72 is a new arrangement or T-338's 90 with 18 squares removed is the owner's question
+    # (Q2 of the 27 December review), which this credit does not decide.
+    # The pass of 28 December 2026 (think-vaoh) moved the house to T-533, the project's
+    # regularization of that packing with Evan Daniel's solver and regularizer, one to one
+    # with T-532 under the identity: Bailey keeps the packing, and the regularization is
+    # the project's, in the form of T-342's at 305.
+    72: Credit(
+        ("Ender Bailey",),
+        (),
+        "Joshua Levy’s regularization of Ender Bailey’s packing, made by shrinking Joost "
+        "de Winter’s packing of 90, using Evan Daniel’s method",
     ),
     # T-303 (adopted in the pass of 15 November 2026, the first adoption at 90), jazivxt's
     # issue 989, posted by the account dpre4ai: a window of shifted copies of a crop of Joost
@@ -6009,10 +6172,12 @@ CREDITS: dict[int, Credit] = {
     # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-324).
     # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's packing refined and
     # certified by Joost de Winter in issue #1037.
+    # T-574 (adopted on 28 December 2026, Wave 6 PR 4, think-9g32): Joost de Winter's
+    # exact Q(sqrt(2)) packing at 295 (issue #1449), side (17 + 13*sqrt(2))/2.
     295: Credit(
-        ("Sergio Fernández Rubio",),
         (DE_WINTER,),
-        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing",
+        (),
+        "Joost de Winter’s exact Q(sqrt(2)) packing at 295 (issue 1449)",
     ),
     263: Credit(
         ("Sergio Fernández Rubio",),
@@ -6194,11 +6359,14 @@ CREDITS: dict[int, Credit] = {
     # T-273 (adopted on 5 November 2026), Evan Daniel's new packing of issue 914, a composer
     # build whose gadget donors were not recorded: one to one with T-242's under no symmetry,
     # 66 squares beyond a tenth (the 5 November review).
+    # T-369 (adopted on 7 December 2026, think-3iqa): Joost de Winter's issue 1063 rational
+    # enclosure of Evan Daniel's packing.
+    # T-575 (adopted on 28 December 2026, Wave 6 PR 4, think-764l): Nevska (Jeoffrey Dewever)'s
+    # exact rational packing at 304 (issue #1443, submitted by Joost de Winter, CC BY 4.0).
     304: Credit(
-        (DANIEL,),
+        (DEWEVER,),
         (),
-        "Evan Daniel’s packing built by his fault-line composer after Chris Deotte’s "
-        "multi-gadget fault DP",
+        "Nevska (Jeoffrey Dewever)’s exact rational packing at 304 (issue 1443)",
     ),
     # T-336 (21 November 2026, think-kzwl), de Winter's issue-1052 refinement of the
     # Kodaj-JoeGun arrangement from Chilton's public compilation. The measured comparison
@@ -7329,6 +7497,22 @@ def _staged_house(n: int) -> tuple[select_houses.Pending, select_houses.Candidat
     return (staged, found[0]) if found else None
 
 
+def _confirmed_how(result: str) -> str:
+    """Which confirmation a record's "confirmed here" names for `result`: the label of the
+    relation the register derives from its confirming runs (`check_results.
+    confirmation_code`), as epistemics.md's "The word confirmed says which kind" asks of
+    case records (reviews A8 and B3 of #1475)."""
+    from devtools.check_results import confirmation_code  # noqa: PLC0415
+    from devtools.verifier_registry import LABELS  # noqa: PLC0415
+
+    entry = next(e for e in _register() if e["id"] == result)
+    evidence = select_houses.load_evidence()
+    code = confirmation_code(entry, [evidence[ref] for ref in entry["evidence"]])
+    if code is None:
+        raise AdoptionError(f"{result}: no confirming run, so no record calls it confirmed")
+    return LABELS[code]
+
+
 def staged_sentences(
     n: int, side: exact_sides.Side, *, named: set[str], below: str, keeps: str
 ) -> list[str]:
@@ -7358,8 +7542,9 @@ def staged_sentences(
     )
     margin = _sci(exact_sides.lower_gap(side, candidate.side))
     described = (
-        f"{staged.house}’s {kind} `{margin}` below {below}, is confirmed here and "
-        f"accepted by the [review of {reviewed}](../../{review})."
+        f"{staged.house}’s {kind}, `{margin}` below {below}, is confirmed here, "
+        f"{_confirmed_how(staged.house)}, and accepted by the "
+        f"[review of {reviewed}](../../{review})."
     )
     if named:
         return [described]

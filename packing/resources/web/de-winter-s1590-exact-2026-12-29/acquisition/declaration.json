@@ -1,0 +1,51 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "joostdewinter-square-packing",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "07982abaf876930b0223a467ea08da125f794533",
+  "source_commit": "07982abaf876930b0223a467ea08da125f794533",
+  "retrieved_at_utc": "2026-12-29T14:27Z",
+  "git_scope": "A clone of JoostdeWinter/square-packing made at 2026-12-29T14:27Z, checked out at 07982abaf876930b0223a467ea08da125f794533 (committed 2026-12-29T13:26:50Z, 'Correct a link in the folder on s(1590) = 40', with a Co-Authored-By trailer naming Claude Opus 5.6), the head and main by git ls-remote at 14:27Z and the later of the two commits that touch s1590_proof/, found by git log with that path: c94cd7679ba1e71d93152e3f64fc8ed097516d4b (committed 13:25:37Z) adds the folder, with five_units_dec29/ and a paragraph of the root README, and 07982ab changes one link in s1590_proof/README.md. jlevy/squares#1500 links tree/main/s1590_proof and names no commit, so the pin is this packet's. The scope is the root LICENSE and the folder s1590_proof/, which has no SHA256SUMS. The root LICENSE, rigorous/CORE-PROOF.md and both copies of LICENSE-asa.txt are pinned identical to the copies the packet de-winter-s952-exact-2026-12-28 retains, and extend/AllTilts.md, extend/Arithmetic.md and extend/SmallTilt.md to the copies the packet de-winter-s891-s1671-exact-2026-12-29 retains; everything else is retained byte-identical. No source program was built or run in writing this packet.",
+  "archived_dir": "square-packing",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by the root LICENSE (the folder has none of its own). verify.c is an adaptation of asa.jp's checker and retains asa.jp's MIT notice, which LICENSE-asa.txt and rigorous/LICENSE-asa.txt repeat; rigorous/CORE-PROOF.md is asa.jp's PROOF.md of asa20261224/squares-k2-minus-9 at fe374ed, as the packet de-winter-s952-exact-2026-12-28 retains it, under asa.jp's MIT licence. The author submitted the folder to jlevy/squares in #1500.",
+  "claims": [
+    "s1590_proof/README.md: s(1590) = 40, the case k = 40 of s(k^2 - 10) = k. Removing ten tiles from the 40 x 40 grid gives the upper bound. For the lower bound, side40.txt (FINITE 40 24 4294967296) gives nonnegative integer densities over 2^32 on cells of side 1/24 and on segments of length 1/24 of the lines x = j and y = j inside the open 40 x 40 square, of total mass 54631577338267/34359738368 = 1590 - 406666853/34359738368, and every closed unit square strictly inside it, at every position and angle, has mass at least 1. verify.c decides that in integers over 6,220,800 starting boxes (480^2 pairs of unit coordinate intervals and 27 intervals of the half-angle tangent of width 1/64), with no open box; the first run made 476,948,018 bound evaluations and accepted 241,358,891 leaves, smallest accepted bound 24,376 ticks of 1/(576 x 2^44), in about 47 CPU minutes (search-replay.log, whose rows end in whole wall-clock seconds and whose shell timing reads real 39m1.588s, user 47m1.626s, sys 0m11.703s). By Changes.md that run used a more permissive input guard for a range of sides.",
+    "s1590_proof/README.md and Changes.md: by monotonicity s(n) = 40 for 1590 <= n <= 1600; with side 41 (jlevy/squares#1496) and asa.jp's theorem from side 42 onward (T-555), s(k^2 - 10) = k for every integer k >= 40, with no claim that 40 is the least cutoff. The geometry, integer operations and subdivision of verify.c between the #include <stdint.h> and #ifndef NO_MAIN markers are byte-for-byte those of s891_s1671_proof/verify.c at 1dd4188 (SHA-256 d14e0de2...), and only two conditions in main differ: the side must be 40 and the greatest integer strictly below the deficit must equal ten. The search started from side41.txt of SquareMath-LP-30-41.zip (SHA-256 01df9fb1...), not in the folder. No Lean formalization. The original covering method and checker are asa.jp's; GPT-6.3 Astra (OpenAI) did the new search and the first verification under Joost de Winter's direction; Claude Opus 5.6 (Anthropic) repeated the full calculation on one core in 21 minutes with the same counts and searched with a separately written floating-point program for unit squares of mass below 1 (lowest 1 + 2.00e-5 in 18,092 searches), not part of the proof."
+  ],
+  "scope": [
+    "LICENSE",
+    "s1590_proof"
+  ],
+  "pinned_only": [
+    {
+      "match": "LICENSE",
+      "reason": "Retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/LICENSE"
+    },
+    {
+      "match": "s1590_proof/rigorous/CORE-PROOF.md",
+      "reason": "asa.jp's PROOF.md, retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/s952_proof/rigorous/CORE-PROOF.md"
+    },
+    {
+      "match": "s1590_proof/**/LICENSE-asa.txt",
+      "reason": "asa.jp's MIT notice, retained by the packet de-winter-s952-exact-2026-12-28 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s952-exact-2026-12-28/square-packing/s952_proof/rigorous/LICENSE-asa.txt"
+    },
+    {
+      "match": "s1590_proof/extend/AllTilts.md",
+      "reason": "The note on tilted squares, retained by the packet de-winter-s891-s1671-exact-2026-12-29 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/square-packing/s891_s1671_proof/extend/AllTilts.md"
+    },
+    {
+      "match": "s1590_proof/extend/Arithmetic.md",
+      "reason": "The note on the rounding analysis, retained by the packet de-winter-s891-s1671-exact-2026-12-29 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/square-packing/s891_s1671_proof/extend/Arithmetic.md"
+    },
+    {
+      "match": "s1590_proof/extend/SmallTilt.md",
+      "reason": "The note on small tilts, retained by the packet de-winter-s891-s1671-exact-2026-12-29 with the same bytes.",
+      "identical_to": "packing/resources/web/de-winter-s891-s1671-exact-2026-12-29/square-packing/s891_s1671_proof/extend/SmallTilt.md"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+SHA256 17558384f02c8b51d2e19a37ca47cb0bd652225ada639789ebbc7a403ba6fcdb
+Side 147411/8192 17.9945068359375
+Mass 3357602261179859233327072 / 10625324586456701730816 = 315.999970999431
+Gap to 316 9629389328550337/332041393326771929088
+Upright knots per axis 817 unordered pairs 334153
+Upright minimum excess 2146620241723567/221360928884514619392 9.697376373241876e-06 at starts 16379/16384 0
+Mode guided threads 5
+Board 589644/32768, mass 315.999970999431028...
+column  1/9  certified 20426028  outside 4820
+column  2/9  certified 35431494  outside 9874
+column  3/9  certified 49794393  outside 15408
+column  4/9  certified 65373658  outside 20992
+column  5/9  certified 81617275  outside 27314
+column  6/9  certified 98712097  outside 34268
+column  7/9  certified 116922307  outside 41590
+column  8/9  certified 134615167  outside 49688
+column  9/9  certified 139176550  outside 101286
+roots 314928 splits 138962908 first 121585758 direct 17590792 outside 101286 open 0 minimum 5433
+PASS tilted cover for 316 at 589644/32768
+PASS  s(316) > 17.9945068359375   elapsed 256.0 s
+
+real	4m16.331s
+user	19m29.725s
+sys	0m4.268s

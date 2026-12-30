@@ -1,0 +1,533 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{squarepacking}
+\paperdetails[Five units above the area bound]{Five units above the area bound}
+  {A finite and uniform lower bound for packing unit squares}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eng}{\mathcal E}
+\newcommand{\repo}{https://github.com/Hakkush-07/square-packing/blob/main}
+\newcommand{\paper}[2]{\href{\repo/papers/#1.pdf}{#2}}
+\newcommand{\checkfile}[1]{\href{\repo/verification/external/interpolation/#1.py}{\texttt{#1.py}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+If more than $k^2$ unit squares fit in a square of side strictly below
+$k+1$, how much area must remain empty? We prove that the waste exceeds
+five for $k\ge610$. The argument counts tiles above a varying tilt
+threshold. A single perimeter estimate controls their number, and a
+weighted integral accounts for the gaps near them. For smaller grids
+we combine the same tests with interpolation and deletion bounds.
+\end{abstract}
+
+\section{The correction and its cap}
+Write $s(n)$ for the least side of a square containing $n$ freely rotated
+unit squares with disjoint interiors. Put $n=k^2+m$, $1\le m\le2k$, and
+$K=k+1$. The $K$ by $K$ grid shows why a correction to the area bound
+needs a cap. For example, $K^2-1$ tiles fit with just one unit of waste.
+
+\begin{theorem}\label{main}
+For $k\ge21$, if $m\ge124$ or $266m>123k$, then
+\[
+ \boxed{\qquad s(n)^2\ge\min\{K^2,n+5\}.\qquad}
+\]
+The same bound holds in each column of the following table.
+\[
+\begin{array}{c|rrrrrrr}
+ k\text{ at least}&300&350&400&420&450&500&610\\
+ m\text{ at least}&52&10&5&4&3&2&1
+\end{array}
+\]
+For $k\ge610$, every packing with side $L<K$ satisfies $L^2>n+5$.
+\end{theorem}
+
+\begin{corollary}
+Let $6\le k\le20$ or $k\ge610$, and $k\le x<k+1$. Write $P(x)$ for
+the largest number of tiles that fit at side $x$. Then $W(x)=x^2-P(x)\le5$
+if and only if $x\le\sqrt{k^2+5}$. The grid stays optimal through
+$x=\sqrt{k^2+6}$, where $W(x)=6$.
+\end{corollary}
+\begin{proof}
+Every packing with $n>k^2$ wastes more than five by Theorem~\ref{main}
+for $k\ge610$ and the
+\paper{how-little-can-half-a-unit-cost}{finite grid comparison} for $6\le k\le9$.
+For $10\le k\le20$, \href{https://squaremath.org/result/t-454.html}{de Winter's
+T-454 and its predecessors} give $s(n)^2>n+49/8$ through $K^2-7$,
+and \paper{six-deletions-from-a-square-grid}{six deletions} give $s(K^2-6)=K$.
+
+The grid gives $W(x)\le x^2-k^2$, with equality whenever $W(x)\le5$
+since then no extra tile fits. This proves the equivalence. If $x^2\le k^2+6$,
+even one extra tile would leave at most five units empty, a contradiction.
+\end{proof}
+
+\paragraph{Proof strategy.}
+Suppose $L=k+r<K$ and $E=L^2-n\le5$. Area forces $r>0$.
+Removing disks around the more tilted tiles leaves a region where
+a periodic flux field has small divergence. The removed boundary costs
+perimeter, but its integral over tilt levels is paid for by gaps. The key
+is to keep track of which gaps have already paid. The resulting tail
+integral enters the flux inequality with a favorable sign.
+
+Sections~2--4 give the geometric estimates. Sections~5--7 rule out
+ranges of $r$ and $m$ using two weights. Section~8 assembles the
+uniform result and the finite calculation. All decimals are rational.
+
+\newpage
+\section{Where the perimeter is charged}
+Let $D=[0,L]^2$ and let $G$ be its uncovered part. Choose each tile's
+signed tilt in $[-\pi/4,\pi/4]$ and put
+\[
+ c=\cos\theta,\qquad a=|\sin\theta|,\qquad q_Q=ca.
+\]
+Write $q=q_Q$ in the tile and $q=0$ in gaps, ignoring boundaries.
+We use two rows of the local estimate in Sections~1--4 of
+\paper{two-angle-thresholds-for-square-deficiency}{\emph{Two angle thresholds
+for square deficiency}}. The last column bounds $(1/c-1)/q^2$
+on tiles with $0<q\le u$.
+\[
+\begin{array}{c|rrrrrr}
+ &u&\rho&K_0& b_0\ge K_0\rho/2&B=5b_0&\lambda\\\hline
+ 0&.047&.8853&4.97&2.2&11&.502\\
+ 1&.030&.874&4.67&2.0408&10.204&.501
+\end{array}
+\]
+For $0<t<u$ let $H(t)$ count the tiles with $q_Q>t$.
+Take the union $U_t$ of closed disks of radius $\rho$ about their centers.
+For the outer unit normal $\nu$ set
+\[
+ P_i(t)=\tfrac12\int_{\partial U_t}|\nu_i|\dd s,\qquad
+ p(t)=\tfrac12(P_x(t)+P_y(t)),\qquad B_t=\int_t^u p(v)\dd v.
+\]
+Use the entire disk union, including the part outside $D$.
+
+\begin{lemma}\label{local}
+We have $B_0\le b_0 E\le B$ and $B_t\le b_0|G\cap U_t|$.
+\end{lemma}
+\begin{proof}
+To apply the local estimate on a real board, tile the exterior by upright
+grids. Start with the quadrant $x\ge0$, $y\le0$ and its three quarter
+turns about the board center. Start each grid at its quadrant vertex.
+The seams have area zero and the face estimates require no alignment
+there. Exterior tiles have label zero and the total gap area is $E$.
+
+For the second bound restrict the level integration to $v>t$. At a
+hit from tile $Q$ to tile $A$ the charge uses only
+$(\min(q_Q,u)-\max(q_A,t))_+$. At a miss keep just the levels above
+$t$ as well. Each contributing face belongs to a tile with $q_Q>t$.
+The charged gap points lie within
+$\sqrt{(.5+.01875)^2+.48^2}<\rho$ of its center by the strip depth
+and half-width in the local estimate. Restricting levels preserves
+disjointness of the charges. The same exposed-arc integration now
+bounds $B_t$ by $K_0\rho|G\cap U_t|/2$.
+\end{proof}
+
+The energy of the retained tiles is
+\[
+ \eng(t)=\int_{D\setminus U_t}q^2
+ \le\sum_{q_Q\le t}q_Q^2
+ =\int_0^t2vH(v)\dd v-t^2H(t).                                      \tag{1}
+\]
+Indeed each disk contains its tile. The last identity counts the
+contribution of one tile at a time. Keeping the subtraction in (1)
+will be important near the next integer.
+
+\newpage
+\section{A perimeter estimate for both radii}
+\begin{lemma}\label{disks}
+Write $H=H(t)$ and $\gamma=1.15$. Then
+\[
+ p\ge\sqrt H,\qquad p\ge\min\{\gamma\sqrt H,\ .06H/(4\rho)\}.
+\]
+In particular $p\ge\gamma\sqrt{(H-1156)_+}$ always, and
+$p\ge\gamma\sqrt H$ if $H\ge4624$.
+\end{lemma}
+\begin{proof}
+The two projection lengths are bounded by the directional
+half-perimeters by slicing. Their product is at least the area of the
+union, hence at least $H$. This gives the first bound.
+
+Take the outer boundary of each component counterclockwise. We may
+decrease $\rho$ slightly to avoid tangencies and triple points, keeping
+$\rho>1/\sqrt2$. Exposure on each circle converges away from finitely
+many directions, so we can pass to the limit. At a switch the tangent
+turns clockwise by $2\arcsin(d_0/(2\rho))>1.2$, since the center distance
+$d_0$ is at least one. Total turning thus gives $\sum(d-1.2)\ge0$ for the
+arc spans $d$, counting an isolated circle as one arc.
+
+Write $d=j\pi/2+2v$ with $0\le v<\pi/4$. The angular integral of
+$|\cos|+|\sin|$ over the arc is at least $G(d)=2j+2(\sin v+1-\cos v)$.
+Each full period contributes two, and centering the remainder at an
+axis minimizes the integral by symmetry and monotonicity. We claim
+\[
+ G(d)\ge 2.596\sin(d/2)+.3(d-1.2)+.03(d-\sin d).                   \tag{2}
+\]
+On each half of $[0,\pi]$ the difference is convex, since its second
+derivative is
+$\frac12(\cos v-\sin v)+.649\sin(d/2)-.03\sin d\ge0$.
+At $1.2009$ and $1.8391$, respectively, its value exceeds $.002$
+and its slope has magnitude below $.0001$. The two tangents suffice.
+On $[\pi,2\pi]$ use $G(d)\ge4+d-\pi$ and bound the right side by
+$2.596+.3(d-1.2)+.03(d+1)$. The tangent checks in \checkfile{layers}
+use Machin's formula and alternating series with rational endpoints.
+
+Replace the arcs by chords of total length $\ell=\sum 2\rho\sin(d/2)$.
+Their signed area loss is $\Delta=\sum\rho^2(d-\sin d)/2$.
+The enclosed areas originally sum to at least $H$, so
+$H\le\ell^2/(4\pi)+\Delta$. This follows by splitting any crossing
+polygonal paths into simple loops and adding their isoperimetric
+bounds, with a perturbation for degeneracies. Summing (2) yields
+\[
+ 4p\ge1.298\ell+.06\Delta/\rho
+ \ge 2(1.298)\sqrt{\pi(H-\Delta)_+}+.06\Delta/\rho.
+\]
+The minimum occurs at $0$ or $H$ by concavity up to $H$ and increase
+thereafter. Now $1.298\sqrt\pi/2>\gamma$. Finally
+$H-(.06H/(4\rho\gamma))^2\le(\gamma\rho/.03)^2<1156$ by completing
+the square. The linear term dominates for $H\ge4\cdot1156$.
+\end{proof}
+
+\newpage
+\section{Flux outside the disks}
+Put $X=L-E/r=m/r-k$. We need the following two inequalities.
+\begin{align}
+ X+\frac{B_t}{b_0r}
+ &\le(1+2.006t)p(t)+\frac{\lambda}{1-r}\eng(t),                       \tag{3}\\
+ \frac{m+B_t/b_0}{r}
+ &\le\frac{4(.5+1.05r+1.58t)}{1-r}p(t)
+        +\frac{1.004}{(1-r)^2}\eng(t).                               \tag{4}
+\end{align}
+We use (4) only with row 0 and $r\le.05$. In both tests, cutting to
+$D\cap U_t$ does not increase either directional perimeter of $U_t$.
+Intersecting a slice with an interval cannot add components. Thus the
+same perimeter pays for jumps inside $D$ and for changes on its faces.
+
+\paragraph{Triangular test.}
+Let $F$ be one-periodic and affine between $F(0)=0,F(r)=1,F(1)=0$.
+In gaps use $F(y)e_y$. On a tile let $v$ be its centered intrinsic
+vertical coordinate, put $\phi=y-v-1/2$, and use
+\[
+ J=F(y)e_y+\frac{\nabla v}{c}\big(F(\phi)-F(y)\big).
+\]
+The correction has zero normal trace by periodicity on $v=\pm1/2$
+and tangency on the other faces. The vertical component is $F(\phi)$,
+the divergence is $-(1/c-1)F'(\phi)$, and the total outward flux is $L$.
+Replace $J$ inside the cut by $e_y/2$. On retained tiles $q\le t$, so
+the component changes along the cut are at most $1/2$ vertically and
+$|\tan\theta|\le1.003t$ horizontally. Indeed $c$ exceeds $.99889$ and
+$.999549$ in rows 0 and 1 respectively, using $q^2=c^2(1-c^2)$.
+This also gives $1/c-1=q^2/(c^3(1+c))\le\lambda q^2$.
+The retained gaps cost at most $(E-|G\cap U_t|)/r$. Average with the
+horizontal version and use Lemma~\ref{local} to obtain (3).
+
+\paragraph{Signed test.}
+Set $w_0=1/(1-r)$ and let $w$ be one-periodic, zero on $[0,r)$ and
+$w_0$ on $[r,1)$. Then $W(x,y)=w(x)w(y)$ integrates to $k^2$ on $D$.
+Evan Daniel's
+\href{https://github.com/evand/square-packing/blob/dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532/notes/above-integer-lower-bounds-2026-12-13.md}{signed tile inequality}
+(Theorem~1) gives
+\[
+ d_Q=1-\int_Q W\le 2rw_0^2(1/c-1).
+\]
+We need a field with this \emph{constant} divergence on each tile,
+since the cut can remove part of a tile. Take a periodic primitive $g$
+of $1-w$ centered so $|g|\le r/2$. In gaps use $V=(g(x),w(x)g(y))$.
+Its divergence is $1-W$, its jumps are tangential and its flux out
+of $D$ is $m+E$. We extend its normal traces into the tiles.
+
+\newpage
+\subsection*{Extending the traces through a tile}
+In orthonormal coordinates $(\xi,\zeta)\in[0,1]^2$ on a tile denote the
+first intrinsic component of $V$ on left and right by $l,j$ and the
+second on bottom and top by $v,z$. Set $D_1=j-l$, $D_2=z-v$, using
+bars for averages on $[0,1]$. In these coordinates replace $V$ by
+\begin{align*}
+ J_1&=(1-\xi)l(\zeta)+\xi j(\zeta)
+      +\int_0^\xi(\overline D_2-D_2(s))\dd s,\\
+ J_2&=(1-\zeta)v(\xi)+\zeta z(\xi)
+      +\int_0^\zeta(\overline D_1-D_1(s))\dd s.
+\end{align*}
+The normal traces agree, and the divergence is
+$\overline D_1+\overline D_2=d_Q$ by the original flux through the
+tile. The identities follow by integrating on the finitely many
+pieces between discontinuity lines.
+
+Over any interval of length at most one, each sign of $g(x+h)-g(x)$
+has integral at most $r|h|$, since each sign of $g'$ has mass $r$ per
+period. The integral of $|w(x+h)-w(x)|$ is at most $2rw_0$ by the slit
+lengths. For $a>0$ put $\delta=1-c$. These bounds give
+\[
+ \int_0^1(D_i)_\pm\le rw_0(c\delta/a+a^2/c+r),\qquad i=1,2.
+\]
+For $D_1$ the coordinate shifts modulo one have magnitudes $\delta,a$,
+the speeds along an edge are $a,c$, and the projection weights are $c,a$.
+Expand the change of $wg$ as $w_{\rm new}\Delta g+g_{\rm old}\Delta w$.
+The three contributions are bounded by $cr\delta/a$, $aw_0ra/c$ and
+$a(r/2)2rw_0/a$. For $D_2$ the shifts are $a,\delta$, speeds $c,a$
+and weights $a,c$. The contributions are $ara/c$, $cw_0r\delta/a$ and
+$c(r/2)2rw_0/c$. At $a=0$ the differences vanish almost everywhere.
+
+Each partial integral of $D_i-\overline D_i$ has absolute value at
+most the larger sign integral, by writing it as a weighted difference
+of integrals over complementary intervals. Each edge value is bounded
+by $(c+a)rw_0/2$. Rotation back to board coordinates costs at most
+$c+a$. For $q\le t\le.047$ each board component is therefore bounded by
+\[
+ rw_0\left[\frac{1+2t}2+(c+a)
+ \left(\frac q{1+c}+\frac{q^2}{c^3}+r\right)\right]
+ \le rw_0(.5+1.05r+1.58t).
+\]
+Here $(c+a)^2=1+2q$. Set the field to zero inside the cut. Its flux
+change and jump cost together are at most $4p(t)$ times this bound.
+The retained gaps contribute at most $E-|G\cap U_t|$ and the retained
+tiles contribute $\sum_Q |Q\setminus U_t|d_Q\le1.004rw_0^2\eng(t)$.
+Subtract $E$, apply Lemma~\ref{local} and divide by $r$ to get (4).
+
+\newpage
+\section{Normalized layers and a linear weight}
+For $0<s<1$ put
+\begin{align*}
+ P(s)&=\frac{u p(us)}B,& T(s)&=\int_s^1P(v)\dd v,\\
+ h(s)&=\frac{\gamma u}B\sqrt{(H(us)-N)_+},&
+ e(s)&=\int_0^s2v h(v)^2\dd v-s^2h(s)^2 .
+\end{align*}
+Thus $T(0)\le1$, $T(1)=0$ and $T(s)=B_{us}/B$.
+For $N=1156$ we have $h\le P$. For $N=0$ in row 0, $h\le\gamma P$,
+and $h\le P$ whenever $h>1$, since $\gamma u\sqrt{4624}/B<1$.
+These statements follow from Lemma~\ref{disks}. In either case
+\[
+ 0\le e(s),\qquad
+ \eng(us)\le (B/\gamma)^2e(s)+Nu^2.                                 \tag{5}
+\]
+Indeed the discarded function $\min(H,N)$ in (1) contributes at most
+$Nu^2$. For decreasing $f\ge0$ we have
+$\int_0^s 2v f(v)^2\dd v\le(\int_0^s f)^2$ by integration on the
+triangle $0<w<v<s$. In particular $e\le(\int_0^1 h)^2$.
+
+Let $\ell(y)=|\{s:h(s)>y\}|$. A layer of $h^2$ contributes
+$\ell(y)^2$ after $s=\ell(y)$ and zero before, with measure $2y\dd y$.
+Thus
+\[
+ g=\int_0^1e(s)\dd s=\int_0^\infty 2y\ell(y)^2(1-\ell(y))\dd y .
+\]
+
+\begin{lemma}\label{linear}
+Suppose $A,C\ge0$, $0\le b\le\eta\le1$, $Z=A+b$, and $h\le P$ when
+$h>Z$. If $(1+\eta s)P\ge A+bT-Ce$, then
+\[
+ A(1-(\eta-b)/2)\le1-D+Cg,\qquad
+ D=\int_0^1(h-Z)_+=\int_Z^\infty\ell(y)\dd y.                       \tag{6}
+\]
+\end{lemma}
+\begin{proof}
+Set $w=1-(\eta-b)s$ and $J=1+b\int_0^s w$. Then $J\ge1$ and
+$J-w(1+\eta s)=(\eta-b)(\eta-b/2)s^2\ge0$.
+We may subtract $(h-Z)_+$ from $P$ in the hypothesis and still
+have a nonnegative left side at least $A+bT-Ce$. Indeed, where the
+subtraction is positive the remaining perimeter is at least $Z$.
+Since $T'=-P$ almost everywhere and $J'=bw$, we obtain
+\[
+ -(JT)'\ge w(A-Ce)+(h-Z)_+.
+\]
+Integrate, using $0\le w\le1$ and absolute continuity of $JT$.
+\end{proof}
+
+The gain in (6) is the term $b/2$ inside the factor on the left.
+It comes from gaps that must still be present to pay for the higher
+tilt levels. We use this gain even on the finite rows.
+
+\newpage
+\section{Two applications of the triangular test}
+\paragraph{Moderate fractional parts.}
+Take row 0 and $N=0$. Each column below excludes the simultaneous
+conditions $r\le R$ and $X\ge X_0$ under our assumption $E\le5$.
+\[
+\begin{array}{c|rrrrr}
+ R&.244&.290&.322&.450&.700\\
+ X_0&247&250&251&257&277
+\end{array}
+\]
+Multiply (3) by $u/B$ and use (5). Lemma~\ref{linear} applies with
+\[
+ A=uX_0/B,\quad b=u/(b_0R),\quad
+ C=\frac{.502uB}{(1-R)\gamma^2},\qquad \eta=.095.
+\]
+Indeed $2.006u\le\eta$, $0<b\le\eta$ and $Z=A+b\ge1$.
+Set $g_0=4Z^2/27$. We have
+\[
+ g\le\gamma^2,\qquad g\le g_0+ZD/2+D^2 .
+\]
+The first follows from $h\le\gamma P$. For the second use
+$\ell^2(1-\ell)\le4/27$ below $Z$. Above $Z$ write $y=Z+(y-Z)$,
+use $\ell(1-\ell)\le1/4$ on the first term and the triangle estimate
+of Section~5 on the translated second term.
+All five columns satisfy
+\[
+ C(Z/2+.8)\le1,\quad C(\gamma^2-g_0)\le.8,\quad
+ 1+Cg_0<A(1-(\eta-b)/2).
+\]
+For $D\le.8$ use the quadratic bound and for $D\ge.8$ use
+$g\le\gamma^2$. Both contradict (6).
+
+\paragraph{Approaching the upper grid.}
+Suppose $k\ge610$ and $.7\le r\le.927$. Then
+$X\ge610+.7-5/.7>603$. Use row 1, $N=1156$ and
+\[
+ \eta=.061,\qquad b=0,\qquad A=Z=1.751,\qquad C=1.59 .
+\]
+These constants work in (3) and (5) since $2.006u\le\eta$ and
+\[
+ A\le(603-.501Nu^2/.073)u/B,\qquad C\ge .501uB/(.073\gamma^2).
+\]
+We need a finer estimate of $g$ here. Put $z=\ell(Z)$ and
+$a=\int_0^Z\ell$. Since $h\le P$, we have $Zz\le a\le1-D$.
+The contribution below $Z$ is bounded by
+\[
+ \min\{Za/4,(1-z)a^2\}.
+\]
+For the first use $\ell(1-\ell)\le1/4$ and $\int_0^Z2y\ell\le Za$
+by pairing $y$ with $Z-y$. The second follows from the triangle
+estimate and $\ell\ge z$.
+
+\newpage
+\subsection*{Controlling the layers above the cut}
+For $y>Z$ put $v=\int_Z^y\ell\ge(y-Z)\ell(y)$. The contribution to $g$
+above $Z$ is bounded by the integral of $2(v+Z\ell)(1-\ell)\dd v$
+from zero to $D$. If $D\le.32$, complete a square to bound this
+integrand by
+\[
+ \frac{(Z+v)^2}{2Z}\le Z/2+1.1v .
+\]
+Adding the lower layers gives $g\le Z(1+D)/4+.55D^2$.
+The resulting bound for $1-D+Cg$ is convex in $D$. Its two endpoint
+values are below $1.697$, whereas $A(1-\eta/2)=1.6975945$.
+
+If $D\ge.32$, then $2Zz\le2(1-D)\le Z-D$. Thus
+$(v+Z\ell)(1-\ell)$ increases up to $\ell=z$ for $0\le v\le D$.
+Together with the second bound below the cut this gives
+\[
+ g\le (1-z)((1-D)^2+D^2+2ZzD).
+\]
+For fixed $z$ the bound on $1-D+Cg$ is again convex, this time on
+$[.32,1-Zz]$. At $D=.32$, completing a square in $z$ gives at most
+\[
+ .68+C\frac{(.68^2+.32^2+.64Z)^2}{2.56Z}<1.688 .
+\]
+At $D=1-Zz$ the bound is $C+(Z-C)z\le C+(Z-C).68/Z<1.651$.
+This contradicts (6) throughout the interval.
+
+\section{Small offsets and the signed test}
+For very small $m$, $X$ may be negative. We use the positive term $m/r$
+in (4) instead. In row 0 with $N=1156$, each row below will exclude
+$k\ge k_0$, $m\ge m_0$, $r\le R$ under $E\le5$. The exponent $j$
+selects a polynomial weight.
+\[
+\begin{array}{rrrr@{\qquad\qquad}rrrr}
+ k_0&m_0&R&j& k_0&m_0&R&j\\\cmidrule{1-4}\cmidrule{5-8}
+ 610&1&.005&14&400&5&.020&5\\
+ 500&2&.010&10&350&10&.025&3\\
+ 450&3&.015&7&350&13&.033&2\\
+ 420&4&.020&6&350&18&.049&2
+\end{array}
+\]
+Since $2kr\le m+5$ and $0\le T\le1$,
+\[
+ \frac{m+5T}r\ge2k\frac{m+5T}{m+5}
+ \ge2k_0\frac{m_0+5T}{m_0+5}.
+\]
+This lets a single row handle a whole range of offsets.
+
+\newpage
+\subsection*{A polynomial multiplier}
+Define
+\begin{align*}
+ A&=\frac{2k_0u}{B}\frac{m_0}{m_0+5}-\frac{1.004u^3N}{B(1-R)^2},
+ & b&=\frac{2k_0u}{B}\frac5{m_0+5},\\
+ C&=\frac{1.004uB}{\gamma^2(1-R)^2},
+ & c&=\frac{4(.5+1.05R)}{1-R}.
+\end{align*}
+Each row has $A>C>0$ and $b/j\ge6.32u/(1-R)$. Thus (4) and (5)
+give $dP\ge A+bT-Ce$ for $d(s)=c+bs/j$. Write
+\[
+ J(s)=(1+bs/(jc))^j,\quad w=J/d,\quad
+ F=(J-1)/b,\quad W(s)=F(1)-F(s).
+\]
+Then $J'=bw$, $F'=w$ and $-(JT)'\ge w(A-C)$ since $e\le1$.
+Integrating to the right and to the left gives, with $z=(A-C)/b$,
+\[
+ sh(s)\le1-T(s)\le U(s)=1-(A-C)W(s)/J(s),\qquad
+ T(s)\le (1+z)/J(s)-z.
+\]
+The first inequality uses $h\le P$ and monotonicity of $h$. Put
+\[
+ M=\frac{C+(b+A-C)/J}{d},\qquad Y=(2W-sw)_+.
+\]
+We have $w(A+bT-Ce)\le J\min(P,M)$. Interchanging the order of
+integration in $e$ and taking the positive part gives
+$\int_0^1 we\le\int_0^1 sYh^2$. The two numerical tests are
+\[
+ CY(U+sM)\le J,\qquad AF(1)-C\int_0^1sYM^2\dd s>1.                \tag{7}
+\]
+Where $h>M$, the first gives $CsY(h^2-M^2)\le J(h-M)\le J(P-M)$.
+Elsewhere the difference of squares is nonpositive. In either case,
+\[
+ -(JT)'\ge Aw-Cwe+CsY(h^2-M^2).
+\]
+Integrating contradicts the second test in (7).
+
+\paragraph{Exact evaluation.}
+Split $[0,1]$ into 384 equal intervals. On $[s,v]$ use $J(s)$ below,
+$U(v),M(s),Y(s)$ above and $v$ in place of the factor $s$ in $sM$.
+These choices follow from the increase of $J,U,w$ and decrease of
+$M,Y$. The row checks include $z(J(1)-1)<1$, so $U$ is positive.
+For the integral use $(v^2-s^2)Y(s)M(s)^2/2$ rounded up to a multiple
+of $10^{-12}$ on each interval. The rational checks in
+\checkfile{layers} verify (7) for every row.
+
+\newpage
+\section{Putting the ranges together}
+\paragraph{All offsets from 610.}
+Assume $k\ge610$. For $r\le.02$ there are three cases. If $m=1$, then
+$r\le6/(2k)<.005$. If $2\le m\le4$, then $r\le9/(2k)<.01$.
+For $m\ge5$ use $r\le.02$ directly. The rows starting at $610,500,400$
+of Section~7 give the three contradictions.
+
+For $.02\le r\le.7$ we have $X\ge610-5/.02>277$. The last column of
+Section~6 applies. The second part of that section covers $.7\le r\le.927$.
+
+Finally set $x=1-r$ for $r\ge.927$. We invoke
+\href{https://github.com/jlevy/squares/issues/1379}{cyanseek's contraction estimate},
+building on the work of Joost de Winter and Poojan Vachharajani.
+For $K\ge32$ and $0<x\le.015(1.0103K-25.44)$, a packing at side $K-x$
+requires
+\[
+ K^2-n>\sigma+2(K-13.864)x-x^2,\qquad
+ \sigma=\frac{2197817169088645079}{312500000000000000}.
+\]
+Here $K\ge611$ and $x\le.073$, so $E>\sigma-27.728x>5$. This completes
+the strict part of Theorem~\ref{main} without any finite enumeration.
+
+\paragraph{Finite counts.}
+For $21\le k\le624$ start with the intervals in Section~8 of
+\paper{tapered-interpolation}{\emph{Tapered interpolation for square packing}}.
+The calculation in \checkfile{five} also uses the
+\href{\repo/docs/finite-square-packing.md}{eight-deletion result} and
+\href{https://squaremath.org/result/t-458.html}{de Winter's deletion bound}.
+Together these give the capped correction for 271,326 of 389,580 counts.
+For each remaining count our assumption $E\le5$ gives
+\[
+ 2kr\le m+5,\qquad X=m/r-k\ge k(m-5)/(m+5).
+\]
+Thus a column of Section~6 applies if $m+5\le2kR$ and
+$X_0(m+5)\le k(m-5)$. This adds 97,522 counts. A row of Section~7
+applies if $k\ge k_0$, $m\ge m_0$ and $m+5\le2kR$, adding 3,623 more.
+The script \checkfile{layers} tests the stated sufficient conditions on
+every remaining pair. All 17,109 satisfy $k<610$, $m\le123$ and
+$266m\le123k$, and none meets a column of Theorem~\ref{main}. This
+proves the theorem. The first count outside these tests is $442$.
+
+\paragraph{Verification.}
+The \href{\repo/SquarePacking/Finite/FiveUnits.lean}{Lean development}
+proves the weighted integral arguments, scalar contradictions and
+combination of cases given the specified inputs. The construction of
+the fluxes, the perimeter and layer estimates, and the derivation of
+the envelopes are mathematical arguments in this paper. The numerical
+inequalities and finite coverage are checked separately.
+\end{document}

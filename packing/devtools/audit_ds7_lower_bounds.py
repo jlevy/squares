@@ -431,7 +431,9 @@ def field_expression(case: Mapping[str, Any], lane: str) -> tuple[sp.Expr, str]:
 #: each pinned by its displayed value, source key and evidence: a root of a polynomial
 #: system the case note states, which DS7 can neither parse nor rank. n = 11 is Ahmed's
 #: claim of 29 September 2026 (T-060); n = 17 is Overbeck's candidate equality of 12
-#: October 2026 (T-153), whose side is the root of the H-255 chart.
+#: October 2026 (T-153), whose side is the root of the H-255 chart. n = 41 is de Winter's
+#: reported exact s(41) of 28 December 2026 (T-580, #1489), the degree-42 root its case
+#: note and reported upper lane state.
 REPORTS_WITHOUT_PARSER_IDENTITY: Mapping[int, tuple[str, str, str]] = {
     11: (
         "3.87708359002281",
@@ -447,6 +449,16 @@ REPORTS_WITHOUT_PARSER_IDENTITY: Mapping[int, tuple[str, str, str]] = {
         "5.82444461667405",
         "[FFMeat s28 exact Lean 2026-12-21]",
         "E-n028-ffmeat-1357-lean-report",
+    ),
+    29: (
+        "5.93383346267692",
+        "[FFMeat s29 exact Lean 2026-12-26]",
+        "E-ffmeat-1463-s29-lean-report",
+    ),
+    41: (
+        "6.92669309446880",
+        "[de Winter s41 exact 2026-12-28]",
+        "E-de-winter-1489-s41-report",
     ),
 }
 

@@ -28,7 +28,7 @@ Contributions include:
   recorded at V3/C1 based on the inspected source build.
   Independent confirmation of the complete build is pending.
 
-Other new results are tabulated on the [Results page](results.html).
+Other new results are tabulated on the [Results Table](results.html).
 See the <a id="profiles" href="profiles/index.html">Contributor Profiles</a> for
 credited contributors and authors.
 

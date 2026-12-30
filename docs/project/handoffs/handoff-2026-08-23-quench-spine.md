@@ -1,7 +1,7 @@
 # Handoff: Where the Square-Packing Loop Stands
 
 > **Lifecycle:** Superseded for current guidance by the
-> [synopsis](../../../SYNOPSIS.md).
+> [synopsis](../research/research-2026-10-01-s-n-program-chronicle.md).
 > Retained as a dated handoff.
 
 **Date:** 2026-08-23
@@ -19,13 +19,14 @@ for priorities and go/no-go status; the dated details below are retained as prov
 
 This is the short, dated view: where the work stands and what to pick up.
 It is written to be thrown away when it stops being true, so it states positions rather
-than results — [`SYNOPSIS.md`](../../../SYNOPSIS.md) is the durable technical account,
-and where the two ever disagree the synopsis is right, because it is reconciled against
-the artifacts in the gate and this is not.
+than results — [`SYNOPSIS.md`](../research/research-2026-10-01-s-n-program-chronicle.md)
+is the durable technical account, and where the two ever disagree the synopsis is right,
+because it is reconciled against the artifacts in the gate and this is not.
 
-Read this, then [`SYNOPSIS.md`](../../../SYNOPSIS.md) for what the numbers actually are,
-then [`conventions.md`](../../../conventions.md), then the one or two things you are
-about to work on.
+Read this, then
+[`SYNOPSIS.md`](../research/research-2026-10-01-s-n-program-chronicle.md) for what the
+numbers actually are, then [`conventions.md`](../../../conventions.md), then the one or
+two things you are about to work on.
 
 ## The one-paragraph state
 
@@ -99,7 +100,8 @@ whole cartography programme rests on, deliberately made cheap to kill.
   one artifact per round, and a generated `ledger.md`. Never hand-edit the ledger.
 - **What has gone wrong**: [`defects.md`](../../../defects.md), generated from
   `defects.yaml` — every defect with what caught it and what stops it recurring.
-  The counts live there and in [the synopsis](../../../SYNOPSIS.md#the-defect-record),
+  The counts live there and in
+  [the synopsis](../research/research-2026-10-01-s-n-program-chronicle.md#the-defect-record),
   which is reconciled against the same source; do not retype them here.
 - **Known tooling debt**:
   [the tooling-layout review](../reviews/review-2026-08-23-tooling-layout.md) maps what

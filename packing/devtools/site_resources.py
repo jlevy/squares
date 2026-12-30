@@ -820,6 +820,78 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             " (T-453, V3/C3, #1328)."
         ),
     ),
+    (
+        "https://github.com/ender-bailey/square-packing-results",
+        "Ender Bailey",
+        (
+            "Exact rational packing and kernel-checked Lean 4 formalization for s(72) below "
+            "the grid (T-532, T-536, V3/C3, #1467), plus lean-general and lean-42."
+        ),
+    ),
+    (
+        "https://github.com/Kleddamag/seventeen-squares-lean",
+        "Marc Leonard Overbeck",
+        (
+            "Kernel-checked Lean 4 formalization without native_decide of s(17) optimality and "
+            "the 6-DOF optimal-packing family allBest (T-537, V3/C3, #1464)."
+        ),
+    ),
+    (
+        "https://github.com/Kleddamag/nineteen-squares-lean",
+        "Marc Leonard Overbeck",
+        (
+            "Kernel-checked Lean 4 formalization without native_decide of s(19) = 3 + 4√2/3 "
+            "and coordinate-free Euclidean isometry equivalence (T-538, V3/C3, #1465)."
+        ),
+    ),
+    (
+        "https://github.com/asa20261224/squares-k2-minus-8",
+        "asa.jp",
+        (
+            "Lean 4.37.1 proof of s(k^2 - 8) = k for every k >= 24 and exact C checker "
+            "(T-540, V3/C2, #1399)."
+        ),
+    ),
+    (
+        "https://github.com/asa20261224/squares-k2-minus-9",
+        "asa.jp",
+        (
+            "Reported Lean 4.37.1 proof of s(k^2 - 9) = k for k >= 32 and single-measure "
+            "cover limits (T-548, T-549, V0/C0, #1450)."
+        ),
+    ),
+    (
+        "https://github.com/asa20261224/squares-k2-minus-10",
+        "asa.jp",
+        (
+            "Reported Lean 4.37.1 proof of s(k^2 - 10) = k for every k >= 42 "
+            "(T-555, V0/C1, think-fzru)."
+        ),
+    ),
+    (
+        "https://github.com/FFMeat/packing-40-unit-squares",
+        "FFMeat",
+        (
+            "Reported Lean 4 optimality proof for Göbel's 40-square packing "
+            "s(40) = 4 + 2√2 (T-551, V0/C0, #1462)."
+        ),
+    ),
+    (
+        "https://github.com/FFMeat/packing-29-unit-squares",
+        "FFMeat",
+        (
+            "Reported Lean 4 optimality proof for the known 29-square packing "
+            "(T-552, V0/C0, #1463)."
+        ),
+    ),
+    (
+        "https://github.com/cubres/unit-square-certificates",
+        "prvsiyan (filed by cubres)",
+        (
+            "Exact rational unit-square packing certificates across n = 461..986 "
+            "(T-561, T-564, V3/C3, #1369, #1390)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.
@@ -869,8 +941,11 @@ CATALOGUE_SITES: tuple[tuple[str, str, str, str], ...] = (
 #: source-coverage register's three sources off GitHub that are not a catalogue,
 #: UnitSquare's release and Wang and Li's and Fang's Zenodo records, and the two posts behind
 #: Burns's and Massaccesi's n = 17 bound, whose key the register credits with T-015 and
-#: T-016 and the case records cite. A test holds every source the coverage register
-#: reviews to a card, here or in `OTHER_PROJECTS`, and every address here and in
+#: T-016 and the case records cite, among others. An archive attached to an issue is cited
+#: at the issue's address (#686, #1271), and a comment at its own; the Kaggle datasets are
+#: cited at the versions read, #1488's two (T-581, T-582) and goodpjw2008's versions 234
+#: and 245 of #1358 and #1362 (T-600, T-601). A test holds every source the coverage
+#: register reviews to a card, here or in `OTHER_PROJECTS`, and every address here and in
 #: `CATALOGUE_SITES` to one the record cites.
 OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
     (
@@ -904,6 +979,16 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         ),
     ),
     (
+        "https://github.com/jlevy/squares/issues/1271",
+        "Issue #1271: eight refined Kaggle layouts, 328 to 971",
+        "Alex Chilton and Evgen Dvorkin",
+        (
+            "Public layouts from Chilton\u2019s Squares in Squares Starter Kit and"
+            " Dvorkin\u2019s Packing Atlas, lightly refined to exact rational upper bounds in"
+            " an archive attached to the issue; verified here at V3/C3 (T-595)."
+        ),
+    ),
+    (
         "https://github.com/jlevy/squares/issues/804",
         "Exact Sides of Five Record Packings",
         "Hyukdong Kim",
@@ -926,6 +1011,17 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Rational Refinement at 90 Squares",
         "Joost de Winter",
         "An exact rational refinement of jazivxt's packing at 90 (T-338).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1281#issuecomment-7871217841",
+        "Issue #1281: refined Kaggle layouts at 805, 911 and 980",
+        "goodpjw2008",
+        (
+            "Light exact rational refinements of public layouts, with the per-count credits of"
+            " goodpjw2008\u2019s Union and Register Packings; his refinements are MIT, the"
+            " layouts keep their authors\u2019 terms. Verified here at V3/C3 (T-597),"
+            " superseded at 911."
+        ),
     ),
     (
         "https://github.com/jlevy/squares/issues/959#issuecomment-7050119161",
@@ -1209,6 +1305,132 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Issue #1385: 30 exact sides below 325",
         "Joost de Winter",
         "Krawczyk exact sides and local minimality for 30 counts below 325 (T-463, V3/C3).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1467",
+        "Issue #1467: n = 72 packing below the grid",
+        "Ender Bailey",
+        (
+            "Exact rational upper bound s(72) <= 8.999562863581, 4.37e-4 below the 9 x 9 grid "
+            "(T-532, T-536, V3/C3)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1440",
+        "Issue #1440: n = 5 global uniqueness",
+        "Mohsen Karimi",
+        (
+            "Global uniqueness of Göbel's optimal five-square packing at s(5) = 2 + 1/√2 "
+            "via central disk and quadrant pigeonhole (T-539, V3/C2)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1453",
+        "Issue #1453: strict lower bounds at n = 281, 315, 316",
+        "Joost de Winter",
+        (
+            "Exact-integer rational-board area-and-line cover lower bounds at n = 281, 315, "
+            "and 316 (T-535, V3/C3)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1454",
+        "Issue #1454: eight lower bounds at n = 52..90",
+        "Joost de Winter",
+        (
+            "Symmetric 1D line-segment measure lower bounds raising n = 52, 53, 54, 56, 73, "
+            "88, 89, and 90 (T-534, V3/C3)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1402",
+        "Issue #1402: contraction bounds 1012..1015",
+        "Tessera",
+        (
+            "Four strict lower bounds at n = 1012..1015 and sharper k >= 42 contraction "
+            "budgets unconditional on #1399 (T-544, V3/C2)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1405",
+        "Issue #1405: exact value s(521) = 23",
+        "Tessera",
+        (
+            "Finite area-and-line covering certificate proving s(521) = 23, replayed across "
+            "all 12 columns under Apple Clang UBSan (T-542, V3/C2)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1461",
+        "Issue #1461: 673 lower bounds 102..1000",
+        "Joost de Winter",
+        (
+            "Reported 673 raised lower bounds across n = 102..1000 via periodic wall-segment "
+            "measures (T-550, V0/C0)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1468",
+        "Issue #1468: line-charge certificate s(354) = 19",
+        "Jacob Budnitz",
+        ("Reported line-segment covering certificate proving s(354) = 19 (T-554, V0/C0)."),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1443",
+        "Issue #1443: Nevska exact rational upper bounds",
+        "Nevska (Jeoffrey Dewever)",
+        (
+            "Six beyond-horizon exact rational packings across n = 334..992 (T-567) "
+            "and in-horizon n = 304 house packing (T-575), verified at V3/C3."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1449",
+        "Issue #1449: exact Q(sqrt(2)) packing at n = 295",
+        "Joost de Winter",
+        (
+            "Exact Q(sqrt(2)) upper bound s(295) <= (17 + 13*sqrt(2))/2 adopted as "
+            "house at V3/C3 (T-574)."
+        ),
+    ),
+    (
+        "https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/324",
+        "Squares in Squares Union and Register Packings, Kaggle version 324",
+        "goodpjw2008",
+        (
+            "Public packings credited count by count to the authors whose files had the "
+            "layout first; 17 beyond-horizon exact upper bounds from 362 to 970, verified "
+            "here at V3/C3 (T-581)."
+        ),
+    ),
+    (
+        "https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/234",
+        "Squares in Squares Union and Register Packings, Kaggle version 234",
+        "goodpjw2008",
+        (
+            "Public packings whose credits name each count\u2019s authors; three "
+            "beyond-horizon exact upper bounds at 934, 982 and 993, verified here at V3/C3 "
+            "(T-600)."
+        ),
+    ),
+    (
+        "https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/245",
+        "Squares in Squares Union and Register Packings, Kaggle version 245",
+        "goodpjw2008",
+        (
+            "Public packings credited count by count in the dataset\u2019s credits.csv; 43 "
+            "beyond-horizon exact upper bounds from 327 to 987, verified here at V3/C3 "
+            "(T-601), 14 of them since superseded."
+        ),
+    ),
+    (
+        "https://www.kaggle.com/datasets/emanuelemiranda/squares-in-squares-verified-packings/versions/4",
+        "Squares in Squares: Verified Packings, Kaggle version 4",
+        "Emanuele Miranda",
+        (
+            "Packings from his own search, started from public layouts; six beyond-horizon "
+            "exact upper bounds from 588 to 990, verified here at V3/C3 (T-582)."
+        ),
     ),
 )
 

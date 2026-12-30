@@ -116,6 +116,13 @@ is and whose it is.
 
 def _scope(record: dict) -> str:
     scope = record["scope"]
+    if scope.get("asymptotic"):
+        quantity = scope.get("quantity")
+        return {
+            "W": "asymptotic (W(x))",
+            "c_star": "asymptotic (c*(k))",
+            "delta_n": "asymptotic (δ_n)",
+        }.get(str(quantity), "asymptotic")
     if "n_values" in scope:
         return ", ".join(str(n) for n in scope["n_values"])
     return f"{scope['n_min']}-{scope['n_max']}"
@@ -134,7 +141,9 @@ def restated_position(record: Mapping[str, Any], position: list[str]) -> list[st
     mark = f"restates {listed(held)} (option D)"
     scope = record["scope"]
     counts = (
-        set(scope["n_values"])
+        set()
+        if scope.get("asymptotic")
+        else set(scope["n_values"])
         if "n_values" in scope
         else set(range(int(scope["n_min"]), int(scope["n_max"]) + 1))
     )

@@ -1,0 +1,27 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 7 for PR 1469 (think-sy2r, coord-1225): records in
+  packing/campaign/result-requests.yaml the sixteen replies posted from 07:02:36Z to
+  07:03:16Z on 27 December 2026 after the deploy of 738ae7d8c2 was verified
+  (check_published_site, 11,085 of 11,085), each the check_requests draft from main at
+  that commit: unedited on fourteen issues, and on two with hand edits each marked by a
+  visible note, the two T-465 rung lines on 1357 (review A1 of pull request 1469) and one
+  paragraph added on 1440 (review A9 of pull request 1469). They are the acknowledgements
+  of 1458 to 1466 and 1468, the first reply on 1467, which reports the import, and
+  follow-ups on 1278, 1357, 1440, 1450 and 1455, the one on 1357 naming its 25 December
+  follow-up in corrects. Each entry has a dated note and read_through moved to the reply.
+  No triage state, result, rung, bead or question changes, and nothing is registered. The
+  survey's render reads this file for its counts, so the change was measured with
+  compare_paper_renders against main at 738ae7d8c2: twice from the tree at e10e952bed,
+  which carries review A's fixes to this PR (pull request 1471), and once with main's
+  copies of result-requests.yaml and intake-watch.yaml swapped in, the math passes in
+  /usr/bin/google-chrome (SQPACK_CHROMIUM), 43 files byte-identical across the three
+  renders. The other three papers are byte-identical too (55, 43 and 43 files): at lane
+  X's head, and again at 1bc0ec75ff, where review B of pull request 1471 rendered all
+  four. No PDF was printed, and the survey keeps its version (v0.2.7).

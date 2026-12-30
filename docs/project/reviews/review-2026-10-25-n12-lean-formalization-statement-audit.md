@@ -108,7 +108,7 @@ noncomputable def packingConstant12 : ℝ := sInf feasibleSides
 
 | The claim says | The formalization says | Where | Agrees |
 | --- | --- | --- | --- |
-| $s(12) = 4$, where $s(n)$ is the infimum of the sides at which a packing exists ([SYNOPSIS.md, The Problem](../../../SYNOPSIS.md#the-problem)) | `packingConstant12 := sInf feasibleSides`, and the theorem says it is 4 | `PackingConstant.lean` 58–59; `Final.lean` 14 | Yes; the paragraph below rules out the degenerate values of `sInf` |
+| $s(12) = 4$, where $s(n)$ is the infimum of the sides at which a packing exists ([SYNOPSIS.md, The Problem](../research/research-2026-10-01-s-n-program-chronicle.md#the-problem)) | `packingConstant12 := sInf feasibleSides`, and the theorem says it is 4 | `PackingConstant.lean` 58–59; `Final.lean` 14 | Yes; the paragraph below rules out the degenerate values of `sInf` |
 | Twelve squares | `square : Fin 12 → OpenSquare` | `Normalization.lean` 9 | Yes |
 | Unit squares | `congruent`: every side is 1, which makes `side_pos` redundant and excludes degenerate squares | `Normalization.lean` 10; `Diagonal.lean` 60 | Yes |
 | Any orientation, independently | Each square has its own $(c, s)$ with $c^2 + s^2 = 1$ and no other constraint; $(x, y) \mapsto (cx + sy, -sx + cy)$ has determinant $c^2 + s^2 = 1$, a rotation | `Diagonal.lean` 53–63 | Yes. Reflections are not needed: a square is its own mirror image, so every congruent copy is a rotated and translated one |

@@ -77,7 +77,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, cast
 
 from devtools.build_bound_citations import RECENT_SINCE
-from devtools.render_document_map import document_link
+from devtools.check_documentation import resolve_entry, resolved_documents
 from devtools.result_status import (
     STATUSES,
     activity_problems,
@@ -112,7 +112,6 @@ FRONTIER = ROOT / "frontier"
 #: account of the same progress.
 READER_TIER = (
     REPO / "README.md",
-    REPO / "SYNOPSIS.md",
     ROOT / "devtools" / "templates" / "overview-article.md",
     ROOT / "devtools" / "templates" / "about-article.md",
     ROOT / "devtools" / "templates" / "atlas-article.md",
@@ -560,6 +559,15 @@ def _claim_pools(record: Mapping[str, Any], entries: list[dict]) -> list[list[di
         claims = (frozenset({STRUCTURE_CLAIM}),)
     else:
         return [entries]
+    if is_asymptotic(record["scope"]):
+        return [
+            [
+                entry
+                for entry in entries
+                if entry.get("claim") in side and is_asymptotic(entry.get("scope") or {})
+            ]
+            for side in claims
+        ] or [[]]
     counts = scope_values(dict(record["scope"]))
     return [
         [
@@ -715,19 +723,8 @@ def _qualifying_read(review: dict) -> bool:
     )
 
 
-def _document_map_entry(path: str, document_map: dict) -> dict | None:
-    for document in document_map["documents"]:
-        if path == document["path"]:
-            return document
-    pure = PurePosixPath(path)
-    return next(
-        (
-            collection
-            for collection in document_map["collections"]
-            if pure.match(collection["pattern"])
-        ),
-        None,
-    )
+def _document_map_entry(path: str, document_map: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    return resolve_entry(path, document_map)
 
 
 def repository_file_problem(path: str) -> str | None:
@@ -901,7 +898,14 @@ def case_bound_evidence(
     return cited
 
 
-def scope_values(scope: dict) -> set[int]:
+def is_asymptotic(scope: Mapping[str, Any]) -> bool:
+    """Whether a scope covers an asymptotic theorem rather than a finite set of `n`."""
+    return bool(scope.get("asymptotic"))
+
+
+def scope_values(scope: Mapping[str, Any]) -> set[int]:
+    if is_asymptotic(scope):
+        return set()
     if "n_values" in scope:
         return set(scope["n_values"])
     return set(range(scope["n_min"], scope["n_max"] + 1))
@@ -1241,26 +1245,30 @@ def superseded_by_problems(
     dated: Mapping[str, str],
     scopes: Mapping[str, set[int]],
     holding: frozenset[str] = frozenset(),
+    *,
+    asymptotic: frozenset[str] = frozenset(),
 ) -> list[str]:
     """What is wrong with a result's `superseded_by`, the later results it declares
     imply it in whole or in part.
 
-    Only a result whose kind is no bound declares it: a bound's supersession is derived
-    from the case records (`render_recent_results.superseding`), and a declaration
-    beside it would be a second account that could disagree. Each named result is in
-    the register, is not this one, appears once, is dated no earlier than this one
-    (`result_date`: when its source published it or this project established it, not
-    when it was registered), and shares a case with it. A result a case bound still
-    rests on is not superseded as a whole, whatever implies it, since the tables would
-    hide the row a case's bound cites; it may be superseded in part. `dated` and
-    `scopes` are every result's date and cases, and `holding` the results a case bound
-    rests on now (`holding_results`).
+    Finite-`n` bounds derive their supersession from the case records
+    (`render_recent_results.superseding`) and never declare it. Non-bound kinds and
+    asymptotic-scoped bounds (`scope: {asymptotic: true}`) declare `superseded_by` when
+    a later result implies them. Each named result is in the register, is not this one,
+    appears once, is dated no earlier than this one (`result_date`: when its source
+    published it or this project established it, not when it was registered), and shares
+    a case with it (or, for asymptotic results, is also asymptotic). A result a case
+    bound still rests on is not superseded as a whole, whatever implies it, since the
+    tables would hide the row a case's bound cites; it may be superseded in part.
+    `dated` and `scopes` are every result's date and cases, and `holding` the results a
+    case bound rests on now (`holding_results`).
     """
     rid = record["id"]
     declared = record.get("superseded_by") or []
     if not declared:
         return []
-    if record.get("kind") in BOUND_KINDS:
+    record_asymptotic = is_asymptotic(record.get("scope") or {}) or rid in asymptotic
+    if record.get("kind") in BOUND_KINDS and not record_asymptotic:
         return [
             (
                 f"{rid}: declares superseded_by, but its kind is "
@@ -1287,7 +1295,12 @@ def superseded_by_problems(
                 f"{rid}: superseded_by names {other}, dated {dated[other]}, before this "
                 f"result's {dated[rid]}"
             )
-        if not scopes.get(rid, set()) & scopes.get(other, set()):
+        if record_asymptotic:
+            if other not in asymptotic:
+                problems.append(
+                    f"{rid}: superseded_by names {other}, which is not asymptotically scoped"
+                )
+        elif not scopes.get(rid, set()) & scopes.get(other, set()):
             problems.append(f"{rid}: superseded_by names {other}, which shares no case with it")
         if item.get("extent") == "whole" and rid in holding:
             problems.append(
@@ -1932,6 +1945,12 @@ def scope_problems(record: Mapping[str, Any], cited: Sequence[Mapping[str, Any]]
     cites. T-045 once claimed s(32) >= 119/20 and cited one entry whose scope was 27, 28
     and 31 (the import review of 2026-10-01, W7; think-506q).
     """
+    if is_asymptotic(record["scope"]):
+        if any(is_asymptotic(entry.get("scope") or {}) for entry in cited):
+            return []
+        return [
+            f"{record['id']}: asymptotic scope is not covered by any cited asymptotic evidence"
+        ]
     held: set[int] = set()
     for entry in cited:
         held |= scope_values(entry["scope"])
@@ -2097,21 +2116,29 @@ def verification_relation(declared: str, derived: str) -> str:
     return "supported"
 
 
-def record_links(document_map: Mapping[str, Any]) -> tuple[str, ...]:
-    """The document map's links to dated records, each written with the record's own title.
+def _document_link(relative: str) -> str:
+    """Format one Markdown link using the target document's own H1 title."""
+    path = REPO / relative
+    match = re.search(r"^#\s+(.+)$", path.read_text(encoding="utf-8"), re.MULTILINE)
+    heading = match.group(1) if match else path.name
+    heading = re.sub(r"(?<=\w)'(?=\w)", "\u2019", heading)
+    return f"[{heading}]({relative})"
 
-    The synopsis's document map links each document by its own H1
-    (`devtools.render_document_map`). A document of `record` authority, such as a review
-    stored as its reviewer wrote it, keeps the result ids it was written with and is never
-    edited to follow a renumbering. When a provisional id is renumbered at a merge, as
-    T-118 became T-101 on 6 October 2026, the record's title still names the old id, so
-    these links are left out of the reader-tier mention check; the renumbered entry's
-    notes say which id the record means.
+
+def record_links(document_map: Mapping[str, Any]) -> tuple[str, ...]:
+    """Links to dated records in the document map, each written with the record's own title.
+
+    A document of `record` authority, such as a review stored as its reviewer wrote it,
+    keeps the result ids it was written with and is never edited to follow a renumbering.
+    When a provisional id is renumbered at a merge, as T-118 became T-101 on 6 October
+    2026, the record's title still names the old id, so quoted links to dated records are
+    left out of the reader-tier mention check; the renumbered entry's notes say which id
+    the record means.
     """
     return tuple(
-        document_link(document["path"])
-        for document in document_map.get("documents", ())
-        if document.get("authority") == "record"
+        _document_link(path)
+        for path, entry in resolved_documents(document_map, REPO).items()
+        if path.endswith(".md") and entry.get("authority") == "record"
     )
 
 
@@ -2152,6 +2179,7 @@ def main(argv: Sequence[str] = ()) -> int:
     if actual_ids != expected_ids:
         problems.append(f"register ids are not contiguous T-001..: {actual_ids}")
     scopes = {record["id"]: scope_values(record["scope"]) for record in results}
+    asymptotic = frozenset(record["id"] for record in results if is_asymptotic(record["scope"]))
     evidence_of = {record["id"]: record["evidence"] for record in results}
     by_id = {record["id"]: record for record in results}
     dated = {record["id"]: result_date(record) for record in results}
@@ -2202,7 +2230,9 @@ def main(argv: Sequence[str] = ()) -> int:
         problems.extend(significance_by_problems(record))
         problems.extend(headline_problems(record))
         problems.extend(kind_problems(record, cited, scopes, evidence_of, by_id))
-        problems.extend(superseded_by_problems(record, dated, scopes, holding))
+        problems.extend(
+            superseded_by_problems(record, dated, scopes, holding, asymptotic=asymptotic)
+        )
         problems.extend(established_problems(record, register["last_reviewed"]))
         problems.extend(activity_problems(record, str(register["last_reviewed"])))
         problems.extend(

@@ -164,7 +164,7 @@ finite LP arguments below do not rely on X-027’s conclusions.
 The dependency on the fractional sibling is one-way: this report uses its unit-square
 rescaling result, while that result does not require any weighted or floor construction
 here. Its continuum strong-duality theorem is not needed for these finite LP arguments.
-The [handoff](../../../SYNOPSIS.md#current-handoff),
+The [handoff](research-2026-10-01-s-n-program-chronicle.md#current-handoff),
 [combined evidence](research-2026-09-09-n11-evidence-and-inference.md#12-the-combined-series-takeaways-and-open-comparisons),
 and
 [corrected X-024](../../../packing/campaign/explorations/X-024-two-lines-at-eleven.md#current-combined-reading--september-10-2026)

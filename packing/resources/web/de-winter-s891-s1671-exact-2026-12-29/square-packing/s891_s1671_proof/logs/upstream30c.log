@@ -1,0 +1,8 @@
+K^2 - total mass = 22309371932148 / 2473901162496 = 9.017891365409013..., so c = 9
+start column 13 done: bounds 280766036, accepted boxes 131376857, special 41674, open 0, 671 s
+smallest accepted bound: 3233 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 13 to 13 accepted, no claim
+K^2 - total mass = 22309371932148 / 2473901162496 = 9.017891365409013..., so c = 9
+start column 14 done: bounds 98552855, accepted boxes 45787799, special 457933, open 0, 288 s
+smallest accepted bound: 107694 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 14 to 14 accepted, no claim

@@ -82,11 +82,23 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # Wave 2B (2026-12-19): T-436 (n = 19, preserving T-194 on reported lane), T-437 (114,
 # 137, 162, 189), and T-439 (218, 249, 282, 317) close 9 newly reported-proved cases
 # (+1 in 1..100, +5 in 1..200, +9 in 1..324 and 1..1024).
+# Wave 5B (2026-12-23): T-464 (n = 30, V3/C2), T-465 (n = 28, V0/C1) and T-466 (n = 38,
+# V0/C1) close three counts in this lane only (+3 in every corpus).
+# 2026-12-25: T-530 (n = 43) and T-531 (n = 248) at V0/C0 close two counts in this lane
+# only (+1 in 1..100 and 1..200, +2 in 1..324 and 1..1024).
+# 2026-12-27 (Wave 6 PR 2, A3): T-552 (n = 29), T-551 (n = 40), and T-547 (n = 281, 316)
+# at V0/C0 close four counts in this lane only (+2 in 1..100 and 1..200, +4 in 1..324
+# and 1..1024).
+# 2026-12-29 (intake lane AN, A3): T-580 (n = 41) at V0/C0 closes one count in this lane
+# only (+1 in every corpus).
+# 2026-12-29 (intake lane AM, A3): T-576 (n = 58), T-577 (n = 93) and T-578 (n = 217) at
+# V0/C0 close three counts in this lane only (+2 in 1..100 and 1..200, +3 in 1..324 and
+# 1..1024).
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (62, 38),
-    "n=1..200": (94, 106),
-    "n=1..324": (126, 198),
-    "n=1..1024": (210, 814),
+    "n=1..100": (68, 32),
+    "n=1..200": (100, 100),
+    "n=1..324": (136, 188),
+    "n=1..1024": (220, 804),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"
@@ -356,7 +368,8 @@ def test_isolated_jobs_use_the_host_without_multiplying_concurrent_pools() -> No
         ("packing-validation.yml", "exhaustive-2"),
         ("packing-validation.yml", "exhaustive-3"),
         ("packing-validation.yml", "screen"),
-        ("packing-validation.yml", "slow-lane"),
+        ("packing-validation.yml", "slow-lane-1"),
+        ("packing-validation.yml", "slow-lane-2"),
         ("packing-validation.yml", "validate"),
         ("packing-validation.yml", "integration-suites"),
         ("packing-validation.yml", "deferred-threshold-1440"),
@@ -372,7 +385,8 @@ def test_isolated_jobs_use_the_host_without_multiplying_concurrent_pools() -> No
         ("deep-gate.yml", "deferred-controls-finer"),
         ("deep-gate.yml", "deferred-threshold-720-rigidity"),
         ("deep-gate.yml", "screen"),
-        ("deep-gate.yml", "deferred-slow-lane"),
+        ("deep-gate.yml", "deferred-slow-lane-1"),
+        ("deep-gate.yml", "deferred-slow-lane-2"),
         ("deep-gate.yml", "regularized-views"),
     }
 
@@ -750,6 +764,40 @@ def test_exhaustive_shard_is_confined_to_the_exact_exhaustive_selection() -> Non
         status, _, stderr = _invoke(*arguments)
         assert status == 2
         assert "--exhaustive-shard" in stderr
+
+
+def test_slow_shard_is_confined_to_the_exact_slow_selection() -> None:
+    status, stdout, stderr = _invoke(
+        "--list",
+        "--only",
+        "slow behavioral tests",
+        "--slow-shard",
+        "2/2",
+    )
+    assert status == 0
+    assert stderr == ""
+    assert stdout.splitlines() == ["slow behavioral tests [full]"]
+
+    invalid = (
+        ("--list", "--slow-shard", "1/2"),
+        ("--list", "--fast", "--slow-shard", "1/2"),
+        ("--list", "--only", "slow behavioral tests", "--slow-shard", "1/3"),
+        ("--list", "--only", "slow behavioral tests", "--slow-shard", "3/2"),
+        ("--list", "--only", "slow behavioral tests", "--slow-shard", "one/2"),
+        (
+            "--list",
+            "--only",
+            "slow behavioral tests",
+            "--slow-shard",
+            "1/2",
+            "--exhaustive-shard",
+            "1/3",
+        ),
+    )
+    for arguments in invalid:
+        status, _, stderr = _invoke(*arguments)
+        assert status == 2
+        assert "--slow-shard" in stderr or "--exhaustive-shard" in stderr
 
 
 def test_skip_is_only_read_the_other_way_round() -> None:
@@ -1638,6 +1686,67 @@ def test_exhaustive_shard_uses_the_recorded_whole_file_partition(
         "--durations=0",
         "--durations-min=0",
     )
+
+
+def test_slow_shard_uses_the_recorded_whole_file_partition(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    observed: list[tuple[str, ...]] = []
+
+    def capture(context: validate.Context, command: tuple[str, ...], **_kwargs: object) -> str:
+        del context
+        observed.append(command)
+        return "==== slowest durations ====\n(0 durations < 0.005s hidden.)"
+
+    monkeypatch.setattr(validate, "_run", capture)
+    monkeypatch.setattr(validate, "_pytest_workers", lambda _jobs: 4)
+    context = validate.Context(
+        deep=False,
+        strict=False,
+        jobs=1,
+        inner_jobs=2,
+        environment=os.environ.copy(),
+        slow_shard="2/2",
+    )
+
+    validate._slow_tests(context)
+
+    assert observed == [
+        (
+            sys.executable,
+            "-m",
+            "pytest",
+            "-q",
+            *validate.BEHAVIORAL_TEST_ROOTS,
+            "-m",
+            "slow and not exhaustive_exact",
+            "-p",
+            "devtools.suite_files",
+            "--suite-shard=2/2",
+            "--suite-file-costs=devtools/slow-file-costs.json",
+            "--suite-unrecorded-share=1",
+            "-n",
+            "4",
+            "--durations=0",
+            "--durations-min=0",
+        )
+    ]
+
+    fallback: list[tuple[str, ...]] = []
+
+    def deselected(
+        context: validate.Context, command: tuple[str, ...], **_kwargs: object
+    ) -> str:
+        del context
+        fallback.append(command)
+        raise validate.StepFailureError("command exited 5: pytest\n315 deselected")
+
+    monkeypatch.setattr(validate, "_run", deselected)
+    assert "no test is deferred" in validate._slow_tests(context)
+    assert len(fallback) == 2
+    assert "--suite-shard=2/2" in fallback[1]
+    assert "--suite-file-costs=devtools/slow-file-costs.json" in fallback[1]
+    assert "--collect-only" in fallback[1]
 
 
 @pytest.mark.parametrize((("inner_jobs", "expected_workers")), [(1, "1"), (4, "2")])
@@ -5162,7 +5271,7 @@ def test_every_tier_band_is_declared_for_the_shape_ci_runs() -> None:
 
 
 def test_the_post_merge_jobs_partition_the_gate() -> None:
-    """The complete checkpoint partitions whole Steps; exhaustive shards share one Step."""
+    """The complete checkpoint partitions whole Steps; slow and exhaustive shards share one."""
     selections = _workflow_selections(pull_request=False)
     deferred = {
         "deferred-threshold-1440",
@@ -5170,31 +5279,41 @@ def test_the_post_merge_jobs_partition_the_gate() -> None:
         "deferred-controls-finer",
         "deferred-threshold-720-rigidity",
     }
+    slow_shards = {f"slow-lane-{index}" for index in (1, 2)}
     shards = {f"exhaustive-{index}" for index in (1, 2, 3)}
     assert set(selections) == {
         "validate",
         "integration-suites",
-        "slow-lane",
         "screen",
         "regularized-views",
         *deferred,
+        *slow_shards,
         *shards,
     }
     assert selections["integration-suites"] == {
         f"fast behavioral tests, shard {letter}" for letter in "ABCD"
     }
-    assert selections["slow-lane"] == {"slow behavioral tests"}
     assert selections["screen"] == {"single-square translation escape screen"}
     assert selections["regularized-views"] == {"regularized atlas views re-derive exactly"}
     commands = _workflow_commands(pull_request=False)
+    for index in (1, 2):
+        job = f"slow-lane-{index}"
+        assert selections[job] == {"slow behavioral tests"}
+        assert commands[job].slow_shard == f"{index}/2"
+        assert (commands[job].jobs, commands[job].inner_jobs) == ("1", "2")
     for index in (1, 2, 3):
         job = f"exhaustive-{index}"
         assert selections[job] == {"exhaustive exact behavioral tests"}
         assert commands[job].exhaustive_shard == f"{index}/3"
         assert (commands[job].jobs, commands[job].inner_jobs) == ("1", "4")
 
-    # The three whole-file shards jointly own one Step. Every other Step has one owner.
-    logical = {name: selected for name, selected in selections.items() if name not in shards}
+    # Each sharded group jointly owns one Step. Every other Step has one owner.
+    logical = {
+        name: selected
+        for name, selected in selections.items()
+        if name not in shards and name not in slow_shards
+    }
+    logical["slow"] = selections["slow-lane-1"]
     logical["exhaustive"] = selections["exhaustive-1"]
     names = list(logical)
     for index, job in enumerate(names):
@@ -5279,7 +5398,8 @@ def test_post_merge_workers_bind_one_sha_and_a_separate_complete_aggregate() -> 
         "deferred-atlas-grid",
         "deferred-controls-finer",
         "deferred-threshold-720-rigidity",
-        "slow-lane",
+        "slow-lane-1",
+        "slow-lane-2",
         "exhaustive-1",
         "exhaustive-2",
         "exhaustive-3",

@@ -1,0 +1,21 @@
+components:
+  - paper:n11-lower-bounds-explainer
+paths:
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+reason: >-
+  Intake pass of 29 December 2026 (think-sy2r, PR 1495): once lanes AM and AN were
+  integrated, with T-576 (s(58) = 8), T-577 (s(93) = 10), T-578 (s(217) = 15) and T-580
+  (s(41)) registered as reported, the frontier corpus tripwire FRONTIER_COUNTS in
+  sqpack.cli.validate moves reported-open by two in n = 1..100 and n = 1..200 and by
+  three in n = 1..324 and n = 1..1024 beyond lane AN's move of one, with formal-open and
+  Nagamochi-bounded unchanged; T-579 at 952 is outside the case records. The edit changes
+  those four tuples and their comment, nothing the paper prints. Against ce1dc5fa87, the
+  integration commit before it, which already holds T-576 to T-583:
+  devtools.compare_paper_renders rendered the explainer into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
+  with that commit's copy of validate.py swapped in, and its 55 files are byte-identical
+  across the three. Lane AN's move of one is covered by
+  2026-12-29-lane-an-1229-de-winter-s41-t580. The paper keeps v0.4.36.

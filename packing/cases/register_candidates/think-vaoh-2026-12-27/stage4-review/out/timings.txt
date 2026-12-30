@@ -1,0 +1,12 @@
+selftest                  3.7s wall
+verify-new                1.5s wall
+verify-view               1.2s wall
+verify-t532               1.5s wall
+verify-house              1.4s wall
+controls                 11.0s wall
+margin                   11.6s wall
+identity                  1.1s wall
+kkt                      37.5s wall
+novelty                  43.0s wall
+project                  20.6s wall
+receipts                  0.0s wall

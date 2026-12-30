@@ -1,0 +1,24 @@
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column  0 done: bounds 19950392, accepted boxes 10129285, special 18414, open 0, 83 s
+start column  1 done: bounds 42345864, accepted boxes 21480879, special 37290, open 0, 185 s
+start column  2 done: bounds 64120541, accepted boxes 32522279, special 55759, open 0, 283 s
+start column  3 done: bounds 88238048, accepted boxes 44735045, special 74326, open 0, 391 s
+start column  4 done: bounds 114554737, accepted boxes 58047139, special 93419, open 0, 534 s
+start column  5 done: bounds 139806962, accepted boxes 70826817, special 112880, open 0, 677 s
+start column  6 done: bounds 165457853, accepted boxes 83805746, special 132505, open 0, 823 s
+start column  7 done: bounds 188408570, accepted boxes 95434455, special 152396, open 0, 956 s
+start column  8 done: bounds 211129338, accepted boxes 106948174, special 172318, open 0, 1087 s
+start column  9 done: bounds 234299171, accepted boxes 118686447, special 192197, open 0, 1223 s
+start column 10 done: bounds 258916019, accepted boxes 131148142, special 212247, open 0, 1379 s
+start column 11 done: bounds 283158356, accepted boxes 143422496, special 232468, open 0, 1534 s
+start column 12 done: bounds 307075824, accepted boxes 155534677, special 252166, open 0, 1688 s
+start column 13 done: bounds 332345858, accepted boxes 168323096, special 271954, open 0, 1855 s
+start column 14 done: bounds 358104592, accepted boxes 181355907, special 291658, open 0, 2044 s
+start column 15 done: bounds 383556234, accepted boxes 194235079, special 311548, open 0, 2221 s
+start column 16 done: bounds 409112449, accepted boxes 207166689, special 331135, open 0, 2397 s
+start column 17 done: bounds 434795435, accepted boxes 220161763, special 350565, open 0, 2580 s
+start column 18 done: bounds 459417208, accepted boxes 232626131, special 370194, open 0, 2765 s
+start column 19 done: bounds 484477733, accepted boxes 245273555, special 462463, open 0, 2935 s
+start column 20 done: bounds 484486350, accepted boxes 245275869, special 793044, open 0, 2935 s
+smallest accepted bound: 364 ticks of 1/(576*2^44)
+PROVED: s(41^2-10) = s(1671) = 41

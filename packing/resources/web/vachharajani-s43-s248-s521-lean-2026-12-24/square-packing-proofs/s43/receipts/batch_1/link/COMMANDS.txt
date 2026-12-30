@@ -1,0 +1,8 @@
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t2o_n43/nat/SqPack.T2.Opus.N43.Prog43.o /opt/ml/processing/output/link/SqPack.T2.Opus.N43.Prog43.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t2o_n43/nat/SqPack.T2.Opus.N43.Search43.o /opt/ml/processing/output/link/SqPack.T2.Opus.N43.Search43.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t2o_n43/nat/SqPack.T2.Opus.N43.Wide43.o /opt/ml/processing/output/link/SqPack.T2.Opus.N43.Wide43.c
+leanc -shared -o /tmp/t2o_n43/nat/libN43.so /tmp/t2o_n43/nat/SqPack.T2.Opus.N43.Prog43.o /tmp/t2o_n43/nat/SqPack.T2.Opus.N43.Search43.o /tmp/t2o_n43/nat/SqPack.T2.Opus.N43.Wide43.o -L/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean -lleanshared -lleanshared_1 -lleanshared_2 -lInit_shared -Wl,-rpath,/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t2o_n43/nat/again/SqPack.T2.Opus.N43.Prog43.o /opt/ml/processing/output/link/SqPack.T2.Opus.N43.Prog43.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t2o_n43/nat/again/SqPack.T2.Opus.N43.Search43.o /opt/ml/processing/output/link/SqPack.T2.Opus.N43.Search43.c
+leanc -c -O3 -DNDEBUG -fPIC -DLEAN_EXPORTING -o /tmp/t2o_n43/nat/again/SqPack.T2.Opus.N43.Wide43.o /opt/ml/processing/output/link/SqPack.T2.Opus.N43.Wide43.c
+leanc -shared -o /tmp/t2o_n43/nat/again/libN43.so /tmp/t2o_n43/nat/again/SqPack.T2.Opus.N43.Prog43.o /tmp/t2o_n43/nat/again/SqPack.T2.Opus.N43.Search43.o /tmp/t2o_n43/nat/again/SqPack.T2.Opus.N43.Wide43.o -L/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean -lleanshared -lleanshared_1 -lleanshared_2 -lInit_shared -Wl,-rpath,/root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean

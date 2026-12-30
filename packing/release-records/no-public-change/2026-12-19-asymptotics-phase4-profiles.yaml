@@ -1,0 +1,27 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/render_contributors.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-lower-bounds-explainer.pdf
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-optimality-review.pdf
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/n11-threshold-bound-review.pdf
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+  - papers/square-packing-methods-survey.pdf
+reason: >-
+  Adds an Asymptotic and General Theorems section to standalone Contributor
+  Profiles (profiles/<slug>.html) in packing/devtools/render_contributors.py
+  reading pure YAML registers without importing cases.asymptotic (think-zxxr,
+  PR #1338). Alters no paper manuscript, mathematical claim, figure, citation,
+  or public paper output; all four papers keep their current versions (v0.4.36,
+  v0.1.11, v0.1.4, and v0.2.7).

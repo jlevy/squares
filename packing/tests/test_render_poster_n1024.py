@@ -82,6 +82,7 @@ from devtools.render_poster_n1024 import (
     row_scale_factor,
     square_stroke_width,
 )
+from tests import site_renders
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
 REQUIRES_CAIRO = pytest.mark.skipif(
@@ -1112,20 +1113,8 @@ def test_per_row_scaling_no_caption_or_info_block_collisions() -> None:
     assert _group_max_right("credit-formalizations") > _group_max_right("repository")
 
 
-def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -> None:
-    """`--poster-1024-dir` wires the 3rd poster while default builds stay byte-identical."""
-    # Default posters.html and overview_page stay 100% identical to the 2-poster 1..324 build.
-    default_posters = render_overview.posters_page()
-    explicit_false_posters = render_overview.posters_page(include_1024=False)
-    assert default_posters.html == explicit_false_posters.html
-    assert "known-best-1-1024" not in default_posters.html
-    assert default_posters.html.count('type="application/pdf"') == 2
-    assert "square-packings-100-2026-12-14-7477d6.pdf" in default_posters.html
-    assert "square-packings-324-2026-12-14-7477d6.pdf" in default_posters.html
-    assert overview_sections.pdf_note() == overview_sections.pdf_note(include_1024=False)
-    assert "known-best-1-1024.svg" not in overview_sections.pdf_note()
-
-    # Create a staged 1..1024 poster directory with a valid PNG preview and dated+hashed PDF.
+def _staged_poster_1024(tmp_path: Path) -> Path:
+    """A staged 1..1024 poster directory with a valid PNG preview and dated+hashed PDF."""
     pdf_1024 = overview_sections.PDF_1024_CARD_SPEC[0]
     assert pdf_1024 == "square-packings-1024-2026-12-14-7477d6.pdf"
     staged = tmp_path / "posters-1-1024"
@@ -1137,7 +1126,28 @@ def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -
     Image.new("RGB", (2400, 1708), color=(255, 255, 255)).save(
         staged / "known-best-1-1024.png", format="PNG"
     )
+    return staged
 
+
+def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -> None:
+    """`--poster-1024-dir` wires the 3rd poster while default builds stay byte-identical.
+
+    The homepage halves are the two tests after this one. Each renders the whole
+    homepage once, which took this test past the 45 s call backstop on hosted runners
+    when it rendered both (47.56 s on 2026-12-25)."""
+    # Default posters.html and overview_page stay 100% identical to the 2-poster 1..324 build.
+    default_posters = render_overview.posters_page()
+    explicit_false_posters = render_overview.posters_page(include_1024=False)
+    assert default_posters.html == explicit_false_posters.html
+    assert "known-best-1-1024" not in default_posters.html
+    assert default_posters.html.count('type="application/pdf"') == 2
+    assert "square-packings-100-2026-12-14-7477d6.pdf" in default_posters.html
+    assert "square-packings-324-2026-12-14-7477d6.pdf" in default_posters.html
+    assert overview_sections.pdf_note() == overview_sections.pdf_note(include_1024=False)
+    assert "known-best-1-1024.svg" not in overview_sections.pdf_note()
+
+    staged = _staged_poster_1024(tmp_path)
+    pdf_1024 = overview_sections.PDF_1024_CARD_SPEC[0]
     loaded = render_overview.load_poster_1024_files(staged)
     assert set(loaded) == set(render_overview.POSTER_1024_FILES)
 
@@ -1150,15 +1160,6 @@ def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -
     assert 'src="known-best-1-1024.png"' in three_posters.html
     assert 'width="2400" height="1708"' in three_posters.html
     assert 'href="known-best-1-1024.svg">1 to 1,024</a>' in three_posters.html
-
-    # Homepage Download PDF and Visuals card switch cleanly when include_1024=True,
-    # while default overview_page keeps the 324-case poster unchanged.
-    default_home = render_overview.overview_page()
-    home_1024 = render_overview.overview_page(include_1024=True, poster_1024_dir=staged)
-    assert pdf_1024 not in default_home.html
-    assert 'href="square-packings-324-2026-12-14-7477d6.pdf"' in default_home.html
-    assert f'href="{pdf_1024}"' in home_1024.html
-    assert 'src="known-best-1-1024.png"' in home_1024.html
 
     # Site file copy & staleness roundtrip.
     out_site = tmp_path / "site"
@@ -1175,3 +1176,28 @@ def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -
     (staged / "known-best-1-1024.svg").unlink()
     with pytest.raises(FileNotFoundError, match=r"known-best-1-1024\.svg"):
         render_overview.load_poster_1024_files(staged)
+
+
+@pytest.fixture(scope="module")
+def default_home() -> render_overview.Page:
+    """The run's one shared render of `PAGES["index.html"]`, which is `overview_page()`.
+
+    It is a module-scoped fixture, as `site_renders` asks, so the render is setup time
+    and no test here carries it in its own call time (18.5 s locally and 23.3 s on hosted
+    shard C when the test took it in its body, 2026-12-25)."""
+    return site_renders.page("index.html")
+
+
+def test_default_homepage_keeps_the_324_case_poster(default_home: render_overview.Page) -> None:
+    """The default homepage's Download PDF and Visuals card keep the 324-case poster."""
+    assert overview_sections.PDF_1024_CARD_SPEC[0] not in default_home.html
+    assert 'href="square-packings-324-2026-12-14-7477d6.pdf"' in default_home.html
+
+
+def test_homepage_poster_card_switches_with_include_1024(tmp_path: Path) -> None:
+    """With include_1024 the homepage's Download PDF and Visuals card switch cleanly to the
+    staged 1..1024 poster."""
+    staged = _staged_poster_1024(tmp_path)
+    home_1024 = render_overview.overview_page(include_1024=True, poster_1024_dir=staged)
+    assert f'href="{overview_sections.PDF_1024_CARD_SPEC[0]}"' in home_1024.html
+    assert 'src="known-best-1-1024.png"' in home_1024.html

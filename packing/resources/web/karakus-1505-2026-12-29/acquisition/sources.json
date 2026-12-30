@@ -1,0 +1,56 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-30T02:37Z",
+  "git_scope": "A blob-filtered clone of Hakkush-07/square-packing (git clone --filter=blob:none --no-checkout) with a sparse checkout of the 26 files below at fb098468dd0c894b28db1ca261bce46affb1d104 (2026-12-30T01:41:36+03:00, 'lim c*(k)/k^(3/8) result, and reorganization of the papers and documents'), the revision jlevy/squares#1505 pins and the head when fetched. Retained: the README, licences, build pins and CI workflow; the manuscript papers/the-limiting-grid-deficiency-in-square-packing (LaTeX and PDF); the proof outline docs/grid-deficiency.md and the inputs table of docs/verification.md; the 12 Lean files under SquarePacking/ that hold the statements the issue links and the definitions they use (the packing model, minimumSide, cStar, packingDeficiency, gridRatio, the constant critical, the eventual bound 18000); and verification/Signatures.lean, Axioms.lean and Imports.lean. The rest of the tree (3,235 files, 2,578 of them Lean) is pinned by the commit; the import closure of SquarePacking.Deficiency.SharpLimit, read from Git objects, is receipts/lean-closure.json.gz. Nothing in this acquisition ran upstream code.",
+  "sources": [
+    {
+      "id": "karakus-1505",
+      "source_url": "https://github.com/Hakkush-07/square-packing",
+      "source_ref": "fb098468dd0c894b28db1ca261bce46affb1d104",
+      "source_commit": "fb098468dd0c894b28db1ca261bce46affb1d104",
+      "committed_utc": "2026-12-29T22:41:36Z",
+      "git_tree": "7d536467119bcfe2cdeaaee4ae91acb9f9139569",
+      "archived_path": "packing/resources/web/karakus-1505-2026-12-29/square-packing",
+      "subtree_manifest": "packing/resources/web/karakus-1505-2026-12-29/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "README.md",
+        "LICENSE",
+        "LICENSE-CC-BY-4.0",
+        "lean-toolchain",
+        "lakefile.toml",
+        "lake-manifest.json",
+        ".github/workflows/verify.yml",
+        "papers/the-limiting-grid-deficiency-in-square-packing.tex",
+        "papers/the-limiting-grid-deficiency-in-square-packing.pdf",
+        "docs/grid-deficiency.md",
+        "docs/verification.md",
+        "SquarePacking/Geometry/Basic.lean",
+        "SquarePacking/Deficiency/Basic.lean",
+        "SquarePacking/Deficiency/Asymptotics.lean",
+        "SquarePacking/Deficiency/Coefficients/Limits.lean",
+        "SquarePacking/Deficiency/Wall.lean",
+        "SquarePacking/Deficiency/WallSequence.lean",
+        "SquarePacking/Deficiency/SharpLimit.lean",
+        "SquarePacking/Deficiency/SharpLimit/Bounds.lean",
+        "SquarePacking/Deficiency/Thresholds/Basic.lean",
+        "SquarePacking/Deficiency/Thresholds/Growth.lean",
+        "SquarePacking/Deficiency/Thresholds/Endpoints.lean",
+        "SquarePacking/Deficiency/Thresholds/Numerical.lean",
+        "verification/Signatures.lean",
+        "verification/Axioms.lean",
+        "verification/Imports.lean"
+      ],
+      "subtree_file_count": 26,
+      "subtree_total_bytes": 2071350,
+      "retained_file_count": 26,
+      "retained_total_bytes": 2071350,
+      "compressed": [],
+      "pinned_only": [],
+      "license": "Apache-2.0 for the original Lean source, verification scripts and build configuration (LICENSE); Creative Commons Attribution 4.0 International (CC BY 4.0) for the manuscripts in papers/ and their included sources, the README, the original Markdown documents in docs/, papers/ and verification/, and the original figures and animations (LICENSE-CC-BY-4.0), by Hakan Karaku\u015f (README.md). README.md states: 'ChatGPT assisted in developing the mathematical arguments. Codex assisted with the Lean formalization.'",
+      "claims": [
+        "jlevy/squares#1505: liminf D(k)/k^{3/8} >= 64/18^{3/8} = 21.649744958... with no hypothesis, where D(k) = c*(k) + 1 is the fewest deletions from a k x k grid that let the rest fit in a strictly smaller square, and the same lower bound for c*(k) (SquarePacking.Deficiency.WallSequence.critical_le_liminf, SquarePacking.Deficiency.SharpLimit.grid_liminf; papers/the-limiting-grid-deficiency-in-square-packing.tex).",
+        "jlevy/squares#1505: lim c*(k)/k^{3/8} = 64/18^{3/8}, in Lean under the explicit hypothesis limsup c*(k)/k^{3/8} <= 64/18^{3/8}, which SquarePacking.Deficiency.SharpLimit.grid_limsup_of_hosono derives from Hiroaki Hosono's Theorem 2 estimate c*(k) <= 64 (sqrt 2/6)^{3/4} k^{3/8} + O(k^{7/20}) (jlevy/squares#1249) (SquarePacking.Deficiency.SharpLimit.grid_limit; verification/Signatures.lean lines 5899-5957)."
+      ]
+    }
+  ]
+}

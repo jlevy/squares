@@ -1,8 +1,8 @@
 {
   "figure": {
     "composites": [
-      {"columns":10,"layout":"10 by 10, row-major n=1..100","range":{"count":100,"first_n":1,"last_n":100},"rows":10,"square_count":5050,"stem":"known-best-1-100","totals":{"degree_derived_here":81,"degree_known":98,"degree_recorded_upstream":17,"exact_value_known":98,"lower_bound_correction":16,"lower_bound_first_proved_here":0,"lower_bound_recent_result":81,"only_known_numerically":2,"proved_optimal":57,"rigidity_catalogue_annotated":1,"rigidity_established":13,"rigidity_known":14}},
-      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":121,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}}
+      {"columns":10,"layout":"10 by 10, row-major n=1..100","range":{"count":100,"first_n":1,"last_n":100},"rows":10,"square_count":5050,"stem":"known-best-1-100","totals":{"degree_derived_here":80,"degree_known":98,"degree_recorded_upstream":18,"exact_value_known":98,"lower_bound_correction":16,"lower_bound_first_proved_here":0,"lower_bound_recent_result":81,"only_known_numerically":2,"proved_optimal":57,"rigidity_catalogue_annotated":1,"rigidity_established":13,"rigidity_known":14}},
+      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":220,"degree_known":318,"degree_recorded_upstream":98,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":121,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}}
     ],
     "entries": [
       {
@@ -1359,7 +1359,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":2,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"7 + (1/2)sqrt(2)","minimal_polynomial":"2*s**2 - 28*s + 97 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(52) ≥ 7.587548","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.58754859"},
+        "lower": {"correction":false,"display":"s(52) ≥ 7.597885","evidence":["E-de-winter-1454-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.59788518"},
         "n": 52,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -1385,7 +1385,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":2,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"(13/2) + (1/2)sqrt(7)","minimal_polynomial":"2*s**2 - 26*s + 81 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(53) ≥ 7.651936","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.6519366"},
+        "lower": {"correction":false,"display":"s(53) ≥ 7.675994","evidence":["E-de-winter-1454-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.67599426"},
         "n": 53,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -1411,7 +1411,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":4,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"7 - (1/2)sqrt(2) + sqrt(1 + sqrt(2))","minimal_polynomial":"4*s**4 - 112*s**3 + 1164*s**2 - 5304*s + 8897 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(54) ≥ 7.715526","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.71552654"},
+        "lower": {"correction":false,"display":"s(54) ≥ 7.738561","evidence":["E-de-winter-1454-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.73856132"},
         "n": 54,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -1463,7 +1463,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"8","minimal_polynomial":"s - 8 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(56) ≥ 7.845932","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.84593232"},
+        "lower": {"correction":false,"display":"s(56) ≥ 7.861214","evidence":["E-de-winter-1454-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.8612148"},
         "n": 56,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -1885,19 +1885,19 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"9","minimal_polynomial":"s - 9 = 0","state":"closed-form"},
+        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"1799912572716001991838837223701/200000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(72) ≥ 8.833006","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"8.83300629"},
         "n": 72,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"9.0","source_url":null,"witness_id":"W-known-best-n072","witness_path":"packing/witnesses/known-best/n-072.yaml"},
+          "assessed_geometry": {"reported_side":"8.9995628635800100","source_url":"https://github.com/jlevy/squares/blob/main/packing/cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert","witness_id":"W-known-best-n072","witness_path":"packing/witnesses/known-best/n-072.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
               "evidence_refs": ["E-translation-escape-not-rigid"],
               "method": "numerical-multiprecision",
               "property": "not-rigid",
-              "scope": "Square 63 of the retained witness (witness id 64) translates 1 along (0, 1) with the packing still valid, so the configuration admits a non-trivial feasible motion; 9 of its 72 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
+              "scope": "Square 4 of the retained witness (witness id 5) translates 0.265631 along (0, -1) with the packing still valid, so the configuration admits a non-trivial feasible motion; 4 of its 72 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
               "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
             }
           ],
@@ -1907,12 +1907,12 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(72) ≤ 9","provenance":"frontier","relation":"upper-bound","value":"9.0"}
+        "side": {"display":"s(72) ≤ 8.999563","provenance":"frontier","relation":"upper-bound","value":"8.9995628635800100"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"9","minimal_polynomial":"s - 9 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(73) ≥ 8.889431","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"8.88943193"},
+        "lower": {"correction":false,"display":"s(73) ≥ 8.892846","evidence":["E-de-winter-1454-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"8.89284678"},
         "n": 73,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -2316,7 +2316,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"9882451030481246819427281665997/1000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
-        "lower": {"correction":false,"display":"s(88) ≥ 9.710299","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"9.71029967"},
+        "lower": {"correction":false,"display":"s(88) ≥ 9.726043","evidence":["E-de-winter-1454-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"9.72604364"},
         "n": 88,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -2342,7 +2342,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":2,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"5 + (7/2)sqrt(2)","minimal_polynomial":"2*s**2 - 20*s + 1 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(89) ≥ 9.756313","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"9.75631387"},
+        "lower": {"correction":false,"display":"s(89) ≥ 9.777536","evidence":["E-de-winter-1454-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"9.7775365"},
         "n": 89,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -2368,7 +2368,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"283097290828433062400431254317097234439248852683102663418830216278332305959948738073773183281942509413305771080804753939783330863242170157550095973633087579198725959676783372420698609802953140657026017770845629744797804232145558959033371397710077808634454134575706283302518427812327221303833665806574374705101515921453620227217593400189656345684165330864292579767547387692201466190355530349739303723417126974888/28326615239379221810789364416434129669968904915114686353407118880620204374076650817760256940140475028161650688247701507442230362442862468879030277447161537073203535093323841480528455941097931502809848111311591800870227400461072285543158038901167057151654964432810489360950928816799550744689987469637659738662545878209056999259353234520372047980341155930915414876001901644295646775136930961803283801563962353985","minimal_polynomial":null,"state":"minimal-polynomial"},
-        "lower": {"correction":false,"display":"s(90) ≥ 9.809448","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"9.80944804"},
+        "lower": {"correction":false,"display":"s(90) ≥ 9.825452","evidence":["E-de-winter-1454-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"9.82545282"},
         "n": 90,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -7425,7 +7425,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"17","minimal_polynomial":"s - 17 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(281) ≥ 16.970000","evidence":["E-de-winter-1330-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"16.97"},
+        "lower": {"correction":false,"display":"s(281) ≥ 16.978210","evidence":["E-de-winter-1453-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"16.97821044921875"},
         "n": 281,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -7788,19 +7788,19 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"553063841542407407713002634126943154245598172199431219026070886235005022643269/31250000000000000000000000000000000000000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
+        "exactness": {"degree":2,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"(17+13*sqrt(2))/2","minimal_polynomial":"4s^2-68s-49=0","state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(295) ≥ 17.365178","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.36517892"},
         "n": 295,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"17.6980429293570371","source_url":"https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n295.cert","witness_id":"W-known-best-n295","witness_path":"packing/witnesses/known-best/n-295.yaml"},
+          "assessed_geometry": {"reported_side":"17.6923881554251179","source_url":"https://github.com/JoostdeWinter/square-packing/blob/4d6eee8452be668e85e58aa1da9be3ebe4be094e/n295_dec25/n295.yaml","witness_id":"W-known-best-n295","witness_path":"packing/witnesses/known-best/n-295.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
               "evidence_refs": ["E-translation-escape-not-rigid"],
               "method": "numerical-multiprecision",
               "property": "not-rigid",
-              "scope": "Square 0 of the retained witness (witness id 1) translates 0.125144 along (0.873046, 0.487637) with the packing still valid, so the configuration admits a non-trivial feasible motion; 267 of its 295 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
+              "scope": "Square 2 of the retained witness (witness id 3) translates 0.12132 along (-0.707107, 0.707107) with the packing still valid, so the configuration admits a non-trivial feasible motion; 22 of its 295 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
               "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
             }
           ],
@@ -7810,7 +7810,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(295) ≤ 17.698043","provenance":"frontier","relation":"upper-bound","value":"17.6980429293570371"}
+        "side": {"display":"s(295) ≤ 17.692389","provenance":"frontier","relation":"upper-bound","value":"17.6923881554251179"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -8029,26 +8029,19 @@
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
-        "exactness": {
-          "degree": 1,
-          "degree_provenance": "frontier",
-          "degree_recorded_upstream": true,
-          "exact_form": "1261077541855581416719787694345358253299903676103027342676285013038071183210748799627928408433510057286528547694817870277123258020101880789734316552323159553535970152254576550320596553272554593754548960986520773562915572879178706007987261966769214787987229644522156683730711069279471799490756080277566071032131509600200566873247473574679429438440506382407985449085863277253828143025836684126017596694766433299594664284877721111918330585967223832879778803930754783400643048236601663658156927842682977379030288276635539681394123570529470733648268042223680183762595301908446672973252528034861564170579310320576919756525817899083392701342396635885265909274728906411881987540843170601770822553860498053063723796904010057420902814289726941452499/70368923383016490346476259218909279975984971109759540040842304268864941834816701641461964277823356037157604543684491382521489790526721563183714929601302766759815405353134351386686718499549171441598309692579462034233009335464273829389223207350149478153027194288482509331388343968840828197607225187154553043566113180617397395630884731765398809066118351873686532851544269764257168034469863060373872276368011510951022373779940895460932724783635371230408050854163872412529949085941090995752060093729350951704060449022313690070146588752209924061221564555632630827462407640216620327921465083976041738059763520649171932431887269240074056197484089049841285999699356011915623054895359177034740178783100829239253102966387118092564560506542214246840",
-          "minimal_polynomial": null,
-          "state": "minimal-polynomial"
-        },
+        "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"17918005472825851901037404909740017218454391992834236051331483/1000000000000000000000000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
         "lower": {"correction":false,"display":"s(304) ≥ 17.631695","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.63169539"},
         "n": 304,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
-          "assessed_geometry": {"reported_side":"17.92094409334024207","source_url":"https://github.com/user-attachments/files/35205234/rational-enclosures.zip#304/candidate.json.gz","witness_id":"W-known-best-n304","witness_path":"packing/witnesses/known-best/n-304.yaml"},
+          "assessed_geometry": {"reported_side":"17.9180054728258520","source_url":"https://github.com/user-attachments/files/36821104/Nevska-Seven-Refined.zip#Nevska-Seven-Refined/witnesses/n304.yaml","witness_id":"W-known-best-n304","witness_path":"packing/witnesses/known-best/n-304.yaml"},
           "assessments": [
             {
               "assurance": "numerically-checked",
               "evidence_refs": ["E-translation-escape-not-rigid"],
               "method": "numerical-multiprecision",
               "property": "not-rigid",
-              "scope": "Square 0 of the retained witness (witness id 1) translates 0.000013 along (-0.325667, -0.945484) with the packing still valid, so the configuration admits a non-trivial feasible motion; 106 of its 304 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
+              "scope": "Square 0 of the retained witness (witness id 1) translates 0.009769 along (0, -1) with the packing still valid, so the configuration admits a non-trivial feasible motion; 70 of its 304 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
               "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
             }
           ],
@@ -8058,7 +8051,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(304) ≤ 17.920945","provenance":"frontier","relation":"upper-bound","value":"17.92094409334024207"}
+        "side": {"display":"s(304) ≤ 17.918006","provenance":"frontier","relation":"upper-bound","value":"17.9180054728258520"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -8323,7 +8316,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"18","minimal_polynomial":"s - 18 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(315) ≥ 17.927417","evidence":["E-de-winter-1325-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.92741787"},
+        "lower": {"correction":false,"display":"s(315) ≥ 17.936279","evidence":["E-de-winter-1453-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.936279296875"},
         "n": 315,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -8349,7 +8342,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"18","minimal_polynomial":"s - 18 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(316) ≥ 17.975000","evidence":["E-de-winter-1351-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.975"},
+        "lower": {"correction":false,"display":"s(316) ≥ 17.994506","evidence":["E-de-winter-1453-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"17.9945068359375"},
         "n": 316,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -8584,7 +8577,7 @@
     "generated_by": "python -m devtools.build_composite_figure_data",
     "provenance_vocabulary": {"absent":"No source on hand supplies it. Not a claim that the fact is unknown to mathematics.","catalogue":"Transcribed here from the retained catalogue, not carried by the frontier record.","derived":"Computed by this repository from a fact it already holds.","frontier":"Read from the case's frontier record, which transcribes a retained source."},
     "range": {"count":324,"first_n":1,"last_n":324},
-    "totals": {"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":121,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}
+    "totals": {"degree_derived_here":220,"degree_known":318,"degree_recorded_upstream":98,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":121,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}
   },
   "softschema": {"contract":"packing.squares:CompositeFigure/v1","envelope":"figure","schema":"composite-figure.schema.yaml","status":"enforced"}
 }

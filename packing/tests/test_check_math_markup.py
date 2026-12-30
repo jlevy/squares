@@ -32,6 +32,11 @@ DOCUMENT_MAP = textwrap.dedent(
     documents:
       - {path: STATUS.md, role: generated-view, authority: generated, lifecycle: generated}
       - {path: guide.md, role: tutorial, authority: current, lifecycle: maintained}
+    collections:
+      - pattern: generated/*/README.md
+        role: generated-view
+        authority: generated
+        lifecycle: generated
     exclusions:
       - pattern: archive/**/*.md
         reason: Source-faithful transcriptions.
@@ -53,6 +58,7 @@ def repo(tmp_path: Path) -> Path:
     _write(tmp_path, "guide.md", "# Guide\n\nThe bound $s(11) \\ge 31/8$ for `T-018`.\n")
     _write(tmp_path, "notes.md", "An unmigrated `s(11) ≥ 31/8`.\n")
     _write(tmp_path, "STATUS.md", "A generated `n = 11`.\n")
+    _write(tmp_path, "generated/run-1/README.md", "A generated collection `n = 11`.\n")
     _write(tmp_path, "archive/paper/source.md", "Archived `n = 11`.\n")
     _write(tmp_path, "reviews/quoted.md", "Quoted `n = 11`.\n")
     _write(tmp_path, ".agents/skills/x/SKILL.md", "A skill's `n = 11`.\n")
@@ -62,7 +68,7 @@ def repo(tmp_path: Path) -> Path:
 def test_scope_sorts_every_markdown_file(repo: Path) -> None:
     files = scope(repo)
     assert files.eligible == {"guide.md", "notes.md"}
-    assert files.generated == {"STATUS.md"}
+    assert files.generated == {"STATUS.md", "generated/run-1/README.md"}
     assert files.excluded == {
         "archive/paper/source.md": "document-map exclusion",
         "reviews/quoted.md": "flowmark exclusion",
@@ -193,7 +199,7 @@ def test_the_command_reports_the_backlog(
     assert main(["--register", str(register), "--repo", str(repo), "--backlog"]) == 0
     output = capsys.readouterr().out
     assert "1 of 2 hand-written Markdown files not yet migrated" in output
-    assert "1 generated views move at their renderers" in output
+    assert "2 generated views move at their renderers" in output
     assert "3 excluded (document-map exclusion 1, flowmark exclusion 1, tool-owned 1)" in output
     assert "    notes.md" in output
 

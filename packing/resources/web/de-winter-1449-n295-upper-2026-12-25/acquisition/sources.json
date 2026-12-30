@@ -1,0 +1,94 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-27T13:34Z",
+  "git_scope": "A checkout of JoostdeWinter/square-packing at commit 4d6eee8452be668e85e58aa1da9be3ebe4be094e (committed 2026-12-25T13:46:23Z, 'Add an exact packing of 295 squares'), the commit audited in docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md for jlevy/squares#1449 (filed 2026-12-25 by Joost de Winter, @JoostdeWinter; bead think-9g32). The scope is the root LICENSE (MIT) and the n295_dec25/ folder. Under OR-18, zero third-party source bytes are retained in Git; every upstream file is pinned by digest only and the exact Q(sqrt(2)) witness is stored as the first-party derived fact facts/alg-n-295.yaml.gz. No source program ran in writing this packet.",
+  "sources": [
+    {
+      "id": "de-winter-1449-n295-upper-2026-12-25",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "4d6eee8452be668e85e58aa1da9be3ebe4be094e",
+      "source_commit": "4d6eee8452be668e85e58aa1da9be3ebe4be094e",
+      "committed_utc": "2026-12-25T13:46:23Z",
+      "git_tree": "54ca710c243e0a35fc4648c33396f2469d474ebd",
+      "archived_path": "packing/resources/web/de-winter-1449-n295-upper-2026-12-25/source",
+      "subtree_manifest": "packing/resources/web/de-winter-1449-n295-upper-2026-12-25/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "n295_dec25"
+      ],
+      "subtree_file_count": 10,
+      "subtree_total_bytes": 163030,
+      "retained_file_count": 0,
+      "retained_total_bytes": 0,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "LICENSE",
+          "bytes": 1072,
+          "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+          "reason": "MIT root license pinned by digest only under OR-18 (zero third-party source bytes in Git)."
+        },
+        {
+          "path": "n295_dec25/README.md",
+          "bytes": 2132,
+          "sha256": "421fa71b280286dfa3fa65764e55e31412fdfcabe693719bbec0f3e28a6790f3",
+          "reason": "Source README pinned by digest only under OR-18."
+        },
+        {
+          "path": "n295_dec25/SHA256SUMS",
+          "bytes": 637,
+          "sha256": "38a16267cef92fba3624003a7643b51c361cb086f49d44bea39f5c0faa9c3c10",
+          "reason": "Source digest listing pinned by digest only under OR-18."
+        },
+        {
+          "path": "n295_dec25/n295.png",
+          "bytes": 82973,
+          "sha256": "bf3a7e32664da306f3128b1b40d870f943a057e13240b700e03644aff44b6e4d",
+          "reason": "Raster figure of the packing, which decides nothing; pinned by digest only under OR-18."
+        },
+        {
+          "path": "n295_dec25/n295.yaml",
+          "bytes": 39704,
+          "sha256": "7b153eaa34385bb3970cd0293718e4c539c14f130dfce96b6011f2b0e6019894",
+          "reason": "Exact Q(sqrt(2)) Witness/v2 center-basis certificate pinned by digest under OR-18; exact geometry retained as first-party derived fact facts/alg-n-295.yaml.gz."
+        },
+        {
+          "path": "n295_dec25/n295_exact.json",
+          "bytes": 19518,
+          "sha256": "2bfa49f2b0e8ea3d82a9276240a1657902b5bd8ec0ece24e5c1258f9823f041e",
+          "reason": "Redundant JSON encoding of the identical Q(sqrt(2)) packing (verified square-for-square match in Stage 4 review); pinned by digest only under OR-18."
+        },
+        {
+          "path": "n295_dec25/search/search.cpp",
+          "bytes": 13791,
+          "sha256": "e6a61658327a3b9ea212b2b18912d760c6c16dd59c03c82bcc774795eb395791",
+          "reason": "Author's search programs, not relied on and never executed in writing this packet; pinned by digest only under OR-18."
+        },
+        {
+          "path": "n295_dec25/search/squeeze.cpp",
+          "bytes": 676,
+          "sha256": "4d0c1103789281383afd5eae068a68c941041d767d558e0a3701a7c6840c3515",
+          "reason": "Author's search programs, not relied on and never executed in writing this packet; pinned by digest only under OR-18."
+        },
+        {
+          "path": "n295_dec25/verification.log",
+          "bytes": 553,
+          "sha256": "39121e350c2bde352e1e57916e56e400d23f49ca495d57f9f71ddae1539389a9",
+          "reason": "Author's own verification log, not relied on; pinned by digest only under OR-18."
+        },
+        {
+          "path": "n295_dec25/verify.py",
+          "bytes": 1974,
+          "sha256": "e4208aa14edbc4e5ed86a35d837fafad8abcc4e08e57726c89285b0b76e9cb22",
+          "reason": "Author's own verification script, not relied on and never executed in writing this packet; pinned by digest only under OR-18."
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit 4d6eee8452be668e85e58aa1da9be3ebe4be094e. Under OR-18, no upstream file is copied into Git; the packet pins all upstream digests and retains only the first-party derived Witness/v2 fact and verification receipts.",
+      "claims": [
+        "n295_dec25/n295.yaml states an exact Q(sqrt(2)) Witness/v2 center-basis packing of 295 unit squares with exact side (17 + 13*sqrt(2))/2 (minimal polynomial 4s^2 - 68s - 49 = 0, decimal 17.6923881554251178..., 12-place ceiling 17.692388155426), beating standing T-370 (17.6980429293570371) by 5.6547739319e-3.",
+        "n295_dec25/n295_exact.json states the identical 295-square Q(sqrt(2)) packing (verified exact ordered square-for-square match in docs/project/reviews/review-2026-12-27-de-winter-1449-n295-exact-sqrt2.md).",
+        "Issue #1449 discloses Claude Opus 5.6 assistance under Joost de Winter's direction and claims feasibility only (no priority or optimality claim). No source program ran in writing this packet."
+      ]
+    }
+  ]
+}

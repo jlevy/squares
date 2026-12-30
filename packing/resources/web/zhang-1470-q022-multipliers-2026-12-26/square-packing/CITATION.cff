@@ -1,0 +1,236 @@
+cff-version: 1.2.0
+message: "Cite Square Packing for the Lean formalization and verification code. For a result with a paper, cite the corresponding entry in references."
+type: software
+title: Square Packing
+authors:
+  - given-names: Hakan
+    family-names: Karakuş
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/Hakkush-07/square-packing"
+references:
+  - type: unpublished
+    title: The cost of half a unit in square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-half-a-unit-in-square-packing.pdf"
+  - type: unpublished
+    title: One more square above a grid
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/one-more-square-above-a-grid.pdf"
+  - type: unpublished
+    title: Extra squares and a fixed tilt
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/extra-squares-and-a-fixed-tilt.pdf"
+  - type: unpublished
+    title: Tilted rows above a square grid
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/tilted-rows-above-a-square-grid.pdf"
+  - type: unpublished
+    title: Three orientations suffice for optimal-order square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-suffice-for-optimal-order-square-packing.pdf"
+  - type: unpublished
+    title: Two-orientation square packing near integers
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/two-orientation-square-packing-near-integers.pdf"
+  - type: unpublished
+    title: Three orientations are necessary at large noninteger optima
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/three-orientations-are-necessary-at-large-noninteger-optima.pdf"
+  - type: unpublished
+    title: Upright squares and diamonds
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/upright-squares-and-diamonds.pdf"
+  - type: unpublished
+    title: How many orientations does strict compression need?
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/how-many-orientations-does-strict-compression-need.pdf"
+  - type: unpublished
+    title: Tilt scales and one extra square
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/tilt-scales-and-one-extra-square.pdf"
+  - type: unpublished
+    title: Which tilt thresholds can be sharp together?
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/which-tilt-thresholds-can-be-sharp-together.pdf"
+  - type: unpublished
+    title: Six deletions from a square grid
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/six-deletions-from-a-square-grid.pdf"
+  - type: unpublished
+    title: Seven deletions from a square grid
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/seven-deletions-from-a-square-grid.pdf"
+  - type: unpublished
+    title: How little can half a unit cost?
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/how-little-can-half-a-unit-cost.pdf"
+  - type: unpublished
+    title: Unit squares in strips of width below two
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/unit-squares-in-strips-of-width-below-two.pdf"
+  - type: unpublished
+    title: Thirteen squares that prevent compression
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/thirteen-squares-that-prevent-compression.pdf"
+  - type: unpublished
+    title: Smaller squares for Göbel packings
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/smaller-squares-for-goebel-packings.pdf"
+  - type: unpublished
+    title: Changing the outer layer of a Göbel square
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/changing-the-outer-layer-of-a-goebel-square.pdf"
+  - type: unpublished
+    title: Separating the two directions in square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/separating-the-two-directions-in-square-packing.pdf"
+  - type: unpublished
+    title: Middle angles in square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/middle-angles-in-square-packing.pdf"
+  - type: unpublished
+    title: Square packing just below an integer
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/square-packing-just-below-an-integer.pdf"
+  - type: unpublished
+    title: Two angle thresholds for square deficiency
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/two-angle-thresholds-for-square-deficiency.pdf"
+  - type: unpublished
+    title: Twelve steps and a reusable corner
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/twelve-steps-and-a-reusable-corner.pdf"
+  - type: unpublished
+    title: The cost of shrinking a perfectly tiled square
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf"
+  - type: unpublished
+    title: A counterexample to Nagamochi's scoring lemma and a new rectangle packing bound
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    doi: "10.48550/arXiv.2609.37410"
+    url: "https://arxiv.org/abs/2609.37410"
+  - type: unpublished
+    title: From square packing to cube packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/from-square-packing-to-cube-packing.pdf"
+  - type: unpublished
+    title: From square packing to hypercube packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/from-square-packing-to-hypercube-packing.pdf"
+  - type: unpublished
+    title: Twenty-two unit cubes require a cube of side three
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/twenty-two-unit-cubes-require-a-cube-of-side-three.pdf"
+  - type: unpublished
+    title: Twenty squares from 114 cubes
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/twenty-squares-from-114-cubes.pdf"
+  - type: unpublished
+    title: Asymptotic bounds for deficiency and wasted volume in cube packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/asymptotic-bounds-for-deficiency-and-wasted-volume-in-cube-packing.pdf"
+  - type: unpublished
+    title: On the optimal piercing density of unit squares
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/on-the-optimal-piercing-density-of-unit-squares.pdf"
+  - type: unpublished
+    title: Fractional piercing at side three
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/fractional-piercing-at-side-three.pdf"

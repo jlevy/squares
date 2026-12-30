@@ -810,7 +810,7 @@ def results_navigation_seen(browser: Any) -> dict[int, dict[str, Any]]:
             initial = page.evaluate(STATE)
             all_results = page.locator("a[data-all-results]")
             sync_api.expect(all_results).to_have_text(
-                re.compile("^All Results$", re.IGNORECASE)
+                re.compile("^Results Table$", re.IGNORECASE)
             )
             bounds = all_results.bounding_box()
             assert bounds is not None
@@ -822,7 +822,7 @@ def results_navigation_seen(browser: Any) -> dict[int, dict[str, Any]]:
             destination = f"{origin}results.html?s=4#all-results"
             sync_api.expect(page).to_have_url(destination)
             sync_api.expect(
-                page.get_by_role("heading", name="All Results", exact=True)
+                page.get_by_role("heading", name="Results Table", exact=True)
             ).to_be_visible()
             sync_api.expect(page.locator("#all-results")).to_be_in_viewport()
             keyboard_destination = page.url
@@ -2001,11 +2001,15 @@ def test_significance_meter_spacing_rejects_oversized_boxes(
             assert item["fits"], item
             assert item["side_space"] >= 2 * (item["border"] + item["padding"]) - 0.5, item
             assert len(item["bars"]) == 5
+            # `site.css` fills the first `data-level` bars and leaves the rest outlined.
+            assert [bar["filled"] for bar in item["bars"]] == [
+                index < item["level"] for index in range(5)
+            ], item
             for bar in item["bars"]:
                 assert bar["border"] == 1
                 assert bar["height"] > 0.5 * item["font"]
                 assert bar["width"] > 0.4 * item["font"]
-                assert (bar["fill"] == "rgba(0, 0, 0, 0)") is (not bar["filled"])
+                assert bar["fill"] in {"rgba(0, 0, 0, 0)", item["color"]}, item
         oversized = page.evaluate(NEWS_FILTERS, {"meters": specimens, "meterSize": "7em"})[
             "samples"
         ]

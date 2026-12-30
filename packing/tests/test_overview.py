@@ -5,6 +5,7 @@ from __future__ import annotations
 import dataclasses
 import html
 import html.parser
+import json
 import math
 import re
 import struct
@@ -268,7 +269,7 @@ def test_the_results_table_has_its_own_page_and_the_overview_points_to_it(
     assert (
         '<p class="site-action-row site-more">'
         f'<a class="site-action" href="results.html#all-results" {attributes}>'
-        f"All Results{overview_sections.arrow_icon('right')}</a></p>"
+        f"Results Table{overview_sections.arrow_icon('right')}</a></p>"
     ) in recent
 
 
@@ -962,7 +963,8 @@ def test_the_atlas_marks_each_perfect_square_and_nothing_else_on_a_tile(
         30,
         42,
         56,
-        72,
+        # 72 left the grid for a packet house on 27 December 2026 (think-307l, T-532).
+        73,
         # 90 left the grid for a packet house on 15 November 2026 (think-i8y9, T-303).
         91,
         111,
@@ -1181,8 +1183,8 @@ def test_one_tile_a_case_is_drawn_from_its_regularized_view_where_it_has_one() -
         "Packing as published, turned to its canonical pose, John Bidwell 1998, [Kingbird]",
     )
 
-    # On 7 December 2026 (think-3iqa), T-369 re-housed 304 and settled it on the axis
-    # tool's same-side view, replacing T-273's author-regularized view.
+    # On 28 December 2026 (Wave 6 PR 4, #1443), T-575 re-housed 304 and settled it on
+    # Evan Daniel's same-side regularized view (replacing T-369's view).
     assert titles[304][1].startswith("Regularized drawing at the published side,")
     assert titles[304][1].endswith(f". {credit_line(304)}")
     assert titles[88][1].startswith("Regularized drawing at the published side,")
@@ -1788,7 +1790,7 @@ def test_the_atlas_grid_opens_each_case_in_the_case_popover(atlas_page: str) -> 
     )
     assert actions == [
         ("data-case-open", "atlas.html", "Open the Case Record"),
-        ("data-case-frontier", "frontier.html", "Frontier Survey row"),
+        ("data-case-frontier", "frontier.html", "Finite Frontier row"),
         ("data-case-atlas", "atlas.html", "Atlas diagram"),
     ]
     assert "All cases" not in popover
@@ -2231,8 +2233,7 @@ _LADDER_CELL_RE = re.compile(
     r'aria-label="Significance S(?P=s_level) of 5" title="(?P<s_title>[^"]*)">'
     r'<span aria-hidden="true">(?P<s_label>S\d)</span>'
     r'<span class="site-significance-bars" aria-hidden="true">'
-    r'(?P<bars>(?:<span class="site-significance-bar" '
-    r'data-filled="(?:true|false)"></span>)*)</span></span>)'
+    r"(?P<bars>(?:<i></i>)*)</span></span>)"
     r'<span class="site-ladders-meaning">(?P<meaning>[^<]*)</span></div>)?</div>'
 )
 
@@ -2249,10 +2250,7 @@ class _LADDER_CELL:  # noqa: N801
             cell = match.groupdict()
             if cell["s_label"]:
                 bars = cell["bars"] or ""
-                assert (
-                    bars.count("site-significance-bar") == overview_sections.SIGNIFICANCE_TOP
-                ), cell
-                assert bars.count('data-filled="true"') == int(cell["s_level"] or 0), cell
+                assert bars == overview_sections.SIGNIFICANCE_BAR * 5, cell
                 cell |= {
                     "label": cell["s_label"],
                     "scale": "S",
@@ -2549,8 +2547,8 @@ def test_every_rung_chip_in_the_diagram_is_titled_with_the_rubrics_meaning(
 ) -> None:
     """The diagram's wording is `epistemics.md`'s, not a second hand-written copy: every
     `S`, `V` and `C` chip in the ladder diagram carries its rung's full meaning as its
-    title, the 2026-09-30 meanings included. Table chips carry the same meanings
-    for their tooltip explanations."""
+    title, the 2026-09-30 meanings included. Table chips read the same meanings from the
+    table's shared `data-site-rung-meanings` map rather than repeating `title` per row."""
     meanings = overview_sections.rung_meanings()
     titled = {
         cell["label"]: html.unescape(cell["title"] or "")
@@ -2562,13 +2560,16 @@ def test_every_rung_chip_in_the_diagram_is_titled_with_the_rubrics_meaning(
     assert titled["V3"].startswith("Checkable: a published or audited proof")
     assert titled["C5"].startswith("Formal confirmation: replayed here, open")
     table = results.split('id="all-results"', 1)[1]
+    shared = re.search(r'data-site-rung-meanings="([^"]+)"', table)
+    assert shared
+    assert json.loads(html.unescape(shared.group(1))) == meanings
     chips = re.findall(r'<span class="site-chip site-rung-fill"([^>]*)>([VC]\d)</span>', table)
     assert chips
     assert any(label == "V3" for _, label in chips)
     for attributes, label in chips:
         assert f'data-rung="{label[0]}"' in attributes
         assert f'data-level="{label[1:]}"' in attributes
-        assert f'title="{html.escape(meanings[label], quote=True)}"' in attributes
+        assert "title=" not in attributes
 
 
 def test_the_ladder_diagram_is_its_own_component_on_the_shared_tokens() -> None:
@@ -2638,7 +2639,7 @@ def test_every_record_link_is_on_main_or_a_site_page(overview: overview_data.Ove
         for link in result.records:
             assert (
                 link.url.startswith(f"{REPO_URL}/blob/{DEFAULT_BRANCH}/")
-                or link.url == "frontier.html"
+                or link.url in {"frontier.html", "asymptotics.html"}
                 or re.fullmatch(r"cases/\d+\.html", link.url)
             ), (result.id, link)
 
@@ -2676,14 +2677,12 @@ def test_the_document_cards_lead_with_readme_and_epistemics(
     ) == [
         "readme",
         "epistemics",
-        "synopsis",
         "conventions",
         "development",
     ]
     assert re.findall(r">Expand ([A-Za-z.]+)<", documentation) == [
         "README.md",
         "epistemics.md",
-        "SYNOPSIS.md",
         "conventions.md",
         "development.md",
     ]
@@ -3596,8 +3595,7 @@ RUNG_CHIP = re.compile(
     r'aria-label="[^"]*"(?: title="[^"]*")?><span aria-hidden="true">)'
     r"([SVC]\d)</span>"
     r'(?:<span class="site-significance-bars" aria-hidden="true">'
-    r'(?:<span class="site-significance-bar" '
-    r'data-filled="(?:true|false)"></span>)*</span></span>)?'
+    r"(?:<i></i>)*</span></span>)?"
 )
 
 #: The order the site lists a result's rungs in: significance first (think-ucon).
@@ -3672,9 +3670,7 @@ def test_each_results_row_shows_its_rungs_significance_first(
     for result in overview.results:
         chips = overview_sections.ladder_chips(result)
         level = overview_sections.significance(result)
-        mark = overview_sections.significance_mark(
-            level, overview_sections.rung_meanings()[f"S{level}"]
-        )
+        mark = overview_sections.significance_mark(level)
         rows = [_row(results, result.id)]
         if result.id in recent:
             rows.append(_recent_row(table, result.id))
@@ -3997,11 +3993,12 @@ def test_every_result_shows_its_kind(
             assert f' data-kind="{kind}" ' in row.split(">", 1)[0], result.id
             assert f">{under}</td>" in row, result.id
             assert row.count(chip) == 1, result.id
+        asymptotic = check_results.is_asymptotic(result.record["scope"])
         if result.standing == render_recent_results.NO_STANDING:
-            assert kind not in check_results.BOUND_KINDS, result.id
-        if kind not in check_results.BOUND_KINDS:
+            assert kind not in check_results.BOUND_KINDS or asymptotic, result.id
+        if kind not in check_results.BOUND_KINDS or asymptotic:
             # Superseded only where the entry declares a later result that implies the
-            # whole of it (`superseded_by`, think-nlo0).
+            # whole of it (`superseded_by`, think-nlo0, think-pz9e).
             declared = result.record.get("superseded_by") or []
             whole = any(item["extent"] == "whole" for item in declared)
             assert overview_sections.is_superseded(result) is whole, result.id
@@ -4267,6 +4264,9 @@ def test_only_t060_of_the_s5_results_still_holds(overview: overview_data.Overvie
         "T-439",
         "T-442",
         "T-443",
+        "T-540",
+        "T-541",
+        "T-542",
     }
 
 
@@ -4384,7 +4384,7 @@ PROBLEM_STATEMENT = (
         "only to lie between an upper bound "
         "(the size of the enclosing square for the tightest packing ever discovered, such "
         "as $s(29) \\le 5.934$) and a lower bound (a size below which it is proved that no "
-        "packing can exist, such as the reported $s(29) \\ge 5.89$)."
+        "packing can exist, such as the reported $s(29) \\ge 5.93383346267692$)."
     ),
 )
 
@@ -4466,7 +4466,7 @@ SITE_STATEMENT = (
     ),
     "Contributions include:",
     (
-        "Other new results are tabulated on the Results page. "
+        "Other new results are tabulated on the Results Table. "
         "See the Contributor Profiles for credited contributors and authors."
     ),
     (
@@ -4571,7 +4571,7 @@ def test_the_sites_own_statement_follows_readmes_introduction(
         ("cases/11.html", "eleven squares"),
         ("results.html#t-064", "an infinite family"),
         ("verification.html#verification-ladders", "AI-assisted verification"),
-        ("results.html", "Results page"),
+        ("results.html", "Results Table"),
         (
             "news.html#changelog-entry-overbeck-n17-candidate-proof",
             "candidate proof for seventeen squares",
@@ -5253,9 +5253,7 @@ def test_a_recent_result_keeps_neutral_dates_and_its_significance_marks(
     recent = overview_sections.recent_table(overview)
     for result in overview.results:
         level = overview_sections.significance(result)
-        mark = overview_sections.significance_mark(
-            level, overview_sections.rung_meanings()[f"S{level}"]
-        )
+        mark = overview_sections.significance_mark(level)
         for row in _result_rows(table, recent, result.id):
             assert f'<td class="site-col-s" data-value="{level}">{mark}</td>' in row
             assert "site-star" not in row
@@ -5413,11 +5411,12 @@ def test_card_headlines_take_the_page_titles_sans_face_and_weight() -> None:
 
 
 def test_every_heading_and_headline_shares_one_leading() -> None:
-    """One line height, 1.15, for every heading on screen: the text layer every page
-    carries sets it on `h1` to `h6`, and the site's stylesheet reads the same token for a
-    card's headline, a popover's, a case record's title, a page's subtitle and a column's
-    name in the rating ladders. Print is left to KPress, and a formula in any of them
-    takes no line of its own."""
+    """One line height, 1.15, for every heading and compact non-paragraph label on screen:
+    the text layer every page carries sets it on `h1` to `h6`, and the site's stylesheet
+    reads the same token for a card's headline, a popover's, a case record's title, a
+    page's subtitle, a column's name in the rating ladders, and wrapped asymptotics table
+    chips and theme labels. Print is left to KPress, and a formula in any heading takes no
+    line of its own."""
     text = render_overview.PAPER_TYPE_CSS.read_text(encoding="utf-8")
     assert text.count("--paper-heading-leading: 1.15;") == 1
     assert (
@@ -5432,10 +5431,12 @@ def test_every_heading_and_headline_shares_one_leading() -> None:
         ".kpress .site-hero .subtitle {",
         ".kpress .site-ladders .site-ladders-name {",
         ".kpress .site-popover :is(h1, h2, h3, h4, h5, h6),",
+        ".kpress .site-asym-table .site-asym-chip-wrap {",
+        ".kpress .site-asym-table td.site-asym-theme {",
     ):
         rule = css[css.index(selector) :]
         assert "line-height: var(--paper-heading-leading);" in rule[: rule.index("}")], selector
-    assert css.count("var(--paper-heading-leading)") == 5
+    assert css.count("var(--paper-heading-leading)") == 7
     assert "--paper-heading-leading:" not in css
     math = css[css.index(".site-page :is(h1, h2, h3, h4) :is(.kpress-math, .katex),\n") :]
     math = math[: math.index("}")]
@@ -6456,7 +6457,9 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
             assert f'href="{html.escape(link.url, quote=True)}"' in full, result.id
             label = html.escape(link.label)
             if link.url == "frontier.html":
-                label = "Frontier Survey"
+                label = "Finite Frontier"
+            elif link.url == "asymptotics.html":
+                label = "Asymptotic Frontier"
             elif match := re.fullmatch(r"cases/(\d+)\.html", link.url):
                 label = "Case record, " + overview_data.math_html(f"n = {match.group(1)}")
             elif match := re.fullmatch(r"evidence (\d+)", link.label):
@@ -6549,7 +6552,28 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: bytes). The measured ceiling tightens to 1,700,000 bytes (300,000 below
 #: `HARD_HTML_LIMIT`), leaving 374,276 bytes (82 more rows with 5,030 to spare, room
 #: through 473 results; 149 rows through 540 to the 2,000,000 hard limit).
-PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_700_000}
+#: On 24 December 2026 (`think-pz9e`), backfilling 53 historical literature results
+#: (`T-477..T-529`, 529 total) takes `results.html` to 1,875,017 bytes; the measured
+#: ceiling moves to 1,950,000 bytes (matching `site_urls.PAGE_BUDGET_EXCEPTIONS`),
+#: leaving room through 540 results.
+#: On 28 December 2026 (Wave 6 PR 3, think-752p), deduplicating the 17 static V/C/S
+#: rubric tooltip strings from every table row into one `data-site-rung-meanings` map
+#: read by `rating-tooltips.js` (keeping prepared KaTeX in both tables) reduces the
+#: 573-result page (`T-556..T-573`) from 2,024,975 to 1,897,831 bytes (P90 row 4,723
+#: bytes); the measured ceiling tightens to 1,950,000 bytes (matching
+#: `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 583 results.
+#: On 29 December 2026 (#1496, think-tqpp), T-586 and T-587 take the 587-result page to
+#: 1,955,316 bytes (P90 row 4,761 bytes), past 1,950,000; the measured ceiling moves to
+#: 2,000,000 bytes, `HARD_HTML_LIMIT` (matching `site_urls.PAGE_BUDGET_EXCEPTIONS`),
+#: leaving room through 596 results. The table's lightening is think-onf6.
+#: On 29 December 2026 (think-onf6), each significance meter's five classed bars become
+#: bare `<i></i>` that `site.css` fills from the meter's `data-level`, which reduces the
+#: 601-result page (`T-593..T-601`) from 2,004,306 to 1,837,786 bytes at ac4a4fda55 (P90
+#: row 4,460 bytes; `devtools.measure_results_page`; 1,838,594 bytes at 10e8d03bee); the
+#: measured ceiling tightens to 1,900,000 bytes (matching
+#: `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 614 results and through 637
+#: to `HARD_HTML_LIMIT`.
+PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_900_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
 #: entry of the seven days: 160 on 14 October and 40 more, then, at 1,250,000 bytes, 217
@@ -6557,8 +6581,9 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_700_00
 #: left), then, at 1,300,000 bytes, 229 on 22 October and 9 more (4,654 + 263 bytes
 #: each, in the 48,385 bytes left). A fixed count, so the room does not slide up with
 #: every registration (#514's review B, finding B1). The intake that passes the count
-#: re-measures the page, its timing included, and either lightens the table or moves
-#: the ceiling as a measured choice (`think-v1qe`): at 1,500,000 bytes, 250 on 26 October
+#: re-measures the page, its timing included, and lightens the table (`think-onf6`);
+#: while the ceiling stood below `HARD_HTML_LIMIT` it could instead move the ceiling as
+#: a measured choice (`think-v1qe`): at 1,500,000 bytes, 250 on 26 October
 #: and 17 more (4,674 bytes each, in the 81,702 bytes left), timing not re-measured; at
 #: 1,600,000 bytes, 273 on 5 November and 18 more (4,661 bytes each, in the 88,606 bytes
 #: left), timing not re-measured; at 1,512,211 bytes on 6 November the margin at 291 is
@@ -6570,8 +6595,23 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_700_00
 #: at 2,000,000 bytes, 375 on 7 December and 16 more (4,495 bytes each, in the 75,845 bytes
 #: left, 3,925 to spare), timing not re-measured; after the 13 December lightening
 #: (`think-v1qe`), at 1,700,000 bytes, 391 results (1,325,724 bytes) and 82 more (4,503
-#: bytes each, in the 374,276 bytes left, 5,030 to spare), timing not re-measured.
-RESULTS_ROOM_THROUGH = 473
+#: bytes each, in the 374,276 bytes left, 5,030 to spare), timing not re-measured; on 24
+#: December 2026 (`think-pz9e`), at 1,950,000 bytes, 529 results (1,875,017 bytes) and 11
+#: more through 540; on 29 December 2026 (#1496, think-tqpp), at 2,000,000 bytes
+#: (`HARD_HTML_LIMIT`), 587 results (1,955,316 bytes) and 9 more through 596 (4,761 +
+#: 0 bytes each, the seven days' arrivals costing the page nothing since they moved to
+#: their own page, in the 44,684 bytes left, 1,835 to spare), timing not re-measured; no
+#: later intake can move it again, and the table's lightening is think-onf6. The test
+#: asserts the count itself since 29 December 2026: review A of PR 1499 (finding A2)
+#: found that main held 585 results against a room count of 583 while it stayed green,
+#: because the projection adds no rows once the register passes the count. After the 29
+#: December 2026 lightening (think-onf6), at 1,900,000 bytes, 601 results (1,837,786
+#: bytes at ac4a4fda55) and 13 more through 614 (4,460 bytes each, in the 62,214 bytes
+#: left, 4,234 to spare; at 10e8d03bee, 61,406 left and 3,426 to spare), timing
+#: re-measured (`devtools.measure_results_page load`); the intake that passes 614 may
+#: move the ceiling one measured step to `HARD_HTML_LIMIT`, which holds 36 such rows,
+#: through 637, and past that the table is lightened again.
+RESULTS_ROOM_THROUGH = 614
 
 
 def test_no_page_carries_a_result_overview(
@@ -6611,13 +6651,22 @@ def test_no_page_carries_a_result_overview(
 def test_the_results_page_has_room_through_its_room_count(results: str) -> None:
     """The archive keeps its existing ceiling through `RESULTS_ROOM_THROUGH` results,
     at the current 90th-percentile row cost. Recent arrivals live on their own page, so
-    they no longer consume archive runway. The target remains a fixed result count."""
+    they no longer consume archive runway. The target remains a fixed result count, and
+    the test fails once the register passes it."""
     table = results[results.index("site-table site-results") : results.index("</table>")]
     found = re.findall(r'<tr id="t-\d+".*?</tr>', table, re.DOTALL)
     rows = sorted(len(row.encode()) for row in found)
     row = rows[int(len(rows) * 0.9)]
     size = len(results.encode("utf-8"))
-    more = max(0, RESULTS_ROOM_THROUGH - len(found))
+    assert len(found) <= RESULTS_ROOM_THROUGH, (
+        f"results.html holds {len(found)} results, past RESULTS_ROOM_THROUGH = "
+        f"{RESULTS_ROOM_THROUGH}: the intake that passes the count re-measures the page, "
+        "its timing included (devtools.measure_results_page), and moves the count only "
+        "with the ceiling, as the comment above RESULTS_ROOM_THROUGH says: one measured "
+        "step up to HARD_HTML_LIMIT (think-k8vt), which never moves, and past that the "
+        "table is lightened (think-onf6)"
+    )
+    more = RESULTS_ROOM_THROUGH - len(found)
     projected = size + more * row
     print(
         f"results.html: {size:,} bytes at {len(found)} results + {more} x {row:,} "
@@ -6626,6 +6675,43 @@ def test_the_results_page_has_room_through_its_room_count(results: str) -> None:
     assert projected < PAGE_CEILINGS[render_overview.RESULTS_PAGE]
     ceiling = site_urls.PAGE_BUDGET_EXCEPTIONS[render_overview.RESULTS_PAGE][0]
     assert ceiling == PAGE_CEILINGS[render_overview.RESULTS_PAGE]
+
+
+#: What a row of the results table spends on its significance meter, the label and the
+#: five bare bars (`overview_sections.significance_mark`): measured on 29 December 2026
+#: (think-onf6) by `devtools.measure_results_page`, down from 508 bytes a row on average
+#: with five classed bars.
+RESULTS_ROW_METER_BYTES = 231
+
+
+def test_a_results_row_carries_its_meter_in_its_lightened_shape(results: str) -> None:
+    """Every row of the results table holds one significance meter, five bare bars and
+    nothing more, in `RESULTS_ROW_METER_BYTES`: a class, a fill or an attribute put back
+    on the bars would cost every row again, which is the weight think-onf6 took off the
+    page. The tool's parts are the room test's rows, so the two read one page alike."""
+    from devtools import measure_results_page  # noqa: PLC0415
+
+    found = measure_results_page.measure(results)
+    shares = {share.name: share for share in found.parts}
+    bars = shares["significance bars"]
+    meter = shares["significance meter"]
+    assert bars.rows == meter.rows == found.rows
+    assert bars.most + meter.most == RESULTS_ROW_METER_BYTES, (bars, meter)
+    assert bars.total + meter.total == RESULTS_ROW_METER_BYTES * found.rows
+    table = results[results.index("site-table site-results") : results.index("</table>")]
+    marks = re.findall(
+        r'<span class="site-significance-bars" aria-hidden="true">(.*?)</span>', table
+    )
+    assert len(marks) == found.rows
+    assert set(marks) == {
+        overview_sections.SIGNIFICANCE_BAR * overview_sections.SIGNIFICANCE_TOP
+    }
+    assert (
+        found.p90_row
+        == sorted(
+            len(row.encode()) for row in re.findall(r'<tr id="t-\d+".*?</tr>', table, re.DOTALL)
+        )[int(found.rows * 0.9)]
+    )
 
 
 def test_the_site_writes_each_result_overview_once_and_drops_a_withdrawn_one(
@@ -7100,7 +7186,10 @@ def test_every_facet_a_result_row_carries_has_a_filter_and_every_filter_a_facet(
             assert _facets(html.unescape(tag)) == expected, result.id
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", expected["date"]), result.id
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", expected["added"]), result.id
-        assert re.fullmatch(r"\d+(?:-\d+)?(?: \d+(?:-\d+)?)*", expected["n"]), result.id
+        if check_results.is_asymptotic(record["scope"]):
+            assert expected["n"] in {"W(x)", "c*(k)", "δ_n", "asymptotic"}, result.id
+        else:
+            assert re.fullmatch(r"\d+(?:-\d+)?(?: \d+(?:-\d+)?)*", expected["n"]), result.id
 
 
 def test_a_results_cases_and_date_are_written_for_the_filters() -> None:
@@ -7408,7 +7497,8 @@ def test_reviewed_external_paper_titles_check_authored_references(tmp_path: Path
         render_overview.TEMPLATES / "n11-lower-bounds-explainer-article.md",
         render_overview.REPO / "TUTORIAL.md",
         render_overview.REPO / "TUTORIAL-ADVANCED.md",
-        render_overview.REPO / "SYNOPSIS.md",
+        render_overview.REPO
+        / "docs/project/research/research-2026-10-01-s-n-program-chronicle.md",
     )
     assert render_overview.paper_title_problems(sources=sources) == []
     text = " ".join("\n".join(path.read_text() for path in sources).split())
@@ -7976,15 +8066,35 @@ def test_atlas_scale_refuses_an_invalid_exact_root_declaration(
 
 
 def test_significance_is_one_box_with_five_filled_or_empty_segments() -> None:
+    """A meter is its level once, in `data-level`, and five bare bars that `site.css`
+    fills up to it, in the forced-colors palette too; no bar carries a class or a fill of
+    its own, which cost every row of `results.html` about 277 bytes (think-onf6). The
+    browser test `test_significance_meter_spacing_rejects_oversized_boxes` measures the
+    fill."""
+    bars = overview_sections.SIGNIFICANCE_BAR * overview_sections.SIGNIFICANCE_TOP
     for level in range(overview_sections.SIGNIFICANCE_TOP + 1):
         mark = overview_sections.significance_mark(level, "Importance, not assurance.")
-        assert f'aria-label="Significance S{level} of 5"' in mark
-        assert 'title="Importance, not assurance."' in mark
-        assert mark.count('class="site-significance-bar"') == 5
-        assert mark.count('data-filled="true"') == level
-        assert mark.count('data-filled="false"') == 5 - level
+        assert mark == (
+            f'<span class="site-significance" data-level="{level}" role="img" '
+            f'aria-label="Significance S{level} of 5" title="Importance, not assurance.">'
+            f'<span aria-hidden="true">S{level}</span>'
+            f'<span class="site-significance-bars" aria-hidden="true">{bars}</span></span>'
+        )
+    assert overview_sections.SIGNIFICANCE_BAR == "<i></i>"
     with pytest.raises(ValueError, match="zero and five"):
         overview_sections.significance_mark(6)
+    css = (render_overview.TEMPLATES / "site.css").read_text(encoding="utf-8")
+    fills = re.findall(
+        r'\.site-significance\[data-level="(\d)"\] > \.site-significance-bars > '
+        r":nth-child\(-n \+ (\d)\)",
+        css,
+    )
+    levels = [(str(level), str(level)) for level in range(1, 6)]
+    assert fills == levels * 2, "one fill rule a level, and again for forced colors"
+    forced = css[css.index("@media (forced-colors: active) {\n  .site-significance[") :]
+    assert forced.index("background: CanvasText;") < forced.index("}\n}")
+    assert ".site-significance-bar " not in css
+    assert ".site-significance-bar[" not in css
 
 
 def test_all_results_places_collection_actions_after_the_table(
@@ -7997,7 +8107,8 @@ def test_all_results_places_collection_actions_after_the_table(
     table_end = article.index("</table>", table)
     for destination, label in (
         ("atlas.html", "Visual Atlas"),
-        ("frontier.html", "Frontier Survey"),
+        ("frontier.html", "Finite Frontier"),
+        ("asymptotics.html", "Asymptotic Frontier"),
         ("verification.html", "Verification"),
     ):
         action = f'class="site-action" href="{destination}">{label}'
@@ -8071,7 +8182,7 @@ def test_all_results_is_one_canonical_collection_with_a_recent_compatibility_rou
     assert "recent-results.html" not in render_overview.PAGES
     assert not hasattr(render_overview, "recent_results_page")
     assert dict(render_overview.MOVED_PAGES)["recent-results.html"] == "results.html"
-    assert '<h1 id="every-result">All Results</h1>' in results
+    assert '<h1 id="every-result">Results Table</h1>' in results
     assert 'data-moved-to="results.html"' in recent_results
     assert 'rel="canonical" href="https://squaremath.org/results.html"' in recent_results
     assert "data-site-table" in results
@@ -8081,7 +8192,7 @@ def test_all_results_is_one_canonical_collection_with_a_recent_compatibility_rou
     assert "data-recent-results" not in results
     assert "data-recent-toggle" not in results
     assert 'href="recent-results.html"' not in page
-    assert page.count(f"All Results{overview_sections.arrow_icon('right')}") == 1
+    assert page.count(f"Results Table{overview_sections.arrow_icon('right')}") == 1
     assert 'href="results.html#all-results" data-all-results' in page
 
 

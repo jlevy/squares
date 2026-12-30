@@ -120,18 +120,23 @@ def _fill(rung: str) -> str:
     return f'data-rung="{_esc(rung[0])}" data-level="{_esc(rung[1:])}"'
 
 
-def _rung(label: str) -> str:
-    """A rung chip as a table prints it. The rung's full meaning is the title of the
-    diagram's chip (`_ladder_cell`), where the rubric is explained once."""
-    meaning = rung_meanings()[label]
-    return (
-        f'<span class="site-chip site-rung-fill" title="{_esc(meaning)}" '
-        f"{_fill(label)}>{_esc(label)}</span>"
-    )
+def _rung(label: str, *, titled: bool = True) -> str:
+    """A rung chip as a table or popover prints it. The rung's full meaning is the title
+    of the diagram's chip (`_ladder_cell`), where the rubric is explained once; table rows
+    omit the repeated `title` attribute and let `rating-tooltips.js` read the table's
+    shared `data-site-rung-meanings` map."""
+    title = f' title="{_esc(rung_meanings()[label])}"' if titled else ""
+    return f'<span class="site-chip site-rung-fill"{title} {_fill(label)}>{_esc(label)}</span>'
 
 
 #: The significance ladder's top rung, the most bars its mark draws.
 SIGNIFICANCE_TOP = 5
+#: One bar of a significance meter: an empty element, the shortest HTML has. `site.css`
+#: draws each bar and fills the first `data-level` of them from the meter's own level,
+#: so a bar carries no class and no fill of its own. Every row of `results.html` holds
+#: a meter, and five classed bars with a `data-filled` each cost about 277 bytes a row
+#: more than these, 166,520 bytes of the 601-result page (think-onf6).
+SIGNIFICANCE_BAR = "<i></i>"
 
 
 def significance_mark(level: int, meaning: str = "") -> str:
@@ -139,14 +144,11 @@ def significance_mark(level: int, meaning: str = "") -> str:
 
     Its ink and tooltip distinguish importance from verification and confirmation;
     one accessible image names the score while its visual segments stay decorative.
+    The bars are `SIGNIFICANCE_BAR` five times; `site.css` fills the first `level`.
     """
     if not 0 <= level <= SIGNIFICANCE_TOP:
         raise ValueError("significance must be between zero and five")
-    bars = "".join(
-        '<span class="site-significance-bar" '
-        f'data-filled="{str(index < level).lower()}"></span>'
-        for index in range(SIGNIFICANCE_TOP)
-    )
+    bars = SIGNIFICANCE_BAR * SIGNIFICANCE_TOP
     title = f' title="{_esc(meaning)}"' if meaning else ""
     return (
         f'<span class="site-significance" data-level="{level}" role="img" '
@@ -551,6 +553,7 @@ def row_detail(
     deferred: bool = False,
     fallback: str = "",
     source: str = "",
+    sprite: bool = True,
 ) -> RowDetail:
     """A table row's popover and the markup that ties its row to it.
 
@@ -581,7 +584,7 @@ def row_detail(
             f"<noscript>{fallback}</noscript>" if fallback else ""
         )
     fetched = f' data-row-pop-src="{_esc(source)}"' if source else ""
-    controls = popover_controls(target, destination=action, sprite=True)
+    controls = popover_controls(target, destination=action, sprite=sprite)
     target = _esc(target)
     attributes = f'data-row-popover="{target}" aria-label="{_esc(name)}"'
     button = (
@@ -1275,11 +1278,13 @@ def table_of_results(overview: Overview, defaults: FilterDefaults, *, here: bool
         if popover:
             popovers.append(popover)
     panels = result_popover() if here and results else "".join(popovers)
+    meanings = json.dumps(rung_meanings(), separators=(",", ":"), ensure_ascii=False)
     return (
         '<div class="site-wide">'
         + (result_filters(overview, results, defaults) if here else "")
         + '<div class="site-table-wrap">'
-        '<table class="kpress-table site-table site-results" data-site-table>'
+        '<table class="kpress-table site-table site-results" data-site-table '
+        f'data-site-rung-meanings="{_esc(meanings)}">'
         f"{result_head()}"
         f"<tbody>{''.join(body)}</tbody></table></div>"
         f"{notices}{panels}</div>"
@@ -1345,7 +1350,7 @@ def day_label(day: date) -> str:
 #: The longest list of cases an entry writes whole (`added_cases`). A longer one, T-124's
 #: 178 counts among them, is written as how many and its first and last.
 ADDED_CASES = 40
-#: The anchor All Results' table opens on, where a filter link lands (`added_link`).
+#: The anchor Results Table opens on, where a filter link lands (`added_link`).
 ALL_RESULTS = "all-results"
 #: The lowest S rung an entry's score is set in the significance ink for: S4 and S5
 #: (`added_entry`); S3 and below stay plain.
@@ -1451,13 +1456,13 @@ def credit_link(finder: str, projects: Sequence[str], *, results: Sequence[Resul
 
 
 def added_link(query: str) -> str:
-    """All Results opened by a filter link (`overview/table.js`, `presetFilters`), landing
+    """Results Table opened by a filter link (`overview/table.js`, `presetFilters`), landing
     on its table: `results.html?added=2026-10-23#all-results`."""
     return f"{RESULTS_PAGE}?{query}#{ALL_RESULTS}"
 
 
 def added_day_link(day: date, count: int) -> str:
-    """A day's link to All Results on that day alone (`?added=`), closing its block."""
+    """A day's link to Results Table on that day alone (`?added=`), closing its block."""
     query = f"added={day.isoformat()}"
     return (
         f'<p><a href="{_esc(added_link(query))}">'
@@ -1468,16 +1473,55 @@ def added_day_link(day: date, count: int) -> str:
 def added_cases(result: Result) -> str:
     """An entry's cases: the row's own list (`Result.scope`) after `n =`, or, where that
     runs past `ADDED_CASES` characters, how many and the first and last, `178 counts
-    from 1 to 324`."""
+    from 1 to 324`. Asymptotic results print `asymptotic` rather than `n = ...`."""
+    scope = result.record["scope"]
+    if scope.get("asymptotic"):
+        return "asymptotic" if result.scope == "asymptotic" else f"asymptotic ({result.scope})"
     if len(result.scope) <= ADDED_CASES:
         return f"n = {result.scope}"
-    scope = result.record["scope"]
     values = scope.get("n_values") or range(scope["n_min"], scope["n_max"] + 1)
     return f"{len(values)} counts from {min(values)} to {max(values)}"
 
 
+#: Minimum number of pre-project historical backfill rows landing on one day before
+#: collapsing them into a single concise summary line in the Changelog / homepage log.
+BACKFILL_COLLAPSE_MIN = 3
+
+
+def partition_day_results(results: Sequence[Result]) -> tuple[list[Result], list[Result]]:
+    """Split one day's landed results into `(modern, historical_backfill)` around
+    `RECENT_SINCE` (`2026-08-22`) by publication/establishment date."""
+    from devtools.build_bound_citations import RECENT_SINCE  # noqa: PLC0415
+
+    cutoff = RECENT_SINCE.isoformat()
+    modern: list[Result] = []
+    historical: list[Result] = []
+    for result in results:
+        _, raw = result.dated
+        if first_day(raw) < cutoff:
+            historical.append(result)
+        else:
+            modern.append(result)
+    return modern, historical
+
+
+def backfill_summary_entry(day: date, results: Sequence[Result]) -> str:
+    """One collapsed summary line for a day's pre-project historical backfill batch."""
+    years = [int(first_day(result.dated[1])[:4]) for result in results]
+    min_year, max_year = min(years), max(years)
+    span = f"{min_year}{EN_DASH}{max_year}" if min_year != max_year else str(min_year)
+    count = len(results)
+    query = f"added={day.isoformat()}"
+    return (
+        f'<li class="site-rollup-backfill" data-backfill-count="{count}">'
+        f"Historical literature backfill: <b>{count}</b> pre-project milestones ({span}) "
+        f"added to the register · "
+        f'<a href="{_esc(added_link(query))}">Show in Results Table</a></li>'
+    )
+
+
 def added_entry(result: Result) -> str:
-    """One result in a day's block: its id, linking to its row in All Results
+    """One result in a day's block: its id, linking to its row in Results Table
     (`result_url`); its headline as plain text (`plain_text`), the math as written; then,
     on a quieter line, its cases (`added_cases`), its V and C rungs and its S score, and
     its credit
@@ -1855,7 +1899,12 @@ def _changelog_log(overview: Overview, document: ChangelogDocument, *, preview: 
         today = changes.get(day, [])
         entries: list[str] = []
         if recent is not None:
-            entries.extend(added_entry(result) for result in recent.results)
+            modern, historical = partition_day_results(recent.results)
+            if len(historical) >= BACKFILL_COLLAPSE_MIN:
+                entries.extend(added_entry(result) for result in modern)
+                entries.append(backfill_summary_entry(day, historical))
+            else:
+                entries.extend(added_entry(result) for result in recent.results)
             entries.extend(house_entry(move) for move in recent.houses)
             entries.extend(beyond_entry(found, sources) for found in recent.rows)
         entries.extend(
@@ -1880,11 +1929,16 @@ def _changelog_log(overview: Overview, document: ChangelogDocument, *, preview: 
 
 
 def day_lines(recent: RecentDay | None, changes: int) -> int:
-    """How many lines a day's block holds: a line a result, a record packing's move, a
-    source's rows and a change, as `_changelog_log` writes them."""
+    """How many lines a day's block holds: a line a result (or one collapsed line for
+    `>= BACKFILL_COLLAPSE_MIN` pre-project historical backfill rows), a record packing's
+    move, a source's rows and a change, as `_changelog_log` writes them."""
     if recent is None:
         return changes
-    return len(recent.results) + len(recent.houses) + len(recent.rows) + changes
+    modern, historical = partition_day_results(recent.results)
+    result_lines = (
+        len(modern) + 1 if len(historical) >= BACKFILL_COLLAPSE_MIN else len(recent.results)
+    )
+    return result_lines + len(recent.houses) + len(recent.rows) + changes
 
 
 #: The rubric's three scored dimensions, in the site's order, significance first: the
@@ -2094,10 +2148,11 @@ def significance(result: Result) -> int:
 
 def significance_cell(result: Result) -> str:
     """A result's significance cell, the second of its row in both tables of results:
-    its mark (`significance_mark`), titled with the rubric's meaning. The column is
-    narrow and sorts on the level."""
+    its mark (`significance_mark`), whose tooltip `rating-tooltips.js` resolves from the
+    table's shared `data-site-rung-meanings` map. The column is narrow and sorts on the
+    level."""
     level = significance(result)
-    mark = significance_mark(level, rung_meanings()[f"S{level}"])
+    mark = significance_mark(level)
     return f'<td class="site-col-s" data-value="{level}">{mark}</td>'
 
 
@@ -2109,10 +2164,12 @@ def result_rungs(result: Result) -> tuple[str, str, str]:
     return (f"S{significance(result)}", record["verification"], record["confirmation"])
 
 
-def ladder_chips(result: Result) -> str:
+def ladder_chips(result: Result, *, titled: bool = False) -> str:
     """A result's verification and confirmation chips, V and C, a space apart, as a
-    table's rungs cell sets them, its significance having a column of its own."""
-    return " ".join(_rung(rung) for rung in result_rungs(result)[1:])
+    table's rungs cell sets them, its significance having a column of its own. Pass
+    `titled=True` outside a shared-meanings table (popovers, result fragments and case
+    records) so each chip keeps its own `title` attribute."""
+    return " ".join(_rung(rung, titled=titled) for rung in result_rungs(result)[1:])
 
 
 def rung_chips(result: Result) -> str:
@@ -2122,7 +2179,10 @@ def rung_chips(result: Result) -> str:
     overview and a case record; a table's row sets the significance in a column of its
     own."""
     level = significance(result)
-    return f"{significance_mark(level, rung_meanings()[f'S{level}'])} {ladder_chips(result)}"
+    return (
+        f"{significance_mark(level, rung_meanings()[f'S{level}'])} "
+        f"{ladder_chips(result, titled=True)}"
+    )
 
 
 def superseder_link(other: str, reported: Collection[str]) -> str:
@@ -2245,11 +2305,6 @@ DOCUMENTS: tuple[tuple[str, str, str], ...] = (
         "What the project is, how it works, and where to start.",
     ),
     (repo_links.EPISTEMICS, "Epistemics", "How each result is verified, confirmed and scored."),
-    (
-        repo_links.SYNOPSIS,
-        "The Synopsis",
-        "The full research record: methods, claims and status.",
-    ),
     (repo_links.CONVENTIONS, "Conventions", "Record formats, identifiers and naming."),
     (repo_links.DEVELOPMENT, "Development", "Building, testing and validating the code."),
 )
@@ -2453,8 +2508,8 @@ def homepage_paper_cards() -> str:
 PAGES: tuple[tuple[str, str, str, str], ...] = (
     (
         "frontier.html",
-        "Frontier Survey",
-        "Every Case from n = 1 to 324",
+        "Finite Frontier",
+        "Every Case from n = 1 to 1,024",
         "Reported and verified bounds side by side, with their sources.",
     ),
     *((paper.href, paper.label, paper.title, paper.description) for paper in PAPERS[:-2]),
@@ -2808,7 +2863,7 @@ def project_order(tallies: dict[str, ProjectTally], names: dict[str, str]) -> li
     it comes after all the others, by name."""
 
     def newest_first(dated: str) -> int:
-        return -date.fromisoformat(dated).toordinal() if dated else 0
+        return -date.fromisoformat(first_day(dated)).toordinal() if dated else 0
 
     return sorted(
         tallies,
@@ -3989,7 +4044,8 @@ def atlas_grid(
     available_max_n: int | None = None,
     pose_bundle: str | None = None,
 ) -> str:
-    """Every tracked case's known-best packing, n = 1 to 324, as a grid of drawings,
+    """Every tracked case's known-best packing (`n = 1` to `324` in the static fallback,
+    and up to `1,024` via compiled pose bundles), as a grid of drawings,
     each a link to its case record. With scripts, a cell opens the page's one case
     popover instead (`overview/case-popover.js`), which shows the case's record as its
     own page does: the visual summary, the drawing large and the bounds' number line,
@@ -4013,7 +4069,7 @@ def atlas_grid(
     `data-atlas-preview`, which keeps its controls out of the address. An expander, "Show
     More" and "Show Less" under the tiles with the cases after the first hundred in a
     hidden box, stood here until 2026-10-22 (the owner). Ordinary links give readers
-    without scripting all case records and the frontier survey. The atlas popover, filled
+    without scripting all case records and the Finite Frontier. The atlas popover, filled
     by the script from a JSON of the film's facts, stood after the block until 2026-10-03;
     the case popover took its place.
 
@@ -4072,8 +4128,8 @@ def atlas_grid(
     fallback = (
         ""
         if homepage
-        else '<noscript><p><a href="frontier.html">Every packing and bound in the frontier '
-        "survey</a></p></noscript>"
+        else '<noscript><p><a href="frontier.html">Every packing and bound in the finite '
+        "frontier</a></p></noscript>"
     )
     return (
         f'<div class="site-wide site-atlas-grid{home_class}" data-atlas-view="{ATLAS_VIEW}" '

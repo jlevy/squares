@@ -1,0 +1,14 @@
+components:
+  - paper:n11-lower-bounds-explainer
+paths:
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+reason: >-
+  Adds the --slow-shard K/2 CLI option and whole-file shard partition in
+  packing/src/sqpack/cli/validate.py so post-merge and deep-gate CI split the 315-test
+  slow behavioural lane across two runners under the 1800s subprocess cap (think-5kuw).
+  Changes only CI scheduling and validation CLI invocation; no paper theorem, claim,
+  figure, proof argument, citation, or rendered paper output changes. The paper keeps its
+  current version (v0.4.36).

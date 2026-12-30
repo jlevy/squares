@@ -1,0 +1,24 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lane Z of 27 December 2026 (lane-z-1227, think-sb7j under think-sy2r and
+  coord-1225): enters issue 1470 in packing/campaign/result-requests.yaml at triage done,
+  YiMing Zhang's four claims about the strict tiling inequality s(q^2 n) < q s(n) at small
+  multipliers toward Q-022 and G-008, each not registered and queued on think-sb7j, with
+  the issue's ask on Q-022's wording queued. Its stage 2 retains the issue as fetched and
+  the four inputs it cites from Hakkush-07/square-packing at 5debee2 in
+  packing/resources/web/zhang-1470-q022-multipliers-2026-12-26/, with the bibliography key,
+  its credited name, the archive index entry and the census's six unresolved spans, none a
+  publication input by devtools.check_release_impact. Registers no result, changes no
+  other entry, no register row, rung or claim status, and modifies no paper content or
+  layout. Measured on lane-z-1227 at 281ea2ffd6 against main at 738ae7d8c2:
+  devtools.compare_paper_renders rendered the four papers into empty site directories,
+  the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and
+  once with 738ae7d8c2's copy of result-requests.yaml swapped in. The survey's 43 files
+  are byte-identical across the three renders, and the other three papers likewise (55,
+  43 and 43 files). No PDF is printed, and the survey keeps its version, v0.2.7.

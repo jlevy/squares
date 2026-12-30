@@ -23,7 +23,7 @@ import pytest
 
 from devtools import check_standing, exact_sides
 from devtools import render_recent_results as view
-from devtools.check_results import BOUND_KINDS, SECOND_PROOF_KINDS
+from devtools.check_results import BOUND_KINDS, SECOND_PROOF_KINDS, is_asymptotic
 from devtools.check_standing import BEATEN, EQUAL, EXCEEDS, LOWER, UPPER, Stated
 
 EXACT = Fraction(0)
@@ -65,7 +65,9 @@ def test_the_check_reads_the_bound_of_nearly_every_entry_that_claims_one(
         standing = view.standing(record, records)
         stated = check_standing.stated_bounds(record)
         if standing == view.NO_STANDING:
-            assert record["kind"] not in BOUND_KINDS, record["id"]
+            assert record["kind"] not in BOUND_KINDS or is_asymptotic(record["scope"]), record[
+                "id"
+            ]
             assert not stated, record["id"]
         if standing == view.SUPERSEDED:
             superseded.append(record["id"])
@@ -462,17 +464,17 @@ def test_one_rung_partition_decides_the_lane_and_the_word(records: view.Records)
 
 
 def test_an_entry_that_holds_one_case_of_several_stands(records: view.Records) -> None:
-    """T-370 holds n = 204, 295, 297 and is beaten at n = 210, 264. It still holds a
-    case bound, so it is not superseded, and the summary names both. The example was
-    T-445 until 2026-12-20 (when T-383 closed n = 18), T-396 until 2026-12-19 (when
-    T-445 superseded T-396 at n = 18), T-374 until 2026-12-15, T-179 until 2026-12-13,
-    and T-069 before 2026-12-07."""
+    """T-370 holds n = 204, 297 and is beaten at n = 210, 264, 295 (after T-574 took 295
+    on 28 December 2026). It still holds a case bound, so it is not superseded, and the
+    summary names both. The example was T-445 until 2026-12-20 (when T-383 closed n = 18),
+    T-396 until 2026-12-19 (when T-445 superseded T-396 at n = 18), T-374 until
+    2026-12-15, T-179 until 2026-12-13, and T-069 before 2026-12-07."""
     record = records.results["T-370"]
     assert view.standing(record, records) == view.HOLDS
     assert check_standing.problems(record, view.HOLDS, records) == []
     line = check_standing.summary(record, view.HOLDS, records)
-    assert "equals the verified bound at n = 204, 295, 297" in line
-    assert "beaten at n = 210, 264" in line
+    assert "equals the verified bound at n = 204, 297" in line
+    assert "beaten at n = 210, 264, 295" in line
     assert check_standing.problems(record, view.SUPERSEDED, records)
 
 
@@ -550,7 +552,9 @@ def test_the_command_fails_on_a_mismatch(
     assert check_standing.main(["--cases"]) == 1
     printed = capsys.readouterr()
     assert "FAIL  T-438 is superseded, yet at n = 93" in printed.err
-    assert "n = 93 lower 399/40: verified equal, reported equal" in printed.out
+    # T-438's 399/40 is still the verified bound at n = 93, but T-577 (#1486, 29
+    # December 2026) reports s(93) = 10, so the reported lane beats it.
+    assert "n = 93 lower 399/40: verified equal, reported beaten" in printed.out
     assert "n = 17 lower 116511/25000: verified beaten, reported beaten" in printed.out
 
 
@@ -634,6 +638,12 @@ def test_a_bound_no_case_record_cites_states_what_it_bounds(records: view.Record
         str(record["id"])
         for record in records.register.results
         if record["kind"] in BOUND_KINDS
+        and not is_asymptotic(record["scope"])
+        and not (
+            isinstance(record.get("attribution"), Mapping)
+            and str((record.get("attribution") or {}).get("published") or "")
+            < view.RECENT_SINCE.isoformat()
+        )
         and not {str(item) for item in record["evidence"]} & cited
         and not check_standing.stated_bounds(record)
     ]
@@ -743,3 +753,33 @@ def test_a_stated_bound_is_held_to_an_algebraic_house_exactly(records: view.Reco
     assert check_standing.relation(Stated(start, unit), bound, UPPER) == EQUAL
     assert check_standing.relation(Stated(start + unit, unit), bound, UPPER) == BEATEN
     assert check_standing.relation(Stated(start - unit, unit), bound, UPPER) == EXCEEDS
+
+
+def test_asymptotic_bounds_have_no_standing_and_use_declared_supersession(
+    records: view.Records,
+) -> None:
+    """Asymptotic-scoped theorems take `NO_STANDING` and derive supersession from their
+    declared `superseded_by` links rather than finite-`n` case records."""
+    erdos = records.results["T-491"]
+    bui = records.results["T-499"]
+    assert view.standing(erdos, records) == view.NO_STANDING
+    assert view.superseded(erdos, view.NO_STANDING) is True
+    marks = view.supersessions(erdos, view.NO_STANDING, records)
+    assert len(marks) == 1
+    assert marks[0].by == ("T-495", "T-496", "T-499")
+    assert check_standing.problems(erdos, view.NO_STANDING, records) == []
+
+    assert view.standing(bui, records) == view.NO_STANDING
+    assert view.superseded(bui, view.NO_STANDING) is False
+    assert check_standing.problems(bui, view.NO_STANDING, records) == []
+
+
+def test_historical_upper_bound_tie_derives_second_certificate(
+    records: view.Records,
+) -> None:
+    """A pre-project historical upper bound whose stated value equals the case record's
+    re-certified bound derives `SECOND_CERTIFICATE_REPORTED` and passes standing checks."""
+    bidwell = records.results["T-508"]
+    held = view.standing(bidwell, records)
+    assert held == view.SECOND_CERTIFICATE_REPORTED
+    assert check_standing.problems(bidwell, held, records) == []

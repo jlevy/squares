@@ -252,7 +252,10 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         if view.superseded(entry, view.standing(entry, records))
     ]
     derived = [
-        entry for entry in marked if records.results[entry]["kind"] in check_results.BOUND_KINDS
+        entry
+        for entry in marked
+        if records.results[entry]["kind"] in check_results.BOUND_KINDS
+        and not check_results.is_asymptotic(records.results[entry]["scope"])
     ]
     # Thirty since 2026-10-02, when Hosono's replayed rectangle certificates (T-045,
     # T-070) superseded T-030 at n = 18, T-020 at n = 19, T-021 at n = 20 and T-047 at
@@ -669,6 +672,46 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         # Wave 4 Stage 5 (20 December 2026): T-382 promoted to V3/C3 (#1132 / #1355)
         # closes n = 31 at s(31) = 6, superseding T-379.
         "T-379",
+        # Wave 6 PR 2 (27 December 2026): T-552 (#1463) and T-553 (#1468) supersede
+        # T-468 on all three of its reported counts (n = 29, 41, 42).
+        "T-468",
+        # The adoption of 28 December 2026 (think-vaoh) took 72, the only house of Ender
+        # Bailey's T-532, to the project's regularization of it (T-533), which supersedes it.
+        "T-532",
+        # Historical literature backfill (24 December 2026, think-pz9e): superseded
+        # pre-project finite-case lower and upper bounds.
+        "T-483",
+        "T-485",
+        "T-487",
+        "T-488",
+        "T-489",
+        "T-490",
+        "T-501",
+        "T-503",
+        "T-504",
+        "T-505",
+        "T-506",
+        "T-507",
+        "T-509",
+        "T-510",
+        "T-511",
+        "T-512",
+        "T-513",
+        "T-514",
+        "T-515",
+        "T-516",
+        "T-517",
+        "T-518",
+        "T-519",
+        "T-523",
+        "T-529",
+        # Karakuş's general lower bound B(n) (T-584, #1494, 29 December 2026) reads as
+        # superseded from registration because the standing view reads only the corpus
+        # counts of a scope that includes any, and at each of them, 37 to 324, the record
+        # holds an equal or stronger lower bound. Its 30 strict improvements, 442 to 1013,
+        # lie beyond the corpus, which the view does not read for such a scope; whether a
+        # straddling scope should read as current best there is think-9shf.
+        "T-584",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets
@@ -775,9 +818,17 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "lower-bound",
         "upper-bound",
     }
-    # A result of another kind is marked only where its entry declares the whole of it
-    # implied, and in part where it declares a part (think-rl2b).
-    assert [entry for entry in marked if entry not in derived] == ["T-031"]
+    # A result of another kind (or an asymptotic bound, which carries no finite-case
+    # standing) is marked only where its entry declares the whole of it implied, and in
+    # part where it declares a part (think-rl2b, think-pz9e).
+    assert [entry for entry in marked if entry not in derived] == [
+        "T-031",
+        "T-491",
+        "T-492",
+        "T-495",
+        "T-496",
+        "T-497",
+    ]
     in_part = [
         str(entry["id"])
         for entry in records.register.results
@@ -839,11 +890,17 @@ def test_a_superseding_report_is_named_as_one() -> None:
     record = records.results["T-044"]
     (mark,) = view.supersessions(record, view.standing(record, records), records)
     assert "T-440" in mark.by
-    # Li's reported optimality claim at n = 26 (T-384, V0/C1) and Yubin Kim's reported
-    # lower bounds at n = 29, 41, 42 (T-468, V0/C1) hold their cases' reported lanes.
-    assert mark.reported == frozenset({"T-384", "T-468"})
+    # Li's reported optimality claim at n = 26 (T-384, V0/C1), Karakus's reported
+    # lower bound at n = 40 (T-551, V0/C0) and FFMeat's reported optimality claim at
+    # n = 29 (T-552, V0/C0) hold their cases' reported lanes. Bailey's reported lower
+    # bounds at n = 41, 42 (T-553, V0/C0) held 41's until de Winter's reported exact
+    # s(41) (T-580, V0/C0, #1489) took it on 29 December 2026; 42 is no count of T-044.
+    assert mark.reported == frozenset({"T-384", "T-551", "T-552", "T-580"})
     assert "T-384 (reported)" in mark.words()
-    assert "T-468 (reported)" in mark.words()
+    assert "T-551 (reported)" in mark.words()
+    assert "T-552 (reported)" in mark.words()
+    assert "T-580 (reported)" in mark.words()
+    assert "T-553" not in mark.by
     assert "T-440 (reported)" not in mark.words()
     reported = {**records.results["T-440"], "confirmation": "C1"}
     before = dataclasses.replace(records, results={**records.results, "T-440": reported})
@@ -851,7 +908,7 @@ def test_a_superseding_report_is_named_as_one() -> None:
     assert mark.reported == {
         result for result in mark.by if before.results[result]["confirmation"] in ("C0", "C1")
     }
-    assert mark.reported == {"T-440", "T-384", "T-468"}
+    assert mark.reported == {"T-440", "T-384", "T-551", "T-552", "T-580"}
     assert "T-440 (reported)" in mark.words()
     assert "T-391 (reported)" not in mark.words()
     other = records.results["T-037"]

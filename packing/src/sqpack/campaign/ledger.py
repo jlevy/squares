@@ -87,12 +87,25 @@ BANNER = (
 POST_AGENDA_CLOSEOUT_FROM = "agenda-015"
 POST_AGENDA_DOCUMENTS = {
     "README.md",
-    "SYNOPSIS.md",
     "TUTORIAL.md",
     "conventions.md",
     "development.md",
     "operating-rules.md",
 }
+HISTORICAL_POST_AGENDA_DOCUMENTS = POST_AGENDA_DOCUMENTS | {"SYNOPSIS.md"}
+#: Paths that closed historical agendas legitimately recorded in `closeout.changes`
+#: before those documents and checkers were retired (think-e0pd, think-6o6w).
+RETIRED_HISTORICAL_PATHS = frozenset(
+    {
+        "SYNOPSIS.md",
+        "packing/devtools/render_document_map.py",
+        "packing/devtools/check_synopsis.py",
+        "packing/devtools/render_results_headline.py",
+        "packing/tests/test_render_document_map.py",
+        "packing/tests/test_results_headline.py",
+        "packing/tests/test_synopsis_handoff.py",
+    }
+)
 OUTCOME_DISPOSITIONS = {
     "achieved": {"retire-success"},
     "bounded-negative": {"retire-negative"},
@@ -420,7 +433,10 @@ def check_logbook_entries(logbook_entries, sessions, experiments) -> list[str]:
             problems.append(f"{name}: duplicate pipeline changes {duplicate_changes}")
         for change in entry["pipeline_changes"]:
             for relative_path in change["paths"]:
-                if not (PROJECT_ROOT.parent / relative_path).exists():
+                if (
+                    relative_path not in RETIRED_HISTORICAL_PATHS
+                    and not (PROJECT_ROOT.parent / relative_path).exists()
+                ):
                     problems.append(
                         f"{name}: pipeline change {change['name']} references missing "
                         f"path {relative_path}"
@@ -694,7 +710,10 @@ def check(  # noqa: C901 - a flat list of record invariants, each a few lines; s
             )
             if duplicates:
                 problems.append(f"{name}: documentation review repeats {duplicates}")
-            if set(documented) != POST_AGENDA_DOCUMENTS:
+            if set(documented) not in (
+                POST_AGENDA_DOCUMENTS,
+                HISTORICAL_POST_AGENDA_DOCUMENTS,
+            ):
                 problems.append(
                     f"{name}: documentation review covers {sorted(set(documented))}, "
                     f"expected {sorted(POST_AGENDA_DOCUMENTS)}"
@@ -702,7 +721,10 @@ def check(  # noqa: C901 - a flat list of record invariants, each a few lines; s
 
             for change in closeout.get("changes") or []:
                 for relative_path in change["paths"]:
-                    if not (PROJECT_ROOT.parent / relative_path).exists():
+                    if (
+                        relative_path not in RETIRED_HISTORICAL_PATHS
+                        and not (PROJECT_ROOT.parent / relative_path).exists()
+                    ):
                         problems.append(
                             f"{name}: closeout change {change['name']} references "
                             f"missing path {relative_path}"

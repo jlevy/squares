@@ -1,0 +1,6 @@
+control asymmetric        : rc=1 -> REJECTED: diagonal symmetry
+control negative          : rc=1 -> REJECTED: entry missing, negative or too large
+control too-large-gt-2p35 : rc=1 -> REJECTED: entry missing, negative or too large
+control zero-corner-col0  : rc=1 -> K^2 - total mass = 5001720496928 / 618475290624 = 8.087179185253464..., so c = 8 |   open: x = 0, y = 0 (2^-48 cell), u = 0 (2^-50), bound -66049634459832 |   open: x = 0, y = 0 (2^-48 cell), u = 1759
+control mass-ge-529       : rc=1 -> REJECTED: total mass is not below K^2
+control mass-over-521-c7  : rc=0 -> K^2 - total mass = 4915916425848 / 618475290624 = 7.948444344297361..., so c = 7 | start column 11 done: bounds 44629, accepted boxes 1285, special 51563, open 0, 0 s | smallest accepted bound: 766887

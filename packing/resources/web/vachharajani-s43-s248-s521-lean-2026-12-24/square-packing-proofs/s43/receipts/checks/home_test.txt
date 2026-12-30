@@ -1,0 +1,23 @@
+2026-12-24T15:22:32Z [0 s] machine: 192 processors, 501 GB of memory free, 555 GB of disk free; the Lean sources are the listed ones
+2026-12-24T15:22:32Z [0 s] geometry: 2 targets
+2026-12-24T15:23:14Z [42 s] geometry: built
+2026-12-24T15:23:14Z [42 s] batch_1: 1 targets
+2026-12-24T15:28:47Z [375 s] batch_1: built
+2026-12-24T15:28:47Z [375 s] batch_2: 1 targets
+2026-12-24T15:28:47Z [375 s] batch_2: built
+2026-12-24T15:28:47Z [375 s] theorem: 2 targets
+2026-12-24T15:28:47Z [375 s] theorem: built
+ok    sources: 30 files listed, 30 there
+ok    sources: every file has its digest []
+ok    sources: 2 class modules, 25 others
+ok    scan: no forbidden word outside comments and strings (N43Join/Audit.lean is a program that reads the environment, and is only asked for `sorry`) []
+ok    scan: native_decide once in each class module and nowhere else
+ok    classes: 2 modules with one theorem each, the propositions of CLASSES.tsv []
+ok    built: every module is up to date (status 0; logs/check_nobuild.out)
+ok    theorem: SqPack.T2.N43Join.isOptimal_43 : SqPack.T2.N43Join.Two
+ok    theorem: 5 axioms = propext, Classical.choice, Quot.sound and one for each of the 2 evaluations
+ok    without evaluations: 269 answers `true` give SqPack.IsOptimal 43 7, on the three standard axioms (SqPack.T2.Opus.N43.Conditional43.isOptimal_43_of_evaluations)
+ok    types: the audit, run again, passed
+ok    types: the 2 axioms of the evaluations have the types of their classes
+CHECK PASS
+2026-12-24T15:29:24Z [412 s] done: CHECK PASS

@@ -1,0 +1,51 @@
+=== #1449 n295 author Q(sqrt2) verify.py rc= 0
+VERIFIED: 295 unit squares in a square of side 17/2 + 13/2*sqrt(2) = 17.69238815542512
+43365 pairs checked, 918 touching; 139 straight and 156 at 45 degrees 
+n295 packing-witness verify (fraction): rc=2 FAILED [semantic-invalid]: verified claims require a replayable certificate record
+n295 check_rational_witness_independent: rc=1 Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/levy/.gemini/antigravity/worktrees/squares/issue1339_asymptotic_work/packing/devtools
+
+=== #1443 Nevska-Seven-Refined: 7 witnesses ===
+  n304.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n334.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n648.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n755.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n757.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n929.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n992.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+
+=== #1448 n341: 1 witnesses ===
+  n341.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+
+=== #1455 n704_n759_n966: 3 witnesses ===
+  n704.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n759.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n966.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+
+=== #1458 n378: 1 witnesses ===
+  n378.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+
+=== #1458 n412_n413_n547: 3 witnesses ===
+  n412.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n413.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n547.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+
+=== #1459 kaggle_level_dec26: 6 witnesses ===
+  n342.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n457.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n553.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n602.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n653.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n802.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+
+=== #1472 n412_n591_n654_n746: 4 witnesses ===
+  n412.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n591.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n654.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n746.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+
+=== #1474 n460_n984: 2 witnesses ===
+  n460.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'
+  n984.yaml: sqpack=0 indep=1 |   limits: Verifies witness feasibility and its upper bound, not global optimalit | ModuleNotFoundError: No module named 'gmpy2'

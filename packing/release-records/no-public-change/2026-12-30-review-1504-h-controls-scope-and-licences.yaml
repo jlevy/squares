@@ -1,0 +1,38 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Review H's fixes on pull request 1504, made on lane-bb-1229 over b30938865b (under
+  think-sy2r and coord-1225). In packing/frontier/results.yaml, the claims and review scopes
+  of T-595, T-600 and T-601, and T-597's review scope, now say where the negative controls
+  ran: at four representative counts for T-595 (328, 374, 737 and 971), on the first
+  archive's witnesses for T-597, and at six representative counts across #1358 and #1362 for
+  T-600 (934) and T-601 (327, 456, 605, 738 and 912), as the Stage 4 reviews record (H1).
+  T-594's claim and its packing/resources/bibliography.yaml note state the n636/ folder's
+  notices and the CC BY 4.0 of the Union Register v179 coordinates as the review records
+  them (H6); the bibliography is no paper's input, and is in the comparison below only so the
+  measured tree is the committed one. #1281's block in packing/campaign/result-requests.yaml adds the open question
+  whether the 17 public-layout pointers of 16 December ride with #1279's import (H3). No id,
+  rung, status, claim number, case lane, house, drawing or n = 11 bound changes, and no
+  paper's methods or layout. On the tree with this change, devtools.compare_paper_renders
+  --baseline b30938865b --path packing/frontier/results.yaml --path
+  packing/resources/bibliography.yaml --path packing/campaign/result-requests.yaml rendered
+  each paper into empty site directories, with the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with b30938865b's copies of the three
+  paths swapped in: all four papers are byte-identical across the three renders, the
+  explainer's 55 files and 43 for each of the others. No PDF was printed; each prints from
+  that HTML. Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

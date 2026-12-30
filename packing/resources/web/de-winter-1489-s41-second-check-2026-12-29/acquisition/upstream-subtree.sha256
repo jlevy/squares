@@ -1,0 +1,7 @@
+d50dbeac8990c8cf1858e52c15f1fa71747a51bbe03fb6511e9f6f0c97fd5f8f  ./s41_proof/ARGUMENT.md
+324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a  ./s41_proof/LICENSE
+1cdf869d53369c44b21b7c44ec614cea9676b3749ea10eb8e81ca3361e5048d0  ./s41_proof/README.md
+f1a611a39caef04d71850d514cb78a542414afd5fdd5f3ace495700f7325c4a8  ./s41_proof/SHA256SUMS
+6ea5a76c83e05e5d35668c9bdc73dba000dc37f7715493c29a7bd94f0339a3aa  ./s41_proof/second_check/README.md
+5c35394652de46c34a52407d76d8114b5d50006e2636763053a9820d24abe302  ./s41_proof/second_check/check.py
+0664a68b25fbd6a4c219a3bbcc8e84f2a734e33bf7e519e9c1545b85825313dc  ./s41_proof/second_check/trees.txt

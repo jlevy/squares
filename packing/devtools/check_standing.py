@@ -455,6 +455,18 @@ def problems(record: Mapping[str, Any], standing: str, records: view.Records) ->
         restates_at = restated(record)
         stands = [f for f in stands if f.n not in restates_at]
         reported = [f for f in reported if f.n not in restates_at]
+        # A multi-count pre-project historical upper-bound record whose packing was later
+        # re-certified by a modern house may equal the current bound at one still-standing
+        # count while strictly beaten at its other counts; it never exceeds a case bound.
+        historical_upper = (
+            str(record.get("kind")) == "upper-bound"
+            and isinstance(record.get("attribution"), Mapping)
+            and str((record.get("attribution") or {}).get("published") or "")
+            < view.RECENT_SINCE.isoformat()
+        )
+        if historical_upper:
+            stands = [f for f in stands if f.verified == EXCEEDS]
+            reported = [f for f in reported if f.reported == EXCEEDS]
         if stands:
             wrong.append(
                 f"{entry} is superseded, yet at {_at(stands)} its stated bound is no "

@@ -1,0 +1,16 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+clang version 23.1.1 (https://github.com/llvm/llvm-project 6dfe1677ab8dffbc6ec13d53a1e0215d75147689)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /root/.elan/toolchains/leanprover--lean4---v4.36.0/bin
+clang version 23.1.1 (https://github.com/llvm/llvm-project 6dfe1677ab8dffbc6ec13d53a1e0215d75147689)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /root/.elan/toolchains/leanprover--lean4---v4.36.0/bin
+LLD 23.1.1 (https://github.com/llvm/llvm-project 6dfe1677ab8dffbc6ec13d53a1e0215d75147689) (compatible with GNU linkers)
+eeedc97ceed1a50fbc88d1fbbae0a50e4771b2187aa55730937f82dee9985dcc  /root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean/libInit_shared.so
+bab1384f844ad17262c9fa103aff93038026a2efb97e5c0fc868a5b0c10cea64  /root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean/libLake_shared.so
+e2c403b411497bbc325d0a26bf57ba0132271750bf6d84e32cd61a9db4777252  /root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean/libleanshared.so
+9950455d80c620fcacc4e22a4c3490a78020f1880a1fd4f88bc39cf187ec5be8  /root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean/libleanshared_1.so
+f98feef07ea4ae2ea88295ae465d6d640a443880d1255a0b25acdf7567ccf060  /root/.elan/toolchains/leanprover--lean4---v4.36.0/lib/lean/libleanshared_2.so
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  /root/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean

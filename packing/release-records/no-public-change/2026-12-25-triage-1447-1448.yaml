@@ -1,0 +1,14 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issues 1447 and 1448 in packing/campaign/result-requests.yaml with triage
+  pending, Hakan Karakuş's report of s(281) = 17 and s(316) = 18 and Joost de Winter's
+  packing of 341 squares, and adds to packing/campaign/intake-watch.yaml the reads of
+  Hakkush-07/square-packing and JoostdeWinter/square-packing. Registers no result, changes
+  no other triage state, rung, register field or claim status, and modifies no paper
+  content or layout. The paper keeps its current version (v0.2.7).

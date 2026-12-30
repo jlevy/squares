@@ -1,5 +1,6 @@
 """Durable receipts survive a failed or interrupted benchmark command."""
 
+# pyright: reportPrivateUsage=false
 from __future__ import annotations
 
 import hashlib
@@ -161,3 +162,146 @@ def test_receipts_hash_exact_diff_and_untracked_imports(
         assert event["untracked_sha256"] == {
             "src/untracked module.py": hashlib.sha256(imported.read_bytes()).hexdigest()
         }
+
+
+def test_configured_project_root_prefers_cwd_worktree_over_installed_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A linked worktree validates itself even when `.venv` points at the main checkout."""
+    from sqpack import project  # noqa: PLC0415
+
+    worktree = tmp_path / "linked-wt"
+    packing = worktree / "packing"
+    for marker in project.PROJECT_MARKERS:
+        target = packing / marker
+        if marker.endswith(".toml"):
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("[project]\nname = 'sqpack'\n", encoding="utf-8")
+        else:
+            target.mkdir(parents=True, exist_ok=True)
+
+    monkeypatch.delenv(project.PROJECT_ROOT_ENV, raising=False)
+    monkeypatch.chdir(worktree)
+    assert project.configured_project_root() == packing.resolve()
+
+    sub = packing / "devtools"
+    monkeypatch.chdir(sub)
+    assert project.configured_project_root() == packing.resolve()
+
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    monkeypatch.chdir(outside)
+    assert project.configured_project_root() == Path(project.__file__).resolve().parents[2]
+
+
+def test_worktree_environment_prepends_worktree_paths_only_when_roots_differ(
+    tmp_path: Path,
+) -> None:
+    from sqpack.cli import validate  # noqa: PLC0415
+
+    project_root = tmp_path / "wt" / "packing"
+    workbench_root = tmp_path / "wt" / "packages" / "workbench"
+    same = validate._worktree_environment(  # noqa: SLF001
+        {"PATH": "/usr/bin"},
+        project_root=project_root,
+        workbench_root=workbench_root,
+        source_root=project_root,
+    )
+    assert same == {"PATH": "/usr/bin"}
+
+    different = validate._worktree_environment(  # noqa: SLF001
+        {"PATH": "/usr/bin", "PYTHONPATH": "/existing"},
+        project_root=project_root,
+        workbench_root=workbench_root,
+        source_root=tmp_path / "main" / "packing",
+    )
+    assert different["PACKING_PROJECT_ROOT"] == str(project_root.resolve())
+    entries = different["PYTHONPATH"].split(validate.os.pathsep)
+    assert entries[:3] == [
+        str(project_root.resolve()),
+        str((project_root / "src").resolve()),
+        str((workbench_root / "tools").resolve()),
+    ]
+    assert entries[-1] == "/existing"
+
+
+def test_pre_push_tier_is_registered_and_reports_all_failures_without_short_circuiting(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from sqpack.cli import validate  # noqa: PLC0415
+
+    assert "pre_push" in validate.TIER_FLAGS
+    assert "pre_push" in validate.TIER_IDS
+    namespace = validate._parser().parse_args(["--pre-push"])  # noqa: SLF001
+    assert validate._tier_id(namespace) == "pre_push"  # noqa: SLF001
+
+    selected = validate._select_steps(only=[], fast=False, pre_push=True)  # noqa: SLF001
+    names = [step.name for step in selected]
+    for expected in (
+        "pre-push: ruff check",
+        "pre-push: ruff format",
+        "pre-push: type floor (basedpyright)",
+        "pre-push: browser floor (biome)",
+        "pre-push: browser floor (tsc)",
+        "pre-push: site scripts",
+        "pre-push: colour tokens",
+        "pre-push: embedded JavaScript",
+        "pre-push: suite file shards",
+        "pre-push: documentation",
+        "pre-push: release impact",
+        "pre-push: page budgets (news.html, changelog.html)",
+    ):
+        assert expected in names
+
+    executed: list[str] = []
+
+    def fail_first(_context: validate.Context) -> str:
+        executed.append("first")
+        raise validate.StepFailureError("first boom")
+
+    def pass_middle(_context: validate.Context) -> str:
+        executed.append("middle")
+        return "ok"
+
+    def fail_last(_context: validate.Context) -> str:
+        executed.append("last")
+        raise validate.StepFailureError("last boom")
+
+    synthetic = (
+        validate.Step("pre-push: first", fail_first, fast=True),
+        validate.Step("pre-push: middle", pass_middle, fast=True),
+        validate.Step("pre-push: last", fail_last, fast=True),
+    )
+    monkeypatch.setattr(validate, "_pre_push_steps", lambda: synthetic)
+    status = validate.main(["--pre-push", "--jobs", "1"])
+    assert status == 1
+    assert executed == ["first", "middle", "last"]
+    captured = capsys.readouterr()
+    assert "2 STEPS FAILED:" in captured.out
+    assert "pre-push: first" in captured.out
+    assert "pre-push: last" in captured.out
+    assert "first boom" in captured.err
+    assert "last boom" in captured.err
+
+
+def test_warn_slow_test_durations_surfaces_calls_above_threshold() -> None:
+    from sqpack.cli import validate  # noqa: PLC0415
+
+    sample = (
+        "============================= slowest durations =============================\n"
+        "6.42s call     tests/test_slow.py::test_creeping\n"
+        "5.00s call     tests/test_edge.py::test_exact_boundary\n"
+        "1.12s setup    tests/test_setup.py::test_fixture\n"
+        "0.42s call     tests/test_fast.py::test_quick\n"
+    )
+    warned = validate._warn_slow_test_durations(sample)  # noqa: SLF001
+    assert "WARNING: 1 test(s) exceeded the 5s local slow-test threshold:" in warned
+    assert "tests/test_slow.py::test_creeping" in warned
+    assert "tests/test_fast.py::test_quick" not in warned.split("WARNING:", 1)[1]
+
+    fast_only = (
+        "============================= slowest durations =============================\n"
+        "0.42s call     tests/test_fast.py::test_quick\n"
+    )
+    assert validate._warn_slow_test_durations(fast_only) == fast_only  # noqa: SLF001

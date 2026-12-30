@@ -1,0 +1,40 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The daily intake pass of 29 December 2026, lane AM (lane-am-1229, under think-sy2r):
+  registers Joost de Winter's reported exact values s(58) = 8, s(93) = 10, s(217) = 15
+  and s(952) = 31 (jlevy/squares#1485, #1486 and #1490) as T-576 to T-579 at V0/C0 under
+  owner decision A3, with their evidence and source-coverage entries, moves the three
+  requests entries to triage done, and raises the reported lower lanes of n-058.md,
+  n-093.md and n-217.md to 8, 10 and 15 with their verified lanes unchanged. Against
+  origin/main ac303ae4af: devtools.compare_paper_renders rendered each paper into empty
+  site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice
+  from this tree and once with that main's copies of the three paths above swapped in.
+  The optimality review, the threshold-bound review and the methods survey are
+  byte-identical across the three, 43 files each. The explainer's 55 files are
+  deterministic, and only its Markdown and HTML differ from the baseline; rendered again
+  from this tree and with the same three paths swapped in, and diffed, the one difference
+  in each is the register count the explainer reads (registered_results, "one of N
+  results the framework has registered so far"), 579 here and 575 on that main, at one
+  line each. The novelty count is unchanged at 35 (T-576 to T-579 are
+  previously-published), and no n = 11 bound or citation changes. So the change is the
+  live register count, which follows the site's data and is not a revision of the paper,
+  as the record of 18 November 2026 for T-314 to T-326 says. No PDF was printed; each
+  prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and
+  v0.2.7.

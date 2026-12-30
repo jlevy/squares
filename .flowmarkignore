@@ -352,6 +352,14 @@ docs/project/reviews/review-2026-10-06-sqverify-fast-census-control-fc1-recheck.
 # character-level edit, a "+" that opens a line escaped as "\+". Same rule as the
 # reviews above.
 docs/project/reviews/review-2026-10-21-upper-bound-import-703.md
+
+# The stage 4 review of T-533's bound at 72 as it stood before it read the import lane's
+# review, frozen by digest (SHA-256 7630f525..., which the review's comparison section
+# names) and kept byte for byte beside its programs as the record of its order of work.
+# Measured on a copy in directory mode with the pinned flowmark-rs 0.4.0 on 2026-12-27:
+# 153 of its 560 lines change, all reflow plus one character-level edit, a ")" escaped as
+# "\)". The mapped review is docs/project/reviews/, formatted like any other.
+packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/frozen/review-before-comparison.md
 # Concurrent registered checkouts belong to other branches/tasks. A Session186
 # list-files audit found 4,393 Markdown paths below this directory, including their
 # source-faithful archives; directory mode uses this checkout's exclusion rules.

@@ -40,9 +40,11 @@ EVIDENCE_ROOT = ATLAS_ROOT / "evidence"
 RENDERING = EVIDENCE_ROOT / "non-grid-chunk-evidence-profile.svg"
 #: The calibration corpus's non-grid and exact-grid counts. Each was 36 and 64 until lane
 #: L170 (think-i8y9) adopted jazivxt's packing at 90 (T-303) on 15 November 2026, the
-#: first count of n = 1..100 to leave the exact grid since the profile was written.
-NON_GRID_CASES = 37
-EXCLUDED_GRID_CASES = 63
+#: first count of n = 1..100 to leave the exact grid since the profile was written, and 37
+#: and 63 until the pass of 27 December 2026 (think-307l) adopted Ender Bailey's packing at
+#: 72 (T-532), the second.
+NON_GRID_CASES = 38
+EXCLUDED_GRID_CASES = 62
 GENERATOR = "python -m devtools.profile_known_best_chunks"
 PRIMARY_SWEEP = "registered-angle-contact"
 SENSITIVITY_SWEEP = "regularized-angle-contact"

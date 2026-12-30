@@ -1,0 +1,46 @@
+side 28: starting boxes ((K + 1)//2 * 24)^2 * 27 = 3,048,192 (stated 3,048,192: True)
+side 29: starting boxes ((K + 1)//2 * 24)^2 * 27 = 3,499,200 (stated 3,499,200: True)
+side28.log: columns 0..13 once each: True; open 0; bounds 156,030,296, accepted 79,386,245, outside 305,998; minimum 22,089 ticks; 'PROVED: s(28^2-9) = s(775) = 28'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 206 s wall-clock; the prose states 205.97 wall-s (within 1 s: True) and 694.91 CPU-s on 4 threads, which no log holds
+  PASS
+scalar28.log: columns 0..13 once each: True; open 0; bounds 171,663,404, accepted 87,199,980, outside 311,636; minimum 5,470 ticks; 'PROVED: s(28^2-9) = s(775) = 28'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 263 s wall-clock; the prose states 263.32 wall-s (within 1 s: True) and 951.94 CPU-s on 4 threads, which no log holds
+  PASS
+plain28.log: columns 0..13 once each: True; open 0; bounds 156,030,296, accepted 79,386,245, outside 305,998; minimum 22,089 ticks; 'PROVED: s(28^2-9) = s(775) = 28'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 95 s wall-clock; the prose states 95.12 wall-s (within 1 s: True) and 713.58 CPU-s on 8 threads, which no log holds
+  PASS
+guided28.log: columns 0..13 once each: True; open 0; bounds 79,386,245, accepted 79,386,245, outside 305,998; minimum 22,089 ticks; 'PROVED: s(28^2-9) = s(775) = 28'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 48 s wall-clock; the prose states 48.56 wall-s (within 1 s: True) and 380.34 CPU-s on 8 threads, which no log holds
+  PASS
+scalarfast28.log: columns 0..13 once each: True; open 0; bounds 95,878,961, accepted 87,629,899, outside 311,406; minimum 78,063 ticks; 'PROVED: s(28^2-9) = s(775) = 28'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 88 s wall-clock; the prose states 88.61 wall-s (within 1 s: True) and 621.59 CPU-s on 8 threads, which no log holds
+  PASS
+side29.log: columns 0..14 once each: True; open 0; bounds 161,979,626, accepted 82,461,065, outside 556,696; minimum 10,426 ticks; 'PROVED: s(29^2-9) = s(832) = 29'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 264 s wall-clock; the prose states 264.16 wall-s (within 1 s: True) and 817.40 CPU-s on 4 threads, which no log holds
+  PASS
+scalar29.log: columns 0..14 once each: True; open 0; bounds 179,453,175, accepted 91,195,714, outside 560,947; minimum 17,422 ticks; 'PROVED: s(29^2-9) = s(832) = 29'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 406 s wall-clock; the prose states 406.15 wall-s (within 1 s: True) and 1104.53 CPU-s on 3 threads, which no log holds
+  PASS
+plain29.log: columns 0..14 once each: True; open 0; bounds 161,979,626, accepted 82,461,065, outside 556,696; minimum 10,426 ticks; 'PROVED: s(29^2-9) = s(832) = 29'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 102 s wall-clock; the prose states 102.60 wall-s (within 1 s: True) and 723.74 CPU-s on 8 threads, which no log holds
+  PASS
+guided29.log: columns 0..14 once each: True; open 0; bounds 82,461,065, accepted 82,461,065, outside 556,696; minimum 10,426 ticks; 'PROVED: s(29^2-9) = s(832) = 29'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 59 s wall-clock; the prose states 59.31 wall-s (within 1 s: True) and 406.89 CPU-s on 8 threads, which no log holds
+  PASS
+scalarfast29.log: columns 0..14 once each: True; open 0; bounds 100,916,278, accepted 91,686,500, outside 561,039; minimum 17,422 ticks; 'PROVED: s(29^2-9) = s(832) = 29'
+  totals as the prose states: True; every column row as reference.py: True
+  last row at 80 s wall-clock; the prose states 80.07 wall-s (within 1 s: True) and 577.49 CPU-s on 8 threads, which no log holds
+  PASS
+upstream28.log: column 13 only; open 0; bounds 56,044,069, accepted 25,396,634, outside 340,719; minimum 620355 ticks; 315 s; 'PARTIAL RUN: columns 13 to 13 accepted, no claim'
+  PASS
+upstream29.log: column 14 only; open 0; bounds 70,254, accepted 2,172, outside 240,834; minimum 270460907 ticks; 0 s; 'PARTIAL RUN: columns 14 to 14 accepted, no claim'
+  PASS

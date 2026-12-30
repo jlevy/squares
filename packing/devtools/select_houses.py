@@ -230,6 +230,15 @@ class Pending:
 #: is 1.36e-3 below T-193's algebraic side there.
 #: The adoption of 19 December 2026 (Wave 2A, think-1ltd) took 127 off: Joost de Winter's
 #: certificate of issue 1277 (T-430) is 2.589e-3 below T-341 and below T-369's side there.
+#: The stage 4 review of 27 December 2026 (think-ej2q) accepted Ender Bailey's certificate
+#: of issue 1467 (T-532), 4.37e-4 below the 9 x 9 grid at 72; its reader landed under
+#: think-l4w2, and 72 waited for the pass's next pull request, which adopts it under
+#: think-307l. The adoption of 27 December 2026 (think-307l) took 72 off once it adopted
+#: T-532 there, the first packing of 72 squares below the grid. The project's regularization
+#: of T-532 there (T-533), registered the same day (think-vaoh), is 3.684e-14 smaller; one
+#: day's archive holds one prior state a count, so 72 was staged for the pass's next pull
+#: request, and the adoption of 28 December 2026 (think-vaoh) took it off once it adopted
+#: T-533 there.
 PENDING_ADOPTION: dict[int, Pending] = {
     **{
         n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER)
@@ -661,6 +670,14 @@ def evand_exact_and_local_side(n: int) -> Side:
     return exact_sides.algebraic(coefficients, (low, high))
 
 
+@cache
+def _de_winter_1449_side(n: int) -> Side:
+    """The exact Q(sqrt(2)) side of issue 1449 at n = 295."""
+    packet = reports.packet_path("de-winter-1449-n295-upper-2026-12-25")
+    witness = algebraic_reports.read_facts(packet, {n})[n]
+    return exact_sides.of_field_element(algebraic_reports.side_of(witness))
+
+
 #: Sources whose packets state only algebraic sides, in a form `upper_bound_reports` has
 #: no reader for, each with the reader of its exact side at a count. An eligible entry
 #: whose source has no reader here or there is unread, and `--check` fails where it states
@@ -670,6 +687,7 @@ ALGEBRAIC_READERS: dict[str, Callable[[int], Side]] = {
     n228_algebraic_report.SOURCE_KEY: n228_algebraic_report.exact_side,
     "[Daniel exact current records 2026-10-16]": evand_exact_side,
     "[Daniel exact and local reports 2026]": evand_exact_and_local_side,
+    "[de Winter issue 1449 n295 2026-12-25]": _de_winter_1449_side,
 }
 
 

@@ -1,8 +1,16 @@
 // Early input, before fonts are released: moves every slider twice and fires the resize and
 // print events the page listens to, then returns the frozen values each slider was left at.
 // Playwright retains this snapshot outside the page, independently of boot resets.
-/** @returns {ReadonlyArray<Readonly<{ id: string, value: string }>>} */
-() => {
+// The document is a pixel narrower meanwhile, and the probe waits for the frame that shows what
+// a ResizeObserver did with that. All of it runs inside the page, so a busy runner's round
+// trips are not part of the time the fonts are held.
+/** @returns {Promise<ReadonlyArray<Readonly<{ id: string, value: string }>>>} */
+async () => {
+  if (document.readyState === "loading") {
+    await new Promise((resolve) => {
+      document.addEventListener("DOMContentLoaded", () => setTimeout(resolve, 0), { once: true });
+    });
+  }
   const control = globalThis.__mathLoadControl;
   if (control) {
     control.timing.earlyEventsStarted = performance.now();
@@ -27,6 +35,9 @@
     return Object.freeze({ id: slider.id, value: String(value) });
   });
   Object.freeze(targets);
+  const root = document.documentElement;
+  const width = root.style.width;
+  root.style.width = "calc(100% - 1px)";
   for (const [index, slider] of sliders.entries()) {
     const target = /** @type {{ id: string, value: string }} */ (targets[index]);
     slider.value = target.value === slider.max ? slider.min : slider.max;
@@ -39,6 +50,13 @@
   window.dispatchEvent(new Event("afterprint"));
   if (control) {
     control.timing.earlyEventsCompleted = performance.now();
+  }
+  // Observers run after a frame's callbacks, so the second frame is the first to show it.
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  root.style.width = width;
+  if (control) {
+    control.timing.resizeObserved = performance.now();
   }
   return targets;
 };

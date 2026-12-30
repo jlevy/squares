@@ -1,0 +1,72 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/adopt_houses.py
+  - packing/devtools/register_candidates.py
+  - packing/devtools/select_houses.py
+  - packing/devtools/upper_bound_reports.py
+  - packing/frontier/n-088.md
+  - packing/frontier/n-126.md
+  - packing/frontier/n-267.md
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/pyproject.toml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake lanes AC and AD of 27 December 2026 (lane-ac-1227 and lane-ad-1227, think-vaoh
+  under think-sy2r): registers T-533 (V3/C3, S1), the project's regularization of Ender
+  Bailey's T-532 at 72 with Evan Daniel's solver and regularizer, s(72) <=
+  1799912572716001991838837223701/(2 x 10^29), 3.684e-14 below T-532, in
+  packing/frontier/results.yaml, through the batch think-vaoh-2026-12-27 of
+  packing/devtools/register_candidates.py and the reader in
+  packing/devtools/upper_bound_reports.py, with its coverage entry in
+  packing/frontier/source-coverage.yaml and issue 1467's entry in
+  packing/campaign/result-requests.yaml; and stages 72 for T-533's adoption of 28 December
+  2026 in packing/devtools/select_houses.py's PENDING_ADOPTION, since the adoption of 27
+  December moved 72 to T-532 and a day's archive holds one prior state a count. T-532
+  stays the house, so no house witness, drawing or verified lane changes. Changes no paper
+  methods, no n = 11 bound and no layout. Measured by lane AD at 2f9e09a857, the branch
+  after its merge of 4c4183d3ec and before its re-pin, against 4c4183d3ec:
+  devtools.compare_paper_renders rendered each paper into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
+  with 4c4183d3ec's copies swapped in of the fourteen files the branch changed that exist
+  at 4c4183d3ec, the tests aside. paper:n11-optimality-review,
+  paper:n11-threshold-bound-review and paper:square-packing-methods-survey are
+  byte-identical across the three renders, 43 files each; paper:n11-lower-bounds-explainer
+  is deterministic across its 55 files and differs from the baseline only in
+  papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md, in the
+  routine register totals, from 532 results to 533 and from 34 apparently new to 35,
+  which is T-533's. The site deploys continuously from main and needs no disposition
+  (think-wdqo); its pages that read the register, the results register, the asymptotics
+  page and the case page at 72, change with it, and it gains result/t-533.html. The
+  branch's later commit 76eb9538fb, after the measurement, changes only
+  packing/frontier/n-072.md, RESULTS.md, VERIFIERS.md and a test, none of them a declared
+  input of any paper, so check_release_impact names no further candidate. The fixes of
+  reviews A3, A8, A9 and B3 to B7 of PR 1475 (lane AE) then reword T-533's claim and
+  significance rationale, issue 1467's entry and the batch README, and change the staged
+  adoption sentence of packing/devtools/adopt_houses.py to say which confirmation it
+  means, which rewrites that sentence at 72, 88, 126, 266, 267 and 301. Measured against
+  0393a10929 with the same tool and browser, swapping in 0393a10929's copies of the
+  eleven files that change, the test and this record aside, all four papers are
+  byte-identical across the three renders (55, 43, 43 and 43 files), so the dispositions
+  stand. Retaining T-533's stage 4 review and its programs (reviews A2, A4, B2 and F1 to
+  F12 of PR 1475) then adds the review to T-533's reviews, evidence, artifacts and
+  controls in results.yaml, rewords its claim, significance attribution and next rung,
+  adds the review's evidence entry to the coverage entry in source-coverage.yaml, and
+  excludes the review's programs from ruff and basedpyright in packing/pyproject.toml.
+  Measured against 155fb71192 with the same tool and browser, swapping in 155fb71192's
+  copies of those three files, all four papers are byte-identical across the three
+  renders (55, 43, 43 and 43 files), so the dispositions stand. No PDF is printed, and
+  every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

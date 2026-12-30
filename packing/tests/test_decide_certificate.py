@@ -31,7 +31,6 @@ REPO = CASES.parent.parent
 # meets it and not only where the gate states it.
 INDEPENDENCE_SURFACES = (
     REPO / "README.md",
-    REPO / "SYNOPSIS.md",
     REPO / "packing/frontier/results.yaml",
     REPO / "packing/frontier/evidence.yaml",
     REPO / "packing/frontier/RESULTS.md",

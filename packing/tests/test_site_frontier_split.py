@@ -22,7 +22,7 @@ def test_frontier_is_a_results_destination_and_not_an_atlas_forwarder() -> None:
     assert "frontier.html" in render_overview.PAGES
     assert "frontier.html" not in dict(render_overview.MOVED_PAGES)
     links = site_navigation.navigation_links("frontier.html")
-    assert 'href="frontier.html" aria-current="page">Frontier Survey</a>' in links
+    assert 'href="frontier.html" aria-current="page">Finite Frontier</a>' in links
     assert 'href="atlas.html"' in links
     row = next(row for row in site_urls.load_registry() if row.path == "frontier.html")
     assert (row.kind, row.status, row.canonical, row.target) == (
@@ -54,8 +54,9 @@ def test_all_results_is_the_only_complete_result_collection() -> None:
     group = next(item for item in site_navigation.NAVIGATION if item.key == "results")
     assert [(item.label, item.path) for item in group.children] == [
         ("Visual Atlas", "atlas.html"),
-        ("Frontier Survey", "frontier.html"),
-        ("All Results", "results.html"),
+        ("Finite Frontier", "frontier.html"),
+        ("Asymptotic Frontier", "asymptotics.html"),
+        ("Results Table", "results.html"),
         ("Verification", "verification.html"),
         ("Report a Result", "report.html"),
     ]
@@ -93,7 +94,8 @@ def test_all_results_collection_actions_share_one_row_after_the_table(
     assert re.findall(action, article[:end]) == []
     assert re.findall(action, article[end:]) == [
         ("atlas.html", "Visual Atlas"),
-        ("frontier.html", "Frontier Survey"),
+        ("frontier.html", "Finite Frontier"),
+        ("asymptotics.html", "Asymptotic Frontier"),
         ("verification.html", "Verification"),
     ]
     assert article[end:].count('class="site-action-row site-more"') == 1

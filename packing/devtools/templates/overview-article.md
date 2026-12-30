@@ -16,7 +16,7 @@ The side length of that smallest square is written $s(n)$.
 The value of $s(n)$ remains unknown for most $n$. In many cases, $s(n)$ is known only to
 lie between an upper bound (the size of the enclosing square for the tightest packing
 ever discovered, such as $s(29) \le 5.934$) and a lower bound (a size below which it is
-proved that no packing can exist, such as the reported $s(29) \ge 5.89$).
+proved that no packing can exist, such as the reported $s(29) \ge 5.93383346267692$).
 
 <h2 id="the-atlas-of-square-packings" class="site-title">Visual Atlas<a id="the-atlas"></a></h2>
 
@@ -42,7 +42,7 @@ proved that no packing can exist, such as the reported $s(29) \ge 5.89$).
 
 {{RECENT}}
 
-<p class="site-action-row site-more"><a class="site-action" href="results.html#all-results" {{RESULTS_LINK_ATTRIBUTES}}>All Results{{ARROW_RIGHT}}</a></p>
+<p class="site-action-row site-more"><a class="site-action" href="results.html#all-results" {{RESULTS_LINK_ATTRIBUTES}}>Results Table{{ARROW_RIGHT}}</a></p>
 
 <h2 id="papers" class="site-title">Learn<a id="learn-more"></a></h2>
 

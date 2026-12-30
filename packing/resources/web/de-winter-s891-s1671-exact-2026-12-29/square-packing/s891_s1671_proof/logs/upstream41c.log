@@ -1,0 +1,32 @@
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column 13 done: bounds 495958133, accepted boxes 230796651, special 33995, open 0, 734 s
+smallest accepted bound: 15304 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 13 to 13 accepted, no claim
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column 14 done: bounds 509579410, accepted boxes 236963165, special 33404, open 0, 674 s
+smallest accepted bound: 18078 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 14 to 14 accepted, no claim
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column 15 done: bounds 508469527, accepted boxes 236412493, special 34457, open 0, 632 s
+smallest accepted bound: 21216 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 15 to 15 accepted, no claim
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column 16 done: bounds 523143470, accepted boxes 243202529, special 33588, open 0, 667 s
+smallest accepted bound: 245 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 16 to 16 accepted, no claim
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column 17 done: bounds 531087482, accepted boxes 246820564, special 33110, open 0, 573 s
+smallest accepted bound: 68530 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 17 to 17 accepted, no claim
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column 18 done: bounds 521114024, accepted boxes 241628433, special 34014, open 0, 561 s
+smallest accepted bound: 75046 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 18 to 18 accepted, no claim
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column 19 done: bounds 463844978, accepted boxes 205400032, special 335512, open 0, 512 s
+smallest accepted bound: 27682 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 19 to 19 accepted, no claim
+K^2 - total mass = 24772993445148 / 2473901162496 = 10.013736126852260..., so c = 10
+start column 20 done: bounds 101968, accepted boxes 3128, special 337584, open 0, 0 s
+smallest accepted bound: 250352240 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 20 to 20 accepted, no claim

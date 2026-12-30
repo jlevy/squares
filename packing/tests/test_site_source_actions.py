@@ -22,13 +22,10 @@ def source_row(page: str) -> str:
     return rows[0]
 
 
-def test_every_repository_document_and_synopsis_chapter_links_its_actual_source(
+def test_every_repository_document_links_its_actual_source(
     documents: dict[str, render_overview.Page],
 ) -> None:
     sources = {document.name: document.source for document in site_documents.DOCUMENTS}
-    sources.update(
-        dict.fromkeys(site_documents.chapter_names(), repo_links.REPO / repo_links.SYNOPSIS)
-    )
     assert set(sources) == set(documents)
     for name, source in sources.items():
         assert source.is_file(), name

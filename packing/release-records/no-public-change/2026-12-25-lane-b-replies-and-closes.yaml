@@ -1,0 +1,17 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records in packing/campaign/result-requests.yaml the project's replies of 25 December
+  2026 on issues 910, 914, 930, 939, 1009, 1039, 1062, 1112, 1116, 1126, 1127, 1130, 1134,
+  1135, 1177, 1185, 1222, 1224, 1225, 1226 and 1228, follow-ups on closed issues that
+  correct positions now superseded and one acknowledgement, and the final comments and
+  closes of issues 1293, 1297, 1306, 1357, 1368 and 1375, each with a note, moving each
+  entry's read_through to its reply. Drops from the replies of 23 December on issues 1357,
+  1373 and 1375 a status their text did not state. Registers no result, changes no triage
+  state, rung, register field or claim status, and modifies no paper content or layout.
+  The paper keeps its current version (v0.2.7).

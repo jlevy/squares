@@ -1,0 +1,134 @@
+# The source's programs, run by lane-r1421 on 2026-12-24 UTC from files written out of Git objects
+# at 2236f8f613735057a82aeb81a700e8d48ab3f61f, read in full first. Each run: one core (taskset -c 0),
+# unshare -n (no network), env -i PATH=/usr/bin:/bin, CPython 3.14 -I -B through a wrapper that puts
+# the script's own directory on sys.path, CPU limit 1200 s. x86_64, gcc 13.3.0.
+
+===== strip/check.py
+Projection guards passed at 0.0108 over 65,536 angle and length rectangles.
+Wall integral 3646939895/1073741824 one-wall turn envelope integral 1867/4000
+Turn estimate passed. 58,260 boxes visited, 29,114 certified leaves, maximum depth 29.
+k >= 30, a = 191/10, r = 6, comparison intercept 423179322972513878483/2776498560361125000000, slope 17010789264381418429/24679987203210000000.
+k >= 32, a = 1869/100, r = 5, comparison intercept 249361994820653081/28023150779507812500, slope 14303624394753970073/42595189184851875000.
+s(775) > 27.936310, gain 0.008103004, mass margin 0.00023542779, side margin 3.054126e-05
+s(832) > 28.948510, gain 0.014495800, mass margin 0.00024905022, side margin 2.8534576e-05
+s(891) > 29.954990, gain 0.016420100, mass margin 0.00030900654, side margin 2.27785e-05
+s(951) > 30.918410, gain 0.000384094, mass margin 0.00031849724, side margin 1.634018e-05
+s(952) > 30.959440, gain 0.016988800, mass margin 0.0002802245, side margin 1.9163844e-05
+s(1014) > 31.925360, gain 0.007027000, mass margin 0.00037723356, side margin 2.398768e-05
+s(1015) > 31.962850, gain 0.016937000, mass margin 0.00029138939, side margin 2.4405536e-05
+PASS for the strip estimates and endpoint arithmetic in 1.453 CPU seconds.
+The written geometry and the periodic covering theorem are external premises.
+exit=0
+cpu_user=1.484 cpu_sys=0.016 wall=1.515
+
+===== strip/tests.py
+Projection guards passed at 0.0108 over 65,536 angle and length rectangles.
+642 exact area and line derivative comparisons passed.
+REJECTED by combined derivative, understated bin 36 at p,Y = 153109079 1842355883 over 805306368
+REJECTED ramp width
+REJECTED radius
+REJECTED projection guard
+REJECTED mass shortfall
+REJECTED claimed endpoint
+PASS for all six negative controls.
+exit=0
+cpu_user=0.408 cpu_sys=0.016 wall=0.424
+
+===== strip/example.py
+n=775 example. Fixed angle, fixed physical tile. The inverse-centred square crosses the top side.
+Squared projection excess exceeds 0.00155153
+The shifted square fits by (6). Upper bound on centre displacement 0.0020733228901719607
+exit=0
+cpu_user=0.035 cpu_sys=0.009 wall=0.044
+
+===== strip/leaf_audit.py
+through bin 31 3572 leaves 17353 evaluations
+through bin 63 10082 leaves 49727 evaluations
+through bin 95 14954 leaves 73919 evaluations
+through bin 127 19659 leaves 97276 evaluations
+through bin 159 25931 leaves 128468 evaluations
+through bin 191 28490 leaves 141101 evaluations
+58,260 visited, 29,114 certified leaves, 114 justified exclusions.
+144,163 exact comparisons of corners or midpoints, 0 leaves without an eligible sample.
+Minimum arithmetic gap at tested points 0.0
+PASS. Optional diagnostic took 26.561 CPU seconds.
+exit=0
+cpu_user=26.598 cpu_sys=0.013 wall=26.631
+
+===== second_check/run.py (default: 20000 tiles, seed 1)
+Weight of the whole board: k^2 - 8.004008991 for k = 28 to 32, as in the note.
+Weight of the strip along a wall: 3.396477452 per unit length, as in the note.
+s(775) > 27.936310, margin 0.000235, gain 0.008103
+s(832) > 28.948510, margin 0.000249, gain 0.014496
+s(891) > 29.954990, margin 0.000309, gain 0.016420
+s(951) > 30.918410, margin 0.000318, gain 0.000384
+s(952) > 30.959440, margin 0.000280, gain 0.016989
+s(1014) > 31.925360, margin 0.000377, gain 0.007027
+s(1015) > 31.962850, margin 0.000291, gain 0.016937
+General bounds: 26155 pairs (k, j) with k < 400 pass in exact fractions.
+Cost table: all 196 height bins proved, 53918 boxes, 26936 accepted.
+n =  775: 20000 tiles, smallest slack: fit 1.9e-05, (5) -9e-14, saving 1.6e-07, turn -9e-16, average 1.6e-02. Largest shift 0.0025, allowed 0.0073.
+n =  832: 20000 tiles, smallest slack: fit 6.9e-06, (5) -3e-13, saving 3.9e-08, turn -4e-16, average 5.9e-03. Largest shift 0.0012, allowed 0.0032.
+n =  891: 20000 tiles, smallest slack: fit 3.3e-06, (5) -4e-13, saving 2.1e-08, turn -4e-16, average 2.9e-03. Largest shift 0.0007, allowed 0.0017.
+n =  951: 20000 tiles, smallest slack: fit 4.7e-06, (5) -3e-13, saving 2.6e-08, turn -3e-16, average 3.5e-03. Largest shift 0.0010, allowed 0.0021.
+n =  952: 20000 tiles, smallest slack: fit 1.9e-06, (5) -5e-13, saving 1.3e-08, turn -2e-16, average 1.7e-03. Largest shift 0.0005, allowed 0.0010.
+n = 1014: 20000 tiles, smallest slack: fit 2.9e-06, (5) -3e-13, saving 1.7e-08, turn -4e-16, average 2.2e-03. Largest shift 0.0007, allowed 0.0014.
+n = 1015: 20000 tiles, smallest slack: fit 1.2e-06, (5) -1e-12, saving 8.2e-09, turn -4e-16, average 1.1e-03. Largest shift 0.0003, allowed 0.0007.
+All tiles satisfy the inequalities.
+PASS
+exit=0
+cpu_user=25.028 cpu_sys=0.080 wall=25.459
+
+===== second_check/run.py --tiles 50000 --seed 1: lines that differ from the source's second_check/log.txt (< here, > source)
+12,18c12,18
+< n =  775: 50000 tiles, smallest slack: fit 1.9e-05, (5) -9e-14, saving 1.6e-07, turn -9e-16, average 1.6e-02. Largest shift 0.0025, allowed 0.0073.
+< n =  832: 50000 tiles, smallest slack: fit 6.8e-06, (5) -3e-13, saving 3.9e-08, turn -4e-16, average 5.9e-03. Largest shift 0.0012, allowed 0.0032.
+< n =  891: 50000 tiles, smallest slack: fit 3.3e-06, (5) -4e-13, saving 2.1e-08, turn -5e-16, average 2.9e-03. Largest shift 0.0007, allowed 0.0017.
+< n =  951: 50000 tiles, smallest slack: fit 4.7e-06, (5) -3e-13, saving 2.6e-08, turn -2e-16, average 3.5e-03. Largest shift 0.0010, allowed 0.0021.
+< n =  952: 50000 tiles, smallest slack: fit 1.9e-06, (5) -5e-13, saving 1.3e-08, turn -9e-16, average 1.7e-03. Largest shift 0.0005, allowed 0.0010.
+< n = 1014: 50000 tiles, smallest slack: fit 2.8e-06, (5) -6e-13, saving 1.7e-08, turn -7e-16, average 2.2e-03. Largest shift 0.0007, allowed 0.0014.
+< n = 1015: 50000 tiles, smallest slack: fit 1.2e-06, (5) -7e-13, saving 8.2e-09, turn -4e-16, average 1.1e-03. Largest shift 0.0003, allowed 0.0007.
+---
+> n =  775: 50000 tiles, smallest slack: fit 1.9e-05, (5) -9e-14, saving 6.0e-07, turn -9e-16, average 1.6e-02. Largest shift 0.0025, allowed 0.0073.
+> n =  832: 50000 tiles, smallest slack: fit 6.8e-06, (5) -3e-13, saving 3.9e-08, turn -6e-16, average 5.9e-03. Largest shift 0.0012, allowed 0.0032.
+> n =  891: 50000 tiles, smallest slack: fit 3.3e-06, (5) -4e-13, saving 2.1e-08, turn -4e-16, average 2.9e-03. Largest shift 0.0007, allowed 0.0017.
+> n =  951: 50000 tiles, smallest slack: fit 4.7e-06, (5) -3e-13, saving 2.6e-08, turn -4e-16, average 3.5e-03. Largest shift 0.0010, allowed 0.0021.
+> n =  952: 50000 tiles, smallest slack: fit 1.9e-06, (5) -5e-13, saving 1.3e-08, turn -4e-16, average 1.7e-03. Largest shift 0.0005, allowed 0.0010.
+> n = 1014: 50000 tiles, smallest slack: fit 2.8e-06, (5) -3e-13, saving 1.7e-08, turn -4e-16, average 2.2e-03. Largest shift 0.0007, allowed 0.0014.
+> n = 1015: 50000 tiles, smallest slack: fit 1.2e-06, (5) -7e-13, saving 8.2e-09, turn -3e-16, average 1.1e-03. Largest shift 0.0003, allowed 0.0007.
+exit=0
+cpu_user=51.743 cpu_sys=0.051 wall=51.899
+
+===== N6, planted errors in copies of strip/turn.py (one entry of prices lowered by 1 or 2)
+--- plant A: bin 20, 87 -> 86. strip/check.py:
+ValueError: strip constants
+Projection guards passed at 0.0108 over 65,536 angle and length rectangles.
+exit=1
+cpu_user=0.120 cpu_sys=0.000 wall=0.120
+--- plant A. second_check/run.py:
+AssertionError
+Weight of the whole board: k^2 - 8.004008991 for k = 28 to 32, as in the note.
+Weight of the strip along a wall: 3.396477452 per unit length, as in the note.
+exit=1
+cpu_user=0.072 cpu_sys=0.016 wall=0.088
+--- plant B: bin 21, 88 -> 86. strip/check.py:
+ValueError: strip constants
+Projection guards passed at 0.0108 over 65,536 angle and length rectangles.
+exit=1
+cpu_user=0.124 cpu_sys=0.005 wall=0.130
+--- plant C: bin 10, 80 -> 79 (leaves the envelope integral unchanged). strip/check.py:
+    raise ArithmeticError((i,l/S,h/S,L/S,H/S,val/(DEN*D),price/1000))
+ArithmeticError: (10, 0.656852108736833, 0.6568521099785963, 0.20589357490340868, 0.20589357614517212, 0.07900000027286286, 0.079)
+exit=1
+cpu_user=0.090 cpu_sys=0.014 wall=0.105
+--- plant C. second_check/run.py:
+General bounds: 26155 pairs (k, j) with k < 400 pass in exact fractions.
+NOT PROVED: bin 10, height 0.660845130, angle 0.415214902
+FAILED in turning
+exit=1
+cpu_user=1.780 cpu_sys=0.047 wall=1.833
+--- plant C. strip/tests.py (does not notice):
+REJECTED claimed endpoint
+PASS for all six negative controls.
+exit=0
+cpu_user=0.460 cpu_sys=0.008 wall=0.473

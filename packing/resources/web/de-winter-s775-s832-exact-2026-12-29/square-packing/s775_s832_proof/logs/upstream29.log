@@ -1,0 +1,5 @@
+# GPT-6.3 Astra
+K^2 - total mass = 22450652377648 / 2473901162496 = 9.074999728362955..., so c = 9
+start column 14 done: bounds 70254, accepted boxes 2172, special 240834, open 0, 0 s
+smallest accepted bound: 270460907 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 14 to 14 accepted, no claim

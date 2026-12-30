@@ -870,7 +870,7 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # half since 2026-12-23, so the upper line names T-470; the lower line is Stromquist's
     # published proof (E-n010-stromquist-proof, not replayed here).
     10: (
-        ("Göbel 1979, Squares in Squares (confirmed T-470)", "external", "verified"),
+        ("Göbel 1979, Squares in Squares (confirmed T-470, T-479)", "external", "verified"),
         ("Stromquist 2003, Electron. J. Combin. 10, #R8", "external", "verified"),
     ),
     # T-060 confirms the exact Trump lower bound; Ahmed's name leaves room for the

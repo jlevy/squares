@@ -26,7 +26,6 @@ def test_only_declared_cargo_outputs_are_outside_document_map(
     synopsis.write_text("# Synopsis\n")
     monkeypatch.setattr(check_documentation, "REPO", tmp_path)
     monkeypatch.setattr(check_documentation, "MAP", tmp_path / "docs/project/document-map.yaml")
-    monkeypatch.setattr(check_documentation, "SYNOPSIS", synopsis)
     monkeypatch.setattr(check_documentation, "is_vendored", lambda _: False)
     monkeypatch.setattr(check_documentation, "LAYOUT_PENDING", frozenset())
     monkeypatch.setattr(
@@ -38,10 +37,109 @@ def test_only_declared_cargo_outputs_are_outside_document_map(
             "exclusions": [{"pattern": "SYNOPSIS.md"}],
         },
     )
-    monkeypatch.setattr(check_documentation, "expected_synopsis", lambda current, _: current)
     assert check_documentation.check() == [
         "unmapped durable document: docs/target/README.md",
         "unmapped durable document: packing/sqsearch/target-not-generated/README.md",
+    ]
+
+
+def test_glob_collections_cover_docs_and_explicit_entries_override(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Regular Markdown glob collections need no softschema, and explicit documents override."""
+    footer = f"\n<!-- {check_documentation.FOOTER} -->\n"
+    review = tmp_path / "docs/project/reviews/review-2026-12-24-live.md"
+    old_review = tmp_path / "docs/project/reviews/review-2026-12-23-old.md"
+    readme = tmp_path / "README.md"
+    stray = tmp_path / "stray.md"
+    for path in (review, old_review, readme, stray):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"# {path.stem}\n{footer}", encoding="utf-8")
+
+    document_map = {
+        "documents": [
+            {
+                "path": "README.md",
+                "role": "orientation",
+                "authority": "definitive",
+                "lifecycle": "maintained",
+            },
+            {
+                "path": "docs/project/reviews/review-2026-12-23-old.md",
+                "role": "review",
+                "authority": "record",
+                "lifecycle": "superseded",
+                "superseded_by": "README.md",
+            },
+        ],
+        "collections": [
+            {
+                "pattern": "docs/project/reviews/review-*.md",
+                "role": "review",
+                "authority": "record",
+                "lifecycle": "retained",
+            }
+        ],
+        "exclusions": [],
+    }
+    monkeypatch.setattr(check_documentation, "REPO", tmp_path)
+    monkeypatch.setattr(check_documentation, "MAP", tmp_path / "docs/project/document-map.yaml")
+    monkeypatch.setattr(check_documentation, "is_vendored", lambda _: False)
+    monkeypatch.setattr(check_documentation, "LAYOUT_PENDING", frozenset())
+    monkeypatch.setattr(check_documentation, "load_map", lambda: document_map)
+
+    assert check_documentation.check() == ["unmapped durable document: stray.md"]
+    live_entry = check_documentation.resolve_entry(
+        "docs/project/reviews/review-2026-12-24-live.md", document_map
+    )
+    old_entry = check_documentation.resolve_entry(
+        "docs/project/reviews/review-2026-12-23-old.md", document_map
+    )
+    assert live_entry is not None
+    assert live_entry["lifecycle"] == "retained"
+    assert old_entry is not None
+    assert old_entry["lifecycle"] == "superseded"
+    assert old_entry["superseded_by"] == "README.md"
+
+
+def test_overlapping_collections_are_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two glob collections matching the same file fail unambiguously."""
+    footer = f"\n<!-- {check_documentation.FOOTER} -->\n"
+    review = tmp_path / "docs/project/reviews/review-2026-12-24-overlap.md"
+    review.parent.mkdir(parents=True, exist_ok=True)
+    review.write_text(f"# Review\n{footer}", encoding="utf-8")
+
+    document_map = {
+        "documents": [],
+        "collections": [
+            {
+                "pattern": "docs/project/reviews/*.md",
+                "role": "review",
+                "authority": "record",
+                "lifecycle": "retained",
+            },
+            {
+                "pattern": "docs/project/reviews/review-*.md",
+                "role": "review",
+                "authority": "record",
+                "lifecycle": "retained",
+            },
+        ],
+        "exclusions": [],
+    }
+    monkeypatch.setattr(check_documentation, "REPO", tmp_path)
+    monkeypatch.setattr(check_documentation, "MAP", tmp_path / "docs/project/document-map.yaml")
+    monkeypatch.setattr(check_documentation, "is_vendored", lambda _: False)
+    monkeypatch.setattr(check_documentation, "LAYOUT_PENDING", frozenset())
+    monkeypatch.setattr(check_documentation, "load_map", lambda: document_map)
+
+    assert check_documentation.check() == [
+        (
+            "document map collections cover paths more than once: "
+            "['docs/project/reviews/review-2026-12-24-overlap.md']"
+        )
     ]
 
 

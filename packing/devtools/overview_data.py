@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any
 
 from devtools import render_results, result_status
+from devtools.build_bound_citations import load_case
 from devtools.migrate_math import classify
 from devtools.register_prose import LINK, paragraphs
 from devtools.render_recent_results import (
@@ -48,10 +49,10 @@ from devtools.render_recent_results import (
     standing,
     supersessions,
 )
-from devtools.render_research_tables import load_cases
 from devtools.repo_links import path_kind, repo_url
 from devtools.result_credit import credit_line, regularization_sentence, result_credit_html
 from devtools.significance import headline as first_sentence
+from sqpack.known_best import sorted_case_paths
 from sqpack.yamlio import safe_load
 
 PACKING = Path(__file__).resolve().parents[1]
@@ -401,15 +402,31 @@ class Result:
     @property
     def scope(self) -> str:
         """The result's `n`, with runs of three or more consecutive counts as ranges."""
-        scope = self.record["scope"]
-        if "n_values" not in scope:
-            return f"{scope['n_min']}{EN_DASH}{scope['n_max']}"
-        return compress(scope["n_values"])
+        return _scope_label_for_result(self.record["scope"])
 
     @property
     def first_n(self) -> int:
         scope = self.record["scope"]
+        if scope.get("asymptotic"):
+            return 10**9
         return min(scope["n_values"]) if "n_values" in scope else scope["n_min"]
+
+
+def _asymptotic_label(scope: Mapping[str, Any]) -> str:
+    quantity = scope.get("quantity")
+    return {
+        "W": "W(x)",
+        "c_star": "c*(k)",
+        "delta_n": "δ_n",
+    }.get(str(quantity), "asymptotic")
+
+
+def _scope_label_for_result(scope: Mapping[str, Any]) -> str:
+    if scope.get("asymptotic"):
+        return _asymptotic_label(scope)
+    if "n_values" not in scope:
+        return f"{scope['n_min']}{EN_DASH}{scope['n_max']}"
+    return compress(scope["n_values"])
 
 
 def compress(values: list[int]) -> str:
@@ -474,7 +491,9 @@ def _records(
     """The places a reader checks a result: case files, evidence, sources, reviews."""
     links: list[Link] = []
     scope = record["scope"]
-    if "n_values" in scope:
+    if scope.get("asymptotic"):
+        links.append(Link(_asymptotic_label(scope), "asymptotics.html"))
+    elif "n_values" in scope:
         n_values = scope["n_values"]
         in_corpus = (
             [n for n in n_values if n in case_ids]
@@ -586,7 +605,14 @@ def load() -> Overview:
         groups.append((title, group))
         results.extend(group)
 
-    cases = {case["n"]: case for case in load_cases()}
+    # Reuse the frontier cases already parsed into `records.cases` instead of reading and
+    # YAML-parsing every `frontier/n-NNN.md` file a second time; fall back to `load_case`
+    # only for any frontier file not yet in any result's scope.
+    cases: dict[int, dict[str, Any]] = {}
+    for path in sorted_case_paths(FRONTIER.glob("n-*.md")):
+        n = int(path.stem.split("-", 1)[1])
+        existing = records.cases.get(n)
+        cases[n] = dict(existing) if existing is not None else load_case(n)
     citations = json.loads(CITATIONS.read_text(encoding="utf-8"))["citations"]["entries"]
     recent = frozenset(
         entry["n"] for entry in citations if entry["lower"] and entry["lower"]["recent"]

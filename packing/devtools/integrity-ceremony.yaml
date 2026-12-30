@@ -242,6 +242,22 @@ allowlist:
       The original mathematical gzip member from de Winter's issue 959 attachment
       is checked against its acquisition digest before decoding. Derived geometry
       and its retained witness are compared structurally.
+  - path: packing/devtools/nevska_1443_source.py
+    kind: download
+    boundary: >-
+      The external GitHub attachment archive Nevska-Seven-Refined.zip and its
+      n304.yaml and n304.pin members (jlevy/squares#1443, unretained under OR-18)
+      are checked against their acquisition digests pinned in sources.json before
+      deriving the first-party Witness/v2 fact. Derived geometry and native GMP
+      receipts are compared structurally, with no hash of a repository-generated
+      file or verdict.
+  - path: packing/devtools/algebraic_witness_reports.py
+    kind: download
+    boundary: >-
+      Under OR-18 pinned-only acquisition, derive-forms --checkout verifies an
+      external upstream checkout file against its SHA-256 digest in
+      acquisition/sources.json before deriving the first-party Witness/v2 fact.
+      Derived facts and native algebraic receipts are compared structurally.
   - path: packing/devtools/couzo_refinement_reports.py
     kind: download
     boundary: >-

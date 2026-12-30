@@ -537,11 +537,14 @@ def test_a_closed_form_carries_its_decimal_and_the_decimal_is_the_exact_value(
     )
     assert frontier.bound_approx_html(cases[12]["reported_lower_bound"]) == ""
     # n = 94 is proved s(94) = 10 since 19 December 2026 (T-425), a whole number; n = 58
-    # holds the terminating rational 159607/20000 = 7.98035 (T-441, #1330) on both lower lanes.
+    # holds the terminating rational 159607/20000 = 7.98035 (T-441, #1330) on its verified
+    # lower lane, and since 29 December 2026 the whole number 8 on its reported one (T-576,
+    # de Winter's reported s(58) = 8, #1485).
     assert frontier.bound_approx_html(cases[94]["reported_lower_bound"]) == ""
-    assert frontier.bound_approx_html(cases[58]["reported_lower_bound"]) == (
+    assert frontier.bound_approx_html(cases[58]["verified_lower_bound"]) == (
         '<span class="site-approx">= 7.98035</span>'
     )
+    assert frontier.bound_approx_html(cases[58]["reported_lower_bound"]) == ""
     assert frontier.bound_approx_html(cases[5]["reported_upper_bound"]) == (
         '<span class="site-approx">≈ 2.70710678…</span>'
     )
@@ -633,7 +636,7 @@ def test_the_page_carries_the_table_script_and_its_controls(page: str, served: s
         (link.text(), link.attrs.get("href"))
         for link in navigation.find_all("a")
         if link.attrs.get("aria-current") == "page"
-    ] == [("Frontier Survey", "frontier.html")]
+    ] == [("Finite Frontier", "frontier.html")]
 
 
 def test_the_complete_survey_has_its_own_page_and_one_case_popover(

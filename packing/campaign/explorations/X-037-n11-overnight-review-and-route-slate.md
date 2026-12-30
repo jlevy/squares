@@ -86,9 +86,10 @@ s(11) lies in [3.826447410572939, 3.877083590022814]. The lower bound is T-026 a
 upper is Trump’s 1979 packing ([n-011.md](../../frontier/n-011.md), lines 137–140). L* =
 38200/9977 ≈ 3.82881 caps every unconditional one-body resource at n=11: point measures,
 continuous densities, and unconditional core selections.
-The frontier sits 0.00236 below it ([SYNOPSIS.md](../../../SYNOPSIS.md), lines 184–186).
-The owner asked for a significant n=11 result beyond that ceiling rather than another
-microscopic gain inside the 0.00236 window.
+The frontier sits 0.00236 below it
+([SYNOPSIS.md](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md),
+lines 184–186). The owner asked for a significant n=11 result beyond that ceiling rather
+than another microscopic gain inside the 0.00236 window.
 
 ## Lane A: State Audit
 

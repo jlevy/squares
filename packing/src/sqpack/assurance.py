@@ -41,7 +41,7 @@ def _precision_is_recorded(value: object) -> bool:
 
 
 def _scope_contains(scope: object, n: int) -> bool:
-    if not isinstance(scope, Mapping):
+    if not isinstance(scope, Mapping) or scope.get("asymptotic"):
         return False
     values = scope.get("n_values")
     if isinstance(values, list):
@@ -341,6 +341,8 @@ def conditional_problems(evidence_by_id: Mapping[str, Mapping[str, object]]) -> 
 def _scope_covers(outer: object, inner: object) -> bool:
     if not isinstance(inner, Mapping):
         return False
+    if inner.get("asymptotic"):
+        return isinstance(outer, Mapping) and bool(outer.get("asymptotic"))
     values = inner.get("n_values")
     if isinstance(values, list):
         return all(isinstance(n, int) and _scope_contains(outer, n) for n in values)

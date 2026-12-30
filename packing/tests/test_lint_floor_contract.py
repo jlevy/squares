@@ -46,6 +46,11 @@ NAMED_EXCLUSIONS = {
     "packing/cases/register_candidates/think-ruu2-2026-10-31/review/": (
         "a stage 4 review's retained checkers, checked by being run"
     ),
+    # T-533's stage 4 review's programs, kept the same way (think-vaoh): its README gives
+    # the SHA-256 of each program as it produced the receipts beside it.
+    "packing/cases/register_candidates/think-vaoh-2026-12-27/stage4-review/": (
+        "a stage 4 review's retained programs, checked by being run"
+    ),
 }
 
 

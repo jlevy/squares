@@ -1,0 +1,31 @@
+{
+ "program": "v1467_run.py",
+ "python": "3.14.7",
+ "n": 72,
+ "issue": 1467,
+ "top_level_keys": [
+  "format",
+  "meta",
+  "n",
+  "side",
+  "squares"
+ ],
+ "meta": {
+  "method": "shrink of the packing of 90 squares, see README.md"
+ },
+ "side": "89995628635800467964949993500516855554773/10000000000000000000000000000000000000000",
+ "side_is_stated_side": true,
+ "common_denominator": "25000000000000000000000000000000000000000000000000000000000000000000000000000000",
+ "common_denominator_digits": 80,
+ "common_denominator_is_power_of_ten": false,
+ "squares_with_t_zero": 39,
+ "distinct_t": 18,
+ "t_range": [
+  "-42242091448348240956245890076470317/10000000000000000000000000000000000000000",
+  "2641552886636390207186764200741890817881/10000000000000000000000000000000000000000"
+ ],
+ "pin": {
+  "bytes": 14624,
+  "sha256": "393f70e385d35796fe074e58c090cb4ee85badd7373e567e4e7ea34338469306"
+ }
+}

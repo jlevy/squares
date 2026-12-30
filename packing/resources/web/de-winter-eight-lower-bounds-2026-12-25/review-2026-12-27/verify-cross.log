@@ -1,0 +1,28 @@
+s(52) >= 7.59788518  was 7.58754859  weight 51.989550 < 52 x 0.999799
+s(53) >= 7.67599426  was 7.6519366  weight 52.988488 < 53 x 0.999783
+s(54) >= 7.73856132  was 7.71552654  weight 53.968374 < 54 x 0.999414
+s(56) >= 7.8612148  was 7.84593232  weight 55.984219 < 56 x 0.999718
+s(73) >= 8.89284678  was 8.88943193  weight 72.929411 < 73 x 0.999033
+s(88) >= 9.72604364  was 9.71029967  weight 87.983886 < 88 x 0.999817
+s(89) >= 9.7775365  was 9.75631387  weight 88.983724 < 89 x 0.999817
+s(90) >= 9.82545282  was 9.80944804  weight 89.984392 < 90 x 0.999827
+check: 52 passed, 5 s
+check: 53 passed, 7 s
+check: 54 passed, 9 s
+check: 56 passed, 11 s
+check: 73 passed, 15 s
+check: 88 passed, 19 s
+check: 89 passed, 22 s
+check: 90 passed, 25 s
+cross: 52 passed, 38 s
+cross: 53 passed, 64 s
+cross: 54 passed, 74 s
+cross: 56 passed, 90 s
+cross: 73 passed, 115 s
+cross: 88 passed, 163 s
+cross: 89 passed, 184 s
+cross: 90 passed, 218 s
+COMPLETE 8 counts
+real 218.44
+user 1118.00
+sys 11.82

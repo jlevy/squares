@@ -1,0 +1,79 @@
+{
+ "result": "PASS",
+ "classes accepted by the checker": 269,
+ "of": 269,
+ "pairs of 990 left": 0,
+ "refused": {},
+ "files unchanged": true,
+ "one receipt a class": true,
+ "logs with the digest of the first pass": 269,
+ "pair steps read": 463859477,
+ "polygons tested": 17871069652,
+ "checker s": 50864,
+ "log bytes": 5696003724,
+ "sha256": {
+  "HOW.tsv": "d789ae6c18f060ab9905673aee11a1d906e148fbfbe99d595afd961406191c84",
+  "chk43.cc": "899591a2ab19443b7d3a02c5ce483f657d03cf5da9ddc2f6dbd9603b8cdae210",
+  "logger1.cc": "0c4b924db022b0d0bfa2189a613e30685dc292b018f8cfddb371ccf7161995cf",
+  "logger2.cc": "aabbba9c5b7e45f3039f0b1ec1739fe93e03169995bebdecc37b13a7f7fe67a5",
+  "logger3.cc": "2dae34144ebb37646b2057f52150f543c03f3f7d5347fbc82e376e8d69927e55",
+  "logger4.cc": "d7101b25ce3a6f2487ec916e28f75d07b84f9aadf1d7ca0d1ba12d9d1c8453ab",
+  "marks.txt": "cd41cf6735dae9f5ade6543fc3f1176c3366026b969d288321ca8ad874fb6fbc",
+  "replay2.py": "3f2b520d1b5fa07dcf8b8eebf74ea1169c8c2b4c23b98bd6cdc4808b598db5a9",
+  "logger1": "3f18b92d27902facfb651388759b0acb5a0f3ea7240c9a90e9d10bf198e95e15",
+  "logger2": "bad5f9cebc882a8b15a79d7b862dc8910047e64c6ecd581f098cdfc355d2e019",
+  "logger3": "bf2a69746b4dd50387629c84efdadd1ae1a37bfeef911ba78f4bde7302e58cde",
+  "logger4": "a88c378f3f43030281c99590e7245e9c4d52b2451831725b019fb8419c99aa31",
+  "chk43": "2e2fe2513b0cbd93ef49adbf68fe0b7492f5e31c2219043ead08261585f6d76a"
+ },
+ "SHA256SUMS": "b780c3b6539d86d4371c9ffe386648f214f69fac8a0e4b6921f9f53460ccebaf",
+ "receipts sha256": "42226b29e0309826ca34731fa6c436b40fe4205586f586cdd2d4c57356d748ca",
+ "flags": {
+  "logger1": [
+   "-std=c++20",
+   "-O3",
+   "-march=native",
+   "-mprefer-vector-width=512",
+   "-ffp-contract=off",
+   "-DSIDE=7000000",
+   "-DMG0=1500"
+  ],
+  "logger2": [
+   "-std=c++20",
+   "-O3",
+   "-march=native",
+   "-mprefer-vector-width=512",
+   "-ffp-contract=off",
+   "-DSIDE=7000000",
+   "-DMG0=1500"
+  ],
+  "logger3": [
+   "-std=c++20",
+   "-O3",
+   "-march=native",
+   "-mprefer-vector-width=512",
+   "-ffp-contract=off",
+   "-DSIDE=7000000",
+   "-DMG0=1500"
+  ],
+  "logger4": [
+   "-std=c++20",
+   "-O3",
+   "-march=native",
+   "-mprefer-vector-width=512",
+   "-ffp-contract=off",
+   "-DSIDE=7000000",
+   "-DMG0=1500"
+  ],
+  "chk43": [
+   "-std=c++20",
+   "-O3",
+   "-march=native",
+   "-mprefer-vector-width=512",
+   "-ffp-contract=off",
+   "-fopenmp-simd"
+  ]
+ },
+ "start": "2026-12-24T12:46:22Z",
+ "end": "2026-12-24T15:07:53Z"
+}

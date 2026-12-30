@@ -1,0 +1,17 @@
+{
+ "cells_per_axis": 400,
+ "bound": "27/2500",
+ "first_guard_upper_bound_float": 0.010497809089430755,
+ "first_at_t_r": [
+  0.1975,
+  0.565
+ ],
+ "second_guard_upper_bound_float": 0.00926483609670071,
+ "second_at_t": [
+  0.31,
+  0.3125
+ ],
+ "first_guard_holds": true,
+ "second_guard_holds": true,
+ "all_passed": true
+}

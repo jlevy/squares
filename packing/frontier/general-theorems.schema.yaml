@@ -1,0 +1,147 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://github.com/jlevy/squares/packing/frontier/general-theorems.schema.yaml
+title: GeneralTheorems
+description: >
+  Structured register of non-asymptotic general theorems on square packing (universal
+  finite-n bounds, exact transfer laws, classical construction families and their
+  asymptotic transience, compactness/algebraicity/Galois structure, rigidity and moduli
+  spaces, continuous LP duality and proof obstructions, and adjacent problems) together
+  with documented historical errata and proof-gap corrections.
+type: object
+additionalProperties: false
+required: [summary, themes, theorems, errata]
+$defs:
+  theme_key:
+    enum:
+      - universal_bounds
+      - transfer_laws
+      - construction_families
+      - algebraicity_and_compactness
+      - rigidity_and_moduli
+      - duality_and_obstructions
+      - adjacent_problems
+  evidence_class:
+    enum: [elementary, analytic, literature, review_audited, unreviewed_report]
+    description: >
+      Non-rung evidence classification for rows without load-bearing `result_ids`.
+      Rows with `result_ids` derive V/C/S rungs directly from `results.yaml` and must
+      not set `evidence_class`; hand-typed `rungs` are forbidden on every row.
+  result_ids:
+    type: array
+    uniqueItems: true
+    items: {type: string, pattern: '^T-[0-9]{3,}$'}
+  contributors:
+    type: array
+    uniqueItems: true
+    items: {type: string, pattern: '^[a-z0-9-]+$'}
+  contributor_roles:
+    type: object
+    additionalProperties:
+      enum: [author, formalization, verification, correction]
+    description: Optional role overrides keyed by contributor slug for profile credits.
+  contributor_credits:
+    type: object
+    additionalProperties:
+      type: object
+      additionalProperties: false
+      required: [label, result_id]
+      properties:
+        label: {type: string, minLength: 1}
+        result_id: {type: string, pattern: '^T-[0-9]{3,}$'}
+    description: >-
+      What a contributor did when it is less than the row states: a label for their profile
+      credit, and the result of the row whose own rungs that credit carries.
+  display_equation:
+    type: object
+    additionalProperties: false
+    required: [display]
+    properties:
+      prefix: {type: string}
+      display: {type: string, minLength: 1}
+      suffix: {type: string}
+  rigidity_claims:
+    type: array
+    description: >
+      Structured rigidity assertions cross-checked by validate_schemas against
+      packing.rigidity.property in each referenced packing/frontier/n-*.md record.
+    items:
+      type: object
+      additionalProperties: false
+      required: [n, property]
+      properties:
+        n: {type: integer, minimum: 1}
+        property: {enum: [locally-rigid, not-rigid, undetermined]}
+properties:
+  summary: {type: string, minLength: 1}
+  themes:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [key, label, description]
+      properties:
+        key: {$ref: '#/$defs/theme_key'}
+        label: {type: string, minLength: 1}
+        description: {type: string, minLength: 1}
+  theorems:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, theme, title, statement, scope, authors, year, status, note]
+      properties:
+        id: {type: string, pattern: '^G-[0-9]{3}$'}
+        theme: {$ref: '#/$defs/theme_key'}
+        title: {type: string, minLength: 1}
+        statement: {type: string, minLength: 1}
+        table_bound: {type: string, minLength: 1}
+        display_equation: {$ref: '#/$defs/display_equation'}
+        scope: {type: string, minLength: 1}
+        authors: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
+        contributor_roles: {$ref: '#/$defs/contributor_roles'}
+        contributor_credits: {$ref: '#/$defs/contributor_credits'}
+        year: {type: [integer, "null"]}
+        status: {enum: [verified, elementary, analytic, reported, literature, adjacent, transient]}
+        evidence_class: {$ref: '#/$defs/evidence_class'}
+        result_ids: {$ref: '#/$defs/result_ids'}
+        alternate_result_ids: {$ref: '#/$defs/result_ids'}
+        rigidity_claims: {$ref: '#/$defs/rigidity_claims'}
+        review_artifact: {type: string, minLength: 1}
+        repo_refs:
+          type: array
+          uniqueItems: true
+          items: {type: string, minLength: 1}
+        external_url: {type: string, minLength: 1}
+        note: {type: string, minLength: 1}
+  errata:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [id, subject, claim, finding, corrected_by, year, status]
+      properties:
+        id: {type: string, pattern: '^E-[0-9]{3}$'}
+        subject: {type: string, minLength: 1}
+        claim: {type: string, minLength: 1}
+        finding: {type: string, minLength: 1}
+        corrected_by: {type: array, minItems: 1, items: {type: string}}
+        contributors: {$ref: '#/$defs/contributors'}
+        contributor_roles: {$ref: '#/$defs/contributor_roles'}
+        contributor_credits: {$ref: '#/$defs/contributor_credits'}
+        year: {type: [integer, "null"]}
+        status: {enum: [refuted, proof_flawed, unproved, repaired, phantom_constant, gap_recorded]}
+        defect_ids:
+          type: array
+          uniqueItems: true
+          items: {type: string, pattern: '^D-[0-9]{3}$'}
+        result_ids: {$ref: '#/$defs/result_ids'}
+        alternate_result_ids: {$ref: '#/$defs/result_ids'}
+        review_artifact: {type: string, minLength: 1}
+        repo_refs:
+          type: array
+          uniqueItems: true
+          items: {type: string, minLength: 1}

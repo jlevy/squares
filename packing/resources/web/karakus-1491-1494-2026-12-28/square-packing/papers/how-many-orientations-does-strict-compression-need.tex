@@ -1,0 +1,704 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{tikz}
+\usepackage{squarepacking}
+\paperdetails[Orientations and strict compression]{How many orientations does\texorpdfstring{\\}{ }strict compression need?}
+  {Sharp deletion orders and four simultaneous populations of inclinations}
+\allowdisplaybreaks[2]
+\colorlet{teal}{flowgreen}
+\colorlet{navy}{ink}
+\colorlet{amber}{gaporange}
+\colorlet{slate}{ink!80}
+
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\A}{\mathcal A}\newcommand{\N}{\mathcal N}
+\newcommand{\source}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/#1.pdf}{\emph{#2}}}
+\newcommand{\lean}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/WastedSpace/#1.lean}{#2}}
+\newcommand{\evan}[2]{\href{https://github.com/Hakkush-07/square-packing/blob/570d27321a44cfe3365f63c287da75537e99dfe8/vendor/evand/Sqpack/#1.lean}{#2}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How many tiles must be deleted from a $k$ by $k$ grid before the remaining unit squares
+can be repacked in a strictly smaller square? With three orientations the answer has order
+$k^{2/5}$. For every positive integer $k$, at most
+$\min\{20k^{2/5},15.24k^{2/5}+54k^{1/5}\}$ deletions suffice.
+Four orientations attain the unrestricted order $k^{3/8}$.
+The lower bound for three allows both signs of every inclination.
+At the unrestricted order we locate four disjoint ranges of inclinations and count
+the tiles in each. The constructions use a common column angle at all four ends of
+two bands. The same tile angles also fill end walls of two different slopes.
+\end{abstract}
+
+\section{Strict compression}
+Start with $k^2$ unit squares. Let $\withangles{D}{j}(k)$ be the fewest deletions that allow the remaining tiles to fit, with disjoint interiors, in a square of side \emph{strictly less} than $k$, using at most $j$ orientations. The angles may depend on $k$. We count orientations modulo $\pi/2$ and call the absolute value of a representative in $[-\pi/4,\pi/4)$ its \emph{inclination}. A grid has one orientation.
+
+\begin{theorem}\label{main}As $k\to\infty$ through the integers,
+\[
+       \boxed{\withangles{D}{3}(k)\asymp k^{2/5},\qquad \withangles{D}{4}(k)\asymp k^{3/8}.}
+\]
+The lower bound for three holds even if both signs of each of three inclinations are permitted. The upper bounds use three and four signed orientations, respectively.
+\end{theorem}
+
+For comparison, the unrestricted minimum $D(k)$ has order $k^{3/8}$ by Karaku\c{s} \cite{K1} and Ryu \cite{R}. Consequently four is the least number of orientations that attains this order. In particular $\withangles{D}{3}(k)/D(k)\asymp k^{1/40}$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}cll@{}}
+\toprule
+\textbf{Budget}&\textbf{Deletion order}&\textbf{Source of the bounds}\\
+\midrule
+$2$ & $k^{1/2}$ & Karaku\c{s} \cite{K2}\\
+$3$ & $k^{2/5}$ & Four inclinations and a common end tilt\\
+$4$ & $k^{3/8}$ & \cite{K1} and the wall construction below\\
+$j>4$ & $k^{3/8}$ & Monotonicity and the unrestricted lower bound\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{A consequence for exact optima}
+Write $s(n)$ for the unrestricted minimum side and $\withangles{s}{j}(n)$ for the same minimum with at most $j$ orientations. There are constants $C,c>0$ such that for every large $k$ and every integer $m$ with
+\[
+                       C k^{3/8}\le m\le c k^{2/5},
+\]
+one has, at $n=k^2-m$,
+\[
+           k-1<\sqrt n\le s(n)\le \withangles{s}{4}(n)<\withangles{s}{3}(n)=k .
+\]
+Indeed $\withangles{D}{4}(k)\le m<\withangles{D}{3}(k)$, and one can discard further tiles. Taking $c$ small enough for the stronger inclination bound, every optimum at each of these $\Theta(k^{2/5})$ counts uses at least four distinct inclinations. The argument also counts exceptions. If all but $t$ tiles use three chosen inclinations,
+discarding the exceptions gives $m+t\ge c_0 k^{2/5}$ by the stronger lower bound.
+Taking $c\le c_0/2$ forces $t\ge c_0 k^{2/5}/2$. It remains open here whether
+$\withangles{s}{4}(n)=s(n)$ throughout this interval.
+
+\subsection{An explicit three-orientation example}
+Evan Daniel's \evan{RyuStairBound}{\texttt{packs\_stair\_k25}} already gives the required counts using Ryu's staircase. The formal statement records the unrestricted count. Tracking the angles of the witnesses gives
+\[
+             \withangles{D}{3}(k)\le \left\lceil 18.9 k^{2/5}+35.7 k^{1/5}+122\right\rceil
+                   \qquad(k\ge300\,000).
+\]
+Indeed both bands use the same angle $\theta$. The \evan{RyuStairEnd}{end construction} takes $\tan(\alpha/2)=(\sqrt2+1/v)/v$ with the same $v$ at every lift, so all ends use $0,\alpha$. Opposite ends use a \evan{RyuEnds}{half-turn}. In the \evan{RyuBand}{assembly}, replace the transpose of the second rectangular band by a quarter-turn and translation. The occupied rectangle and count are unchanged, and the angles now remain $0,\theta,\alpha$ modulo $\pi/2$. Sections~\ref{bands}--9 treat both budgets together. Section~\ref{explicit} improves this estimate and covers every positive grid.
+
+\section{Two inclinations close to upright}\label{small}
+Place a strictly compressed packing of $n$ tiles in $[0,k]^2$. Throughout the lower bound, $E=k^2-n$ includes the area outside the smaller container. Write
+\[
+ \alpha_Q=|\theta_Q|,\quad \A(t)=\sum_{\alpha_Q\le t}\alpha_Q^2,\quad
+ \N(a,b)=\#\{Q:a<\alpha_Q\le b\}.
+\]
+The unrestricted lower bound gives $E\gtrsim k^{3/8}$, so $E\to\infty$. To prove the three-angle obstruction, suppose along a sequence that
+\[
+                                k/E^{5/2}\longrightarrow\infty.                 \tag{1}\label{eq:1}
+\]
+We will force four disjoint intervals of inclinations without restricting the packing beforehand.
+
+\subsection{Estimates used from the compression proof}
+The estimates below are from \cite[\S\S2--4]{K1} and its cited angular and phase estimates. All constants are absolute. For $t>0$, tiles with $\alpha_Q>t$ meet horizontal lines of total transverse measure $O(E/t)$. Also
+\[
+            \A(\pi/4)\lesssim E^2,\qquad \A(E^{-2/3})\lesssim E^{5/3}.              \tag{2}\label{eq:2}
+\]
+Let $\mathcal M$ be the small-angle tiles of \cite{K1} having a noncentral chord at a height with fractional part in $[1/4,3/4]$. A central chord crosses both lateral edges. Each marked tile lies, up to null sets, in the phase-defect set of \cite{K1}. The marked tiles have combined horizontal section length $O(E/t+\A(Kt))$ at almost every height. Taking $Kt=E^{-2/3}$ and integrating yields
+\[
+ |\mathcal M|\lesssim kE^{5/3}.
+\]
+We also use the compression inequality of \cite{K1}, with the fixed constant in its cutoff absorbed by rescaling $\lambda$. For all sufficiently small $\lambda>0$,
+\[
+                   k\lesssim E^2+E^2/\lambda+E\A(\lambda).                   \tag{3}\label{eq:3}
+\]
+
+\subsection{Extracting two disjoint populations}
+Choose $U=C E/k$ with $C$ a sufficiently large absolute constant. Discard heights meeting a tile of inclination $>U$. Their measure is at most $k/8$. In particular the remaining tiles of inclination $\le U$ have area at least $7k^2/8-E$. Since $U\le E^{-2/3}$ by \eqref{eq:1}, \eqref{eq:2} implies that $\gtrsim k^2$ tiles satisfy
+\[
+                              \alpha_Q\le C_1 E^{5/6}/k .                    \tag{4}\label{eq:4}
+\]
+Indeed the number above this threshold but at most $U$ is $O(k^2/C_1^2)$.
+
+At least $3k/8$ of the middle-half heights remain. There are at most $k-1$ central chords per such line since each has length at least one and the packing has width strictly less than $k$. The missing unit must come from gaps, central excess or noncentral chords. Integrated gaps and central excess cost $O(E+E^2)$. A tile's noncentral chords have total area $\tan\alpha_Q\le2\alpha_Q$, and $U$ tends to zero. Consequently
+\[
+                   k\lesssim \sum_{Q\in\mathcal M,\,\alpha_Q\le U}\alpha_Q .
+\]
+The terms at most $c_1 E^{-5/3}$ contribute $O(c_1 k)$. Choosing $c_1$ small gives
+\[
+            \N(c_1 E^{-5/3},U)\gtrsim k^2/E.                                \tag{5}\label{eq:5}
+\]
+The upper endpoint in \eqref{eq:4} is smaller than the lower endpoint in \eqref{eq:5} by \eqref{eq:1}.
+
+\section{Two larger inclinations}\label{large}
+We use the following form of the tilt estimates of \cite{K4}. With absolute constants $K,\eta>0$, whenever $0<\lambda\le t\le v\le\eta$ and $d>0$,
+\[
+\begin{aligned}
+ \A(\lambda)\lesssim{}& E/\lambda + tE^2+v^2E^2+(d/v)E^2\\
+ &+dE(Kv)^2\N(Kt,Kv)+(2\lambda)^2\N(d,2\lambda).
+\end{aligned}                                                               \tag{6}\label{eq:6}
+\]
+This is the statement of \lean{TiltScales/Bands}{\texttt{energy\_bands}} for $E\ge1$. If all inclinations are at most a sufficiently small $b$, the bounded-tilt estimate in \cite{K3} gives
+\[
+                            \A(\pi/4)\lesssim E+bE^2 .                       \tag{7}\label{eq:7}
+\]
+
+\subsection{The two substitutions that force a fourth angle}
+Take $\lambda=t=v=E^{-1/2}$ and $d=E^{-1}$. The count $\N(Kt,Kv)$ in \eqref{eq:6} vanishes. Thus
+\[
+  \A(E^{-1/2})\lesssim E^{3/2}+E^{-1}\N(E^{-1},2E^{-1/2}).
+\]
+Substituting in \eqref{eq:3} gives
+\[
+               k\lesssim E^{5/2}+\N(E^{-1},2E^{-1/2}).                      \tag{8}\label{eq:8}
+\]
+Under \eqref{eq:1} there must be $\gtrsim k$ tiles in this third interval. It is separated from \eqref{eq:5} since $CE/k=o(E^{-1})$. If all inclinations were at most $2E^{-1/2}$, \eqref{eq:7} would give $\A(\pi/4)\lesssim E^{3/2}$ and \eqref{eq:3} would give $k\lesssim E^{5/2}$. Hence some inclination is larger still. This contradicts any restriction to three inclinations and proves $\withangles{D}{3}(k)\gtrsim k^{2/5}$. \hfill\(\square\)
+
+\subsection{At the optimal order of compression}\label{pop}
+Put $x=k^{1/8}$ and assume $E\le C_0 x^3$. Then $E\asymp_{C_0}x^3$. We obtain the following simultaneous counts. In the inclination column each $\asymp$ denotes a fixed interval of positive multiples, with constants depending only on $C_0$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Inclination}&\textbf{Required count}&\textbf{Location in the example}\\
+\midrule
+$\le C_2 k^{-11/16}$ & $\Omega(k^2)$ & Upright grid\\
+$\asymp k^{-5/8}$ & $\Omega(k^{13/8})$ & Long stacks\\
+$\asymp k^{-1/4}$ & $\Omega(k^{9/8})$ & End columns\\
+$\asymp k^{-1/8}$ & $\Omega(k^{3/4})$ & Wall blocks\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows are \eqref{eq:4}--\eqref{eq:5}. By \eqref{eq:3}, $\A(B/x^2)\ge c_2x^5$ for all sufficiently large fixed $B$, with $c_2$ independent of $B$. In \eqref{eq:6} put $\lambda=B/x^2$ and $t=\varepsilon/x$. Choose $B$ large, then $\varepsilon$ small, to absorb $E/\lambda+tE^2$. The term $v^2 E^2$ is $O(x^4)$ for each fixed choice of $vx$ below.
+
+First put $v=t$, $d=\rho/x^2$. Taking $\rho$ small absorbs $(d/v)E^2$ and leaves $x^5\lesssim x^{-4}\N(\rho/x^2,2B/x^2)$. Next put $d=2\lambda$, $v=V/x$. Taking $V$ large absorbs $(d/v)E^2$ and leaves $x^5\lesssim x^{-1}\N(K\varepsilon/x,KV/x)$. These are the last two rows. The intervals are disjoint for all large $k$.
+
+\begin{corollary}\label{outside}
+In any strictly compressed packing with $E\le C_0 k^{3/8}$, each list of one, two
+or three inclinations misses at least order $k^{13/8}$, $k^{9/8}$ or $k^{3/4}$
+tiles, respectively. The list may be chosen after seeing the packing.
+\end{corollary}
+\begin{proof}
+A list of length $j$ misses one of the first $j+1$ intervals.
+The smallest lower bound among them gives the stated power.
+\end{proof}
+
+\section{One choice of angles for all four ends}\label{bands}
+We give both upper bounds together. We adapt the construction of Ryu \cite[\S\S4, 6--8]{R}, who credits Erd\H{o}s and Graham for the L-shaped layout and \href{https://arxiv.org/abs/2508.04603v2}{H. D. Bui} for the staircase at each end and the idea of chaining wall blocks. The lifts at the ends will be chosen close to the same integer so one column angle works throughout. All asymptotic estimates below are uniform in $k$, for sufficiently large $k$.
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Budget}&$q$&$R$&$B=qR^2$&\textbf{Target loss} $qR$\\
+\midrule
+Three & $\lceil k^{1/5}\rceil$ & $q$ & $q^3$ & $q^2$\\
+Four  & $\lceil k^{1/8}\rceil$ & $q^2$ & $q^5$ & $q^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both cases $k\sim q^2R^3$, $k\le q^2R^3$. Set $W=4R^2$. For the long stacks take $\tan(\theta/2)=2/B$, and put
+\[
+ \mu=\tan\theta=\frac{4B}{B^2-4},\quad D_0=\sec\theta=\frac{B^2+4}{B^2-4},\quad
+ h=B\cos\theta+\sin\theta=B-\frac{4B}{B^2+4}.
+\]
+The side $L=k-B+h$ is strictly smaller than $k$, and $k^2-L^2=O(k/B)=O(qR)$. Put a grid of side $k-B$ at one corner. This leaves two bands of height $h$ with lengths $\ell=L,k-B$, up to a quarter turn.
+
+\subsection{The long stacks}
+In band coordinates $(X,Y)\in[0,\ell]\times[0,h]$, use $B$ squares per stack, with width vector $(\cos\theta,-\sin\theta)$ and stacking direction $(\sin\theta,\cos\theta)$. Start each stack at height $\sin\theta$ on $X-\mu Y=w+jD_0$, for $0\le j<J$. Its vertical range is $[0,h]$, and it spans exactly $D_0$ in the coordinate $X-\mu Y$. Take
+\[
+ \ell_*=\begin{cases}k&\text{in the longer band},\\ k-B&\text{in the shorter band},\end{cases}
+ \qquad J=\ell_*-4-2(W+1),\qquad w=\frac{\ell-\mu h-JD_0}{2}.
+\]
+Since $J>0$ and $w>0$ for large $q$, the stacks lie inside the band. The middle region loses $J(hD_0-B)=J\mu=O(qR)$. Its ends are half-turn copies. After exchanging coordinates $(x,y)=(Y,X)$, the left end is
+\[
+                   T=\{0\le x\le h,\ 0\le y\le g(x)\},\qquad g(x)=w+\mu x.
+\]
+
+\subsection{The common lift and the column angle}
+We have $\mu h=4+O(B^{-4})>4$, $0\le\ell_*-\ell=O(B^{-1})$, and $J(D_0-1)/2\le4k/(B^2-4)$. It follows that both bands satisfy
+\[
+               W+1-6/q\le w\le W+1,\qquad W\le g(x)<W+6 .
+\]
+Choose $m=W+9$ and $\tan(\alpha/2)=(1+1/q)/R$. Write $c=\cos\alpha$, $s=\sin\alpha$, $p=\tan\alpha$, $\delta=1-c$. Then $\delta\sim2/R^2$, $p\sim2/R$. Since $m\delta=8+16/q+O(q^{-2})$ and $s\le(2+o(1))/q$,
+\[
+                     W+1-17/q\le mc+s\le W+1-13/q.                         \tag{9}\label{eq:9}
+\]
+In particular the initial column at this common angle fits below every ceiling. Both half-angle tangents used so far are rational.
+
+\section{The end staircase and the three-angle bound}\label{stairs}
+Work in $T$ and set $D=4R$, $I=\lfloor c(h-2D-mp)\rfloor$, $\xi_i=D+mp+i/c$ for $0\le i\le I$. Then $I\sim h$ and $D\le h-\xi_I<D+1/c$. Use the slab coordinate $Z=x+py$. In slab $i$, $0\le i<I$, put
+\[
+ \Gamma_i=g(D+i/c),\qquad
+ J_i=\left\lfloor\frac{\Gamma_i-mc-s}{\delta}\right\rfloor,\qquad
+ H_i=J_i+(m-J_i)c+s.
+\]
+The $J_i$ are nondecreasing. By \eqref{eq:9} and $W+9c+s>W+6$, we have $0\le J_i<W$ and $0\le\Gamma_i-H_i<\delta$. Place $m-J_i$ squares at angle $+\alpha$ in a column beginning at $(\xi_i-pJ_i,J_i)$, with width vector $(c,s)$ and length direction $(-s,c)$. Its points obey
+\[
+        \xi_i\le Z\le\xi_{i+1},\quad J_i\le y\le H_i,\quad
+        D+i/c=\xi_i-mp\le x\le\xi_{i+1}.
+\]
+These inequalities imply disjoint interiors and containment since $H_i\le\Gamma_i\le g(x)$.
+
+\begin{center}
+\begin{tikzpicture}[x=.81cm,y=.48cm, line join=round,font=\footnotesize\sffamily]
+\fill[teal!9](0,0) rectangle (15.3,5);
+\foreach \i in {0,...,11}{
+ \pgfmathsetmacro{\j}{floor(\i/3)+1}
+ \pgfmathsetmacro{\lft}{2.5+.9*\i}
+ \pgfmathsetmacro{\rgt}{\lft+.9}
+ \pgfmathsetmacro{\yl}{(5.1+.08*\lft)/1.016}
+ \pgfmathsetmacro{\yr}{(5.1+.08*\rgt)/1.016}
+ \draw[fill=amber!16,draw=amber,line width=.4pt]({\lft-.2*\j},\j)--({\rgt-.2*\j},\j)--({\rgt-.2*\yr},\yr)--({\lft-.2*\yl},\yl)--cycle;
+}
+\draw[dashed,navy] (0,5)--(15.3,5);
+\draw[navy,thick](0,0)--(15.3,0)--(15.3,6.324)--(0,5.1)--cycle;
+\draw[teal,thick](2.5,0)--(1.5,5);
+\draw[teal,thick](13.3,0)--(12.3,5);
+\node[teal,align=center] at (.9,2.2) {Left\\wall};
+\node[teal,align=center] at (14.1,2.2) {Right\\wall};
+\node[teal] at (9.8,1.25) {Upright rows};
+\node[navy,anchor=east] at (0,5) {$W$};
+\node[navy,rotate=3.4] at (7.7,6.35) {$g(x)=w+\mu x$};
+\end{tikzpicture}\par
+\parbox{.96\linewidth}{\footnotesize\sffamily\color{slate}Schematic with exaggerated slope. Each orange slab contains a tilted column above an integral base level $J_i$. The dashed line marks the top of the rectangle used for counting.}
+\end{center}
+
+\subsection{Counting relative to the base rectangle}
+Reserve the parts of $[0,h]\times[0,W]$ with $\xi_i\le Z\le\xi_{i+1}$ and $y\ge J_i$ for the columns. They have total area $\sum_i (W-J_i)/c$ since each slab lies between the vertical walls at these heights. The gain in tile count over that area is exactly
+\[
+ \sum_{i<I}\left(m-J_i-\frac{W-J_i}{c}\right)
+ =\frac1c\sum_{i<I}(H_i-W-s)
+ \ge \int_0^h(g(x)-W)\dd x-O(qR).
+\]
+Indeed the left sums at $D+i/c$ omit length $O(R)$, the integrand is bounded and the slope costs $O(\mu h)=O(1)$. The error from lowering each sample is $O(h(\delta+s))=O(qR)$.
+
+For $0\le j<W$ let $r_j=\#\{i:J_i\le j\}$. In the unit row $j\le y<j+1$ the unreserved part consists of the intervals to the left of $\xi_0-py$ and to the right of $\xi_{r_j}-py$. Each can be filled with upright cells using its common horizontal interval over the row, losing at most $1+p$ per interval. Thus the loss is $O(qR+W)$ per end. For $R=q$ this is $O(q^2)$. Undoing the coordinate exchange, the angles are $0,-\theta,-\alpha$. This proves $\withangles{D}{3}(k)\lesssim k^{2/5}$. \hfill\(\square\)
+
+\section{Recovering the cost of the row ends}\label{cuts}
+We now take $R=q^2$. Thus $B=q^5$, $W=4q^4$, $p\sim2/q^2$ and the target per end is $O(q^3)$. Paying for a fractional unit in each of $W$ rows would be too expensive. We adapt the aligned cut of Ryu \cite[\S8]{R} to the common tilt of Section~\ref{bands}.
+
+\subsection{An exact rounding identity}
+The base levels are
+\[
+ J_i=\lfloor A+i/P\rfloor,\qquad
+ A=\frac{w+\mu D-mc-s}{\delta},\qquad
+ P=\frac{\delta c}{\mu}.
+\]
+Here $A=O(q^3)$ by \eqref{eq:9}, since $\mu D=O(q^{-3})$ and $\delta\asymp q^{-4}$. Set $J_*=J_{I-1}$,
+\[
+             e=1/c-1,\qquad \kappa=Pe=\delta^2/\mu,\qquad u=p-\kappa .
+\]
+Then $\kappa\asymp q^{-3}=O(p^{3/2})$ and $0<u\le p$. Choose $F\in[\xi_I,\xi_I+1)$ so that
+\[
+                    F-\xi_0-u-\kappa(1-A)\in\Z+e .                        \tag{10}\label{eq:10}
+\]
+The interval for $F$ has length one, so this is always possible.
+
+In each row $0\le j<J_*$ use the space between $x=\xi_{r_j}-py$ and $x=F-uy$. It contains a horizontal rectangle of height one and length
+\[
+       \ell_j=F-(j+1)u-\xi_{r_j}+jp=F-\xi_0-u-r_j/c+j\kappa>0,
+\]
+since $r_j\le I-1$ and $F\ge\xi_I$. Insert $\lfloor\ell_j\rfloor$ upright squares starting at the constant left abscissa $\xi_{r_j}-jp$. For $J_0\le j<J_*$,
+\[
+ r_j=\lceil P(j+1-A)\rceil,\qquad
+ \ell_j+r_j=F-\xi_0-u-\kappa(1-A)-e\bigl(r_j-P(j+1-A)\bigr).
+\]
+The term in parentheses is in $[0,1)$. By \eqref{eq:10}, $\ell_j$ loses at most $e$ to rounding. The sloping boundaries cost another $(p+u)/2$ per row by integration. The $J_0$ starting rows lose at most $1+p$ each. Total loss here is $O(J_0+W(e+p))=O(q^3)$.
+
+\subsection{The three wall regions}
+The unreserved area of the base rectangle of Section~\ref{stairs} is now covered by these middle rows up to the stated loss and the following regions, with boundaries ignored.
+\[
+\begin{array}{lll}
+ 0\le y\le W,    & 0\le x\le \xi_0-py,     &\text{left},\\
+ 0\le y\le J_*,  & F-uy\le x\le h,           &\text{lower right},\\
+ J_*\le y\le W,  & \xi_I-py\le x\le h,       &\text{upper right}.
+\end{array}
+\]
+Indeed $F-uy\ge\xi_I-py$, and $r_j=I$ once $j\ge J_*$. Each right wall and the middle rows stay on the free side of every active column. The left wall ends at the first slab.
+
+Reflect the left region vertically and the right regions horizontally, then translate. They have the form $0\le y\le H$, $0\le x\le \chi+\nu y$, with $\nu=p,u,p$, respectively. The initial widths are $\xi_0-pW$, $h-F$ and $h-\xi_I+pJ_*$. Each is at least $4R-1$ and at most a constant times $R$, while $H\le4R^2$. Each reflection reverses the angle sign.
+
+\section{A wall with a slightly different slope}
+The right cut has slope parameter $u$ and the other two walls have parameter $p$. We require the same tile angles on all three. The following lemma is a variant of the block construction in \cite[\S\S6--7]{K3}. We give its details because changing a wall slope in that construction would ordinarily change the angles.
+
+\begin{lemma}[Wall packing]\label{wall}Suppose $p\to0^+$, $0<\nu\le p$, $p-\nu=O(p^{3/2})$, $3/p\le\chi=O(1/p)$ and $0\le H=O(1/p^2)$. Define $\alpha=\arctan p$, $\cos\beta=1-p$ with $\beta>0$ small. Then
+\[
+                 0\le y\le H,\qquad 0\le x\le\chi+\nu y
+\]
+can be packed with loss $O(p^{-3/2})$ using only $0,-\alpha,+\beta$.
+\end{lemma}
+
+\subsection{Resetting the width}
+The following symbols are local to the wall proof. Write
+\[
+ M=\lceil1/\nu\rceil,\quad C=\cos\beta,\quad S=\sin\beta,\quad
+ a=1/C,\quad s=S/C,\quad X=x-py,\quad Y=y-sx .
+\]
+We have $Mp=1+O(\sqrt p)$, $Mp\ge1$ and $M\asymp p^{-1}$. Set
+\[
+        w_c=M-1+6S,\qquad w_*=w_c+4M(p-\nu),\qquad T=Ma+4S .
+\]
+For any local width $w\in[w_*,w_*+\nu)$ take
+\[
+ r=\left\lceil (2+w_*-w)/\nu -T-4S-2s\right\rceil,\qquad
+ H_b=T+r+4S .
+\]
+Then $r=M+O(1)$ and $1\le r\le M$ for small $p$, since $2/\nu\le2M$ and $T\ge M+1$. Crucially,
+\[
+             w'=w-2+\nu(H_b+2s)\in[w_*,w_*+\nu).                          \tag{11}\label{eq:11}
+\]
+This reset uses the actual wall slope $\nu$. The tiles below use $p$.
+
+\subsection{Area and containment}
+Section~\ref{block} constructs $M^2+r(M+1)$ tiles in
+\[
+                 x\ge0,\quad X\le w_c,\quad 0\le Y\le H_b .
+\]
+They lie in the actual block $x\ge0$, $x-\nu y\le w$, $0\le Y\le H_b$. Indeed the nominal block has $y\le(H_b+s w_c)/(1-sp)<4M$, so $x-\nu y=X+(p-\nu)y\le w_*$. The same height bound holds for the actual block using $w,\nu$.
+
+In coordinates $(x,Y)$, of unit Jacobian, the actual block has area
+\[
+       \frac{wH_b+\nu H_b^2/2}{1-\nu s}=M^2+r(M+1)+O(\sqrt M).
+\]
+Here $w=M-1+O(M^{-1/2})$, $H_b=M+r+1+O(M^{-1/2})$, $\nu H_b^2/2=2M+O(1)$ and $\nu s=O(M^{-3/2})$. The enlargement for the slope discrepancy therefore stays within the allowed loss per block.
+
+\section{Packing the nominal block}\label{block}
+In the nominal block put $\sigma=s-p$, $Y'=y-\sigma x=Y+px$, $U=(C,S)$, $V=(-S,C)$ and $D_p=\sqrt{1+p^2}$. The separator is $Y'=T$. Each strip with integer length and unit width is subdivided into unit squares. The two layers below adapt \cite[\S6]{K3}.
+
+\subsection{First layer}
+For $0\le i<M$ place $M-i$ tiles along $U$, of width $V$, starting at $(S,sS+ia)$. The row lies in $ia\le Y\le(i+1)a$, $0\le x\le S+C(M-i)$. Thus
+\[
+ Y'\le (i+1)a+p[S+C(M-i)]\le Ma+O(p)<T,\qquad
+ X\le CM+S-i ,
+\]
+using $C+pa\ge1$. In particular $X\le w_c$ since $CM\le M-1$.
+
+For $0\le i\le M-2$ begin a column at $X=w_c-iD_p$, $Y=(i+1)a$, with width $(-1,p)/D_p$ and length $M-i-1$ along $(p,1)/D_p$. These columns have disjoint $X$-intervals of length $D_p$. The minimum $X$ is at least $6S-O(p)>0$. Both vectors increase $Y$. Rows $j\le i$ lie below column $i$ in $Y$, and for $j\ge i+1$ the bound $X\le CM+S-i-1$ is below its minimum $X$ because $M(D_p-1)=O(p)$. Furthermore
+\[
+ Y\le(i+1)a+(s+p)/D_p+M-i-1,\qquad 0\le x=(X+pY)/(1-ps)\le M-i+O(1).
+\]
+Since $a-1\ge p$, this implies $Y'\le Ma+S+O(p)<T$. This layer holds $M^2$ tiles.
+
+\subsection{Second layer}
+Put $d=(a-Sp)^{-1}$, $A=d(1,\sigma)=U-\eta V$, $\eta=pCd$, and $a'=a+10p^2$. For $0\le i<r$, $0\le j\le M-i$ put a tile spanned by $U,V$ at
+\[
+              (i+S,\ T+\sigma(i+S)+ia')+j A .
+\]
+Within a row, $A\cdot U=1$. For rows $l\ge1$ apart the two projections of the difference of starting vertices are $z+la'S$ and $la'C-\eta z$, where $z\in l/d+\Z$. The first is at least one for $z\ge1$, the second for $z\le0$ or $0<z<1$, $l\ge2$. For $l=1$ and $0<z<1$ we have $z=a-Sp-1\in(0,2p)$, so $\eta z\le2p^2<10Cp^2$ and the second is again at least one.
+
+Each tile has $i\le x\le i+S+(M+1-i)d$ and $T+ia'\le Y'\le T+(i+1)a'+p$ by projections. Thus $0<Y\le T+r+O(p)<H_b$ and
+\[
+ X\le i+S+(M+1-i)d-p(T+ia')\le CM+3S\le w_c .
+\]
+Indeed $d-C=SpCd$ gives $(M+1)(d-C)\le2S$, $pT\ge1$ and $1-C-pa'\le0$.
+
+For $0\le i\le r-2$ put an upright column on $[i,i+1]$ starting at height $T+\sigma(i+1)+(i+1)a'+S$ with $r-i-1$ tiles. Its minimum $Y'$ exceeds the upper bound on $Y'$ for rows through $i$ since $S>p$, and later rows have $x\ge i+1$. We have $X\le r-1\le w_c$, $Y>0$ and $Y\le T+r+2S+O(p)<H_b$, since $a'-1=p+O(p^2)$. This layer holds $r(M+1)$ tiles.
+
+\section{Repeating the block and closing the proof}
+\subsection{Completing the wall packing}
+Put $b_0=\lceil\chi-w_*\rceil\ge0$ and $y_0=(w_*-\chi+b_0)/\nu\in[0,1/\nu)$. Fill the integral width $b_0$ on the left with upright tiles at cost $O(M)$, since $b_0=O(M)$. The portion to its right below $y=y_0+s(x-b_0)$ has perimeter $O(M)$ and is filled by contained unit grid cells, also at cost $O(M)$. For any polygon of bounded edge count this follows by covering the omitted points by strips of width $\sqrt2$ along the edges. If $y_0\ge H$ this finishes the wall.
+
+At an origin $(b_j,y_j)$ the remaining region is the part of the wall with $x\ge b_j$ and $y\ge y_j+s(x-b_j)$. Its local initial width is $w=\chi-b_j+\nu y_j$, initially $w_*$. While $H-y_j\ge4M$, insert the block of Section~\ref{block} translated to this origin. Its top line has local equation $y=H_b+sx$. Above this line fill the first two units of width with upright columns to the top of the wall, starting each at the higher endpoint of the line across its unit interval. The available width exceeds two and the cost is at most $2(1+s)$. The next origin is
+\[
+                    (b_{j+1},y_{j+1})=(b_j+2,\ y_j+H_b+2s).
+\]
+It lies on the same top line. Equation \eqref{eq:11} guarantees the required width at every step. The last region has height and width $O(M)$ and is filled by contained upright cells at cost $O(M)$. There are $O(1+H/M)$ blocks. Thus the wall loss is
+\[
+           O\big(M+(1+H/M)\sqrt M\big)=O(p^{-3/2}).
+\]
+The wall uses only angles $0,-\alpha,+\beta$ for either slope. \hfill\(\square\)
+
+\subsection{Applying the wall lemma}
+In Section~\ref{cuts}, $p\sim2/R$, $\chi\ge4R-1\ge3/p$ for large $q$, $H=O(R^2)$, and $0\le p-\nu=O(p^{3/2})$. All three walls therefore cost $O(R^{3/2})=O(q^3)$ together. The losses from the middle rows, the columns, the long stacks and the change of container area are each $O(q^3)$ too.
+
+The reflection back from a wall changes the signed pair $-\alpha,+\beta$ into $+\alpha,-\beta$ in the $(x,y)$ end coordinates. The exchange $(X,Y)=(y,x)$ reverses the signs once more. The other ends and the other band use only half- and quarter-turns. In the original square the angles thus belong to $\{0,-\theta,-\alpha,+\beta\}$. This proves $\withangles{D}{4}(k)\lesssim k^{3/8}$ and finishes the theorem. \hfill\(\square\)
+
+
+\subsection{Sharpness of the counts}
+The construction also attains the three orders of Corollary~\ref{outside}.
+With $R=q^2$, the stacks account for at most $2kB=O(q^{13})$ tiles.
+Each of the four ends has $I=O(B)$ tilted columns of at most $W+9$ tiles,
+hence $O(q^9)$ column tiles. The three walls have area $O(RW)=O(q^6)$.
+All remaining tiles are upright. Choose the initial segments of
+$0,\theta,\alpha$ as lists of inclinations. The numbers missed are
+$O(q^{13})$, $O(q^9)$ and $O(q^6)$, respectively. Since $k\sim q^8$,
+these are precisely the lower-bound exponents.
+
+\paragraph{Lean and finite checks.}
+The \lean{CompressionAngles/Lower}{Lean lower bound} allows both signs of each
+of three inclinations. The \lean{CompressionAngles/Populations}{population estimates}
+and Corollary~\ref{outside} hold already for strict compression in one coordinate.
+The \lean{CompressionAngles/Populations}{exception bound} in Section~1.1 follows by
+restricting the packing to a chosen list of inclinations. The proofs use the integer
+container and charge all the missing area to $E$.
+
+The \lean{CompressionAngles/Three}{construction for the asymptotic bound} gives
+$\withangles{D}{3}(k)\le150k^{2/5}$ for $k\ge 10^{15}$. It uses the same angles as
+Sections~\ref{bands}--\ref{stairs}, with a simpler choice of lifts.
+In each band take the largest integer stack count for which $w\ge W+1$.
+Then $W+1\le w\le W+2$ since the stack spacing is at most two.
+The ceiling stays below $W+7$, so \eqref{eq:9} and $9c+s>7$ still give
+$0\le J_i<W$. With no need to reserve wall sites, take $D=0$.
+Counting the \lean{CompressionAngles/Count}{active columns in each row} bounds
+the loss per end by $32q^2$. The four ends, stacks and change of side together
+cost at most $146q^2$, with $q=\lceil k^{1/5}\rceil\le 1.01k^{1/5}$.
+
+The \lean{CompressionAngles/Four}{four-orientation construction in Lean} gives
+$\withangles{D}{4}(k)\le 18000k^{3/8}$ for $k\ge 10^{32}$. It uses two variations.
+The \lean{CompressionAngles/AlignedEnd}{column heights} use $\Gamma_i=g(i/c)$,
+lowering each sample by $\mu D$ and changing $A$ accordingly.
+The \lean{CompressionAngles/Wall}{wall blocks} use $w_c=CM+6S$ and retain
+the allowance $4M(p-\nu)$ for the change of slope. Each end loses at most
+$4000q^3$ tiles relative to its area. The \lean{CompressionAngles/Square}{assembled square}
+loses at most $17000q^3$ relative to $k^2$, with $q=\lceil k^{1/8}\rceil$.
+Lean also proves the \lean{CompressionAngles/Lists}{three simultaneous list bounds}
+and the \lean{CompressionAngles/Interval}{interval of exact side lengths}.
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/verification/external/orientations/compression_angles.py}{companion program}
+tests finite examples of the formulas in the paper independently.
+
+\section{A numerical bound on every grid}\label{explicit}
+The fourth orientation in Sections~\ref{cuts}--9 saves tiles along the walls.
+With three orientations we can instead let the middle of each end widen
+towards the roof. Both walls then take ordinary horizontal rows. This
+variant of the bands of Ryu~\cite{R} and the cuts of
+\href{https://github.com/wand125/square-packing/blob/b4ed315701592dab2b5013aa07f6d749369dcd5d/problems/square-deficiency/PAPER.md}{Hiroaki Hosono}
+uses the choice of sign in \source{square-packing-just-below-an-integer}{Square packing just below an integer}.
+We prescribe the cosine of the second tilt directly.
+
+\begin{theorem}\label{finite}
+For every integer $k\ge1$, put $t=k^{1/5}$. Then
+\[
+ \boxed{D(k)\le\withangles{D}{3}(k)\le\min\{20t^2,\ 15.24t^2+54t\}.}
+\]
+For $t\ge12$ the angles are $0,\arctan z,\arctan p$ with
+$0<z\le 3.001/t^3$ and $0<p\le2.75/t$.
+\end{theorem}
+
+For $1\le t\le12$ the
+\href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Finite/Goebel/Compression.lean}{two-orientation construction}
+of~\cite{K2} gives $4\sqrt{2k}+2\le19.7t^2$ deletions as an upper bound.
+Indeed $4\sqrt{2t}+2/t^2$ is at most $4\sqrt{12}+2$ for $t\le6$ and
+at most $4\sqrt{24}+2/36$ for $6\le t\le12$. This proves both inequalities
+for the small grids.
+
+\subsection{One roof for all four ends}
+Suppose $t\ge12$. Set
+\[
+ b=\lceil 2t^3/3\rceil,\quad M=\lceil 2t^2/3\rceil,\quad
+ R=b-0.1,\quad \gamma=\frac{R^2-1}{R^2+1},\quad z=\frac{2R}{R^2-1}.
+\]
+With $\sigma=z\gamma$ the strip width is
+$W=b\gamma+\sigma=b-0.2/(R^2+1)<b$. Write $L=k-b+W$.
+Keep a $(k-b)$ by $(k-b)$ grid and fill the other two strips of the
+$L$ by $L$ square as shown below.
+
+\begin{center}
+\begin{tikzpicture}[line join=round,font=\footnotesize\sffamily]
+\begin{scope}[scale=.82]
+\fill[softblue] (0,0) rectangle (3,3);
+\draw[navy!24,step=.5] (0,0) grid (3,3);
+\fill[teal!13] (3,0) rectangle (4.3,3);
+\fill[teal!13] (0,3) rectangle (4.3,4.3);
+\foreach \i in {0,...,5} \draw[teal!75] (3,{.33+.424*\i})--(4.3,{.55+.424*\i});
+\foreach \i in {0,...,8} \draw[teal!75] ({.58+.425*\i},3)--({.36+.425*\i},4.3);
+\fill[amber!34] (3,0)--(4.3,0)--(4.3,.55)--(3,.33)--cycle;
+\fill[amber!34] (3,3)--(4.3,3)--(4.3,2.67)--(3,2.45)--cycle;
+\fill[amber!34] (0,3)--(.58,3)--(.36,4.3)--(0,4.3)--cycle;
+\fill[amber!34] (4.3,3)--(3.98,3)--(3.76,4.3)--(4.3,4.3)--cycle;
+\draw[navy,thick] (0,0) rectangle (4.3,4.3) (0,3)--(4.3,3) (3,0)--(3,3);
+\node[navy,fill=softblue,inner sep=3pt] at (1.5,1.5) {Grid};
+\node[navy,below] at (1.5,0) {$k-b$};
+\node[navy,below] at (3.65,0) {$W$};
+\end{scope}
+\begin{scope}[shift={(4.6,.15)},x=1cm,y=1cm]
+\fill[amber!22] (0,0)--(8.5,0)--(8.5,2.95)--(0,2.05)--cycle;
+\fill[teal!12] (1.9,0)--(6.85,0)--(7.97,2.894)--(.6,2.114)--cycle;
+\draw[teal,thick] (1.9,0)--(.6,2.114) (6.85,0)--(7.97,2.894);
+\draw[navy,thick] (0,0)--(8.5,0)--(8.5,2.95)--(0,2.05)--cycle;
+\draw[navy,dashed] (0,3.35)--(8.5,3.35) node[right] {$M$};
+\node[fill=white,inner sep=1pt,rotate=6.04,text=navy] at (4.25,2.50) {$y=r+zx$};
+\node[teal,align=center] at (4.35,1.21) {Tilted columns\\and upright rows};
+\node[amber] at (.65,.43) {Rows};
+\node[amber] at (7.94,.43) {Rows};
+\node[navy,below] at (4.25,0) {$W$};
+\end{scope}
+\end{tikzpicture}
+\captionsetup{hypcap=false}
+\captionof{figure}{The same trapezoid fits four times. At right the two cuts diverge, leaving a narrowing strip on each side. Slopes and widths are exaggerated.}
+\end{center}
+
+The nominal strip lengths and actual lengths are $(S,\ell)=(k,L)$ and
+$(k-b,k-b)$. In $[0,W]\times[0,\ell]$ take $N=S-2(M-1)$ rows of $b$
+tiles. Set $r=M-2-2.26/t$. Starting row $j$ at
+$(\sigma,r+z\sigma+j/\gamma)$ with edges $(\gamma,\sigma),(-\sigma,\gamma)$
+puts it in $r+j/\gamma\le y-zx\le r+(j+1)/\gamma$. The extreme horizontal coordinates are $0$ and $W$.
+
+The region $0\le x\le W$, $0\le y\le r+zx$ fits at the bottom and, by a
+half-turn, at the top. We need $2r+zW+N/\gamma\le\ell$.
+Shortening the nominal length by $b$ saves $b/\gamma$ in the test, so the longer strip is the harder one. Write $H=R^2-1$.
+The ceiling bounds on $b$ give
+\[
+ .6666t^3\le R<b\le .6673t^3,\quad H\ge .444t^6,\quad
+ 2.996\le zt^3\le 3.001,\quad M(b-W)\le .01 .
+\]
+Indeed $z=2R/H$, $bz=2+(.2R+2)/H$ and $M\le .674t^2$.
+Since $.2R+2.2\le .006t^5$,
+\[
+ zW+\frac{2k}{H}+b-W
+ \le 2+\frac{.2R+2.2+2t^5}{H}\le 2+\frac{4.52}{t}.
+\]
+This proves the length test using $1/\gamma=1+2/H$.
+Also $zW\le bz\le2+2.26/t$, so the common roof stays below height $M$.
+
+\subsection{Choosing the column angle}
+Let $x_0=1/t$. Choose the loss $q$ in the cosine and the positive tangent $p$ by
+\[
+ Mq=2+4.71x_0+3.6x_0^2,\qquad a=1-q,\quad
+ p=\frac{\sqrt{q(2-q)}}a,\quad \lambda=1/a.
+\]
+The second tilt has unit vectors $(a,pa)$ and $(-pa,a)$. Define
+\[
+ \kappa=q^2/z,\qquad h=\kappa-p,\qquad c=\kappa+\lambda-1 .
+\]
+The estimates needed for the two cuts are
+\begin{equation}\tag{12}\label{slopes}
+ 2.4\le pt\le2.45+3.6x_0\le2.75,\quad ht\ge .4,\quad
+ \kappa t\le4.4,\quad (\lambda-1)t\le .32 .
+\end{equation}
+To see this, use $2/3\le M/t^2\le .674$ to obtain
+\[
+ 2.96+6x_0\le qt^2\le3+7.065x_0+5.4x_0^2\le3.63.
+\]
+Thus $q\le .026$ and $2q\le p^2\le2q+3.2q^2$ by clearing $(1-q)^2$.
+In particular
+\[
+ (pt)^2\le6+14.13x_0+(10.8+3.2\cdot3.63^2)x_0^2
+ \le(2.45+3.6x_0)^2 .
+\]
+Use $(\kappa t)(zt^3)=(qt^2)^2$ to get $2.9+9x_0\le\kappa t\le4.4$,
+and $\lambda-1=q/(1-q)\le1.03q$. The choice of $Mq$ now gives
+$Ma+p\le r$.
+
+\subsection{One tile per position}
+Put
+\[
+ P=\lfloor W-\kappa M-c\rfloor,\quad f=W-\kappa M-c-P,\qquad
+ \xi=x-p(M-y).
+\]
+Here $P>0$ by \eqref{slopes} and the bounds on $W,M$, and $0\le f<1$.
+The cuts $p(M-y)\le x\le W-f-h(M-y)$ are simply
+\[
+                       0\le \xi\le P+c+\kappa y.
+\]
+For every $0\le i<P$ let $J_i=\lfloor i\lambda z/q\rfloor$. Use all
+positions $(i,j)$ with $0\le j<M$, as follows.
+\begin{itemize}
+\item If $j\ge J_i$, use a tilted square from
+$(\xi,y)=(i\lambda,J_i+(j-J_i)a)$. These form a column along $(-pa,a)$.
+\item If $j<J_i$, use an upright square from
+$(x,y)=(W-f-h(M-j)-P+i,j)$. Its lower left corner has
+$\xi=i+c+\kappa j$. The row ends exactly on the right cut at its base.
+\end{itemize}
+
+Each tilted column occupies its own $\xi$ interval $[i\lambda,(i+1)\lambda]$.
+Two upright tiles have disjoint interiors by rows and integer spacing.
+If column $i$ reaches the interior of row $j$ containing an upright tile
+with index $l$, then $J_i\le j<J_l$, hence $i+1\le l$. Since
+$i\lambda z<(J_i+1)q$ and $\lambda-1=q\lambda$,
+\begin{equation}\tag{13}\label{column-edge}
+ (i+1)\lambda\le i+1+\kappa(J_i+1)+(\lambda-1)=i+1+c+\kappa J_i .
+\end{equation}
+This separates the column from the upright tile and places it inside
+the right cut. The last $\lambda-1$ accounts for the far edge of the
+column. In an upright tile $\xi$ grows at rate $p\le\kappa$ with $y$,
+so its right edge also stays inside the cut.
+
+The top of column $i$ satisfies
+\[
+ y\le Ma+J_iq+pa\le r+i\lambda z.
+\]
+If $y>M$, the right cut gives $i\lambda\le\xi\le W+\kappa(y-M)$.
+Then $y\le r+zW+z\kappa(y-M)<y$ because $z\kappa=q^2<1$.
+Thus $y\le M$ and $x\ge i\lambda$, proving the roof condition.
+For an upright tile $j<J_i$ implies $iz\ge(j+1)qa$. At its left edge
+$x\ge i+(j+1)\kappa$, so
+\[
+ r+zx\ge Ma+(j+1)(qa+q^2)=Ma+(j+1)q\ge j+1 .
+\]
+Below $M$ both cuts stay within the outer walls. This proves containment
+and gives exactly $MP$ tiles in the middle.
+
+\subsection{The two side rows}
+For a row $j$ write $i=M-j-1$. At its upper edge the available widths
+are $pi$ and $f+hi$. Taking the floors gives upright rows against
+the two outer walls. Use only $i\ge3$, so $j+1\le M-3\le r$.
+
+For $g>0$ and $u\ge0$,
+\begin{equation}\tag{14}\label{floor-est}
+ \sum_{i=0}^{M-1}\lfloor u+gi\rfloor
+ \ge uM+gM^2/2-M/2-gM-1/(8g).
+\end{equation}
+Indeed, let $F(x)=\{x\}(1-\{x\})/2$, where braces denote the
+fractional part. Then $0\le F\le1/8$ and
+\[
+ g\{x\}\le g/2+g^2/2+F(x-g)-F(x).
+\]
+There is equality when $\{x\}\ge g$. Otherwise replacing $\{x-g\}$
+by $\{x\}-g$ in the quadratic would give a negative value. Sum at
+$x=u+gi$ and telescope to prove \eqref{floor-est}.
+
+\subsection{Total loss and the threshold}
+The omitted indices $i=0,1,2$ cost zero tiles on the left and at most two
+on the right, since $2p,2h<1$. Add the two floor sums and $MP$, then
+subtract from the end budget $(M-1)b$. The loss per end is at most
+\[
+ M(b-W)+\left(\frac{\kappa M^2}2-b\right)
+ +M(2\kappa+\lambda)+\frac1{8p}+\frac1{8h}+2.
+\]
+The terms $\kappa M^2/2$ and $b$ cancel to leading order.
+Indeed $bz\ge2$ and $Mq-2\le5.01/t$ imply
+\[
+ \frac{\kappa M^2}2-b
+ \le b\left(\frac{(Mq)^2}4-1\right)
+ \le b\left(\frac{4.71}t+\frac{9.88}{t^2}\right)
+ \le3.14t^2+6.63t .
+\]
+For the last step use $b\le 2t^3/3+1$. By \eqref{slopes},
+$M(2\kappa+\lambda-1)\le .674\cdot9.12t$ and
+$1/(8p)+1/(8h)\le .366t$. Using $M\le 2t^2/3+1$, the loss is at most
+$3.81t^2+13.5t$ per end.
+
+The core and strip budgets add to $(k-b)^2+bk+b(k-b)=k^2$.
+Each strip uses $bN$ central tiles, leaving exactly two end budgets.
+A quarter-turn aligns the second strip without changing orientations.
+The four ends cost at most $15.24t^2+54t\le20t^2$ for $t\ge12$.
+This proves Theorem~\ref{finite}.\hfill$\square$
+
+\begin{corollary}
+For an integer $d\ge1$ let $K(d)$ be the least integer $m\ge1$ with $m^2>d$ and
+$s(k^2-d)=k$ for every integer $k\ge m$. With $u=d+1$,
+\[
+ K(d)\ge\max\left\{
+ \left\lceil(u/20)^{5/2}\right\rceil,\
+ \left\lceil\left(\frac{\sqrt{675^2+9525u}-675}{381}\right)^5\right\rceil
+ \right\}.
+\]
+\end{corollary}
+\begin{proof}
+At $k=K(d)$ at least $u$ deletions are necessary. Apply both upper
+bounds and use $9525(15.24t^2+54t)=(381t+675)^2-675^2$.
+\end{proof}
+
+At $d=10\,000$ this gives $7\,808\,875$. The quadratic lower bound in
+\source{fixed-deletion-thresholds-in-square-packing}{Fixed deletion thresholds in square packing}
+gives $3\,124\,376$, while Hosono's unrestricted estimate gives $8\,688\,453$.
+
+\paragraph{Verification.}
+Lean proves the \lean{CompressionAngles/Explicit}{all-grid bound}, including
+\lean{CompressionAngles/Explicit/Block}{the placement and separation of the $MP$ tiles},
+and the \href{https://github.com/Hakkush-07/square-packing/blob/main/SquarePacking/Deficiency/Thresholds/Three.lean}{threshold corollary}.
+The \href{https://github.com/Hakkush-07/square-packing/blob/main/verification/external/orientations/three_tilt.py}{exact examples}
+give $2\,720$ deletions at $k=12^5$ and $4\,588$ at $k=16^5$.
+
+\begin{thebibliography}{K4}
+\bibitem[K1]{K1} H. Karaku\c{s}, \source{the-cost-of-shrinking-a-perfectly-tiled-square}{The cost of shrinking a perfectly tiled square}.
+\bibitem[K2]{K2} H. Karaku\c{s}, \source{two-orientation-square-packing-near-integers}{Two-orientation square packing near integers}.
+\bibitem[K3]{K3} H. Karaku\c{s}, \source{three-orientations-suffice-for-optimal-order-square-packing}{Three orientations suffice for optimal-order square packing}.
+\bibitem[K4]{K4} H. Karaku\c{s}, \source{tilt-scales-and-one-extra-square}{Tilt scales and one extra square}.
+\bibitem[R]{R} S. Ryu, \href{https://github.com/squarepacker/k2-minus-c-upper/blob/c6df2f4a07159166df4335167bda237e7a831910/paper/paper.tex}{\emph{Packing $k^2-c$ unit squares, an upper bound of order $k^{3/8}$ for the deficiency}}, v1.1, revision \texttt{c6df2f4}.
+\end{thebibliography}
+
+\noindent\small
+The staircase and aligned cut adapt Ryu's construction~\cite{R} to one common lift.
+The wall packing adapts the block of~\cite{K3} to two wall slopes with the same angles.
+Both sources are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}

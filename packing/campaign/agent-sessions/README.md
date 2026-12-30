@@ -3,8 +3,9 @@
 These are escalation artifacts for the outer autonomous work loop.
 An agent session is one bounded interval of orchestrated work, not a campaign, series,
 experiment, or solver run.
-The [synopsis](../../../SYNOPSIS.md#work-units-and-records) owns those definitions; the
-[workflow contracts](../../../SYNOPSIS.md#workflow-entry-contracts) own W1–W10.
+The [synopsis](../../../conventions.md#work-units-and-records) owns those definitions;
+the [workflow contracts](../../../operating-rules.md#workflow-entry-contracts) own
+W1–W10.
 
 Session records complement, and do not replace, the scientific record:
 
@@ -98,8 +99,8 @@ A native goal, scheduled wakeup, or chat history may resume the work, but the se
 must remain runnable without any of them.
 
 Before opening the first phase, read the synopsis’s
-[current handoff](../../../SYNOPSIS.md#current-handoff), the active campaign agenda, the
-owning hypothesis, and its bead.
+[current handoff](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md#current-handoff),
+the active campaign agenda, the owning hypothesis, and its bead.
 From the repository root, establish the baseline:
 
 ```shell
@@ -277,11 +278,12 @@ uv run --frozen --all-extras --group dev python -m devtools.close_session \
 ```
 
 It rewrites [`session-close-report.yaml`](../session-close-report.yaml) and the
-`## Sessions Conducted` block in [`SYNOPSIS.md`](../../../SYNOPSIS.md), checks the
-agenda’s W10 outcome and disposition record, refreshes the agenda and document views,
-syncs and verifies the selected live tbd entry, then prints the complete pull-request
-description: branch cost first, followed by results, changes, validation, documentation,
-replanning, and limits.
+`## Sessions Conducted` block in
+[`SYNOPSIS.md`](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md),
+checks the agenda’s W10 outcome and disposition record, refreshes the agenda and
+document views, syncs and verifies the selected live tbd entry, then prints the complete
+pull-request description: branch cost first, followed by results, changes, validation,
+documentation, replanning, and limits.
 **Run it before opening or updating the PR, and lead the description with what it
 prints** — that is `OR-9`, and the ordering is not a preference: the block is a function
 of the rollups, so it is wrong until step one is done.
@@ -326,7 +328,7 @@ Three things worth knowing when you do it:
 - **`close_session --render` is what closing a session produces**, and it writes two
   views of one join: [`session-close-report.yaml`](../session-close-report.yaml), one
   validated entry per session, and the generated block under `## Sessions Conducted` in
-  [`SYNOPSIS.md`](../../../SYNOPSIS.md).
+  [`SYNOPSIS.md`](../../../docs/project/research/research-2026-10-01-s-n-program-chronicle.md).
   `--check` refuses either having drifted and runs in `--records`; `--update`
   regenerates Claude rollups, while `codex_task_tree_delta` regenerates Codex intervals.
 

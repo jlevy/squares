@@ -28,6 +28,14 @@ $defs:
         properties:
           n_min: {type: integer, minimum: 1}
           n_max: {type: integer, minimum: 1}
+      - type: object
+        additionalProperties: false
+        required: [asymptotic]
+        properties:
+          asymptotic: {const: true}
+          quantity:
+            type: string
+            enum: [W, c_star, delta_n, general]
   precision:
     anyOf:
       - const: unrecorded-historical

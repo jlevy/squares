@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records in packing/campaign/result-requests.yaml the follow-ups the intake pass of 25
+  December 2026 posted on eighteen closed issues (422, 446, 600, 640, 666, 776, 777, 779,
+  806, 1018, 1022, 1031, 1243, 1246, 1247, 1248, 1253 and 1260), each rendered with
+  check_requests --draft from main, with the ids, rungs, status and position each stated,
+  the entry's read_through moved to the reply and a note saying how it was checked.
+  Registers no result, changes no triage state, rung, register field or claim status, and
+  modifies no paper content or layout. The paper keeps its current version (v0.2.7).

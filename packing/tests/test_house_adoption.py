@@ -248,13 +248,15 @@ ALGEBRAIC_ADOPTED = {
     70: "T-174", 153: "T-174", 207: "T-174",
     102: "T-193", 123: "T-193", 258: "T-193", 302: "T-193",
 }  # fmt: skip
-CURRENT_ALGEBRAIC_ADOPTED = {**ALGEBRAIC_ADOPTED, 179: "T-339"}
+CURRENT_ALGEBRAIC_ADOPTED = {**ALGEBRAIC_ADOPTED, 179: "T-339", 295: "T-574"}
 #: The algebraic houses a later pass moved to a rational one, with the house and the day:
 #: 295's T-193, 22(1 + sqrt 2)/3, adopted on 23 October 2026, which the pass of 18 November
-#: 2026 replaced with T-324, 6.12e-3 below it. Its derived number-field fact stays in the
-#: packet (`upper_bound_houses.FIELD_COUNTS`), so the earlier pass still replays.
-#: T-193's n259 form likewise remains as history after T-337 took the house.
-ALGEBRAIC_MOVED = {259: ("T-337", "2026-11-21"), 295: ("T-370", "2026-12-07")}
+#: 2026 replaced with T-324, 6.12e-3 below it, then T-370 on 7 December 2026, and then
+#: T-574 on 28 December 2026 (exact Q(sqrt 2), (17 + 13 sqrt 2)/2). T-193's derived
+#: number-field fact stays in the packet (`upper_bound_houses.FIELD_COUNTS`), so the
+#: earlier pass still replays. T-193's n259 form likewise remains as history after T-337
+#: took the house.
+ALGEBRAIC_MOVED = {259: ("T-337", "2026-11-21"), 295: ("T-574", "2026-12-28")}
 
 
 def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted(
@@ -873,21 +875,23 @@ def test_a_refresh_brings_a_lane_to_the_writers_text_of_the_same_side() -> None:
     path = select.case_path(295)
     committed = path.read_text(encoding="utf-8")
     side = houses.side(295)
-    assert isinstance(side, Fraction)
+    assert isinstance(side, select.exact_sides.Algebraic)
+    assert side.degree == 2
     literal = adopt.exact_form(side)
+    assert literal == "(17+13*sqrt(2))/2"
     assert committed.count(f"exact_form: {literal}\n") == 2
-    # T-371 (#1061, think-l9fk) and T-403 (#1246, Wave 3B) added post-adoption layers
-    # after T-370's adoption pass; test `refreshed` on the record as its adoption pass
-    # wrote it (`replayed_text`), while confirming the committed file still holds the side.
     adopted = adopt.replayed_text(move)
     assert adopt.refreshed(move, adopted) == adopted
-    unreduced = f"{side.numerator * 2}/{side.denominator * 2}"
-    assert adopt.form_side(unreduced) == side
-    restated = adopted.replace(f"exact_form: {literal}\n", f"exact_form: {unreduced}\n")
+    root_form = (
+        "root(4s^2-68s-49, 17.6923881554251178172109767073630375107028, "
+        "17.6923881554251178172109767073630375107029)"
+    )
+    assert adopt.form_side(root_form) == side
+    restated = adopted.replace(f"exact_form: {literal}\n", f"exact_form: {root_form}\n")
     assert adopt.refreshed(move, restated) == adopted
     # A lane that differs in more than its form is not this refresh's to rewrite.
-    moved = restated.replace("    - E-geiserx-1037-original-report\n", "    - E-elsewhere\n", 1)
-    assert f"exact_form: {unreduced}" in adopt.refreshed(move, moved)
+    moved = restated.replace("    - E-de-winter-1449-n295-report\n", "    - E-elsewhere\n", 1)
+    assert f"exact_form: {root_form}" in adopt.refreshed(move, moved)
     # T-193's side at 295, of degree two, reads the same in its root and closed forms.
     t193 = select.evand_exact_side(295)
     assert isinstance(t193, select.exact_sides.Algebraic)
@@ -1775,7 +1779,9 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     October 2026 took 105 to issue 719's, and the adoption of 25 October 2026 took 268 to
     issue 763's. The same pass validated Evan Daniel's 268 (T-242) and staged it for its next
     pull request, and the adoption of 26 October 2026 (think-3anz) took it off
-    (`ADOPTED_NEXT_DAY`)."""
+    (`ADOPTED_NEXT_DAY`). The adoption of 27 December 2026 moved 72 to T-532, and the
+    project's regularization of it, T-533, registered the same day, was staged for the
+    adoption of 28 December 2026 under its own bead (think-vaoh), which took it off."""
     for n, (result, day) in ADOPTED_NEXT_DAY.items():
         assert n in houses.LATER_PASSES[day]
         assert (houses.ADOPTED[n], houses.adopted_on(n)) == MOVED_AFTER_NEXT_DAY.get(
@@ -1829,8 +1835,17 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # 2026 took 292 off: T-323 is below it there (`OVERTAKEN`).
     # On 23 December 2026 Wave 5B promoted T-121 (n = 106), T-122 (n = 152), and T-123
     # (n = 177) to V3/C3 (#1361); like T-193's remaining counts, they wait for think-ot5c's
-    # algebraic-side writer (`NO_WRITER`).
+    # algebraic-side writer (`NO_WRITER`). On 27 December 2026 the stage 4 review accepted
+    # Ender Bailey's 72 (T-532), staged for the pass's next pull request under think-307l
+    # once its reader landed (think-l4w2), and the adoption of the same day under
+    # think-307l took it off. The project's regularization of T-532, registered the same
+    # day as T-533 (think-vaoh), is smaller, and 72 was staged again for it, since one
+    # day's archive holds one prior state a count; the adoption of 28 December 2026
+    # (think-vaoh) took it off.
     assert sorted(select.PENDING_ADOPTION) == [88, 106, 126, 152, 177, 266, 267, 301]
+    assert (houses.ADOPTED[72], houses.adopted_on(72)) == ("T-533", "2026-12-28")
+    assert 72 in houses.LATER_PASSES["2026-12-27"]
+    assert 72 in houses.LATER_PASSES["2026-12-28"]
 
 
 def test_the_retained_integration_diagnostic_keeps_its_executed_bytes() -> None:
@@ -1943,7 +1958,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         268: "T-331",
         293: "T-271",
         303: "T-401",
-        304: "T-369",
+        304: "T-575",
         155: "T-404",
         183: "T-220",
         206: "T-405",
@@ -1978,7 +1993,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         210: "T-398",
         272: "T-369",
         292: "T-407",
-        295: "T-370",
+        295: "T-574",
         209: "T-347",
         234: "T-349",
         240: "T-350",
@@ -1987,6 +2002,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         298: "T-390",
         211: "T-435",
         110: "T-460",
+        72: "T-533",
     }
     before = {
         **houses.ADOPTED,
@@ -2043,9 +2059,10 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
     # 199 was first adopted on 9 November 2026 (T-284), 157 on 11 November 2026 (T-293) and
     # 147 and 90 on 15 November 2026 (T-302, T-303) and 262 on 18 November 2026 (T-319),
     # after this receipt was retained, as was 109 on 21 November 2026 (T-335),
-    # 202 on 22 November 2026 (T-344), 234 on 7 December 2026 (T-349), and 298 on
-    # 11 December 2026 (T-390).
-    for n in (90, 109, 147, 157, 183, 199, 202, 227, 229, 234, 260, 262, 293, 298, 299):
+    # 202 on 22 November 2026 (T-344), 234 on 7 December 2026 (T-349), 298 on
+    # 11 December 2026 (T-390), and 72 on 27 December 2026 (T-532, then T-533 on 28
+    # December 2026).
+    for n in (72, 90, 109, 147, 157, 183, 199, 202, 227, 229, 234, 260, 262, 293, 298, 299):
         del before[n]
     assert "183" not in historical["houses"]
     assert "260" not in historical["houses"]
@@ -2294,6 +2311,8 @@ def test_each_pass_keeps_the_records_it_moved_as_that_pass_read_them(
             if day == "2026-12-19" and n in {127, 211, 232}:
                 allowed_sr.add("2026-12-15")
             if day == "2026-12-23" and n == 110:
+                allowed_sr.add("2026-12-19")
+            if day == "2026-12-28" and n in {295, 304}:
                 allowed_sr.add("2026-12-19")
             assert packing["source_reviewed"] in allowed_sr
             assert f"**House adoption, {adopt.words(earlier[-1])}.**" in archives[day][n]
@@ -2603,7 +2622,9 @@ def _fine_net_lower_projection(
 #: 2026 (#704), retired when T-223 was adopted at 204 on 20 October and at 260 on 21
 #: October 2026 (#706). A registration that states no bound is entered the same way and
 #: stays until a later pass at its count: T-246, Evan Daniel's degree-7213 minimal
-#: polynomial of the s(29) record side, an exact side, at 29 after T-195's pass.
+#: polynomial of the s(29) record side, an exact side, at 29 after T-195's pass. T-533's,
+#: at 72 after T-532's pass of 27 December 2026, retired when T-533 was adopted there on
+#: 28 December 2026 (think-vaoh).
 LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, str], ...]] = {
     (29, "T-195"): (
         (
@@ -2989,7 +3010,8 @@ def _later_rewrite_projection(key: tuple[int, str], body: str) -> str:
 #: (E-fang-excess-pieces-exact-replay) at 241 and 273, beside the sibling replay of his
 #: inventory that those records already cite, so that a case record cites it. T-046's
 #: census entries of 26 October (think-buaj) are cited at each count they cover, four of
-#: them adopted houses.
+#: them adopted houses. T-536's Lean evidence at 72, cited after T-532's pass of 27
+#: December 2026 (Wave 6 PR 1), is prior state since T-533's adoption of 28 December 2026.
 LATER_CITATIONS: dict[tuple[int, str], tuple[str, ...]] = {
     (29, "T-195"): ("E-n029-wand125-rect-579-sqverify-fast-replay",),
     (68, "T-174"): ("E-n068-wand125-rect-8495-sqverify-fast-replay",),
@@ -3953,7 +3975,7 @@ T388_LOWER_ADOPTED: frozenset[int] = frozenset(
         *range(267, 273),
         *range(302, 309),
     }
-    - {155, 210, 211, 271, 303, 306, 308}
+    - {155, 210, 211, 271, 303, 304, 306, 308}
 )
 T388_PARAGRAPH_RE = re.compile(
     r"\*\*Joost de Winter’s `#1060` conditional lower bound, 10 December 2026\.\*\*.*?"
@@ -4039,8 +4061,7 @@ WAVE2A_PRIOR_SR: dict[int, str] = {
     270: "2026-12-07",
     302: "2026-10-23",
     # 303 was re-adopted on 14 December 2026 (T-401), so Wave 2A is already in
-    # its prior archive.
-    304: "2026-12-07",
+    # its prior archive; 304 was re-adopted on 28 December 2026 (T-575).
 }
 WAVE2A_T395_PARAGRAPH_RE = re.compile(
     r"\*\*External intake and Stage 4 review, 13 December 2026 "
@@ -4231,13 +4252,13 @@ T403_PRIOR_SR: dict[int, str] = {
     272: "2026-12-07",
     273: "2026-12-07",
     293: "2026-11-05",
-    295: "2026-12-07",
+    # 295 was re-adopted on 28 December 2026 (T-574), so T-403 is already in its prior archive.
     297: "2026-12-07",
     298: "2026-12-11",
     299: "2026-12-07",
     302: "2026-12-13",
     303: "2026-12-14",
-    304: "2026-12-13",
+    # 304 was re-adopted on 28 December 2026 (T-575), so T-403 is already in its prior archive.
     305: "2026-11-23",
     307: "2026-12-07",
 }
@@ -4255,6 +4276,11 @@ WAVE2B_RESOURCE = {
     "retrieved": True,
 }
 WAVE2A_RE_ADOPTED_DEC19 = frozenset({127, 211, 232, 271, 306, 308})
+#: The counts whose last pass came after Wave 2B's lower adoption of 19 December 2026, so
+#: that T-440 is already in the prior archive the writer is replayed from: 110, re-adopted
+#: on 23 December 2026 (T-460), 72, first adopted on 27 December 2026 (T-532), and 72
+#: (T-533), 295 (T-574) and 304 (T-575), re-adopted on 28 December 2026.
+ADOPTED_AFTER_WAVE2B = frozenset({72, 110, 295, 304})
 WAVE2B_PARAGRAPH_RE = re.compile(
     r"\*\*Lower bound raised, 19 December 2026 \(T-440, #1325\)\.\*\*.*?"
     r"review-2026-12-19-de-winter-1325-k2-minus-7-15-to-18-and-lower-bounds\.md\)\."
@@ -4323,6 +4349,59 @@ WAVE5B_T463_RESOURCE: dict[str, Any] = {
     "url": "https://github.com/JoostdeWinter/square-packing/tree/f6ec49eba0703723670319d6638c524e2d33e554",
     "retrieved": True,
 }
+
+
+WAVE6_PR1_N90_PARAGRAPH_RE = re.compile(
+    r"\*\*Lower bound raised, 27 December 2026 \(T-534, #1454\)\.\*\*.*?"
+    r"review-2026-12-27-de-winter-1454-eight-lower-bounds\.md\)\."
+)
+
+
+def _wave6_pr1_n90_lower_front_projection(held: dict[str, Any]) -> None:
+    """Check Wave 6 PR 1's (27 Dec 2026, T-534, #1454) n = 90 lower adoption."""
+    assert held["source_reviewed"] == "2026-12-27", "n=90"
+    held["source_reviewed"] = "2026-12-19"
+    assert held["verified_lower_bound"]["evidence"] == ["E-de-winter-1454-lower-replay"], "n=90"
+    assert (
+        held["reported_lower_bound"]["source_key"]
+        == "[de Winter eight lower bounds 2026-12-25]"
+    ), "n=90"
+    assert held["reported_lower_bound"]["evidence"] == ["E-de-winter-1454-lower-report"], "n=90"
+    wave6_evs = ("E-de-winter-1454-lower-report", "E-de-winter-1454-lower-replay")
+    held["evidence"] = [e for e in held["evidence"] if e not in wave6_evs]
+    held["verified_lower_bound"] = {
+        **held["verified_lower_bound"],
+        "evidence": ["E-de-winter-1325-lower-replay"],
+    }
+    held["reported_lower_bound"] = {
+        **held["reported_lower_bound"],
+        "source_key": WAVE2B_RESOURCE["key"],
+        "evidence": ["E-de-winter-1325-lower-report"],
+    }
+
+
+def _wave6_pr1_n90_lower_body_projection(body: str) -> str:
+    """Strip Wave 6 PR 1's T-534 paragraph from n-090's body."""
+    assert len(WAVE6_PR1_N90_PARAGRAPH_RE.findall(body)) == 1, "n=90"
+    return _flat(WAVE6_PR1_N90_PARAGRAPH_RE.sub("", body, count=1))
+
+
+def _wave6_pr2_n29_reported_front_projection(held: dict[str, Any]) -> None:
+    """Check Wave 6 PR 2's (27 Dec 2026, T-552, #1463) n = 29 reported-lane registration."""
+    assert held["source_reviewed"] == "2026-12-27", "n=29"
+    held["source_reviewed"] = "2026-12-23"
+    assert held["reported_status"] == "proved", "n=29"
+    held["reported_status"] = "open"
+    assert held["reported_lower_bound"]["source_key"] == "[FFMeat s29 exact Lean 2026-12-26]", (
+        "n=29"
+    )
+    assert held["reported_lower_bound"]["evidence"] == ["E-ffmeat-1463-s29-lean-report"], "n=29"
+    held["evidence"] = [e for e in held["evidence"] if e != "E-ffmeat-1463-s29-lean-report"]
+    held["reported_lower_bound"] = {
+        **held["reported_lower_bound"],
+        "source_key": WAVE5B_N29_RESOURCE["key"],
+        "evidence": ["E-yubin-kim-1373-lower-report"],
+    }
 
 
 def _wave5b_n29_lower_front_projection(held: dict[str, Any]) -> None:
@@ -4555,10 +4634,13 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         held, wrote = _front(committed), _front(written)
         if move.n in WAVE5B_T463_COUNTS:
             _wave5b_t463_exact_front_projection(move.n, held)
+        if move.n == 90:
+            _wave6_pr1_n90_lower_front_projection(held)
         if move.n == 29:
+            _wave6_pr2_n29_reported_front_projection(held)
             _wave5b_n29_lower_front_projection(held)
             _wave5a_n29_lower_front_projection(held)
-        if move.n != 110:
+        if move.n not in ADOPTED_AFTER_WAVE2B:
             _wave2b_lower_front_projection(move.n, held, wrote)
         if move.n in T403_PRIOR_SR:
             _t403_lower_front_projection(move.n, held, wrote)
@@ -4573,9 +4655,11 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         if (move.n, move.house.result) in LATER_CITATIONS:
             _later_citation_projection((move.n, move.house.result), held)
         historical_body = _body(committed)
+        if move.n == 90:
+            historical_body = _wave6_pr1_n90_lower_body_projection(historical_body)
         if move.n == 29:
             historical_body = _wave5a_n29_lower_body_projection(historical_body)
-        if move.n != 110:
+        if move.n not in ADOPTED_AFTER_WAVE2B:
             historical_body = _wave2b_lower_body_projection(move.n, historical_body)
         if move.n in T403_PRIOR_SR:
             historical_body = _t403_lower_body_projection(move.n, historical_body)
@@ -6013,10 +6097,12 @@ def test_a_rational_side_reader_stages_without_fabricating_a_writer(
     assert adopt.plan(selected) == []
     monkeypatch.setattr(adopt, "_staged_house", lambda _n: (staged, selected[7].house))
     monkeypatch.setattr(adopt, "_review", lambda _: ("docs/review.md", "21 November 2026"))
+    monkeypatch.setattr(adopt, "_confirmed_how", lambda _: "independently re-implemented")
     sentence = adopt.staged_sentences(
         7, Fraction(4), named=set(), below="this house", keeps="this house"
     )
     assert "rational certificate" in sentence[0]
+    assert "is confirmed here, independently re-implemented, and accepted" in sentence[0]
     monkeypatch.setattr(
         select,
         "PENDING_ADOPTION",

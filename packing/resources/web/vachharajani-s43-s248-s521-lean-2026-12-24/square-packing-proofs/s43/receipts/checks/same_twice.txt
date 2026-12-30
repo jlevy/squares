@@ -1,0 +1,5 @@
+h against a: 44 classes, all PROVED True; class objects that differ []; .olean / .ilean that differ []; C files, objects, library that differ []; traces that differ 0 of 47; CPU h 59.6 (first run, same classes 62.1); ratio of a class 0.89 .. 1.03
+i against b: 43 classes, all PROVED True; class objects that differ []; .olean / .ilean that differ []; C files, objects, library that differ []; traces that differ 0 of 46; CPU h 42.4 (first run, same classes 44.2); ratio of a class 0.92 .. 1.01
+j against d: 45 classes, all PROVED True; class objects that differ []; .olean / .ilean that differ []; C files, objects, library that differ []; traces that differ 0 of 48; CPU h 61.0 (first run, same classes 58.6); ratio of a class 0.99 .. 1.09
+k against f: 46 classes, all PROVED True; class objects that differ []; .olean / .ilean that differ []; C files, objects, library that differ []; traces that differ 0 of 49; CPU h 58.8 (first run, same classes 60.6); ratio of a class 0.90 .. 1.02
+the second runs gave the same bytes as the first

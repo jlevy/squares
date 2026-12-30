@@ -1,0 +1,88 @@
+{
+ "program": "v1467_run.py",
+ "python": "3.14.7",
+ "n": 72,
+ "issue": 1467,
+ "manifest": "upstream-subtree.sha256",
+ "manifest_rows": 13,
+ "retained_files": 10,
+ "retained_bytes": 207611,
+ "all_retained_match": true,
+ "listed_not_retained": [
+  "lean/packing_to_lean.py",
+  "n072/n072.svg",
+  "n072/witness.py"
+ ],
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1069,
+   "sha256": "61c7e2f45b8c4147c245ed37e08e2110fb8c7567d8e1d97327fede09c1ec292f",
+   "listed_sha256": "61c7e2f45b8c4147c245ed37e08e2110fb8c7567d8e1d97327fede09c1ec292f",
+   "match": true
+  },
+  {
+   "path": "LICENSE.de-Winter",
+   "bytes": 1072,
+   "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+   "listed_sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+   "match": true
+  },
+  {
+   "path": "README.md",
+   "bytes": 7264,
+   "sha256": "8c5fb619424a424582fa995a3f137118cc22ac51fce43ba06efe3766d954fea9",
+   "listed_sha256": "8c5fb619424a424582fa995a3f137118cc22ac51fce43ba06efe3766d954fea9",
+   "match": true
+  },
+  {
+   "path": "lean/N072.lean",
+   "bytes": 16179,
+   "sha256": "bf0c63340956ff95bd747a97660a1f1ad4390ea10c471dfbbf5f88fc054c87b0",
+   "listed_sha256": "bf0c63340956ff95bd747a97660a1f1ad4390ea10c471dfbbf5f88fc054c87b0",
+   "match": true
+  },
+  {
+   "path": "lean/PackingCheck.lean",
+   "bytes": 14493,
+   "sha256": "3715ef81b5575060178c6c84b7245e8c196b0ec778763dc8987686a28627a28b",
+   "listed_sha256": "3715ef81b5575060178c6c84b7245e8c196b0ec778763dc8987686a28627a28b",
+   "match": true
+  },
+  {
+   "path": "lean/lake-manifest.json",
+   "bytes": 3499,
+   "sha256": "2390294e390b0699147ff097b7280a882f15dfff91b8341be130a2b177e46c82",
+   "listed_sha256": "2390294e390b0699147ff097b7280a882f15dfff91b8341be130a2b177e46c82",
+   "match": true
+  },
+  {
+   "path": "lean/lakefile.toml",
+   "bytes": 369,
+   "sha256": "e723059cbcc6c08034217c2b75105bddf593c43316f20f03ca5a1ca376b1ed82",
+   "listed_sha256": "e723059cbcc6c08034217c2b75105bddf593c43316f20f03ca5a1ca376b1ed82",
+   "match": true
+  },
+  {
+   "path": "lean/lean-toolchain",
+   "bytes": 25,
+   "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+   "listed_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+   "match": true
+  },
+  {
+   "path": "n072/n072.cert.json",
+   "bytes": 27612,
+   "sha256": "367c670abce9ebd5fdfb0e30f281af2dfddd6a9e4b44d336ff9615b2233bf71a",
+   "listed_sha256": "367c670abce9ebd5fdfb0e30f281af2dfddd6a9e4b44d336ff9615b2233bf71a",
+   "match": true
+  },
+  {
+   "path": "n072/n072_witness.yaml",
+   "bytes": 136029,
+   "sha256": "cb2a6d9ebf120d9bed7a60d3bd71537aed7a78e46e780cc51b3d40cdac570192",
+   "listed_sha256": "cb2a6d9ebf120d9bed7a60d3bd71537aed7a78e46e780cc51b3d40cdac570192",
+   "match": true
+  }
+ ]
+}

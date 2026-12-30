@@ -1,7 +1,7 @@
 # Review: PR #14 and the Executable Square-Packing Research Program
 
 > **Lifecycle:** Superseded for current guidance by the
-> [synopsis](../../../SYNOPSIS.md).
+> [synopsis](../research/research-2026-10-01-s-n-program-chronicle.md).
 > Retained as a dated review record.
 
 **Date:** 2026-08-23

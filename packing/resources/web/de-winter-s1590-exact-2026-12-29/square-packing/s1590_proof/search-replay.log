@@ -1,0 +1,27 @@
+K^2 - total mass = 24768291638376 / 2473901162496 = 10.011835563142085..., so c = 10
+start column  0 done: bounds 17547626, accepted boxes 8924380, special 9906, open 0, 78 s
+start column  1 done: bounds 37585045, accepted boxes 19093472, special 20181, open 0, 191 s
+start column  2 done: bounds 58140082, accepted boxes 29521340, special 30522, open 0, 304 s
+start column  3 done: bounds 78604084, accepted boxes 39903388, special 41468, open 0, 397 s
+start column  4 done: bounds 101792276, accepted boxes 51647269, special 52938, open 0, 510 s
+start column  5 done: bounds 126116236, accepted boxes 63958964, special 64548, open 0, 637 s
+start column  6 done: bounds 150179715, accepted boxes 76140435, special 76125, open 0, 758 s
+start column  7 done: bounds 173547099, accepted boxes 87973807, special 87805, open 0, 878 s
+start column  8 done: bounds 196848519, accepted boxes 99774219, special 99441, open 0, 1007 s
+start column  9 done: bounds 221273832, accepted boxes 112136422, special 111388, open 0, 1135 s
+start column 10 done: bounds 247862013, accepted boxes 125580040, special 123373, open 0, 1267 s
+start column 11 done: bounds 274748871, accepted boxes 139172970, special 135411, open 0, 1390 s
+start column 12 done: bounds 301714238, accepted boxes 152805110, special 147538, open 0, 1510 s
+start column 13 done: bounds 329640638, accepted boxes 166917740, special 159718, open 0, 1656 s
+start column 14 done: bounds 359836732, accepted boxes 182165291, special 171750, open 0, 1785 s
+start column 15 done: bounds 388323617, accepted boxes 196558293, special 183671, open 0, 1926 s
+start column 16 done: bounds 417519282, accepted boxes 211305753, special 195456, open 0, 2069 s
+start column 17 done: bounds 447752962, accepted boxes 226572313, special 207056, open 0, 2200 s
+start column 18 done: bounds 472641155, accepted boxes 239166150, special 218615, open 0, 2313 s
+start column 19 done: bounds 476948018, accepted boxes 241358891, special 451036, open 0, 2341 s
+smallest accepted bound: 24376 ticks of 1/(576*2^44)
+PROVED: s(40^2-10) = s(1590) = 40
+
+real	39m1.588s
+user	47m1.626s
+sys	0m11.703s

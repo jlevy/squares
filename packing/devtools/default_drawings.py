@@ -574,6 +574,22 @@ _RUNEUMC = (
     ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-21-n232-grid-deg1"),
     ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-21-n232-grid-deg5"),
 )
+#: Both strong generators on T-533's witness at 72, which the pass of 28 December 2026
+#: adopted in place of T-532 (think-vaoh): grid-slack at 0.5, 1 and 5 degrees and Evan
+#: Daniel's driver, run on 27 December 2026 on the witness the adoption writes, byte for
+#: byte. Their receipt, blocks, reports and the selection's report are in
+#: packing/cases/regularized_drawings/think-vaoh-2026-12-27/.
+_RUNVAOH = (
+    ("evand-regularize", "evand-regularize-adopt-2026-12-27-n72-t533-evand"),
+    ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-27-n72-t533-grid-deg05"),
+    ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-27-n72-t533-grid-deg1"),
+    ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-27-n72-t533-grid-deg5"),
+)
+_README_VAOH = (
+    "packing/cases/regularized_drawings/think-vaoh-2026-12-27/README.md and "
+    "selection-adopt-2026-12-27-n72-t533.md, the selection of 27 December 2026 "
+    "(think-vaoh), beside the runs' receipt, blocks and reports"
+)
 _N232_DE_WINTER_SIDE = (
     "92703127197294858779292063734133204959893252799943567545855881479020181105871844879478"
     "19712951080632778709877682641406525792984329872459482528829890785707061495821652810135"
@@ -648,6 +664,21 @@ SETTLED: dict[int, Settled] = {
         "improvement rule, and his solved view is held at row 4 (solved about 1e-19 "
         "above U)",
         _README_3MRY,
+    ),
+    72: Settled(
+        DECIDED,
+        "[squares project regularized n72 2026-12-27]",
+        "cases/register_candidates/think-vaoh-2026-12-27/certificates/n-072.cert",
+        "think-vaoh-2026-12-27",
+        "1799912572716001991838837223701/200000000000000000000000000000",
+        _RUNVAOH,
+        "on T-533's witness Evan Daniel's driver solves to the witness's own KKT point, "
+        "its solved view the witness's pose (row 5) and its same-side view no change (row "
+        "10), and grid-slack changes no square visibly at 0.5, 1 and 5 degrees (row 10 "
+        "no change), so every view ties the house drawing on every goal of the improvement "
+        "rule and the house drawing stays drawn; it has one uneven square more than "
+        "grid-slack's lapsed view of T-532 (think-6efc)",
+        _README_VAOH,
     ),
     84: Settled(
         DECIDED,

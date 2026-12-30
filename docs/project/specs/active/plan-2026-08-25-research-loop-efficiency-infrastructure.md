@@ -646,7 +646,7 @@ gap.
 
 - [Development guide](../../../../development.md)
 
-- [Workflow contracts](../../../../SYNOPSIS.md#workflow-entry-contracts)
+- [Workflow contracts](../../../../operating-rules.md#workflow-entry-contracts)
 
 - [Agent-session guide](../../../../packing/campaign/agent-sessions/README.md)
 

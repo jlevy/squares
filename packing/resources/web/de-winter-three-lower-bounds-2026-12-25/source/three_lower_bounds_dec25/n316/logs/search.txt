@@ -1,0 +1,16 @@
+Board 589644/32768, mass 315.999970999431028...
+column  1/9  bounds 40821884  certified 20426028  outside 4820
+column  2/9  bounds 70802878  certified 35431494  outside 9874
+column  3/9  bounds 99499218  certified 49794393  outside 15408
+column  4/9  bounds 130628340  certified 65373658  outside 20992
+column  5/9  bounds 163086904  certified 81617275  outside 27314
+column  6/9  bounds 197248510  certified 98712097  outside 34268
+column  7/9  bounds 233641260  certified 116922307  outside 41590
+column  8/9  bounds 269000086  certified 134615167  outside 49688
+column  9/9  bounds 278139458  certified 139176550  outside 101286
+roots 314928 splits 138962908 first 121585758 direct 17590792 outside 101286 open 0 minimum 5433
+PASS tilted cover for 316 at 589644/32768
+
+real	6m0.640s
+user	27m35.829s
+sys	0m4.692s
