@@ -20,10 +20,12 @@ reason: >-
   packing/resources/web/kaggle-1488-v335-review-2026-12-30/, which no paper takes as an
   input. check_release_impact --baseline-ref origin/main (6bccd857cf) names the survey as
   the one component whose inputs include result-requests.yaml, so this record names it
-  alone. devtools.compare_paper_renders --baseline origin/main --path
+  alone. Measured before the lane's commits, on its tree over 6bccd857cf with the
+  result-requests.yaml that c27f9ee8c7 then committed, the parent of the commit adding
+  this record: devtools.compare_paper_renders --baseline origin/main --path
   packing/campaign/result-requests.yaml rendered all four papers into empty site
   directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
-  this tree and once with main's copy of the path swapped in: all four are byte-identical
+  that tree and once with main's copy of the path swapped in: all four are byte-identical
   across the three, the explainer's 55 files and 43 for each of the others. No PDF was
   printed; each prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11,
   v0.1.4 and v0.2.7.
