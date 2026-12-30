@@ -64688,7 +64688,7 @@ issues:
   summary: 'Notes that 457 raised lower bounds from #1290 (JoostdeWinter/square-packing lower_bounds_dec16/,
     n = 442..1000) remain unregistered; narrowed by the author on 29 December to 19 counts, all 19 of
     which are now strictly beaten on main by T-592 (17 counts) and T-454 via G-007 border steps (627, 678).'
-  read_through: '2026-12-29T10:58:55Z'
+  read_through: '2026-12-30T07:32:38Z'
   results:
   - key: lower-bounds-457-counts-from-1290
     claim: '457 raised lower bounds across n = 442..1000 from lower_bounds_dec16/ (310 shared certificates;
@@ -64717,6 +64717,15 @@ issues:
     beads:
     - think-7q1w
     - think-nbqv
+  - url: https://github.com/jlevy/squares/issues/1434#issuecomment-8213714781
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: lower-bounds-457-counts-from-1290
+    beads:
+    - think-nbqv
+    - think-7q1w
   close_when: 'The 457 lower bounds are verified and registered (or superseded by #1461 / #1501 / T-454)
     and the author is answered.'
   notes: >-
@@ -64730,6 +64739,11 @@ issues:
     in PR #1503) and the remaining two (627 and 678) by T-454 (V3/C3, s(731) > 27.145 via G-007
     border steps giving s(678) > 26.145 and s(627) > 25.145) as well as T-592's (V0/C0) s(843) > 29.1292.
     Zero new T-NNN registrations are needed; think-nbqv remains with bold-ritchie-coord1202.
+
+    The project's follow-up of 30 December 2026 (07:32:38Z, issuecomment-8213714781), posted after
+    PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064, check_published_site
+    11,594 of 11,594), confirms all 19 remaining counts are strictly beaten on main and names
+    think-nbqv and think-7q1w; read_through moves to it.
 - number: 1435
   title: Case pages 325 to 1024 do not show several registered results
   author: JoostdeWinter
@@ -64741,7 +64755,7 @@ issues:
   summary: Reports that case pages for n = 325..1024 omit registered exact values (T-426, T-442, T-443)
     and lower bounds (T-395, T-441, T-454, T-458, T-462) because assemble_n1024_lower_bounds does not
     read results.yaml; updated on 29 December with SquareMath-192.zip listing 192 stale case pages.
-  read_through: '2026-12-29T23:41:35Z'
+  read_through: '2026-12-30T07:32:39Z'
   results: []
   asks:
   - what: Update case pages 325 to 1024 from the register so registered exact values (T-426, T-442, T-443)
@@ -64766,6 +64780,13 @@ issues:
     reported: []
     beads:
     - think-6k5p
+  - url: https://github.com/jlevy/squares/issues/1435#issuecomment-8213715228
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported: []
+    beads:
+    - think-6k5p
   close_when: assemble_n1024_lower_bounds reads results.yaml so case pages 325..1024 reflect registered
     bounds (think-6k5p) and the author is answered.
   notes: >-
@@ -64778,6 +64799,11 @@ issues:
     registered V3/C2 exact values (T-540..T-542)), together
     with three suggestions for keeping case pages synced with results.yaml. All items are tracked
     on think-6k5p.
+
+    The project's follow-up of 30 December 2026 (07:32:39Z, issuecomment-8213715228), posted after
+    PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064, check_published_site
+    11,594 of 11,594), confirms SquareMath-192.zip and the three automation suggestions are queued
+    on think-6k5p; read_through moves to it.
 - number: 1472
   title: Upper bounds at 412, 591, 654, and 746
   author: JoostdeWinter
@@ -65979,7 +66005,7 @@ issues:
     67b915fc4a47e7d2af7c763e2f30c10cb22c62d8. Retained and promoted on 30 December 2026
     to review-audited A-047 (think-5u5y, accepted-with-notes, 0 blocking); not registered,
     and the local Lean build (think-hxer) remains owed.
-  read_through: '2026-12-29T08:40:47Z'
+  read_through: '2026-12-30T07:32:31Z'
   results:
   - key: sharp-leading-waste
     claim: >-
@@ -66008,6 +66034,13 @@ issues:
     reported:
     - result: sharp-leading-waste
     beads: [think-5u5y, think-hxer, think-kqi1]
+  - url: https://github.com/jlevy/squares/issues/1491#issuecomment-8213712055
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: sharp-leading-waste
+    beads: [think-hxer, think-kqi1]
   close_when: The acknowledgement names A-047 and the beads that own the review, the build and the registration decision.
   notes: >-
     Entered on 29 December 2026 by lane-aq-1229 (think-63jp, under
@@ -66030,6 +66063,13 @@ issues:
     recorded on think-5u5y, which needs think-kqi1's universal-scope design, the review on
     think-5u5y, and the build on think-hxer, estimated there at 4 to 6 CPU-hours, above this
     pass's cap, waiting for the owner or a later pass. It states no id or rung.
+
+    The project's follow-up of 30 December 2026 (07:32:31Z, issuecomment-8213712055), posted
+    after PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064,
+    check_published_site 11,594 of 11,594), reports promotion of A-047 to review-audited
+    (think-5u5y, accepted-with-notes, 0 blocking, 35/35 guarded, 1,468 modules 0 escapes),
+    links the live asymptotics.html anchors and Stage 4 review on main, and names think-hxer
+    and think-kqi1; read_through moves to it.
 - number: 1492
   title: Number of orientations an optimal square packing needs
   author: Hakkush-07
@@ -66045,7 +66085,7 @@ issues:
     every L > 0 (Q-005, Q-021), at Hakkush-07/square-packing 67b915fc4a47. Retained and
     promoted on 30 December 2026 to review-audited A-048 (think-9mpy, PASS at V3/C1 S4,
     subsuming A-045); not registered, and the local Lean build (think-hxer) remains owed.
-  read_through: '2026-12-29T08:40:48Z'
+  read_through: '2026-12-30T07:32:32Z'
   results:
   - key: orientations-at-large-optima
     claim: >-
@@ -66077,6 +66117,13 @@ issues:
     reported:
     - result: orientations-at-large-optima
     beads: [think-9mpy, think-hxer]
+  - url: https://github.com/jlevy/squares/issues/1492#issuecomment-8213712605
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: orientations-at-large-optima
+    beads: [think-hxer, think-kqi1]
   close_when: The acknowledgement names A-048 and the beads that own the review, the build and the registration decision.
   notes: >-
     Entered on 29 December 2026 by lane-aq-1229 (think-xmo2, under think-sy2r); no
@@ -66097,6 +66144,13 @@ issues:
     modules, with links to their anchors on the asymptotics page and Q-005, the question of
     register entries as the owner's decision recorded on think-9mpy, the review on
     think-9mpy, and the build on think-hxer, above this pass's cap. It states no id or rung.
+
+    The project's follow-up of 30 December 2026 (07:32:32Z, issuecomment-8213712605), posted
+    after PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064,
+    check_published_site 11,594 of 11,594), reports promotion of A-048 to review-audited
+    (think-9mpy, PASS at V3/C1 S4, subsuming A-045, 48/48 guarded, 104-module explicit Q-005
+    closure 0 escapes, minor finding F2), links live asymptotics.html anchors and the Stage 4
+    review on main, and names think-hxer and think-kqi1; read_through moves to it.
 - number: 1493
   title: Adding squares to an integer grid
   author: Hakkush-07
@@ -66113,7 +66167,7 @@ issues:
     review (A-032). Retained and promoted on 30 December 2026 to review-audited A-032
     (think-hd1g, PASS at V3/C1 S4); not registered, and the local Lean build (think-hxer)
     remains owed.
-  read_through: '2026-12-29T08:40:48Z'
+  read_through: '2026-12-30T07:32:34Z'
   results:
   - key: first-extra-square-exponent
     claim: >-
@@ -66144,6 +66198,13 @@ issues:
     reported:
     - result: first-extra-square-exponent
     beads: [think-hd1g, think-hxer]
+  - url: https://github.com/jlevy/squares/issues/1493#issuecomment-8213713122
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: first-extra-square-exponent
+    beads: [think-hxer, think-kqi1]
   close_when: The acknowledgement names A-032 and the beads that own the review, the build and the registration decision.
   notes: >-
     Entered on 29 December 2026 by lane-aq-1229 (think-6jqc, under think-sy2r); no
@@ -66164,6 +66225,13 @@ issues:
     owner's decision recorded on think-hd1g; the review on think-hd1g as the separate review
     finding F5 of the review of 14 December asks for, linked on main; and the build on
     think-hxer, above this pass's cap. It states no id or rung.
+
+    The project's follow-up of 30 December 2026 (07:32:34Z, issuecomment-8213713122), posted
+    after PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064,
+    check_published_site 11,594 of 11,594), reports promotion of A-032 to review-audited
+    (think-hd1g, PASS at V3/C1 S4, independent 228-module order-sharp closure 0 escapes,
+    minor finding F1), links live asymptotics.html anchors and the Stage 4 review on main,
+    and names think-hxer and think-kqi1; read_through moves to it.
 - number: 1494
   title: General lower bound for s(n) and 229 improvements for n ≤ 1024
   author: Hakkush-07
@@ -66887,7 +66955,7 @@ issues:
     promoted on 30 December 2026 to review-audited A-049 and A-050 (think-is5b, sound,
     0 blocking/major/minor); not registered, and the local Lean build (think-6eev) remains
     owed.
-  read_through: '2026-12-30T04:55:17Z'
+  read_through: '2026-12-30T07:32:35Z'
   results:
   - key: sharp-lower-bound-three-eighths
     claim: >-
@@ -66950,6 +67018,17 @@ issues:
     - think-is5b
     - think-6eev
     - think-kqi1
+  - url: https://github.com/jlevy/squares/issues/1505#issuecomment-8213713801
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: sharp-lower-bound-three-eighths
+    - result: limit-three-eighths
+    - result: hosono-matching-upper-bound
+    beads:
+    - think-6eev
+    - think-kqi1
   close_when: >-
     The acknowledgement names A-049 and A-050, the hypothesis A-050 takes from A-024, and
     the beads that own the review, the build and the registration decision.
@@ -67005,6 +67084,13 @@ issues:
     to the author for information only, an explicit starting k and the scope of the
     producer's CI run 52629701341, and the posted text leaves both out; whether they are
     asked is the owner's (think-6eev, question 8).
+
+    The project's follow-up of 30 December 2026 (07:32:35Z, issuecomment-8213713801), posted
+    after PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064,
+    check_published_site 11,594 of 11,594), reports promotion of A-049 and A-050 to
+    review-audited (think-is5b, sound, 0 blocking/major/minor, 1,168 modules 0 escapes,
+    five unmentioned K(d) corollaries verified), links live asymptotics.html anchors and the
+    Stage 4 review on main, and names think-6eev and think-kqi1; read_through moves to it.
 - number: 1506
   title: 'Three-phase bounds for W_2(k - delta) across (0, 1/2] with explicit constants (Q-004, Q-005, Q-010, and intermediate phase): registration request'
   author: lixc21
@@ -67022,7 +67108,7 @@ issues:
     Retained and promoted on 30 December 2026 to review-audited A-051 to A-054 (think-o8tz,
     0 blocking, 3 major F1-F3, 3 minor F4-F6); not registered, and the local Lean build
     (think-wi9d) remains owed.
-  read_through: '2026-12-30T02:53:36Z'
+  read_through: '2026-12-30T07:32:37Z'
   results:
   - key: three-phase-theorem-lean
     claim: >-
@@ -67147,7 +67233,22 @@ issues:
     bead: think-wi9d
   beads: [think-ihae, think-o8tz, think-wi9d]
   answer_bead: think-ihae
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1506#issuecomment-8213714264
+    date: '2026-12-30'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: three-phase-theorem-lean
+    - result: three-phase-theorem-manuscript
+    - result: intermediate-phase
+    - result: q004-half-integer-lower
+    - result: q005-three-fifths-upper
+    - result: q010-three-eighths-deficiency-lower
+    beads:
+    - think-wi9d
+    - think-ihae
+    - think-kqi1
   close_when: >-
     The reply names review-audited A-051 to A-054, the Stage 4 review findings (F1-F6: local
     Lean build pending on think-wi9d, off-by-one c*(k)+1 definition, Lean delta <= 1/2 scope,
@@ -67183,3 +67284,10 @@ issues:
     packing/contributors/people/xingchen-li.md (credited by full name Xingchen Li, disambiguated
     from Can Li) and bibliography credit "Xingchen Li after Karakus, Levy". Local Lean 4 build
     is priced on think-wi9d (~13 min / 0.43 CPU-h); registration remains with think-kqi1.
+
+    The project's acknowledgement and Stage 4 review reply of 30 December 2026 (07:32:37Z,
+    issuecomment-8213714264), posted after PR #1508 merged (ea06805727) and deployed (Pages
+    deployment 8952613064, check_published_site 11,594 of 11,594), reports full retention at
+    4070f3c, promotion of A-051 to A-054 to review-audited (think-o8tz, 0 blocking, findings
+    F1-F6), live asymptotics.html anchors and profiles/xingchen-li.html, and names think-wi9d,
+    think-ihae, and think-kqi1; read_through moves to it.

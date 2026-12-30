@@ -257,12 +257,14 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
         ["T-588", "T-589"],
         ["T-586", "T-587"],
     ]
-    assert carried[:4] == [
+    assert carried[:5] == [
+        "asymptotic-reviews-karakus-li-2026-12-30",
         "intake-2026-12-29-de-winter-karakus-reported",
         "intake-2026-12-29-de-winter-s1590",
         "intake-2026-12-29-de-winter-s775-s832",
         "intake-2026-12-29-de-winter-s891-s1671",
     ]
+    assert "asymptotic-reviews-karakus-li-2026-12-30" not in shown
     assert "intake-2026-12-29-de-winter-s1590" not in shown
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])
