@@ -6171,3 +6171,113 @@ repositories:
       nothing to import. Read from a blobless clone made without a checkout, by `git
       ls-remote`, `git log`, `git diff --stat` from 7577cdc to 22820b4, `git ls-tree` and
       `git show` of the eight files and of the root LICENSE.
+  # The records lane of 30 December 2026 (c) (lane-rec1230c, think-5viq): the reads of
+  # main through #1518, of lixc21/square-packing through the follow-up commit that the
+  # comment on #1506 names, and of JoostdeWinter/square-packing through a packing of 327
+  # squares.
+  - url: https://github.com/jlevy/squares
+    read_through: bf351be2e197499efde68193a35982dd0663a760
+    read_on: '2026-12-30'
+    note: >-
+      Main through #1518: the three commits past the 5f1591ebb3 read (two by Claude, one by
+      Joshua Levy), whose first-parent history is one merge, #1518 (bf351be2e1, 15:44:56Z
+      on 30 December 2026). It adds the packet
+      packing/resources/web/karakus-1144-replay-2026-12-30/, 28 files: the programs and
+      receipts of this project's replay of the Lean build behind #1144 and T-386, and a
+      third party's run logs kept as data. It reads de Winter's comment of 30 December into
+      #1144's entry in the requests record, extends the watch reads, and adds its release
+      record: 31 files in all, 1,474 lines added and 1 removed. results.yaml and the
+      evidence are unchanged, and none of the commits carries a report from outside the
+      project that the record lacks. Nothing to import. Read by `git log --first-parent`,
+      `git rev-list --count`, `git diff --shortstat`, `--stat` and `--name-only` from
+      5f1591ebb3 to bf351be2e1.
+  - url: https://github.com/lixc21/square-packing
+    read_through: a6a3603ede7bb017d347fc2098c80bb73d2e2c48
+    read_on: '2026-12-30'
+    bead: think-ihae
+    note: >-
+      One commit past 4070f3cc, its parent, which the packet li-1506-2026-12-30 pins: the
+      head a6a3603 (17:43:36Z on 30 December 2026, 01:43:36 on 31 December at +08:00,
+      "Tighten explicit constants, add all-real x >= 1 and deficiency bounds, axioms
+      check, and CI", by Xingchen Li), 33 files, 23,058 lines added and 10,498 removed:
+      23 changed, 9 new and 1 deleted, so the tree goes from 32 files to 40 and from 23
+      Lean files to 30 (46,367 lines). New are .github/workflows/lean.yml, which builds
+      `--wfail SquarePacking SquarePacking.Axioms` through leanprover/lean-action;
+      SquarePacking/Axioms.lean, twelve `#print axioms` commands under `#guard_msgs`; and
+      seven modules under SquarePacking/UpperBound/ (Depth1Oracle, Depth2Engine, OdeGlide,
+      SingleVerticalBlock, ThreeFifths, ThreePhaseLarge and ThreePhaseMid), with
+      UpperBound/TrapezoidChunk.lean deleted. Of the 22 Lean files that remain, 20 change,
+      UpperBound.lean by 105 lines added and 1,205 removed, and paper/main.tex changes by
+      905 lines added and 952 removed (1,971 lines to 1,924), with a new PDF and 22 lines
+      added to README.md; lean-toolchain, lakefile.toml and lake-manifest.json are
+      unchanged, at Lean 4.36.0. As text, the source now defines C_ub := 52,
+      C_three_fifths := 15, c_half := 93/10^10 and K0_phase3 := 40 (c_lb, c_phase1,
+      c_phase2 and c_phase3 are minima of rational expressions whose comments give
+      3.84e-9, 2.76e-7, 3.84e-9 and about 1.230e-8), defines minBoxSide and
+      standardDeficiency in Basic.lean, and states explicit_three_fifths_ub_all_real and
+      minWastedArea_three_fifths_ub_all_real for every real x ≥ 1,
+      minWastedArea_half_int_three_fifths_lb for every k ≥ 1, and
+      standardDeficiency_plus_one_ge, standardDeficiency_ge_sub_one and
+      standardDeficiency_ge_half_of_pos, the last under the hypothesis
+      1 ≤ standardDeficiency k. README.md and the manuscript's Acknowledgments now say the
+      proof strategy was developed in discussion with Gemini and the Lean carried out
+      with Gemini, and the README tabulates the manuscript's constants (c = 1.3 × 10^{-4},
+      C = 45, 16, 6 × 10^{-4}, 7 × 10^{-4}) beside the Lean's. `git grep -w` finds no sorry,
+      axiom, admit or native_decide under SquarePacking/. That is a new version of the
+      proof and of every constant behind pending intake A-051 to A-054, which stay
+      review-audited at 4070f3cc; the author's comment of 17:44:16Z on jlevy/squares#1506
+      names the commit and is read into #1506's entry in result-requests.yaml as stated,
+      not checked. No packet retains the commit, so think-ihae, the import of #1506, owns
+      it until one pins it. Read from a blobless clone made without a checkout, by `git
+      ls-remote`, `git log`, `git show --stat`, `git diff --shortstat`, `--numstat` and
+      `--name-status` from 4070f3cc to a6a3603, `git ls-tree`, `git grep`, and `git show`
+      of the workflow, Axioms.lean, README.md and the definitions and statements named;
+      nothing retained, nothing built, nothing run, no statement checked.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 23780a2ca2c18f932f0a778a448c7b8e7d7a178e
+    read_on: '2026-12-30'
+    bead: think-edg3
+    note: >-
+      Three commits past the 22820b4 read, all by Joost de Winter on 30 December 2026,
+      each with a Co-Authored-By trailer naming Claude Opus 5.6: 53e0dae (17:00:06Z, "Add
+      exact packings of 327 and 580 squares"), 4fdf181 (17:06:43Z, "Credit Nevska for the
+      packing of 580 squares") and the head 23780a2 (17:10:02Z, "Keep only the packing of
+      327 squares and rename the folder to n327"). From 22820b4 to the head: 22 files,
+      2,816 lines added and 1 removed, 21 of the files new, all in n327/, and the root
+      README.md. n327/ holds a packing of 327 unit squares in a box of side 18 + f, where
+      f ≈ 0.580898765874068 is stated to be the only positive root of
+      41f⁷ + 523f⁶ + 2024f⁵ + 2302f⁴ + 468f³ + 1220f² + 965f − 1481, so the claim is
+      s(327) ≤ 18 + f ≈ 18.58089876587407: algebraic/ (packing327.json, check327.py,
+      vertices327.py, angle327.py, tests.py, Proof.md and Geometry-327.md) places the
+      squares at the exact side; certificates/n327.pin is a rational copy of side
+      1858089876587406785213095529811261889992291069775522326104028671080954492530094774/10^80,
+      said to be about 1.5 × 10⁻⁵³ larger; witnesses/n327.yaml is a Witness/v2 file; and
+      verification/n327.log is the author's passing run of this project's
+      check_rational_witness_independent.py at 6f197db6, 53,301 pairs. The README says
+      both ends of the diagonal band come from a public packing of 580 squares in
+      goodpjw2008's Union Register version 339 (CC BY 4.0), listed under jazivxt and
+      crediting JoeGun (jonathan1506); that the idea came from the equal decimals of the
+      Kaggle scores of Tyler Vigen at 327 and Nevska (Jeoffrey Dewever) at 580; that the
+      nine layers of three tilted squares in the middle and the exact formula are new;
+      that Tyler Vigen's score of 24 December 2026 came first and equals this side in all
+      50 published decimals, with no public coordinates behind it found or used; that
+      GPT-6.3 Astra (OpenAI) made the layers, the formula and the certificates and Claude
+      Opus 5.6 (Anthropic) checked them, under de Winter's direction; and "No optimality
+      or priority claim is made." credits.csv and notices/ carry the sources' credit
+      lines and licences; the repository is MIT. At 327 main holds T-601 (goodpjw2008,
+      V3/C3), s(327) ≤ 18.583291474398, and source-coverage.yaml's reported row
+      18.583782194361 (tymchishin-reclosure-v3-2026-10-23), which is the "Squares
+      Project" value the README compares with; the claimed side is about 0.0023927 below
+      T-601's. No issue on jlevy/squares reports the packing and no packet retains it, so
+      think-edg3, an unclaimed import bead under think-pinx, owns it until a packet pins
+      the commit. The first commit also added a packing of 580 squares of side 24 + f,
+      credited in the second to Nevska's of 24 December and "hardly shorter than the
+      public one"; the head removes every 580 file, so the head claims nothing at 580 and
+      think-edg3 decides whether the withdrawn files matter. The README's new paragraphs
+      on n412_n591_n654_n746/ and n460_n984/ describe folders of 27 December that #1472
+      and #1474 report and the reads through 5aa5ddd cover. Read from a blobless clone
+      made without a checkout, by `git log`, `git show --stat` of each commit, `git diff
+      --shortstat` and `--name-status` from 22820b4, `git ls-tree`, `git diff` of
+      README.md, and `git show` of n327/README.md, credits.csv, notices/NOTICE.txt,
+      verification/n327.log and the first line of certificates/n327.pin, and of
+      n327_n580/README.md at 53e0dae; nothing retained, nothing built, nothing run.

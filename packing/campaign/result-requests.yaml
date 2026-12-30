@@ -67323,7 +67323,7 @@ issues:
     Retained and promoted on 30 December 2026 to review-audited A-051 to A-054 (think-o8tz,
     0 blocking, 3 major F1-F3, 3 minor F4-F6); not registered, and the local Lean build
     (think-wi9d) remains owed.
-  read_through: '2026-12-30T07:32:37Z'
+  read_through: '2026-12-30T17:44:16Z'
   results:
   - key: three-phase-theorem-lean
     claim: >-
@@ -67446,7 +67446,7 @@ issues:
       liminf ≥ 64/18^{3/8} with no starting k. Local Lean 4 build remains owed on think-wi9d.
     queued: true
     bead: think-wi9d
-  beads: [think-ihae, think-o8tz, think-wi9d]
+  beads: [think-ihae, think-o8tz, think-wi9d, think-d36k]
   answer_bead: think-ihae
   replies:
   - url: https://github.com/jlevy/squares/issues/1506#issuecomment-8213714264
@@ -67506,6 +67506,61 @@ issues:
     4070f3c, promotion of A-051 to A-054 to review-audited (think-o8tz, 0 blocking, findings
     F1-F6), live asymptotics.html anchors and profiles/xingchen-li.html, and names think-wi9d,
     think-ihae, and think-kqi1; read_through moves to it.
+
+    The author's comment of 30 December 2026 (17:44:16Z, issuecomment-8229435775) is read
+    by the records lane lane-rec1230c (think-5viq); read_through moves to it. It thanks the
+    project for the stage 4 review and says a follow-up commit,
+    a6a3603ede7bb017d347fc2098c80bb73d2e2c48 of lixc21/square-packing, addresses all six
+    findings F1 to F6 and tightens the explicit constants in the manuscript and in the Lean,
+    and it answers the review's six questions in order. Everything in this paragraph is the
+    author's statement, read and not checked: nothing was built, run or recomputed, and the
+    stage 4 review read 4070f3cc and says nothing about a6a3603. Answer 1 (F1, question 1):
+    a new SquarePacking/Axioms.lean with 12 #guard_msgs checks around #print axioms for the
+    exported theorems, each stated to give [propext, Classical.choice, Quot.sound] with no
+    custom axiom and no native_decide, and a workflow .github/workflows/lean.yml running
+    `lake build --wfail SquarePacking SquarePacking.Axioms`; the half of F1 that is this
+    project's own build stays owed. Answer 2 (F2, question 2): paper/main.tex (Section 1.3
+    and Corollary A.1(3)) and README.md now separate D(k) = lim W(k - delta) = c*(k) + 1
+    from the standard deficiency c*(k) = max{c >= 0 : s(k^2 - c) = k}, and the Lean gains
+    minBoxSide, standardDeficiency and the theorems standardDeficiency_plus_one_ge,
+    standardDeficiency_ge_sub_one and standardDeficiency_ge_half_of_pos. Answer 3 (F3,
+    question 3): explicit_three_fifths_ub_all_real and
+    minWastedArea_three_fifths_ub_all_real state W(x) <= 15 x^{3/5} for every real x >= 1
+    in Lean (C_three_fifths = 15), beside C_ub = 52 for k >= 2 and 0 < delta <= 1/2.
+    Answer 4 (F4 and F5, question 4; the comment heads it F4 to F6): every constant of
+    Appendix A Table 2 is said to be derived with explicit outward rounding, so that each
+    bound of Corollary A.1 follows from the table as printed; it does not take up F5's two
+    particulars, the subterms of C_{*,2} and the lower bound on C_con behind k_0 = 19,926,
+    by name. The same answer reports a fix the review did not ask for, Lemma 4.1 stating
+    g_0 where 1 - g_0 was meant, and that README.md and the manuscript's Acknowledgments
+    now disclose the Gemini assistance, which this entry's first paragraph found in no
+    file at 4070f3cc. F6: README.md tabulates the manuscript's and the Lean's constants
+    side by side, and by the new figures they are about five orders of magnitude apart
+    where they were 150. Answer 5 (question 5) gives the tightened constants, each a
+    changed claim against what the results above hold at 4070f3cc. A-051
+    (three-phase-theorem-manuscript, three-phase-theorem-lean): c = 1.3 × 10^{-4} and
+    C = 45 in the manuscript, c_lb = 3/781,250,000 = 3.84 × 10^{-9} and C_ub = 52 in Lean,
+    where the entry holds 10^{-20} and 10^6, and about 8.2251 × 10^{-171} and 2 × 10^{24}.
+    A-052 (q004-half-integer-lower): W(k + 1/2) >= 6 × 10^{-4} k^{3/5} in the manuscript and
+    >= 9.3 × 10^{-9} k^{3/5} in Lean (c_half = 93/10^{10},
+    minWastedArea_half_int_three_fifths_lb), each for every k >= 1. A-053
+    (q005-three-fifths-upper): W(x) <= 16 x^{3/5} in the manuscript and <= 15 x^{3/5} in
+    Lean, each for every real x >= 1, where the Lean of 4070f3cc covered only
+    0 < delta <= 1/2. A-054 (q010-three-eighths-deficiency-lower):
+    D(k) = c*(k) + 1 >= 7 × 10^{-4} k^{3/8} and c*(k) >= 3.5 × 10^{-4} k^{3/8} "via A-036" in
+    the manuscript, and c_phase1 = 69/250,000,000 = 2.76 × 10^{-7} in Lean through the
+    standardDeficiency theorems, for every k >= 2. The manuscript is described as purely
+    analytic, with no computer search. Answer 6 (question 6): "No human mathematician
+    outside the AI-assisted workflow has formally reviewed `paper/main.tex` or the Lean 4
+    formalization yet." The comment reports no result at a new count and none outside
+    A-051 to A-054. No result's state, triage, key, claim or bead changes here: the four
+    rows stay review-audited at 4070f3cc with the constants of that commit, the packet
+    li-1506-2026-12-30 pins 4070f3cc and holds none of the new files, and think-wi9d's
+    build is priced on the 23 modules of 4070f3cc, not on the 30 of a6a3603. The follow-up
+    stage 4 review of a6a3603 is think-d36k (lane-r1506b), started the same day; retaining
+    the new commit and any change to the rows are think-ihae's after it returns. The
+    comment follows the project's reply of 07:32:37Z; `check_requests --report` lists no
+    reply as due on it, and whether and when it is answered is think-ihae's.
 - number: 1512
   title: 's(720) = 27 and a chain of 27 squares in every optimal packing'
   author: JoostdeWinter
