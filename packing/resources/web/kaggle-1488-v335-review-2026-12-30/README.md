@@ -8,8 +8,12 @@ This is a check, not a registration: whether the packings are registered, their 
 and their adoption are the owner's (`think-pu2m`, `think-m4ot`), as for the version 330
 packing at 818 in the
 [29 December packet](../kaggle-1488-review-2026-12-29/README.md#the-818-packing-of-29-december).
-No byte of the source is retained here, under OR-18: the files are pinned by SHA-256
-below.
+Of the source, only four of `per_n.csv`'s columns at the 19 counts are retained:
+`credit`, `origin`, `improved_here` and `L_ours`, 26,951 bytes of cells copied into
+`out/summary.json` for the credit.
+CC BY 4.0 allows the copy with the attribution given below, and so little text is not the
+bulk data that OR-18 keeps out of Git.
+Nothing else of either file is retained: both are pinned by SHA-256 below.
 
 ## Sources
 
@@ -79,6 +83,9 @@ It is run from `packing/` the same way:
   resources/web/kaggle-1488-v335-review-2026-12-30/out/runs PER_N_CSV MANIFEST_JSON \
   resources/web/kaggle-1488-v335-review-2026-12-30/out/summary.json
 ```
+
+Both programs adapt the 29 December packet's drivers; `think-x9tw` tracks one maintained
+`devtools` command to replace the packets' copied check programs.
 
 ## Results
 
