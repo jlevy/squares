@@ -59605,7 +59605,8 @@ issues:
     of #1416, and ChatGPT and Codex disclosed; how T-441, T-454 and T-458 are marked at the three counts
     if the exact values are registered; retention of the source and its licence; and whether the four
     held commits of think-c2ve are read now that the account files issues again. The stage 4 review is
-    think-s34h''s (lane-r1424), run separately and blind; this lane reviewed nothing.
+    think-s34h''s (lane-r1424), run separately and blind; this lane reviewed nothing. It returned on 30
+    December 2026 and is recorded in the last two paragraphs of these notes.
 
     The project''s acknowledgement of 25 December 2026 (16:39:34Z, issuecomment-8071330371), its first
     reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r) and recorded by lane-m-1225b;
@@ -59615,7 +59616,65 @@ issues:
 
 
     2026-12-27 (Wave 6 PR 2, think-752p, owner decision A3): registered reported values s(353)=19, s(392)=20,
-    s(433)=21 as T-546 (V0/C0, S5) pending full local replay.'
+    s(433)=21 as T-546 (V0/C0, S5) pending full local replay.
+
+    The stage 4 review is on main, recorded here on 30 December 2026 (think-k0ze, lane-rec1230b): docs/project/reviews/review-2026-12-30-karakus-1424-s353-s392-s433-exact.md
+    (lane-r1424, think-s34h, closed; receipts in packing/resources/web/karakus-1424-review-2026-12-24/),
+    merged in pull request 1510 (3eb96426dd, 07:35:12Z on 30 December), reviewed at main 8341927b10 on
+    the source at 182e923753df4b49286f67a5726b23400e8812ce, for about 2.6 CPU-hours. Its verdict, as it
+    states it: "The computation each of the three claims rests on reproduces here in full, and the program
+    that does it was read line by line with no defect found." and "What each claim then rests on is the
+    soundness of one C program of 523 lines", which is not the checker that main''s reviews audited. "No
+    finding is blocking." For each of s(353) = 19, s(392) = 20 and s(433) = 21 its status is "reproduced
+    here with the reporter''s own checker (`same-implementation`); not independently re-implemented".
+    Verified there: the 13 files by SHA-256, the three table digests equal to those audit.py pins (F2);
+    each mass below k² − 8 with c = 8, by 6.495e-4, 5.649e-4 and 1.300e-3, by four programs (F3); that
+    the claim contradicts nothing on main. Replayed there from the reporter''s program: one process of
+    the unmodified driver, both subdivisions over all three tables, six runs, 736,667,969 bounds, no box
+    open, no trap, "PASS: s(353) = 19", "PASS: s(392) = 20" and "PASS: s(433) = 21", 2,498 CPU-seconds,
+    every count equal to the issue''s and the folder''s (F1). On the verifier: read in full against PROOF.md
+    and its two ancestors with no defect found (F5); the rounding allowance of PROOF.md §5, the point
+    the reporter asked to have reviewed, "holds as read, with τ per crossing", its arithmetic recomputed
+    as 67,620 and 19,050 ticks against an allowance of 2,097,152 (F6); no bound above an exact value on
+    31,505 boxes of the three tables (F7); twelve of thirteen planted errors detected, the thirteenth, the
+    removal of a padding of crossing times, changing no bound by more than 5 ticks and covered by reading
+    alone, and the errors the reviews of #1405 and #1416 could not detect both detected (F8); on one measure
+    written at two meshes, the line part equal to the audited checker''s on every box and the area value
+    within 9 ticks (F9); fifteen damaged files, none accepted where it should not be, one with a least
+    square of 1 − 7.2e-6 refused (F10); outside the verifier no square below 1 among every upright limit,
+    every small-tilt limit on the mesh and 31,301 exact squares (F11). The Lean deduction was built there,
+    Lean 4.36.0 and Mathlib at the pin, 11 modules, no sorry, the axioms propext, Classical.choice and
+    Quot.sound only: its statement is the claim, and coverage is its hypothesis `w.Covers`, which the C
+    verifier decides and no Lean term ties to the file (F12). The combined statement s(k² − 8) = k for
+    every k ≥ 19 is "not a claim this review examined beyond the three cases"; it takes #1416, #1405 and
+    #1399 as hypotheses. Its limits, as it states them: F4, "the main fact about the evidence", the verifier
+    is not the audited checker but de Winter''s faster check of #1416 with the mesh made a parameter, 94
+    lines of diff, which kept asa.jp''s line bounds and replaced the area estimate, and here the claim
+    needs it, there being no other route to coverage; F13, "the main limit", for each side one C program''s
+    PASS on one table, the two subdivisions being one program, audited by reading and by test and not
+    proved, with no second implementation: "A reading and tests are not a proof"; F11, the audited checker
+    cannot be given these tables, its mesh being the constant 12, and the greatest table of mesh 12 below
+    each is not a cover; F16, the area estimate was written by one system family and read twice by another,
+    and the line bounds were written and audited within one family. Notes on the source, none a defect
+    (F14): verify.c:101 prints "open 0" as a literal, so the driver''s check of it is vacuous and harmless;
+    neither build checks the heap arrays, and an address-sanitizer build completed sides 20 and 19 with
+    no report. Five questions go to the reporter.
+
+    What this changes here: nothing in the register. T-546 stays as it is on main, V0/C0, and its `next_rung`
+    names an audit of the C verifier and a complete local replay with controls; as a fact, the review says
+    "Both are now done, with no defect found" and "It records nothing in the register." No evidence entry
+    was written and no program registered in verifiers.yaml; the review says what the import can take:
+    the replay command with its receipt, and the digests of cover.h and verify.c, whose relation to the
+    producer''s code is same-implementation. The rung of T-546 is the owner''s, with the review''s eight
+    questions, none decided: the evidence class and the rung, whether a replay of the reporter''s program
+    plus this audit is C2 or C3, whether the Lean deduction changes the V rung given that coverage is its
+    hypothesis, and whether the rung waits for a second reader of the crossing lemma; whether this audit
+    serves #1444 and #1447 (it reads neither; #1447 uses a different program); whether it serves #1416;
+    credit and order against #1399, #1405 and #1416; how T-441 and T-454 are marked at 353, 392 and 433
+    if the exact values move up; whether a second-method run is wanted, which, and under what cap; whether
+    a reviewer of another system or a human is wanted for the crossing lemma; and whether the reporter
+    is sent the review and its five questions. The issue stays closed, no reply is drafted or posted, and
+    read_through does not move: at 11:29Z on 30 December it has its two comments and nothing later.'
 - number: 1436
   title: Five issues are waiting for zip files that the intake could not download
   author: JoostdeWinter
@@ -67356,8 +67415,11 @@ issues:
     In folder s720_proof of JoostdeWinter/square-packing at
     7577cdc91669bc8c8fbb7403019f7b5c915b40e2 (MIT). GPT-6.3 Astra is disclosed as doing
     the work, and Claude Opus 5.6 as repeating the full check. Main holds s(720) ≥ 26.96
-    (T-550) and the grid's 27 above. Triage is pending: nothing is retained, run or
-    registered, and every figure is stated, not checked.
+    (T-550) and the grid's 27 above. Triage is pending: nothing is retained or registered.
+    The stage 4 review merged in pull request 1516 ran the reporter's unmodified checker
+    over the whole table in both arithmetic paths to PROVED and read it in full with no
+    defect found; that checker is not an audited one, and the family for k ≥ 28 and the
+    rectangle statement beyond side 27 rest on reports it did not review.
   read_through: '2026-12-30T08:32:33Z'
   results:
   - key: n720-exact-value-cell-segment-table
@@ -67374,9 +67436,12 @@ issues:
       from another side.
     source: body
     not_registered: >-
-      Triage is pending (think-scef): the source is pinned and not yet retained, and
-      nothing has been read against the claim or run here; the blind review and the replay
-      are think-jxhi's.
+      Triage is pending (think-scef): the source is pinned and not yet retained. The
+      stage 4 review (think-jxhi, pull request 1516) replayed the reporter's unmodified
+      checker over the whole table in both arithmetic paths, with every count equal to his
+      logs, verified the mass and read the checker in full with no defect found. The
+      checker is not an audited one and no second implementation decides the coverage;
+      the class and the rung are the owner's.
     queued: true
     bead: think-scef
   - key: k2-minus-9-family-k-27-and-above
@@ -67387,7 +67452,8 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-scef). A consequence of the case k = 27 and of five
-      registered reports, T-588, T-589, T-586, T-579 and T-548, all at V0/C0; whether the
+      registered reports, T-588, T-589, T-586, T-579 and T-548, all at V0/C0; the stage 4
+      review (think-jxhi, pull request 1516) examined the case k = 27 only. Whether the
       family for k ≥ 27 is an entry of its own is the owner's.
     queued: true
     bead: think-scef
@@ -67400,8 +67466,9 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-scef). A statement on the structure of optimal packings and
-      no bound on s(n); main holds nothing like it at 720. Where it is held is the
-      owner's; its review is think-jxhi's.
+      no bound on s(n); main holds nothing like it at 720. The stage 4 review (think-jxhi,
+      pull request 1516) read its proof step by step and found it complete, given the
+      coverage of the side-27 table. Where it is held is the owner's.
     queued: true
     bead: think-scef
   - key: no-turned-square-at-most-two-empty-units
@@ -67414,8 +67481,10 @@ issues:
     not_registered: >-
       Triage is pending (think-scef). A statement on the structure of near-full packings
       in rectangles and no bound on s(n); it rests in part on asa.jp's covering theorem of
-      #1450, which T-548 records at V0/C0. Where the record keeps it is the owner's; its
-      review is think-jxhi's.
+      #1450, which T-548 records at V0/C0. The stage 4 review (think-jxhi, pull request
+      1516) read its proof step by step: it stands for both sides at most 27 given the
+      coverage of the side-27 table, and for a longer side only given that theorem, which
+      no review has read. Where the record keeps it is the owner's.
     queued: true
     bead: think-scef
   beads:
@@ -67467,6 +67536,86 @@ issues:
     credit, de Winter after asa.jp, with GPT-6.3 Astra and Claude Opus 5.6 disclosed. The
     stage 4 review and replay are think-jxhi's (lane-r1512), run separately and blind;
     this lane reviewed nothing.
+
+    The stage 4 review is on main, recorded here on 30 December 2026 (think-k0ze,
+    lane-rec1230b):
+    docs/project/reviews/review-2026-12-30-de-winter-1512-s720-exact-and-chains.md
+    (lane-r1512, think-jxhi, closed; receipts in
+    packing/resources/web/de-winter-1512-review-2026-12-30/), merged in pull request 1516
+    (6f197db66b, 11:24:27Z), made with its plan frozen against main at 57f524a7e9 on the
+    source at the pin 7577cdc, for about 2.0 CPU-hours. Its verdict, as it states it:
+    "The computation that s(720) = 27 rests on reproduces here in full, in both of its
+    arithmetic paths, and the program that performs it was read line by line with no
+    defect found." and "The lower bound then rests on the soundness of one C program of
+    644 lines", which is not a checker that main's reviews audited. It says "Nothing
+    found blocks the claim."
+
+    By result key, in the review's own classes. n720-exact-value-cell-segment-table:
+    "reproduced here with the reporter's own checker (`same-implementation`); not
+    independently re-implemented". Verified there: the 46 files by SHA-256, the folder's
+    SHA256SUMS 45 of 45 (F2); the mass 445301986169899/618475290624, below 720 by
+    223079381/618475290624, by three programs (F3); that main holds the standing side 27
+    at 720 to 729 and no registered lower bound above 27. Replayed there from the
+    reporter's program: two complete runs of the unmodified driver over all 3,048,192
+    starting boxes, the eight-lane path (274,908,440 bounds, 138,705,365 accepted boxes,
+    least accepted bound 4,332 ticks, 650 CPU-seconds) and the scalar path (293,439,574
+    bounds, least 1,787 ticks, 780 CPU-seconds), no box open, both ending "PROVED:
+    s(27^2-9) = s(720) = 27", the counts of all 14 start columns equal to replay.log and
+    scalar.log (F1). On the checker: read in full with no defect found (F5); no bound
+    above an exact value on 28,302 boxes of six tables at 176,714 exact squares, in either
+    path (F7); 27 of 29 planted errors detected, of the other two one harmless by the
+    lane's reading and one not an error (F8); the eight damaged tables that exact scans
+    show are not covers all left with open boxes, down to a defect of 1.45e-6, the one
+    that still scans as a cover accepted, and eleven damaged files refused on reading
+    (F9); no sanitizer finding that bears on a bound (F10); and outside the checker every
+    upright square, the small-tilt limit at 97,969 starts and 10,896 exact squares at
+    least 1, the least limit 1 + 7.54e-7 at the point (6, 6) (F11). The values s(n) = 27
+    for 721 ≤ n ≤ 729 are "not new": on main by T-540, T-442 and T-443.
+    chain-of-27-unturned-squares: "proved by reading, given the coverage above" (F12);
+    the note's proof is complete, four points were written out there and change nothing,
+    and it depends on the side-27 certificate alone, with M + H/D = 724.512 < 725 for
+    chains in both directions verified there. no-turned-square-at-most-two-empty-units:
+    "proved by reading given the coverage above, for both sides at most 27; for a longer
+    side, given asa.jp's covering theorem of #1450, which is not reviewed" (F13); the 351
+    restricted deficits and the four small sizes were verified there, and the part for a
+    side of 28 or more rests on T-548 at V0/C0, which no review on main has read or
+    replayed and which the source itself reran in one start column of nineteen: "That
+    part is only as strong as that result." k2-minus-9-family-k-27-and-above: "not
+    examined beyond k = 27; the five other pieces are at V0/C0 on main" (F15), so the
+    cases k ≥ 28 are stated, not checked.
+
+    Its limits, as it states them. F4, "the main limit": the checker is not an audited
+    one. 547 lines of diff separate it from asa.jp's audited verify_exact.c; crossings,
+    sharp and the jump tables are in no checker this project has read; its core is shared
+    byte for byte with the unreviewed checkers of #1496 and #1498, and that identity
+    moves no audit onto it. Both complete runs are one program's bound functions, so the
+    replay is same-implementation and no second implementation of the coverage decision
+    exists: "A reading and tests are not a proof". The six rounding allowances were
+    summed again and not derived one by one, and the lane ranges of the eight-lane path
+    were read and not proved; the scalar run does not use that code. F19: the reporter's
+    second check and the audit of asa.jp's checker that the review builds on are of the
+    reviewer's family; the reporter's work is of another. Read and not claims of the
+    issue (F16): ALIGNMENT.md's Theorems 2 and 3 and LONG.md, the last not verified step
+    by step. Notes on the source, none affecting the claim (F17): verify.c:615 refuses
+    every table whose deficit is not in (9, 10], a lighter one included; the premises on
+    box size are asserted nowhere near their use; unsigned and AVX-512 arithmetic lies
+    outside the driver's traps; a damaged table can take much longer to refuse than the
+    certificate takes to pass. The review puts five questions to the reporter, on those
+    points, on the unpublished floating-point search of 33 million positions and on
+    whether the measures of #1490, #1496 and #1498 have zero mass on the walls.
+
+    It registers nothing and assigns no class and no rung. Triage stays pending, the
+    four results stay queued on think-scef, and every owner question stays open, the
+    review's seven among them: the evidence class and the rung for s(720) = 27, where a
+    complete same-implementation replay and an audit by reading stand against no second
+    implementation and no formal proof; credit and order; whether and as what the two
+    structural statements are registered, the second in two parts, and the stronger
+    statements of the folder that the issue does not claim; whether a review of #1450 is
+    wanted next; whether this audit serves #1496 and #1498; whether a second-method run
+    or a second reader is wanted; and whether the reporter is sent the review and its
+    five questions. As facts at 11:29Z on 30 December: the issue carries the intake
+    label, added from the jlevy account at 09:56:10Z, and has no comment; the
+    acknowledgement stays owed, and this lane posted nothing.
 - number: 1513
   title: 'A square of side up to √(k² + 6.5) holds at most k² unit squares, for k = 7 to 31'
   author: JoostdeWinter
@@ -67485,8 +67634,11 @@ issues:
     7577cdc91669bc8c8fbb7403019f7b5c915b40e2 (MIT). GPT-6.3 Astra is disclosed as doing
     the work, and Claude Opus 5.6 as repeating the check of the 21 tables. All 26 exceed
     what main holds at their counts, 11 of them a value of T-592 (#1501) and one, at 50,
-    the verified bound of T-440. Triage is pending: nothing is retained, run or
-    registered, and every figure of the source is stated, not checked.
+    the verified bound of T-440. Triage is pending: nothing is retained or registered.
+    The stage 4 review merged in pull request 1515 replayed all 92 tables the proof uses
+    with the reporter's program, with his counts, and recomputed the totals and the
+    deductions exactly; the two checkers are not audited ones, and for 21 ≤ k ≤ 31 the
+    5½ statement is conditional on T-550, T-585 and T-592, all at V0/C0.
   read_through: '2026-12-30T08:33:39Z'
   results:
   - key: five-and-a-half-units-rows-7-to-31
@@ -67498,10 +67650,13 @@ issues:
       covers, their 15-period extensions at 1,001 to 1,015 and #1494.
     source: body
     not_registered: >-
-      Triage is pending (think-ss8o): the source is pinned and not yet retained, and
-      nothing has been run here. It would replace T-591's 5 units (rows 21 to 31, V0/C0,
-      validation on think-cq12) with 5½ and add rows 7 to 20; the blind review and the
-      replay are think-o5i2's.
+      Triage is pending (think-ss8o): the source is pinned and not yet retained. It would
+      replace T-591's 5 units (rows 21 to 31, V0/C0, validation on think-cq12) with 5½ and
+      add rows 7 to 20. The stage 4 review (think-o5i2, pull request 1515) replayed every
+      table the proof uses with the reporter's program and found the statement on
+      verified entries alone for 8 ≤ k ≤ 20, with the new table at 50 for k = 7, and
+      conditional for 21 ≤ k ≤ 31 on T-550, T-592 and T-585, the last not read. The two
+      checkers are not audited ones; the class and the rung are the owner's.
     queued: true
     bead: think-ss8o
   - key: capacity-k-squared-to-sqrt-k2-plus-13-halves
@@ -67515,7 +67670,9 @@ issues:
     not_registered: >-
       Triage is pending (think-ss8o). The case n = k² + 1 of
       five-and-a-half-units-rows-7-to-31, with a shorter proof of its own; T-591 holds the
-      same statement to √(k² + 6) for 21 ≤ k ≤ 31.
+      same statement to √(k² + 6) for 21 ≤ k ≤ 31. The stage 4 review (think-o5i2, pull
+      request 1515) replayed its twelve area tables and found that it needs nothing
+      unverified on main except the area checker, which is not an audited one.
     queued: true
     bead: think-ss8o
   - key: lower-bounds-26-counts-50-to-969
@@ -67535,7 +67692,10 @@ issues:
       Triage is pending (think-ss8o). All 26 exceed the largest lower bound main holds at
       their counts: T-440's verified 7.43759551448 at 50, T-454's 25.145 at 627 (by two
       border steps from 731), T-592's values at 11 counts, T-585's at 7 and T-550's at 6.
-      The blind review and the replay are think-o5i2's.
+      The stage 4 review (think-o5i2, pull request 1515) replayed the 21 tables with the
+      reporter's program and verified that each bound follows from its table and exceeds
+      main's value by the stated gain; the two checkers are not audited ones, and the
+      class and the rung are the owner's.
     queued: true
     bead: think-ss8o
   beads:
@@ -67617,3 +67777,95 @@ issues:
     Karakuş's #1494, with GPT-6.3 Astra and Claude Opus 5.6 disclosed. The stage 4 review
     and replay are think-o5i2's (lane-r1513), run separately and blind; this lane
     reviewed nothing.
+
+    The stage 4 review is on main, recorded here on 30 December 2026 (think-k0ze,
+    lane-rec1230b):
+    docs/project/reviews/review-2026-12-30-de-winter-1513-five-and-a-half-units.md
+    (lane-r1513, think-o5i2, closed; receipts in
+    packing/resources/web/de-winter-1513-review-2026-12-30/), merged in pull request 1515
+    (e9efff9b6e, 10:46:32Z), reviewed at main dd9a1b1275 on the source at the pin
+    7577cdc, for 1.2 CPU-hours. Its verdict, as it states it: "Every table the folder's
+    proof uses was replayed here with the reporter's program, and all of them pass with
+    his counts." That is 92 tables: the 21 new ones by the command the issue gives, the
+    11 area tables of #1501 that the folder carries and the 60 periodic tables of #1461
+    that the proof uses, each in a fresh copy of the folder with an empty environment,
+    no network and GCC's integer traps, every printed count equal to the folder's logs.
+    Verified there in exact arithmetic by a program that imports nothing of the source:
+    the totals of all 94 tables, the 1,080 rows of prices.csv, the 950 rows of
+    family.csv, the 26 rows of improvements.csv and the twelve rows of Theorem 1. "No
+    blocking or major finding is raised."
+
+    By result key, in the review's four classes (proved, verified here, replayed, stated
+    and not checked). capacity-k-squared-to-sqrt-k2-plus-13-halves (its claim A):
+    "needs nothing that is unverified on `main` except the area checker." It stands on
+    entries at V3 on main alone for 8 ≤ k ≤ 20; for k = 7, 21, 26 and 31 it is new and
+    rests on one new area table each, coverage replayed; for k = 22 to 25 and 27 to 30
+    it rests on eight area tables of #1501 (T-592, V0/C0), coverage replayed, and is
+    already implied by T-592 as registered. five-and-a-half-units-rows-7-to-31 (its
+    claim B): on verified entries only for 8 ≤ k ≤ 20, all 364 nonsquares; for k = 7 on
+    verified entries and the new table at 50; and "for every k from 21 to 31 it is
+    conditional on results that are unverified on `main`": T-550's periodic tables in
+    every row (replayed there), T-592's area tables in rows 22 to 25 and 27 to 30
+    (replayed there), and T-585's tapered interpolation theorem of #1494 in rows 21, 24,
+    26, 28, 29, 30 and 31, at 16 counts, which the proof takes as a premise and the
+    review did not read: stated, not checked. Rows 22, 23, 25 and 27 need no premise
+    that was not replayed there. In the verified lane only 96 of the 572 counts of rows
+    21 to 31 are settled. lower-bounds-26-counts-50-to-969: "All 26 lower bounds follow
+    from their tables and all 26 are above what `main` registers at their counts", by
+    0.0014 to 0.0124, verified there given coverage, and coverage replayed; eleven are
+    strict, from area tables, and fifteen weak, from ten periodic tables extended by 1
+    to 10 whole periods. Two, at 50 and 627, are above a verified bound and nothing
+    else; eleven are above a value of T-592, seven of T-585 and six of T-550; 23 of the
+    26 counts are among the 457 of #1434, all but 50, 732 and 733. Entering the 21
+    tables raises the registered record at these 26 counts and at no other. The step
+    from a table to a bound and the border step are proved, five lines the proof text
+    leaves out written out there.
+
+    Its limits, as it states them. "What every one of these rests on is the soundness
+    of two checkers that no review on `main` has audited." The area checker is #1290's
+    and #1501's with one constant changed; the review read it in full with no defect
+    found, found no violation against exact geometry on 4,000 random cases, and of
+    seven planted errors four were detected, one was stopped by the checker's own test
+    and two are invisible to every test built there, so the rounding of Green's negative
+    terms and the two-triangle minimum are verified by reading only. The periodic
+    checker is new in this folder, its curvature bound rewritten in integer arithmetic
+    on 29 December; it was read once, its estimates not derived again and no error
+    planted in it. "No second method decided the coverage of any table": a search of
+    738,047 trial positions and 576 exact squares found none below one, the lowest
+    1 + 2.6e-5, and "A sample can refute a table and cannot prove one." The reporter's
+    second check and the review are of one system family. Not checked: #1494's theorem;
+    the geometry of #1344's proof at 731 (T-454, V3/C3 on main); the folder's account of
+    #1434; two of the 62 earlier periodic tables, which the proof does not use.
+
+    Its findings, three minor and five notes. F1, minor: the stored logs of ten new
+    area tables were made before the bound on the direction denominator was widened and
+    are not logs of the code at the pin; the replay with the code at the pin gives the
+    same counts. F2, minor: the C++ checker does not test that an angle tree covers its
+    root, and accepted a tree with 63 of 364 bins, so the cover of the angles rests on
+    23 lines of geometry.py, which are right as read. F3, minor: the periodic checker is
+    a new program, and T-550's 673 values were reported with the floating-point variant
+    of #1461; neither variant has been reviewed on main. Notes: the issue's command and
+    timing disagree, and logs/repeat.log hashes 286 files where the pin has 287 (F4); an
+    assertion of geometry.py and the C++ reader differ at a coordinate of exactly 12
+    (F5); a sentence of PROOF.md on the engine (F6); claim B uses fifteen extensions past
+    1,000 that the named check does not run, their arithmetic verified and their base
+    tables replayed there (F7); and one of the review's own controls shows nothing (F8).
+    PROOF.md also states P(k + 0.1048) = k² for 1 ≤ k ≤ 31, whose arithmetic is right
+    and which the issue does not claim. Four questions go to the reporter, on F1 and F2,
+    on a box-level test of the two-triangle bound and on that last statement.
+
+    It registers nothing and assigns no class and no rung. Triage stays pending, the
+    three results stay queued on think-ss8o, and every owner question stays open, the
+    review's five among them: the class and rung of the three results, and whether this
+    reading and these tests count toward T-592's unfinished confirmations (think-cq12),
+    which use the same area checker apart from one constant; how a "more than 5½ empty"
+    statement is registered, claim A being self-contained and claim B resting at 476
+    counts of rows 21 to 31 on reported entries or on tables of this issue, as one entry
+    or two, with its dependencies named or held until T-550 and T-585 are validated,
+    and for rows 7 to 31 or only the rows where it is new; the 26 bounds, 11 strict and
+    15 weak, with the count 50, the eleven counts where T-592 is superseded and the 23
+    shared with #1434, whose review is draft pull request 1509; credit, and whether
+    Karakuş is named as a contributor to claim B; and which periodic checker is the
+    reference for T-550's tables. As facts at 11:29Z on 30 December: the issue carries
+    the intake label, added from the jlevy account at 09:56:11Z, and has no comment; the
+    acknowledgement stays owed, and this lane posted nothing.
