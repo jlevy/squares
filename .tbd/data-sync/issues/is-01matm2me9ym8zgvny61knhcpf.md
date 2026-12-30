@@ -5,8 +5,8 @@ title: "Import FFMeat: s(40) = 4 + 2√2, Göbel's packing optimal, Lean 4 with 
 kind: task
 status: in_progress
 priority: 2
-version: 6
-delegate: lane-ap-1229
+version: 8
+delegate: coord-1225
 labels:
   - result-import
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-27T02:08:06.601Z
-updated_at: 2026-12-29T03:22:10.420Z
+updated_at: 2026-12-30T02:49:21.918Z
 started_at: 2026-12-27T02:08:14.609Z
 ---
 Triage (stage 1) of jlevy/squares#1462 (FFMeat, account id 46135782, opened 11:18:17Z on 26 December 2026), entered in packing/campaign/result-requests.yaml with triage pending by lane-s-1227 (under think-sy2r) on 27 December 2026. Nothing retained, built or run; no Lean project was built.
@@ -69,3 +69,6 @@ Pricing (the source's figures; nothing run here). The uniqueness layer alone: `c
 Open for the owner, not decided: whether T-583's rung and kind stand as registered under A3; the replay budget (the conditional uniqueness check is cheap; the full search is the same owner budget as T-551); whether a statement audit of Consumer40 against the project's packing predicate, as #1357's review did, is wanted before the follow-up reply; credit FFMeat after Göbel for AI-produced work, as on T-551; retention (the uniqueness/ tree is 92 kB). A follow-up reply is owed on the closed issue (the record changes); draft at /tmp/claude-0/s/284238112650/scratchpad/pass-1229/ack-1462.md, not posted.
 
 2026-12-29 (coord-1225, integration): ids renumbered so the register stays contiguous after the lanes merged: T-602 is now T-583. The ids above are the integrated ones.
+
+2026-12-30 (coord-1225 from lane-bm-1230's draft, think-sy2r): #1462 was closed on 28 December with T-551, s(40) = 4 + 2√2, registered as reported at V0/C0 under owner decision A3 (think-752p), and the author's comment of that day on version 1.1 was registered on 29 December as T-583, also V0/C0; both confirmations are left on this bead. What holds it is the owner: the full search replay both rest on, 217 to 255 processor hours, is above the 40 CPU-hour item cap in a pass with no compute cap set, and whether T-583's rung and kind stand as registered, whether the statement audit and the minutes-long uniqueness/ build are wanted first, and retention are the owner's questions on #1462's entry.
+blocked_on: owner
