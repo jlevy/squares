@@ -1,0 +1,25 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records lane rec1230a of 30 December 2026 (lane-rec1230a, think-35bc, under think-pinx):
+  enters Joost de Winter's #1512 (s(720) = 27, a chain of 27 unturned squares, no turned
+  square at two empty units or fewer) and #1513 (more than 5½ units empty above k² squares
+  for k = 7 to 31, 26 raised lower bounds) in packing/campaign/result-requests.yaml at
+  triage pending, with four and three result keys, none registered, queued on the import
+  beads think-scef and think-ss8o; reads his comment of 30 December on #1501 into that
+  entry, with one more result key, not registered, and read_through moved; and adds four
+  watch reads to packing/campaign/intake-watch.yaml. No register entry, evidence entry,
+  rung, case record, house, drawing, verified lane, reply or n = 11 bound changes, and no
+  paper's methods, citations or layout. Measured at 048c73b5ea, the head of the records, against
+  origin/main 57f524a7e9: devtools.compare_paper_renders rendered each paper into empty
+  site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice
+  from this tree and once with main's copies of the two changed files swapped in. All
+  four papers are byte-identical across the three renders, the explainer's 55 files and
+  43 for each of the others; release impact names only the survey, through the requests
+  record. The site deploys continuously from main and needs no disposition (think-wdqo).
+  No PDF is printed, and every paper keeps its version.
