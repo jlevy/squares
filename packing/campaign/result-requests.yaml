@@ -64743,7 +64743,7 @@ issues:
     version 4, both CC BY 4.0. It also points to a shorter packing of 818 (side 28.993788) in Donutlol720/squaresinsquares,
     left out of the archive because no licence file was found there. It says packing-witness verify passed
     on all 23 files at ac303ae4 and that Claude Opus 5.6 made the comparison and the certificates.'
-  read_through: '2026-12-29T13:26:49Z'
+  read_through: '2026-12-29T23:17:20Z'
   results:
   - key: kaggle-17-goodpjw2008-v324
     claim: 'Public packings in goodpjw2008''s Kaggle dataset Squares in Squares Union and Register Packings,
@@ -64795,9 +64795,46 @@ issues:
       covers this packing, and its credit, are the owner''s (think-pu2m).'
     queued: true
     bead: think-pu2m
+  - key: goodpjw2008-v335-19-counts
+    claim: 'goodpjw2008''s Kaggle dataset Squares in Squares Union and Register Packings, version 335
+      (CC BY 4.0), whose submission.csv has SHA-256
+      759d5905428f72042486d0e31bb60d90c33b9e1e8964bf38f34e0625c2460944, gives shorter sides, rounded
+      up, at 19 counts: s(303) <= 17.899304964225, s(366) <= 19.643730928464, s(627) <=
+      25.532098899412, s(730) <= 27.501241386187, s(754) <= 27.898801969138, s(785) <=
+      28.501241386187, s(786) <= 28.520440978248, s(809) <= 28.882632721709, s(842) <=
+      29.501241386187, s(851) <= 29.662829970581, s(856) <= 29.741580171976, s(874) <=
+      29.967930912789, s(877) <= 29.998440803982, s(901) <= 30.501241388211, s(909) <=
+      30.634150925375, s(917) <= 30.755097990626, s(962) <= 31.490969260588, s(966) <=
+      31.562497134379 and s(990) <= 31.888642187194, each below the shortest side found before by the
+      comment''s table, which takes it from the SquareMath page at 303 and 856, #1488 at 366, 627,
+      786, 842, 901, 962 and 990, #1279 at 730, 754, 785, 809, 851, 874 and 917, #1362 at 877, #1422
+      at 909 and #1455 at 966. He requests no credit, says per_n.csv names the authors for each
+      count, and says that at least 16 of the counts have a shorter side from a Kaggle team whose
+      coordinates are not public, and that one AI model made the comparison and an exact rational
+      version of each packing and another checked all 19 with a separate exact program.'
+    source: https://github.com/jlevy/squares/issues/1488#issuecomment-8203103345
+    not_registered: 'Checked here, not registered. Version 335 (created 17:24:46Z on 29 December) was
+      fetched from the Kaggle API on 30 December 2026: submission.csv, 26,342,855 bytes, SHA-256
+      759d5905428f72042486d0e31bb60d90c33b9e1e8964bf38f34e0625c2460944, the comment''s, and
+      per_n.csv, 387,162 bytes, SHA-256
+      9433f0d52a68d6be25e09810442ff5719d19180a4c27410eb02e0d041f9953b0. Each count''s rows, contiguous
+      lines of the file, were read by the kaggle-csv adapter: the exact side''s 12-place ceiling
+      equals the comment''s at 13 counts and is one unit in the twelfth place below it at 303, 754,
+      851, 856, 909 and 962. Within a cap of about 30 CPU-minutes the five smallest, 303, 366, 627,
+      730 and 754, were decided on both maintained exact routes as T-581''s counts were: each is
+      accepted on both, and its duplicate-square and outside-container controls are refused on
+      both. The other 14 were not run. Every side is below what the record holds at its count: T-401
+      at 303, T-581 at 366, 627, 786, 842 and 901, T-601 at 877, T-582 at 962 and 990 and T-569 at
+      966, all V3/C3, and at the other nine, where nothing is registered, the standing witness of the
+      published partition. Whether A2 (think-752p) covers these packings, and their credit, are the
+      owner''s (think-pu2m), and adoption waits on think-m4ot, as for the version 330 packing at
+      818.'
+    queued: true
+    bead: think-pu2m
   beads:
   - think-pu2m
   - think-m4ot
+  - think-xow8
   answer_bead: think-pu2m
   replies:
   - url: https://github.com/jlevy/squares/issues/1488#issuecomment-8179766073
@@ -64831,8 +64868,9 @@ issues:
   blocked:
     type: owner-decision
     reason: >-
-      Whether A2 covers the version 330 packing at 818 and its credit, and whether the
-      Donutlol720 pointer is imported or dropped (think-pu2m, think-m4ot).
+      Whether A2 covers the version 330 packing at 818 and the version 335 packings at 19
+      counts, and their credit, and whether the Donutlol720 pointer is imported or dropped
+      (think-pu2m, think-m4ot).
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 29 December 2026 from the issue body (think-pu2m, lane-ap-1229, under think-sy2r);
     the issue had no comment when read. The account JoostdeWinter is Joost de Winter, as on his earlier
@@ -64904,7 +64942,40 @@ issues:
     packing/resources/web/kaggle-1488-review-2026-12-29/ (programs/check_818.py,
     out/n818-v330.jsonl); nothing of the source is retained. Its side is below GeiserX''s standing
     witness at 818 and below the Donutlol720 pointer. Registration, the credit (per_n.csv at version
-    330 names a chain from Areeb Ali to jazivxt) and adoption (think-m4ot) are the owner''s.'
+    330 names a chain from Areeb Ali to jazivxt) and adoption (think-m4ot) are the owner''s.
+
+    Joost de Winter''s comment of 29 December 2026 (23:17:20Z, issuecomment-8203103345), read on 30
+    December (think-xow8, lane-bl-1230, under think-sy2r); read_through moves to it, mapped as
+    goodpjw2008-v335-19-counts and queued on think-pu2m. It points to version 335 of goodpjw2008''s
+    dataset for shorter sides at 19 counts, gives the SHA-256 of its submission.csv and asks no
+    credit; it names the two AI models it says made and checked the exact versions, and this record
+    does not repeat them. Checked here as that result says, with the drivers and receipts in a
+    packet of their own, packing/resources/web/kaggle-1488-v335-review-2026-12-30/
+    (programs/check_v335.py and programs/summarize.py; out/runs/ and out/summary.json, which copies
+    per_n.csv''s credit, origin and improved_here columns at the 19 counts); nothing of the source
+    is retained. The five decided counts took 1,575.1 CPU-seconds in 15 jobs; at that rate the
+    other 14 would take about 9,990 more, about 3,330 for their positives alone.
+
+    Against the record, as facts, each margin the record''s side less the exact side. Registered:
+    T-401 at 303 by 0.002484309; T-581 at 366 by 0.000239884, at 627 by 0.000939340, at 786 by
+    0.000383812, at 842 by 0.000891548 and at 901 by 0.000891546; T-601 at 877 by 0.000424331;
+    T-582 at 962 by 0.000454300 and at 990 by 0.000117358; and T-569 at 966 by 0.000164311. With
+    nothing registered, the standing witness of corpus/n-325-1024/witnesses/v1 (manifest SHA-256
+    f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5, fetched again on 30
+    December): at 730 by 0.011149488, 754 by 0.001289487, 785 by 0.008015287, 809 by 0.000832716,
+    851 by 0.000325042, 856 by 0.002607206, 874 by 0.002887629, 909 by 0.002330033 and 917 by
+    0.000774665. At 877 that witness is still the integer grid of side 30, T-601 not being adopted
+    yet. The dated upper-bound rows of source-coverage.yaml lie above the witness wherever they
+    exist. Where the comment''s earlier side is #1279''s (730, 754, 785, 809, 851, 874 and 917) or
+    #1422''s (909), the record holds no side of that issue at the count: #1279 states none in its
+    body and #1422 only one, at 738, both queued (think-224f, think-dil7). per_n.csv''s leaderboard
+    column L_lb is below its L_ours at 16 of the 19 counts, all but 366, 909 and 917; those sides
+    have no coordinates there and are not checked. Open for the owner on think-pu2m, as for 818:
+    whether A2 covers these packings, which would supersede T-401, T-581, T-582, T-569 and T-601
+    at ten of the counts, and the credit at each count, which per_n.csv gives as a chain of files
+    with an origin (jazivxt at 730 and 877, alikarbala at 754, samanyu1808 at 627 and 809, JoeGun
+    at 842, 901 and 962, and goodpjw2008''s own notebook, Ross Wade''s hopper from others''
+    layouts, at the other eleven). Adoption waits on think-m4ot.'
 - number: 1489
   title: Exact value s(41) = 6.926693094468802…
   author: JoostdeWinter

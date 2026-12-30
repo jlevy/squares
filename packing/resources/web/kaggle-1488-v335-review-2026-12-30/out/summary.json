@@ -1,0 +1,1218 @@
+{
+ "issue": "https://github.com/jlevy/squares/issues/1488",
+ "comment": "https://github.com/jlevy/squares/issues/1488#issuecomment-8203103345",
+ "lane": "lane-bl-1230 (intake pass of 30 December 2026, think-sy2r; bead think-xow8)",
+ "source": {
+  "dataset": "https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/335",
+  "version_created": "2026-12-29T17:24:46.21Z",
+  "licence": "CC BY 4.0, by the dataset's Kaggle metadata",
+  "file": "submission.csv",
+  "bytes": 26342855,
+  "sha256": "759d5905428f72042486d0e31bb60d90c33b9e1e8964bf38f34e0625c2460944",
+  "per_n_csv_bytes": 387162,
+  "per_n_csv_sha256": "9433f0d52a68d6be25e09810442ff5719d19180a4c27410eb02e0d041f9953b0",
+  "reading": "rows whose n column is the count, with the file's header id,n,square_id,x,y,angle"
+ },
+ "partition": {
+  "name": "corpus/n-325-1024/witnesses/v1",
+  "manifest_sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5"
+ },
+ "adapter": "devtools.upper_bound_reports.kaggle_csv",
+ "routes": [
+  "sqpack.witness.exact_verify (GMP backend) via devtools.evand_arrangement_reports.run_case",
+  "devtools.check_rational_witness_independent via devtools.evand_arrangement_reports.run_case"
+ ],
+ "counts": 19,
+ "decided": 5,
+ "accepted_on_both_routes": 5,
+ "controls_refused_on_both_routes": 5,
+ "ceilings_equal_to_comment": 13,
+ "positive_pairs_total": 858765,
+ "cpu_seconds_total": 1575.1,
+ "rows": [
+  {
+   "n": 303,
+   "rows_read": 303,
+   "lines": [
+    45755,
+    46057
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "f24a10227be140ea64150fc8817ea29dc2b567236642c5681e8e9e17037ad76e",
+   "side_ceil12": "17.899304964224",
+   "comment_side_ceil12": "17.899304964225",
+   "comment_minus_side_ceil12_units": 1,
+   "comment_before": {
+    "side": "17.901789",
+    "where": "SquareMath page"
+   },
+   "decided": true,
+   "accepted_on_both_routes": true,
+   "controls_refused_on_both_routes": true,
+   "jobs": [
+    {
+     "job": "positive",
+     "exact_verify_passed": true,
+     "independent_passed": true,
+     "failures": {
+      "exact_verify": 0,
+      "independent": 0
+     },
+     "pairs_tested": 45753,
+     "cpu_seconds": 29.0
+    },
+    {
+     "job": "duplicate-square-overlap",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 1,
+      "independent": 1
+     },
+     "pairs_tested": 45753,
+     "cpu_seconds": 27.6
+    },
+    {
+     "job": "square-translated-outside-container",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 4,
+      "independent": 1
+     },
+     "pairs_tested": 45753,
+     "cpu_seconds": 28.0
+    }
+   ],
+   "register": [
+    {
+     "id": "T-401",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.901789273154",
+     "above_side": "0.002484309",
+     "superseded_by": null
+    },
+    {
+     "id": "T-280",
+     "rungs": "V0/C1",
+     "side_ceil12": "17.901789273154",
+     "above_side": "0.002484309",
+     "superseded_by": null
+    },
+    {
+     "id": "T-278",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.901789273157",
+     "above_side": "0.002484309",
+     "superseded_by": null
+    },
+    {
+     "id": "T-272",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.901832750855",
+     "above_side": "0.002527787",
+     "superseded_by": null
+    },
+    {
+     "id": "T-240",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.906978233799",
+     "above_side": "0.007673270",
+     "superseded_by": null
+    },
+    {
+     "id": "T-239",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.909762327476",
+     "above_side": "0.010457363",
+     "superseded_by": null
+    },
+    {
+     "id": "T-230",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.909772217275",
+     "above_side": "0.010467253",
+     "superseded_by": null
+    },
+    {
+     "id": "T-186",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.909958291070",
+     "above_side": "0.010653327",
+     "superseded_by": null
+    },
+    {
+     "id": "T-162",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.909958291070",
+     "above_side": "0.010653327",
+     "superseded_by": null
+    },
+    {
+     "id": "T-146",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.913065462739",
+     "above_side": "0.013760499",
+     "superseded_by": null
+    },
+    {
+     "id": "T-136",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.913065462739",
+     "above_side": "0.013760499",
+     "superseded_by": null
+    },
+    {
+     "id": "T-134",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.917443925495",
+     "above_side": "0.018138961",
+     "superseded_by": null
+    },
+    {
+     "id": "T-138",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.920312372919",
+     "above_side": "0.021007409",
+     "superseded_by": null
+    },
+    {
+     "id": "T-092",
+     "rungs": "V3/C3",
+     "side_ceil12": "17.924341009861",
+     "above_side": "0.025036046",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-401",
+   "below_least_registered_by": "0.002484309",
+   "case_house": {
+    "side_ceil12": "17.901789273154",
+    "below_by": "0.002484309"
+   },
+   "earlier_sides": {
+    "rows": 0,
+    "least": null
+   },
+   "per_n_v335": {
+    "L_ours": "17.899304964223997",
+    "credit": "sigmaborov - Certified Contact Polish (merge + polish); JoeGun (jonathan1506) - #155 | Top 4.1% | 22.04389 | Fault DP, FQ, Stretch, 29 Dec 12:14 UTC (1.3e-04 tighter, v370); wider-move hopper here 1.0e-05 and contact polish 2.4e-07 (v370)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 366,
+   "rows_read": 366,
+   "lines": [
+    66797,
+    67162
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "a1256644ed79738bccdacb2abaf6fef4e1203ff115fdaf14bfbae2cb611ea64e",
+   "side_ceil12": "19.643730928464",
+   "comment_side_ceil12": "19.643730928464",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "19.643971",
+    "where": "#1488"
+   },
+   "decided": true,
+   "accepted_on_both_routes": true,
+   "controls_refused_on_both_routes": true,
+   "jobs": [
+    {
+     "job": "positive",
+     "exact_verify_passed": true,
+     "independent_passed": true,
+     "failures": {
+      "exact_verify": 0,
+      "independent": 0
+     },
+     "pairs_tested": 66795,
+     "cpu_seconds": 42.1
+    },
+    {
+     "job": "duplicate-square-overlap",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 1,
+      "independent": 1
+     },
+     "pairs_tested": 66795,
+     "cpu_seconds": 41.1
+    },
+    {
+     "job": "square-translated-outside-container",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 4,
+      "independent": 1
+     },
+     "pairs_tested": 66795,
+     "cpu_seconds": 42.4
+    }
+   ],
+   "register": [
+    {
+     "id": "T-581",
+     "rungs": "V3/C3",
+     "side_ceil12": "19.643970812864",
+     "above_side": "0.000239884",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-581",
+   "below_least_registered_by": "0.000239884",
+   "partition": {
+    "side_ceil12": "19.645802047949",
+    "author": "Sergio Fernández Rubio (GeiserX)",
+    "source_name": "GeiserX/squares-in-squares (data/submission-best.csv.gz, Kaggle ref 58514241)",
+    "below_by": "0.002071119"
+   },
+   "earlier_sides": {
+    "rows": 1,
+    "least": {
+     "value": "19.656854249493",
+     "source_id": "couzo-index-2026-10-15",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.013123321"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "19.643730928463324",
+    "credit": "JoeGun (jonathan1506) - Fault DP, FQ, Stretch; Penguin (penguin069) - Squares V27 Verified Packings, 27 Dec 21:22 UTC (9.2e-05 tighter, v347); wider-move hopper here 3.1e-06 and contact polish 3.1e-07 on Penguin's row (v347); Emanuele Miranda (emanuelemiranda) - Squares in Squares: Check, Repair, Merge 22.0442, 29 Dec 00:17 UTC (1.2e-05 tighter, v363); wider-move hopper here 7.4e-07 and contact polish 2.1e-07 (v363)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 627,
+   "rows_read": 627,
+   "lines": [
+    196253,
+    196879
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "32653c444428f8521e015791c26cf6eaba6923303f8541fcfa019dbe9409b7f6",
+   "side_ceil12": "25.532098899412",
+   "comment_side_ceil12": "25.532098899412",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "25.533038",
+    "where": "#1488"
+   },
+   "decided": true,
+   "accepted_on_both_routes": true,
+   "controls_refused_on_both_routes": true,
+   "jobs": [
+    {
+     "job": "positive",
+     "exact_verify_passed": true,
+     "independent_passed": true,
+     "failures": {
+      "exact_verify": 0,
+      "independent": 0
+     },
+     "pairs_tested": 196251,
+     "cpu_seconds": 121.6
+    },
+    {
+     "job": "duplicate-square-overlap",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 1,
+      "independent": 1
+     },
+     "pairs_tested": 196251,
+     "cpu_seconds": 118.1
+    },
+    {
+     "job": "square-translated-outside-container",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 4,
+      "independent": 1
+     },
+     "pairs_tested": 196251,
+     "cpu_seconds": 119.1
+    }
+   ],
+   "register": [
+    {
+     "id": "T-581",
+     "rungs": "V3/C3",
+     "side_ceil12": "25.533038239619",
+     "above_side": "0.000939340",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-581",
+   "below_least_registered_by": "0.000939340",
+   "partition": {
+    "side_ceil12": "25.534711007128",
+    "author": "avazaku",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.002612108"
+   },
+   "earlier_sides": {
+    "rows": 1,
+    "least": {
+     "value": "25.535533905933",
+     "source_id": "couzo-index-2026-10-15",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.003435007"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "25.53209889941161",
+    "credit": "JoeGun (jonathan1506) - #107, 3 Dec (tightened the earlier n = 627 by 1.0e-06); windnict - Humanitarian aid for indians, 13 Dec 10:28 UTC (rows from their dataset squares-final-data) (4.2e-05 tighter, v166); contact polish here 1.2e-10 (v166); samanyu1808 - sis-submit v2 (certified + search), 15 Dec 18:11 UTC (8.4e-08 tighter, v186); Sargis Khachatryan (avazaku) - Contact Residual Search, 16 Dec 03:59 UTC (3.1e-11 tighter, v191); jazivxt - Boxed In Sub, 16 Dec 05:33 UTC (8.8e-12 tighter, v192); Sargis Khachatryan (avazaku) - Contact Residual Search, 16 Dec 06:26 UTC (7.4e-11 tighter, v193); jazivxt - Boxed In Sub, 16 Dec 07:45 UTC (1.5e-08 tighter, v194); contact polish here 2.6e-12 (v197); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 26 Dec 18:20 UTC (2.8e-06 tighter, v333); prvsiyan - A Square Deal: Research to Verified Packings, 27 Dec 11:28 UTC (1.6e-09 tighter, v339); contact polish here 2.0e-10 (v343); lucifer19 - Think. Select. Reclose, 28 Dec 17:26 UTC (1.9e-05 tighter, v358); Akib Shaikh (akibshaikh07) - Squares in Squares | 22.045443 | Contact Search, 28 Dec 18:35 UTC (1.4e-06 tighter, v359); lucifer19 - Think. Select. Reclose, 28 Dec 21:12 UTC (3.9e-13 tighter, v362); contact polish here 1.8e-11 (v362); Emanuele Miranda (emanuelemiranda) - Squares in Squares: Check, Repair, Merge 22.0442, 29 Dec 00:17 UTC (3.2e-05 tighter, v363); wider-move hopper here 5.6e-07 and contact polish 7.5e-07 (v363); jazivxt - Boxed In Sub, 29 Dec 07:29 UTC (4.4e-06 tighter, v367); wider-move hopper here 1.4e-09 and contact polish 3.8e-08 (v368); contact polish here 4.0e-09 (v370); contact polish here 1.2e-09 (v371); contact polish here 2.1e-09 (v372)",
+    "origin": "samanyu1808",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 730,
+   "rows_read": 730,
+   "lines": [
+    266087,
+    266816
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "146fcfc8408029215a0f5bc7dae5a76b9d7393c3a7266b1e7be6d4797d9d957c",
+   "side_ceil12": "27.501241386187",
+   "comment_side_ceil12": "27.501241386187",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "27.509202",
+    "where": "#1279"
+   },
+   "decided": true,
+   "accepted_on_both_routes": true,
+   "controls_refused_on_both_routes": true,
+   "jobs": [
+    {
+     "job": "positive",
+     "exact_verify_passed": true,
+     "independent_passed": true,
+     "failures": {
+      "exact_verify": 0,
+      "independent": 0
+     },
+     "pairs_tested": 266085,
+     "cpu_seconds": 164.1
+    },
+    {
+     "job": "duplicate-square-overlap",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 1,
+      "independent": 1
+     },
+     "pairs_tested": 266085,
+     "cpu_seconds": 160.9
+    },
+    {
+     "job": "square-translated-outside-container",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 4,
+      "independent": 1
+     },
+     "pairs_tested": 266085,
+     "cpu_seconds": 158.7
+    }
+   ],
+   "register": [],
+   "least_registered": null,
+   "below_least_registered_by": null,
+   "partition": {
+    "side_ceil12": "27.512390874153",
+    "author": "avazaku",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.011149488"
+   },
+   "earlier_sides": {
+    "rows": 1,
+    "least": {
+     "value": "27.535533905933",
+     "source_id": "couzo-index-2026-10-15",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.034292520"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "27.5012413861863",
+    "credit": "Malyshev Danil - Living Atlas, 4 Dec (the earliest file we hold with this packing; taken in v104); wider-move hopper and contact polish here (1.3e-09); venkateshwar jambula - Squares in Squares | 22.0771188, 10 Dec 08:57 UTC (5.8e-08 tighter; carried by Malyshev Danil's Living Atlas, 11:26 UTC; v138); Malyshev Danil - Living Atlas of Tight Packings, 10 Dec 15:31 UTC (base: their Fresh Records Certified notebook) (6.7e-07 tighter, v140); contact polish here 1.0e-08 (v140); qiuqiuh - Contact Audit Joint SLP, 10 Dec 16:32 UTC (an independent n = 730, 3.1e-05 below v140); contact polish here 4.0e-05 more (v141); Kaliden Aiarys's 17:30 UTC file carries the same row with a polish of its own (1.0e-05 above this one); qiuqiuh - Contact Audit Joint SLP, 11 Dec 04:31 UTC (3.3e-06 tighter; the same row is in prvsiyan's A Square Deal, 05:06 UTC; v148); contact polish here 9.9e-06, wider-move hopper 6.8e-07 and polish 3.8e-07 more (v148); jazivxt - Boxed In Sub, 11 Dec 05:50 UTC (8.6e-07 tighter, v149); Sargis Khachatryan (avazaku) - Contact Residual Search, 11 Dec 08:56 UTC (4.0e-09 tighter; Evgen Dvorkin's Deep EDA, 09:23 UTC, and proamari's Anatomy, 08:18 UTC, carry 3.5e-09 and 3.2e-09; v151); wider-move hopper here 6.3e-06 and contact polish 9.8e-07 (v151); wider-move hopper here 4.2e-09 and contact polish 6.4e-09 more (v152); windnict - Humanitarian aid for indians, 13 Dec 10:28 UTC (rows from their dataset squares-final-data) (1.3e-06 tighter, v166); prvsiyan - A Square Deal: Research to Verified Packings, 13 Dec 12:21 UTC (1.2e-10 tighter, v168); contact polish here 4.4e-13 (v169); seddiktrk - Squares in Squares Best Packings, 14 Dec 05:37 UTC (3.9e-07 tighter, v173); skarin - Santa 2025 to Squares in Squares: what transfers, 14 Dec 06:00 UTC (2.8e-07 tighter, v173); Penguin (penguin069) - Squares Dec14 Hopper 168, 14 Dec 08:08 UTC (2.3e-07 tighter, v174; contact polish here had reached 2.2e-07 on our own 730 independently); seddik turki (seddiktrk) - Squares in Squares: Best Packings, 18 Dec 02:32 UTC (1.5e-07 tighter, v214); contact polish here 9.4e-09 (v214); seddik turki (seddiktrk) - Squares in Squares: Best Packings, 22 Dec 03:14 UTC (3.9e-13 tighter, v271); prvsiyan - A Square Deal: Research to Verified Packings, 22 Dec 03:30 UTC (1.2e-07 tighter, v271); wider-move hopper 1.3e-09 and contact polish 1.6e-08 here (v271); prvsiyan - A Square Deal: Research to Verified Packings, 22 Dec 08:00 UTC (3.9e-07 tighter, v274); wider-move hopper here 1.2e-07 and contact polish 1.4e-07 (v274); Sargis Khachatryan (avazaku) - Square packing: cut 45, keep 485, 23 Dec 01:27 UTC (1.8e-07 tighter, v282); contact polish here 9.2e-12 (v282); seddik turki (seddiktrk) - Squares in Squares: Best Packings, 23 Dec 03:42 UTC (8.3e-10 tighter, v284); Sargis Khachatryan (avazaku) - Square packing: when to shrink the step, 23 Dec 05:26 UTC (5.7e-10 tighter, v285); Penguin (penguin069) - Squares V27 Verified Packings, 28 Dec 11:27 UTC (9.2e-05 tighter, v354); contact polish here 2.9e-11 (v354); JoeGun (jonathan1506) - #152 | Top 4.1% | 22.04534 | Fault DP, FQ, Stretch, 28 Dec 15:36 UTC (3.1e-05 tighter, v356); wider-move hopper here 1.1e-04 and contact polish 2.6e-06 (v356); Penguin (penguin069) - Squares V27 Verified Packings, 28 Dec 17:50 UTC (1.0e-06 tighter, v359); contact polish here 2.5e-05 (v359); jazivxt - Boxed In Sub, 28 Dec 19:28 UTC (5.1e-06 tighter, v360); wider-move hopper here 6.4e-07 and contact polish 8.7e-06 (v361); wider-move hopper here 1.1e-05 and contact polish 7.5e-06 (v362); dennis6886 - Squares in Squares Verified Packing Lab, 29 Dec 04:29 UTC (5.5e-09 tighter, v365); contact polish here 5.8e-08 (v365); contact polish here 4.2e-10 (v366); jazivxt - Boxed In Sub, 29 Dec 07:29 UTC (3.1e-07 tighter, v367); contact polish here 6.2e-10 (v368); contact polish here 4.0e-11 (v370); contact polish here 4.8e-11 (v371); contact polish here 1.8e-11 (v372)",
+    "origin": "jazivxt",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 754,
+   "rows_read": 754,
+   "lines": [
+    283883,
+    284636
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "a921c386dd7747d76a4f934db528eee42aa2ee6c2968d873f5d818a9474c5a3e",
+   "side_ceil12": "27.898801969137",
+   "comment_side_ceil12": "27.898801969138",
+   "comment_minus_side_ceil12_units": 1,
+   "comment_before": {
+    "side": "27.899520",
+    "where": "#1279"
+   },
+   "decided": true,
+   "accepted_on_both_routes": true,
+   "controls_refused_on_both_routes": true,
+   "jobs": [
+    {
+     "job": "positive",
+     "exact_verify_passed": true,
+     "independent_passed": true,
+     "failures": {
+      "exact_verify": 0,
+      "independent": 0
+     },
+     "pairs_tested": 283881,
+     "cpu_seconds": 178.9
+    },
+    {
+     "job": "duplicate-square-overlap",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 1,
+      "independent": 1
+     },
+     "pairs_tested": 283881,
+     "cpu_seconds": 173.2
+    },
+    {
+     "job": "square-translated-outside-container",
+     "exact_verify_passed": false,
+     "independent_passed": false,
+     "failures": {
+      "exact_verify": 4,
+      "independent": 1
+     },
+     "pairs_tested": 283881,
+     "cpu_seconds": 170.2
+    }
+   ],
+   "register": [],
+   "least_registered": null,
+   "below_least_registered_by": null,
+   "partition": {
+    "side_ceil12": "27.900091455799",
+    "author": "avazaku",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.001289487"
+   },
+   "earlier_sides": {
+    "rows": 8,
+    "least": {
+     "value": "27.9075316299",
+     "source_id": "de-winter-a0c4fc8-2026-11-10",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.008729661"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "27.898801969136912",
+    "credit": "Malyshev Danil - Living Atlas, 2 Dec, tightened the earlier packing by 2e-08 (the same packing is in Daksh Bhalala's dataset sis-packings-22-083716); tightened by prvsiyan's A Square Deal (2 Dec, 9.7e-09); tightened by jazivxt's Boxed In (2 Dec, 4.8e-09); margins from avazaku's Contact Residual Search (2 Dec, 5e-09); contact polish here (4.2e-08, v91); samanyu1808 - sis-submit v2 (certified + search), 15 Dec 18:11 UTC (2.1e-05 tighter, v186); Sargis Khachatryan (avazaku) - Contact Residual Search, 16 Dec 03:59 UTC (4.7e-11 tighter, v191); Sargis Khachatryan (avazaku) - Contact Residual Search, 16 Dec 11:06 UTC (2.5e-10 tighter, v196); contact polish here 9.8e-09 (v197); alex chilton - Fault-line DP + Basin Hopping, 16 Dec 15:15 UTC (3.9e-12 tighter, v199); alessandro daldossi - A few hints from 1000 square packings, 16 Dec 20:07 UTC (4.0e-12 tighter, v199); seddik turki (seddiktrk) - Squares in Squares: Best Packings, 19 Dec 22:37 UTC (8.4e-11 tighter, v239); contact polish here 1.9e-13 (v239); Emanuele Miranda (emanuelemiranda) - Squares in Squares: Check, Repair, Merge 22.0442, 29 Dec 00:17 UTC (2.6e-05 tighter, v363); wider-move hopper here 1.7e-08 and contact polish 2.9e-07 (v363); wider-move hopper here 3.8e-09 and contact polish 3.7e-08 (v364); contact polish here 6.6e-09 (v365); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 29 Dec 06:07 UTC (5.4e-08 tighter, v366); contact polish here 2.8e-08 (v366)",
+    "origin": "alikarbala",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 785,
+   "rows_read": 785,
+   "lines": [
+    307722,
+    308506
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "1666499738fa111e966e8a625278a39f6b0f18d0a9f741080703febd5fad5bb3",
+   "side_ceil12": "28.501241386187",
+   "comment_side_ceil12": "28.501241386187",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "28.509095",
+    "where": "#1279"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [],
+   "least_registered": null,
+   "below_least_registered_by": null,
+   "partition": {
+    "side_ceil12": "28.509256673262",
+    "author": "prvsiyan",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.008015287"
+   },
+   "earlier_sides": {
+    "rows": 1,
+    "least": {
+     "value": "28.535533905933",
+     "source_id": "couzo-index-2026-10-15",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.034292520"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "28.501241386186315",
+    "credit": "jazivxt - Boxed In, 1 Dec (a tighter version of v76's n = 785: samanyu1808's, with hopper and polish here); contact polish and wider-move hopper here (6.2e-6 in v77, 8.6e-7 in v79, 5e-9 in v85); margins from jazivxt's Boxed In (2 Dec); tightened by jazivxt's Boxed In (2 Dec, 2.5e-08); margins from avazaku's Contact Residual Search (2 Dec, 8e-09); search loop (1.2e-6) and contact polish here (v90); wider-move hopper (7.8e-7) and contact polish (1.4e-7) here (v94); venkateshwar jambula - Squares in Squares | 22.0771188, 10 Dec 08:57 UTC (1.0e-06 tighter; carried by Malyshev Danil's Living Atlas, 11:26 UTC; v138); contact polish here 1.2e-09 (v138); Penguin (penguin069) - Squares Dec14 Hopper 168, 14 Dec 08:08 UTC (9.5e-07 tighter, v174); contact polish here 2.5e-08 (v174); Evgen Dvorkin - Deep EDA & Analogies, 14 Dec 11:28 UTC (6.8e-13 tighter, v175); contact polish here 5.2e-09 (v175); seddiktrk - Squares in Squares Best Packings, 14 Dec 23:39 UTC (3.0e-10 tighter, v178); wider-move hopper here 3.0e-07 and contact polish 6.7e-08 (v178); jazivxt - Boxed In Sub, 22 Dec 08:00 UTC (2.0e-10 tighter, v274); penguin069 - Squares in Squares v23 public union, 22 Dec 15:48 UTC (4.9e-12 tighter, v280); penguin069 - Squares v26 verified packings, 23 Dec 08:24 UTC (2.2e-13 tighter, v286); Penguin (penguin069) - Squares V27 Verified Packings, 28 Dec 11:27 UTC (8.4e-05 tighter, v354); contact polish here 2.8e-11 (v354); JoeGun (jonathan1506) - #152 | Top 4.1% | 22.04534 | Fault DP, FQ, Stretch, 28 Dec 15:36 UTC (3.0e-05 tighter, v356); wider-move hopper here 1.1e-04 and contact polish 2.8e-06 (v356); Penguin (penguin069) - Squares V27 Verified Packings, 28 Dec 17:50 UTC (1.3e-06 tighter, v359); contact polish here 2.4e-05 (v359); jazivxt - Boxed In Sub, 28 Dec 19:28 UTC (3.8e-06 tighter, v360); lucifer19 - Think. Select. Reclose, 28 Dec 21:12 UTC (1.1e-06 tighter, v361); wider-move hopper here 5.5e-07 and contact polish 5.2e-06 (v361); wider-move hopper here 1.5e-05 and contact polish 5.5e-06 (v362); dennis6886 - Squares in Squares Verified Packing Lab, 29 Dec 04:29 UTC (1.8e-10 tighter, v365); contact polish here 5.5e-08 (v365); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 29 Dec 06:07 UTC (6.2e-09 tighter, v366); L-border closure from our 730 and polish, beyond their row, 1.6e-10 (v366); jazivxt - Boxed In Sub, 29 Dec 07:29 UTC (2.9e-07 tighter, v367); contact polish here 6.1e-10 (v368); contact polish here 3.1e-11 (v370); contact polish here 3.2e-11 (v371); contact polish here 4.0e-11 (v372)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 786,
+   "rows_read": 786,
+   "lines": [
+    308507,
+    309292
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "4cb29aaae48f82e22e03f890ed12beaa9033691dcf36929be18a9e104bb2e0b8",
+   "side_ceil12": "28.520440978248",
+   "comment_side_ceil12": "28.520440978248",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "28.520825",
+    "where": "#1488"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [
+    {
+     "id": "T-581",
+     "rungs": "V3/C3",
+     "side_ceil12": "28.520824790727",
+     "above_side": "0.000383812",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-581",
+   "below_least_registered_by": "0.000383812",
+   "partition": {
+    "side_ceil12": "28.525116956005",
+    "author": "areebbb",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.004675978"
+   },
+   "earlier_sides": {
+    "rows": 1,
+    "least": {
+     "value": "28.535533905933",
+     "source_id": "couzo-index-2026-10-15",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.015092928"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "28.520440978247755",
+    "credit": "JoeGun (jonathan1506) - Fault DP, FQ, Stretch; Malyshev Danil - Living Atlas of Tight Packings, 10 Dec 15:31 UTC (base: their Fresh Records Certified notebook) (5.1e-07 tighter, v140); jazivxt - Boxed In Sub, 18 Dec 03:28 UTC (1.7e-11 tighter, v214); cosmorin - Squares in Squares Database: Best Packings 1-1000 (dataset), 20 Dec 04:32 UTC (4.5e-05 tighter, v240); contact polish here 1.1e-13 (v240); lucifer19 - Think. Select. Reclose, 28 Dec 17:26 UTC (1.1e-04 tighter, v358); contact polish here 1.1e-10 (v358); jazivxt - Boxed In Sub, 28 Dec 19:28 UTC (7.2e-06 tighter, v360); lucifer19 - Think. Select. Reclose, 28 Dec 21:12 UTC (6.2e-06 tighter, v361); wider-move hopper here 1.9e-09 and contact polish 2.6e-07 (v361)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 809,
+   "rows_read": 809,
+   "lines": [
+    326838,
+    327646
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "231437382d0e7c8500661957f79db5b0c8c6af286c8c6c1d279237190e992af0",
+   "side_ceil12": "28.882632721709",
+   "comment_side_ceil12": "28.882632721709",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "28.882891",
+    "where": "#1279"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [],
+   "least_registered": null,
+   "below_least_registered_by": null,
+   "partition": {
+    "side_ceil12": "28.883465437429",
+    "author": "avazaku",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.000832716"
+   },
+   "earlier_sides": {
+    "rows": 9,
+    "least": {
+     "value": "28.9079170470",
+     "source_id": "de-winter-issue941-2026-11-10",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.025284325"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "28.882632721708216",
+    "credit": "samanyu1808 - sis-submit v2 (certified + search), 5 Dec (tightened the earlier n = 809 by 3.9e-06); Malyshev Danil - Living Atlas of Tight Packings, 10 Dec 15:31 UTC (base: their Fresh Records Certified notebook) (4.6e-06 tighter, v140); search-loop hopper and contact polish here 1.6e-09 (v146); a wider-move hopper run of the search loop here (11 Dec, 1.1e-05) and contact polish here (6.9e-07) (v150); alessandro daldossi - A few hints from 1000 square packings, 21 Dec 16:38 UTC (6.5e-10 tighter, v268); contact polish here 4.5e-13 (v297); Emanuele Miranda (emanuelemiranda) - Squares in Squares: Check, Repair, Merge 22.0442, 29 Dec 00:17 UTC (7.0e-06 tighter, v363); wider-move hopper here 4.5e-07 and contact polish 8.0e-07 (v363); wider-move hopper here 1.8e-08 and contact polish 1.1e-07 (v364); contact polish here 2.1e-09 (v365); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 29 Dec 06:07 UTC (1.7e-07 tighter, v366); wider-move hopper here 1.1e-07 and contact polish 4.0e-07 (v366)",
+    "origin": "samanyu1808",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 842,
+   "rows_read": 842,
+   "lines": [
+    354063,
+    354904
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "84295a74c2eb9672faa1b2aee3d35de28f1f233a1c1b6ce74d5dec3be4647ef5",
+   "side_ceil12": "29.501241386187",
+   "comment_side_ceil12": "29.501241386187",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "29.502133",
+    "where": "#1488"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [
+    {
+     "id": "T-581",
+     "rungs": "V3/C3",
+     "side_ceil12": "29.502132933725",
+     "above_side": "0.000891548",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-581",
+   "below_least_registered_by": "0.000891548",
+   "partition": {
+    "side_ceil12": "29.503667623618",
+    "author": "avazaku",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.002426237"
+   },
+   "earlier_sides": {
+    "rows": 1,
+    "least": {
+     "value": "29.535533905933",
+     "source_id": "couzo-index-2026-10-15",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.034292520"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "29.50124138618632",
+    "credit": "alex chilton - Fault-line DP + Basin Hopping, 8 Dec 21:08 UTC (n = 842 cut from samanyu1808's new n = 901 of 20:27 UTC by removing an L-shaped border, 2.8e-06 below v129); Evgen Dvorkin - Deep EDA & Analogies, 9 Dec 14:27 UTC (2.6e-08 tighter; jinusun's NB Dissected had a tighter 842 first, 13:26 UTC, 2.3e-08); contact polish here 4.4e-09 (v135); venkateshwar jambula - Squares in Squares | 22.0771188, 10 Dec 08:57 UTC (8.7e-07 tighter; carried by Malyshev Danil's Living Atlas, 11:26 UTC; v138); Malyshev Danil - Living Atlas of Tight Packings, 10 Dec 15:31 UTC (base: their Fresh Records Certified notebook) (3.6e-08 tighter, v140); contact polish here 1.3e-07 (v142); windnict - Humanitarian aid for indians 22.07456550243933, 12 Dec 21:39 UTC (1.5e-06 tighter, v160); contact polish 4.2e-10 here (v160); Areeb Ali - Mapping the Packing Frontier, 12 Dec 23:44 UTC (1.9e-09 tighter, v161); contact polish here 3.0e-10 (v161); windnict - Humanitarian aid for indians, 13 Dec 10:28 UTC (rows from their dataset squares-final-data) (9.4e-07 tighter, v166); prvsiyan - A Square Deal: Research to Verified Packings, 13 Dec 12:21 UTC (1.3e-10 tighter, v168); contact polish here 7.0e-12 (v169); alessandro daldossi - A few hints from 1000 square packings, 19 Dec 20:47 UTC (9.4e-11 tighter, v238); alessandro daldossi - A few hints from 1000 square packings, 22 Dec 06:33 UTC (1.6e-13 tighter, v274); jazivxt - Boxed In Sub, 22 Dec 08:00 UTC (4.3e-09 tighter, v274); contact polish here 3.5e-11 (v296); lucifer19 - Think. Select. Reclose, 28 Dec 17:26 UTC (1.3e-05 tighter, v358); Penguin (penguin069) - Squares V27 Verified Packings, 28 Dec 17:50 UTC (1.7e-06 tighter, v359); contact polish here 2.3e-05 (v359); jazivxt - Boxed In Sub, 28 Dec 19:28 UTC (3.6e-06 tighter, v360); lucifer19 - Think. Select. Reclose, 28 Dec 21:12 UTC (1.1e-06 tighter, v361); wider-move hopper here 5.9e-07 and contact polish 5.6e-06 (v361); wider-move hopper here 1.1e-05 and contact polish 8.1e-06 (v362); dennis6886 - Squares in Squares Verified Packing Lab, 29 Dec 04:29 UTC (2.1e-09 tighter, v365); contact polish here 4.5e-08 (v365); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 29 Dec 06:07 UTC (1.3e-08 tighter, v366); L-border closure from our 730 and polish, beyond their row, 4.3e-10 (v366); jazivxt - Boxed In Sub, 29 Dec 07:29 UTC (2.8e-07 tighter, v367); lucifer19 - Think. Select. Reclose, 29 Dec 10:05 UTC (3.7e-10 tighter, v369); contact polish here 1.8e-10 (v370); jazivxt - Boxed In Sub, 29 Dec 14:19 UTC (4.7e-11 tighter, v371); contact polish here 5.6e-11 (v372)",
+    "origin": "JoeGun (jonathan1506)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 851,
+   "rows_read": 851,
+   "lines": [
+    361677,
+    362527
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "61b6d42e191fe82042a933674f8f3b6057c5adbdbd0b6544e465a63649838715",
+   "side_ceil12": "29.662829970580",
+   "comment_side_ceil12": "29.662829970581",
+   "comment_minus_side_ceil12_units": 1,
+   "comment_before": {
+    "side": "29.663154",
+    "where": "#1279"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [],
+   "least_registered": null,
+   "below_least_registered_by": null,
+   "partition": {
+    "side_ceil12": "29.663155012772",
+    "author": "malyshevdanil",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.000325042"
+   },
+   "earlier_sides": {
+    "rows": 2,
+    "least": {
+     "value": "29.6912835939",
+     "source_id": "de-winter-issue941-2026-11-10",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.028453623"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "29.662829970579903",
+    "credit": "this notebook - Evgen Dvorkin's small tweaks (credited), hopper and polish on 730 and 510; windnict - Humanitarian aid for indians, 13 Dec 10:28 UTC (rows from their dataset squares-final-data) (6.8e-09 tighter, v166); prvsiyan - A Square Deal: Research to Verified Packings, 13 Dec 12:21 UTC (9.7e-11 tighter, v168); alessandro daldossi - A few hints from 1000 square packings, 16 Dec 05:09 UTC (2.2e-08 tighter, v192); contact polish here 1.9e-13 (v192); Emanuele Miranda (emanuelemiranda) - Squares in Squares: Check, Repair, Merge 22.0442, 29 Dec 00:17 UTC (1.0e-05 tighter, v363); wider-move hopper here 4.2e-07 and contact polish 2.7e-07 (v363); contact polish here 2.7e-08 (v364); contact polish here 7.0e-09 (v365); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 29 Dec 06:07 UTC (3.9e-08 tighter, v366); contact polish here 8.4e-09 (v366)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 856,
+   "rows_read": 856,
+   "lines": [
+    365942,
+    366797
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "a94878e80b983eda0a484f2931bfb8fd38a5d537e1fe439d4e6b5c341ff30e79",
+   "side_ceil12": "29.741580171975",
+   "comment_side_ceil12": "29.741580171976",
+   "comment_minus_side_ceil12_units": 1,
+   "comment_before": {
+    "side": "29.744187",
+    "where": "SquareMath page"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [],
+   "least_registered": null,
+   "below_least_registered_by": null,
+   "partition": {
+    "side_ceil12": "29.744187378274",
+    "author": "Sergio Fernández Rubio (GeiserX)",
+    "source_name": "GeiserX/squares-in-squares (data/submission-best.csv.gz, Kaggle ref 58514241)",
+    "below_by": "0.002607206"
+   },
+   "earlier_sides": {
+    "rows": 6,
+    "least": {
+     "value": "29.778174593064",
+     "source_id": "couzo-43f666c-2026-10-24",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.036594421"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "29.74158017197492",
+    "credit": "JoeGun (jonathan1506) - Fault DP, FQ, Stretch; jazivxt - Boxed In Sub, 29 Dec 07:29 UTC (5.7e-05 tighter, v367); wider-move hopper here 5.1e-08 and contact polish 6.9e-08 (v367); JoeGun (jonathan1506) - #155 | Top 4.1% | 22.04389 | Fault DP, FQ, Stretch, 29 Dec 12:14 UTC (5.1e-07 tighter, v370); wider-move hopper here 3.1e-05 and contact polish 4.0e-07 (v370); contact polish here 4.1e-10 (v371)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 874,
+   "rows_read": 874,
+   "lines": [
+    381503,
+    382376
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "cc2a816b02cc5b775870e0714b0c363e1d6b4d4915e937f2b842eac1daaced68",
+   "side_ceil12": "29.967930912789",
+   "comment_side_ceil12": "29.967930912789",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "29.968042",
+    "where": "#1279"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [],
+   "least_registered": null,
+   "below_least_registered_by": null,
+   "partition": {
+    "side_ceil12": "29.970818541908",
+    "author": "avazaku",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.002887629"
+   },
+   "earlier_sides": {
+    "rows": 8,
+    "least": {
+     "value": "29.992261722443",
+     "source_id": "kyleluecke-inos-2026-10-23",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.024330810"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "29.967930912788184",
+    "credit": "jazivxt - Boxed In Sub, 4 Dec (tightened the earlier n = 874 by 7.1e-05); wider-move hopper (2.3e-06) and contact polish (7.2e-07) here (v102); Penguin (penguin069) - Squares Certified 842 Dec09, 9 Dec 16:47 UTC (2.0e-10 tighter, v137); venkateshwar jambula - Squares in Squares | 22.0771188, 10 Dec 08:57 UTC (2.9e-09 tighter; carried by Malyshev Danil's Living Atlas, 11:26 UTC; v138); jazivxt - Boxed In Sub, 29 Dec 07:29 UTC (1.9e-06 tighter, v367); wider-move hopper here 1.1e-06 and contact polish 7.1e-07 (v368); contact polish here 3.2e-08 (v369)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 877,
+   "rows_read": 877,
+   "lines": [
+    384128,
+    385004
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "db64acc9395bd87e17fc5fa815d33cc6bd32997002d45738dc2903099d96327a",
+   "side_ceil12": "29.998440803982",
+   "comment_side_ceil12": "29.998440803982",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "29.998865",
+    "where": "#1362"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [
+    {
+     "id": "T-601",
+     "rungs": "V3/C3",
+     "side_ceil12": "29.998865135044",
+     "above_side": "0.000424331",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-601",
+   "below_least_registered_by": "0.000424331",
+   "partition": {
+    "side_ceil12": "30.000000000000",
+    "author": "Canonical integer square grid",
+    "source_name": "Integer square grid (row-major-y-up)",
+    "below_by": "0.001559196"
+   },
+   "earlier_sides": {
+    "rows": 0,
+    "least": null
+   },
+   "per_n_v335": {
+    "L_ours": "29.998440803981797",
+    "credit": "jazivxt - Boxed In Sub, 6 Dec 07:54 UTC (tightened this notebook's n = 877 by 1.2e-05); wider-move hopper (4.4e-07) and contact polish (1.7e-07) here; venkateshwar jambula - Squares in Squares | 22.0771188, 10 Dec 08:57 UTC (1.5e-09 tighter; carried by Malyshev Danil's Living Atlas, 11:26 UTC; v138); jazivxt - Boxed In Sub, 29 Dec 07:29 UTC (1.4e-05 tighter, v367); wider-move hopper here 5.5e-09 and contact polish 3.7e-07 (v367); jazivxt - Boxed In Sub, 29 Dec 14:19 UTC (1.6e-07 tighter, v371); contact polish here 1.9e-13 (v371)",
+    "origin": "jazivxt",
+    "improved_here": "0"
+   }
+  },
+  {
+   "n": 901,
+   "rows_read": 901,
+   "lines": [
+    405452,
+    406352
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "dae29072028ed6c52d1dcd175c977235d5c721455833943c1aa19c18c223e978",
+   "side_ceil12": "30.501241388211",
+   "comment_side_ceil12": "30.501241388211",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "30.502133",
+    "where": "#1488"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [
+    {
+     "id": "T-581",
+     "rungs": "V3/C3",
+     "side_ceil12": "30.502132933725",
+     "above_side": "0.000891546",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-581",
+   "below_least_registered_by": "0.000891546",
+   "partition": {
+    "side_ceil12": "30.503667604093",
+    "author": "avazaku",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.002426216"
+   },
+   "earlier_sides": {
+    "rows": 1,
+    "least": {
+     "value": "30.535533905933",
+     "source_id": "couzo-index-2026-10-15",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.034292518"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "30.501241388210364",
+    "credit": "samanyu1808 - sis-submit v2 (certified + search), 8 Dec 20:27 UTC (a new n = 901); derived here from samanyu1808's new n = 962 by removing squares and re-tightening (4.2e-06 lower, v128); alex chilton's Fault-line DP + Basin Hopping (8 Dec 21:08 UTC run) made the same cut independently; contact polish here 2.2e-10 (v131); contact polish here 3.4e-11 (v236); Penguin (penguin069) - Squares V27 Verified Packings, 26 Dec 13:59 UTC (3.8e-11 tighter, v332); seddik turki (seddiktrk) - Squares in Squares: Best Packings, 26 Dec 18:08 UTC (7.5e-10 tighter, v333); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 26 Dec 18:20 UTC (3.0e-09 tighter, v333); contact polish here 3.5e-11 (v333); lucifer19 - Think. Select. Reclose, 28 Dec 17:26 UTC (1.2e-05 tighter, v358); Penguin (penguin069) - Squares V27 Verified Packings, 28 Dec 17:50 UTC (1.6e-06 tighter, v359); contact polish here 2.3e-05 (v359); jazivxt - Boxed In Sub, 28 Dec 19:28 UTC (3.5e-06 tighter, v360); lucifer19 - Think. Select. Reclose, 28 Dec 21:12 UTC (1.1e-06 tighter, v361); wider-move hopper here 5.7e-07 and contact polish 7.1e-06 (v361); wider-move hopper here 1.1e-05 and contact polish 4.2e-06, then the L-border of our 842 (2.2e-06) (v362); dennis6886 - Squares in Squares Verified Packing Lab, 29 Dec 04:29 UTC (3.9e-10 tighter, v365); contact polish here 4.6e-08 (v365); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 29 Dec 06:07 UTC (7.7e-09 tighter, v366); L-border closure from our 730 and polish, beyond their row, 3.2e-09 (v366); jazivxt - Boxed In Sub, 29 Dec 07:29 UTC (2.8e-07 tighter, v367); lucifer19 - Think. Select. Reclose, 29 Dec 10:05 UTC (4.4e-10 tighter, v369); contact polish here 1.8e-10 (v369); jazivxt - Boxed In Sub, 29 Dec 14:19 UTC (3.5e-11 tighter, v371); contact polish here 5.8e-12 (v371); contact polish here 2.2e-11 (v372)",
+    "origin": "JoeGun (jonathan1506)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 909,
+   "rows_read": 909,
+   "lines": [
+    412688,
+    413596
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "ba35ab555211c2576a368c03b03c829c0fad4f92bf3514adc9dae27cec7fe0ee",
+   "side_ceil12": "30.634150925374",
+   "comment_side_ceil12": "30.634150925375",
+   "comment_minus_side_ceil12_units": 1,
+   "comment_before": {
+    "side": "30.634273",
+    "where": "#1422"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [],
+   "least_registered": null,
+   "below_least_registered_by": null,
+   "partition": {
+    "side_ceil12": "30.636480958824",
+    "author": "areebbb",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.002330033"
+   },
+   "earlier_sides": {
+    "rows": 3,
+    "least": {
+     "value": "30.656854249499",
+     "source_id": "mishapolk-issue732-f1ceee4-2026-10-23",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.022703324"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "30.63415092537397",
+    "credit": "JoeGun (jonathan1506) - Fault DP, FQ, Stretch; jazivxt - Boxed In Sub, 22 Dec 08:00 UTC (7.3e-05 tighter, v274); Emanuele Miranda (emanuelemiranda) - Squares in Squares: Check, Repair, Merge 22.0442, 29 Dec 00:17 UTC (3.6e-06 tighter, v363); wider-move hopper here 1.3e-07 and contact polish 2.9e-07 (v363); dennis6886 - Squares in Squares Verified Packing Lab, 29 Dec 04:29 UTC (5.3e-13 tighter, v365); contact polish here 2.4e-10 (v365); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 29 Dec 06:07 UTC (1.0e-09 tighter, v366); lucifer19 - Think. Select. Reclose, 29 Dec 10:05 UTC (1.5e-10 tighter, v369)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 917,
+   "rows_read": 917,
+   "lines": [
+    419988,
+    420904
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "b62d2bee0dd1a187bd22a559a87cc2a92ba6a129f61bc9d5f6014a5eb550d367",
+   "side_ceil12": "30.755097990626",
+   "comment_side_ceil12": "30.755097990626",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "30.755871",
+    "where": "#1279"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [],
+   "least_registered": null,
+   "below_least_registered_by": null,
+   "partition": {
+    "side_ceil12": "30.755872655711",
+    "author": "areebbb",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.000774665"
+   },
+   "earlier_sides": {
+    "rows": 6,
+    "least": {
+     "value": "30.795318768594",
+     "source_id": "couzo-43f666c-2026-10-24",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.040220778"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "30.755097990625302",
+    "credit": "this notebook - contact polish (prvsiyan's square_polish, 2-3 rounds) of a packing published by jazivxt or JoeGun; venkateshwar jambula - Squares in Squares | 22.0771188, 10 Dec 08:57 UTC (6.6e-08 tighter; carried by Malyshev Danil's Living Atlas, 11:26 UTC; v138); Emanuele Miranda (emanuelemiranda) - Squares in Squares: Check, Repair, Merge 22.0442, 29 Dec 00:17 UTC (2.3e-05 tighter, v363); wider-move hopper here 3.9e-08 and contact polish 1.2e-07 (v363); wider-move hopper here 2.5e-08 and contact polish 4.6e-07 (v364); jazivxt - Boxed In Sub, 29 Dec 14:19 UTC (2.1e-07 tighter, v371); wider-move hopper here 6.5e-07 and contact polish 8.7e-07 (v371)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 962,
+   "rows_read": 962,
+   "lines": [
+    462243,
+    463204
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "915f7b5ad061e0b47ccff715f45b97d77ce21fb6eb8642868022696f391252f9",
+   "side_ceil12": "31.490969260587",
+   "comment_side_ceil12": "31.490969260588",
+   "comment_minus_side_ceil12_units": 1,
+   "comment_before": {
+    "side": "31.491424",
+    "where": "#1488"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [
+    {
+     "id": "T-582",
+     "rungs": "V3/C3",
+     "side_ceil12": "31.491423560192",
+     "above_side": "0.000454300",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-582",
+   "below_least_registered_by": "0.000454300",
+   "partition": {
+    "side_ceil12": "31.503667616020",
+    "author": "avazaku",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.012698355"
+   },
+   "earlier_sides": {
+    "rows": 1,
+    "least": {
+     "value": "31.535533905933",
+     "source_id": "couzo-index-2026-10-15",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.044564645"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "31.490969260586844",
+    "credit": "samanyu1808 - sis-submit v2 (certified + search), 8 Dec 20:27 UTC (a new n = 962); contact polish here 2.3e-08 (v128); Kaliden Aiarys - SQUARE IN SQUARES 22.0771791702, 9 Dec 06:46 UTC (2.1e-10 tighter; the same row is in jazivxt's 06:51 file); alessandro daldossi - A few hints from 1000 square packings, 19 Dec 17:34 UTC (3.3e-11 tighter, v236); prvsiyan - A Square Deal: Research to Verified Packings, 19 Dec 22:58 UTC (8.4e-05 tighter, v239); prvsiyan - A Square Deal: Research to Verified Packings, 20 Dec 00:42 UTC (7.9e-10 tighter, v239); contact polish 3.4e-09, wider-move hopper 9.5e-09 and contact polish 6.7e-09 here (v239); JoeGun (jonathan1506) - #122 Fault DP, FQ, Stretch, 20 Dec 05:50 UTC (3.6e-06 tighter, v241); contact polish here 1.7e-10 (v241); cosmorin - Squares in Squares Database: Best Packings 1-1000 (dataset), 20 Dec 14:11 UTC (1.5e-05 tighter, v245); contact polish here 3.2e-13 (v245); prvsiyan - A Square Deal: Research to Verified Packings, 20 Dec 17:59 UTC (9.4e-06 tighter, v249); contact polish here 5.3e-07 (v249); wider-move hopper 6.6e-07 and contact polish here 1.2e-06 (v250); seddik turki (seddiktrk) - Squares in Squares: Best Packings, 21 Dec 06:49 UTC (1.6e-11 tighter, v259); alessandro daldossi - A few hints from 1000 square packings, 21 Dec 16:38 UTC (9.0e-12 tighter, v268); prvsiyan - A Square Deal: Research to Verified Packings, 22 Dec 04:21 UTC (4.4e-08 tighter, v271); contact polish here 2.9e-10 (v271); akibshaikh07 - Squares in Squares 22.06051265 contact search, 22 Dec 05:31 UTC (5.9e-11 tighter, v272); contact polish here 4.8e-12 (v273); prvsiyan - A Square Deal: Research to Verified Packings, 22 Dec 08:00 UTC (1.1e-09 tighter, v274); contact polish here 3.3e-10 (v274); contact polish here 1.8e-11 (v276); Sargis Khachatryan (avazaku) - Square packing: cut 45, keep 485, 23 Dec 01:27 UTC (6.1e-06 tighter, v282); contact polish here 8.7e-13 (v282); JoeGun (jonathan1506) - #137 Fault DP, FQ, Stretch, 23 Dec 09:57 UTC (2.0e-06 tighter, v287); penguin069 - Squares v27 verified packings, 23 Dec 11:04 UTC (7.4e-06 tighter, v288); contact polish here 2.1e-10 (v288); jazivxt - Boxed In Sub, 23 Dec 13:03 UTC (2.3e-08 tighter, v289); seddik turki (seddiktrk) - Squares in Squares: Best Packings, 23 Dec 16:22 UTC (1.1e-08 tighter, v292); contact polish here 2.0e-13 (v292); Penguin (penguin069) - Squares V27 Verified Packings, 26 Dec 10:37 UTC (5.3e-09 tighter, v330); alessandro daldossi - A few hints from 1000 square packings, 26 Dec 19:35 UTC (1.5e-08 tighter, v333); wider-move hopper here 8.7e-09 and contact polish 3.8e-06 (v333); contact polish here 4.6e-08 (v334); jazivxt - Boxed In Sub, 27 Dec 06:18 UTC (1.9e-07 tighter, v336); Sargis Khachatryan (avazaku) - 977 squares: the cost of fixing overlaps, 27 Dec 07:00 UTC (1.9e-10 tighter, v336); prvsiyan - A Square Deal: Research to Verified Packings, 27 Dec 11:28 UTC (1.8e-08 tighter, v339); contact polish here 2.0e-10 (v340); seddik turki (seddiktrk) - Squares in Squares: Best Packings, 27 Dec 18:02 UTC (8.7e-10 tighter, v344); alessandro daldossi - A few hints from 1000 square packings, 27 Dec 23:07 UTC (4.0e-08 tighter, v348); contact polish here 2.0e-13 (v348); lucifer19 - Think. Select. Reclose, 28 Dec 17:26 UTC (2.2e-04 tighter, v358); wider-move hopper here 2.1e-06 and contact polish 3.4e-06 (v358); jazivxt - Boxed In Sub, 28 Dec 19:28 UTC (3.2e-05 tighter, v360); contact polish here 5.2e-11 (v360); jazivxt - Boxed In Sub, 29 Dec 07:29 UTC (1.7e-06 tighter, v367); wider-move hopper here 6.8e-08 and contact polish 6.0e-07 (v368); contact polish here 4.9e-10 (v369); contact polish here 2.7e-11 (v371); contact polish here 5.1e-11 (v372)",
+    "origin": "JoeGun (jonathan1506)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 966,
+   "rows_read": 966,
+   "lines": [
+    466097,
+    467062
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "3163dbd2ea257bdf1aa741d13d57b2942fd7c45eebfb79d63f51f349ca9e611e",
+   "side_ceil12": "31.562497134379",
+   "comment_side_ceil12": "31.562497134379",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "31.562661",
+    "where": "#1455"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [
+    {
+     "id": "T-569",
+     "rungs": "V3/C3",
+     "side_ceil12": "31.562661445573",
+     "above_side": "0.000164311",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-569",
+   "below_least_registered_by": "0.000164311",
+   "partition": {
+    "side_ceil12": "31.566352424938",
+    "author": "Sergio Fernández Rubio (GeiserX)",
+    "source_name": "GeiserX/squares-in-squares (data/submission-best.csv.gz, Kaggle ref 58514241)",
+    "below_by": "0.003855291"
+   },
+   "earlier_sides": {
+    "rows": 3,
+    "least": {
+     "value": "31.583782191753",
+     "source_id": "couzo-issue763-2026-10-23-recipes",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.021285057"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "31.562497134378035",
+    "credit": "JoeGun (jonathan1506) - Fault DP, FQ, Stretch; jazivxt - Boxed In Sub, 26 Dec 05:33 UTC (1.1e-04 tighter, v325); wider-move hopper here 9.1e-10 on jazivxt's row (v325); Sargis Khachatryan (avazaku) - 977 squares: the cost of fixing overlaps, 26 Dec 06:16 UTC (8.9e-09 tighter, v326); Akib Shaikh (akibshaikh07) - Squares in Squares | 22.047860 | Contact Search, 26 Dec 07:33 UTC (6.9e-10 tighter, v327); contact polish here 2.0e-10 on Akib Shaikh's row (v327); contact polish here 5.4e-12 (v329); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 26 Dec 20:11 UTC (1.1e-05 tighter, v333); contact polish here 8.8e-11 (v333); prvsiyan - A Square Deal: Research to Verified Packings, 27 Dec 04:34 UTC (2.3e-07 tighter, v335); wider-move hopper here 8.5e-09 and contact polish 1.3e-08 (v335); jazivxt - Boxed In Sub, 28 Dec 05:34 UTC (3.5e-06 tighter, v351); wider-move hopper here 7.6e-07 and contact polish 7.6e-07 on jazivxt's row (v351); proamari - Anatomy of the Best Packings (LB 22.04544), 28 Dec 13:28 UTC (2.4e-12 tighter, v355); contact polish here 2.2e-10 (v355); jazivxt - Boxed In Sub, 28 Dec 19:28 UTC (1.3e-09 tighter, v360)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  },
+  {
+   "n": 990,
+   "rows_read": 990,
+   "lines": [
+    489557,
+    490546
+   ],
+   "lines_contiguous": true,
+   "rows_sha256": "0c1b65742b1e331010ebe4665b62ab6c664b8227be18eb27d8ea33b84dc016a1",
+   "side_ceil12": "31.888642187194",
+   "comment_side_ceil12": "31.888642187194",
+   "comment_minus_side_ceil12_units": 0,
+   "comment_before": {
+    "side": "31.888760",
+    "where": "#1488"
+   },
+   "decided": false,
+   "accepted_on_both_routes": null,
+   "controls_refused_on_both_routes": null,
+   "jobs": [],
+   "register": [
+    {
+     "id": "T-582",
+     "rungs": "V3/C3",
+     "side_ceil12": "31.888759544718",
+     "above_side": "0.000117358",
+     "superseded_by": null
+    }
+   ],
+   "least_registered": "T-582",
+   "below_least_registered_by": "0.000117358",
+   "partition": {
+    "side_ceil12": "31.889084860464",
+    "author": "areebbb",
+    "source_name": "Kaggle competition notebook",
+    "below_by": "0.000442673"
+   },
+   "earlier_sides": {
+    "rows": 11,
+    "least": {
+     "value": "31.910156904043",
+     "source_id": "couzo-issue763-2026-10-23",
+     "disposition": "tracked-outside-case-corpus",
+     "below_by": "0.021514717"
+    }
+   },
+   "per_n_v335": {
+    "L_ours": "31.888642187193827",
+    "credit": "samanyu1808 - sis-submit v2 (certified + search), 5 Dec (tightened the earlier n = 990 by 1.4e-08); Malyshev Danil - Living Atlas of Tight Packings, 10 Dec 15:31 UTC (base: their Fresh Records Certified notebook) (2.3e-08 tighter, v140); search-loop hopper and contact polish here 1.1e-09 (v146); alessandro daldossi - A few hints from 1000 square packings, 19 Dec 01:43 UTC (3.7e-07 tighter, v227); contact polish here 8.0e-11 (v227); alessandro daldossi - A few hints from 1000 square packings, 22 Dec 03:04 UTC (2.2e-09 tighter, v270); jazivxt - Boxed In Sub, 28 Dec 19:28 UTC (1.3e-05 tighter, v360); wider-move hopper here 2.1e-07 and contact polish 4.9e-11 (v360); dennis6886 - Squares in Squares Verified Packing Lab, 29 Dec 04:29 UTC (2.1e-10 tighter, v365); contact polish here 1.1e-07 (v365); Ali Karbala (alikarbala) - Merge and Polish from Kaggle and GitHubs, 29 Dec 06:07 UTC (9.4e-09 tighter, v366); contact polish here 6.9e-11 (v366)",
+    "origin": "this notebook (Ross Wade's hopper, from others' layouts)",
+    "improved_here": "1"
+   }
+  }
+ ]
+}
