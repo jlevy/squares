@@ -1,0 +1,18 @@
+{
+ "corpus": "corpus-k21.json",
+ "table_sha256": "97b49e87619689de6b9cfce2bae725a2488dbd318c16880e75588c4d99fd7365",
+ "slack": 2097152,
+ "boxes": 10501,
+ "boxes_where_a_bound_differs": 1645,
+ "boxes_where_V_differs": 10497,
+ "largest_difference_of_a_bound_ticks": {
+  "paired": 4,
+  "first_order": 3,
+  "area_value": 0
+ },
+ "variation_V_ticks_per_unit": {
+  "largest_fall": 43,
+  "largest_rise": 0
+ },
+ "least_ratio_of_V": 0.8
+}

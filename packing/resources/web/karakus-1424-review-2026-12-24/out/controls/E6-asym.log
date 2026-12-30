@@ -1,0 +1,6 @@
+# 2026-12-30T05:22:00Z primary_k20 asym-k20.txt 
+# sha256 4d601bb864f5460402f13256fad8fc8a83c14a8a6e3d52f0289f37f55904da63
+# binary sha256 fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad, limit 60 CPU-s
+REJECTED: diagonal symmetry
+# user 0.000 s, sys 0.006 s, wall 0.006 s
+# exit 1

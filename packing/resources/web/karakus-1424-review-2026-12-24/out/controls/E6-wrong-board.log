@@ -1,0 +1,6 @@
+# 2026-12-30T05:22:00Z primary_k21 cover_k20.txt 
+# sha256 49e035fd26a5aed6b96421d79c6671b73d11fbcbfb4bc140f6820af75f326616
+# binary sha256 8a72bcf2274b399558df9ccde7e24b1340d9c65f5f713be76ff8d2111ba29623, limit 60 CPU-s
+REJECTED: wrong certificate type, board, mesh or scale
+# user 0.000 s, sys 0.002 s, wall 0.002 s
+# exit 1

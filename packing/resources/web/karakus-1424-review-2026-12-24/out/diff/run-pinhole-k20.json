@@ -1,0 +1,28 @@
+{
+ "corpus": "pinhole-k20.json",
+ "table_sha256": "8dee8baa7114fdd1bfd3b9a5bdd6d335ae7a687105a876487f95cf27d8176fee",
+ "side": 20,
+ "mesh": 24,
+ "slack": 2097152,
+ "by_kind": {
+  "tip": {
+   "boxes": 300,
+   "paired_bounds": 300,
+   "paired_positive": 0,
+   "paired_least_exact_minus_bound": 2348061434803,
+   "first_order_bounds": 214,
+   "first_order_positive": 0,
+   "first_order_least_exact_minus_bound": 2348061434809,
+   "area_boxes": 300,
+   "area_least_exact_minus_bound": 2097152.0,
+   "area_largest_drop_over_allowance": 0.06178134492451785
+  },
+  "skip": {
+   "boxes": 300,
+   "refused_by_prepare": 300
+  }
+ },
+ "violations": 0,
+ "first_violations": [],
+ "cpu_seconds": 0.0
+}

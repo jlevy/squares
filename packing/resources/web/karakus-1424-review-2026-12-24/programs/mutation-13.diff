@@ -1,0 +1,4 @@
+--- cover.h
++++ cover.h (M13)
+@@ -208 +207,0 @@
+-  for(int z=0;z<4;z++)qa+=shup(e[z].A,T-20);

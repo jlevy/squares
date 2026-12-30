@@ -1,0 +1,8 @@
+# 2026-12-30T05:31:24Z primary_k20 corner-full-k20.txt 
+# sha256 e9701e66e6327d6e745cd26d22befe7c24dcb047aae30ffb59a1f0f2eee8a38c
+# binary sha256 fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad, limit 900 CPU-s
+unresolved root 0 at 0 0 0, lower estimate -50645492105443
+K^2 - total mass = 19990563573352 / 2473901162496 = 8.080582957963795..., so c = 8
+REJECTED: unresolved box
+# user 0.010 s, sys 0.009 s, wall 0.023 s
+# exit 1

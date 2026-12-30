@@ -1,0 +1,20 @@
+Compiler cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Side 20, 392 tiles
+Traceback (most recent call last):
+  File "SCRATCH/run/srcB/verify.py", line 104, in <module>
+    main()
+    ~~~~^^
+  File "SCRATCH/run/srcB/verify.py", line 78, in main
+    check_board(side, args, cc)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "SCRATCH/run/srcB/verify.py", line 84, in check_board
+    table = quick(cert, side)
+  File "SCRATCH/run/srcB/audit.py", line 89, in quick
+    tab = table(path, side)
+  File "SCRATCH/run/srcB/audit.py", line 50, in table
+    check(sha256(buf).hexdigest() == DIGEST[side], 'certificate hash mismatch')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "SCRATCH/run/srcB/audit.py", line 43, in check
+    raise ValueError(what)
+ValueError: certificate hash mismatch
+# exit 1

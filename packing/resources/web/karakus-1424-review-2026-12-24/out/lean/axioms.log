@@ -1,0 +1,29 @@
+@minimumSide_353 : ∀ {w : Table 19 48}, w.mass = 3493142014025008 → w.Covers → minimumSide 353 = 19
+@minimumSide_392 : ∀ {w : Table 20 24}, w.mass = 969767858077376 → w.Covers → minimumSide 392 = 20
+@minimumSide_433 : ∀ {w : Table 21 24}, w.mass = 1071195987314708 → w.Covers → minimumSide 433 = 21
+@Table.exact_side : ∀ {k d n : ℕ} {w : Table k d}, w.Covers → w.mass < n * unitMass d → n ≤ k ^ 2 → minimumSide n = ↑k
+@SevenDeletions.exists_tilted : ∀ {n : ℕ} {x b : ℝ} (P : Packing (Fin n) x x),
+  0 ≤ x →
+    x < b →
+      ∃ tile,
+        (∀ (i : Fin n), (tile i).closedTile ⊆ rect b b) ∧
+          (∀ (i : Fin n), SevenDeletions.Tilted (tile i)) ∧
+            Pairwise fun i j => Disjoint (tile i).closedTile (tile j).closedTile
+def SquarePacking.Finite.EightDeletions.Table.Covers : {k d : ℕ} → Table k d → Prop :=
+fun {k d} w => ∀ (q : UnitSquare), q.closedTile ⊆ rect ↑k ↑k → SevenDeletions.Tilted q → ↑(unitMass d) ≤ w.score q
+def SquarePacking.Finite.SevenDeletions.Tilted : UnitSquare → Prop :=
+fun q => Real.sin q.angle ≠ 0 ∧ Real.cos q.angle ≠ 0
+def SquarePacking.minimumSide : ℕ → ℝ :=
+fun n => sInf (feasibleSides n)
+def SquarePacking.feasibleSides : ℕ → Set ℝ :=
+fun n => {x | 0 ≤ x ∧ Nonempty (Packing (Fin n) x x)}
+'SquarePacking.Finite.minimumSide_353' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.Finite.minimumSide_392' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.Finite.minimumSide_433' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.Finite.minimumSide_eight_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.Finite.EightDeletions.Table.exact_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.Finite.SevenDeletions.exists_tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m4.916s
+user	0m1.852s
+sys	0m1.008s

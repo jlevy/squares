@@ -1,0 +1,19 @@
+{
+ "table_sha256": "97b49e87619689de6b9cfce2bae725a2488dbd318c16880e75588c4d99fd7365",
+ "coarse_sha256": "55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed",
+ "side": 21,
+ "mesh": 24,
+ "coarse_side": 22,
+ "coarse_mesh": 12,
+ "cells": 63504,
+ "cells_equal": 0,
+ "cells_equal_and_not_zero": 0,
+ "largest_cell_difference_as_density": 0.37483270559459925,
+ "mean_cell_difference_as_density": 0.035796437576611814,
+ "line_entries": 2520,
+ "line_entries_equal": 0,
+ "largest_line_difference_as_density": 0.0409036292694509,
+ "mass_of_the_plain_cut": "11158070566567/25769803776",
+ "mass_of_the_plain_cut_float": 432.99012532484875,
+ "plain_cut_below_k2_minus_8": true
+}

@@ -1,0 +1,11 @@
+# 2026-12-30T06:00:21Z primary_k20 block44-30ppm-k20.txt 
+# sha256 afe9b913d0c60eb4bca4bab531f42729c00e444288cd23dd2647f814528f135f
+# binary sha256 fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad, limit 1500 CPU-s
+K^2 - total mass = 19792799520988 / 2473901162496 = 8.000642798929927..., so c = 8
+column  1/10  bounds 10442789  certified 5238625  outside 4419
+column  2/10  bounds 22296078  certified 11182513  outside 8812
+column  3/10  bounds 33061044  certified 16582243  outside 13198
+unresolved root 130246 at 11681421923569664 13368105290973184 442278552264704, lower estimate -3
+REJECTED: unresolved box
+# user 77.282 s, sys 0.044 s, wall 78.405 s
+# exit 1

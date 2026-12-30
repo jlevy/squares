@@ -1,0 +1,654 @@
+{
+ "corpus": "corpus-k21.json",
+ "table_sha256": "97b49e87619689de6b9cfce2bae725a2488dbd318c16880e75588c4d99fd7365",
+ "slack": 2097152,
+ "boxes": 300,
+ "points": 17700,
+ "violations": 0,
+ "largest_fall_over_allowance": 0.9809518592911152,
+ "area_least_exact_minus_bound": 2097149.75,
+ "total_least_exact_minus_bound": 2097177,
+ "cpu_seconds": 191.4,
+ "rows": [
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    17567138599735130,
+    17567140821251384,
+    0,
+    476746504729,
+    13514366765553,
+    13515507650725
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.9796254888006762,
+   "fall_over_allowance_at_59_points": 0.9809518592911152,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    3625919009478298,
+    3625957676551692,
+    4307480713007512,
+    4308076494033654,
+    38625238201389,
+    38628193622991
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.9326302192583127,
+   "fall_over_allowance_at_59_points": 0.9428488304127725,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    10542185723671857,
+    10542360372044783,
+    0,
+    1383436122527,
+    56965538033209,
+    56970286494405
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.73637265374809,
+   "fall_over_allowance_at_59_points": 0.8148782540110151,
+   "area_least_exact_minus_bound": 2097151.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    2007951233262328,
+    2016373790644376,
+    37150193138646247,
+    37150233852920401,
+    66140334794723,
+    66162748427373
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.4907946184049002,
+   "fall_over_allowance_at_59_points": 0.512320256020862,
+   "area_least_exact_minus_bound": 2097155.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    6973331580968010,
+    6973379364380679,
+    5980074251882612,
+    5984158080786771,
+    71958644509280,
+    71975835417573
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.46240649696693387,
+   "fall_over_allowance_at_59_points": 0.4669334542561337,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    7900315773664724,
+    7900315773664724,
+    32448351962476422,
+    32448351962476422,
+    49364688832506,
+    52106777988833
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.461388582086062,
+   "fall_over_allowance_at_59_points": 0.461388582086062,
+   "area_least_exact_minus_bound": 2097155.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    16019762864767240,
+    16019843180697865,
+    8163103315641603,
+    8164777571385191,
+    56616313106877,
+    56619159497871
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.4004707925273636,
+   "fall_over_allowance_at_59_points": 0.42825511282175044,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    6210002399415008,
+    6210002399415008,
+    34380887302093546,
+    34380887302093546,
+    55072408231176,
+    55645797950120
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.4227888973702367,
+   "fall_over_allowance_at_59_points": 0.4227888973702367,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    30493794517674835,
+    30493794517674835,
+    3843524160543114,
+    3843524160543114,
+    16213265167726,
+    16738324430275
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.4154274301690611,
+   "fall_over_allowance_at_59_points": 0.4154274301690611,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    1565442426097179,
+    1565442426097179,
+    3650085555769449,
+    3650085555769449,
+    261070521443845,
+    263022600293699
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.4137260461053187,
+   "fall_over_allowance_at_59_points": 0.4137260461053187,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    11779878256961292,
+    11779886695014754,
+    2047536413531248,
+    2047808248001346,
+    183524040775080,
+    183525114218288
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.36758536227974853,
+   "fall_over_allowance_at_59_points": 0.3930401055395962,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    13106161347060216,
+    13109359196187809,
+    2501385773485154,
+    2501559283001861,
+    145480020154120,
+    145483834733461
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.3522210729225663,
+   "fall_over_allowance_at_59_points": 0.3701607854429772,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    7791084888252610,
+    7791084888252610,
+    30736659563527223,
+    30736659563527223,
+    14958440872273,
+    17049862493070
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.35889454388503933,
+   "fall_over_allowance_at_59_points": 0.35889454388503933,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    0,
+    12149320480998,
+    12808081796357648,
+    12809867849278227,
+    61456914256764,
+    63753038185908
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.16837289227804594,
+   "fall_over_allowance_at_59_points": 0.3410330662951753,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    13510798882111488,
+    13510798882111488,
+    12666373951979520,
+    12666373951979520,
+    98747459241993,
+    99447987552772
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.3096141585300273,
+   "fall_over_allowance_at_59_points": 0.3096141585300273,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    5194730108482746,
+    5194747692996522,
+    1498593337694560,
+    1498775505599617,
+    466358908181580,
+    466360622606249
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.29947648239165753,
+   "fall_over_allowance_at_59_points": 0.3032938289629074,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    34860879521050536,
+    34861058070371399,
+    3386432846653682,
+    3394127988643989,
+    59969390888292,
+    61113564312913
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.1738519084980703,
+   "fall_over_allowance_at_59_points": 0.3030367083128078,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    295578870896019,
+    295858171324668,
+    14073729435078638,
+    14073884407285673,
+    310094362750449,
+    310107742854160
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.21893180634106546,
+   "fall_over_allowance_at_59_points": 0.3004982858857582,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    37024341805292543,
+    37024341805292543,
+    23737638711091346,
+    23737638711091346,
+    34650406503344,
+    35231312509374
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.2994208722817444,
+   "fall_over_allowance_at_59_points": 0.2994208722817444,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    4924150440334625,
+    4924150440334625,
+    19683486861357637,
+    19683486861357637,
+    40128539630489,
+    41443795286682
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.29575759156202547,
+   "fall_over_allowance_at_59_points": 0.29575759156202547,
+   "area_least_exact_minus_bound": 2097155.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    20266198323167232,
+    20266198323167232,
+    4812049401290688,
+    4812049401290688,
+    64051820688084,
+    65229862890285
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.294192324840963,
+   "fall_over_allowance_at_59_points": 0.294192324840963,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    9485001049156540,
+    9485001049156540,
+    3349641704132353,
+    3349641704132353,
+    91322781969923,
+    96926532280364
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.29092836179380344,
+   "fall_over_allowance_at_59_points": 0.29092836179380344,
+   "area_least_exact_minus_bound": 2097152.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    23643898043695104,
+    23644006646027564,
+    22898704534907642,
+    22898722506059648,
+    5054631561233,
+    5065395936108
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.25084309345423944,
+   "fall_over_allowance_at_59_points": 0.27452501409340374,
+   "area_least_exact_minus_bound": 2097152.0,
+   "violations": 0
+  },
+  {
+   "kind": "parent",
+   "chosen_by": "ratio",
+   "box": [
+    29871531903418368,
+    29889124089462784,
+    0,
+    17592186044416,
+    114349209288704,
+    116548232544256
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.16231633653766503,
+   "fall_over_allowance_at_59_points": 0.2698804234994764,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    27929218114570177,
+    27929218114570177,
+    27602762860671296,
+    27602762860671296,
+    43279794281451,
+    43360132728735
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.2664469455932153,
+   "fall_over_allowance_at_59_points": 0.2664469455932153,
+   "area_least_exact_minus_bound": 2097155.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    21298920633308721,
+    21299523756281849,
+    33212041138923173,
+    33217760730941271,
+    158441306644462,
+    158478049544726
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.24391950316713654,
+   "fall_over_allowance_at_59_points": 0.26564684527188775,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    6755399441055744,
+    6755451246394534,
+    10133308869632586,
+    10133339256672543,
+    17450473628484,
+    17452073184873
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.2369568029247718,
+   "fall_over_allowance_at_59_points": 0.2607641808862845,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    590016232909386,
+    590129489062769,
+    27068995868670235,
+    27069085828063212,
+    351622457056877,
+    351624430338795
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.21935257529074348,
+   "fall_over_allowance_at_59_points": 0.25502911599173916,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    17699460269042006,
+    17701124193912171,
+    23153960513573199,
+    23157153081612696,
+    70534209343446,
+    70586089763528
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.18981112513375048,
+   "fall_over_allowance_at_59_points": 0.25494411890139007,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    23862348099552718,
+    23862460575398282,
+    1873542257946293,
+    1877221870378950,
+    214410821623785,
+    214720429446261
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.2424916689745567,
+   "fall_over_allowance_at_59_points": 0.24954864444670388,
+   "area_least_exact_minus_bound": 2097152.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    7163373688448491,
+    7163373688448491,
+    1603657634763931,
+    1603657634763931,
+    102245844134801,
+    102535518667153
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.24794474001478276,
+   "fall_over_allowance_at_59_points": 0.24794474001478276,
+   "area_least_exact_minus_bound": 2097152.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    21777488834753378,
+    21777488834753378,
+    6755399441055744,
+    6755399441055744,
+    29541092090167,
+    29910636190780
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.24390398930947607,
+   "fall_over_allowance_at_59_points": 0.24390398930947607,
+   "area_least_exact_minus_bound": 2097152.0,
+   "violations": 0
+  },
+  {
+   "kind": "angle",
+   "chosen_by": "ratio",
+   "box": [
+    14777436277309440,
+    14777436277309440,
+    7820506215559529,
+    7820506215559529,
+    24778298236380,
+    29363793133186
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.2422465960375234,
+   "fall_over_allowance_at_59_points": 0.2422465960375234,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    23221765336967029,
+    23221933927479909,
+    18419621350790849,
+    18420549136015037,
+    58799987218985,
+    58801452183792
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.22185870688634604,
+   "fall_over_allowance_at_59_points": 0.24108068241950417,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    23643898043695104,
+    23643986363765220,
+    10133099161583616,
+    10133710801094334,
+    75586917180328,
+    75624440480614
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.2144938441050652,
+   "fall_over_allowance_at_59_points": 0.2394039086064401,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    1572897649197175,
+    1585607026492165,
+    10171080725909748,
+    10199460708103427,
+    243684845994336,
+    243823513770833
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.18909460318207247,
+   "fall_over_allowance_at_59_points": 0.2383305384321246,
+   "area_least_exact_minus_bound": 2097156.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    12258121713980594,
+    12258535560031585,
+    6323821103449628,
+    6323840810755912,
+    70244246803317,
+    70449618624301
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.23416417269006712,
+   "fall_over_allowance_at_59_points": 0.23710813029863423,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    14521093216578858,
+    14540540244922295,
+    16339282090224374,
+    16406470640200394,
+    456068723277423,
+    456224989929437
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.21358956527376127,
+   "fall_over_allowance_at_59_points": 0.2350041058839708,
+   "area_least_exact_minus_bound": 2097154.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    25759404655256225,
+    25759456118581014,
+    16892737719409382,
+    16892767828750192,
+    29364254439022,
+    29550104269504
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.17974911498915058,
+   "fall_over_allowance_at_59_points": 0.23393189552313912,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  },
+  {
+   "kind": "random",
+   "chosen_by": "ratio",
+   "box": [
+    37154446571411196,
+    37154471262690923,
+    7023336386192621,
+    7023847411802279,
+    49940669057621,
+    49946436978376
+   ],
+   "fall_over_allowance_at_the_corpus_points": 0.21269362581452875,
+   "fall_over_allowance_at_59_points": 0.23374012265107055,
+   "area_least_exact_minus_bound": 2097153.0,
+   "violations": 0
+  }
+ ]
+}

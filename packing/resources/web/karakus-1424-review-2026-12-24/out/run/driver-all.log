@@ -1,0 +1,136 @@
+# 2026-12-30T05:08:17Z verify.py --all --jobs 1
+Compiler cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Side 19, 353 tiles
+Table SHA-256 f2fd1c1bed682773db83b279fa4e107ca5d8b8949c2ce12384c2b5df85cabf58
+Mass 218321375876563/618475290624 < 353. Slack 401713709/618475290624
+Lightest full line 137595730587/34359738368 4.004562814574456
+187489 limiting locations. Least excess 73120705/9895604649984 at (144/48, 336/48).
+Challenge pose 7/10 18/5 1/3 mass minus 1 9.3853204349317e-05
+Challenge pose 8/3 32/35 4/21 mass minus 1 0.00015019168855776437
+Challenge pose 33/34 49/43 8/53 mass minus 1 0.00026744773993653357
+Challenge pose 13/22 150/19 4/13 mass minus 1 0.00016501981563033646
+Challenge pose 131/48 17/29 2/7 mass minus 1 4.0586322492625426e-05
+Challenge pose 13/23 31/36 7/25 mass minus 1 0.0001428122243309364
+Starting primary subdivision.
+K^2 - total mass = 79171264619216 / 9895604649984 = 8.000649522648826..., so c = 8
+column  1/9  bounds 17646954  certified 8840005  outside 1936
+column  2/9  bounds 37627373  certified 18845943  outside 5471
+column  3/9  bounds 55252161  certified 27674347  outside 8443
+column  4/9  bounds 78935036  certified 39531535  outside 11934
+column  5/9  bounds 102710455  certified 51434420  outside 16575
+column  6/9  bounds 127427469  certified 63807914  outside 21593
+column  7/9  bounds 152369106  certified 76292881  outside 28288
+column  8/9  bounds 176304651  certified 88274248  outside 36091
+column  9/9  bounds 198747289  certified 99489615  outside 82987
+roots 314928 splits 99257674 first 89965698 paired 9523917 outside 82987 open 0 minimum 1538
+PASS: s(353) = 19
+primary finished in 629.20 s
+Starting alternate subdivision.
+K^2 - total mass = 79171264619216 / 9895604649984 = 8.000649522648826..., so c = 8
+column  1/9  bounds 18428283  certified 9230280  outside 7899
+column  2/9  bounds 37713167  certified 18887464  outside 18591
+column  3/9  bounds 55436526  certified 27766654  outside 23746
+column  4/9  bounds 78394074  certified 39262593  outside 29592
+column  5/9  bounds 101747889  certified 50956258  outside 36253
+column  6/9  bounds 125776974  certified 62987417  outside 43196
+column  7/9  bounds 150169298  certified 75199503  outside 51524
+column  8/9  bounds 173954092  certified 87107211  outside 61078
+column  9/9  bounds 194730052  certified 97482629  outside 126378
+roots 361584 splits 97247423 first 88500343 paired 8982286 outside 126378 open 0 minimum 138
+PASS: s(353) = 19
+alternate finished in 769.39 s
+160 rational placements against 80 boxes. Centre area error below 5 ticks.
+Finite lower bounds from the first-order and paired tests, respectively, 61 and 80.
+Rational placement diagnostics passed.
+PASS: s(353) = 19
+Side 20, 392 tiles
+Table SHA-256 49e035fd26a5aed6b96421d79c6671b73d11fbcbfb4bc140f6820af75f326616
+Mass 15152622782459/38654705664 < 392. Slack 21837829/38654705664
+Lightest full line 51682350437/12884901888 4.01107830593052
+52441 limiting locations. Least excess 29190437/2473901162496 at (120/24, 72/24).
+Challenge pose 7/10 18/5 1/3 mass minus 1 1.3199438769704472e-05
+Challenge pose 4.40378089462 8.91174425133 0.085574624307 mass minus 1 2.330939258335302e-05
+Challenge pose 0.500714442070 0.800964952719 0.398639681831 mass minus 1 2.5876243663851816e-05
+Challenge pose 0.792893178130 0.500000004443 0.414213486825 mass minus 1 0.0001240443581383071
+Challenge pose 1.318249217902 0.908322461983 0.188103954407 mass minus 1 1.2400007851388288e-05
+Challenge pose 2.95155865 3.998828875 0.0257517 mass minus 1 4.508013059646269e-05
+Starting primary subdivision.
+K^2 - total mass = 19792606921024 / 2473901162496 = 8.000564946198008..., so c = 8
+column  1/10  bounds 10442789  certified 5238625  outside 4419
+column  2/10  bounds 22296078  certified 11182513  outside 8812
+column  3/10  bounds 33060278  certified 16581860  outside 13198
+column  4/10  bounds 44698133  certified 22417960  outside 17733
+column  5/10  bounds 56657757  certified 28414708  outside 22741
+column  6/10  bounds 68625240  certified 34415167  outside 28186
+column  7/10  bounds 81075898  certified 40657150  outside 33758
+column  8/10  bounds 94990777  certified 47630891  outside 40035
+column  9/10  bounds 109093337  certified 54698390  outside 46477
+column 10/10  bounds 113299292  certified 56795568  outside 96956
+roots 388800 splits 56503724 first 49333128 paired 7462440 outside 96956 open 0 minimum 18617
+PASS: s(392) = 20
+primary finished in 228.90 s
+Starting alternate subdivision.
+K^2 - total mass = 19792606921024 / 2473901162496 = 8.000564946198008..., so c = 8
+column  1/10  bounds 7544256  certified 3793422  outside 2052
+column  2/10  bounds 18608459  certified 9346588  outside 4563
+column  3/10  bounds 28511517  certified 14319246  outside 6945
+column  4/10  bounds 39553911  certified 19861472  outside 9527
+column  5/10  bounds 51248879  certified 25729820  outside 12439
+column  6/10  bounds 62484104  certified 31368119  outside 15706
+column  7/10  bounds 73757776  certified 37025511  outside 19234
+column  8/10  bounds 85911494  certified 43122819  outside 22976
+column  9/10  bounds 99565274  certified 49969757  outside 27520
+column 10/10  bounds 110498548  certified 55441724  outside 61500
+roots 446400 splits 55056824 first 48215379 paired 7226345 outside 61500 open 0 minimum 2411
+PASS: s(392) = 20
+alternate finished in 271.21 s
+384 rational placements against 192 boxes. Centre area error below 6 ticks.
+Finite lower bounds from the first-order and paired tests, respectively, 159 and 192.
+Rational placement diagnostics passed.
+PASS: s(392) = 20
+Side 21, 433 tiles
+Table SHA-256 97b49e87619689de6b9cfce2bae725a2488dbd318c16880e75588c4d99fd7365
+Mass 267798996828677/618475290624 < 433. Slack 804011515/618475290624
+Lightest full line 103670431633/25769803776 4.02294222083098
+58081 limiting locations. Least excess 41582754/2473901162496 at (120/24, 48/24).
+Challenge pose 6.89620095571649 2.45610294364167 0.11954940302698 mass minus 1 5.000952302504795e-05
+Challenge pose 6.77171837719393 0.98932274714146 0.07366249647198 mass minus 1 1.7000217418274797e-05
+Challenge pose 6.76346768843073 0.98808138683899 0.08333333279607 mass minus 1 3.4453210010598704e-05
+Starting primary subdivision.
+K^2 - total mass = 19794425346028 / 2473901162496 = 8.001299989712101..., so c = 8
+column  1/11  bounds 16445057  certified 8240629  outside 6567
+column  2/11  bounds 27038793  certified 13555062  outside 14205
+column  3/11  bounds 36796907  certified 18451786  outside 21639
+column  4/11  bounds 47319884  certified 23731122  outside 28712
+column  5/11  bounds 57228133  certified 28703098  outside 35777
+column  6/11  bounds 68112639  certified 34162979  outside 43289
+column  7/11  bounds 78068955  certified 39158300  outside 51731
+column  8/11  bounds 88891749  certified 44586442  outside 61009
+column  9/11  bounds 100587035  certified 50450692  outside 70563
+column 10/11  bounds 111085244  certified 55702982  outside 106960
+column 11/11  bounds 111098624  certified 55705702  outside 157668
+roots 470448 splits 55392922 first 47456273 paired 8249429 outside 157668 open 0 minimum 437
+PASS: s(433) = 21
+primary finished in 231.99 s
+Starting alternate subdivision.
+K^2 - total mass = 19794425346028 / 2473901162496 = 8.001299989712101..., so c = 8
+column  1/11  bounds 13238095  certified 6641642  outside 3915
+column  2/11  bounds 23454176  certified 11771865  outside 8654
+column  3/11  bounds 32485258  certified 16309573  outside 13424
+column  4/11  bounds 42517025  certified 21347532  outside 18377
+column  5/11  bounds 52287766  certified 26254908  outside 23470
+column  6/11  bounds 62073077  certified 31169379  outside 28943
+column  7/11  bounds 71498162  certified 35903426  outside 35038
+column  8/11  bounds 81203543  certified 40777104  outside 42167
+column  9/11  bounds 92005516  certified 46198888  outside 49676
+column 10/11  bounds 103403813  certified 51918919  outside 57015
+column 11/11  bounds 108293164  certified 54358055  outside 117198
+roots 540144 splits 53935109 first 46228215 paired 8129840 outside 117198 open 0 minimum 4078
+PASS: s(433) = 21
+alternate finished in 268.42 s
+384 rational placements against 192 boxes. Centre area error below 6 ticks.
+Finite lower bounds from the first-order and paired tests, respectively, 154 and 192.
+Rational placement diagnostics passed.
+PASS: s(433) = 21
+# user 2497.938 s, sys 1.220 s, wall 2517.582 s
+# exit 0 2026-12-30T05:50:14Z

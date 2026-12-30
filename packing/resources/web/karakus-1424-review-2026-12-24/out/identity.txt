@@ -1,0 +1,74 @@
+# Identity of the material of issue 1424, as read on 2026-12-30 (lane-r1424).
+Hakkush-07/square-packing   commit 182e923753df4b49286f67a5726b23400e8812ce   tree 6ed5a5bc6a6cb1f149fb387afcb28343ca5a6055
+  committed 2026-12-24T14:10:41+03:00, "s(k^2-8)=k for k=19,20,21"
+  folder verification/external/eight-deletions: tree 2d30df8f144257af979f15645f97c16f3aa53660, 13 files
+  head of the default branch when cloned on 2026-12-30: fb098468dd0c894b28db1ca261bce46affb1d104 (2026-12-30T01:41:36+03:00, "lim c*(k)/k^(3/8) result, and reorganization of the papers and documents")
+
+SHA-256 of the files of the folder at the pin (written out of Git objects, no checkout), with line counts:
+14d68174ab5d45e3d40f3b6f2a8ab65b0964c8f58ab36e2ecbcacfd5edd4c053  Check.lean   (48 lines)
+324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a  Joost-MIT.txt   (21 lines)
+183b281940bfddf1aaebc0a0115bc90011180bfcc96005bfbec2c881f73dee41  PROOF.md   (280 lines)
+03cd0d0223f2d5cda055f83f2578a568cb2daaf54539520db20cc55f02e339e3  README.md   (53 lines)
+f41abeef834913cd3bd799bacdbe74ce8be4367d91a6325b719a2bd7a2b06cbf  asa-MIT.txt   (21 lines)
+3e9f9680aa24c31205bec22a588c722224b26b156c9a5583226fecd35e087b4b  audit.py   (246 lines)
+871c0e65318ecde680754ed06edf27d444303205397885163c4d746e9a059d07  cover.h   (418 lines)
+f2fd1c1bed682773db83b279fa4e107ca5d8b8949c2ce12384c2b5df85cabf58  cover_k19.txt   (466 lines)
+49e035fd26a5aed6b96421d79c6671b73d11fbcbfb4bc140f6820af75f326616  cover_k20.txt   (251 lines)
+97b49e87619689de6b9cfce2bae725a2488dbd318c16880e75588c4d99fd7365  cover_k21.txt   (263 lines)
+39f702c7ec95450115e4ffd14c5a3eb825e7d28bffa853f03ff929062a4676ee  probe.c   (18 lines)
+3a190a018e7921c38c81af1b1c03fd66c74408476bd33f6c83c4d315828462a0  verify.c   (105 lines)
+8eb30718b7b234e108012d298575c27bf8def0decfba67c30ec6e2490cc459ea  verify.py   (104 lines)
+
+SHA-256 of the Lean files read and built (at the pin):
+05fca3e0ba9bca3cecd6165408441ba63fb75a1caf457dfe523110b62bd0302b  SquarePacking/Finite/EightDeletions.lean
+e79e291634915b70fa059350f2583377ee95ef6442cb1e1183207fb3e827a4db  SquarePacking/Finite/SevenDeletions/Tilt.lean
+74fcd9a388ee25c10540ef40570e423f26540da5f7629f8d6767066afed51500  SquarePacking/Finite/StrictCover.lean
+9ecff2573488ff496e0637eb9e02f114fea945e0d12d8c12ba69c5c0af96b8e2  SquarePacking/Deficiency/Basic.lean
+1f3819f5394220acd6c6312fc16f161e5979f4cd7ab81edb4b1036ffee1e990e  SquarePacking/Geometry/Basic.lean
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+5a74e8b8e20dce2b7734918a13289e4921529a2d69b82526806786818d4c5fcb  lake-manifest.json
+a07f14088251e64a78159ee03c5c6665707450d1dd9d738ad0c0ce719250fa58  lakefile.toml
+
+Commits of the repository after the pin that touch the folder (git log 182e923753df4b49286f67a5726b23400e8812ce..fb098468dd0c -- verification/external/eight-deletions):
+  5debee2a3b81029fbfd02e76bcaa2fa7701f902f 2026-12-26T16:47:40+03:00 "reorganization"
+  eded2dcbab72b6fbb4a9354e29db55b1489490a9 2026-12-25T11:42:42+03:00 "s(281)=17, s(316)=18"
+Files of the folder that differ between the pin and that head (git diff --stat):
+   verification/external/eight-deletions/Check.lean   |   49 +-
+   verification/external/eight-deletions/PROOF.md     |    2 +-
+   verification/external/eight-deletions/README.md    |    8 +-
+   20 files changed, 3711 insertions(+), 5 deletions(-)
+  plus the new directory selectors/ (17 files), the material of issue 1447
+  cover.h, verify.c, verify.py, audit.py, probe.c and the three tables are the same blobs at both commits:
+    cover.h  216387ce1d7e  216387ce1d7e
+    verify.c  2698c0f0797b  2698c0f0797b
+    verify.py  8bd7899ae1ca  8bd7899ae1ca
+    audit.py  9e3149720d24  9e3149720d24
+    probe.c  cae09e5daf8c  cae09e5daf8c
+    cover_k19.txt  f6c9d44be426  f6c9d44be426
+    cover_k20.txt  5c8737407ae3  5c8737407ae3
+    cover_k21.txt  c5f8cd48bb62  c5f8cd48bb62
+
+The verifier's two ancestors, as the reviews of issues 1416 and 1405 pinned them:
+JoostdeWinter/square-packing   commit 97b89e9a519832ac046898290b77a35e8565c92a
+6dc131cec86585558550ed529f0c1465a40078103d886218b3f052fcfeae9819  s476_proof/src/cover.h
+40fbdbb984a897b9b2a5eafb2f39daa35959118a859e495bbd62f00a2718e4ae  s476_proof/src/search.c
+55854bd30375177610b2dcba338ffd6f64c43f125777fafbb15df06a0dc578ed  s476_proof/original/certificates/cover_k22.txt
+asa20261224/squares-k2-minus-8   commit c393827610a703c1f017c534c4a9905e49971070
+b6b4fd2e05813b34abff773b9c907656f91541847c5e6ef86c1dc896221a6efc  exact/verify_exact.c
+
+Line counts of diff between this folder's files and their ancestors (diff | grep -c '^[<>]'):
+  cover.h against de Winter's src/cover.h: 79 lines
+  verify.c against de Winter's src/search.c: 15 lines
+
+Binaries built here from the unchanged verify.c (gcc 13.3.0, -std=gnu11 -O3 -DBOARD=K -DALTERNATE=A and the driver's sanitizer options), SHA-256:
+  933e805375829154dee057a2c0829597714c19f2dac99da24a760f04e39c0cc4  primary_k19
+  fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad  primary_k20
+  8a72bcf2274b399558df9ccde7e24b1340d9c65f5f713be76ff8d2111ba29623  primary_k21
+  ced286e5fbca0f08bed3168dbff2f2c17fc2539ec6f77ffaa164058d4622c12b  alternate_k19
+  19b8521ad7d5a6fab2533373ad2bb87d4f95f80647b178f71898cf223a62b2ef  alternate_k20
+  72cbfcb78c5c97e93cd13165bd0f0ca2fc0eb87f7cbdef6aecbe2f61e1dbd584  alternate_k21
+  d6d9c65d44cc3ec77e0d5af1f0f139e2ef967163d0a3da6376040299bb413863  asan_primary_k19
+  1ff431992f994f1640fba71d1cf31043c58c92e090e1e236726d64f916b2beb3  asan_primary_k20
+  asan_primary_k*: -O2 -g -fsanitize=address,undefined,bounds -fno-sanitize-recover=all
+
+Lean: leanprover/lean4:v4.36.0; Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release); Mathlib rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842 with its build cache

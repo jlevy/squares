@@ -1,0 +1,37 @@
+{
+ "sha256": "a51624d94256189a088522bee40954745bd4eefe8d6429cb3cea7eb171c7fe76",
+ "header": "FINITE 21 12 4294967296",
+ "side": 21,
+ "mesh": 12,
+ "table": [
+  126,
+  126
+ ],
+ "line_rows": 10,
+ "entries_min_max": [
+  0,
+  26335589807
+ ],
+ "cell_density_max": 6.131732325768098,
+ "line_density_max": 1.9051241234410554,
+ "cells_zero": 2038,
+ "cells": 15876,
+ "line_entries_zero": 27,
+ "line_entries": 1260,
+ "all_entries_from_0_to_2_pow_35": true,
+ "diagonal_symmetric": true,
+ "constant_on_2_by_2_blocks": false,
+ "blocks_2_by_2_not_constant": 3668,
+ "blocks_2_by_2": 3969,
+ "area_units_of_1_over_M2_scale": 167732865921384,
+ "line_units_of_1_over_M_scale": 8338402306352,
+ "mass": "11158070566567/25769803776",
+ "mass_float": 432.99012532484875,
+ "mass_to_12_places": "432990125324848",
+ "area_part_float": 271.20382732211147,
+ "line_part_float": 161.78629800273725,
+ "k2_minus_8_less_mass": "254468441/25769803776",
+ "k2_minus_8_less_mass_float": 0.009874675151271125,
+ "k2_less_mass_float": 8.009874675151272,
+ "mass_below_k2_minus_8": true
+}
