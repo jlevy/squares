@@ -65342,7 +65342,7 @@ issues:
     version 4, both CC BY 4.0. It also points to a shorter packing of 818 (side 28.993788) in Donutlol720/squaresinsquares,
     left out of the archive because no licence file was found there. It says packing-witness verify passed
     on all 23 files at ac303ae4 and that Claude Opus 5.6 made the comparison and the certificates.'
-  read_through: '2026-12-29T23:17:20Z'
+  read_through: '2026-12-30T04:55:16Z'
   results:
   - key: kaggle-17-goodpjw2008-v324
     claim: 'Public packings in goodpjw2008''s Kaggle dataset Squares in Squares Union and Register Packings,
@@ -65468,6 +65468,35 @@ issues:
     - think-pu2m
     - think-m4ot
     - think-31o1
+  - url: https://github.com/jlevy/squares/issues/1488#issuecomment-8210416398
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: kaggle-17-goodpjw2008-v324
+      id: T-581
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: kaggle-17-goodpjw2008-v324
+      id: E-kaggle-1488-goodpjw2008-v324-exact-feasibility
+      status: confirmed
+    - result: kaggle-6-miranda-v4
+      id: T-582
+      verification: V3
+      confirmation: C3
+      status: confirmed
+      position: current
+    - result: kaggle-6-miranda-v4
+      id: E-kaggle-1488-miranda-v4-exact-feasibility
+      status: confirmed
+    - result: donutlol720-n818
+    - result: goodpjw2008-v330-n818
+    - result: goodpjw2008-v335-19-counts
+    beads:
+    - think-pu2m
+    - think-m4ot
   blocked:
     type: owner-decision
     reason: >-
@@ -65581,7 +65610,31 @@ issues:
     and the credit at each count, which per_n.csv gives as a chain of files
     with an origin (jazivxt at 730 and 877, alikarbala at 754, samanyu1808 at 627 and 809, JoeGun
     at 842, 901 and 962, and goodpjw2008''s own notebook, Ross Wade''s hopper from others''
-    layouts, at the other eleven). Adoption waits on think-m4ot.'
+    layouts, at the other eleven). Adoption waits on think-m4ot.
+
+    The project''s follow-up of 30 December 2026 (04:55:16Z, issuecomment-8210416398), posted from
+    the jlevy account by coord-1225 (think-sy2r) after the deploy of 8341927b10, the merge of pull
+    request 1507 (Pages deployment 8950152889, success 04:43:39Z; `check_published_site --commit
+    8341927b10` 11,589 of 11,589); read_through moves to it, and the follow-up owed for Joost de
+    Winter''s two comments of 29 December, on 818 (13:26:49Z) and on version 335 (23:17:20Z), is
+    no longer owed (stage 7 of pull request 1507, lane-bq-1230, under think-sy2r and coord-1225).
+    The issue stays open on the owner''s decisions its block records, and still carries the label
+    blocked:owner-decision. Its text started from `check_requests --draft 1488` as rendered on main
+    at 8341927b10, with an opening line and one paragraph added by hand and the model names of the
+    818 comment left out. It says both comments are read into the record and that T-581 and T-582
+    are unchanged: it states each at V3/C3, confirmed and current, as check_requests derives them,
+    and E-kaggle-1488-goodpjw2008-v324-exact-feasibility and
+    E-kaggle-1488-miranda-v4-exact-feasibility confirmed. It gives the Donutlol720 pointer as not
+    fetched, the version 330 packing at 818 as checked and not registered, and the version 335
+    packings at 19 counts as read, five decided (303, 366, 627, 730 and 754) and not registered,
+    each in its result''s words, with A2 (think-752p) and the credit the owner''s on think-pu2m and
+    adoption on think-m4ot. Its added paragraph says the other 14 counts would take about 2.8
+    CPU-hours to decide with their controls, and whether they are run is the owner''s
+    (think-pu2m); that per_n.csv gives a leaderboard side below its own at 16 of the 19 counts, all
+    but 366, 909 and 917, with no public coordinates and not checked; and that where the table''s
+    earlier side is #1279''s or #1422''s the record holds no side of that issue at the count. It
+    names think-pu2m and think-m4ot as owning what remains, and asks nothing, so no awaiting_author
+    is recorded.'
 - number: 1489
   title: Exact value s(41) = 6.926693094468802…
   author: JoostdeWinter
@@ -66788,7 +66841,7 @@ issues:
     k. At Hakkush-07/square-packing fb098468dd0c894b28db1ca261bce46affb1d104. Retained and
     held as pending intake A-049 and A-050, not registered; the review and the build are
     owed.
-  read_through: '2026-12-29T22:58:45Z'
+  read_through: '2026-12-30T04:55:17Z'
   results:
   - key: sharp-lower-bound-three-eighths
     claim: >-
@@ -66838,7 +66891,19 @@ issues:
     queued: false
   beads: [think-6eev, think-is5b]
   answer_bead: think-6eev
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1505#issuecomment-8210416609
+    date: '2026-12-30'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: sharp-lower-bound-three-eighths
+    - result: limit-three-eighths
+    - result: hosono-matching-upper-bound
+    beads:
+    - think-is5b
+    - think-6eev
+    - think-kqi1
   close_when: >-
     The acknowledgement names A-049 and A-050, the hypothesis A-050 takes from A-024, and
     the beads that own the review, the build and the registration decision.
@@ -66870,6 +66935,30 @@ issues:
     The Stage 4 review is think-is5b, opened on 30 December 2026 from review A of pull
     request 1507 (A3), as think-5u5y, think-9mpy and think-hd1g were for #1491 to #1493; the
     build and the registration decision stay with think-6eev and think-kqi1.
+
+    The project's acknowledgement of 30 December 2026 (04:55:17Z, issuecomment-8210416609),
+    its first reply on the issue, posted from the jlevy account by coord-1225 (think-sy2r)
+    after the deploy of 8341927b10, the merge of pull request 1507 (Pages deployment
+    8950152889, success 04:43:39Z; `check_published_site --commit 8341927b10` 11,589 of
+    11,589); read_through moves to it (stage 7 of pull request 1507, lane-bq-1230, under
+    think-sy2r and coord-1225). The issue stays open while A-049 and A-050 are queued. Its
+    text started from `check_requests --draft 1505` as rendered on main at 8341927b10, with
+    two paragraphs added by hand and the links on main widened to the asymptotic rows, the
+    open questions and the retained source. It gives each of the three results in its
+    not_registered words: A-049 with no hypothesis and no threshold, pending intake beside
+    Q-010; A-050 under the hypothesis that grid_limsup_of_hosono derives from A-024's
+    Theorem 2, so standing no higher than A-049 and A-024 together; and Hosono's bound as
+    A-024, already held. Its added paragraphs say that only the Lean statements were read
+    and nothing was built or run, that cStar and packingDeficiency are the issue's c*(k) and
+    D(k) in the model Hosono's Theorem 2 uses, that every limit statement takes the limsup
+    bound as its hypothesis upper, and that SharpLimit's import closure has 1,168 project
+    modules with no kernel-escape token, and link A-049, A-050 and Q-010 on the asymptotics
+    page. It names think-kqi1 for the registration decision, think-is5b for the review and
+    think-6eev for the build, and states no id or rung. It asks nothing, so no
+    awaiting_author is recorded: the acknowledgement lane-bk-1230 drafted put two questions
+    to the author for information only, an explicit starting k and the scope of the
+    producer's CI run 52629701341, and the posted text leaves both out; whether they are
+    asked is the owner's (think-6eev, question 8).
 - number: 1506
   title: 'Three-phase bounds for W_2(k - delta) across (0, 1/2] with explicit constants (Q-004, Q-005, Q-010, and intermediate phase): registration request'
   author: lixc21
