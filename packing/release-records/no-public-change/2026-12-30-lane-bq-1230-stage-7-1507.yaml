@@ -1,0 +1,28 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 7 for pull request 1507, merged as 8341927b10, made by lane BQ on
+  claude/determined-rubin-yjfy2a over the #1506 slice (lane-bq-1230, under think-sy2r and
+  coord-1225), and the requests-record changes made on that slice after lane BO's record
+  (2026-12-30-lane-bo-1230-li-1506.yaml), which measured lane BO's own branch at
+  b919db5654. In packing/campaign/result-requests.yaml, 333d4f5270 names #1506's Stage 4
+  review bead think-o8tz in its entry and first two results, and 2c1ada7794 records the
+  replies of 30 December 2026 on #1488 (a follow-up) and #1505 (its acknowledgement),
+  moves their read_through to them and adds notes; neither issue closes. 333d4f5270 also
+  changes A-051 to A-054 in packing/frontier/asymptotic-waste-bounds.yaml and Q-004, Q-005
+  and Q-010 in packing/frontier/open-questions.yaml, neither a paper's input. No id, rung,
+  status, claim, case lane, house, drawing or n = 11 bound changes, and no paper's methods
+  or layout. check_release_impact --baseline-ref origin/main (8341927b10) names the survey
+  as the one component whose inputs include result-requests.yaml, so this record names it
+  alone. Measured at 2c1ada7794: devtools.compare_paper_renders --baseline origin/main
+  --path packing/campaign/result-requests.yaml rendered all four papers into empty site
+  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from that
+  tree and once with main's copy of the path swapped in: all four are byte-identical across
+  the three, the explainer's 55 files and 43 for each of the others. No PDF was printed;
+  each prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and
+  v0.2.7.
