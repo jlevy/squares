@@ -119,7 +119,7 @@ questions:
     display_equation:
       prefix: "\\text{Find an explicit } c > 0 \\text{ and threshold } k_0 \\text{ with}"
       display: "W\\!\\left(k + \\frac{1}{2}\\right) \\ge c\\,k^{3/5} \\qquad (\\forall k \\ge k_0)."
-    status: open_question
+    status: pending_review
     scope: large_n
     attributed_to: Squares Project (2026)
     current_state: >
@@ -127,18 +127,21 @@ questions:
       OrientationStability.lean and yields no explicit constant. Bian's smooth-kernel L^{5/9}
       proof (#1143, A-015) is effective in principle but existentially quantified in Lean and
       weaker in exponent. Evan Daniel's unreviewed AboveInt/ExplicitCoarse.lean (A-043,
-      think-ubio) reports the first explicit Lean lower bound of Roth-Vaughan order,
+      think-ubio) reports an explicit Lean lower bound of Roth-Vaughan order,
       W(k + 1/2) >= sqrt(k)/28000 for all k >= 1, without compactness (awaiting Stage 4 review).
-      Also in pending intake, Xingchen Li's jlevy/squares#1506 (30 December 2026, A-052,
-      think-ihae, review think-o8tz) reports a Lean bound W(k - delta) >= c_lb k^{3/5} delta^{2/5} for k >= 2 and
-      0 < delta <= 1/2 with the explicit rational c_lb = 8.2251 * 10^{-171}, which gives
-      W(k + 1/2) >= 2^{-2/5} c_lb k^{3/5} for every k >= 1, and a manuscript constant
-      10^{-20}. If it holds, it answers this question with k_0 = 1; it awaits Stage 4 review
-      and a build.
-    related_ids: [A-013, A-015, A-043, A-052]
+      Xingchen Li's jlevy/squares#1506 (30 December 2026, A-051 and A-052) passed blind Stage 4
+      mathematical and static Lean review (0 blocking defects, 22 modules, 0 escapes): the
+      review-audited manuscript proves W(k + 1/2) >= 10^{-20} k^{3/5} for every k >= 1 (via
+      unrounded c_3 ~= 5.39*10^{-20}, review finding F4) and 5*10^{-18} k^{3/5} for
+      k >= 20,000, while Lean's minWastedArea_three_fifths_lb gives explicit rational
+      2^{-2/5} c_lb ~= 6.2335*10^{-171} for every k >= 1 (verified by exact Fraction
+      recomputation). Local Lean 4 compilation and #print axioms replay (think-wi9d) remain
+      pending before marking Q-004 settled at V3/C3.
+    related_ids: [A-013, A-015, A-043, A-051, A-052]
     review_artifacts:
       - docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
       - docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md
+      - docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md
 
   - id: Q-005
     actor: W
@@ -151,20 +154,23 @@ questions:
     current_state: >
       Neither Bui (2025, T-499 V3/C1) nor McClenagan (2024 thesis / 2026 arXiv, T-500 V3/C1)
       states an explicit constant C or threshold x_0, and neither is formalized in Lean or
-      refereed. Wang, Dong, and Li (2016 arXiv preprint, T-496) (16 sqrt(2) + 38) x^{5/8}
-      remains the strongest reviewed upper bound with an explicit constant (no explicit x_0
-      printed). In pending intake (A-045, think-c2ve, unreviewed), Hakan Karakuş's pinned
-      Lean commit 6e51f3b4 reports W_3(L) <= 1800 L^{3/5} and unrestricted W(L) <= 1800 L^{3/5}
-      for L >= 2000^5; if verified at Stage 4, that would supply an explicit constant at the
-      sharp 3/5 exponent. Xingchen Li's jlevy/squares#1506 (30 December 2026, A-053,
-      think-ihae, unreviewed, review think-o8tz) reports W(x) <= 10^6 x^{3/5} for every real x >= 1 in a
-      manuscript, and in Lean W(k - delta) <= 2 * 10^{24} k^{3/5} only for 0 < delta <= 1/2,
-      the side lengths whose fractional part is at least 1/2; the Lean part alone would not
-      answer this question as worded.
+      refereed; Wang, Dong, and Li (2016 arXiv preprint, T-496) gives an explicit constant only
+      at 5/8. Two December 2026 submissions now pass blind Stage 4 review at exponent 3/5:
+      Hakan Karakuş's #1492 (A-048, subsuming watch-read A-045) passed at V3/C1 (S4), proving
+      W(L) <= W_3(L) <= 1800 L^{3/5} for L >= 2000^5 and W_2(L) <= 5 L^{2/3} for all L >= 0 in
+      a 104-module vendor/evand-free Lean closure (0 escapes, 48/48 in Axioms.lean and
+      Signatures.lean), splicing arithmetically to W(L) <= 1800 L^{3/5} for all L > 0 (review
+      finding F2); and Xingchen Li's #1506 (A-053) gives W(x) <= 10^6 x^{3/5} for all real
+      x >= 1 in review-audited manuscript prose and W(k - delta) <= 2*10^{24} k^{3/5} in Lean
+      on 0 < delta <= 1/2 only (review finding F3). Local Lean 4 replays (think-hxer,
+      think-wi9d) and journal peer review remain open.
     lean_conjecture:
       symbol: ThreeFifthsWaste
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
-    related_ids: [A-004, A-006, A-007, A-045, A-053, T-496, T-499, T-500]
+    related_ids: [A-004, A-006, A-007, A-045, A-048, A-053, T-496, T-499, T-500]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md
+      - docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md
 
   - id: Q-006
     actor: W
@@ -175,16 +181,22 @@ questions:
       prefix: "\\text{Does the rescaled waste limit}"
       display: "\\lim_{k \\to \\infty} \\frac{W(k + r)}{k^{3/5}}"
       suffix: "\\text{exist for } r \\in (0, 1)\\text{, and how does it depend on } r?"
-    status: open_question
+    status: pending_review
     scope: large_n
     attributed_to: Squares Project (2026)
     current_state: >
-      Both upper and lower bounds now match at order k^{3/5} for every fixed r in (0, 1),
-      leaving existence of the limit and the profile in r open on the reviewed record. In
-      pending intake, Hakan Karakuş's jlevy/squares#1491 (A-047, 28 December 2026) reports
-      a Lean proof that the limit exists and equals 2A(1 - r)^{2/5} with A = 10/3^{3/5},
-      uniformly in r; it awaits Stage 4 review (think-5u5y) and a build.
+      Hakan Karakuş's jlevy/squares#1491 (A-047, 28 December 2026) passed blind Stage 4 static
+      and mathematical review (accepted-with-notes, 0 blocking defects, 35/35 faithful public
+      Lean theorems guarded in Axioms.lean and Signatures.lean, 1,468-module static closure
+      with 0 escapes) for the uniform law W(k + r) = 2 min{kr, A(1 - r)^{2/5} k^{3/5}} +
+      o(k^{3/5}) with A = 10/3^{3/5} ~= 5.172819, yielding W(k + r)/k^{3/5} -> 2 A (1 - r)^{2/5}
+      for every fixed r in (0, 1) (7.840527 at r = 1/2) and limit set [0, 2A]. The upper-bound
+      paper was re-derived in full and the top-level lower-bound mixing/concavity chain verified;
+      local Lean 4 compilation and kernel replay (think-hxer, covering the ~1,098-module
+      lower-bound geometric engine) and human review remain pending before marking Q-006 settled.
     related_ids: [A-006, A-007, A-013, A-047]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-30-karakus-1491-sharp-leading-waste.md
 
   - id: Q-007
     actor: W
@@ -255,33 +267,29 @@ questions:
     scope: large_n
     attributed_to: Squares Project (2026)
     current_state: >
-      Hosono (#1249, A-024) drove the upper constant to <= 21.65 asymptotically (<= 25 for
-      all K >= 2), whereas Karakuş's locally replayed Lean k^{3/8} lower bound (A-014) is
-      ineffective and the strongest reviewed effective lower bound remains Ryu's cube-root
-      bound (A-011): the preprint states finite cutoffs 0.06 k^{1/3} from 3.5*10^{17},
-      0.0625 k^{1/3} from 10^{21}, and liminf >= 0.06285 for k^2 - M(k), while the project
-      review (review-2026-11-02-ryu-quarter-cube-strongest-tier.md F6) explicitly checked the
-      finite cutoff k >= 10^{24} for strict k^2 - M(k) > 0.06285 k^{1/3}, giving the integer
-      deficiency projection c*(k) >= floor(0.06285 k^{1/3}) for every k >= 10^{24}. In pending
-      intake (A-046, think-c2ve, unreviewed), Karakuş's 24 Dec 2026 commit e00f2f5c reports
-      liminf D(k)/k^{3/8} >= 8.21721907 and explicit deletion bound s(k^2 - d) = k whenever
-      23^3 d^8 <= (2k)^3; not yet imported or checked. Also in pending intake, Hakan
-      Karakuş's jlevy/squares#1505 (29 December 2026) reports a Lean proof with no
-      hypothesis that liminf c*(k)/k^{3/8} >= 64/18^{3/8} = 21.6497... (A-049), and a Lean
-      deduction from Hosono's Theorem 2 (A-024), taken as an explicit hypothesis, that the
-      limit exists and equals 64/18^{3/8} (A-050). If A-049 and A-024 both hold, A-050
-      answers the limiting-ratio part; the lower constant is still not effective, since no
-      starting k is given. They await Stage 4 review (think-is5b) and a build (think-6eev).
-      Xingchen Li's jlevy/squares#1506 (30 December 2026, A-054, think-ihae, unreviewed,
-      review think-o8tz)
-      reports a Lean bound that every packing
-      in a square of side k - delta, for k >= 2 and 0 < delta <= 1/2, wastes at least
-      c_phase1 k^{3/8} with the explicit rational c_phase1 = 2.5248 * 10^{-93}. Read here,
-      that gives c*(k) >= floor(c_phase1 k^{3/8}), and with A-036 c*(k) >= (c_phase1/2)
-      k^{3/8} for every k >= 2. If it holds, it answers the effective half of this question;
-      it does not address the limit. Its manuscript's c*(k) >= 5 * 10^{-19} k^{3/8} is stated
-      for D(k) = c*(k) + 1.
-    related_ids: [A-011, A-014, A-024, A-046, A-049, A-050, A-054]
+      Both halves of Q-010 now have blind Stage 4 mathematical and static Lean reviews (both
+      awaiting local Lean 4 compilation for V3/C3): (1) Limiting ratio — Hakan Karakuş's #1505
+      (A-049, 0 blocking/major/minor findings, 1,168 modules, 0 escapes) proves unconditionally
+      that liminf c*(k)/k^{3/8} >= 64/18^{3/8} ~= 21.649745 (superseding A-046's unreviewed
+      8.21721907), matching the exact leading coefficient of Hiroaki Hosono's review-audited
+      Theorem 2 (A-024, #1249, unformalized V3/C1, uniform ceil(25 K^{3/8}) - 2 for all
+      K >= 2) to yield lim c*(k)/k^{3/8} = 64/18^{3/8} (A-050, conditional on unformalized
+      A-024; local Lean build owed under think-6eev); and (2) Effective k^{3/8} lower constant
+      — Xingchen Li's #1506 (A-054, 0 blocking findings, 22 modules, 0 escapes) proves
+      lim_{delta -> 0+} W(k - delta) = c*(k) + 1 >= a_1 k^{3/8} for every k >= 2 (a_1 =
+      5*10^{-19} in review-audited manuscript prose; explicit rational c_phase1 ~=
+      2.5248*10^{-93} in Lean, build pending under think-wi9d), giving c*(k) >= a_1 k^{3/8} - 1
+      unconditionally and c*(k) >= (a_1/2) k^{3/8} for all k >= 2 when combined with A-036
+      (review finding F2). On moderate finite scales, Ryu's review-checked cube-root floor
+      c*(k) >= floor(0.06285 k^{1/3}) from k >= 10^{24} (A-011) remains far larger than A-054;
+      Karakuş's locally replayed A-014 remains the only locally compiled Lean k^{3/8} lower
+      bound (ineffective constant).
+    related_ids: [A-011, A-014, A-024, A-036, A-046, A-049, A-050, A-054]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md
+      - docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md
+      - docs/project/reviews/review-2026-12-30-karakus-1505-limiting-deficiency.md
+      - docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md
 
   - id: Q-011
     actor: c_star
@@ -411,20 +419,23 @@ questions:
     scope: large_n
     attributed_to: Michael J. Kearney and Peter Shiu (2002 §1); Hong Duc Bui (2025 Q1)
     current_state: >
-      Reviewed bracket is Omega(k^{-1/2}) <= delta_k <= O(k^{-2/5}) (Evan Daniel #1245 A-031,
-      audited mathematics with unbuilt Lean replay, against Bui T-499 and McClenagan T-500,
-      both V3/C1 unrefereed; Daniel's unreviewed ExplicitCoarse.lean, A-043 / think-ubio,
-      also reports explicit (1/2600) m^{1/3} k^{-2/3} without compactness). In pending intake,
-      Hakan Karakuş's 14 Dec commit 8be3389 (A-032) claims a Lean proof closing the lower
-      bound to delta_k asymp k^{-2/5} and exact grid optimality on [k, k + c k^{-2/5}), and
-      his 24 Dec commit e00f2f5c (A-046, think-c2ve) further reports the uniform estimate
-      s(k^2 + m) = k + m/(2k) + Theta(k^{-2/5}) for 1 <= m <= k; both await intake and Stage 4
-      review. On 28 December 2026 his jlevy/squares#1493 restated A-032 at 67b915fc4a47 with
-      both bounds unconditional, delta_k = Theta(k^{-2/5}), as a proposed answer, and #1491
-      (A-047) the sharp delta_k ~ A k^{-2/5}; the separate review that finding F5 asks is
-      think-hd1g.
-    related_ids: [A-028, A-029, A-031, A-032, A-043, A-046, A-047]
-    review_artifacts: [docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md]
+      Hakan Karakuş's jlevy/squares#1493 (A-032, building on Evan Daniel's #1245 / A-031
+      AboveInt modules) passed blind Stage 4 mathematical and static Lean review at V3/C1 (S4,
+      0 blocking, 0 major, 1 minor finding), establishing unconditionally (with A-048) that
+      beta = 2/5: delta_k = Theta(k^{-2/5}), exact grid optimality on [k, k + c k^{-2/5}), and
+      s(k^2 + m) - k = Theta(k^{-2/5} + m/k) for 1 <= m <= k in an independent 228-module
+      closure (0 escapes, independent of SharpWaste/Transition). Karakuş's #1491 (A-047) and
+      Transition (884 modules, 0 escapes) also passed blind Stage 4 review (accepted-with-notes)
+      for the sharp leading constant delta_k ~ A k^{-2/5} (A = 10/3^{3/5} ~= 5.1728) and exact
+      grid shelf [k, k + b k^{-2/5}] for every b < A. Daniel's unreviewed ExplicitCoarse.lean
+      (A-043) separately reports explicit (1/2600) m^{1/3} k^{-2/3} without compactness. Local
+      Lean 4 replay (think-hxer; selective 228-module replay suffices for order-sharp Q-015)
+      remains the gate to V3/C3 before marking Q-015 settled.
+    related_ids: [A-028, A-029, A-031, A-032, A-043, A-047, A-048]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md
+      - docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md
+      - docs/project/reviews/review-2026-12-30-karakus-1491-sharp-leading-waste.md
 
   - id: Q-016
     actor: s
@@ -560,19 +571,24 @@ questions:
       upright grid, contradicting FewAnglesWasteLinearly in Conjectures.lean for every m >= 2).
       Classical linear Ω(k) waste applies specifically to Göbel's and Friedman's fixed-shape
       45-degree families (X-049), not to single-tilt bands or Karimi's variable-tilt L-families
-      (G-026). Open parts: (1) m = 1 (upright grid gives W_1(k + r) <= 2rk + r^2,
-      and at r = 0.9 rotated 45-degree diamonds strictly beat the upright grid while still
-      wasting Θ(k); whether W_1(k + r) = Ω(k) for every r in (0, 1) is open);
-      (2) the sharp exponent α_m in W_m(k + r) = Θ(k^{α_m}) for each fixed
-      m >= 2 (two orientations achieve 2/3, and in pending intake A-045 / think-c2ve,
-      Hakan Karakuş's unreviewed Lean commit 6e51f3b4 claims explicit W_2(L) <= 36 L^{2/3}
-      for L >= 4,000,000^3 and W_3(L) <= 1800 L^{3/5} for L >= 2000^5); and
-      (3) OptimaNeedManyAngles (whether optimal packings require unboundedly many distinct
-      orientations as n -> infinity).
+      (G-026). On 30 December 2026, Hakan Karakuş's #1492 (A-048, subsuming A-045) passed blind
+      Stage 4 review at V3/C1 (S4, 0 blocking, 0 major, local Lean build pending under
+      think-hxer), settling parts (1) and (2) at the reviewed mathematical/static level:
+      (1) W_1(k + r) = Theta_r(k) for fixed r in (0, 1); (2) sharp exponents alpha_1 = 1,
+      alpha_2 = 2/3 (with explicit W_2(L) <= 5 L^{2/3} for all L >= 0), and alpha_m = 3/5 for
+      m >= 3 (with explicit W_3(L) <= 1800 L^{3/5} for L >= 2000^5), plus s^{(2)}(n) = s(n) iff
+      s(n) in Z for all large n, >= 3 inclinations at every large noninteger optimum, and >= 4
+      inclinations on 18000 k^{3/8} <= m <= c k^{2/5} (and A-047 shows 4 orientations attain
+      the sharp leading constant where 3 do not). Part (3), OptimaNeedManyAngles (whether
+      optimal packings require unboundedly many distinct orientations as n -> infinity),
+      remains open.
     lean_conjecture:
       symbol: OptimaNeedManyAngles
       url: https://github.com/evand/square-packing/blob/main/lean/Sqpack/Conjectures.lean
-    related_ids: [A-006, A-007, A-028, A-045, G-010, G-011, G-026]
+    related_ids: [A-006, A-007, A-028, A-045, A-047, A-048, G-010, G-011, G-026]
+    review_artifacts:
+      - docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md
+      - docs/project/reviews/review-2026-12-30-karakus-1491-sharp-leading-waste.md
 
   - id: Q-022
     actor: structural
@@ -634,9 +650,13 @@ questions:
     scope: program_wide
     attributed_to: Squares Project (epistemics.md)
     current_state: >
-      Short-wall local Lean replays (~2-5 min each) can immediately promote Daniel #1245, Bian
-      #1143, and Karakuş T-386, and independently compile the Lean companion to already-verified
-      T-395 (V3/C3, think-iie2). Heavy independent-route replays remain
+      Short-wall local Lean replays (~2-15 min each) can promote Daniel #1245 (A-031), Bian
+      #1143 (A-015), Li #1506 (A-051 to A-054, ~13 min, think-wi9d), Karakuş T-386, and
+      selective Karakuş closures for Q-005 (104 modules, A-048) and order-sharp Q-015 (228
+      modules, A-032), and independently compile the Lean companion to already-verified T-395
+      (V3/C3, think-iie2). Larger local Lean builds remain pending for Karakuş's full December
+      2026 asymptotic libraries (#1491 to #1493 at 4-6 CPU-h on think-hxer, and #1505's 1,168
+      modules on think-6eev). Heavy independent-route replays remain
       pending for direct covers T-081 (226 CPU-h) and T-298 (145-180 CPU-h, though c = 4..7 are
       now closed at V3/C3 above threshold), Vachharajani Lean T-428 (c = 6, ~1,700 CPU-h,
       think-gyoy) and T-444 (c = 7 Lean cells k = 19..21), Lee T-385 (#1142 HOL Light s(12) = 4),
@@ -650,7 +670,7 @@ questions:
       or repositories (whereas older literature such as Kearney-Shiu T-494 and Arslanov et al.
       T-517 is journal-refereed at V3/C1).
     dynamic_metric: v4_c4_gap
-    related_ids: [A-006, A-007, A-013, A-014, A-015, A-024, A-031, T-081, T-180, T-298, T-383, T-385, T-428, T-444, T-451, T-452, T-456]
+    related_ids: [A-006, A-007, A-013, A-014, A-015, A-024, A-031, A-032, A-047, A-048, A-049, A-050, A-051, A-052, A-053, A-054, T-081, T-180, T-298, T-383, T-385, T-428, T-444, T-451, T-452, T-456]
     review_artifacts:
       - docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
       - docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md

@@ -459,9 +459,14 @@ def test_math_correctness_review_invariants() -> None:
     assert errata_by_id["E-004"]["status"] == "unproved"
     assert errata_by_id["E-008"]["defect_ids"] == ["D-304"]
 
-    # E14 / E26 / E28 / E29 / E30 / E31: pending hypotheses, authors, years, and citations.
-    assert "more than k^2" in pending_by_id["A-032"]["claim"]
-    assert "A-045" in pending_by_id
+    # E14 / E26 / E28 / E29 / E30 / E31: reviewed promotions, pending items, and citations.
+    assert "A-032" in above_by_id
+    assert above_by_id["A-032"]["evidence_class"] == "review_audited"
+    assert upper_by_id["A-045"]["standing"] == "historical"
+    assert upper_by_id["A-048"]["evidence_class"] == "review_audited"
+    assert upper_by_id["A-053"]["evidence_class"] == "review_audited"
+    for reviewed_low in ("A-047", "A-049", "A-050", "A-051", "A-052", "A-054"):
+        assert lower_by_id[reviewed_low]["evidence_class"] == "review_audited"
     assert "A-046" in pending_by_id
     assert theorems_by_id["G-012"]["authors"] == ["Greg Martin"]
     assert theorems_by_id["G-022"]["year"] == 2022

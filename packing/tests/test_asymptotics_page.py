@@ -424,6 +424,8 @@ def test_tex_plain_operators_braces_roots_and_url_safety() -> None:
         (r"\sup_{\delta \in (0, 1]} S^*(\delta)", "sup_(\u03b4 \u2208 (0, 1]) S*(\u03b4)"),
         (r"\inf_{x > 0} W(x)", "inf_(x > 0) W(x)"),
         (r"\max_{i} \alpha_i", "max_i \u03b1_i"),
+        (r"\liminf_{k \to \infty} c^*(k)/k^{3/8}", "liminf_(k to \u221e) c*(k)/k^(3/8)"),
+        (r"\limsup_{d \to \infty} K(d)/d^{8/3}", "limsup_(d to \u221e) K(d)/d^(8/3)"),
         (r"\deg_{\mathbb{Q}}(s(n))", "deg_\u211a(s(n))"),
     ):
         out = tex_plain.plain_formula(tex)

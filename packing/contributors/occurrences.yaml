@@ -41225,6 +41225,42 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Li three-phase wasted area Lean 2026-12-30]'
+    field: /credit
+  expected_text: Xingchen Li after Karakus, Levy
+  start: 0
+  end: 11
+  label: Xingchen Li
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Li three-phase wasted area Lean 2026-12-30]'
+    field: /credit
+  expected_text: Xingchen Li after Karakus, Levy
+  start: 18
+  end: 25
+  label: Karakus
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Li three-phase wasted area Lean 2026-12-30]'
+    field: /credit
+  expected_text: Xingchen Li after Karakus, Levy
+  start: 27
+  end: 31
+  label: Levy
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

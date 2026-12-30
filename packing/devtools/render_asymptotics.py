@@ -61,6 +61,11 @@ _MONTHLY_PLOT_DATES: dict[str, tuple[int, int]] = {
     "A-007": (2026, 2),  # McClenagan (arXiv:2602.01484)
     "A-015": (2026, 11),  # Bian (2026-11-29)
     "A-013": (2026, 11),  # Karakuş (2026-11-29)
+    "A-045": (2026, 12),  # Karakuş (2026-12-22, subsumed by A-048)
+    "A-047": (2026, 12),  # Karakuş (#1491, 2026-12-28)
+    "A-048": (2026, 12),  # Karakuş (#1492, 2026-12-28)
+    "A-052": (2026, 12),  # Li (#1506, 2026-12-30)
+    "A-053": (2026, 12),  # Li (#1506, 2026-12-30)
 }
 
 #: Certified Ryu v1.1 (A-023) Theorem 1.1 upper-envelope tiers: (k_min, C_i, a_i).
@@ -247,6 +252,8 @@ _SEMANTIC_TOKENS: dict[str, str] = {
     "sup": "sup",
     "inf": "inf",
     "deg": "deg",
+    "liminf": "lim inf",
+    "limsup": "lim sup",
     "lim": "lim",
     "log": "log",
     "ln": "ln",
@@ -264,6 +271,8 @@ _EXTENDED_SEMANTIC_ONLY: frozenset[str] = frozenset(
         "sup",
         "inf",
         "deg",
+        "liminf",
+        "limsup",
         "lim",
         "log",
         "ln",
@@ -1918,12 +1927,14 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
         "panel (Jul 2025\u2013Dec 2026, plotted by public arXiv/release date): Bui "
         "(Aug 2025) and McClenagan (Feb 2026 arXiv preprint from his 2024 thesis) reach "
         f"{_math('3/5')} from above, then Bian ({_math('5/9')}) and Karaku\u015f "
-        f"(Lean-verified {_math('3/5')}, both Nov 2026) close the exponent squeeze; "
-        "a reviewed explicit constant at "
-        f"{_math('3/5')} (pending Karaku\u015f\u2019s unreviewed "
-        '<a href="#A-045">A-045</a> claim '
-        f"{_math('W(L) \\le 1800 L^{3/5}')} for {_math('L \\ge 2000^5')}) and "
-        "V4/C4 oversight remain open."
+        f"(Lean-verified {_math('3/5')}, both Nov 2026) close the exponent squeeze. "
+        "December 2026 blind reviews add Karaku\u015f\u2019s sharp leading constant "
+        f"({_math('A = 10/3^{3/5} \\approx 5.1728')}, "
+        '<a href="#A-047">A-047</a>) and explicit upper bound '
+        f"{_math('1800 L^{3/5}')} ({_math('L \\ge 2000^5')}, "
+        '<a href="#A-048">A-048</a>) alongside Li\u2019s explicit lower and upper bounds '
+        '(<a href="#A-052">A-052</a>, <a href="#A-053">A-053</a>); local Lean builds '
+        "for those December proofs and V4/C4 oversight remain open."
     )
     return _figure(
         "fig-w-squeeze",
@@ -2624,36 +2635,39 @@ def executive_frontier_cards() -> str:
     cards = (
         (
             "Regime 1 \u00b7 Wasted Space",
-            _math("W(k + 1/2) = \\Theta(k^{3/5})"),
+            _math("W(k + r) \\sim 2A(1 - r)^{2/5}k^{3/5}"),
             (
-                "Review-audited Lean lower bound (unregistered, ineffective <em>c</em>); "
-                "upper O(<em>x</em><sup>3/5</sup>) unformalized and unrefereed (V3/C1). "
-                "Best reviewed explicit upper: (16\u221a2 + 38)<em>x</em><sup>5/8</sup> "
-                "(pending Karaku\u015f 1800\u2009<em>L</em><sup>3/5</sup> for "
-                "<em>L</em> \u2265 2000<sup>5</sup>)."
+                "Review-audited Lean lower bound (unregistered, locally built A-013); "
+                "Dec 2026 audited Lean proofs give sharp <em>A</em> = 10/3<sup>3/5</sup> "
+                "\u2248 5.1728 (<em>W</em>(<em>k</em> + 1/2) \u223c 7.8405\u2009<em>k</em>"
+                "<sup>3/5</sup>, A-047), explicit upper 1800\u2009<em>L</em><sup>3/5</sup> "
+                "(<em>L</em> \u2265 2000<sup>5</sup>, A-048), and Li\u2019s explicit lower "
+                "constant (A-052); Dec Lean builds pending."
             ),
             "#wasted-space",
         ),
         (
             "Regime 2 \u00b7 Deficiency",
-            _math("c^*(k) = \\Theta(k^{3/8})"),
+            _math("c^*(k) / k^{3/8} \\to 64 / 18^{3/8}"),
             (
-                "Review-audited Lean lower bound (unregistered, ineffective <em>c</em>); "
-                "best effective lower: \u230a0.06285\u2009<em>k</em><sup>1/3</sup>\u230b "
-                "(<em>k</em> \u2265 10<sup>24</sup>, review-checked). Uniform upper: "
+                "Review-audited Lean lower bound (unregistered, A-014) and uniform upper "
                 "\u230825\u2009<em>K</em><sup>3/8</sup>\u2309 \u2212 2 (<em>K</em> \u2265 2, "
-                "review-audited, unregistered)."
+                "A-024). Dec 2026 reviews audit sharp liminf \u2265 64/18<sup>3/8</sup> "
+                "\u2248 21.6497 (A-049, matching A-024\u2019s limit in A-050) and Li\u2019s "
+                "explicit <em>k</em><sup>3/8</sup> floor (A-054); Dec Lean builds pending."
             ),
             "#deficiency",
         ),
         (
             "Regime 3 \u00b7 Side Length",
-            _math("\\Omega(k^{-1/2}) \\le \\delta_k \\le O(k^{-2/5})"),
+            _math("\\delta_k \\sim (10/3^{3/5})\\,k^{-2/5}"),
             (
-                "Lower: Daniel #1245 (audited math, Lean unbuilt); upper: Bui/McClenagan "
-                "(V3/C1, unrefereed). Refereed 4 \u2264 <em>n</em><sub>2</sub> \u2264 43; "
-                "T-395 (V3/C3) gives \u2265 7; Hajba, Ellsworth and Couzo\u2019s "
-                "<em>n</em> = 1765 gives \u2264 42."
+                "Review-audited Lean proof (A-032, building on Daniel #1245) closes the "
+                "exponent to \u0398(<em>k</em><sup>\u22122/5</sup>) with sharp constant "
+                "<em>A</em> \u2248 5.1728 (A-047; Dec Lean build pending). "
+                "Refereed 4 \u2264 <em>n</em><sub>2</sub> \u2264 43; T-395 (V3/C3) gives "
+                "\u2265 7; Hajba, Ellsworth and Couzo\u2019s <em>n</em> = 1765 gives "
+                "\u2264 42."
             ),
             "#behavior-of-sn",
         ),

@@ -64686,15 +64686,21 @@ issues:
   kind: result-report
   triage: pending
   summary: 'Notes that 457 raised lower bounds from #1290 (JoostdeWinter/square-packing lower_bounds_dec16/,
-    n = 442..1000) remain unregistered.'
-  read_through: '2026-12-28T03:00:28Z'
+    n = 442..1000) remain unregistered; narrowed by the author on 29 December to 19 counts, all 19 of
+    which are now strictly beaten on main by T-592 (17 counts) and T-454 via G-007 border steps (627, 678).'
+  read_through: '2026-12-29T10:58:55Z'
   results:
   - key: lower-bounds-457-counts-from-1290
     claim: '457 raised lower bounds across n = 442..1000 from lower_bounds_dec16/ (310 shared certificates;
-      overlaps #1290 and #1461).'
+      overlaps #1290 and #1461; narrowed by comment 8183216470 on 29 December to 19 counts).'
     source: body
-    not_registered: 'Queued for blind Stage 4 replay and reconciliation with #1290 (think-0dwa) and #1461
-      (T-550, think-rgn5) on think-7q1w / think-nbqv.'
+    not_registered: 'Superseded on main across all 457 counts: Joost de Winter narrowed the open subset
+      on 29 December (comment 8183216470, 10:58Z) to 19 counts (442, 485, 530, 577, 578, 626, 627, 677,
+      678, 730, 785, 786, 842, 843, 901, 902, 962, 963, 964); eight hours later (19:08Z) PR #1503
+      registered T-592 (#1501), strictly beating lower_bounds_dec16/best.csv at 17 of those 19 counts,
+      and the remaining two (627 at 25.122168, 678 at 26.122168) are strictly beaten by T-454 (V3/C3,
+      s(731) > 27.145 via G-007 border steps giving s(678) > 26.145 and s(627) > 25.145) and also by
+      T-592''s s(843) > 29.1292 via G-007. Active review bead think-nbqv tracks reconciliation before close.'
     queued: true
     bead: think-7q1w
   beads:
@@ -64711,9 +64717,19 @@ issues:
     beads:
     - think-7q1w
     - think-nbqv
-  close_when: 'The 457 lower bounds are verified and registered (or superseded by #1461 replay) and the
-    author is answered.'
-  notes: Entered in Wave 6 PR 3 reusing existing beads think-7q1w and think-nbqv (think-752p).
+  close_when: 'The 457 lower bounds are verified and registered (or superseded by #1461 / #1501 / T-454)
+    and the author is answered.'
+  notes: >-
+    Entered in Wave 6 PR 3 reusing existing beads think-7q1w and think-nbqv (think-752p).
+
+    Joost de Winter's comment of 29 December 2026 (10:58:55Z, issuecomment-8183216470) read on
+    30 December 2026; read_through moves to it. The comment narrows the request to 19 remaining
+    counts (442, 485, 530, 577, 578, 626, 627, 677, 678, 730, 785, 786, 842, 843, 901, 902, 962,
+    963, 964) and asks that the rest be recorded as superseded. Exact comparison against main on
+    30 December confirms all 19 are now strictly beaten: 17 by T-592 (#1501, merged 8 hours later
+    in PR #1503) and the remaining two (627 and 678) by T-454 (V3/C3, s(731) > 27.145 via G-007
+    border steps giving s(678) > 26.145 and s(627) > 25.145) as well as T-592's s(843) > 29.1292.
+    Zero new T-NNN registrations are needed; think-nbqv remains with bold-ritchie-coord1202.
 - number: 1435
   title: Case pages 325 to 1024 do not show several registered results
   author: JoostdeWinter
@@ -64724,14 +64740,20 @@ issues:
   triage: done
   summary: Reports that case pages for n = 325..1024 omit registered exact values (T-426, T-442, T-443)
     and lower bounds (T-395, T-441, T-454, T-458, T-462) because assemble_n1024_lower_bounds does not
-    read results.yaml.
-  read_through: '2026-12-28T03:00:29Z'
+    read results.yaml; updated on 29 December with SquareMath-192.zip listing 192 stale case pages.
+  read_through: '2026-12-29T23:41:35Z'
   results: []
   asks:
   - what: Update case pages 325 to 1024 from the register so registered exact values (T-426, T-442, T-443)
       and lower bounds (T-395, T-441, T-454, T-458, T-462) appear.
     state: queued
     source: body
+    bead: think-6k5p
+  - what: Reconcile the 192 case pages flagged in SquareMath-192.zip (Upper.csv 106 rows, Lower.csv 100
+      rows, Exact.csv 11 open s(k^2 - 8) = k rows for k = 22..32) and evaluate the three automation
+      suggestions.
+    state: queued
+    source: https://github.com/jlevy/squares/issues/1435#issuecomment-8203667129
     bead: think-6k5p
   beads:
   - think-6k5p
@@ -64746,7 +64768,15 @@ issues:
     - think-6k5p
   close_when: assemble_n1024_lower_bounds reads results.yaml so case pages 325..1024 reflect registered
     bounds (think-6k5p) and the author is answered.
-  notes: Entered in Wave 6 PR 3 reusing existing bug bead think-6k5p (think-752p).
+  notes: >-
+    Entered in Wave 6 PR 3 reusing existing bug bead think-6k5p (think-752p).
+
+    Joost de Winter's comment of 29 December 2026 (23:41:35Z, issuecomment-8203667129) read on
+    30 December 2026; read_through moves to it. Attached SquareMath-192.zip was inspected locally
+    (Upper.csv: 106 rows behind registered V3/C3 packings; Lower.csv: 100 rows behind registered
+    V3/C3/V3/C2 lower bounds; Exact.csv: 11 open s(k^2 - 8) = k cases for k = 22..32), together
+    with three suggestions for keeping case pages synced with results.yaml. All items are tracked
+    on think-6k5p.
 - number: 1472
   title: Upper bounds at 412, 591, 654, and 746
   author: JoostdeWinter
@@ -65945,8 +65975,9 @@ issues:
     the fixed-fraction limits (Q-006), the first extra square s(k² + 1) − k ~ A k^{−2/5},
     the limit set [0, 2A] of W(L)/L^{3/5}, four orientations for the sharp coefficient, and
     s(n) = √n + Aρ(n)^{2/5} n^{−1/5} + o(n^{−1/5}), at Hakkush-07/square-packing
-    67b915fc4a47e7d2af7c763e2f30c10cb22c62d8. Retained and held as pending intake A-047,
-    not registered; the review and the build are owed.
+    67b915fc4a47e7d2af7c763e2f30c10cb22c62d8. Retained and promoted on 30 December 2026
+    to review-audited A-047 (think-5u5y, accepted-with-notes, 0 blocking); not registered,
+    and the local Lean build (think-hxer) remains owed.
   read_through: '2026-12-29T08:40:47Z'
   results:
   - key: sharp-leading-waste
@@ -65957,12 +65988,15 @@ issues:
     source: body
     not_registered: >-
       An asymptotic theorem with no finite threshold, so no finite case the register holds;
-      the record keeps such theorems as rows of asymptotic-waste-bounds.yaml, and this one is
-      pending intake A-047 on the asymptotics page (with Q-006). Whether modern asymptotic theorems also enter results.yaml is the owner's
-      (think-kqi1 keeps results.yaml and evidence.yaml finite). Its review is think-5u5y and the
-      build of its Lean library think-hxer.
+      promoted on 30 December 2026 to review-audited A-047 on the asymptotics page (with Q-006
+      and Q-015) after blind Stage 4 mathematical and static Lean review (think-5u5y,
+      docs/project/reviews/review-2026-12-30-karakus-1491-sharp-leading-waste.md, verdict
+      accepted-with-notes, 0 blocking defects, 1,468-module static closure 0 escapes, 35/35
+      guarded in Axioms.lean and Signatures.lean). Whether modern asymptotic theorems also
+      enter results.yaml is the owner's (think-kqi1 keeps results.yaml and evidence.yaml
+      finite). Local Lean 4 build and kernel replay remain queued on think-hxer.
     queued: true
-    bead: think-63jp
+    bead: think-hxer
   beads: [think-63jp, think-5u5y, think-hxer]
   answer_bead: think-63jp
   replies:
@@ -66008,7 +66042,8 @@ issues:
     inclinations, with sharp orders of waste, extra-square cost and compression deletions
     by orientation count, intervals needing four inclinations, and W(L) ≤ 1800 L^{3/5} for
     every L > 0 (Q-005, Q-021), at Hakkush-07/square-packing 67b915fc4a47. Retained and
-    held as pending intake A-048, not registered; the review and the build are owed.
+    promoted on 30 December 2026 to review-audited A-048 (think-9mpy, PASS at V3/C1 S4,
+    subsuming A-045); not registered, and the local Lean build (think-hxer) remains owed.
   read_through: '2026-12-29T08:40:48Z'
   results:
   - key: orientations-at-large-optima
@@ -66021,12 +66056,16 @@ issues:
     source: body
     not_registered: >-
       An asymptotic theorem with no finite threshold, so no finite case the register holds;
-      the record keeps such theorems as rows of asymptotic-waste-bounds.yaml, and this one is
-      pending intake A-048 on the asymptotics page, beside A-045 and A-046. Whether modern asymptotic theorems also enter results.yaml is the owner's
-      (think-kqi1 keeps results.yaml and evidence.yaml finite). Its review is think-9mpy and the
-      build of its Lean library think-hxer.
+      promoted on 30 December 2026 to review-audited A-048 on the asymptotics page (subsuming
+      A-045, now historical; bearing on Q-005 and Q-021) after blind Stage 4 mathematical and
+      static Lean review (think-9mpy,
+      docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md, PASS
+      at V3/C1 S4, 0 blocking, 0 major, 1 minor F2, 48/48 guarded in Axioms.lean and
+      Signatures.lean, 104-module vendor/evand-free explicit Q-005 closure with 0 escapes).
+      Whether modern asymptotic theorems also enter results.yaml is the owner's (think-kqi1).
+      Local Lean 4 build and kernel replay remain queued on think-hxer.
     queued: true
-    bead: think-xmo2
+    bead: think-hxer
   beads: [think-xmo2, think-9mpy, think-hxer]
   answer_bead: think-xmo2
   replies:
@@ -66070,8 +66109,9 @@ issues:
     − k = Θ(k^{−2/5} + m/k) for 1 ≤ m ≤ k with a uniform gap above the area bound, and the
     coefficient A for m = o(k), so ⌊√k⌋ extra squares cost asymptotically what one does;
     the follow-up to #1245 that finding F5 of the 14 December review sets for separate
-    review (A-032). Retained and held on A-032, not registered; the review and the build
-    are owed.
+    review (A-032). Retained and promoted on 30 December 2026 to review-audited A-032
+    (think-hd1g, PASS at V3/C1 S4); not registered, and the local Lean build (think-hxer)
+    remains owed.
   read_through: '2026-12-29T08:40:48Z'
   results:
   - key: first-extra-square-exponent
@@ -66083,12 +66123,16 @@ issues:
     source: body
     not_registered: >-
       An asymptotic theorem with no finite threshold, so no finite case the register holds;
-      the record keeps such theorems as rows of asymptotic-waste-bounds.yaml, and this one is
-      pending intake A-032 on the asymptotics page (with Q-015), whose row now names this revision. Whether modern asymptotic theorems also enter results.yaml is the owner's
-      (think-kqi1 keeps results.yaml and evidence.yaml finite). Its review is think-hd1g and the
-      build of its Lean library think-hxer.
+      promoted on 30 December 2026 to review-audited A-032 on the asymptotics page (with Q-015)
+      after blind Stage 4 mathematical and static Lean review (think-hd1g,
+      docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md, PASS
+      at V3/C1 S4, 0 blocking, 0 major, 1 minor F1, positively confirming the 228-module
+      order-sharp/shelf/UniformGap closure is independent of SharpWaste/Transition with 0
+      escapes, plus 884-module Transition sharp A). Whether modern asymptotic theorems also
+      enter results.yaml is the owner's (think-kqi1). Local Lean 4 build and kernel replay
+      remain queued on think-hxer.
     queued: true
-    bead: think-6jqc
+    bead: think-hxer
   beads: [think-6jqc, think-hd1g, think-hxer]
   answer_bead: think-6jqc
   replies:
@@ -66839,7 +66883,8 @@ issues:
     (#1249, held as A-024) as the matching upper estimate, lim c*(k)/k^{3/8} = 64/18^{3/8},
     which the Lean states taking that estimate as an explicit hypothesis. No explicit starting
     k. At Hakkush-07/square-packing fb098468dd0c894b28db1ca261bce46affb1d104. Retained and
-    held as pending intake A-049 and A-050, not registered; the review and the build are
+    promoted on 30 December 2026 to review-audited A-049 and A-050 (think-is5b, sound,
+    0 blocking/major/minor); not registered, and the local Lean build (think-6eev) remains
     owed.
   read_through: '2026-12-30T04:55:17Z'
   results:
@@ -66853,13 +66898,13 @@ issues:
     source: body
     not_registered: >-
       An asymptotic theorem whose threshold is not given, so no finite case the register
-      holds; the record keeps such theorems as rows of asymptotic-waste-bounds.yaml, and
-      this one is pending intake A-049 on the asymptotics page (with Q-010). It would give
-      #1117's A-014 every constant below 64/18^{3/8} (21, by SharpLimit.below). It would
-      supersede, if it holds, the 8.21721907 of A-046's unreviewed report. Whether modern
-      asymptotic theorems also enter results.yaml is the owner's (think-kqi1 keeps
-      results.yaml and evidence.yaml finite). Its review is think-is5b. The build of its Lean
-      library is owed on think-6eev until the owner opens its bead.
+      holds; promoted on 30 December 2026 to review-audited A-049 on the asymptotics page
+      (with Q-010) after blind Stage 4 mathematical and static Lean review (think-is5b,
+      docs/project/reviews/review-2026-12-30-karakus-1505-limiting-deficiency.md, 0 blocking,
+      0 major, 0 minor findings, 1,149 WallSequence / 1,168 SharpLimit modules with 0 escapes,
+      non-degenerate liminf via unconditional D(k) <= 18000 k^{3/8}, superseding A-046's
+      8.21721907). Registration is the owner's (think-kqi1); local Lean 4 build and kernel
+      replay remain owed on think-6eev.
     queued: true
     bead: think-6eev
   - key: limit-three-eighths
@@ -66871,12 +66916,12 @@ issues:
       eventual inequality c*(k) ≤ 64(√2/6)^{3/4}k^{3/8} + Ck^{7/20} for some constant C.
     source: body
     not_registered: >-
-      An asymptotic theorem, held as pending intake A-050 on the asymptotics page; it is
-      conditional on A-024's Theorem 2, review-audited at V3/C1 (S4) by the ladder, not
-      formalized and not registered, so it stands no higher than A-049 and A-024 together.
-      If both hold, it answers the limiting-ratio part of Q-010; the effective constant
-      that question also asks for stays open. Registration is the owner's (think-kqi1); its
-      review is think-is5b, with A-049's, and its build is owed with A-049's, on think-6eev.
+      Promoted on 30 December 2026 to review-audited A-050 on the asymptotics page (with Q-010),
+      conditional on Hosono's review-audited unformalized Theorem 2 (A-024, V3/C1 S4), after
+      blind Stage 4 review (think-is5b,
+      docs/project/reviews/review-2026-12-30-karakus-1505-limiting-deficiency.md, verifying exact
+      64(sqrt(2)/6)^{3/4} = 64/18^{3/8} identity and non-vacuous grid_bdd). Registration is
+      the owner's (think-kqi1); local Lean 4 build of A-049 remains owed on think-6eev.
     queued: true
     bead: think-6eev
   - key: hosono-matching-upper-bound
@@ -66973,8 +67018,9 @@ issues:
     the manuscript, and the explicit rationals c_lb ≈ 8.2251 × 10^{-171} and
     C_ub = 2 × 10^{24} in Lean, with consequences for Q-004, Q-005 and Q-010 and the
     intermediate phase. At lixc21/square-packing 4070f3cc76f126a5db341c4f28f7589e13ab83e0.
-    Retained and held as pending intake A-051 to A-054, not registered; the review and the
-    build are owed.
+    Retained and promoted on 30 December 2026 to review-audited A-051 to A-054 (think-o8tz,
+    0 blocking, 3 major F1-F3, 3 minor F4-F6); not registered, and the local Lean build
+    (think-wi9d) remains owed.
   read_through: '2026-12-30T02:53:36Z'
   results:
   - key: three-phase-theorem-lean
@@ -66987,16 +67033,17 @@ issues:
       SquarePacking/Main.lean).
     source: body
     not_registered: >-
-      An asymptotic theorem over every k ≥ 2, so no finite case the register holds; it is
-      pending intake A-051 on the asymptotics page. Read here and not built, the statements
-      say what the issue says: the record's unrestricted W for the source's W_2, every
-      k ≥ 2 and 0 < δ ≤ 1/2, and the stated constants. If its lower half holds, it gives the
-      uniform bound W(k − δ) ≫ k^{3/8} of Karakuş's A-033 (pending, think-s786) an explicit
-      constant for every k ≥ 2. Whether modern asymptotic theorems also enter results.yaml
-      is the owner's (think-kqi1). Its review is think-o8tz. The build of its Lean library
-      is owed on think-ihae until the owner opens its bead.
+      An asymptotic theorem over every k ≥ 2, so no finite case the register holds;
+      promoted on 30 December 2026 to review-audited A-051 on the asymptotics page after
+      blind Stage 4 mathematical and static Lean review (think-o8tz,
+      docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md, 0 blocking,
+      22-module closure with 0 escapes, all 26 Lean constants exact to 5 sig. figs.; major
+      finding F1: no local Lean build yet and upstream ships no #print axioms or CI). Its
+      lower half gives Karakuş's A-033 (pending, think-s786) an explicit constant for every
+      k ≥ 2. Whether modern asymptotic theorems also enter results.yaml is the owner's
+      (think-kqi1); local Lean 4 build and kernel replay remain owed on think-wi9d.
     queued: true
-    bead: think-ihae
+    bead: think-wi9d
   - key: three-phase-theorem-manuscript
     claim: >-
       The same two-sided bound with c = 10^{-20} and C = 10^6, from an explicit C³ radial
@@ -67004,10 +67051,13 @@ issues:
       Corollary A.1).
     source: body
     not_registered: >-
-      Held with the Lean statement as A-051. Not formalized: the Lean states neither
-      10^{-20} nor 10^6 and fixes other intermediate constants (C_loc = 5 × 10^7 and
-      K_1 = 84, where the manuscript has 2 × 10^7 and 4.1). The manuscript is not refereed.
-      Its review is think-o8tz, with A-051's.
+      Held with the Lean statement as review-audited A-051 (think-o8tz,
+      docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md). Not formalized:
+      the Lean states neither 10^{-20} nor 10^6 and fixes other intermediate constants
+      (C_loc = 5 × 10^7 and K_1 = 84, where the manuscript has 2 × 10^7 and 4.1). The
+      manuscript is not refereed; Stage 4 review recorded major findings F2 (c*(k) vs
+      D(k) = c*(k) + 1) and F3 (Lean covers 0 < δ ≤ 1/2 only) and minor finding F4
+      (Corollary A.1(2) needs unrounded c_3 ≥ 2^{2/5} × 10^{-20}).
     queued: true
     bead: think-ihae
   - key: intermediate-phase
@@ -67017,15 +67067,16 @@ issues:
       δ = k^{-5/8} and δ = k^{-3/7}: the profile Hakan Karakuş proposed.
     source: body
     not_registered: >-
-      A reading of A-051: the middle term of G is the largest exactly on that band, so the
-      two-sided bound gives the order there, with Lean constants about 2.4 × 10^{194} apart.
-      The record holds Karakuş's profile only in his retained notes, as an estimate under
-      review with no row (docs/wasted-space.md, "Estimates under review", at 67b915f in
+      A reading of review-audited A-051 (think-o8tz): the middle term of G is the largest
+      exactly on that band, so the two-sided bound gives the order there, with Lean
+      constants about 2.4 × 10^{194} apart. The record holds Karakuş's profile only in his
+      retained notes, as an estimate under review with no row (docs/wasted-space.md,
+      "Estimates under review", at 67b915f in
       packing/resources/web/karakus-1491-1494-2026-12-28/ and at 5debee2 in
       zhang-1470-q022-multipliers-2026-12-26/); his sharp leading term at fixed offset is
-      pending intake A-047. Alex Gerko's preprint 2611.01452v1, which the issue credits
+      review-audited A-047. Alex Gerko's preprint 2611.01452v1, which the issue credits
       with lower bounds away from integers and for δ ≥ Ck^{-1/4}, is pinned by #1470's
-      entry and not held. Registration and the credit for the band are the owner's, on
+      entry and not held. Registration and the credit for the band remain the owner's, on
       think-ihae.
     queued: true
     bead: think-ihae
@@ -67037,18 +67088,19 @@ issues:
       k ≥ 2 × 10^4.
     source: body
     not_registered: >-
-      Pending intake A-052, with Q-004. Read here, 2^{-2/5}c_lb is the uniform k^{3/5}
-      constant the Lean statements give and no larger one, since c_phase3 = c_lb. If it
-      holds, it answers Q-004 with k_0 = 1: Karakuş's A-013 is ineffective, and Evan
-      Daniel's A-043 (pending, think-ubio) is of order √k, which this bound passes only
-      from about k = 10^{1658}. The manuscript's 10^{-20} for every k ≥ 1 does not follow
-      from c = 10^{-20} alone, which gives 2^{-2/5} × 10^{-20}(k + 1)^{3/5}, below
-      10^{-20}k^{3/5} from k = 2. It needs the Phase III constant c_3 ≥ 2^{2/5} × 10^{-20};
-      the table's formula c_1k_0^{-9/40} gives about 5.39 × 10^{-20}, but the bound it states
-      is c_3 ≥ 10^{-20}. Asked of the author. Its review is owed with A-051's, on
-      think-ihae.
+      Promoted on 30 December 2026 to review-audited A-052 (with Q-004) after blind Stage 4
+      review (think-o8tz,
+      docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md): 2^{-2/5}c_lb is
+      the uniform k^{3/5} constant the Lean statements give and no larger one, since
+      c_phase3 = c_lb. Under local Lean build (think-wi9d), it answers Q-004 with k_0 = 1:
+      Karakuş's A-013 is ineffective, and Evan Daniel's A-043 (pending, think-ubio) is of
+      order √k, which this bound passes only from about k = 10^{1658}. Stage 4 minor finding
+      F4 confirms the manuscript's 10^{-20} for every k ≥ 1 does not follow from c = 10^{-20}
+      alone (2^{-2/5} × 10^{-20}(k + 1)^{3/5} < 10^{-20}k^{3/5} from k = 2) and requires the
+      unrounded Phase III constant c_3 = c_1 k_0^{-9/40} ≈ 5.39 × 10^{-20} ≥ 2^{2/5} × 10^{-20}.
+      Local Lean 4 build remains owed on think-wi9d.
     queued: true
-    bead: think-ihae
+    bead: think-wi9d
   - key: q005-three-fifths-upper
     claim: >-
       W(x) ≤ 10^6x^{3/5} for every real x ≥ 1 in the manuscript, by its Phase III
@@ -67057,14 +67109,17 @@ issues:
       minWastedArea_three_fifths_ub).
     source: body
     not_registered: >-
-      Pending intake A-053, with Q-005. The Lean covers the side lengths whose fractional
-      part is at least 1/2 and states nothing of the rest, so it would not answer Q-005,
-      which asks for every x ≥ x_0 with machine-checked verification; the manuscript's bound
-      would, once formalized and checked. Karakuş's A-048 (pending, think-9mpy) reports
-      W(L) ≤ 1800 L^{3/5} in Lean for every L > 0. Its review is owed with A-051's, on
-      think-ihae.
+      Promoted on 30 December 2026 to review-audited A-053 (with Q-005) after blind Stage 4
+      review (think-o8tz,
+      docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md). Stage 4 major
+      finding F3 confirms the Lean covers only side lengths with fractional part at least 1/2
+      and states nothing of the rest, so it does not answer Q-005 (which asks for every
+      x ≥ x_0 with machine-checked verification); the manuscript's bound would, once
+      formalized and checked. Karakuş's review-audited A-048 (think-9mpy) gives
+      W(L) ≤ 1800 L^{3/5} in Lean for every L > 0 (build owed on think-hxer). Local Lean 4
+      build for A-053 remains owed on think-wi9d.
     queued: true
-    bead: think-ihae
+    bead: think-wi9d
   - key: q010-three-eighths-deficiency-lower
     claim: >-
       W(k − δ) ≥ c_phase1·k^{3/8} for every k ≥ 2 and 0 < δ ≤ 1/2, with
@@ -67073,26 +67128,28 @@ issues:
       is not claimed.
     source: body
     not_registered: >-
-      Pending intake A-054, with Q-010. No Lean statement mentions c*(k) or a deficiency.
-      The manuscript defines c*(k) as k² less the most squares that fit below side k,
-      which is the record's D(k) = c*(k) + 1, so its bound is D(k) ≥ 5 × 10^{-19}k^{3/8}.
-      Read here, the step is short and holds: k² − m squares that fit below side k fit at
+      Promoted on 30 December 2026 to review-audited A-054 (with Q-010) after blind Stage 4
+      review (think-o8tz,
+      docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md). Stage 4 major
+      finding F2 confirms no Lean statement mentions s(n), c*(k) or a deficiency and that
+      paper/main.tex defines c*(k) as k² less the most squares that fit below side k, which
+      is the record's D(k) = c*(k) + 1 (so the manuscript bound is D(k) ≥ 5 × 10^{-19}k^{3/8}).
+      The review confirms the short bridge holds: k² − m squares fitting below side k fit at
       some side k − δ, so the Lean bound gives D(k) > c_phase1·k^{3/8} and
       c*(k) ≥ ⌊c_phase1·k^{3/8}⌋, and with A-036's c*(k) ≥ 1 for k ≥ 2,
-      c*(k) ≥ (c_phase1/2)k^{3/8} for every k ≥ 2. If it holds, that answers the effective
-      half of Q-010, which nothing on the record answers yet, and gives A-014 an explicit
-      constant; the bound passes A-037's c*(k) ≥ 2 only from about k = 10^{248}, and
-      A-049's larger liminf has no starting k. Its review is owed with A-051's, on
-      think-ihae.
+      c*(k) ≥ (c_phase1/2)k^{3/8} for every k ≥ 2. Under local Lean build (think-wi9d), that
+      answers the effective half of Q-010 and gives A-014 an explicit constant; it passes
+      A-037's c*(k) ≥ 2 only from about k = 10^{248}, while review-audited A-049 gives
+      liminf ≥ 64/18^{3/8} with no starting k. Local Lean 4 build remains owed on think-wi9d.
     queued: true
-    bead: think-ihae
-  beads: [think-ihae, think-o8tz]
+    bead: think-wi9d
+  beads: [think-ihae, think-o8tz, think-wi9d]
   answer_bead: think-ihae
   replies: []
   close_when: >-
-    The acknowledgement names A-051 to A-054, what the Lean states and what it leaves to
-    the manuscript (the constants 10^{-20} and 10^6, the upper bound past δ = 1/2, and
-    c*(k)), and the beads that own the review, the build and the registration decision.
+    The reply names review-audited A-051 to A-054, the Stage 4 review findings (F1-F6: local
+    Lean build pending on think-wi9d, off-by-one c*(k)+1 definition, Lean delta <= 1/2 scope,
+    and unrounded c_3 for Corollary A.1(2)), and the registration decision bead.
   notes: >-
     Entered on 30 December 2026 by lane-bo-1230 (think-ihae, under think-sy2r and
     coord-1225) from the issue body; the issue had no comment and carried the intake label
@@ -67106,36 +67163,21 @@ issues:
     modules, the build pins, the README, CITATION.cff and the dual licence (CC BY 4.0 for
     the manuscript, MIT for the Lean), with a static closure receipt. The issue says: "The
     proof was developed through discussions with Gemini, and the Lean 4 formalization was
-    carried out with Gemini." No file of the repository states AI assistance. The credit
-    asked is Xingchen Li's, with an affiliation the record's credit omits
-    (attribution.md) and an ORCID; no contributor profile exists for him, so the rows
-    name him in authors only.
+    carried out with Gemini." No file of the repository states AI assistance.
 
-    Read here, and nothing built or run. Packing L is a finite set of open unit squares at
-    any centre and angle, inside [0, L]² and pairwise disjoint; wastedArea is L² less
-    their number, and minWastedArea its infimum. That is the record's W and A-024's model;
-    the record's W_2 is two-orientation waste. The statements take k : ℕ with 2 ≤ k and
-    real δ with 0 < δ ≤ 1/2, and threePhaseEnvelope is G with real powers. Each constant
-    is a rational expression in named constants; computed exactly here from their
-    definitions, c_lb = c_phase3 ≈ 8.22509 × 10^{-171}, c_phase1 ≈ 2.52485 × 10^{-93},
-    c_phase2 ≈ 4.51991 × 10^{-117} and K0_phase3 ≈ 3.06969 × 10^{77}, the issue's values.
-    C_ub is large enough that the (k − 1)² grid meets the upper bound for every k up to
-    about 10^{38}, and the Lean uses the grid below k = 10^{24}. The import closure of the
-    root SquarePacking is 23 modules and 33,798 lines, the issue's count, with Mathlib the
-    only external root and no kernel-escape token. The repository has no axioms file or
-    verification script: the axioms [propext, Classical.choice, Quot.sound] and the
-    5,798-job lake build --wfail are the issue's report. From the issue's 774 seconds on
-    12 cores with a cached Mathlib and two threads a process, and a library of two import
-    chains, a replay is about 13 to 52 CPU-minutes, plus the toolchain and the Mathlib
-    cache.
-
-    The Stage 4 review is think-o8tz, opened on 30 December 2026 by the coordinator, as
-    think-is5b was for #1505 (review A of pull request 1507, A3); the build and the
-    registration decision stay with think-ihae and think-kqi1.
-
-    Open for the owner in think-ihae, not decided: registration (think-kqi1) and the bead
-    for the build; a contributor profile for Xingchen Li, credited by full
-    name since Can Li and Jiamin Li are already credited; the bibliography's lineage,
-    entered as credits-project because the manuscript cites this project's Asymptotic
-    Frontier; whether Karakuş's proposed profile gets a row and how the intermediate
-    phase's credit is shared; and whether Gerko's preprint is imported.
+    Stage 4 blind mathematical and static Lean review completed on 30 December 2026
+    (think-o8tz, lane-r1506-1230,
+    docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md, receipts in
+    packing/resources/web/li-1506-review-2026-12-30/): 0 blocking defects, 3 major findings
+    (F1: local Lean 4 build pending on think-wi9d and upstream ships no #print axioms or CI;
+    F2: paper/main.tex equates c*(k) with lim W(k - delta) = c*(k) + 1 and Lean defines
+    neither s(n) nor cStar; F3: Lean explicit_three_fifths_ub covers 0 < delta <= 1/2 only
+    while manuscript covers all x >= 1), and 3 minor findings (F4: Cor. A.1(2) relies on
+    unstated unrounded c_3 ~= 5.39e-20; F5: tight 1.36% margin on rounded Table 2 C_{*,2};
+    F6: 150-order gap between manuscript and Lean constants). All 22 modules in
+    SquarePacking.Main (33,795 lines) have 0/12 kernel escapes and all 26 named Lean rational
+    constants match exact Fraction recomputation to all 5 sig. figs. A-051 to A-054 promoted
+    to review-audited rows on asymptotics.html alongside contributor profile
+    packing/contributors/people/xingchen-li.md (credited by full name Xingchen Li, disambiguated
+    from Can Li) and bibliography credit "Xingchen Li after Karakus, Levy". Local Lean 4 build
+    is priced on think-wi9d (~13 min / 0.43 CPU-h); registration remains with think-kqi1.

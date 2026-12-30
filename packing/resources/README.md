@@ -3230,24 +3230,34 @@ review.
   Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
   (SquarePacking/WastedSpace/Row.lean, papers/sharp-waste-at-a-fixed-fractional-part,
   Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1491; ChatGPT and Codex
-  disclosed): reported Lean 4.36.0 proof that W(k + r) = 2 min{kr, A(1 - r)^(2/5)
-  k^(3/5)} + o(k^(3/5)) uniformly in 0 <= r <= 1, A = 10/3^(3/5), with its consequences.
+  disclosed): review-audited Lean 4 proof (A-047, local Lean build pending `think-hxer`)
+  that $W(k + r) = 2\min\{kr, A(1 - r)^{2/5}k^{3/5}\} + o(k^{3/5})$ uniformly in
+  $0 \le r \le 1$, $A = 10/3^{3/5}$, with its consequences;
+  [stage 4 review](../../docs/project/reviews/review-2026-12-30-karakus-1491-sharp-leading-waste.md)
+  and [review receipts](web/karakus-1491-review-2026-12-30/README.md).
 
 - **[Karakuş orientations Lean 2026-12-28]** — Hakan Karakuş (Hakkush-07),
   Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
   (SquarePacking/WastedSpace/NonintegerOptima/ and the orientation modules, Apache-2.0
-  Lean and CC BY 4.0 papers, jlevy/squares#1492; ChatGPT and Codex disclosed): reported
-  Lean 4.36.0 proofs that for large n two orientations suffice for an optimum iff s(n)
-  is an integer and large noninteger optima need three inclinations, with sharp orders
-  by orientation count and W(L) <= 1800 L^(3/5) for every L > 0.
+  Lean and CC BY 4.0 papers, jlevy/squares#1492; ChatGPT and Codex disclosed):
+  review-audited Lean 4 proofs (A-048, subsuming A-045; local Lean build pending
+  `think-hxer`) that for large $n$ two orientations suffice for an optimum iff $s(n)$ is
+  an integer and large noninteger optima need three inclinations, with sharp orders by
+  orientation count, $W_2(L) \le 5 L^{2/3}$, and $W(L) \le W_3(L) \le 1800 L^{3/5}$ for
+  $L \ge 2000^5$;
+  [stage 4 review](../../docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md)
+  and [review receipts](web/karakus-1492-1493-review-2026-12-30/README.md).
 
 - **[Karakuş first extra square Lean 2026-12-28]** — Hakan Karakuş (Hakkush-07),
   Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
   (GridThreshold.lean, OrientationThreshold.lean, Finite/UniformGap.lean,
   Transition.lean, Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1493; ChatGPT and
-  Codex disclosed): reported Lean 4.36.0 proofs that s(k^2 + 1) - k = Theta(k^(-2/5))
-  with both bounds unconditional, the exact grid count on [k, k + c k^(-2/5)), s(k^2 +
-  m) - k = Theta(k^(-2/5) + m/k), and the coefficient A for m = o(k).
+  Codex disclosed): review-audited Lean 4 proofs (A-032, local Lean build pending
+  `think-hxer`) that $s(k^2 + 1) - k = \Theta(k^{-2/5})$ with both bounds unconditional,
+  exact grid optimality on $[k, k + c k^{-2/5})$, $s(k^2 + m) - k = \Theta(k^{-2/5} +
+  m/k)$, and the coefficient $A$ for $m = o(k)$;
+  [stage 4 review](../../docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md)
+  and [review receipts](web/karakus-1492-1493-review-2026-12-30/README.md).
 
 - **[Karakuş simple lower bound 2026-12-28]** — Hakan Karakuş (Hakkush-07),
   Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
@@ -3267,20 +3277,25 @@ review.
   Hakkush-07/square-packing@fb098468dd0c894b28db1ca261bce46affb1d104
   (SquarePacking/Deficiency/WallSequence.lean, SharpLimit.lean,
   papers/the-limiting-grid-deficiency-in-square-packing, Apache-2.0 Lean and CC BY 4.0
-  papers, jlevy/squares#1505; ChatGPT and Codex disclosed): reported Lean 4.36.0 proof,
-  with no hypothesis, that liminf c*(k)/k^(3/8) >= 64/18^(3/8) = 21.6497…, and a Lean
-  deduction that lim c*(k)/k^(3/8) = 64/18^(3/8) taking Hiroaki Hosono’s Theorem 2 of
-  jlevy/squares#1249 as an explicit hypothesis (pending intake A-049 and A-050, bead
-  `think-6eev`).
+  papers, jlevy/squares#1505; ChatGPT and Codex disclosed): review-audited Lean 4 proof
+  (A-049 and A-050, local Lean build pending `think-6eev`), with no hypothesis, that
+  $\liminf c^*(k)/k^{3/8} \ge 64/18^{3/8} \approx 21.6497$, and conditional limit
+  $\lim c^*(k)/k^{3/8} = 64/18^{3/8}$ given Hiroaki Hosono’s Theorem 2 (A-024);
+  [stage 4 review](../../docs/project/reviews/review-2026-12-30-karakus-1505-limiting-deficiency.md)
+  and [review receipts](web/karakus-1505-review-2026-12-30/README.md).
 
 - **[Li three-phase wasted area Lean 2026-12-30]** — Xingchen Li (lixc21),
   lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (paper/main.tex and
   main.pdf, SquarePacking/Main.lean, CC BY 4.0 manuscript and MIT Lean,
-  jlevy/squares#1506; AI assistance stated in the issue): reported Lean 4.36.0 two-sided
-  bounds c max(k^(3/8), k^(6/11) δ^(3/11), k^(3/5) δ^(2/5)) ≤ W(k − δ) ≤ C max(…) for
-  every integer k ≥ 2 and 0 < δ ≤ 1/2, with explicit rationals c_lb ≈ 8.2251 × 10^(−171)
-  and C_ub = 2 × 10^24, and c = 10^(−20), C = 10^6 in the manuscript (pending intake
-  A-051 to A-054, bead `think-ihae`).
+  jlevy/squares#1506; AI assistance stated in the issue): review-audited manuscript and
+  statically audited Lean 4 three-phase bounds (A-051 to A-054, local Lean build pending
+  `think-wi9d`) $c\max(k^{3/8}, k^{6/11}\delta^{3/11}, k^{3/5}\delta^{2/5}) \le
+  W(k - \delta) \le C\max(\dots)$ for every integer $k \ge 2$ and $0 < \delta \le 1/2$,
+  with explicit rationals $c_{\mathrm{lb}} \approx 8.2251\times 10^{-171}$ and
+  $C_{\mathrm{ub}} = 2\times 10^{24}$ in Lean and $c = 10^{-20}, C = 10^6$ in the
+  manuscript;
+  [stage 4 review](../../docs/project/reviews/review-2026-12-30-li-1506-three-phase-waste.md)
+  and [review receipts](web/li-1506-review-2026-12-30/README.md).
 
 - **[de Winter issue 1269 upper bounds 2026-12-15]** — Joost de Winter,
   JoostdeWinter/square-packing at 56662d3998ed55f216c1bca5cd948a8f9b0f4e1a (n497_n592/,

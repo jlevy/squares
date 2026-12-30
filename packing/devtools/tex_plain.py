@@ -510,11 +510,11 @@ def plain_formula(tex: str) -> str:
     text = re.sub(r"\\q?quad(?![A-Za-z])", " ", text)
     text = _replace_braced_commands(text)
     text = re.sub(
-        "(?<=[A-Za-z0-9)\u2016])\\\\(max|min|log|ln|sup|inf|deg|lim)(?![A-Za-z])",
+        "(?<=[A-Za-z0-9)\u2016])\\\\(max|min|log|ln|sup|inf|deg|liminf|limsup|lim)(?![A-Za-z])",
         r" \1",
         text,
     )
-    text = re.sub(r"\\(max|min|log|ln|sup|inf|deg|lim)(?![A-Za-z])", r"\1", text)
+    text = re.sub(r"\\(max|min|log|ln|sup|inf|deg|liminf|limsup|lim)(?![A-Za-z])", r"\1", text)
     for src, dst in _PLAIN_TOKENS:
         text = re.sub(rf"{re.escape(src)}(?![A-Za-z])", dst, text)
     for src, dst in ((r"\,", " "), (r"\;", " "), (r"\:", " "), (r"\ ", " "), (r"\!", "")):
