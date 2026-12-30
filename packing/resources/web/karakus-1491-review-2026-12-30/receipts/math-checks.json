@@ -1,0 +1,81 @@
+{
+  "kind": "r1491-math-checks/v1",
+  "commit": "67b915fc4a47e7d2af7c763e2f30c10cb22c62d8",
+  "constants": {
+    "A_decimal_30": "5.172818579717865580911150451722",
+    "A_fifth_exact": "100000/27",
+    "2A_decimal_30": "10.345637159435731161822300903444",
+    "F_half_decimal_30": "7.840526816831157150566518759611",
+    "F_half_fifth_exact": "800000/27",
+    "F_half_enclosure_verified": true,
+    "three_vs_four_ratio_fifth_exact": "32/27",
+    "three_vs_four_ratio_decimal_30": "1.034563715943573116182230090344",
+    "three_vs_four_excess_lt_3_46_pct": true,
+    "F3_half_decimal_30": "8.111524558576076790506628111186",
+    "F3_half_enclosure_verified": true,
+    "three_tilt_limits_half_exact": {
+      "middle_fifth_power": 72,
+      "high_fifth_power": 48
+    },
+    "deletion_constant_decimal_30": "3.920263408415578575283259379805",
+    "starting_grid_A_5_2_decimal_30": "60.858061945018457050774420311200"
+  },
+  "upper_bound": {
+    "target_drop_4angle_exact_tests": 6,
+    "target_drop_3angle_exact_tests": 3,
+    "drift_recurrence_exact": true,
+    "ordinary_layer_m_tested": "4722366482869645213696",
+    "ordinary_layer_max_rel_cost_err": 1.0789683254281847e-05,
+    "reset_triangle_area_exact": true,
+    "reset_cap_lower_bound_verified": true,
+    "three_angle_cost_per_height_exact": "8/3 * p",
+    "envelope_threshold_exact": "32 * 512^20 = 2^185, inverse threshold = 2^370"
+  },
+  "lower_bound_and_gap": {
+    "cost_identity_polynomial_exact": true,
+    "span_balance_exact": true,
+    "secant_inequality_grid_tests": 10404,
+    "secant_max_lhs_over_rhs": 0.99701,
+    "three_angle_rigidity_exact": true,
+    "mesh_conflict_thresholds": {
+      "r=1/4": {
+        "a_star": 2.76632373,
+        "S": 0.19601317,
+        "C_upper": 15266997.75,
+        "b_threshold": 2.0060956572306067e-10
+      },
+      "r=1/2": {
+        "a_star": 2.35215805,
+        "S": 0.1807453,
+        "C_upper": 14369732.86,
+        "b_threshold": 1.965342895235405e-10
+      },
+      "r=3/4": {
+        "a_star": 1.78260246,
+        "S": 0.15734792,
+        "C_upper": 13068118.47,
+        "b_threshold": 1.881342928361672e-10
+      }
+    }
+  },
+  "transition_and_mixing": {
+    "slit_test_grid_checks": 400,
+    "mixing_concavity_min_excess_on_sample": 0.019693,
+    "stability_algebra_tight": true,
+    "exponents_exact": {
+      "clearance_loss_exp": "-1/120",
+      "tilt_cutoff_separation": "1/120",
+      "below_integer_threshold": "3/7",
+      "below_integer_deletion_threshold": "4/7",
+      "four_angle_sqrt_barrier": "1/4"
+    }
+  },
+  "negative_controls": {
+    "wrong_A_rejected": true,
+    "wrong_3angle_ratio_rejected": true,
+    "additive_slit_test_double_counts": true,
+    "wrong_clearance_exponent_rejected": true,
+    "convex_exponent_would_allow_mixing": true
+  },
+  "all_passed": true
+}

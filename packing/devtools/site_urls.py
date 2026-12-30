@@ -52,7 +52,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "asymptotics.html": (
-        1_100_000,
+        1_250_000,
         (
             "The Asymptotic Frontier page combines four inline SVG figures with "
             "pure-SVG <tspan> formatted math (multi-k Figure 1, two-panel monthly "
@@ -60,14 +60,16 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "envelopes, and Figure 4's formatted small-k panels), live small-k c*(k) "
             "staircase tables, and prepared KaTeX formulas across eight structured "
             "register tables (W(x), c*(k), s(n), general theorems, 27 open questions "
-            "with live metrics, pending intake including A-045, and errata) with 88 "
-            "full-measure native row popovers carrying full display-math equations "
-            "and linked T-NNN, register, case, and GitHub issue citations across prose "
-            "and notes; prepared HTML measures 1,038,427 bytes on 25 December 2026 after "
-            "applying Review E and Round 5 audit remediations (derived V/C rungs, Evidence "
-            "and Symbol keys, standalone G-026, A-046, and alternate_result_ids links), "
-            "staying inside the 1,100,000 ceiling with 61,573 bytes of headroom well below "
-            "the hard two-megabyte limit; byte measurement only, timing was not re-measured."
+            "with live metrics, pending intake, and errata) with full-measure native "
+            "row popovers carrying display-math equations and linked T-NNN, register, "
+            "case, and GitHub issue citations across prose and notes; prepared HTML "
+            "measured 1,038,427 bytes on 25 December 2026 (ceiling 1,100,000) and "
+            "1,160,056 bytes on 30 December 2026 (check_page_budgets) after independent "
+            "mathematical and static Lean reviews promoted A-032, A-045, and A-047 to "
+            "A-054 into the main W(x), c*(k), and above-integer tables with full row "
+            "popovers. Raising the ceiling to 1,250,000 leaves 89,944 bytes of headroom "
+            "well below the hard two-megabyte limit; byte measurement only, timing was "
+            "not re-measured."
         ),
     ),
     "news.html": (

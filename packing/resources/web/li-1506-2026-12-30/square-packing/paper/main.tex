@@ -1,0 +1,1971 @@
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,float}
+\usepackage{enumitem}
+\setlist{leftmargin=*}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,decorations.pathreplacing}
+\usepackage[
+  pdftitle={Three-Phase Characterization of Wasted Area in Unit-Square Packing Below Integers},
+  pdfauthor={Xingchen Li},
+  pdfcreator={},
+  pdfproducer={},
+  pdfkeywords={unit square packing, wasted area, Erdos-Graham problem, phase transition},
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!55!black
+]{hyperref}
+
+\linespread{1.08}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{2}
+
+\makeatletter
+\def\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.1ex \@plus 0.3ex \@minus 0.2ex}{-0.6em}{\normalfont\bfseries}}
+\makeatother
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{notation}[theorem]{Notation}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\Div}{div}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bt}{\mathbf{t}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Wasted Area in Unit-Square Packing Below Integers]{Three-Phase Characterization of Wasted Area\\ in Unit-Square Packing Below Integers}
+
+\author{Xingchen Li}
+\address{Department of Automation, Tsinghua University, Beijing, China}
+\thanks{ORCID: \href{https://orcid.org/0000-0002-2472-5466}{0000-0002-2472-5466}.}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+For a real side length $L > 0$, let $W_2(L)$ denote the minimum wasted area when packing pairwise interior-disjoint, freely rotated unit squares into the square $[0, L]^2$. We determine the exact order of magnitude of $W_2(k - \delta)$ across the entire below-integer regime $k \in \Z_{\ge 2}$ and $\delta \in (0, \frac12]$, with explicit universal constants $c, C > 0$:
+\[
+  c\,\max\!\bigl(k^{3/8},\; k^{6/11}\delta^{3/11},\; k^{3/5}\delta^{2/5}\bigr)
+  \;\le\; W_2(k - \delta) \;\le\;
+  C\,\max\!\bigl(k^{3/8},\; k^{6/11}\delta^{3/11},\; k^{3/5}\delta^{2/5}\bigr).
+\]
+As the shortfall $\delta$ increases from $0$ to $\frac12$, the wasted area passes through three power-law regimes separated by sharp transitions at $\delta \asymp k^{-5/8}$ and $\delta \asymp k^{-3/7}$. In particular, this confirms the intermediate phase $\Theta(k^{6/11}\delta^{3/11})$ on $[k^{-5/8}, k^{-3/7}]$ proposed by Karaku\c{s} and yields matching effective bounds across both transition scales. The proof combines a two-level bent-cut border packing for the upper bound with two analytic tools for the lower bound: characteristic-flow phase tracking from the boundary inward, and a disjoint level-set localization mask sharing a single total-variation budget across all angular scales. Explicit numerical constants ($c = 10^{-20}$ and $C = 10^6$) are verified in Appendix~\ref{app:constants}.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%==============================================================================
+\section{Introduction}\label{sec:intro}
+%==============================================================================
+
+\subsection{Main result}\label{subsec:main-result}
+When the side length $L$ of a square $[0, L]^2$ is a positive integer $k$, the square can be tiled cleanly by $k^2$ axis-aligned unit squares with zero wasted area. As soon as $L$ drops slightly below an integer---say $L = k - \delta$ with $k \in \Z_{\ge 2}$ and $\delta \in (0, \frac12]$---the integer grid no longer fits. Any packing of freely rotated, pairwise interior-disjoint unit squares must abandon the rigid grid in at least part of the box, balancing the geometric cost of tilting squares against the compression needed to absorb the shortfall $\delta$.
+
+Formally, for any real $L > 0$, let $N(L)$ denote the maximum number of pairwise interior-disjoint, arbitrarily rotated open unit squares that fit inside $[0, L]^2$, and define the minimum wasted area
+\[
+  W_2(L) \;:=\; L^2 - N(L).
+\]
+Our main theorem determines the exact order of magnitude of $W_2(k - \delta)$ uniformly across all integers $k \ge 2$ and all shortfalls $\delta \in (0, \frac12]$.
+
+\begin{theorem}\label{thm:main}
+There exist explicit universal constants $c, C > 0$ such that for every integer $k \ge 2$ and every $\delta \in (0, \frac12]$,
+\begin{equation}\label{eq:main}
+  c\,\max\!\bigl(k^{3/8},\; k^{6/11}\delta^{3/11},\; k^{3/5}\delta^{2/5}\bigr)
+  \;\le\; W_2(k - \delta) \;\le\;
+  C\,\max\!\bigl(k^{3/8},\; k^{6/11}\delta^{3/11},\; k^{3/5}\delta^{2/5}\bigr).
+\end{equation}
+Equivalently, as $\delta$ varies over $(0, \frac12]$, the wasted area passes through three distinct power-law regimes separated by transition scales at $\delta \asymp k^{-5/8}$ and $\delta \asymp k^{-3/7}$:
+\begin{itemize}
+  \item \emph{Phase~I} ($\delta \in (0,\, k^{-5/8}]$): $W_2(k - \delta) = \Theta(k^{3/8})$;
+  \item \emph{Phase~II} ($\delta \in [k^{-5/8},\, k^{-3/7}]$): $W_2(k - \delta) = \Theta(k^{6/11}\delta^{3/11})$;
+  \item \emph{Phase~III} ($\delta \in [k^{-3/7},\, \frac12]$): $W_2(k - \delta) = \Theta(k^{3/5}\delta^{2/5})$.
+\end{itemize}
+In particular, Appendix~\ref{app:constants} shows that~\eqref{eq:main} holds with $c = 10^{-20}$ and $C = 10^6$.
+\end{theorem}
+
+Writing the shortfall on a logarithmic scale $\delta = \frac12 k^{-\gamma}$ with $\gamma \ge 0$ (so that $\delta \in (0, \frac12]$ for all $k \ge 2$ and $\gamma = 0$ corresponds to the half-integer point $L = k - \frac12$), Theorem~\ref{thm:main} yields the exact piecewise-linear growth exponent across all $\gamma \ge 0$.
+
+\begin{corollary}\label{cor:exponents}
+For every real exponent $\gamma \ge 0$,
+\begin{equation}\label{eq:gamma}
+  \lim_{k \to \infty} \frac{\log W_2\bigl(k - \tfrac12 k^{-\gamma}\bigr)}{\log k}
+  \;=\; \max\!\left(\frac{3}{8},\; \frac{6 - 3\gamma}{11},\; \frac{3 - 2\gamma}{5}\right).
+\end{equation}
+On the open band $\gamma \in (\frac37, \frac58)$, the growth exponent $\frac{6 - 3\gamma}{11}$ lies strictly above the two-phase interpolation $\max(\frac38, \frac{3 - 2\gamma}{5})$, reaching its maximum excess of $+\frac{3}{176}$ at $\gamma = \frac{9}{16}$, where $W_2(k - \frac12 k^{-9/16}) = \Theta(k^{69/176})$ compared to $k^{3/8} = k^{66/176}$.
+\end{corollary}
+
+\begin{remark}[All real side lengths $x \ge 1$]\label{rem:all-x}
+For above-integer side lengths $L = k + r$ with $k \in \Z_{\ge 1}$ and $r \in [0, \frac12]$, the exact order $W_2(k + r) = \Theta(\min(k r, k^{3/5}))$ was established by Gerko~\cite{Gerko2026}. Notice also that the Phase~III upper-bound construction in Section~\ref{sec:upper} applies verbatim to all $\delta \in [k^{-3/7}, 1)$, which gives the global explicit bound $W_2(x) \le 10^6\, x^{3/5}$ for every real $x \ge 1$ (see Corollary~\ref{cor:explicit-values} in Appendix~\ref{app:constants}).
+\end{remark}
+
+Figure~\ref{fig:phase-diagram} displays the three-phase exponent curve $\alpha(\gamma)$ and highlights the intermediate triangle separating Phase~II from the two-phase envelope.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=8.2, yscale=13.6]
+  % Background phase bands
+  \fill[blue!6]   (0.0,     0.355) rectangle (0.42857, 0.635);
+  \fill[orange!9] (0.42857, 0.355) rectangle (0.625,   0.635);
+  \fill[teal!6]   (0.625,   0.355) rectangle (1.02,    0.635);
+
+  % Shaded excess triangle between Phase II and two-phase envelope
+  \fill[orange!26] (0.42857, 0.42857) -- (0.625, 0.375) -- (0.5625, 0.375) -- cycle;
+
+  % Axes
+  \draw[-{Stealth[length=2.2mm]}, line width=0.75pt] (0, 0.355) -- (1.05, 0.355)
+    node[right, font=\small] {$\gamma$};
+  \draw[-{Stealth[length=2.2mm]}, line width=0.75pt] (0, 0.355) -- (0, 0.655)
+    node[above, font=\small] {$\alpha(\gamma)$};
+
+  % Vertical guide lines
+  \draw[densely dotted, gray!70, line width=0.6pt] (0.42857, 0.355) -- (0.42857, 0.635);
+  \draw[densely dotted, gray!70, line width=0.6pt] (0.5625,  0.355) -- (0.5625,  0.39205);
+  \draw[densely dotted, gray!70, line width=0.6pt] (0.625,   0.355) -- (0.625,   0.635);
+
+  % Horizontal reference lines
+  \draw[densely dotted, gray!55, line width=0.55pt] (0, 0.375)   -- (0.625,   0.375);
+  \draw[densely dotted, gray!55, line width=0.55pt] (0, 0.42857) -- (0.42857, 0.42857);
+
+  % Two-phase continuation (dashed)
+  \draw[dashed, black!60, line width=1.0pt] (0.42857, 0.42857) -- (0.5625, 0.375) -- (0.625, 0.375);
+
+  % Exact three-phase exponent curve (solid)
+  \draw[blue!60!black, line width=1.7pt]
+    (0.0, 0.600) -- (0.42857, 0.42857) -- (0.625, 0.375) -- (1.02, 0.375);
+
+  % Key points
+  \node[circle, fill=blue!60!black, inner sep=1.9pt] at (0.0,     0.600)   {};
+  \node[circle, fill=blue!60!black, inner sep=1.9pt] at (0.42857, 0.42857) {};
+  \node[circle, fill=blue!60!black, inner sep=1.9pt] at (0.625,   0.375)   {};
+  \node[circle, fill=orange!80!black, inner sep=1.6pt] at (0.5625, 0.39205) {};
+  \node[circle, fill=black!55, inner sep=1.4pt] at (0.5625, 0.375) {};
+
+  % Peak excess callout at gamma = 9/16
+  \draw[{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}, orange!80!black, line width=0.7pt]
+    (0.5625, 0.3765) -- (0.5625, 0.3905);
+  \draw[orange!80!black, line width=0.6pt] (0.568, 0.39205) -- (0.652, 0.432);
+  \node[right, font=\footnotesize, text=orange!75!black, align=left, fill=teal!6, inner sep=2pt]
+    at (0.650, 0.434) {peak excess $+\frac{3}{176}$\\at $\gamma=\frac{9}{16}$ ($\frac{69}{176}$ vs.\ $\frac{3}{8}$)};
+
+  % X-axis ticks
+  \draw (0.0,     0.355) -- (0.0,     0.349) node[below, font=\small] {$0$};
+  \draw (0.42857, 0.355) -- (0.42857, 0.349) node[below, font=\small] {$\tfrac{3}{7}$};
+  \draw (0.5625,  0.355) -- (0.5625,  0.349) node[below, font=\small] {$\tfrac{9}{16}$};
+  \draw (0.625,   0.355) -- (0.625,   0.349) node[below, font=\small] {$\tfrac{5}{8}$};
+
+  % Y-axis ticks
+  \draw (0, 0.375)   -- (-0.012, 0.375)   node[left, font=\small] {$\tfrac{3}{8}$};
+  \draw (0, 0.42857) -- (-0.012, 0.42857) node[left, font=\small] {$\tfrac{3}{7}$};
+  \draw (0, 0.600)   -- (-0.012, 0.600)   node[left, font=\small] {$\tfrac{3}{5}$};
+
+  % Phase region titles (cleanly separated from formulas below)
+  \node[font=\small\bfseries, text=blue!55!black] at (0.214, 0.619) {Phase III};
+  \node[font=\footnotesize, text=blue!55!black] at (0.214, 0.587) {$\frac{3-2\gamma}{5}$};
+  \node[font=\small\bfseries, text=orange!70!black] at (0.527, 0.619) {Phase II};
+  \node[font=\footnotesize, text=orange!70!black] at (0.527, 0.587) {$\frac{6-3\gamma}{11}$};
+  \node[font=\small\bfseries, text=teal!60!black] at (0.822, 0.619) {Phase I};
+  \node[font=\footnotesize, text=teal!60!black] at (0.822, 0.587) {$\frac{3}{8}$};
+
+  % Legend box in upper-right empty space
+  \fill[white, fill opacity=0.94, draw=gray!45, line width=0.5pt, rounded corners=2pt]
+    (0.455, 0.486) rectangle (1.005, 0.556);
+  \draw[blue!60!black, line width=1.6pt] (0.470, 0.538) -- (0.518, 0.538)
+    node[right, font=\footnotesize, text=black] {Exact $\alpha(\gamma)$ (Corollary~\ref{cor:exponents})};
+  \draw[dashed, black!60, line width=1.0pt] (0.470, 0.506) -- (0.518, 0.506)
+    node[right, font=\footnotesize, text=black] {Two-phase $\max(\tfrac{3}{8}, \tfrac{3-2\gamma}{5})$};
+\end{tikzpicture}
+\caption{The three-phase growth exponent $\alpha(\gamma) = \lim_{k\to\infty}\frac{\log W_2(k - \frac12 k^{-\gamma})}{\log k}$ for $\gamma \ge 0$. Between the two transition scales $\gamma = \frac{3}{7}$ and $\gamma = \frac{5}{8}$, the intermediate phase $\frac{6-3\gamma}{11}$ lies strictly above the dashed two-phase envelope.}
+\label{fig:phase-diagram}
+\end{figure}
+
+%------------------------------------------------------------------------------
+\subsection{Geometric origin of the three regimes}\label{subsec:heuristics}
+%------------------------------------------------------------------------------
+
+Before developing the technical machinery, it is illuminating to see where the three exponents $\frac38$, $\frac{6 - 3\gamma}{11}$, and $\frac{3 - 2\gamma}{5}$---and the two transition points $\delta \asymp k^{-5/8}$ and $\delta \asymp k^{-3/7}$---come from geometrically. Remarkably, both the optimal packing construction and the lower-bound constraints point to the exact same balance of scales.
+
+\paragraph{Why tilted strips have a minimum angle.}
+Suppose we try to pack $[0, k - \delta]^2$ while keeping a large axis-aligned core $[0, k - b]^2$ ($b \in \Z$, $1 \ll b \ll k$) tiled with zero waste. This leaves two thin border strips of width $W = b - \delta$ and length $\approx k$ along the right and top sides (Figure~\ref{fig:upper-bound}). To fit $b$ unit squares across the width $b - \delta$, we tilt each row of $b$ edge-to-edge squares by a small angle $\theta_1 > 0$. The horizontal projection of such a row is $b\cos\theta_1 + \sin\theta_1$, where the $\sin\theta_1$ term is the lateral overhang of the slanted square edges. Matching this projection to $b - \delta$ gives
+\[
+  b\cos\theta_1 + \sin\theta_1 \;=\; b - \delta,
+  \qquad\text{or}\qquad
+  \frac{b}{2}\,\theta_1^2 - \theta_1 \;\approx\; \delta.
+\]
+Solving this quadratic equation reveals an immediate dichotomy:
+\[
+  \theta_1 \;\asymp\; \max\!\left(\frac{1}{b},\; \sqrt{\frac{\delta}{b}}\right).
+\]
+When $\delta$ is very small ($\delta \ll 1/b$), tilting by angle $\theta_1$ initially makes the row \emph{wider} rather than narrower because of the linear overhang $+\sin\theta_1$; one must tilt all the way past $\theta_1 \approx 2/b$ before the quadratic foreshortening $-\frac12 b\theta_1^2$ overcomes the overhang. This is why even an arbitrarily tiny shortfall $\delta \to 0^+$ forces a macroscopic tilt $\theta_1 \gtrsim 1/b$. Once $\delta \gg 1/b$, the overhang becomes negligible and the compression equation simplifies to $\theta_1 \approx \sqrt{2\delta/b}$.
+
+\paragraph{How four packing costs produce three regimes.}
+Stacking $\approx k$ tilted rows of $b$ squares inside each border strip leaves a small right-triangular void of area $\frac12\tan\theta_1$ on both sides of each row, totaling $\Theta(k\theta_1)$ wasted area along the strip. At the two ends of each strip, however, the slanted rows stop along a line of slope $z = \tan\theta_1$, leaving right trapezoids of width $W = b - \delta$ and roof slope $z \asymp \theta_1$.
+
+In Section~\ref{sec:upper}, we pack each end-trapezoid by a chain of \emph{bent-cut blocks} tilted at an auxiliary angle with tangent $T \in (0, \frac14]$ (much larger than $z$, so $z \ll T$). A two-level recursive packing of such a trapezoid incurs three costs:
+\begin{itemize}
+  \item \emph{Block-width shear} $\Theta(b T)$ and \emph{roof-block mismatch} $\Theta(b\theta_1/T)$, arising from matching blocks of slope $T$ against the roof of slope $\theta_1$ across width $b$;
+  \item \emph{End-wall recursion} $\Theta(T^{-3/2})$, arising from packing the vertical left and right boundary walls of the trapezoid (each of height $\Theta(T^{-2})$ and slope $T$) using a second-level bent-cut chain at intermediate slope $s \asymp \sqrt{T}$.
+\end{itemize}
+Putting the strip and end-trapezoid costs together gives the master upper-bound balance
+\begin{equation}\label{eq:heuristic-balance}
+  W_2(k - \delta) \;\lesssim\; k\theta_1 \;+\; b T \;+\; \frac{b\theta_1}{T} \;+\; T^{-3/2},
+  \qquad \theta_1 \asymp \max\!\left(\frac{1}{b},\; \sqrt{\frac{\delta}{b}}\right).
+\end{equation}
+Minimizing~\eqref{eq:heuristic-balance} over the two free parameters $(b, T)$ automatically splits $(0, \frac12]$ into three regimes:
+\begin{enumerate}
+  \item \emph{Phase~I ($\delta \le k^{-5/8}$):} Here $\theta_1 \asymp 1/b$ dominates $\sqrt{\delta/b}$, and the end-wall cost $T^{-3/2}$ dominates $b\theta_1/T = 1/T$. Balancing the three leading terms $k/b \asymp b T \asymp T^{-3/2}$ forces
+  \[
+    b \asymp k^{5/8}, \qquad T \asymp k^{-1/4}, \qquad W_2 \asymp k^{3/8}.
+  \]
+  At this optimal width, the crossover condition $1/b \asymp \sqrt{\delta/b}$ reads $\delta \asymp 1/b \asymp k^{-5/8}$, pinning down the first phase transition.
+
+  \item \emph{Phase~II ($k^{-5/8} \le \delta \le k^{-3/7}$):} Once $\delta$ exceeds $k^{-5/8}$, the compression term $\theta_1 \asymp \sqrt{\delta/b}$ takes over, while the end-wall cost $T^{-3/2}$ still exceeds the interior mismatch $b\theta_1/T$. Balancing $k\sqrt{\delta/b} \asymp b T \asymp T^{-3/2}$ yields
+  \[
+    b \asymp k^{10/11}\delta^{5/11}, \qquad T \asymp k^{-4/11}\delta^{-2/11}, \qquad W_2 \asymp k^{6/11}\delta^{3/11}.
+  \]
+  Comparing the neglected term $b\theta_1/T$ against $T^{-3/2}$ gives $b\theta_1 T^{1/2} \asymp (k^3 \delta^7)^{1/11}$, which crosses $1$ precisely at $\delta \asymp k^{-3/7}$, pinning down the second phase transition.
+
+  \item \emph{Phase~III ($\delta \ge k^{-3/7}$):} Beyond $k^{-3/7}$, the end-wall term $T^{-3/2}$ becomes negligible compared to $b\theta_1/T$. Choosing $T \asymp \sqrt{\theta_1}$ balances $b T \asymp b\theta_1/T \asymp b\theta_1^{1/2} = b^{3/4}\delta^{1/4}$, and balancing this against $k\theta_1 = k\delta^{1/2} b^{-1/2}$ gives
+  \[
+    b \asymp k^{4/5}\delta^{1/5}, \qquad T \asymp k^{-1/5}\delta^{1/5}, \qquad W_2 \asymp k^{3/5}\delta^{2/5}.
+  \]
+\end{enumerate}
+
+\paragraph{Why the lower bound matches all three regimes.}
+For an arbitrary packing $\cP$ of $[0, k - \delta]^2$ with void area $D = D(\cP)$, two elementary global constraints hold everywhere (Section~\ref{sec:prelim}): local changes in tilt force proportional local void, so the smoothed tilt field $\tilde s$ has total variation $\|\nabla\tilde s\|_{L^1} \lesssim D$ (Lemma~\ref{lem:tilt-grad}), which by the 2D Gagliardo--Nirenberg--Sobolev inequality bounds the total tilt energy $\sum_Q \sin^2\theta_Q \lesssim D^2$ (Corollary~\ref{cor:sobolev}); meanwhile, a $1$-periodic sawtooth test (Lemma~\ref{lem:sawtooth}) converts the shortfall $\delta$ into a lower bound on the low-tilt angle energy:
+\[
+  k\delta \;\lesssim\; D \;+\; \sum_{\theta_Q \lesssim D/k} \theta_Q^2.
+\]
+Each of the three lower-bound phases then arises from a distinct structural mechanism that forces $D$ to be large:
+\begin{itemize}
+  \item \emph{Phase~I ($D \gtrsim k^{3/8}$):} Almost every horizontal line $y \in [0, L]$ must intersect at least $k$ squares. Because $L < k$, any line crossing $k$ squares must pass near a corner of at least one of them. If $y$ lies near a half-integer $m + \frac12$, that square's center must lie near an integer $m$, placing it far out of phase with the exterior grid. Following square alignment inward from the boundary along smooth characteristic flow lines (Section~\ref{sec:flow}) bounds the phase-defective slice width by $O(D^{5/3})$, while slice total variation bounds the vertical integral of $\sup_x \sin\theta$ by $O(D)$. Multiplying the two yields $k \lesssim D^{5/3}\cdot D = D^{8/3}$, i.e.\ $D \gtrsim k^{3/8}$.
+
+  \item \emph{Phase~II ($D \gtrsim k^{6/11}\delta^{3/11}$):} Split the low-tilt squares ($\theta_Q \lesssim D/k$) into those aligned near the exterior grid ($\cG_{0.03}$) and those shifted out of phase ($\cA_{0.03}$). Integrating the fixed-phase harmonic test $H_{12}(x) = \cos(2\pi(x_1 + \frac\delta 2))\cos(2\pi(x_2 + \frac\delta 2))$ against a smooth localization mask $G$ (Section~\ref{sec:mask}) controls the aligned squares by $O(D)$ plus an error $O((D/k)^2|\cA_{0.03}|)$. Since the characteristic-flow slice bound gives $|\cA_{0.03}| \lesssim k D^{5/3}$, substituting into the sawtooth inequality yields
+  \[
+    k\delta \;\lesssim\; D \;+\; \Bigl(\frac{D}{k}\Bigr)^2 \cdot k D^{5/3} \;=\; D \;+\; \frac{D^{11/3}}{k},
+  \]
+  which rearranges immediately to $D \gtrsim \min(k\delta,\, k^{6/11}\delta^{3/11})$.
+
+  \item \emph{Phase~III ($D \gtrsim k^{3/5}\delta^{2/5}$):} When $\delta$ is larger, we replace the fixed-phase kernel $H_{12}$ by the \emph{predicted-phase} diagonal mode $\psi(x)\,e^{2\pi i(x_1 + x_2)}$, where $\psi$ is the smoothed phase transported from the exterior along both horizontal and vertical characteristic flows (Section~\ref{sec:flow}). Now \emph{all} squares with $\theta_Q \le \Lambda$---aligned or shifted---contribute with the same sign, yielding the diagonal rigidity inequality
+  \[
+    \sum_{\theta_Q \le \Lambda} \theta_Q^2 \;\lesssim\; D \;+\; \Lambda^{1/2}\, D^2.
+  \]
+  Evaluating at $\Lambda \asymp D/k$ inside the sawtooth inequality gives $k\delta \lesssim D + D^{5/2}/k^{1/2}$, hence $D \gtrsim k^{3/5}\delta^{2/5}$ all the way down to $\delta = k^{-3/7}$.
+\end{itemize}
+A key ingredient enabling all three bounds simultaneously is the \emph{disjoint level-set mask} of Section~\ref{sec:mask}: by slicing the range of a single smoothed tilt field $\tilde s$ into pairwise disjoint dyadic bands, every angular scale draws from one shared $O(D)$ total-variation budget, keeping the second- and third-derivative $L^1$ norms of $G$ uniformly $O(D)$ independently of the cutoff scale.
+
+%------------------------------------------------------------------------------
+\subsection{Related work and organization}\label{subsec:related}
+%------------------------------------------------------------------------------
+
+The asymptotic study of $W_2(L)$ was initiated by Erd\H{o}s and Graham~\cite{ErdosGraham1975}, who constructed packings with $W_2(L) = O(L^{7/11})$ and asked whether $W_2(L) = O(L^{1/2})$. Roth and Vaughan~\cite{RothVaughan1978} established the first general lower bound $W_2(L) = \Omega(L^{1/2}\|L\|)$, where $\|L\| = \dist(L, \Z)$. On the upper-bound side, Chung and Graham~\cite{ChungGraham2020} introduced a tilted-strip approach toward $O(L^{3/5})$, and complete proofs of $W_2(L) = O(L^{3/5})$ were recently obtained by Bui~\cite{Bui2025} and McClenagan~\cite{McClenagan2026}.
+
+In late 2026, two developments resolved the away-from-integer exponent. Gerko~\cite{Gerko2026} proved the explicit lower bound
+\[
+  W_2(L) + \sqrt{L + 1} \;\ge\; 10^{-33}\,\|L\|^{2/5}\, L^{3/5},
+\]
+establishing $W_2(L) = \Theta(L^{3/5})$ away from integers, determining the above-integer order $W_2(k + r) = \Theta(\min(k r, k^{3/5}))$ for $r \in (0, \frac12]$, and proving $W_2(k - \delta) = \Theta(k^{3/5}\delta^{2/5})$ for $\delta \ge C k^{-1/4}$. Independently, Karaku\c{s}~\cite{Karakus2026} formalized $W_2(L) = \Theta(L^{3/5})$ in Lean~4 and, in December~2026, determined the sharp leading asymptotic $W_2(k - \delta) \sim \frac{10}{3}(12\sqrt{2}\,\delta)^{2/5} k^{3/5}$ whenever $\delta k^{3/7} \to \infty$.
+
+At the opposite endpoint $\delta \to 0^+$, the deficiency $c^*(k) := \max\{m \in \Z_{\ge 0} : N(k - 0^+) \le k^2 - m\}$ (equivalently $\lim_{\delta \to 0^+} W_2(k - \delta)$) was bounded from above by Ryu~\cite{Ryu2026}, who proved $c^*(k) = O(k^{3/8})$ alongside an $\Omega(k^{1/3})$ lower bound, and from below by Karaku\c{s}~\cite{Karakus2026}, who proved the matching lower bound $c^*(k) = \Omega(k^{3/8})$. In his December~2026 notes~\cite{Karakus2026}, Karaku\c{s} also proposed the three-phase profile $\max(k^{3/8}, k^{6/11}\delta^{3/11}, k^{3/5}\delta^{2/5})$ with transition scales $k^{-5/8}$ and $k^{-3/7}$, and recently studied explicit constants in the $\delta \to 0^+$ and $O(L^{3/5})$ settings (tracked on The Squares Project~\cite{SquaresProject2026}).
+
+Theorem~\ref{thm:main} establishes matching upper and lower bounds across the entire below-integer interval $(0, \frac12]$, confirming the intermediate phase $\Theta(k^{6/11}\delta^{3/11})$ on $[k^{-5/8}, k^{-3/7}]$ together with both transition scales, extending effective Phase~III lower bounds down to $\delta = k^{-3/7}$, and providing unified explicit constants $c = 10^{-20}$ and $C = 10^6$.
+
+\paragraph{Organization of the paper.}
+Section~\ref{sec:prelim} sets up notation, introduces the pinwheel exterior extension, and proves three basic packing estimates (tilt-gradient conservation, tilt energy, and the sawtooth projection surplus). Section~\ref{sec:upper} constructs the bent-cut border packing and proves the upper bound of Theorem~\ref{thm:main}. Section~\ref{sec:mask} constructs the disjoint level-set mask and proves the fixed-phase harmonic flux inequality. Section~\ref{sec:flow} develops characteristic-flow phase tracking to establish diagonal rigidity and the phase-defect area bound. Section~\ref{sec:lower} combines these tools to prove the lower bound across all three phases and Corollary~\ref{cor:exponents}. Finally, Appendix~\ref{app:constants} instantiates an explicit $C^3$ radial mollifier and records the full chain of numerical constants leading to $c = 10^{-20}$ and $C = 10^6$.
+
+%==============================================================================
+\section{Preliminaries and Basic Packing Estimates}\label{sec:prelim}
+%==============================================================================
+
+In this section we fix notation and establish three elementary packing inequalities: (i) any local change in square orientation forces a proportional local void, (ii) the sum of squared tilts is controlled by squared void area, and (iii) a periodic sawtooth test converts the shortfall $\delta$ into low-tilt angle energy.
+
+\subsection{Setup, norms, and pinwheel exterior extension}\label{subsec:setup}
+
+\begin{definition}[Packings, tilt angles, and void area]\label{def:packing}
+Fix an integer $k \ge 2$ and a real shortfall $\delta \in (0, \frac12]$, and set $L := k - \delta \ge \frac32$. A \emph{packing} $\cP$ of $[0, L]^2$ is a finite family of pairwise disjoint open unit squares
+\[
+  Q \;=\; c_Q + R(\tilde\theta_Q)\bigl(-\tfrac12, \tfrac12\bigr)^2 \;\subset\; [0, L]^2,
+  \qquad
+  R(\phi) \;:=\; \begin{pmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{pmatrix},
+\]
+where $c_Q = (c_{Q,1}, c_{Q,2}) \in [0, L]^2$ is the center, $\tilde\theta_Q \in (-\frac{\pi}{4}, \frac{\pi}{4}]$ is the signed tilt angle modulo $\frac{\pi}{2}$, and $\theta_Q := |\tilde\theta_Q| \in [0, \frac{\pi}{4}]$ is the unsigned tilt. We write
+\[
+  V \;:=\; [0, L]^2 \setminus \bigcup_{Q \in \cP} Q, \qquad
+  D \;:=\; D(\cP) \;:=\; L^2 - |\cP| \;=\; |V|
+\]
+for the void set and void area of $\cP$, so that $W_2(L) = \inf_{\cP} D(\cP)$.
+\end{definition}
+
+Throughout Sections~\ref{sec:prelim}, \ref{sec:mask}, \ref{sec:flow}, and~\ref{sec:lower}, we work with a fixed packing $\cP$ of void area $D = D(\cP)$, taking the infimum over $\cP$ only at the end of Section~\ref{sec:lower}.
+
+\begin{notation}[Norms and explicit radial mollifier]\label{not:norms}
+For $v \in \R^2$, let $|v|_2$ denote its Euclidean norm. For a $2 \times 2$ matrix $A$, let $|A|_{\mathrm{op}}$ and $|A|_F$ denote its operator and Frobenius norms (so $|A|_{\mathrm{op}} \le |A|_F$ and $|u \otimes v|_F = |u|_2 |v|_2$); for a $2 \times 2 \times 2$ tensor $T$, set $|T|_F := (\sum_{a,b,c} T_{abc}^2)^{1/2}$. For $g \in C^3(\R^2)$, write
+\[
+  \|\nabla g\|_{L^1} := \iint_{\R^2} |\nabla g|_2\,dx, \quad
+  \|D^2 g\|_{L^1, F} := \iint_{\R^2} |D^2 g|_F\,dx, \quad
+  \|D^3 g\|_{L^1, F} := \iint_{\R^2} |D^3 g|_F\,dx.
+\]
+We fix the explicit $C_c^3(B(0, 1))$ radially symmetric mollifier
+\begin{equation}\label{eq:explicit-mollifier}
+  \varphi_1(x) \;:=\; \frac{5}{\pi}\,\bigl(1 - |x|_2^2\bigr)_+^4,
+  \qquad
+  \varphi_r(x) \;:=\; r^{-2}\varphi_1(x/r) \quad (r > 0),
+\end{equation}
+which satisfies $\varphi_1 \ge 0$, $\iint_{\R^2} \varphi_1 = 1$, and universal derivative norms
+\begin{equation}\label{eq:K1-K2}
+  K_1 \;:=\; \iint_{\R^2} |\nabla\varphi_1(y)|_2\,dy \;=\; \frac{256}{63} \;<\; 4.1,
+  \qquad
+  K_2 \;:=\; \iint_{\R^2} |D^2\varphi_1(y)|_F\,dy \;<\; 26
+\end{equation}
+(verified by elementary integration in Appendix~\ref{app:constants}).
+\end{notation}
+
+To analyze tilt variations and lattice phases smoothly across the boundary of $[0, L]^2$, it is very convenient to embed $\cP$ inside a packing of the entire plane $\R^2$ without introducing any new void outside $[0, L]^2$. A simple way to do this is to tile the exterior of $[0, L]^2$ by four axis-aligned quadrants arranged clockwise in a pinwheel around the four edges of $[0, L]^2$:
+\begin{align*}
+  Q_{\mathrm{BL}} &:= (-\infty, 0] \times (-\infty, L] \quad\text{(grid aligned to } (0, L)),\\
+  Q_{\mathrm{TL}} &:= (-\infty, L] \times [L, \infty)  \quad\text{(grid aligned to } (L, L)),\\
+  Q_{\mathrm{TR}} &:= [L, \infty) \times [0, \infty)    \quad\text{(grid aligned to } (L, 0)),\\
+  Q_{\mathrm{BR}} &:= [0, \infty) \times (-\infty, 0]   \quad\text{(grid aligned to } (0, 0)).
+\end{align*}
+Because the four exterior rays $(-\infty, 0]\times\{L\}$, $\{L\}\times[L,\infty)$, $[L,\infty)\times\{0\}$, and $\{0\}\times(-\infty,0]$ form exact grid boundaries between adjacent quadrants, this \emph{pinwheel exterior extension} $\cP_{\R^2}$ consists of pairwise interior-disjoint open unit squares covering all of $\R^2 \setminus [0, L]^2$ up to a null set of edges. In particular, every exterior square has tilt $\theta_Q = 0$, the global void set $\R^2 \setminus \bigcup_{Q \in \cP_{\R^2}} Q$ coincides with $V$ up to measure zero (still of area $D$), every square in $Q_{\mathrm{BL}}$ has horizontal center $c_{Q,1} \in \Z + \frac12$, and every square in $Q_{\mathrm{BR}}$ has vertical center $c_{Q,2} \in \Z + \frac12$.
+
+We define the piecewise-constant sine-tilt field $\vartheta : \R^2 \to [0, \frac{1}{\sqrt{2}}]$ by $\vartheta(x) := \sin\theta_Q$ on each $Q \in \cP_{\R^2}$ and $\vartheta(x) := 0$ on $V$. Note that $\supp(\vartheta) \subset [0, L]^2$ and $\sin\theta_Q \le \theta_Q < 1.12\sin\theta_Q$ for all $\theta_Q \in [0, \frac{\pi}{4}]$. We abbreviate its smoothed counterpart by
+\[
+  \tilde s \;:=\; \varphi_{0.05} * \vartheta \;\in\; C_c^3\!\bigl(\R^2;\, [0, \tfrac{1}{\sqrt{2}}]\bigr).
+\]
+
+\begin{remark}[Quarter-disk bound]\label{rem:quarter-disk}
+For any unit square $Q \subset \R^2$ and any point $p \in \overline{Q}$, the intersection $Q \cap B(p, 0.05)$ contains at least a full quadrant of the disk $B(p, 0.05)$ because $0.05 < \frac12$. By radial symmetry of $\varphi_{0.05}$, we have $(\varphi_{0.05} * \one_Q)(p) \ge \frac14$. Consequently, every nonnegative tilewise-constant field $g \ge 0$ (vanishing on $V$) obeys $g(x) \le 4(\varphi_{0.05} * g)(x)$ everywhere on $\R^2$; in particular,
+\[
+  \vartheta(x) \;\le\; 4\,\tilde s(x) \qquad \text{for all } x \in \R^2.
+\]
+\end{remark}
+
+%------------------------------------------------------------------------------
+\subsection{Tilt-gradient conservation and tilt energy}\label{subsec:tilt-grad}
+%------------------------------------------------------------------------------
+
+On the quotient $SO(2)/C_4$ of square orientations modulo $\frac{\pi}{2}$, write
+\[
+  d_{SO(2)/C_4}(R_1, R_2) \;:=\; \min_{m \in \Z}\bigl|\tilde\theta(R_1) - \tilde\theta(R_2) - m\tfrac{\pi}{2}\bigr| \;\in\; \bigl[0, \tfrac{\pi}{4}\bigr]
+\]
+for the geodesic angle distance. Intuitively, two nearby unit squares of different orientations cannot press flush against each other: their tilted edges open up a triangular wedge that is too narrow to hold any third unit square. Turning this local observation into a quantitative estimate gives our first foundational bound.
+
+\begin{lemma}[2D tilt-gradient bound]\label{lem:tilt-grad}
+There exists an explicit universal constant $C_{\mathrm{con}} > 0$ such that for every $C_4$-invariant function $w : SO(2)/C_4 \to \R$ satisfying $w(I) = 0$ and $|w(R_1) - w(R_2)| \le L_w\,d_{SO(2)/C_4}(R_1, R_2)$, the field $W(x) := w(R_Q)$ on $Q \in \cP_{\R^2}$ ($0$ on $V$) obeys
+\begin{equation}\label{eq:tilt-grad}
+  \bigl\|\nabla(\varphi_{0.05} * W)\bigr\|_{L^1(\R^2)} \;\le\; C_{\mathrm{con}}\, L_w\, D.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first prove the local jump bound: whenever $Q_1, Q_2 \in \cP_{\R^2}$ both intersect $B(x, 0.05)$,
+\begin{equation}\label{eq:local-jump}
+  d_{SO(2)/C_4}(R_{Q_1}, R_{Q_2}) \;\le\; C_{\mathrm{loc}}\,\bigl|V \cap B(x, 2)\bigr|,
+  \qquad C_{\mathrm{loc}} \;:=\; 2 \times 10^7.
+\end{equation}
+Let us verify how~\eqref{eq:local-jump} implies~\eqref{eq:tilt-grad}. Because $\iint_{B(0, 0.05)} \nabla\varphi_{0.05} = 0$, averaging over $z \in B := B(x, 0.05)$ gives
+\[
+  \nabla(\varphi_{0.05} * W)(x) \;=\; \frac{1}{|B|}\iint_B\!\iint_B \nabla\varphi_{0.05}(x - y)\bigl(W(y) - W(z)\bigr)\,dy\,dz.
+\]
+For $y, z \in B$, if either point lies in $V$ then $|W(y) - W(z)| \le \frac{\pi}{4} L_w (\one_V(y) + \one_V(z))$, whereas if $y \in Q_1$ and $z \in Q_2$ then~\eqref{eq:local-jump} gives $|W(y) - W(z)| \le L_w C_{\mathrm{loc}}|V \cap B(x, 2)|$. Taking norms and integrating over $x \in \R^2$ by Fubini yields
+\[
+  \bigl\|\nabla(\varphi_{0.05} * W)\bigr\|_{L^1(\R^2)}
+  \;\le\; \|\nabla\varphi_{0.05}\|_{L^1}\Bigl(\tfrac{\pi}{2} + 4\pi C_{\mathrm{loc}}\Bigr) L_w\, |V|
+  \;=:\; C_{\mathrm{con}}\, L_w\, D.
+\]
+
+It remains to prove~\eqref{eq:local-jump}. The geometric argument proceeds in two steps: first we show that two nearly touching squares of different orientations trap a void wedge between their edges; second we connect $Q_1$ and $Q_2$ along a circle avoiding all square corners and sum the wedges along the resulting chain.
+
+\paragraph{Step 1 (Horizontal slice bound and edge-wedge void).}
+Consider any open unit square $Q \subset \R^2$ of tilt $\phi = \theta_Q \in [0, \frac{\pi}{4}]$, with vertical projection $(y_{\min}, y_{\max})$ of height $y_{\max} - y_{\min} = \cos\phi + \sin\phi \ge 1$. At height $y = y_{\min} + h$, the horizontal slice length $\ell_Q(y) := |Q \cap (\R \times \{y\})|$ equals $\frac{h}{\sin\phi\cos\phi} = \frac{2h}{\sin(2\phi)} \ge 2h$ for $0 < h \le \sin\phi$, equals $\sec\phi \ge 1$ for $\sin\phi < h \le \cos\phi$, and is symmetric about the midpoint. Because $\cos\phi \ge \frac{1}{\sqrt{2}} > \frac12$, every unit square obeys
+\[
+  \ell_Q(y_{\min} + h) \;\ge\; 2h \quad \text{for } h \in \bigl(0, \tfrac12\bigr],
+  \qquad
+  \ell_Q(y_{\min} + h) \;\ge\; 1 \quad \text{for } h \in \bigl[\tfrac12,\, y_{\max} - y_{\min} - \tfrac12\bigr],
+\]
+and symmetrically near $y_{\max}$.
+
+Set $\rho := 0.003$ and $g_0 := 0.1\rho = 3 \times 10^{-4}$. Suppose $S, S' \in \cP_{\R^2}$ are distinct open unit squares admitting $p \in \partial S$ at distance at least $\rho$ from all four vertices of $S$ and $q' \in S'$ with $|q' - p|_2 < g_0$. Let $\theta := d_{SO(2)/C_4}(R_S, R_{S'}) \in (0, \frac{\pi}{4}]$. After rotating and translating, we may assume $S = (0, 1)^2$ and $p = (1, y_3)$ with $y_3 \in [\rho, 1 - \rho]$. Then $q' = (x_3, y_3')$ satisfies $y_3' \in (0.9\rho, 1 - 0.9\rho)$ and $x_3 \in [1, 1 + 0.1\rho)$ (as $q' \notin S$). By convexity and disjointness from $S$, every point $(u, y) \in \overline{S'}$ with $y \in [0, 1]$ satisfies $u \ge 1$.
+
+The left boundary $x = x_L(y)$ of $S'$ consists of two edges meeting at its unique leftmost vertex $v_L = (x_L, y_L)$: one steeper edge of vertical span $\cos\theta > 0.707$ and horizontal slope $\pm\tan\theta$, and one shallower edge of vertical span $\sin\theta$ and horizontal slope $\mp\cot\theta$. Reflecting vertically if necessary, we may assume the steeper edge lies above $v_L$ on $[y_L, y_L + \cos\theta]$ with slope $+\tan\theta$, and the shallower edge lies below $v_L$ on $[y_L - \sin\theta, y_L]$ with slope $-\cot\theta \le -1$.
+\begin{itemize}
+  \item If $y_L > 1$, then $x_L(1) \ge 1$ forces $x_L(y_3') = x_L(1) + (1 - y_3')\cot\theta \ge 1 + 0.9\rho > x_3$, impossible.
+  \item If $y_3' < y_L \le 1$, then $x_L(y_L) \ge 1$ and $x_L(y_3') < 1 + 0.1\rho$ give $y_L - y_3' < 0.1\rho\tan\theta \le 0.1\rho$, so $y_L < 1 - 0.8\rho$; set $y_a := y_L$.
+  \item If $y_L \le y_3'$, set $y_a := \max(0, y_L)$; then $\min(1, y_L + \cos\theta) - y_a \ge 0.9\rho > 0.8\rho$ and $x_L(y_a) \le x_L(y_3') < 1 + 0.1\rho$.
+\end{itemize}
+In every case, $[y_a, y_a + 0.8\rho] \subset [0, 1] \cap [y_L, y_L + \cos\theta]$ obeys $x_L(y) = 1 + g + (y - y_a)\tan\theta$ with $0 \le g < 0.1\rho$. Consider the open wedge
+\[
+  W_{\mathrm{mid}} \;:=\; \bigl\{(u, y) : y \in (y_a + 0.06\rho,\; y_a + 0.34\rho),\;\; 1 < u < x_L(y)\bigr\}.
+\]
+At the two guarding heights $y_1 := y_a + 0.005\rho$ and $y_2 := y_a + 0.795\rho$, both $S$ and $S'$ have nonempty open horizontal slices flanking the gap $(1, x_L(y_i))$. By convexity, any third square $Q \in \cP_{\R^2}$ crossing $y = y_i$ inside $(1, x_L(y_i))$ must satisfy $\ell_Q(y_1) < 0.105\rho$ or $\ell_Q(y_2) < 0.895\rho$. Since $y_{\max}(Q) - y_{\min}(Q) \ge 1 > 0.8\rho$, any square $Q$ intersecting $W_{\mathrm{mid}}$ falls into one of three impossible configurations by the horizontal slice bound:
+\begin{enumerate}[label=(\roman*)]
+  \item $y_{\min} \le y_1$ and $y_{\max} < y_2$: then $y_{\max} - y_1 \le \frac12\ell_Q(y_1) < 0.053\rho$, so $y_{\max} < y_a + 0.058\rho$, missing $W_{\mathrm{mid}}$.
+  \item $y_{\min} > y_1$ and $y_{\max} \ge y_2$: then $y_2 - y_{\min} \le \frac12\ell_Q(y_2) < 0.448\rho$, so $y_{\min} > y_a + 0.347\rho$, missing $W_{\mathrm{mid}}$.
+  \item $y_{\min} \le y_1 < y_2 \le y_{\max}$: then $y_1 - y_{\min} \le \frac12\ell_Q(y_1) < 0.053\rho$, hence $y_2 - y_{\min} \ge 0.79\rho$ while $y_{\max} - y_2 > \frac12$, forcing $\ell_Q(y_2) \ge 2(0.79\rho) = 1.58\rho > 0.895\rho$, a contradiction.
+\end{enumerate}
+Hence $W_{\mathrm{mid}} \subset V$. Every point of $W_{\mathrm{mid}}$ lies at distance $< 1.01$ from $p$, and its area is
+\begin{equation}\label{eq:wedge-void}
+  |W_{\mathrm{mid}}| \;=\; \int_{0.06\rho}^{0.34\rho} (g + t\tan\theta)\,dt \;\ge\; 0.056\,\rho^2\tan\theta \;\ge\; 0.056\,\rho^2\,\theta.
+\end{equation}
+
+\paragraph{Step 2 (Pigeonhole circle chain).}
+Let $\varepsilon := |V \cap B(x, 2)|$. If $\varepsilon \ge 0.03\,g_0 = 9 \times 10^{-6}$, then $d_{SO(2)/C_4}(R_{Q_1}, R_{Q_2}) \le \frac{\pi}{4} < 10^5\varepsilon \le C_{\mathrm{loc}}\varepsilon$. Assume therefore that $\varepsilon < 0.03\,g_0$.
+
+Let $\cF := \{Q \in \cP_{\R^2} : Q \cap B(x, 0.45) \ne \emptyset\}$. Since every $Q \in \cF$ lies inside $B(x, 0.45 + \sqrt{2})$, area disjointness gives $|\cF| \le \lfloor\pi(0.45 + \sqrt{2})^2\rfloor = 10$, so the squares in $\cF$ have at most $40$ vertices in total. The bad radius set
+\[
+  I_{\mathrm{bad}} \;:=\; \bigcup_{v} \bigl(|v - x|_2 - \rho,\; |v - x|_2 + \rho\bigr)
+\]
+(over all vertices $v$ of squares in $\cF$) has measure at most $40 \cdot 2\rho = 0.24$, so $I_{\mathrm{good}} := [0.15, 0.45] \setminus I_{\mathrm{bad}}$ has measure $|I_{\mathrm{good}}| \ge 0.06$. By polar Fubini, there exists a radius $r \in I_{\mathrm{good}}$ such that
+\[
+  \mathcal{H}^1\bigl(V \cap \partial B(x, r)\bigr) \;\le\; \frac{\varepsilon}{0.06} \;<\; \frac12 g_0.
+\]
+Set $C := \partial B(x, r)$. Each of $Q_1, Q_2$ meets $B(x, 0.05)$ and cannot lie inside $B(x, r)$ since $\Area(B(x, r)) \le \pi(0.45)^2 < 0.64 < 1$; by connectedness, $Q_i \cap C \ne \emptyset$ ($i = 1, 2$). Walking along $C$ from $Q_1 \cap C$ to $Q_2 \cap C$ crosses finitely many open arcs $Q \cap C$ ($Q \in \cF$) separated by void gaps of total length $< \frac12 g_0$. Deleting loops gives a simple chain of distinct squares $Q_1 = S_0, S_1, \dots, S_m = Q_2$ with $m \le |\cF| - 1 \le 9$, such that each consecutive pair admits $p_j \in \partial S_j \cap C$ and $q_j' \in S_{j+1}$ with $|q_j' - p_j|_2 < g_0$. Because $r \in I_{\mathrm{good}}$, the reverse triangle inequality guarantees $|p_j - v|_2 \ge |r - |v - x|_2| \ge \rho$ for every vertex $v$ of $S_j$. Applying Step~1 to $(S_j, S_{j+1})$ yields a void wedge $W_{\mathrm{mid}, j} \subset B(p_j, 1.01) \subset B(x, 2)$ of area at least $0.056\,\rho^2\,d_{SO(2)/C_4}(R_{S_j}, R_{S_{j+1}})$. Summing over $0 \le j < m \le 9$ by the triangle inequality gives
+\[
+  d_{SO(2)/C_4}(R_{Q_1}, R_{Q_2}) \;\le\; \frac{9}{0.056\,\rho^2}\,\varepsilon \;<\; 2 \times 10^7\,\varepsilon,
+\]
+proving~\eqref{eq:local-jump} and completing the proof of Lemma~\ref{lem:tilt-grad}.
+\end{proof}
+
+Applying Lemma~\ref{lem:tilt-grad} to the truncated tilt $s_\alpha(Q) := \min(\sin\theta_Q, \alpha)$ ($\alpha \in (0, 1]$, Lipschitz constant $L_w = 1$) gives $\|\nabla(\varphi_{0.05} * s_\alpha)\|_{L^1(\R^2)} \le C_{\mathrm{con}} D$. By the one-dimensional fundamental theorem of calculus (FTC) from $\pm\infty$ together with the quarter-disk bound (Remark~\ref{rem:quarter-disk}), every $\alpha \in (0, 1]$ satisfies the slice-supremum estimate
+\begin{equation}\label{eq:slice-sup}
+  \max\!\left(\int_{\R}\sup_{x_2} s_\alpha(x_1, x_2)\,dx_1,\;\; \int_{\R}\sup_{x_1} s_\alpha(x_1, x_2)\,dx_2\right) \;\le\; 2\, C_{\mathrm{con}}\, D.
+\end{equation}
+
+\begin{corollary}[2D tilt-energy bound]\label{cor:sobolev}
+With $C_{\mathrm{Sob}} := \frac{25}{64} C_{\mathrm{con}}^2$, every packing $\cP$ of $[0, L]^2$ obeys
+\begin{equation}\label{eq:sobolev}
+  \sum_{Q \in \cP} \sin^2\theta_Q \;\le\; C_{\mathrm{Sob}}\, D^2.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For any $u \in C_c^1(\R^2)$, integrating $\partial_1 u$ and $\partial_2 u$ from $\pm\infty$ gives
+\[
+  |u(x_1, x_2)| \;\le\; \frac12\int_{\R}|\partial_1 u(s, x_2)|\,ds
+  \qquad\text{and}\qquad
+  |u(x_1, x_2)| \;\le\; \frac12\int_{\R}|\partial_2 u(x_1, t)|\,dt.
+\]
+Multiplying these two inequalities and integrating over $\R^2$ by Fubini yields the two-dimensional Gagliardo--Nirenberg--Sobolev inequality $\iint_{\R^2} u^2\,dx \le \frac14\|\partial_1 u\|_{L^1}\|\partial_2 u\|_{L^1} \le \frac14\|\nabla u\|_{L^1}^2$. Apply this to $u = \tilde s = \varphi_{0.05} * \vartheta$. On each inner square $Q_{\mathrm{in}} := c_Q + R(\tilde\theta_Q)[-0.40, 0.40]^2 \subset Q$ (area $\frac{16}{25}$, separated from $\partial Q$ by $0.10 > 0.05$), we have $\tilde s \equiv \sin\theta_Q$ identically. Disjointness of the squares $Q_{\mathrm{in}}$ and Lemma~\ref{lem:tilt-grad} give
+\[
+  \frac{16}{25}\sum_{Q \in \cP}\sin^2\theta_Q \;\le\; \iint_{\R^2}\tilde s^2\,dx \;\le\; \frac14 C_{\mathrm{con}}^2 D^2,
+\]
+which rearranges to~\eqref{eq:sobolev}.
+\end{proof}
+
+%------------------------------------------------------------------------------
+\subsection{Projection surplus inequality and waste floor}\label{subsec:sawtooth}
+%------------------------------------------------------------------------------
+
+To detect the shortfall $\delta$ analytically, we test the packing against a $1$-periodic sawtooth weight $h(x_1)$ of mean zero, following the classical idea of Roth and Vaughan~\cite{RothVaughan1978}. On $[0, k - \delta]$, the antiderivative $H$ rises from $0$ to $1 - \delta$, generating a positive boundary signal of order $L(1 - \delta)$. Meanwhile, any nearly axis-aligned unit square $Q$ spans slightly less than one full period horizontally ($1 - \cos\theta_Q \approx \frac12\theta_Q^2$), so its integral against $h$ is at most $O(\theta_Q^2/\delta)$. Multiplying $h$ by a smooth cutoff $G_\tau$ that eliminates squares of tilt $> 2\tau$ converts the boundary signal into a clean lower bound on the low-tilt angle energy. Because $h \le 1$ pointwise, the void integral $\iint_V G_\tau h$ contributes at most $D$ rather than $D/\delta$.
+
+\begin{lemma}[2D projection surplus inequality and waste floor]\label{lem:sawtooth}
+Let $k \ge 2$, $\delta \in (0, \frac12]$, $L = k - \delta$, and let $\cP$ be any packing of $[0, L]^2$ with void area $D = D(\cP)$.
+\begin{enumerate}
+  \item For every $\tau \in (0, 0.05]$,
+  \begin{equation}\label{eq:sawtooth-raw}
+    L \;\le\; 2 D \;+\; 5 C_{\mathrm{con}}\,\frac{D}{\tau} \;+\; \frac{1}{\delta}\sum_{Q \in \cP,\; \theta_Q \le 2\tau} \theta_Q^2.
+  \end{equation}
+  In particular, setting $\tau := \frac{20 C_{\mathrm{con}} D}{L}$, whenever $\tau \le 0.05$ we have
+  \begin{equation}\label{eq:sawtooth}
+    \frac{3}{4}\, L\,\delta \;\le\; D \;+\; \sum_{Q \in \cP,\; \theta_Q \le 2\tau} \theta_Q^2.
+  \end{equation}
+  \item With $c_0 := \min\bigl(\frac12,\, \frac{3}{800 C_{\mathrm{con}}},\, \frac{1}{16},\, (16 C_{\mathrm{Sob}})^{-1/2}\bigr) = \frac{3}{800 C_{\mathrm{con}}} > 0$, we have $D \ge c_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $H : \R \to [0, 1 - \delta]$ be the $1$-periodic continuous piecewise-linear sawtooth function given on $[0, 1]$ by
+\[
+  H(t) \;:=\; \begin{cases}
+    t, & 0 \le t \le 1 - \delta,\\[2pt]
+    \dfrac{1 - \delta}{\delta}(1 - t), & 1 - \delta \le t \le 1.
+  \end{cases}
+\]
+Its almost-everywhere derivative $h := H'$ equals $+1$ on $(0, 1 - \delta) + \Z$ and $-\frac{1 - \delta}{\delta}$ on $(1 - \delta, 1) + \Z$, while $H(0) = 0$ and $H(L) = H(k - \delta) = 1 - \delta$.
+
+Let $\eta(t) := \min(\max(t - 1, 0), 1)$, define the tilewise field $W_\tau(x) := \eta(\theta_Q / \tau)$ on $Q \in \cP_{\R^2}$ ($0$ on $V$), and set $G_\tau := 1 - \varphi_{0.05} * W_\tau \in [0, 1]$. Since $1 - G_\tau \in C_c^3(\R^2; [0, 1])$ and $\Lip(W_\tau) \le 1/\tau$, Lemma~\ref{lem:tilt-grad} gives $\|\nabla G_\tau\|_{L^1(\R^2)} \le C_{\mathrm{con}} D / \tau$. We evaluate
+\[
+  I_\tau \;:=\; \iint_{[0, L]^2} G_\tau(x)\, h(x_1)\,dx
+\]
+in two ways.
+
+\paragraph{Lower bound (1D integration by parts).}
+Integrating by parts in $x_1$ on $[0, L]$ for each $x_2 \in [0, L]$ gives
+\[
+  I_\tau \;=\; (1 - \delta)\int_0^L G_\tau(L, x_2)\,dx_2 \;-\; \iint_{[0, L]^2} (\partial_1 G_\tau(x))\,H(x_1)\,dx.
+\]
+Using $1 - G_\tau(L, x_2) = \int_L^\infty \partial_1 G_\tau(s, x_2)\,ds$ and $0 \le H \le 1 - \delta$, we obtain
+\[
+  I_\tau \;\ge\; (1 - \delta)L \;-\; 2(1 - \delta)\|\nabla G_\tau\|_{L^1(\R^2)} \;\ge\; (1 - \delta)L \;-\; 2(1 - \delta)\frac{C_{\mathrm{con}} D}{\tau}.
+\]
+
+\paragraph{Upper bound (tile decomposition).}
+Split $[0, L]^2 = V \sqcup \bigsqcup_{Q \in \cP} Q$. On $V$, since $G_\tau \in [0, 1]$ and $h \le 1$, we have $\iint_V G_\tau h \le |V| = D$. On each square $Q \in \cP$, set $g_Q := 1 - \eta(\theta_Q/\tau) \in [0, 1]$ and write $G_\tau = g_Q + f_Q$ with $f_Q := G_\tau - g_Q$.
+\begin{itemize}
+  \item \emph{Constant part $g_Q \iint_Q h(x_1)\,dx$:} If $\theta_Q \ge 2\tau$, then $g_Q = 0$. If $\theta_Q < 2\tau \le 0.1$, write $x_1 = c_{Q,1} + u\cos\tilde\theta_Q - v\sin\tilde\theta_Q$ for $(u, v) \in (-\frac12, \frac12)^2$, and integrate in $u$ first. With $s_v := c_{Q,1} - v\sin\tilde\theta_Q$, $a_v := s_v - \frac12\cos\theta_Q$, and $b_v := s_v + \frac12\cos\theta_Q - 1 = a_v - (1 - \cos\theta_Q)$, $1$-periodicity of $H$ and the lower bound $h \ge -\frac{1-\delta}{\delta}$ give
+  \begin{align*}
+    \int_{-1/2}^{1/2} h(s_v + u\cos\tilde\theta_Q)\,du
+    &\;=\; \frac{H(b_v) - H(a_v)}{\cos\theta_Q}
+     \;=\; -\frac{1}{\cos\theta_Q}\int_{b_v}^{a_v} h(t)\,dt\\
+    &\;\le\; \frac{1 - \delta}{\delta}\cdot\frac{1 - \cos\theta_Q}{\cos\theta_Q}
+     \;\le\; \frac{1 - \delta}{\delta}\,\theta_Q^2,
+  \end{align*}
+  using $\frac{1 - \cos\theta}{\cos\theta} < 0.51\,\theta^2 < \theta^2$ on $[0, 0.1]$. Integrating over $v \in (-\frac12, \frac12)$ bounds the constant part by $\frac{1 - \delta}{\delta}\,\theta_Q^2\,\one_{\{\theta_Q \le 2\tau\}}$.
+
+  \item \emph{Collar part $\iint_Q f_Q(x)\,h(x_1)\,dx$:} Since $f_Q \in C^3(\overline{Q})$ and $H$ is Lipschitz with $0 \le H \le 1 - \delta$, Gauss--Green on $Q$ yields
+  \begin{align*}
+    \left|\iint_Q f_Q(x)\,h(x_1)\,dx\right|
+    &\;=\; \left|\int_{\partial Q} f_Q H n_1\,ds - \iint_Q (\partial_1 f_Q) H\,dx\right|\\
+    &\;\le\; (1 - \delta)\!\left(\int_{\partial Q} |f_Q|\,ds + \iint_Q |\nabla G_\tau|_2\,dx\right).
+  \end{align*}
+  Along the radial contraction $\Phi(p, t) := c_Q + (0.8 + 0.2 t)(p - c_Q)$ ($p \in \partial Q$, $t \in [0, 1]$), every base point $q(p) = \Phi(p, 0)$ lies at distance $0.10 > 0.05$ from $\partial Q$, so $f_Q(q(p)) = 0$. Each segment has length at most $0.1\sqrt{2}$ and the Jacobian on each of the four trapezoidal collar sectors is $0.1(0.8 + 0.2 t) \ge 0.08$. By 1D FTC,
+  \[
+    \int_{\partial Q}|f_Q|\,ds \;\le\; \frac{0.1\sqrt{2}}{0.08}\iint_Q |\nabla G_\tau|_2\,dx \;<\; 2\iint_Q |\nabla G_\tau|_2\,dx.
+  \]
+  Summing over disjoint $Q \in \cP$ bounds the total collar error by $3(1 - \delta)\|\nabla G_\tau\|_{L^1(\R^2)} \le 3(1 - \delta)C_{\mathrm{con}} D / \tau$.
+\end{itemize}
+Comparing the lower and upper bounds on $I_\tau$ and dividing by $1 - \delta \ge \frac12$ yields~\eqref{eq:sawtooth-raw}. Choosing $\tau = \frac{20 C_{\mathrm{con}} D}{L} \le 0.05$ absorbs $\frac14 L$ into the left-hand side, and multiplying by $\delta \le \frac12$ gives~\eqref{eq:sawtooth}.
+
+(2) If $\delta \le \frac{1}{4k}$, then $L^2 = k^2 - 2k\delta + \delta^2 > k^2 - \frac12$. Because $|\cP| \le k^2 - 1$ is an integer (since $L < k$), we get $D = L^2 - |\cP| > \frac12 \ge c_0$. Suppose instead $\delta > \frac{1}{4k}$, and set $\tau := \frac{20 C_{\mathrm{con}} D}{L}$. If $\tau > 0.05$, then $L \ge \frac32$ gives $D > \frac{3}{800 C_{\mathrm{con}}} = c_0$. Otherwise $\tau \le 0.05$, so every square with $\theta_Q \le 2\tau \le 0.1$ obeys $\theta_Q^2 \le 1.01\sin^2\theta_Q$, while $\frac34 L\delta \ge \frac34(k - \frac12)\frac{1}{4k} \ge \frac{9}{64}$. Combining~\eqref{eq:sawtooth} with Corollary~\ref{cor:sobolev} yields $D + 1.01 C_{\mathrm{Sob}} D^2 \ge \frac{9}{64}$, which forces $D \ge c_0$ (as $D < c_0$ would give $< \frac{2.01}{16} < \frac{9}{64}$).
+\end{proof}
+
+%==============================================================================
+\section{Unified Three-Phase Upper Bound Construction}\label{sec:upper}
+%==============================================================================
+
+In this section we prove the upper bound in Theorem~\ref{thm:main} uniformly across all $k \ge 2$ and $\delta \in (0, \frac12]$. As sketched in Section~\ref{subsec:heuristics}, we divide $[0, k - \delta]^2$ into an axis-aligned core $[0, k - b]^2$ and two thin border strips of width $W = b - \delta$ (Figure~\ref{fig:upper-bound}). Filling the middle of each strip by tilted rows of $b$ squares leaves two congruent right trapezoids at its ends. To make the end-trapezoid packing modular and transparent, we build it in three steps:
+\begin{enumerate}
+  \item Lemma~\ref{lem:single-block} constructs a single \emph{bent-cut block} that packs a slanted strip under a gently rising roof $y = \chi + z x$ with almost zero waste, bending its right cut slightly inward from slope $T$ to $T' = T - \kappa$.
+  \item Lemma~\ref{lem:trap-int} chains these blocks across an integer-width trapezoid $\cT(\chi, z, W_{\mathrm{int}})$, using a fixed-width slab decomposition and a depth-$1$ recursive packing on the end and transition walls.
+  \item Lemma~\ref{lem:trap-real} adapts the construction from integer width $W_{\mathrm{int}}$ to real width $W = b - \delta$ by peeling off a narrow tilted right band.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.68]
+  %--- LEFT PANEL: Full box [0, k-delta]^2 ---
+  \begin{scope}[shift={(0,0)}]
+    \def\L{4.8}
+    \def\kb{3.35}
+    % Axis-aligned core
+    \fill[gray!8] (0,0) rectangle (\kb,\kb);
+    \draw[gray!28, step=0.335, line width=0.3pt] (0,0) grid (\kb,\kb);
+    % Right vertical tilted strip
+    \fill[blue!10] (\kb,0) rectangle (\L,\L);
+    % Top horizontal tilted strip
+    \fill[blue!10] (0,\kb) rectangle (\kb,\L);
+
+    % Subtle tilted hatch lines inside the two border strips
+    \begin{scope}
+      \clip (\kb,0) rectangle (\L,\L);
+      \foreach \y in {0.48,0.96,...,4.35} {
+        \draw[blue!45!black, line width=0.35pt] (\kb-0.1,\y) -- (\L+0.1,\y+0.24);
+      }
+      \fill[orange!22] (\kb,0) -- (\L,0) -- (\L,0.72) -- (\kb,0.48) -- cycle;
+      \fill[orange!22] (\kb,\L) -- (\L,\L) -- (\L,\L-0.48) -- (\kb,\L-0.72) -- cycle;
+    \end{scope}
+    \begin{scope}
+      \clip (0,\kb) rectangle (\kb,\L);
+      \foreach \x in {0.48,0.96,...,3.2} {
+        \draw[blue!45!black, line width=0.35pt] (\x,\kb-0.1) -- (\x-0.24,\L+0.1);
+      }
+      \fill[orange!22] (0,\kb) -- (0,\L) -- (0.48,\L) -- (0.72,\kb) -- cycle;
+      \fill[orange!22] (\kb,\kb) -- (\kb,\L) -- (\kb-0.72,\L) -- (\kb-0.48,\kb) -- cycle;
+    \end{scope}
+
+    % Partition borders
+    \draw[black, line width=0.9pt] (0,0) rectangle (\L,\L);
+    \draw[black, line width=0.75pt] (\kb,0) -- (\kb,\L);
+    \draw[black, line width=0.75pt] (0,\kb) -- (\kb,\kb);
+
+    % Labels inside core & strips
+    \node[fill=white, fill opacity=0.90, text opacity=1, inner sep=3pt, font=\footnotesize, align=center]
+      at (1.675, 1.675) {Axis-aligned core\\$[0, k - b]^2$\\(zero waste)};
+    \node[fill=blue!10, fill opacity=0.90, text opacity=1, inner sep=1.5pt, font=\scriptsize, text=blue!55!black, rotate=90]
+      at (4.075, 2.40) {Right tilted strip};
+    \node[fill=blue!10, fill opacity=0.90, text opacity=1, inner sep=1.5pt, font=\scriptsize, text=blue!55!black]
+      at (1.675, 4.075) {Top strip ($90^\circ$)};
+
+    % Dimension brackets
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, line width=0.6pt]
+      (0,-0.34) -- (\kb,-0.34) node[midway, below, font=\footnotesize] {$k - b$};
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, line width=0.6pt]
+      (\kb,-0.34) -- (\L,-0.34) node[midway, below, font=\footnotesize] {$b - \delta$};
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, line width=0.6pt]
+      (-0.34,0) -- (-0.34,\L) node[midway, left, font=\footnotesize] {$L = k - \delta$};
+  \end{scope}
+
+  %--- RIGHT PANEL: Magnified right vertical strip ---
+  \begin{scope}[shift={(6.7,0)}]
+    \def\W{2.9}
+    \def\H{4.8}
+    \def\chih{0.88}
+    \def\sl{0.24}
+
+    % Bottom trapezoid
+    \fill[orange!18] (0,0) -- (\W,0) -- (\W,\chih + \W*\sl) -- (0,\chih) -- cycle;
+    % Top trapezoid (180-deg rotated)
+    \fill[orange!18] (0,\H) -- (\W,\H) -- (\W,\H-\chih) -- (0,\H-\chih-\W*\sl) -- cycle;
+    % Central tilted rows
+    \fill[blue!8] (0,\chih) -- (\W,\chih+\W*\sl) -- (\W,\H-\chih) -- (0,\H-\chih-\W*\sl) -- cycle;
+
+    % Schematic tilted rows of b squares clipped to central parallelogram
+    \begin{scope}
+      \clip (0,\chih) -- (\W,\chih+\W*\sl) -- (\W,\H-\chih) -- (0,\H-\chih-\W*\sl) -- cycle;
+      \foreach \r in {0,1,2,3,4,5} {
+        \pgfmathsetmacro{\ybase}{\chih + \r*0.46}
+        \draw[blue!55!black, line width=0.6pt] (0,\ybase) -- (\W, \ybase + \W*\sl);
+        \foreach \c in {1,2,3,4,5} {
+          \pgfmathsetmacro{\xc}{\c*0.48}
+          \pgfmathsetmacro{\yc}{\ybase + \xc*\sl}
+          \draw[blue!35!black, line width=0.35pt]
+            (\xc,\yc) -- (\xc - 0.11, \yc + 0.448);
+        }
+      }
+    \end{scope}
+    \draw[blue!60!black, line width=0.7pt] (0,\chih) -- (\W,\chih+\W*\sl);
+    \draw[blue!60!black, line width=0.7pt] (0,\H-\chih-\W*\sl) -- (\W,\H-\chih);
+
+    % Bent-cut block dividers inside bottom trapezoid
+    \begin{scope}
+      \clip (0,0) -- (\W,0) -- (\W,\chih + \W*\sl) -- (0,\chih) -- cycle;
+      \draw[orange!70!black, line width=0.75pt] (0.98,0) -- (0.74,1.25);
+      \draw[orange!70!black, line width=0.75pt] (1.98,0) -- (1.78,1.50);
+      \draw[orange!60!black, densely dashed, line width=0.6pt] (2.48,0) -- (2.48,1.60);
+      \draw[orange!50!black, line width=0.45pt] (0,0.30) -- (0.93,0.30);
+      \draw[orange!50!black, line width=0.45pt] (0.94,0.44) -- (1.94,0.44);
+      \draw[orange!50!black, line width=0.45pt] (1.95,0.58) -- (2.48,0.58);
+    \end{scope}
+
+    % Outer box of strip
+    \draw[black, line width=0.9pt] (0,0) rectangle (\W,\H);
+
+    % Annotations
+    \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, line width=0.6pt]
+      (0,-0.34) -- (\W,-0.34) node[midway, below, font=\footnotesize] {$W = b - \delta$};
+    \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, line width=0.55pt]
+      (-0.26,0) -- (-0.26,\chih) node[midway, left, font=\footnotesize] {$\chi$};
+
+    % Angle arc for theta_1
+    \draw[densely dotted, black!65] (0,\chih) -- (1.60,\chih);
+    \draw[black, line width=0.55pt] (1.18,\chih) arc (0:13.5:1.18);
+    \node[font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt] at (1.55, \chih + 0.16) {$\theta_1$};
+
+    % Right-side callouts
+    \draw[-{Stealth[length=1.5mm]}, black!70, line width=0.55pt]
+      (\W + 0.50, 4.25) -- (\W - 0.12, 4.25);
+    \node[right, font=\scriptsize, align=left] at (\W + 0.50, 4.25)
+      {Top trapezoid\\($180^\circ$ rotated)};
+
+    \draw[-{Stealth[length=1.5mm]}, black!70, line width=0.55pt]
+      (\W + 0.50, 2.42) -- (\W - 0.12, 2.42);
+    \node[right, font=\scriptsize, align=left] at (\W + 0.50, 2.42)
+      {Tilted rows of $b$\\squares (shift $\sec\theta_1$)};
+
+    \draw[-{Stealth[length=1.5mm]}, black!70, line width=0.55pt]
+      (\W + 0.50, 0.62) -- (\W - 0.12, 0.62);
+    \node[right, font=\scriptsize, align=left] at (\W + 0.50, 0.62)
+      {Bottom trapezoid\\$\cT(\chi, \tan\theta_1, W)$\\(bent-cut chain)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Global layout of the unified three-phase upper-bound packing. Left: $[0, k-\delta]^2$ splits into an axis-aligned core $[0, k-b]^2$ and two thin tilted border strips of width $b - \delta$. Right: each border strip is filled by tilted rows of $b$ squares at angle $\theta_1$ between two congruent end-trapezoids meeting the rows with zero gap.}
+\label{fig:upper-bound}
+\end{figure}
+
+For $\chi > 0$, $z \in (0, \frac14]$, and $W > 0$, let
+\[
+  \cT(\chi, z, W) \;:=\; \bigl\{(x, y) \in \R^2 : 0 \le x \le W,\;\; 0 \le y \le \chi + z x\bigr\}
+\]
+denote the right trapezoid of base height $\chi$, roof slope $z$, and width $W$.
+
+%------------------------------------------------------------------------------
+\subsection{A single bent-cut block}\label{subsec:single-block}
+%------------------------------------------------------------------------------
+
+How can we pack a right trapezoid $\cT(\chi, z, W)$ whose roof $y = \chi + z x$ rises very slowly (slope $z \ll 1$) without losing $\Theta(1)$ area per unit width? If we simply stack vertical columns of axis-aligned squares, the height jumps by $1$ every $1/z$ steps, wasting $\frac12 W$. Instead, we tilt columns by a larger angle $\arctan T$ ($z \ll T \ll 1$). Because each tilted square advances vertically by $c_T = (1 + T^2)^{-1/2} = 1 - q < 1$ rather than $1$, a stack of $M \asymp 1/q$ tilted squares is shorter by $\approx 1$ unit than a stack of $M$ axis-aligned squares. As we march right across columns $i = 0, 1, \dots, P - 1$, the rising roof gains height $z\lambda$ per column; every $Z = \frac{q d}{z\lambda}$ columns we shorten the tilted column by one square and insert an axis-aligned $0^\circ$ square at the bottom, forming a staircase of $0^\circ$ rows underneath the tilted columns (Figure~\ref{fig:bent-cut}, left). Because $0^\circ$ rows have width $1$ while tilted columns have horizontal pitch $\lambda = \sqrt{1 + T^2} > 1$, the right boundary of this hybrid block tilts slightly inward from slope $T$ to $T' = T - \kappa$---hence the name \emph{bent-cut block}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.68]
+  %--- LEFT PANEL: Single bent-cut block ---
+  \begin{scope}[shift={(0,0)}]
+    % Roof line y = chi + z x
+    \draw[blue!65!black, line width=1.1pt] (-0.2, 3.35) -- (5.5, 4.10)
+      node[above left, font=\scriptsize, text=blue!65!black] {roof $y = \chi + z x$};
+    % Floor y = Y_0
+    \draw[black, line width=0.8pt] (-0.2, 0.5) -- (5.5, 0.5);
+    \node[left, font=\scriptsize] at (-0.2, 0.5) {$y = Y_0$};
+
+    % Fill tilted columns region (upper-left)
+    \fill[blue!12] (1.3, 0.5) -- (2.1, 0.5) -- (2.1, 1.35) -- (3.0, 1.35) -- (3.0, 2.20) -- (3.9, 2.20) -- (3.9, 3.05) -- (4.76, 3.05) -- (4.64, 3.95) -- (0.38, 3.40) -- cycle;
+    % Fill lower-right 0-deg rows region (staircase)
+    \fill[orange!18] (2.1, 0.5) -- (5.15, 0.5) -- (5.01, 1.35) -- (2.1, 1.35) -- cycle;
+    \fill[orange!18] (3.0, 1.35) -- (5.01, 1.35) -- (4.88, 2.20) -- (3.0, 2.20) -- cycle;
+    \fill[orange!18] (3.9, 2.20) -- (4.88, 2.20) -- (4.76, 3.05) -- (3.9, 3.05) -- cycle;
+
+    % Schematic tilted column lines
+    \foreach \x in {1.3, 1.85, 2.40, 2.95, 3.50, 4.05} {
+      \pgfmathsetmacro{\ybot}{0.5 + max(0, (\x - 1.85)*0.95)}
+      \pgfmathsetmacro{\ytop}{3.38 + (\x - 0.5)*0.13}
+      \pgfmathsetmacro{\xtop}{\x - 0.28*(\ytop - \ybot)}
+      \draw[blue!45!black, line width=0.45pt] (\x, \ybot) -- (\xtop, \ytop);
+    }
+    % Staircase 0-deg row lines
+    \draw[orange!70!black, line width=0.6pt] (2.1, 1.35) -- (5.01, 1.35);
+    \draw[orange!70!black, line width=0.6pt] (3.0, 2.20) -- (4.88, 2.20);
+    \draw[orange!70!black, line width=0.6pt] (3.9, 3.05) -- (4.76, 3.05);
+    \draw[orange!70!black, line width=0.7pt] (2.1, 0.5) -- (2.1, 1.35) -- (3.0, 1.35) -- (3.0, 2.20) -- (3.9, 2.20) -- (3.9, 3.05) -- (4.76, 3.05);
+
+    % Main cuts on top
+    \draw[red!70!black, line width=1.05pt] (1.3, 0.5) -- (0.35, 3.43);
+    \draw[red!70!black, line width=1.05pt] (5.15, 0.5) -- (4.64, 3.98);
+    \draw[blue!65!black, line width=1.1pt] (-0.2, 3.35) -- (5.5, 4.10);
+
+    % Cut labels
+    \node[left, font=\scriptsize, text=red!70!black, align=right] at (0.70, 2.05) {left cut\\slope $T$};
+    \node[right, font=\scriptsize, text=red!70!black, align=left] at (4.92, 2.25) {right cut\\$T' = T - \kappa$};
+
+    % Region labels
+    \node[fill=blue!12, inner sep=1.5pt, font=\scriptsize, text=blue!55!black, align=center]
+      at (2.05, 2.75) {Tilted columns\\along $(\be_1',\be_2')$};
+    \node[fill=orange!18, inner sep=1.5pt, font=\scriptsize, text=orange!75!black, align=center]
+      at (4.00, 0.92) {$0^\circ$ rows};
+    \node[font=\footnotesize\bfseries] at (2.75, -1.00) {(a) Single bent-cut block};
+  \end{scope}
+
+  %--- RIGHT PANEL: Slab chaining with forced drop Y_1 < Y_0 ---
+  \begin{scope}[shift={(8.2,0)}]
+    % Left exterior wall
+    \fill[teal!14] (0, 2.15) -- (1.15, 2.15) -- (0.75, 3.55) -- (0, 3.55) -- cycle;
+    % Block 0 (higher floor Y_0)
+    \fill[blue!10] (1.15, 2.15) -- (2.55, 2.15) -- (2.18, 3.79) -- (0.75, 3.63) -- cycle;
+    % Forced drop Y_1 < Y_0: exact integer rectangle + rotated step wall
+    \fill[gray!12] (0, 1.35) rectangle (1.70, 2.15);
+    \fill[teal!22] (1.70, 1.35) -- (2.75, 1.35) -- (2.55, 2.15) -- (1.70, 2.15) -- cycle;
+    % Blocks 1, 2 (smoothly stepped floors Y_1, Y_2)
+    \fill[blue!14] (2.75, 1.35) -- (4.15, 1.35) -- (3.85, 3.97) -- (2.18, 3.79) -- cycle;
+    \fill[blue!10] (4.15, 1.50) -- (5.55, 1.50) -- (5.30, 4.13) -- (3.85, 3.97) -- cycle;
+    % Right exterior wall
+    \fill[teal!14] (5.55, 1.50) -- (6.8, 1.50) -- (6.8, 4.30) -- (5.30, 4.13) -- cycle;
+    % Lower 0-deg rows below blocks 1..K
+    \fill[orange!12] (0, 0) -- (6.8, 0) -- (6.8, 1.50) -- (4.15, 1.50) -- (4.15, 1.35) -- (0, 1.35) -- cycle;
+
+    % Dividers
+    \draw[red!70!black, line width=0.8pt] (1.15, 2.15) -- (0.75, 3.63);
+    \draw[red!70!black, line width=0.8pt] (2.75, 1.35) -- (2.18, 3.79);
+    \draw[red!70!black, line width=0.8pt] (4.15, 1.35) -- (3.85, 3.97);
+    \draw[red!70!black, line width=0.8pt] (5.55, 1.50) -- (5.30, 4.13);
+    \draw[black, line width=0.65pt] (0, 2.15) -- (2.55, 2.15);
+    \draw[black, line width=0.65pt] (0, 1.35) -- (4.15, 1.35);
+    \draw[black, line width=0.65pt] (4.15, 1.50) -- (6.8, 1.50);
+    \draw[black, densely dashed, line width=0.65pt] (1.70, 1.35) -- (1.70, 2.15);
+    \draw[black, line width=0.9pt] (0, 0) -- (6.8, 0) -- (6.8, 4.30);
+    \draw[black, line width=0.9pt] (0, 0) -- (0, 3.55);
+    \draw[blue!65!black, line width=1.1pt] (0, 3.55) -- (6.8, 4.30);
+
+    % Annotations
+    \node[font=\scriptsize, text=teal!65!black] at (0.48, 2.85) {$W_L$};
+    \node[font=\scriptsize, text=blue!60!black] at (1.68, 2.95) {$B_0$};
+    \node[font=\scriptsize, text=blue!60!black] at (3.25, 2.75) {$B_1$};
+    \node[font=\scriptsize, text=blue!60!black] at (4.72, 2.85) {$B_2$};
+    \node[font=\scriptsize, text=teal!65!black] at (6.15, 2.85) {$W_R$};
+    \node[font=\scriptsize, text=black!75] at (0.85, 1.75) {$0^\circ$ rect.};
+    \node[font=\scriptsize, text=teal!70!black] at (2.18, 1.75) {$W_{\mathrm{st}}$};
+    \node[font=\scriptsize, text=orange!75!black] at (3.40, 0.65) {Lower $0^\circ$ rows ($m \ge 2$)};
+
+    % Y_0, Y_1, 0, W_r tick labels
+    \node[left, font=\scriptsize] at (-0.05, 2.15) {$Y_0$};
+    \node[left, font=\scriptsize] at (-0.05, 1.35) {$Y_1$};
+    \node[below, font=\scriptsize] at (0, -0.05) {$0$};
+    \node[below, font=\scriptsize] at (6.8, -0.05) {$W_r$};
+    \node[font=\footnotesize\bfseries] at (3.40, -1.00) {(b) Fixed-width slab decomposition};
+  \end{scope}
+\end{tikzpicture}
+\caption{Anatomy of the bent-cut trapezoid packing. (a)~A single bent-cut block combines tilted columns along $(\be_1',\be_2')$ with a lower-right staircase of $0^\circ$ rows, bending the right cut inward from slope $T$ to $T' = T - \kappa$. (b)~Inside each fixed-width slab $[0, W_r]$, choosing $N_0 = \lceil r_0 + 0.55 \rceil$ and $N_m = N_{m-1} + 2$ ($m \ge 1$) forces $Y_1 < Y_0$; the transition band $[Y_1, Y_0]$ left of $B_1$ splits into a zero-waste integer rectangle and a rotated step wall $W_{\mathrm{st}}$ packed at depth~$1$ (like $W_L$ and $W_R$), while subsequent floors $Y_m$ ($m \ge 2$) vary smoothly.}
+\label{fig:bent-cut}
+\end{figure}
+
+\begin{lemma}[Single bent-cut block]\label{lem:single-block}
+Let $\chi > 0$, $z \in (0, \frac14]$, and $T \in (0, \frac14]$, and define the block parameters
+\begin{align*}
+  \lambda &:= \sqrt{1 + T^2}, & c_T &:= \frac{1}{\lambda}, & s_T &:= T c_T, & q &:= 1 - c_T \in \bigl[\tfrac25 T^2, \tfrac12 T^2\bigr],\\
+  d &:= 1 + z T, & w &:= \max(s_T - z c_T, 0) \le T, & Z &:= \frac{q d}{z\lambda}, & \kappa &:= (\lambda - 1) Z = \frac{q^2 d}{z},
+\end{align*}
+together with $T' := T - \kappa$, $d' := 1 + z T'$, and $\beta_0 := T + (\lambda - 1) + \kappa$. Suppose $T' \ge \frac12 T$, $Y_0 \in \Z_{\ge 0}$, $s \in \R$, $M \in \Z_{\ge 1} \cap [\frac{1}{2q}, \frac{4}{q}]$, $P \in \{1, \dots, \lfloor M Z \rfloor\}$, and the roof slack satisfies
+\begin{equation}\label{eq:eta-slack}
+  \eta \;:=\; (\chi - Y_0) + z s - M c_T d - w \;\in\; [0,\; 2 q d).
+\end{equation}
+With shifted vertical coordinate $\tilde y := y - Y_0$ and shear coordinate $\xi := x + T\tilde y$, place:
+\begin{itemize}
+  \item \emph{Tilted columns ($0 \le i < P$):} setting $J_i := \min(M, \lfloor i/Z \rfloor)$, place $M - J_i$ unit squares edge-to-edge starting at $(s + i\lambda - T J_i,\, Y_0 + J_i)$ along the orthonormal frame $\be_1' = (c_T, s_T)$ and $\be_2' = (-s_T, c_T)$;
+  \item \emph{Lower-right $0^\circ$ rows ($0 \le j < M$):} setting $p_j := \min(P, \lceil (j+1)Z \rceil)$, place $P - p_j$ axis-aligned unit squares on $y \in [Y_0 + j,\, Y_0 + j + 1]$ starting at $x_j := s + p_j\lambda - j T$.
+\end{itemize}
+Then all $M P$ unit squares are pairwise interior-disjoint and lie inside $\{y \ge Y_0,\; y \le \chi + z x,\; x + T\tilde y \ge s\}$. Moreover:
+\begin{enumerate}
+  \item \emph{Full block ($P = \lfloor M Z \rfloor$):} all $M P$ squares lie to the left of the bent right cut $x + T'\tilde y = s + P + \beta_0$. Setting $e_R := z(P - M Z) + w + \eta + z\beta_0$, the enclosed polygon
+  \[
+    \Omega \;:=\; \bigl\{(x, y) : 0 \le \tilde y \le (\chi - Y_0) + z x,\;\; s - T\tilde y \le x \le s + P + \beta_0 - T'\tilde y\bigr\}
+  \]
+  satisfies the exact area identity
+  \begin{equation}\label{eq:full-block}
+    \Area(\Omega) - M P \;=\; M\beta_0 + \frac{M q}{z}(w + \eta) - \frac{(w + \eta)^2}{2 z d} + \frac{e_R^2}{2 z d'}.
+  \end{equation}
+  \item \emph{Terminal partial block ($1 \le P < \lfloor M Z \rfloor$):} setting $J_{\mathrm{split}} := \lfloor (P - 1)/Z \rfloor < M$, all $M P$ squares lie to the left of the piecewise right boundary
+  \begin{equation}\label{eq:part-cut}
+    x + T'\tilde y \le s + P + \beta_0 \quad (0 \le \tilde y \le J_{\mathrm{split}}), \qquad
+    x + T\tilde y \le s + P\lambda \quad (J_{\mathrm{split}} \le \tilde y \le M).
+  \end{equation}
+  \item \emph{Unified waste bound:} whenever $T \in (0, \frac{1}{20}]$ and $4 T^3 \le z \le T$, both the full polygon $\Omega$ and the partial polygon $\Omega_{\mathrm{part}}$ bounded by~\eqref{eq:part-cut} obey
+  \begin{equation}\label{eq:block-waste-unified}
+    \Area(\Omega) - M P \;\le\; \frac{10}{T} + 2 P T,
+    \qquad
+    \Area(\Omega_{\mathrm{part}}) - M P \;\le\; \frac{10}{T} + 2 P T.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Disjointness and containment.}
+Along $\be_2'$ we have $\Delta\xi = -s_T + T c_T = 0$, while along $\be_1'$ we have $\Delta\xi = c_T + T s_T = \lambda$. Thus tilted column $i$ lies inside the shear strip $\xi \in [s + i\lambda,\, s + (i+1)\lambda]$, so distinct columns are pairwise interior-disjoint. On row $j$ ($\tilde y \in [j, j+1]$), every column $i < p_j$ lies in $\xi \le s + p_j\lambda$, whereas the $0^\circ$ squares of row $j$ satisfy $\xi = x + T\tilde y \ge (s + p_j\lambda - j T) + j T = s + p_j\lambda$; meanwhile every column $i \ge p_j \ge (j+1)Z$ has $J_i \ge j + 1$, lying entirely above $\tilde y = j + 1$. Double counting the lattice points $\{(i, j) : 0 \le i < P,\; 0 \le j < J_i\}$ gives $\sum_{i=0}^{P-1} J_i = \sum_{j=0}^{M-1}(P - p_j)$, so the block contains $M P$ squares in total.
+
+To check roof containment, rewrite $y \le \chi + z x$ in $(\xi, \tilde y)$ coordinates as $d\tilde y - z\xi \le \chi - Y_0$. On column $i$, displacements $(m_1, m_2) \in [0, 1] \times [0, M - J_i]$ along $(\be_1', \be_2')$ change $d\tilde y - z\xi$ by $m_1(s_T - z c_T) + m_2 c_T d \le w + (M - J_i) c_T d$. Since $J_i \le i/Z = \frac{z i\lambda}{q d}$ and $\eta \ge 0$, the maximum of $d\tilde y - z\xi$ on column $i$ is at most
+\[
+  (M c_T d + w - z s) + (J_i q d - z i\lambda) \;\le\; \chi - Y_0.
+\]
+On row $j$, the top-left corner $(x_j, Y_0 + j + 1)$ satisfies
+\[
+  (\chi - Y_0) + z x_j \;\ge\; M c_T d + w + (j + 1) q d - j z T \;\ge\; (j + 1)d - j z T \;=\; j + 1 + z T \;>\; j + 1,
+\]
+using $M \ge j + 1$ and $c_T + q = 1$; since $z > 0$, the entire row $j$ stays beneath the roof.
+
+For the right boundary, on column $i \le P - 1$ we have $i < (J_i + 1)Z$ and $\tilde y \ge J_i$, so $i(\lambda - 1) < (J_i + 1)\kappa \le \kappa\tilde y + \kappa$, giving
+\[
+  x + T'\tilde y \;=\; \xi - \kappa\tilde y \;\le\; s + i + \lambda + \kappa \;\le\; s + P + \beta_0.
+\]
+On row $j$, $p_j < (j + 1)Z + 1$ gives $p_j(\lambda - 1) < (j + 1)\kappa + (\lambda - 1)$, and on $\tilde y \in [j, j + 1]$ we have $T'\tilde y - j T \le T - \kappa j$, again yielding $x + T'\tilde y \le s + P + \beta_0$. When $P < \lfloor M Z \rfloor$, $0^\circ$ squares occur only on rows $0 \le j < J_{\mathrm{split}}$, while for $\tilde y \ge J_{\mathrm{split}}$ only tilted columns $0 \le i < P$ appear, all lying inside $\xi \le s + P\lambda$. This establishes~\eqref{eq:part-cut}.
+
+\emph{Area identities and unified waste bound.}
+Write $\tilde r(s) := (\chi - Y_0) + z s = M c_T d + w + \eta$. Integrating the horizontal width $(P + \beta_0) + \kappa\tilde y$ over $\tilde y \in [0, M]$ yields $M P + M\beta_0 + \frac12\kappa M^2$. The roof line meets the left cut at $\tilde y = y_L := \tilde r(s)/d$ and meets the right cut at $\tilde y = y_R := (\tilde r(s) + z(P + \beta_0))/d'$. Replacing the flat horizontal top $\tilde y = M$ by the slanted roof subtracts the signed top-left right triangle of vertical leg $M - y_L = (M q d - w - \eta)/d$ and horizontal leg $(M - y_L)d/z$ (area $-\frac{(M q d - w - \eta)^2}{2 z d}$) and adds the signed top-right right triangle of vertical leg $y_R - M = e_R/d'$ (area $+\frac{e_R^2}{2 z d'}$). Crucially, both signed triangle corrections carry the exact same sign regardless of whether $y_L < M$ or $y_L \ge M$ and whether $e_R \ge 0$ or $e_R < 0$: the line through $(s - T M, M)$ of slope $z$ cuts off a triangle of area $\frac{1}{2z d}(M q d - w - \eta)^2$ below $\tilde y = M$ when $y_L < M$ and adds a negative-orientation correction of the same algebraic expression when integrated against the roof trapezoid on $[0, y_L]$ versus $[0, y_R]$. Using $d - d' = z\kappa = q^2 d$ and $q c_T d = z Z$, we verify $y_R - M = \frac{z(P - M Z) + w + \eta + z\beta_0}{d'} = \frac{e_R}{d'}$, and expanding $-\frac{(M q d - w - \eta)^2}{2 z d}$ cancels $\frac12\kappa M^2 = \frac{M^2 q^2 d}{2 z}$ identically, proving~\eqref{eq:full-block}.
+
+For the partial block $\Omega_{\mathrm{part}}$, pass to the area-preserving shear coordinates $(\xi, \tilde y)$ ($\det = 1$). The strip $s \le \xi \le s + P\lambda$ beneath the roof $d\tilde y - z\xi \le \tilde r(s)$ has area
+\[
+  M P \;+\; P\lambda\,\frac{w + \eta}{d} \;+\; \frac{z P^2\lambda^2}{2 d}.
+\]
+On $[0, J_{\mathrm{split}}]$, the right-boundary shift $\beta_0 + \kappa\tilde y - P(\lambda - 1)$ integrates to $J_{\mathrm{split}}\beta_0 + \frac12\kappa J_{\mathrm{split}}^2 - J_{\mathrm{split}} P(\lambda - 1)$ (plus a corner cap of area at most $4(T + \kappa)$ if $y_L < J_{\mathrm{split}}$). Since $\frac{z\lambda^2}{d} = \frac{\lambda - 1}{Z} = \frac{\kappa}{Z^2}$, the three quadratic terms combine into $\frac{\kappa}{2 Z^2}(P - Z J_{\mathrm{split}})^2$.
+
+Finally, assume $T \in (0, \frac{1}{20}]$ and $4 T^3 \le z \le T$. Then $q \in [0.499 T^2, 0.5 T^2]$, $d \le 1.003$, $\kappa = \frac{q^2 d}{z} \le 0.063 T$, $\beta_0 \le 1.09 T$, and $w + \eta \le T + 2 q d \le 1.06 T$. In the full block, $M\beta_0 \le \frac{4}{0.499 T^2}\cdot 1.09 T < \frac{8.8}{T}$, $M Z \ge \frac{0.5}{z\lambda} \ge 9.9$ so $P = \lfloor M Z \rfloor \ge 0.90 M Z$, giving $\frac{M q}{z}(w + \eta) = \frac{\lambda}{d} M Z (w + \eta) \le 1.2 P T$, and $|e_R| \le z + 1.06 T + 1.09 z T \le 2.12 T$, giving $\frac{e_R^2}{2 z d'} \le \frac{2.25 T^2}{z} \le 5 P T^2 \le 0.25 P T$. In the partial block, $J_{\mathrm{split}}\beta_0 \le M\beta_0 < \frac{8.8}{T}$, $P\lambda\frac{w+\eta}{d} \le 1.07 P T$, $1 \le P - Z J_{\mathrm{split}} < Z + 1$ gives $\frac{\kappa}{2 Z^2}(P - Z J_{\mathrm{split}})^2 \le \kappa + \frac{\kappa}{Z^2} = \kappa + \frac{z\lambda^2}{d} \le 1.07 T$, and the corner cap is at most $4(T + \kappa) \le 4.3 T$. Both cases satisfy~\eqref{eq:block-waste-unified}.
+\end{proof}
+
+%------------------------------------------------------------------------------
+\subsection{Chaining blocks across integer- and real-width trapezoids}\label{subsec:trap-chain}
+%------------------------------------------------------------------------------
+
+We now assemble bent-cut blocks across an integer-width trapezoid $\cT(\chi, z, W_{\mathrm{int}})$. Two geometric subtleties must be handled cleanly:
+\begin{enumerate}
+  \item \emph{Slope drift across long trapezoids:} each block reduces the cut slope $T$ by $\kappa \asymp T^4/z$ while advancing horizontally by $P \asymp 1/z$, so the slope drops at rate $\Theta(T^4)$ per unit horizontal distance. Partitioning $[0, W_{\mathrm{int}}]$ up front into fixed-width integer slabs of width at most $L_{\mathrm{seg}} := \lfloor \frac12 T_{\mathrm{init}}^{-3} \rfloor$ guarantees that within every slab, the slope stays in $[0.84 T_{\mathrm{init}}, T_{\mathrm{init}}]$ with no mid-slab resets.
+  \item \emph{Initial floor alignment:} at the start of a slab, the roof height $\chi_r$ can have an arbitrary fractional part, so the first block's floor $Y_0$ and the second block's floor $Y_1$ can differ by $\Theta(T_{\mathrm{init}}^{-2})$. Choosing the block ceiling integers $N_0 := \lceil r_0 + 0.55 \rceil$ and $N_m := N_{m-1} + 2$ for all $m \ge 1$ guarantees $Y_1 < Y_0$ automatically, while keeping every subsequent step $|Y_m - Y_{m-1}|$ ($m \ge 2$) small. Because $Y_1 < Y_0$, the transition band $[Y_1, Y_0]$ to the left of block~$1$ lies completely below block~$0$ and splits cleanly into a zero-waste integer rectangle and a single rotated step wall of height $Y_0 - Y_1 = O(T_{\mathrm{init}}^{-2})$ (Figure~\ref{fig:bent-cut}, right), which we pack by a depth-$1$ bent-cut chain at slope $s = \frac12\sqrt{T_{\mathrm{init}}}$.
+\end{enumerate}
+
+\begin{lemma}[Two-level chain for an integer-width trapezoid]\label{lem:trap-int}
+Let $T_{\mathrm{init}} \in (0, \frac14]$, let $z \in (0, \frac14]$ satisfy $4 T_{\mathrm{init}}^3 \le z \le T_{\mathrm{init}}$, let $\chi \ge \frac{5}{q_{\mathrm{init}}} d_{\mathrm{init}}$ (where $q_{\mathrm{init}} = 1 - (1 + T_{\mathrm{init}}^2)^{-1/2}$ and $d_{\mathrm{init}} = 1 + z T_{\mathrm{init}}$), and let $W_{\mathrm{int}} \in \Z_{\ge 1}$. Then $\cT(\chi, z, W_{\mathrm{int}})$ admits a unit-square packing of wasted area at most
+\begin{equation}\label{eq:trap-int}
+  W_{\mathrm{trap}}\bigl(\chi, z, W_{\mathrm{int}};\, T_{\mathrm{init}}\bigr)
+  \;\le\; C_1\!\left(W_{\mathrm{int}} T_{\mathrm{init}} + \frac{W_{\mathrm{int}} z}{T_{\mathrm{init}}} + \bigl(1 + W_{\mathrm{int}} T_{\mathrm{init}}^3\bigr)\!\left(T_{\mathrm{init}}^{-3/2} + \frac{z}{T_{\mathrm{init}}^2}\right)\right),
+\end{equation}
+where $C_1 := 12{,}500$.
+\end{lemma}
+
+\begin{proof}
+We first handle two degenerate ranges by stacking vertical axis-aligned columns of height $\lfloor \chi + z i \rfloor$ on $[i, i + 1]$ ($0 \le i < W_{\mathrm{int}}$), which wastes at most $(1 + \frac12 z) W_{\mathrm{int}} \le \frac{9}{8} W_{\mathrm{int}}$. If $T_{\mathrm{init}} > \frac{1}{100}$, then $\frac{9}{8} W_{\mathrm{int}} \le 113 W_{\mathrm{int}} T_{\mathrm{init}}$; if $T_{\mathrm{init}} \le \frac{1}{100}$ and $W_{\mathrm{int}} < 200 T_{\mathrm{init}}^{-1}$, then $\frac{9}{8} W_{\mathrm{int}} \le 225 T_{\mathrm{init}}^{-1} \le 23 T_{\mathrm{init}}^{-3/2}$. Both fall well inside~\eqref{eq:trap-int}.
+
+Assume henceforth that $T_{\mathrm{init}} \le \frac{1}{100}$ and $W_{\mathrm{int}} \ge 200 T_{\mathrm{init}}^{-1}$. We prove the bound by first constructing a \emph{depth-$1$ chain} (valid for any $s \in (0, \frac{1}{20}]$ with $4 s^3 \le z \le s$ and $\chi \ge \frac{5}{q(s)} d(s)$) whose end and step walls are packed by simple horizontal axis-aligned rows, and then applying this depth-$1$ chain to pack the walls of our depth-$0$ chain.
+
+\paragraph{Step 1 (Single-slab chaining mechanism).}
+Let $T_0 \in (0, \frac{1}{20}]$ satisfy $4 T_0^3 \le z \le T_0$, set $L_{\mathrm{seg}}(T_0) := \lfloor \frac12 T_0^{-3} \rfloor$, and fix a wall buffer $\chi_w \in \Z_{\ge 1}$ with $6 T_0^{-1} \le \chi_w \le 46 T_0^{-1}$ (we will take $\chi_w = \lceil 6 T_0^{-1} \rceil$ at depth~$1$ and $\chi_w = \lceil 45 T_0^{-1} \rceil$ at depth~$0$). Note that $L_{\mathrm{seg}}(T_0) \ge 4{,}000$ for $T_0 \le \frac{1}{20}$, and $L_{\mathrm{seg}}(T_0) \ge 500{,}000 \gg 3\chi_w$ for $T_0 \le \frac{1}{100}$.
+
+Given an integer slab $[0, W_r]$ with $3\chi_w + 20 \le W_r \le L_{\mathrm{seg}}(T_0)$ and base height $\chi_r \ge \frac{5}{q(T_0)} d(T_0)$, we chain bent-cut blocks $m = 0, 1, \dots, K$ from left to right. Start block~$0$ with $T_0$ and left cut $x + T_0 y = C_0$, where $C_0 := \chi_w + T_0\lfloor \chi_r \rfloor$ places the left cut at $x = \chi_w$ when $y = \lfloor \chi_r \rfloor$. At step $m$, given $(T_m, C_m)$ with $T_m \in [0.84 T_0, T_0]$, compute $\lambda_m, c_{T,m}, q_m, d_m, w_m, Z_m, \kappa_m, \beta_{0,m}$ as in Lemma~\ref{lem:single-block} and set
+\[
+  r_m \;:=\; \frac{\chi_r + z C_m - w_m}{d_m}.
+\]
+Define the integer ceiling $N_m$, block height $M_m$, floor $Y_m$, and left intercept $s_m$ by
+\begin{align*}
+  N_m &\;:=\; \begin{cases} \lceil r_0 + 0.55 \rceil, & m = 0, \\ N_{m-1} + 2, & m \ge 1, \end{cases}
+  & M_m &\;:=\; \left\lceil \frac{N_m - r_m}{q_m} \right\rceil,\\
+  Y_m &\;:=\; N_m - M_m,
+  & s_m &\;:=\; C_m - T_m Y_m.
+\end{align*}
+Let us verify all hypotheses of Lemma~\ref{lem:single-block} inductively. For $m = 0$, $N_0 - r_0 \in [0.55, 1.55)$. For $m \ge 1$, the previous full block had right cut $x + T_m y = C_m$ with $T_m = T_{m-1} - \kappa_{m-1}$ and $C_m = s_{m-1} + P_{m-1} + \beta_{0,m-1} + T_m Y_{m-1}$. Using the identities $d_m = d_{m-1} - z\kappa_{m-1} = (1 - q_{m-1}^2) d_{m-1}$ and $z Z_{m-1} = q_{m-1} c_{T,m-1} d_{m-1}$, a direct algebraic simplification gives
+\begin{equation}\label{eq:rm-recurrence}
+  d_m\bigl(r_m - N_{m-1}\bigr)
+  \;=\; z\bigl(P_{m-1} - M_{m-1} Z_{m-1}\bigr) + z\beta_{0,m-1} + (w_{m-1} - w_m) + \eta_{m-1}.
+\end{equation}
+The four terms on the right belong to $(-z, 0]$, $(0, 1.1 z T_0]$, $[0, \kappa_{m-1}] \subset [0, 0.063 T_0]$, and $[0, q_{m-1} d_{m-1}) \subset [0, 0.51 T_0^2)$, respectively. Since $z \le T_0 \le \frac{1}{20}$ and $d_m \ge 1$, we obtain $|r_m - N_{m-1}| \le 0.06$, hence $N_m - r_m \in [1.94, 2.06]$. Consequently, for every $m \ge 0$:
+\begin{itemize}
+  \item The roof slack satisfies $\eta_m = d_m(q_m M_m - (N_m - r_m)) \in [0, q_m d_m) \subset [0, 2 q_m d_m)$.
+  \item Since $q_m \ge 0.84^2 \cdot 0.499 T_0^2 \ge 0.35 T_0^2$, we have $M_m \in [\frac{0.55}{q_m}, \frac{2.1}{q_m}] \subset [\frac{1}{2q_m}, \frac{4}{q_m}]$ and $M_m \le 6.6 T_0^{-2}$. Also $r_m \ge r_0 \ge \frac{\chi_r - T_0}{d(T_0)} \ge \frac{5}{q(T_0)} - 1$, while $M_m \le \frac{2.1}{0.70 q(T_0)} = \frac{3}{q(T_0)}$, guaranteeing $Y_m = N_m - M_m \ge 1$.
+  \item Whenever block~$1$ is placed, $M_0 \le \frac{1.55}{q_0} + 1$ and $M_1 \ge \frac{1.94}{q_1} > \frac{1.94}{q_0}$, so
+  \begin{equation}\label{eq:forced-drop}
+    Y_0 - Y_1 \;=\; (M_1 - M_0) - 2 \;\ge\; \frac{0.39}{q_0} - 3 \;>\; 0 \qquad (\text{since } q_0 \le 0.5 T_0^2 \le 0.0013).
+  \end{equation}
+  \item For every full block $m \ge 1$, $M_m Z_m \ge \frac{1.94}{z\lambda_m} \ge \frac{1.9}{z} \ge 38$, so $P_m = \lfloor M_m Z_m \rfloor \ge \frac{1.5}{z}$. Hence the number of full blocks with $m \ge 1$ inside $[0, W_r]$ is at most $\frac{W_r}{1.5/z} = \frac{2}{3} W_r z \le \frac{z}{3 T_0^3}$. Since each $\kappa_m \le 0.251 \frac{T_0^4}{z}$, the total slope drop across the entire slab is at most $\kappa_0 + \frac{z}{3 T_0^3}\cdot 0.251\frac{T_0^4}{z} \le (0.063 + 0.084) T_0 < 0.16 T_0$, confirming the invariant $T_m \ge 0.84 T_0$ throughout the slab!
+\end{itemize}
+
+We stop chaining at the first step $m$ where placing a full block would cross $W_r - \chi_w$: if $s_m + 1 + \beta_{0,m} > W_r - \chi_w$, we stop at block $K := m - 1$ (full); if $s_m + 1 + \beta_{0,m} \le W_r - \chi_w < s_m + \lfloor M_m Z_m \rfloor + \beta_{0,m}$, we place block $K := m$ as a terminal partial block with $P_K := \lfloor W_r - \chi_w - s_K - \beta_{0,K} \rfloor \in [1, \lfloor M_K Z_K \rfloor)$. Since $s_0 = \chi_w + T_0(\lfloor\chi_r\rfloor - Y_0) \le \chi_w + 5 T_0^{-1} < W_r - \chi_w - 2$, at least block~$0$ is always placed.
+
+\paragraph{Step 2 (Disjoint decomposition of the slab and step-jump estimate).}
+The placed blocks $B_0, \dots, B_K$ partition the remainder of the slab $\cT(\chi_r, z, W_r)$ into pairwise interior-disjoint pieces (Figure~\ref{fig:bent-cut}, right):
+\begin{itemize}
+  \item \emph{Left exterior wall:} on $y \in [Y_0, \lfloor\chi_r\rfloor]$ and $0 \le x \le s_0 - T_0(y - Y_0)$, setting $\tilde x := \lfloor\chi_r\rfloor - y$ and $\tilde y := x$ gives an exact integer-width right trapezoid $\cT(\chi_w,\, T_0,\, L_{w,L})$ with $L_{w,L} := \lfloor\chi_r\rfloor - Y_0 \le M_0 + 2 \le 4.7 T_0^{-2}$. Above $y = \lfloor\chi_r\rfloor$ lies a left roof cap of width $\le \chi_w$ and height $\le 1 + z\chi_w$, of area at most $\chi_w(1 + z\chi_w)$.
+
+  \item \emph{Transition band $[Y_1, Y_0]$ (when $K \ge 1$):} by~\eqref{eq:forced-drop}, $Y_1 < Y_0$, so the region $\{Y_1 \le y \le Y_0,\; 0 \le x \le s_1 - T_1(y - Y_1)\}$ lies strictly below $B_0$ and the left wall, and left of $B_1$. At $y = Y_0$, its right edge sits at $x_{\mathrm{cut}} := s_0 + P_0 + \beta_{0,0} > \chi_w$. Cutting along the integer vertical line $x_{\mathrm{wall}} := \lfloor x_{\mathrm{cut}} - \chi_w \rfloor \in \Z_{\ge 0}$ divides this region into the exact integer rectangle $[0, x_{\mathrm{wall}}] \times [Y_1, Y_0]$ (packed by $0^\circ$ squares with zero waste) and the rotated integer-width trapezoid $\cT(x_{\mathrm{cut}} - x_{\mathrm{wall}},\, T_1,\, Y_0 - Y_1)$ of base height $\in [\chi_w, \chi_w + 1)$ and integer width $Y_0 - Y_1 \le M_1 \le 6.6 T_0^{-2}$.
+
+  \item \emph{Lower $0^\circ$ rows:} if $K = 0$, $[0, W_r] \times [0, Y_0]$ is packed with zero waste. If $K \ge 1$, the remaining lower region lies below height $Y_1$ on $[0, x_{R,1}]$, below $Y_m$ under block $B_m$ ($2 \le m \le K - 1$), and below $Y_K$ from $x_{L,K}$ to $W_r$. On each horizontal row $y \in [j, j+1]$ ($0 \le j < \max_{1 \le m \le K} Y_m$), we pack each maximal contiguous run of indices $\{a, \dots, b\} \subseteq \{1, \dots, K\}$ with $Y_m \ge j + 1$ by $\lfloor R_{\mathrm{run}} - L_{\mathrm{run}} \rfloor$ axis-aligned squares, where $L_{\mathrm{run}} = 0$ if $a = 1$ and $L_{\mathrm{run}} = x_{L,a}(j)$ if $a > 1$, and $R_{\mathrm{run}} = W_r$ if $b = K$ and $R_{\mathrm{run}} = x_{L,b+1}(j+1)$ if $b < K$. Full unbroken rows waste $0$, while each run endpoint at $a > 1$ (occurring on $(Y_a - Y_{a-1})_+$ rows) or $b < K$ (occurring on $(Y_b - Y_{b+1})_+$ rows) wastes at most $1 + T_0$. Total lower-row seam waste is therefore at most $(1 + T_0)\sum_{m=2}^{K}|Y_m - Y_{m-1}|$.
+
+  Let us bound $|Y_m - Y_{m-1}|$ for every $m \ge 2$. Write $\mathrm{err}_{m-1} := r_m - N_{m-1}$. From~\eqref{eq:rm-recurrence}, $|\mathrm{err}_{m-1}| \le 1.2 z + \kappa_{m-1} + q_{m-1} d_{m-1}$, where $\kappa_{m-1} \le 0.26 T_0^4/z$. Using $q_m \ge 0.35 T_0^2$ and $q_{m-1} - q_m \le T_{m-1}\kappa_{m-1} \le 0.26 T_0^5/z$, we get
+  \[
+    \left|\frac{2}{q_m} - \frac{2}{q_{m-1}}\right| \;\le\; \frac{4.3\, T_0}{z},
+    \qquad
+    \frac{|\mathrm{err}_{m-1}|}{q_m} \;\le\; \frac{3.5\, z}{T_0^2} + \frac{0.04\, T_0}{z} + 1.5,
+  \]
+  and hence
+  \[
+    |Y_m - Y_{m-1}| \;\le\; 2 + |M_m - M_{m-1}| \;\le\; 5 + \frac{4.4\, T_0}{z} + \frac{7\, z}{T_0^2}.
+  \]
+  Since there are at most $\frac{2}{3} W_r z$ steps $m \ge 2$ and $z \le T_0$, multiplying by $1 + T_0 \le 1.05$ bounds the total lower-row seam waste in the slab by
+  \[
+    1.05 \cdot \tfrac23 W_r z\!\left(5 + \frac{4.4 T_0}{z} + \frac{7 z}{T_0^2}\right)
+    \;\le\; 6.6\, W_r T_0 + 4.9\,\frac{W_r z}{T_0}.
+  \]
+
+  \item \emph{Right exterior wall(s):} if $B_K$ is full, the region $\{Y_K \le y \le \lfloor y_{R,K}\rfloor,\; x_{R,K}(y) \le x \le W_r\}$ rotates into an integer-width trapezoid $\cT(\chi_{w,R},\, T_K',\, \lfloor y_{R,K}\rfloor - Y_K)$ of width $\le M_K + 2 \le 6.7 T_0^{-2}$ and base height $\chi_{w,R} = W_r - (s_K + P_K + \beta_{0,K}) \in [\chi_w,\; \chi_w + 1 + \beta_{0,K+1} + T_{K+1}|Y_{K+1} - Y_K|] \subset [\chi_w,\, \chi_w + 7 T_0^{-1}]$. If $B_K$ is partial, splitting horizontally at the integer line $y = Y_K + J_{\mathrm{split}}$ produces two rotated integer-width trapezoids $\cT(\chi_{w,1},\, T_K',\, J_{\mathrm{split}})$ and $\cT(\chi_{w,2},\, T_K,\, \lfloor y_{R,K}\rfloor - Y_K - J_{\mathrm{split}})$ with $\chi_{w,2} \ge \chi_{w,1} \in [\chi_w, \chi_w + 1)$ and combined height $\le 6.7 T_0^{-2}$. In both cases, the right roof cap above $\lfloor y_{R,K}\rfloor$ has width at most $\chi_w + 7 T_0^{-1}$ (for full $B_K$, telescoping along $x_{R,K}(\lfloor y_{R,K}\rfloor) = s_{K+1} - T_{K+1}(\lfloor y_{R,K}\rfloor - Y_{K+1})$ gives $W_r - x_{R,K}(\lfloor y_{R,K}\rfloor) = (W_r - s_{K+1}) + T_{K+1}(\lfloor y_{R,K}\rfloor - Y_{K+1}) < \chi_w + 1 + \beta_{0,K+1} + T_{K+1}(M_{K+1} + 2) < \chi_w + 7 T_0^{-1}$, and similarly for partial $B_K$) and area at most $(\chi_w + 7 T_0^{-1})(1 + z(\chi_w + 7 T_0^{-1}))$.
+\end{itemize}
+By~\eqref{eq:block-waste-unified}, the blocks $B_0, \dots, B_K$ (at most $1 + \frac{2}{3} W_r z$ blocks, with $\sum P_m \le W_r$ and $T_m \ge 0.84 T_0$) waste at most
+\[
+  \frac{10}{0.84 T_0}\!\left(1 + \frac{2}{3} W_r z\right) + 2 W_r T_0
+  \;\le\; \frac{12}{T_0} + 2\, W_r T_0 + 8\,\frac{W_r z}{T_0}.
+\]
+
+\paragraph{Step 3 (Depth-$1$ bound and depth-$0$ recursion).}
+First apply Steps~1--2 at any $s \in (0, \frac{1}{20}]$ with $4 s^3 \le z \le s$, $\chi \ge \frac{5}{q(s)} d(s)$, and $\chi_w = \lceil 6 s^{-1} \rceil$. Partition $[0, W_{\mathrm{int}}]$ into $R = \lceil W_{\mathrm{int}} / L_{\mathrm{seg}}(s) \rceil \le 1 + 2.1 W_{\mathrm{int}} s^3$ integer slabs of nearly equal width $\le L_{\mathrm{seg}}(s)$ (if $W_{\mathrm{int}} < 20 s^{-1}$, vertical columns waste $\le 21 s^{-1} \le 21 s^{-2}$). Packing every wall in each slab by horizontal axis-aligned rows (wasting at most $1 + s \le 1.05$ per row) incurs at most $34 s^{-2}$ per slab across all walls, caps, and the $12/s$ term. Summing over all $R$ slabs yields the depth-$1$ estimate
+\begin{equation}\label{eq:trap-depth1}
+  W_{\mathrm{trap}}^{(1)}(\chi, z, W_{\mathrm{int}};\, s)
+  \;\le\; 85\!\left(W_{\mathrm{int}} s + \frac{W_{\mathrm{int}} z}{s} + s^{-2}\right).
+\end{equation}
+
+Now return to our depth-$0$ parameter $T_{\mathrm{init}} \in (0, \frac{1}{100}]$ with $\chi_w := \lceil 45 T_{\mathrm{init}}^{-1} \rceil$, partitioning $[0, W_{\mathrm{int}}]$ into $R \le 1 + 2.1 W_{\mathrm{int}} T_{\mathrm{init}}^3$ integer slabs. Each slab produces at most four rotated walls of integer width $L_w \le 6.7 T_{\mathrm{init}}^{-2}$, slope $z_w \in [0.84 T_{\mathrm{init}}, T_{\mathrm{init}}]$, and base height $\chi_w' \ge \chi_w \ge 45 T_{\mathrm{init}}^{-1}$. Pack every wall using~\eqref{eq:trap-depth1} at slope $s := \frac12\sqrt{T_{\mathrm{init}}} \le \frac{1}{20}$: the hypotheses $4 s^3 = \frac12 T_{\mathrm{init}}^{3/2} < 0.84 T_{\mathrm{init}} \le z_w \le s$ and $\chi_w' \ge 45 T_{\mathrm{init}}^{-1} > \frac{5}{q(s)} d_w$ hold with ample room, and each wall costs at most
+\[
+  85\!\left(6.7 T_{\mathrm{init}}^{-2}\cdot\tfrac12 T_{\mathrm{init}}^{1/2} + 6.7 T_{\mathrm{init}}^{-2}\cdot\frac{T_{\mathrm{init}}}{\frac12 T_{\mathrm{init}}^{1/2}} + 4 T_{\mathrm{init}}^{-1}\right)
+  \;\le\; 1{,}460\, T_{\mathrm{init}}^{-3/2}.
+\]
+The four walls and two roof caps per slab therefore waste at most $5{,}852\, T_{\mathrm{init}}^{-3/2} + 4{,}925\, z/T_{\mathrm{init}}^2$. Summing block losses, lower-row seams, and wall/cap costs over all $R \le 1 + 2.1 W_{\mathrm{int}} T_{\mathrm{init}}^3$ slabs establishes~\eqref{eq:trap-int} with $C_1 = 12{,}500$.
+\end{proof}
+
+\begin{lemma}[Real-width trapezoid]\label{lem:trap-real}
+Let $T_{\mathrm{init}} \in (0, \frac16]$, $W = b - \delta$ ($b \in \Z$, $\delta \in (0, 1)$) with $W \ge 4 T_{\mathrm{init}}^{-1}$, $4 T_{\mathrm{init}}^3 \le z \le \min(T_{\mathrm{init}}, 4 T_{\mathrm{init}}^2)$, and $\frac{5}{q_{\mathrm{init}}} d_{\mathrm{init}} \le \chi \le 12 T_{\mathrm{init}}^{-2}$. Then $\cT(\chi, z, W)$ admits a unit-square packing of wasted area at most
+\begin{equation}\label{eq:trap-real}
+  W_{\mathrm{trap}}\bigl(\chi, z, W;\, T_{\mathrm{init}}\bigr)
+  \;\le\; C_1'\!\left(W T_{\mathrm{init}} + \frac{W z}{T_{\mathrm{init}}} + \bigl(1 + W T_{\mathrm{init}}^3\bigr)\,T_{\mathrm{init}}^{-3/2}\right),
+\end{equation}
+where $C_1' := 20{,}000$.
+\end{lemma}
+
+\begin{proof}
+Set $m_s := \lceil T_{\mathrm{init}}^{-1} \rceil \ge 6$ and $W_{\mathrm{int}} := b - m_s \in \Z_{\ge 1}$. Split $\cT(\chi, z, W)$ along the vertical line $x = W_{\mathrm{int}}$ into the integer-width trapezoid $\cT(\chi, z, W_{\mathrm{int}})$ and the right band $[W_{\mathrm{int}}, W] \times [0, H_R]$ of width $W_R := m_s - \delta$ and height $H_R := \chi + z W_{\mathrm{int}}$, leaving a top triangle of area $\frac12 z W_R^2 \le \frac12(4 T_{\mathrm{init}}^2)(1.25 T_{\mathrm{init}}^{-1})^2 < 3.2$.
+
+Pack $\cT(\chi, z, W_{\mathrm{int}})$ by Lemma~\ref{lem:trap-int}; since $z/T_{\mathrm{init}}^2 \le 4 \le \frac12 T_{\mathrm{init}}^{-3/2}$ (as $T_{\mathrm{init}} \le \frac16$), the left trapezoid contributes at most $\frac32 C_1(W T_{\mathrm{init}} + \frac{W z}{T_{\mathrm{init}}} + (1 + W T_{\mathrm{init}}^3) T_{\mathrm{init}}^{-3/2})$.
+
+For the right rectangle $[W_{\mathrm{int}}, W] \times [0, H_R]$, note that $f(\theta) := m_s\cos\theta + \sin\theta$ satisfies $f(0) = m_s > m_s - \delta$ and $f(\frac{\pi}{4}) = \frac{m_s + 1}{\sqrt{2}} < m_s - 1 < m_s - \delta$ (since $m_s \ge 6$), while $f$ rises on $(0, \arctan(1/m_s))$ and strictly decreases on $(\arctan(1/m_s), \frac{\pi}{4})$. Thus there is a unique root $\theta_s \in (\arctan(1/m_s), \frac{\pi}{4})$ solving $m_s\cos\theta_s + \sin\theta_s = m_s - \delta$. Using $1 - \frac12\theta^2 \le \cos\theta \le 1 - \frac12\theta^2 + \frac{1}{24}\theta^4$ gives $\sin\theta_s \le \frac{2.2}{m_s} + \sqrt{\frac{2.2\delta}{m_s}} \le 2.6\sqrt{T_{\mathrm{init}}}$. Stack $N_s := \lfloor (H_R - m_s\sin\theta_s - \cos\theta_s)\cos\theta_s \rfloor$ tilted rows of $m_s$ squares inside $[W_{\mathrm{int}}, W] \times [0, H_R]$, with row~$r$'s leftmost square having bottom-left corner $(W_{\mathrm{int}} + \sin\theta_s,\, r\sec\theta_s)$ and edge vectors $(\cos\theta_s, \sin\theta_s)$ and $(-\sin\theta_s, \cos\theta_s)$. The waste in the right rectangle is
+\begin{align*}
+  H_R W_R - N_s m_s
+  &\;\le\; H_R\sin\theta_s + m_s^2\sin\theta_s + 2 m_s\\
+  &\;\le\; \bigl(12 T_{\mathrm{init}}^{-2} + z W\bigr)\cdot 2.6\sqrt{T_{\mathrm{init}}} + 6.6 T_{\mathrm{init}}^{-3/2}
+   \;\le\; 38\, T_{\mathrm{init}}^{-3/2} + 2.6\,\frac{W z}{T_{\mathrm{init}}}.
+\end{align*}
+Adding the left trapezoid, the right rectangle, and the top triangle yields~\eqref{eq:trap-real} with $C_1' = \frac32 C_1 + 42 < 20{,}000$.
+\end{proof}
+
+%------------------------------------------------------------------------------
+\subsection{Proof of the upper bound in Theorem~\ref{thm:main}}\label{subsec:ub-proof}
+%------------------------------------------------------------------------------
+
+We now put the axis-aligned core, tilted border strips, and Lemma~\ref{lem:trap-real} together, tuning $(b, T)$ across the three regimes of Table~\ref{tab:ub-params}. Notice how choosing the integer row count $N_{\mathrm{rows}}$ \emph{before} solving for the real trapezoid base height $\chi$ makes the central tilted rows meet both end-trapezoids with zero gap.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (Upper Bound)]
+For $2 \le k < k_0^{\mathrm{UB}} := 10{,}000$, the $(k - 1)\times(k - 1)$ axis-aligned grid inside $[0, k - \delta]^2$ leaves wasted area $(k - \delta)^2 - (k - 1)^2 < 2k \le 2(10^4)^{5/8} k^{3/8} < 633\, k^{3/8}$, well below $C = 10^6$.
+
+Assume therefore that $k \ge 10{,}000$ and $\delta \in (0, \frac12]$ (the Phase~III case below works verbatim for all $\delta \in [k^{-3/7}, 1)$). Choose the integer strip width $b$ and block slope $T$ according to Table~\ref{tab:ub-params}, and partition $[0, L]^2$ ($L = k - \delta$) into three interior-disjoint rectangles (Figure~\ref{fig:upper-bound}):
+\begin{itemize}
+  \item the axis-aligned core $[0, k - b]^2$, tiled by $(k - b)^2$ unit squares with zero waste;
+  \item the top horizontal strip $[0, k - b] \times [k - b, L]$ (a $90^\circ$-rotated copy of $[0, W] \times [0, k - b]$);
+  \item the right vertical strip $[k - b, L] \times [0, L]$ (a copy of $[0, W] \times [0, L]$),
+\end{itemize}
+where $W := b - \delta$. In each vertical strip $[0, W] \times [0, H_{\mathrm{tot}}]$ ($H_{\mathrm{tot}} \in \{k - b, L\}$), since $b \ge 300$, there is a unique angle $\theta_1 \in (\arctan(1/b), \frac{\pi}{4})$ solving
+\[
+  b\cos\theta_1 + \sin\theta_1 \;=\; b - \delta \;=\; W,
+\]
+and we set $z := \tan\theta_1$. From $b(1 - \cos\theta_1) - \sin\theta_1 = \delta$ we have the elementary two-sided bounds
+\begin{equation}\label{eq:theta1-bounds}
+  \max\!\left(\frac{1.8}{b},\; \sqrt{\frac{1.9\,\delta}{b}}\right) \;\le\; \theta_1 \;\le\; \frac{2.2}{b} + \sqrt{\frac{2.2\,\delta}{b}}.
+\end{equation}
+Define the initial base-height threshold $\chi_0 := \lceil 5 d/q \rceil + 2$ (where $q = 1 - (1 + T^2)^{-1/2}$ and $d = 1 + z T$), fix the integer number of tilted rows
+\[
+  N_{\mathrm{rows}} \;:=\; \bigl\lfloor (H_{\mathrm{tot}} - 2\chi_0 - z W)\cos\theta_1 \bigr\rfloor,
+\]
+and define the exact real base height of the two congruent end-trapezoids by
+\[
+  \chi \;:=\; \frac{H_{\mathrm{tot}} - z W - N_{\mathrm{rows}}\sec\theta_1}{2} \;\in\; \bigl[\chi_0,\; \chi_0 + \tfrac12\sec\theta_1\bigr).
+\]
+Then $2\chi + z W + N_{\mathrm{rows}}\sec\theta_1 = H_{\mathrm{tot}}$ holds identically.
+
+Inside the central parallelogram $\{(x, y) : 0 \le x \le W,\; \chi + x\tan\theta_1 \le y \le \chi + N_{\mathrm{rows}}\sec\theta_1 + x\tan\theta_1\}$, place $N_{\mathrm{rows}}$ tilted rows of $b$ edge-to-edge unit squares: in row $r \in \{0, \dots, N_{\mathrm{rows}} - 1\}$, square $j \in \{0, \dots, b - 1\}$ has bottom-left corner
+\[
+  \bigl(\sin\theta_1 + j\cos\theta_1,\;\; \chi + \sin\theta_1\tan\theta_1 + j\sin\theta_1 + r\sec\theta_1\bigr)
+\]
+and edge vectors $(\cos\theta_1, \sin\theta_1)$ and $(-\sin\theta_1, \cos\theta_1)$. The top-left corner of square $j = 0$ hits $x = 0$ at height $\chi + (r + 1)\sec\theta_1$, while the bottom-right corner of square $j = b - 1$ hits $x = \sin\theta_1 + b\cos\theta_1 = W$ at height $\chi + W\tan\theta_1 + r\sec\theta_1$. Adjacent rows touch flush without overlap since $(0, \sec\theta_1)\cdot(-\sin\theta_1, \cos\theta_1) = 1$, and the top edge of row $N_{\mathrm{rows}} - 1$ coincides identically with the line $y = H_{\mathrm{tot}} - \chi - (W - x)\tan\theta_1$ bounding the $180^\circ$-rotated top trapezoid. Each row lies in a parallelogram slice of area $W\sec\theta_1 = b + \tan\theta_1$ and wastes exactly $\tan\theta_1$, so the central parallelograms of both strips waste at most $2 k\tan\theta_1 = 2 k z$.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Regime & Strip width $b$ & Tilt $\theta_1 \asymp z$ & Block slope $T$ & Bound~\eqref{eq:ub-master} \\
+\midrule
+Phase I: \enskip $\delta \le k^{-5/8}$ & $\lfloor k^{5/8}\rfloor$ & $\asymp k^{-5/8}$ & $k^{-1/4}$ & $O(k^{3/8})$ \\
+Phase II: \ $\!k^{-5/8} \le \delta \le k^{-3/7}$ & $\lfloor k^{10/11}\delta^{5/11}\rfloor$ & $\asymp k^{-5/11}\delta^{3/11}$ & $k^{-4/11}\delta^{-2/11}$ & $O(k^{6/11}\delta^{3/11})$ \\
+Phase III: $k^{-3/7} \le \delta \le \tfrac12$ & $\lfloor k^{4/5}\delta^{1/5}\rfloor$ & $\asymp k^{-2/5}\delta^{2/5}$ & $k^{-1/5}\delta^{1/5}$ & $O(k^{3/5}\delta^{2/5})$ \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\caption{Three-phase parameter schedule for the upper-bound construction ($k \ge 10{,}000$). The condition $z/T^2 \le 4$ holds throughout Phase~II precisely for $\delta \le k^{-3/7}$, while $T^{-3/2} \le k^{3/5}\delta^{2/5}$ holds in Phase~III precisely for $\delta \ge k^{-3/7}$.}
+\label{tab:ub-params}
+\end{table}
+
+We verify the hypotheses of Lemma~\ref{lem:trap-real} for $k \ge 10{,}000$ in all three rows of Table~\ref{tab:ub-params}:
+\begin{itemize}
+  \item $T \le 10^{-4/5} < 0.16 < \frac16$, $W = b - \delta \ge 4 T^{-1}$, $b \le \frac14 k$, $\chi \le \chi_0 + 1 \le 12 T^{-2}$, and $2(\chi_0 + 1) + z W \le \frac12(k - b)$ (so $N_{\mathrm{rows}} \ge 0$).
+  \item From~\eqref{eq:theta1-bounds}, we check $4 T^3 \le z \le 4 T^2$:
+  \begin{itemize}
+    \item \emph{Phase~I ($\delta \le k^{-5/8}$):} $1.8 k^{-5/8} \le z \le 4 k^{-5/8}$, so $z/T^3 \ge 1.8 k^{1/8} > 5.6 > 4$ and $z/T^2 \le 4 k^{-1/8} \le 4$.
+    \item \emph{Phase~II ($k^{-5/8} \le \delta \le k^{-3/7}$):} $z$ satisfies $1.37 k^{-5/11}\delta^{3/11} \le z \le 4 k^{-5/11}\delta^{3/11}$, so $z/T^3 \ge 1.37 k^{7/11}\delta^{9/11} \ge 1.37 k^{1/8} > 4.3 > 4$ and $z/T^2 \le 4(k^3\delta^7)^{1/11} \le 4$.
+    \item \emph{Phase~III ($k^{-3/7} \le \delta < 1$):} $1.37 k^{-2/5}\delta^{2/5} \le z \le 2.5 k^{-2/5}\delta^{2/5}$, so $z/T^3 \ge 1.37 k^{1/5}\delta^{-1/5} > 8.6 > 4$ and $z/T^2 \le 2.5 \le 4$.
+  \end{itemize}
+\end{itemize}
+Packing all four end-trapezoids by Lemma~\ref{lem:trap-real} yields
+\begin{equation}\label{eq:ub-master}
+  W_2(k - \delta) \;\le\; 2 k z \;+\; 4 C_1'\!\left(W T \;+\; \frac{W z}{T} \;+\; \bigl(1 + W T^3\bigr)\,T^{-3/2}\right).
+\end{equation}
+Substituting the parameters of Table~\ref{tab:ub-params} into~\eqref{eq:ub-master}:
+\begin{itemize}
+  \item In Phase~I, $k z \le 4 k^{3/8}$, $W T \le k^{3/8}$, $W z/T \le 4 k^{1/4}$, and $(1 + W T^3) T^{-3/2} \le (1 + k^{-1/8}) k^{3/8} \le 2 k^{3/8}$.
+  \item In Phase~II, $k z \le 4 k^{6/11}\delta^{3/11}$, $W T \le k^{6/11}\delta^{3/11}$, $W z/T \le 4 k^{9/11}\delta^{10/11} \le 4 k^{6/11}\delta^{3/11}$, and $(1 + W T^3) T^{-3/2} \le (1 + k^{-2/11}\delta^{-1/11}) k^{6/11}\delta^{3/11} \le 2 k^{6/11}\delta^{3/11}$.
+  \item In Phase~III, $k z \le 2.5 k^{3/5}\delta^{2/5}$, $W T \le k^{3/5}\delta^{2/5}$, $W z/T \le 2.5 k^{3/5}\delta^{2/5}$, and $(1 + W T^3) T^{-3/2} \le T^{-3/2} + W T^{3/2} \le 2 k^{3/5}\delta^{2/5}$.
+\end{itemize}
+In all three regimes, the coefficient of $\max(k^{3/8}, k^{6/11}\delta^{3/11}, k^{3/5}\delta^{2/5})$ in~\eqref{eq:ub-master} is at most $8 + 4 C_1'(1 + 4 + 2) < 5.7 \times 10^5 < 10^6$ (in fact $< 3.2 \times 10^5$), proving the upper bound of Theorem~\ref{thm:main} with $C = 10^6$.
+\end{proof}
+
+%==============================================================================
+\section{Disjoint Level-Set Localization and Harmonic Flux}\label{sec:mask}
+%==============================================================================
+
+In the lower-bound arguments of Sections~\ref{sec:flow} and~\ref{sec:lower}, we test the packing against smooth oscillatory weights multiplied by a cutoff function $G : \R^2 \to [0, 1]$ that vanishes on squares of tilt $\ge a$ and stays close to $1$ on squares of tilt $\ll a$. To obtain sharp bounds down to small angular cutoffs $a$, we need $G$ to approximate a sharp cutoff while keeping its higher derivative norms $\|D^2 G\|_{L^1, F}$ and $\|D^3 G\|_{L^1, F}$ bounded by $O(D)$ \emph{uniformly in $a$}.
+
+A natural way to build such a cutoff is to smooth the tilt field at a geometric ladder of spatial radii $R_m = 1/\theta_m$ matched to each angular scale $\theta_m$. The key idea of this section is to define all level-set ramps from the \emph{same} smoothed tilt field $\tilde s = \varphi_{0.05} * \vartheta$, using pairwise disjoint dyadic bands $\Omega_m = \{\frac{1}{16}\theta_m < \tilde s < \frac14\theta_m\}$. Because the bands $\Omega_1, \dots, \Omega_M$ do not overlap in $\R^2$, applying the tilt-gradient bound (Lemma~\ref{lem:tilt-grad}) once supplies one additive $O(D)$ budget shared simultaneously across all scales.
+
+%------------------------------------------------------------------------------
+\subsection{Disjoint level-set product mask}\label{subsec:mask}
+%------------------------------------------------------------------------------
+
+Fix any terminal scale $a \in (0, \frac18]$, and define the backward geometric ladder
+\begin{equation}\label{eq:ladder}
+  M \;:=\; \left\lfloor \log_4\!\left(\frac{1}{2a}\right)\right\rfloor + 1 \;\in\; \Z_{\ge 2}, \qquad
+  \theta_m \;:=\; 4^{M - m}\, a, \qquad
+  R_m \;:=\; \frac{1}{\theta_m} \qquad (m = 1, \dots, M).
+\end{equation}
+Then $\theta_M = a$, $\theta_1 = 4^{M-1} a \in (\frac18, \frac12]$, $8\theta_1 > 1 > \frac{1}{\sqrt{2}} \ge \vartheta(x)$ everywhere on $\R^2$, and $\sum_{m=1}^M \theta_m < \frac43 \theta_1 \le \frac23$. Introduce the piecewise-linear ramps
+\[
+  \eta_{\mathrm{up}}(t) \;:=\; \min\!\bigl(\max(8t - 1,\, 0),\, 1\bigr), \qquad
+  \eta_{\mathrm{lo}}(t) \;:=\; \min\!\bigl(\max(16t - 1,\, 0),\, 1\bigr),
+\]
+so $\eta_{\mathrm{up}}$ rises linearly from $0$ to $1$ on $[\frac18, \frac14]$ with slope $8$, while $\eta_{\mathrm{lo}}$ rises on $[\frac{1}{16}, \frac18]$ with slope $16$. From the single smoothed field $\tilde s = \varphi_{0.05} * \vartheta$, define
+\begin{equation}\label{eq:mask-def}
+  F_m^0(x) := \eta_{\mathrm{up}}\!\left(\frac{\tilde s(x)}{\theta_m}\right), \quad
+  F_m := \varphi_{R_m} * F_m^0, \quad
+  G(x) := \prod_{m=1}^M \bigl(1 - F_m(x)\bigr), \quad
+  g_0(x) := 1 - F_M^0(x).
+\end{equation}
+For each $m = 1, \dots, M$, define the open level-set bands
+\[
+  \Omega_m \;:=\; \bigl\{x \in \R^2 : \tfrac{1}{16}\theta_m < \tilde s(x) < \tfrac14\theta_m\bigr\}, \qquad
+  \Omega_m^{\mathrm{up}} \;:=\; \bigl\{x \in \R^2 : \tfrac18\theta_m < \tilde s(x) < \tfrac14\theta_m\bigr\} \;\subset\; \Omega_m,
+\]
+with local gradient budgets $B_m := \iint_{\Omega_m} |\nabla\tilde s|_2\,dx$ and $B_m^{\mathrm{up}} := \iint_{\Omega_m^{\mathrm{up}}} |\nabla\tilde s|_2\,dx$. Because $\frac{1}{16}\theta_m = \frac14\theta_{m+1}$, the open bands $\Omega_1, \dots, \Omega_M$ are \emph{pairwise disjoint} in $\R^2$. Applying Lemma~\ref{lem:tilt-grad} once to $\tilde s$ therefore yields the uniform additive budget
+\begin{equation}\label{eq:add-budget}
+  B_{\mathrm{tot}} \;:=\; \sum_{m=1}^M B_m^{\mathrm{up}}
+  \;\le\; \sum_{m=1}^M B_m
+  \;=\; \sum_{m=1}^M \iint_{\Omega_m} |\nabla\tilde s|_2\,dx
+  \;\le\; \|\nabla\tilde s\|_{L^1(\R^2)} \;\le\; C_{\mathrm{con}}\, D.
+\end{equation}
+
+\begin{lemma}[Disjoint level-set product mask]\label{lem:mask}
+For every $a \in (0, \frac18]$, the mask $G \in C^3(\R^2; [0, 1])$ ($1 - G \in C_c^3(\R^2)$) and target $g_0 \in W^{1,1}(\R^2) \cap C_c^{0,1}(\R^2)$ of~\eqref{eq:mask-def} satisfy the following four estimates (writing $\overline{g_0}_Q := \iint_Q g_0(x)\,dx \in [0, 1]$):
+\begin{enumerate}[label=\textup{(M\arabic*)}, leftmargin=*, align=left]
+  \item \emph{Derivative norms:}
+  \begin{align*}
+    \|\nabla G\|_{L^\infty} &\le \frac23 K_1, &
+    \|\nabla G\|_{L^1} &\le \frac{8 C_{\mathrm{con}} D}{a}, \\
+    \|D^2 G\|_{L^1, F} &\le \frac{40}{3} K_1 C_{\mathrm{con}} D, &
+    \|D^3 G\|_{L^1, F} &\le \Bigl(\frac{68}{15} K_1^2 + \frac{24}{5} K_2\Bigr) C_{\mathrm{con}} D.
+  \end{align*}
+  \item \emph{Weighted approximation and gradient:}
+  \[
+    \iint_{\R^2} \vartheta(x)^2\,\bigl|G(x) - g_0(x)\bigr|\,dx \;\le\; 512\, C_{\mathrm{con}} D, \qquad
+    \iint_{\R^2} \vartheta(x)\,|\nabla G(x)|_2\,dx \;\le\; \Bigl(64 + \frac{64}{3} K_1\Bigr) C_{\mathrm{con}} D.
+  \]
+  \item \emph{Far-shell tail above $8a$:}
+  \[
+    \iint_{\{\vartheta > 8a\}} G(x)\,\vartheta(x)\,dx \;\le\; \frac{64 C_{\mathrm{con}} D}{a}.
+  \]
+  \item \emph{Tile support and radial collar bound:} If $\sin\theta_Q \ge a$, then $g_0 \equiv 0$ on $Q$ (hence $\overline{g_0}_Q = 0$). If $\sin\theta_Q \le \frac{1}{16} a$, then
+  \begin{equation}\label{eq:radial-collar}
+    1 - \overline{g_0}_Q \;\le\; \frac{2\sqrt{2}}{a}\iint_{Q \cap \Omega_M} |\nabla\tilde s(y)|_2\,dy.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\tilde s \in C_c^3(\R^2)$ and $\eta_{\mathrm{up}}, \eta_{\mathrm{lo}}$ are globally Lipschitz vanishing at $0$, both $F_m^0$ and $\hat F_M := \eta_{\mathrm{lo}}(\tilde s / a)$ belong to $W^{1,1}(\R^2) \cap C_c^{0,1}(\R^2)$. By the Lipschitz chain rule and Stampacchia's lemma (the weak gradient vanishes almost everywhere on level sets $\{\tilde s = c\}$), we have $\nabla F_m^0 = \frac{8}{\theta_m}(\nabla\tilde s)\one_{\Omega_m^{\mathrm{up}}}$ a.e., so $\|\nabla F_m^0\|_{L^1} = \frac{8}{\theta_m} B_m^{\mathrm{up}}$. Differentiating the convolution $F_m = \varphi_{R_m} * F_m^0$ yields
+\begin{align*}
+  \nabla F_m &= \varphi_{R_m} * \nabla F_m^0 = (\nabla\varphi_{R_m}) * F_m^0,\\
+  \partial_a\partial_b F_m &= (\partial_a\varphi_{R_m}) * (\partial_b F_m^0),
+  \qquad
+  \partial_a\partial_b\partial_c F_m = (\partial_a\partial_b\varphi_{R_m}) * (\partial_c F_m^0).
+\end{align*}
+By Young's inequality, 1D FTC over $|y|_2 \le R_m = 1/\theta_m$, and Minkowski's integral inequality for $|\cdot|_F$, every index $m \in \{1, \dots, M\}$ obeys
+\begin{align*}
+  \|F_m^0 - F_m\|_{L^1} &\le R_m\|\nabla F_m^0\|_{L^1} = \frac{8}{\theta_m^2} B_m^{\mathrm{up}}, &
+  \|\nabla F_m\|_{L^1} &\le \frac{8}{\theta_m} B_m^{\mathrm{up}},\\
+  \|\nabla F_m\|_{L^\infty} &\le K_1\theta_m, &
+  \|D^2 F_m\|_{L^1, F} &\le 8 K_1 B_m^{\mathrm{up}},\\
+  \|D^2 F_m\|_{L^\infty, F} &\le K_2\theta_m^2, &
+  \|D^3 F_m\|_{L^1, F} &\le 8 K_2\theta_m B_m^{\mathrm{up}}.
+\end{align*}
+
+\paragraph{Proof of \textup{(M1)}.}
+Since $0 \le 1 - F_\ell \le 1$, the product rule immediately gives
+\[
+  \|\nabla G\|_{L^\infty} \;\le\; \sum_{m=1}^M K_1\theta_m \;\le\; \frac23 K_1,
+  \qquad
+  \|\nabla G\|_{L^1} \;\le\; \sum_{m=1}^M \frac{8}{\theta_m} B_m^{\mathrm{up}} \;\le\; \frac{8}{a} B_{\mathrm{tot}}.
+\]
+For $D^2 G$, expand the product rule and place the $L^1$ norm on the smaller index $m$ and the $L^\infty$ norm on $n > m$ (using $\sum_{n > m} \theta_n < \frac13\theta_m$):
+\[
+  \|D^2 G\|_{L^1, F}
+  \;\le\; \sum_{m=1}^M 8 K_1 B_m^{\mathrm{up}} + 2\sum_{m=1}^{M-1}\frac{8}{\theta_m} B_m^{\mathrm{up}}\sum_{n=m+1}^M K_1\theta_n
+  \;\le\; \Bigl(1 + \frac23\Bigr) 8 K_1 B_{\mathrm{tot}} \;=\; \frac{40}{3} K_1 B_{\mathrm{tot}}.
+\]
+For $D^3 G$, group the product-rule expansion by the number of differentiated factors, using $\theta_m \le \frac12$, $\sum_{r \ge 1} 4^{-r} = \frac13$, and $\sum_{r \ge 1} 4^{-2r} = \frac{1}{15}$:
+\begin{align*}
+  \text{1-factor terms:} &\quad \sum_{m=1}^M 8 K_2\theta_m B_m^{\mathrm{up}} \;\le\; 4 K_2 B_{\mathrm{tot}},\\
+  \text{2-factor terms:} &\quad 3\sum_{m<n} (8 K_1 B_m^{\mathrm{up}})(K_1\theta_n)
+    + 3\sum_{n<m} \Bigl(\frac{8}{\theta_n} B_n^{\mathrm{up}}\Bigr)(K_2\theta_m^2)
+    \;\le\; \Bigl(4 K_1^2 + \frac45 K_2\Bigr) B_{\mathrm{tot}},\\
+  \text{3-factor terms:} &\quad 6 K_1^2\sum_{l_1 < l_2 < l_3} \Bigl(\frac{8}{\theta_{l_1}} B_{l_1}^{\mathrm{up}}\Bigr)\theta_{l_2}\theta_{l_3}
+    \;\le\; 48 K_1^2\sum_{l_1=1}^M \frac{B_{l_1}^{\mathrm{up}}}{\theta_{l_1}}\cdot\frac{\theta_{l_1}^2}{45}
+    \;\le\; \frac{8}{15} K_1^2 B_{\mathrm{tot}}.
+\end{align*}
+Adding the three classes and using~\eqref{eq:add-budget} yields $\|D^3 G\|_{L^1, F} \le (\frac{68}{15} K_1^2 + \frac{24}{5} K_2) C_{\mathrm{con}} D$, proving~(M1).
+
+\paragraph{Proof of \textup{(M2)} and \textup{(M3)}.}
+Observe first the pointwise identity $\prod_{m=1}^M (1 - F_m^0(x)) = 1 - F_M^0(x) = g_0(x)$: if $\tilde s(x) \ge \frac14\theta_M$ both sides vanish, whereas if $\tilde s(x) < \frac14\theta_M$ then $\tilde s(x) < \frac{1}{16}\theta_{M-1} < \frac18\theta_m$ for all $m \le M - 1$, so $F_m^0(x) = 0$. Telescoping in order gives
+\[
+  G(x) - g_0(x) \;=\; \sum_{m=1}^M \bigl(F_m^0(x) - F_m(x)\bigr)\left(\prod_{j < m}(1 - F_j^0(x))\right)\left(\prod_{j > m}(1 - F_j(x))\right).
+\]
+Whenever the $m$-th summand is nonzero: for $m = 1$, $\vartheta(x) < 1 < 8\theta_1$; for $m \ge 2$, $F_{m-1}^0(x) < 1$ implies $\tilde s(x) < \frac14\theta_{m-1} = \theta_m$, so Remark~\ref{rem:quarter-disk} gives $\vartheta(x) \le 4\tilde s(x) < 4\theta_m < 8\theta_m$. Consequently,
+\[
+  \iint_{\R^2} \vartheta^2 |G - g_0|\,dx
+  \;\le\; 64\sum_{m=1}^M \theta_m^2\|F_m^0 - F_m\|_{L^1}
+  \;\le\; 512\, B_{\mathrm{tot}}.
+\]
+To bound $\iint \vartheta|\nabla G|_2$, split $|\nabla G| \le \sum_m |\nabla F_m|\prod_{\ell \ne m}(1 - F_\ell)$ at each point $x$ into local indices ($\vartheta(x) \le 8\theta_m$) and far indices ($\vartheta(x) > 8\theta_m$). The local indices integrate to at most $8\sum_m \theta_m\|\nabla F_m\|_{L^1} \le 64 B_{\mathrm{tot}}$. On any far index ($\vartheta(x) > 8\theta_m$, impossible for $m = 1$ since $8\theta_1 > 1 > \vartheta$), Remark~\ref{rem:quarter-disk} gives $\tilde s(x) \ge \frac14\vartheta(x) > 2\theta_m = \frac12\theta_{m-1} > \frac14\theta_{m-1}$, so $F_{m-1}^0(x) = 1$. Hence the minimal index $j := \min\{r : F_r^0(x) = 1\}$ satisfies $j < m$ (so $1 - F_j(x)$ appears in $\prod_{\ell \ne m}(1 - F_\ell(x))$), $\vartheta(x) \le 8\theta_j$, and $1 - F_j(x) = |F_j^0(x) - F_j(x)|$. Summing over $m > j$ yields
+\begin{align*}
+  \vartheta(x)\sum_{\{m :\, \vartheta(x) > 8\theta_m\}} |\nabla F_m(x)|_2\prod_{\ell \ne m}(1 - F_\ell(x))
+  &\;\le\; 8\theta_j|F_j^0(x) - F_j(x)|\sum_{m=j+1}^M K_1\theta_m\\
+  &\;\le\; \frac83 K_1\theta_j^2 |F_j^0(x) - F_j(x)|.
+\end{align*}
+Integrating and summing over $j = 1, \dots, M$ adds at most $\frac{64}{3} K_1 B_{\mathrm{tot}}$, proving~(M2). For~(M3), on $\{\vartheta(x) > 8a = 8\theta_M\}$ the same minimal index $j = \min\{r : F_r^0(x) = 1\}$ obeys $\vartheta(x) \le 8\theta_j$ and $G(x) \le 1 - F_j(x) = |F_j^0(x) - F_j(x)|$, so
+\[
+  \iint_{\{\vartheta > 8a\}} G\,\vartheta\,dx
+  \;\le\; 8\sum_{j=1}^M \theta_j\|F_j^0 - F_j\|_{L^1}
+  \;\le\; 64\sum_{j=1}^M \frac{B_j^{\mathrm{up}}}{\theta_j}
+  \;\le\; \frac{64}{a}\, B_{\mathrm{tot}}.
+\]
+
+\paragraph{Proof of \textup{(M4)}.}
+If $\sin\theta_Q \ge a$, then Remark~\ref{rem:quarter-disk} gives $\tilde s(x) \ge \frac14 a$ everywhere on $Q$, so $F_M^0 \equiv 1$ and $g_0 \equiv 0$ on $Q$. Suppose instead $\sin\theta_Q \le \frac{1}{16} a$. For every $x \in Q$, the contracted point $p(x) := c_Q + 0.8(x - c_Q)$ lies at distance $> 0.10 > 0.05$ from $\partial Q$, so $\tilde s(p(x)) = \sin\theta_Q \le \frac{1}{16} a$ and therefore $\hat F_M(p(x)) = 0$. Since $F_M^0 \le \hat F_M$ pointwise and $\hat F_M \in C_c^{0,1}(\R^2) \cap W^{1,1}(\R^2)$ is absolutely continuous along every radial segment $x_s := c_Q + (0.8 + 0.2 s)(x - c_Q)$ ($s \in [0, 1]$, $|x - c_Q|_2 \le \frac{\sqrt{2}}{2}$) with $|\nabla \hat F_M|_2 = \frac{16}{a}|\nabla\tilde s|_2\,\one_{\{\frac{1}{16}a < \tilde s < \frac18 a\}}$ a.e., 1D FTC and the change of variables $y = x_s$ (Jacobian $(0.8 + 0.2 s)^2$, $\int_0^1 (0.8 + 0.2 s)^{-2}\,ds = \frac54$) give
+\[
+  1 - \overline{g_0}_Q
+  \;=\; \iint_Q F_M^0\,dx
+  \;\le\; \iint_Q \hat F_M\,dx
+  \;\le\; 0.1\sqrt{2}\cdot\frac54\iint_Q |\nabla\hat F_M|_2\,dy
+  \;\le\; \frac{2\sqrt{2}}{a}\iint_{Q \cap \Omega_M} |\nabla\tilde s|_2\,dy. \qedhere
+\]
+\end{proof}
+
+%------------------------------------------------------------------------------
+\subsection{Square moments and fixed-phase harmonic flux}\label{subsec:flux}
+%------------------------------------------------------------------------------
+
+We now pair Lemma~\ref{lem:mask} with the shifted harmonic test function
+\[
+  H_{12}(x) \;:=\; \cos\!\Bigl(2\pi\bigl(x_1 + \tfrac\delta 2\bigr)\Bigr)\cos\!\Bigl(2\pi\bigl(x_2 + \tfrac\delta 2\bigr)\Bigr).
+\]
+Why this particular phase shift $\frac\delta 2$? Because $L = k - \delta$ satisfies $2\pi(0 + \frac\delta 2) = \pi\delta$ and $2\pi(L + \frac\delta 2) = 2\pi k - \pi\delta$, so the antiderivative $\Psi(x) = \frac{1}{4\pi^2}\sin(2\pi(x_1 + \frac\delta 2))\sin(2\pi(x_2 + \frac\delta 2))$ takes the \emph{positive} value $+\frac{\sin^2(\pi\delta)}{4\pi^2}$ at all four corners of $[0, L]^2$! Meanwhile, on any nearly axis-aligned unit square $Q$ whose center sits close to the exterior lattice $(\Z + \frac12)^2$, the integral $-\iint_Q H_{12}$ is strictly positive and proportional to $\theta_Q^2$.
+
+To make this precise, partition the low-tilt squares (at tolerance $0.03$) into near-lattice squares $\cG_{0.03}$ and phase-defective squares $\cA_{0.03}$:
+\begin{align*}
+  \cG_{0.03} &\;:=\; \Bigl\{Q \in \cP : \theta_Q \le \frac{0.03}{\sqrt{2}},\;\; \dist\bigl(c_{Q,a}, \Z + \tfrac12\bigr) < 0.03 \;\; (a = 1, 2)\Bigr\},\\
+  \cA_{0.03} &\;:=\; \Bigl\{Q \in \cP \setminus \cG_{0.03} : \theta_Q \le \frac{0.03}{\sqrt{2}}\Bigr\}.
+\end{align*}
+
+\begin{lemma}[Square moments, near-lattice positivity, $L^1$ Poincar\'e, and four-corner IBP]\label{lem:quadrature}
+Let $Q = c_Q + R(\tilde\theta_Q)(-\frac12, \frac12)^2$ be any rotated unit square, and write $\vartheta_Q := \sin\theta_Q$.
+\begin{enumerate}
+  \item \emph{Moments and near-lattice positivity:} For every $\delta \in (0, \frac12]$ and $a \in \{1, 2\}$,
+  \begin{equation}\label{eq:moments}
+    \left|\iint_Q H_{12}(x)\,dx\right| \le 4\,\vartheta_Q^2, \qquad
+    \left|\iint_Q (x_a - c_{Q,a}) H_{12}(x)\,dx\right| \le \sqrt{2}\,\vartheta_Q,
+  \end{equation}
+  while the complex diagonal mode obeys
+  \[
+    \left|\iint_Q e^{2\pi i(x_1+x_2)}\,dx\right| \le 4\,\vartheta_Q^2, \qquad
+    \left|\iint_Q (x_a - c_{Q,a})\,e^{2\pi i(x_1+x_2)}\,dx\right| \le \frac74\,\vartheta_Q.
+  \]
+  Moreover, for every $\delta \in (0, 0.35]$ and every $Q \in \cG_{0.03}$ with $\theta_Q \le 0.01$,
+  \begin{equation}\label{eq:near-lattice-pos}
+    -\iint_Q H_{12}(x)\,dx \;\ge\; 0.06\,\theta_Q^2.
+  \end{equation}
+  \item \emph{Second-order $L^1$ Poincar\'e on rotated squares:} For any $g \in C^2(\R^2)$, with $\bar g_Q := \iint_Q g$, $\overline{\nabla g}_Q := \iint_Q \nabla g$, and $A_Q(x) := \bar g_Q + \overline{\nabla g}_Q\cdot(x - c_Q)$,
+  \begin{equation}\label{eq:poincare2}
+    \iint_Q \bigl|g(x) - A_Q(x)\bigr|\,dx \;\le\; 4\iint_Q |D^2 g(z)|_{\mathrm{op}}\,dz \;\le\; 4\iint_Q |D^2 g(z)|_F\,dz.
+  \end{equation}
+  \item \emph{Four-corner integration by parts:} For every $G \in C^2(\R^2; [0, 1])$ with $1 - G \in C_c^2(\R^2)$,
+  \begin{equation}\label{eq:4corner}
+    \iint_{[0, L]^2} G(x)\,H_{12}(x)\,dx \;\ge\; -\frac{3}{4\pi^2}\|\partial_1\partial_2 G\|_{L^1(\R^2)} \;\ge\; -\frac{3}{4\pi^2}\|D^2 G\|_{L^1, F}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Set $\alpha := \cos\theta_Q + \sin\theta_Q \in [1, \sqrt{2}]$, $\beta := \cos\theta_Q - \sin\theta_Q \in [0, 1]$, and $\sinc(t) := \frac{\sin(\pi t)}{\pi t}$. Writing $x - c_Q = u\bt_1 + v\bt_2$ and $H_{12}(x) = \frac12[\cos(2\pi(x_1 - x_2)) + \cos(2\pi(x_1 + x_2 + \delta))]$, direct product integration over $(u, v) \in (-\frac12, \frac12)^2$ yields
+\[
+  \iint_Q H_{12}(x)\,dx \;=\; m(\theta_Q)\cos\!\Bigl(2\pi\bigl(c_{Q,1} + \tfrac\delta 2\bigr)\Bigr)\cos\!\Bigl(2\pi\bigl(c_{Q,2} + \tfrac\delta 2\bigr)\Bigr), \qquad
+  m(\theta_Q) \;:=\; \sinc(\alpha)\sinc(\beta),
+\]
+and $\iint_Q e^{2\pi i(x_1+x_2)}\,dx = m(\theta_Q)\, e^{2\pi i(c_{Q,1}+c_{Q,2})}$. Since $\alpha - 1 \in [0, \vartheta_Q]$ and $\alpha \ge 1$, we have $|\sinc(\alpha)| \le \frac{\alpha - 1}{\alpha} \le \vartheta_Q$. On $[0, \frac{\pi}{6}]$, $\beta > 0.366$ and $1 - \beta \le 1.3\vartheta_Q$ give $|\sinc(\beta)| \le 3.56\vartheta_Q$; on $[\frac{\pi}{6}, \frac{\pi}{4}]$, $|\sinc(\beta)| \le 1 \le 2\vartheta_Q$. Thus $|m(\theta_Q)| \le 3.56\vartheta_Q^2 < 4\vartheta_Q^2$. For the linear moments, $|\int_{-1/2}^{1/2} u e^{\pm 2\pi i\alpha u}\,du| \le \frac14$ paired with $|\sinc(\beta)| \le 2(1 - \beta) \le 4\vartheta_Q$ and $|\sinc(\alpha)| \le \vartheta_Q$ yields $|\iint_Q u H_{12}|, |\iint_Q v H_{12}| \le \vartheta_Q$ (and $\frac{4.56}{4}\vartheta_Q < \frac74\vartheta_Q$ for the complex mode), proving~\eqref{eq:moments}.
+
+For $\theta \in [0, 0.01]$, we have $\alpha - 1 \ge 0.994\theta$, $1 - \beta \ge \theta$, $\alpha\beta = \cos(2\theta) \le 1$, and $\sinc(t) > 0.9998$ for $|t| \le 0.011$, whence $-m(\theta) \ge 0.993\,\theta^2$. For $Q \in \cG_{0.03}$ and $\delta \in (0, 0.35]$, write $c_{Q,a} = n_a + \frac12 + e_a$ with $|e_a| < 0.03$; then $e_a + \frac\delta 2 \in (-0.03, 0.205)$, so $\cos(2\pi(c_{Q,a} + \frac\delta 2)) = -\cos(2\pi(e_a + \frac\delta 2)) < -\cos(0.42\pi) < -0.2486$. Multiplying both negative cosines gives $> 0.0618$, and $0.993 \times 0.0618 > 0.06$, proving~\eqref{eq:near-lattice-pos}.
+
+(2) Since $\iint_Q (y - c_Q)\,dy = 0$ and $|Q| = 1$, writing $x - y = (x - c_Q) - (y - c_Q)$ and averaging Taylor's identity $g(x) - g(y) - \nabla g(y)\cdot(x - y) = \int_0^1 (1 - t)\langle D^2 g(y + t(x - y))(x - y), x - y\rangle\,dt$ over $y \in Q$ gives
+\begin{align*}
+  g(x) - A_Q(x) &\;=\; \iint_Q\!\int_0^1 (1 - t)\langle D^2 g(y + t(x - y))(x - y), x - y\rangle\,dt\,dy\\
+  &\qquad -\; \iint_Q \bigl(\nabla g(y) - \overline{\nabla g}_Q\bigr)\cdot(y - c_Q)\,dy.
+\end{align*}
+In the first term, $|x - y|_2^2 \le 2$; substituting $z = y + t(x - y) \in Q$ (fixing $y$ for $t \ge \frac12$ and $x$ for $t < \frac12$) yields
+\[
+  2\int_0^1 \frac{1 - t}{\max(t, 1 - t)^2}\,dt \iint_Q |D^2 g|_{\mathrm{op}}\,dz
+  \;=\; 2\iint_Q |D^2 g|_{\mathrm{op}}\,dz.
+\]
+In the second term, $|y - c_Q|_2 \le \frac{\sqrt{2}}{2}$, and the same change of variables on $\nabla g(y) - \nabla g(w) = \int_0^1 D^2 g(w + t(y - w))(y - w)\,dt$ bounds $\iint_Q |\nabla g - \overline{\nabla g}_Q|_2 \le 2\sqrt{2}\iint_Q |D^2 g|_{\mathrm{op}}$, contributing another $2\iint_Q |D^2 g|_{\mathrm{op}}$. Adding both pieces yields~\eqref{eq:poincare2}.
+
+(3) Set $\Psi(x) := \frac{1}{4\pi^2}\sin(2\pi(x_1 + \frac\delta 2))\sin(2\pi(x_2 + \frac\delta 2))$, so $\partial_1\partial_2\Psi = H_{12}$, $\|\Psi\|_\infty = \frac{1}{4\pi^2}$, $\sin(2\pi(0 + \frac\delta 2)) = +\sin(\pi\delta)$, and $\sin(2\pi(L + \frac\delta 2)) = -\sin(\pi\delta)$. Integrating $\iint_{[0, L]^2} G\,\partial_1\partial_2\Psi\,dx$ twice by parts gives
+\begin{align*}
+  \iint_{[0, L]^2} G\,H_{12}\,dx
+  &\;=\; \frac{\sin^2(\pi\delta)}{4\pi^2}\sum_{v \in \{0, L\}^2} G(v) \;+\; \iint_{[0, L]^2} (\partial_1\partial_2 G)\,\Psi\,dx \\
+  &\qquad +\; \frac{\sin(\pi\delta)}{4\pi^2}\int_0^L \bigl(\partial_2 G(L, x_2) + \partial_2 G(0, x_2)\bigr)\sin\!\Bigl(2\pi\bigl(x_2 + \tfrac\delta 2\bigr)\Bigr)\,dx_2 \\
+  &\qquad -\; \int_0^L \bigl(\partial_1 G(x_1, L)\Psi(x_1, L) - \partial_1 G(x_1, 0)\Psi(x_1, 0)\bigr)\,dx_1.
+\end{align*}
+Since $G \ge 0$, the four-corner sum is nonnegative. Applying 1D FTC along the disjoint exterior rays $(-\infty, 0)$ and $(L, \infty)$ bounds each of the two edge integrals by $\frac{1}{4\pi^2}\|\partial_1\partial_2 G\|_{L^1(\R^2)}$, proving~\eqref{eq:4corner}.
+\end{proof}
+
+\begin{proposition}[Fixed-phase harmonic flux]\label{prop:flux}
+Set $C_{\mathrm{flux}} := 1 + (2176 + 98 K_1) C_{\mathrm{con}}$. For every $k \ge 2$, $\delta \in (0, \frac12]$, packing $\cP$ of $[0, k - \delta]^2$ with void area $D = D(\cP)$, and terminal scale $a \in (0, \frac18]$, the mask weights $\overline{g_0}_Q = \iint_Q (1 - F_M^0)\,dx$ of Lemma~\ref{lem:mask} satisfy
+\begin{equation}\label{eq:flux}
+  \sum_{Q \in \cP} \overline{g_0}_Q\left(-\iint_Q H_{12}(x)\,dx\right) \;\le\; C_{\mathrm{flux}}\, D.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Splitting $[0, L]^2 = V \sqcup \bigsqcup_{Q \in \cP} Q$ gives
+\[
+  \sum_{Q \in \cP} \overline{g_0}_Q\left(-\iint_Q H_{12}\right)
+  \;=\; -\iint_{[0, L]^2} G\,H_{12} \;+\; \iint_V G\,H_{12} \;+\; \sum_{Q \in \cP} \iint_Q \bigl(G(x) - \overline{g_0}_Q\bigr) H_{12}(x)\,dx.
+\]
+The first term is at most $\frac{3}{4\pi^2}\|D^2 G\|_{L^1, F}$ by~\eqref{eq:4corner}, and the second is at most $|V| = D$. On each square $Q \in \cP$, decompose
+\[
+  G(x) - \overline{g_0}_Q \;=\; \bigl(\bar G_Q - \overline{g_0}_Q\bigr) \;+\; \overline{\nabla G}_Q\cdot(x - c_Q) \;+\; \bigl(G(x) - A_Q(x)\bigr).
+\]
+Using $|\bar G_Q - \overline{g_0}_Q| \le \iint_Q |G - g_0|\,dx$, Lemma~\ref{lem:quadrature}~\eqref{eq:moments}--\eqref{eq:poincare2}, and $|v_1| + |v_2| \le \sqrt{2}|v|_2$, we obtain
+\[
+  \left|\iint_Q \bigl(G - \overline{g_0}_Q\bigr) H_{12}\right|
+  \;\le\; 4\vartheta_Q^2\iint_Q |G - g_0|\,dx \;+\; 2\vartheta_Q\iint_Q |\nabla G|_2\,dx \;+\; 4\iint_Q |D^2 G|_F\,dx.
+\]
+Summing over pairwise disjoint $Q \in \cP$ and applying Lemma~\ref{lem:mask}(M1)--(M2) bounds the total by
+\[
+  D + \left(4\cdot 512 + 2\cdot 64 + \Bigl[\Bigl(4 + \frac{3}{4\pi^2}\Bigr)\frac{40}{3} + \frac{128}{3}\Bigr] K_1\right) C_{\mathrm{con}} D
+  \;\le\; C_{\mathrm{flux}}\, D. \qedhere
+\]
+\end{proof}
+
+%==============================================================================
+\section{Characteristic-Flow Phase Tracking and Diagonal Rigidity}\label{sec:flow}
+%==============================================================================
+
+Proposition~\ref{prop:flux} controls squares whose centers remain near the exterior lattice $(\Z + \frac12)^2$, but squares deep inside $[0, L]^2$ can drift out of phase with the boundary as rows of tilted squares slowly shorten by $1 - \cos\theta_Q \approx \frac12\theta_Q^2$ per square. To quantify this cumulative phase drift accurately---both to bound the area $|\cA_{0.03}|$ of phase-defective squares and to control all low-tilt squares regardless of their center positions---we follow square rows inward from the axis-aligned pinwheel exterior along smooth characteristic curves.
+
+The picture is simple and concrete. Inside each square $Q$, define the horizontal lattice phase $u_h(x) := e^{2\pi i(x_1 - t_1(x) - \frac12)}$, where $t_1(x) \in (-\frac12, \frac12)$ is the local coordinate along the square's horizontal axis $\bt_1 = (\cos\tilde\theta_Q, \sin\tilde\theta_Q)$. On the left exterior quadrant $Q_{\mathrm{BL}}$ we have $u_h \equiv 1$, across vertical square edges $u_h$ is continuous, and moving across a tilted square along its row direction $(1, \tan\tilde\theta_Q)$ advances the phase by $-2\pi(\sec\tilde\theta_Q - 1)$ per unit horizontal distance. Consequently, integrating the smoothed secant excess $\frac12 h_\tau \approx \sec\tilde\theta_Q - 1$ along integral curves of the smoothed slope field $(1, v_\tau)$ predicts $u_h$ accurately on almost every horizontal section, and symmetrically along $(-v_\tau, 1)$ predicts the vertical phase $u_v$. Finally, pairing a mollified version $\psi$ of the predicted diagonal phase $\overline{w_h w_v}$ with the level-set mask $G$ of Section~\ref{sec:mask} against the diagonal harmonic $e^{2\pi i(x_1 + x_2)}$ yields our diagonal rigidity inequality (Proposition~\ref{prop:rigidity}).
+
+Throughout this section, fix the explicit piecewise-linear ramp
+\[
+  \zeta(t) \;:=\; \min\!\bigl(\max(2t - 1,\, 0),\, 1\bigr) \qquad (t \ge 0),
+\]
+which vanishes on $[0, \frac12]$, equals $1$ on $[1, \infty)$, and has Lipschitz constant $\Lip(\zeta) = 2$.
+
+%------------------------------------------------------------------------------
+\subsection{Exact axial phase current and characteristic flow}\label{subsec:flow}
+%------------------------------------------------------------------------------
+
+\begin{lemma}[Exact axial phase current and capped velocity/secant fields]\label{lem:current}
+Work on the pinwheel exterior extension $\cP_{\R^2}$ of Section~\ref{sec:prelim}.
+\begin{enumerate}
+  \item On each square $Q \in \cP_{\R^2}$ with local rotated coordinates $(t_1, t_2) \in (-\frac12, \frac12)^2$ along $\bt_1 = (\cos\tilde\theta_Q, \sin\tilde\theta_Q)$ and $\bt_2 = (-\sin\tilde\theta_Q, \cos\tilde\theta_Q)$, define
+  \[
+    u_h(x) \;:=\; e^{2\pi i(x_1 - t_1(x) - \frac12)}, \qquad
+    u_v(x) \;:=\; e^{2\pi i(x_2 - t_2(x) - \frac12)} \qquad (x \in Q),
+  \]
+  and set $u_h(x) := e^{2\pi i x_1}$, $u_v(x) := e^{2\pi i x_2}$ on $V$. Then $|u_h| = |u_v| = 1$, $u_h(c_Q) u_v(c_Q) = e^{2\pi i(c_{Q,1} + c_{Q,2})}$, $u_h \equiv 1$ on $Q_{\mathrm{BL}}$, and $u_v \equiv 1$ on $Q_{\mathrm{BR}}$. Setting $\bJ_h := (u_h,\; \tan\tilde\theta_Q(u_h - e^{2\pi i x_1}))$ on $Q$ and $(e^{2\pi i x_1}, 0)$ on $V$, the normal jump across $\partial Q$ vanishes identically, giving the exact distributional identity on $\R^2$:
+  \begin{equation}\label{eq:axial-current}
+    \Div\bJ_h \;=\; -2\pi i(\sec\tilde\theta_Q - 1)\,u_h \;+\; 2\pi i\,e^{2\pi i x_1}\,\one_V.
+  \end{equation}
+  \item For any $\tau \in (0, \frac{1}{32}]$, define the $C_4$-invariant tile functions vanishing on $\sin\theta_Q \ge 2\tau$,
+  \[
+    f_\tau(Q) := \bigl(1 - \zeta(\sin\theta_Q/(2\tau))\bigr)\tan\tilde\theta_Q, \qquad
+    H_\tau(Q) := \bigl(1 - \zeta(\sin\theta_Q/(2\tau))\bigr)\,2(\sec\tilde\theta_Q - 1),
+  \]
+  and set $v_\tau := \varphi_{0.05} * f_\tau \in C_c^3(\R^2)$ and $h_\tau := \varphi_{0.05} * H_\tau \in C_c^3(\R^2; \R_{\ge 0})$. Then
+  \begin{equation}\label{eq:vh-bounds}
+  \begin{aligned}
+    \|v_\tau\|_\infty &\le 3\tau, & \|\nabla v_\tau\|_{L^1} &\le 12 C_{\mathrm{con}} D,\\
+    \|h_\tau\|_\infty &\le 8\tau^2, & \|\nabla h_\tau\|_{L^1} &\le 40 C_{\mathrm{con}}\tau D, &
+    \|h_\tau\|_{L^1} &\le 4 C_{\mathrm{Sob}} D^2.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) On $Q$, write $\bJ_h = (e^{2\pi i x_1}, 0) + \sec\tilde\theta_Q\,\bt_1(u_h - e^{2\pi i x_1})$. On the edges $t_1 = \pm\frac12$ we have $u_h = e^{2\pi i x_1}$, while on the edges $t_2 = \pm\frac12$ the vector $\bt_1$ is tangent to $\partial Q$; hence $(\bJ_h - (e^{2\pi i x_1}, 0))\cdot\bn = 0$ on all four edges of $Q$. Inside $Q$, $\bt_1\cdot\nabla u_h = 2\pi i(\cos\tilde\theta_Q - 1)u_h$ and $\bt_1\cdot\nabla e^{2\pi i x_1} = 2\pi i\cos\tilde\theta_Q\,e^{2\pi i x_1}$ cancel the $e^{2\pi i x_1}$ terms identically, yielding~\eqref{eq:axial-current}.
+
+(2) On $\sin\theta_Q \le 2\tau \le \frac{1}{16}$, direct estimation using $\Lip(\zeta) = 2$ gives $|f_\tau| \le 3\tau$, $\Lip(f_\tau) \le 4 < 12$, $0 \le H_\tau \le 5\tau^2 < 8\tau^2$, and $\Lip(H_\tau) \le 9\tau < 40\tau$. Applying Lemma~\ref{lem:tilt-grad} and Corollary~\ref{cor:sobolev} yields~\eqref{eq:vh-bounds}.
+\end{proof}
+
+\begin{lemma}[Characteristic-flow phase tracking and section defect bound]\label{lem:flow}
+Fix $\tau \in (0, \frac{1}{32}]$ and solve the global characteristic flow ODEs
+\begin{align*}
+  \frac{\partial Y}{\partial x}(x; y_0) &= v_\tau\bigl(x, Y(x; y_0)\bigr), & Y(-2; y_0) &= y_0,\\
+  \frac{\partial X}{\partial y}(y; x_0) &= -v_\tau\bigl(X(y; x_0), y\bigr), & X(-2; x_0) &= x_0.
+\end{align*}
+Define the smooth predicted phases $w_h := e^{-2\pi i\Phi_{\mathrm{horiz}}}$ and $w_v := e^{-2\pi i\Phi_{\mathrm{vert}}}$ via
+\begin{equation}\label{eq:phase-integrals}
+\begin{aligned}
+  \Phi_{\mathrm{horiz}}\bigl(x, Y(x; y_0)\bigr) &:= \frac12\int_{-2}^x h_\tau\bigl(s, Y(s; y_0)\bigr)\,ds,\\
+  \Phi_{\mathrm{vert}}\bigl(X(y; x_0), y\bigr) &:= \frac12\int_{-2}^y h_\tau\bigl(X(s; x_0), s\bigr)\,ds.
+\end{aligned}
+\end{equation}
+Define the bad horizontal initial set $B_\tau^{\mathrm{H}} := B_{\mathrm{Jac}}^{\mathrm{H}} \cup B_{\mathrm{tilt}}^{\mathrm{H}} \cup B_{\mathrm{bdry}}^{\mathrm{H}}$, where
+\begin{align*}
+  B_{\mathrm{Jac}}^{\mathrm{H}} &:= \Bigl\{y_0 \in \R : \int_{-2}^{L+2}|\partial_2 v_\tau(s, Y(s; y_0))|\,ds \ge \tfrac12\Bigr\},\\
+  B_{\mathrm{tilt}}^{\mathrm{H}} &:= \Bigl\{y_0 \in \R : \exists\,x \in [-2, L+2],\; (\varphi_{0.05}*s_{2\tau})(x, Y(x; y_0)) \ge \tfrac12\tau\Bigr\},\\
+  B_{\mathrm{bdry}}^{\mathrm{H}} &:= \bigl\{y_0 \ge L : \exists\,x \in [-2, L+2],\; Y(x; y_0) \le L\bigr\},
+\end{align*}
+with transported slice $E_{\mathrm{bad}}^{\mathrm{H}}(x) := \{Y(x; y_0) : y_0 \in B_\tau^{\mathrm{H}}\}$ (and symmetrically $B_\tau^{\mathrm{V}}, E_{\mathrm{bad}}^{\mathrm{V}}(y)$ using $x_0 \le 0$ and $X(y; x_0) \ge 0$). Then there exist explicit universal constants $C_{\mathrm{fl}}, C_{\mathrm{fl}}', C_{\mathrm{sec}}, C_{\mathrm{pred}} > 0$ such that:
+\begin{enumerate}
+  \item For every $x, y \in \R$, $|E_{\mathrm{bad}}^{\mathrm{H}}(x)| \le C_{\mathrm{fl}}\frac{D}{\tau}$ and $|E_{\mathrm{bad}}^{\mathrm{V}}(y)| \le C_{\mathrm{fl}}\frac{D}{\tau}$.
+  \item For every $x, y \in [0, L]$,
+  \begin{equation}\label{eq:good-traj}
+    \int_{[0, L]\setminus E_{\mathrm{bad}}^{\mathrm{H}}(x)} \bigl|u_h(x, y) - w_h(x, y)\bigr|\,dy \;\le\; C_{\mathrm{fl}}'\, D, \qquad
+    \int_{[0, L]\setminus E_{\mathrm{bad}}^{\mathrm{V}}(y)} \bigl|u_v(x, y) - w_v(x, y)\bigr|\,dx \;\le\; C_{\mathrm{fl}}'\, D.
+  \end{equation}
+  \item For any $\epsilon \in (0, \frac14)$, letting $Z_{\mathrm{horiz}}(x; \epsilon) := \{y \in [0, L] : |u_h(x, y) - 1| \ge \epsilon\}$ and $Z_{\mathrm{vert}}(y; \epsilon) := \{x \in [0, L] : |u_v(x, y) - 1| \ge \epsilon\}$, every $x, y \in [0, L]$ satisfies
+  \begin{equation}\label{eq:section-defect}
+    \max\!\bigl(|Z_{\mathrm{horiz}}(x; \epsilon)|,\; |Z_{\mathrm{vert}}(y; \epsilon)|\bigr) \;\le\; \frac{C_{\mathrm{sec}}}{\epsilon}\!\left(\frac{D}{\tau} \;+\; \sum_{Q \in \cP,\; \sin\theta_Q \le 2\tau} \theta_Q^2\right).
+  \end{equation}
+  \item For every $\Lambda' \in (0, \tau]$, setting $\rho_{\Lambda'} := s_{2\Lambda'} = \min(\vartheta, 2\Lambda')$,
+  \begin{equation}\label{eq:weighted-pred}
+    \iint_{\R^2} \rho_{\Lambda'}(x)^2\,\bigl|u_h(x) u_v(x) - w_h(x) w_v(x)\bigr|\,dx \;\le\; C_{\mathrm{pred}}\,\frac{\Lambda'}{\tau}\, D^2.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $x_{\mathrm{stop}}(y_0) \in (-2, L + 2]$ be the first $x$ where $\int_{-2}^x |\partial_2 v_\tau(s, Y)|\,ds = \frac12$ (or $L + 2$ if never reached). Since the flow Jacobian $J_H(x; y_0) := \partial_{y_0} Y(x; y_0)$ solves $\partial_x\log J_H = \partial_2 v_\tau$ with $J_H(-2; y_0) = 1$, we have $e^{-1/2} \le J_H(s; y_0) \le e^{1/2}$ for all $s \le x_{\mathrm{stop}}(y_0)$. Changing variables $dy = J_H\,dy_0$ and using~\eqref{eq:vh-bounds}:
+\begin{itemize}
+  \item $|B_{\mathrm{Jac}}^{\mathrm{H}}| \le 2 e^{1/2}\|\partial_2 v_\tau\|_{L^1} \le 24 e^{1/2} C_{\mathrm{con}} D$;
+  \item on $B_{\mathrm{tilt}}^{\mathrm{H}} \setminus B_{\mathrm{Jac}}^{\mathrm{H}}$, the smoothed field $\tilde s_{2\tau} := \varphi_{0.05} * s_{2\tau}$ starts at $0$ at $x = -2$ and reaches $\ge \frac12\tau$, so 1D FTC along characteristics gives
+  \[
+    |B_{\mathrm{tilt}}^{\mathrm{H}} \setminus B_{\mathrm{Jac}}^{\mathrm{H}}| \;\le\; \frac{2 e^{1/2}}{\tau}(1 + 3\tau)\|\nabla\tilde s_{2\tau}\|_{L^1} \;\le\; \frac{2.2 e^{1/2}}{\tau} C_{\mathrm{con}} D;
+  \]
+  \item on $B_{\mathrm{bdry}}^{\mathrm{H}} \setminus B_{\mathrm{Jac}}^{\mathrm{H}}$, the backward label $g(x) := y_0(x, L)$ satisfies $|g'(x)| = |v_\tau(x, L)|/J_H(x; g(x))$, so the 1D area formula and 1D FTC from $\pm\infty$ give
+  \[
+    |B_{\mathrm{bdry}}^{\mathrm{H}} \setminus B_{\mathrm{Jac}}^{\mathrm{H}}| \;\le\; e^{1/2}\int_{-2}^{L+2}|v_\tau(x, L)|\,dx \;\le\; \frac{e^{1/2}}{2}\|\partial_2 v_\tau\|_{L^1} \;\le\; 6 e^{1/2} C_{\mathrm{con}} D.
+  \]
+\end{itemize}
+By Liouville's identity $\frac{d}{dx}|E_{\mathrm{bad}}^{\mathrm{H}}(x)| = \int_{E_{\mathrm{bad}}^{\mathrm{H}}(x)} \partial_2 v_\tau(x, y)\,dy \le \int_{\R}|\partial_2 v_\tau|\,dy$, integrating from $-2$ yields $|E_{\mathrm{bad}}^{\mathrm{H}}(x)| \le |B_\tau^{\mathrm{H}}| + \|\partial_2 v_\tau\|_{L^1} \le C_{\mathrm{fl}} D/\tau$.
+
+(2) For $y \in [0, L] \setminus E_{\mathrm{bad}}^{\mathrm{H}}(x)$, its initial label $y_0 \notin B_\tau^{\mathrm{H}}$ obeys $y_0 < L$, so $(-2, y_0) \in Q_{\mathrm{BL}}$ where $u_h = 1 = w_h$. Along the entire trajectory $\gamma_{y_0}$, we have $J_H(s; y_0) \in [e^{-1/2}, e^{1/2}]$ and $\tilde s_{2\tau} < \frac12\tau$; by Remark~\ref{rem:quarter-disk}, no good trajectory meets $\overline{Q}$ for any square with $\sin\theta_Q \ge 2\tau$. Changing the outer slice variable $dy = J_H(x; y_0)\,dy_0$ and later changing back along the trajectory via $dy_0 = J_H(s; y_0)^{-1}\,dy'$ introduces a Jacobian ratio
+\[
+  \frac{J_H(x; y_0)}{J_H(s; y_0)} \;\le\; \frac{e^{1/2}}{e^{-1/2}} \;=\; e.
+\]
+Along $\gamma_{y_0}$, the quantity $u_h\overline{w_h}$ changes through four sources:
+\begin{itemize}
+  \item \emph{Void crossings:} inside $V$, $|\frac{d}{ds}(u_h\overline{w_h})| \le 2\pi(1 + 4\tau^2) \le 8$, integrating with Jacobian ratio $e$ to at most $8 e D$.
+  \item \emph{Vertical edges ($t_1 = \pm\frac12$):} $u_h = e^{2\pi i x_1}$ is continuous (zero jump).
+  \item \emph{Horizontal edges $e_\pm = \{p(u) := c_Q + u\bt_1 \pm \frac12\bt_2 : u \in [-\frac12, \frac12]\}$:} the normal flux across $e_\pm$ is $\cos\tilde\theta_Q|v_\tau - \tan\tilde\theta_Q|$ and $|u_h^+ - u_h^-| \le 2$. Contracting $p(u)$ affinely to $q(u) := c_Q + 0.5 u\bt_1 \pm 0.30\bt_2$ (at distance $\ge 0.20 > 0.05$ from $\partial Q$) via $\Phi(u, t) = (1 - t)q(u) + t p(u)$ maps $e_+$ and $e_-$ injectively onto disjoint upper and lower strips inside $Q$, with Jacobian $\ge 0.10$ and segment length $< 0.33$. If $\sin\theta_Q \le \tau$, then $v_\tau(q(u)) \equiv \tan\tilde\theta_Q$, so 1D FTC gives $\int_{e_\pm}|v_\tau - \tan\tilde\theta_Q|\,ds \le 3.3\iint_Q |\nabla v_\tau|_2$. If $\tau < \sin\theta_Q < 2\tau$, then $\tilde s_{2\tau}(q(u)) \equiv \sin\theta_Q > \tau$, so on $e_\pm \cap \{\tilde s_{2\tau} < \frac12\tau\}$ we have $\cos\tilde\theta_Q|v_\tau - \tan\tilde\theta_Q| \le 6\tau < 12|\tilde s_{2\tau}(q(u)) - \tilde s_{2\tau}(p(u))|$, which integrates by the same contraction to at most $39.6\iint_Q |\nabla\tilde s_{2\tau}|_2$. Summing over both edges and disjoint squares $Q$ with Jacobian ratio $e$ contributes at most $160 e C_{\mathrm{con}} D$.
+  \item \emph{Interior derivative mismatch:} inside $Q$, $|\frac{d}{ds}(u_h\overline{w_h})| \le 2\pi\sin\theta_Q|v_\tau - \tan\tilde\theta_Q| + \pi|2(\sec\tilde\theta_Q - 1) - h_\tau|$. On $\sin\theta_Q \le \tau$, both $v_\tau$ and $h_\tau$ are exact on the inner $0.45$-core, and radial contraction of the $0.05$-collar bounds the integral by $17 e\tau C_{\mathrm{con}} D$. On $\tau < \sin\theta_Q < 2\tau$, averaging $\tilde s_{2\tau} \equiv \sin\theta_Q > \tau$ on $B(c_Q, 0.40)$ and applying 2D $L^1$ Poincar\'e on $Q$ (constant $C_P' = 4$, verified in Appendix~\ref{app:constants}) bounds $|Q \cap \{\tilde s_{2\tau} < \frac12\tau\}| \le \frac{8}{\tau}\iint_Q |\nabla\tilde s_{2\tau}|_2$; multiplying by the integrand cap $130\tau^2$ and Jacobian ratio $e$ gives at most $1040 e\tau C_{\mathrm{con}} D \le 34 e C_{\mathrm{con}} D$.
+\end{itemize}
+Summing the four sources proves the horizontal half of~\eqref{eq:good-traj}; the vertical half is symmetric.
+
+(3) On $[0, L] \setminus E_{\mathrm{bad}}^{\mathrm{H}}(x)$, we have $|u_h - 1| \le |u_h - w_h| + \pi\int_{-2}^x h_\tau(s, Y)\,ds$. Integrating over $y \in [0, L] \setminus E_{\mathrm{bad}}^{\mathrm{H}}(x)$ via~\eqref{eq:good-traj} and Jacobian ratio $e$ yields
+\[
+  \int_{[0, L]\setminus E_{\mathrm{bad}}^{\mathrm{H}}(x)} |u_h(x, y) - 1|\,dy
+  \;\le\; C_{\mathrm{fl}}' D + \pi e\|h_\tau\|_{L^1}
+  \;\le\; C_{\mathrm{fl}}' D + 2.1\pi e\sum_{Q \in \cP,\; \sin\theta_Q \le 2\tau} \theta_Q^2.
+\]
+Markov's inequality at level $\epsilon$ combined with part~(1) gives~\eqref{eq:section-defect}.
+
+(4) Since $\supp(\rho_{\Lambda'}) \subset [0, L]^2$, $\rho_{\Lambda'} \le 2\Lambda'$, and $\int_{\R}\sup_y \rho_{\Lambda'}\,dx \le 2 C_{\mathrm{con}} D$ by~\eqref{eq:slice-sup}, slicing each $x \in [0, L]$ into $E_{\mathrm{bad}}^{\mathrm{H}}(x)$ and its complement via parts~(1) and~(2) bounds $\iint \rho_{\Lambda'}^2 |u_h - w_h|\,dx\,dy \le 4 C_{\mathrm{con}}(2 C_{\mathrm{fl}} + \frac{1}{32} C_{\mathrm{fl}}')\frac{\Lambda'}{\tau} D^2$. Adding the symmetric vertical bound proves~\eqref{eq:weighted-pred}.
+\end{proof}
+
+%------------------------------------------------------------------------------
+\subsection{Transverse lift and smoothed predicted mode}\label{subsec:mode}
+%------------------------------------------------------------------------------
+
+To pair the predicted diagonal phase $u_{\mathrm{pred}} := \overline{w_h w_v} = e^{2\pi i(\Phi_{\mathrm{horiz}} + \Phi_{\mathrm{vert}})}$ smoothly against $e^{2\pi i(x_1 + x_2)}$ in an integration by parts, we mollify it at scale $\rho := 1/\tau$ to form $\psi := \varphi_\rho * u_{\mathrm{pred}}$. The next lemma shows that the horizontal and vertical characteristic flows interact as a global diffeomorphism of $\R^2$, yielding clean $L^1$ estimates for $\partial_1\partial_2\psi$ and weighted approximation bounds for $\psi - u_{\mathrm{pred}}$.
+
+\begin{lemma}[Transverse lift, global diffeomorphism, and smoothed mode bounds]\label{lem:mode}
+For $\tau \in (0, \frac{1}{32}]$, let $u_{\mathrm{pred}} := \overline{w_h w_v} = e^{2\pi i(\Phi_{\mathrm{horiz}} + \Phi_{\mathrm{vert}})}$ and $\psi := \varphi_\rho * u_{\mathrm{pred}} \in C^3(\R^2)$ at scale $\rho := 1/\tau \ge 32$ ($|\psi| \le 1$, $\|\nabla\psi\|_\infty \le K_1\tau$). There exists an explicit universal constant $C_{\mathrm{mode}} > 0$ such that:
+\begin{enumerate}
+  \item For every $x, y \in \R$,
+  \begin{equation}\label{eq:transverse-lift}
+  \begin{aligned}
+    \int_{\R} |\partial_1\Phi_{\mathrm{vert}}(x, y)|\,dx &\le \frac12\|\partial_1 h_\tau\|_{L^1} \le 20 C_{\mathrm{con}}\tau D,\\
+    \int_{\R} |\partial_2\Phi_{\mathrm{horiz}}(x, y)|\,dy &\le \frac12\|\partial_2 h_\tau\|_{L^1} \le 20 C_{\mathrm{con}}\tau D.
+  \end{aligned}
+  \end{equation}
+  \item $\iint_{\R^2} |\partial_1\Phi_{\mathrm{vert}}|\,|\partial_2\Phi_{\mathrm{horiz}}|\,dx\,dy \le \frac14\|\partial_1 h_\tau\|_{L^1}\|\partial_2 h_\tau\|_{L^1} \le (20 C_{\mathrm{con}})^2\tau^2 D^2$.
+  \item For every $\Lambda' \in (0, \tau]$,
+  \begin{equation}\label{eq:mode-bounds}
+  \begin{aligned}
+    \|\partial_1\partial_2\psi\|_{L^1} &\le C_{\mathrm{mode}}\tau D^2,\\
+    \iint_{\R^2} \rho_{\Lambda'}|\nabla\psi|_2\,dx &\le C_{\mathrm{mode}}\tau D^2, &
+    \iint_{\R^2} \rho_{\Lambda'}^2|\psi - u_{\mathrm{pred}}|\,dx &\le C_{\mathrm{mode}}\tau D^2.
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Changing variables $x = X(y; x_0)$ ($dx = J_V\,dx_0 > 0$) cancels $J_V$ identically:
+\begin{align*}
+  \int_{\R} |\partial_1\Phi_{\mathrm{vert}}(x, y)|\,dx
+  &\;=\; \int_{\R} \bigl|\partial_{x_0}\bigl[\Phi_{\mathrm{vert}}(X(y; x_0), y)\bigr]\bigr|\,dx_0\\
+  &\;=\; \frac12\int_{\R}\left|\int_{-2}^y \partial_1 h_\tau(X, s)\,J_V\,ds\right|dx_0
+  \;\le\; \frac12\|\partial_1 h_\tau\|_{L^1},
+\end{align*}
+and symmetrically for $\partial_2\Phi_{\mathrm{horiz}}$.
+
+(2) Let $\Psi(x, y) := (x_0(x, y), y_0(x, y))$ be the backward characteristic labels. Since $\partial_2 x_0 = v_\tau\partial_1 x_0$ ($\partial_1 x_0 > 0$) and $\partial_1 y_0 = -v_\tau\partial_2 y_0$ ($\partial_2 y_0 > 0$), we have
+\[
+  \det D\Psi \;=\; (1 + v_\tau^2)(\partial_1 x_0)(\partial_2 y_0) \;\ge\; (\partial_1 x_0)(\partial_2 y_0) \;>\; 0.
+\]
+Solving $\Psi(x, y) = (x_0, y_0)$ is equivalent to the fixed-point equation $x = g(x) := X(Y(x; y_0); x_0)$, which is a global contraction because $|g'(x)| = |v_\tau(X, Y)\,v_\tau(x, Y)| \le (3\tau)^2 < 0.01 < 1$. Hence $\Psi : \R^2 \to \R^2$ is a global $C^3$ diffeomorphism. Setting $A(x_0) := \frac12\int_{-2}^\infty |\partial_1 h_\tau(X, s)| J_V\,ds$ and $B(y_0) := \frac12\int_{-2}^\infty |\partial_2 h_\tau(s, Y)| J_H\,ds$ yields $|\partial_1\Phi_{\mathrm{vert}}|\,|\partial_2\Phi_{\mathrm{horiz}}| \le A(x_0) B(y_0)\det D\Psi$, and changing variables via $\Psi$ proves~(2).
+
+(3) Differentiating~\eqref{eq:phase-integrals} along characteristics gives the transport identities
+\begin{equation}\label{eq:transport-pde}
+  \partial_2\Phi_{\mathrm{vert}} - v_\tau\partial_1\Phi_{\mathrm{vert}} \;=\; \tfrac12 h_\tau,
+  \qquad
+  \partial_1\Phi_{\mathrm{horiz}} + v_\tau\partial_2\Phi_{\mathrm{horiz}} \;=\; \tfrac12 h_\tau.
+\end{equation}
+Consequently, $\partial_1 u_{\mathrm{pred}} = 2\pi i(\partial_1\Phi_{\mathrm{vert}} + \frac12 h_\tau - v_\tau\partial_2\Phi_{\mathrm{horiz}}) u_{\mathrm{pred}}$. To bound $\partial_1\partial_2\psi = \partial_2(\varphi_\rho * \partial_1 u_{\mathrm{pred}})$, put $\partial_2$ onto $\varphi_\rho$ for the second and third terms: using $\|\partial_2\varphi_\rho\|_{L^1} \le K_1/\rho = K_1\tau$ and~\eqref{eq:vh-bounds}, $\varphi_\rho * (\frac12 h_\tau u_{\mathrm{pred}})$ contributes at most $\pi K_1\tau\|h_\tau\|_{L^1} \le 4\pi K_1 C_{\mathrm{Sob}}\tau D^2$, while $\varphi_\rho * (v_\tau(\partial_2\Phi_{\mathrm{horiz}}) u_{\mathrm{pred}})$ contributes at most $2\pi K_1\tau\|v_\tau\partial_2\Phi_{\mathrm{horiz}}\|_{L^1} \le 240\pi K_1 C_{\mathrm{con}}^2\tau^2 D^2$ (applying slice Fubini with $\int\sup_y|v_\tau|\,dx \le \frac12\|\partial_2 v_\tau\|_{L^1} \le 6 C_{\mathrm{con}} D$ and~\eqref{eq:transverse-lift}). For the first term $\varphi_\rho * ((\partial_1\Phi_{\mathrm{vert}}) u_{\mathrm{pred}})$, differentiating~\eqref{eq:transport-pde} yields $\partial_2(\partial_1\Phi_{\mathrm{vert}}) = \frac12\partial_1 h_\tau + \partial_1(v_\tau\partial_1\Phi_{\mathrm{vert}})$, which cancels $\pm v_\tau(\partial_1\Phi_{\mathrm{vert}})^2$ identically:
+\begin{align*}
+  \partial_2\bigl((\partial_1\Phi_{\mathrm{vert}}) u_{\mathrm{pred}}\bigr)
+  &\;=\; \tfrac12(\partial_1 h_\tau)u_{\mathrm{pred}} + \partial_1\bigl(v_\tau(\partial_1\Phi_{\mathrm{vert}}) u_{\mathrm{pred}}\bigr)\\
+  &\qquad +\; 2\pi i(\partial_1\Phi_{\mathrm{vert}})\bigl(\partial_2\Phi_{\mathrm{horiz}} + \tfrac12 h_\tau - v_\tau\partial_1\Phi_{\mathrm{horiz}}\bigr)u_{\mathrm{pred}}.
+\end{align*}
+Substituting $\partial_1\Phi_{\mathrm{horiz}} = \frac12 h_\tau - v_\tau\partial_2\Phi_{\mathrm{horiz}}$ from~\eqref{eq:transport-pde} into the final subterm bounds its magnitude by $3\tau\bigl(\frac12|\partial_1\Phi_{\mathrm{vert}}| h_\tau + 3\tau|\partial_1\Phi_{\mathrm{vert}}|\,|\partial_2\Phi_{\mathrm{horiz}}|\bigr)$. Convolving with $\varphi_\rho$ (shifting $\partial_1$ onto $\varphi_\rho$ in the divergence term) and taking $L^1(\R^2)$ via~\eqref{eq:vh-bounds}, parts~(1)--(2), $\int\sup_x h_\tau\,dy \le \frac12\|\partial_1 h_\tau\|_{L^1}$, and $D \ge c_0$ (Lemma~\ref{lem:sawtooth}(2), absorbing $\tau D \le c_0^{-1}\tau D^2$) yields $\|\partial_1\partial_2\psi\|_{L^1} \le C_{\mathrm{mode}}\tau D^2$.
+
+For the weighted gradient and approximation estimates in~\eqref{eq:mode-bounds}, fix any translation vector $y \in \R^2$. Splitting $\partial_1 u_{\mathrm{pred}}(x - y)$ into its three components via~\eqref{eq:transport-pde}, the translation invariance of~\eqref{eq:slice-sup} and~\eqref{eq:transverse-lift} yields, uniformly in $y \in \R^2$,
+\begin{align*}
+  \iint_{\R^2} \rho_{\Lambda'}(x)\,|\partial_1 u_{\mathrm{pred}}(x - y)|\,dx
+  &\;\le\; 2\pi\left(\int_{\R}\sup_{x_1}\rho_{\Lambda'}(x_1, x_2)\,dx_2\right)\left(\sup_{\tilde y}\int_{\R}|\partial_1\Phi_{\mathrm{vert}}(s, \tilde y)|\,ds\right)\\
+  &\qquad +\; 2\pi\cdot 2\Lambda'\!\left(\tfrac12\|h_\tau\|_{L^1} + \|v_\tau\partial_2\Phi_{\mathrm{horiz}}\|_{L^1}\right),
+\end{align*}
+and symmetrically for $\partial_2 u_{\mathrm{pred}}(x - y)$. Using $\Lambda' \le \tau$ and integrating over $y$ against $\varphi_\rho(y)\,dy$ gives $\iint \rho_{\Lambda'}|\nabla\psi|_2\,dx \le C_{\mathrm{mode}}\tau D^2$. Similarly, writing
+\[
+  |\psi(x) - u_{\mathrm{pred}}(x)| \;\le\; \iint_{B(0, \rho)} \varphi_\rho(z) \int_0^1 |\nabla u_{\mathrm{pred}}(x - t z)|_2\, |z|_2\,dt\,dz,
+\]
+using $\rho_{\Lambda'}(x) \le 2\Lambda'$ and $|z|_2 \le \rho = 1/\tau$, and applying the same translation-invariant bound at each shift $y = t z$ yields
+\[
+  \iint_{\R^2} \rho_{\Lambda'}(x)^2\,|\psi(x) - u_{\mathrm{pred}}(x)|\,dx
+  \;\le\; \frac{2\Lambda'}{\tau}\sup_{|y|_2 \le \rho}\iint_{\R^2} \rho_{\Lambda'}(x)\,|\nabla u_{\mathrm{pred}}(x - y)|_2\,dx
+  \;\le\; C_{\mathrm{mode}}\tau D^2. \qedhere
+\]
+\end{proof}
+
+%------------------------------------------------------------------------------
+\subsection{Diagonal rigidity and phase-defect area bound}\label{subsec:rigidity}
+%------------------------------------------------------------------------------
+
+We are now ready to prove the central analytical estimate of the paper. By integrating $G(x)\psi(x)e^{2\pi i(x_1 + x_2)}$ over $[0, L]^2$ in two ways---from above by zero-endpoint integration by parts, and from below by summing tilewise over $Q \in \cP$---we bound the total squared tilt of all squares with $\theta_Q \le \Lambda$ directly in terms of $D$ and $\Lambda^{1/2} D^2$. Combining this estimate with Lemma~\ref{lem:flow}(3) immediately yields the $O(k D^{5/3})$ bound on the phase-defective area $|\cA_{0.03}|$.
+
+\begin{proposition}[Diagonal rigidity and phase-defect area bound]\label{prop:rigidity}
+There exist explicit universal constants $C_{*,1}, C_{*,2}, C_{\mathrm{A}} > 0$ (and $C_{\mathrm{def}}(\epsilon) > 0$ for each $\epsilon \in (0, \frac14)$) such that for every $k \ge 2$, $\delta \in (0, \frac12]$, packing $\cP$ of $[0, k - \delta]^2$ with void area $D = D(\cP)$, and every $\Lambda \in [\frac{\delta^2}{L^2}, 10^{-4}]$,
+\begin{equation}\label{eq:rigidity}
+  \sum_{Q \in \cP,\; \theta_Q \le \Lambda} \theta_Q^2 \;\le\; C_{*,1}\, D \;+\; C_{*,2}\,\Lambda^{1/2}\, D^2.
+\end{equation}
+Consequently, for every $\epsilon \in (0, \frac14)$ and every $x, y \in [0, L]$,
+\begin{equation}\label{eq:defect-area}
+  \max\!\bigl(|Z_{\mathrm{horiz}}(x; \epsilon)|,\; |Z_{\mathrm{vert}}(y; \epsilon)|\bigr) \;\le\; C_{\mathrm{def}}(\epsilon)\, D^{5/3}, \qquad
+  |\cA_{0.03}| \;\le\; C_{\mathrm{A}}\, k\, D^{5/3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $\tau := \sqrt{\Lambda} \in [\frac{\delta}{L}, 10^{-2}] \subset (0, \frac{1}{32}]$, $\rho := 1/\tau$, $\Lambda' := 8\Lambda \le \tau$ (since $8\sqrt{\Lambda} \le 0.08 < 1$), and $a := 16\Lambda \in (0, 1.6 \times 10^{-3}] \subset (0, \frac18]$. Let $G, g_0$ be the disjoint level-set mask of Lemma~\ref{lem:mask} at terminal cutoff $a = 16\Lambda$, and let $\psi = \varphi_\rho * u_{\mathrm{pred}}$ be the smoothed predicted mode of Lemma~\ref{lem:mode}. Consider the integral
+\[
+  I \;:=\; \operatorname{Re}\iint_{[0, L]^2} G(x)\,\psi(x)\,e^{2\pi i(x_1 + x_2)}\,dx.
+\]
+
+\paragraph{Step 1 (Zero-endpoint antiderivative upper bound on $|I|$).}
+Define the mean $\mu_L := \frac{1}{L}\int_0^L e^{2\pi i t}\,dt$ ($|\mu_L| \le \frac{\delta}{L} \le \tau$) and the zero-endpoint antiderivative $P_L(t) := \int_0^t (e^{2\pi i s} - \mu_L)\,ds$ ($P_L(0) = P_L(L) = 0$, $|P_L| \le 1$). Writing $e^{2\pi i(x_1 + x_2)} = (P_L'(x_1) + \mu_L)(P_L'(x_2) + \mu_L)$ and integrating twice by parts on $[0, L]^2$ removes all boundary terms:
+\begin{align*}
+  \iint_{[0, L]^2} G\psi\,e^{2\pi i(x_1+x_2)}\,dx
+  &\;=\; \iint_{[0, L]^2} P_L(x_1) P_L(x_2)\,\partial_1\partial_2(G\psi)\,dx\\
+  &\qquad -\; \mu_L\iint_{[0, L]^2} P_L(x_1)\,\partial_1(G\psi)\,dx
+   \;-\; \mu_L\iint_{[0, L]^2} P_L(x_2)\,\partial_2(G\psi)\,dx\\
+  &\qquad +\; \mu_L^2\iint_{[0, L]^2} G\psi\,dx.
+\end{align*}
+We bound each term via Lemma~\ref{lem:mask}(M1) and Lemma~\ref{lem:mode} (absorbing $1 \le c_0^{-1} D$ by Lemma~\ref{lem:sawtooth}(2)):
+\begin{itemize}
+  \item The last term is at most $(\frac{\delta}{L})^2 L^2 = \delta^2 \le \frac{1}{4 c_0} D$.
+  \item In the middle two terms, 1D FTC gives $|\partial_1 G(x_1, x_2)| \le \frac12\int_{\R}|\partial_1\partial_2 G(x_1, s)|\,ds$, so
+  \[
+    |\mu_L|\iint_{[0, L]^2}|(\partial_1 G)\psi|\,dx \;\le\; \frac12\delta\|D^2 G\|_{L^1, F} \;\le\; C D.
+  \]
+  For $|\mu_L|\iint_{[0, L]^2}|G\partial_1\psi|\,dx$, expanding $\partial_1\psi$ cancels $L$ against $|\mu_L| \le \frac{\delta}{L}$ on $\partial_1\Phi_{\mathrm{vert}}$ via~\eqref{eq:transverse-lift} (giving $\le 40\pi\delta\tau C_{\mathrm{con}} D$) and pairs $|\mu_L| \le \tau$ against $\frac12\|h_\tau\|_{L^1} + \|v_\tau\partial_2\Phi_{\mathrm{horiz}}\|_{L^1} \le C\tau D^2$.
+  \item In the first term, expand
+  \[
+    \partial_1\partial_2(G\psi) \;=\; G\partial_1\partial_2\psi + (\partial_1\partial_2 G)\psi + (\partial_1 G)(\partial_2\psi) + (\partial_2 G)(\partial_1\psi).
+  \]
+  By~\eqref{eq:mode-bounds} and~(M1), $\|G\partial_1\partial_2\psi\|_{L^1} \le C_{\mathrm{mode}}\tau D^2$ and $\|(\partial_1\partial_2 G)\psi\|_{L^1} \le \|D^2 G\|_{L^1, F} \le C D$. For $(\partial_2 G)(\partial_1\psi)$ (and symmetrically $(\partial_1 G)(\partial_2\psi)$), split $\partial_1\psi$ into its three parts:
+  \begin{enumerate}[label=(\roman*)]
+    \item on $\varphi_\rho * (2\pi i\partial_1\Phi_{\mathrm{vert}} u_{\mathrm{pred}})$, slice Fubini with $\int\sup_{x_1}|\partial_2 G|\,dx_2 \le \frac12\|D^2 G\|_{L^1, F}$ and~\eqref{eq:transverse-lift} gives $\le C\tau D^2$;
+    \item on $\varphi_\rho * (\pi i h_\tau u_{\mathrm{pred}})$, pairing $\|\varphi_\rho * (\pi h_\tau)\|_\infty \le 8\pi\tau^2 = 8\pi\Lambda$ with $\|\partial_2 G\|_{L^1} \le \frac{C_{\mathrm{con}} D}{2\Lambda}$ cancels $\Lambda$ identically to give $\le 4\pi C_{\mathrm{con}} D$;
+    \item on $\varphi_\rho * (-2\pi i v_\tau\partial_2\Phi_{\mathrm{horiz}} u_{\mathrm{pred}})$, pairing $\|\partial_2 G\|_\infty \le \frac23 K_1$ with $\|v_\tau\partial_2\Phi_{\mathrm{horiz}}\|_{L^1}$ gives $\le C\tau D^2$.
+  \end{enumerate}
+\end{itemize}
+Combining all pieces gives $|I| \le A_{1,1} D + A_{1,2}\Lambda^{1/2} D^2$.
+
+\paragraph{Step 2 (Tile decomposition lower bound on $-I$).}
+Split $[0, L]^2 = V \sqcup \bigsqcup_{Q \in \cP} Q$; the void integral satisfies $|\iint_V G\psi e^{2\pi i(x_1+x_2)}| \le D$. On each square $Q \in \cP$, set $\bar G_Q := \iint_Q G$, $B_Q := c_Q + [-0.20, 0.20]^2 \subset B(c_Q, 0.30) \subset Q$ (area $0.16$), and $\bar\psi_Q := \frac{1}{|B_Q|}\iint_{B_Q}\psi$, and decompose
+\begin{align*}
+  G(x)\psi(x) &\;=\; \underbrace{\overline{g_0}_Q\psi(c_Q)}_{\text{Term 1}}
+  \;+\; \underbrace{\bigl(G(x) - \overline{g_0}_Q\bigr)\psi(c_Q)}_{\text{Term 2}}\\
+  &\qquad +\; \underbrace{\bigl(G(x) - \bar G_Q\bigr)\bigl(\psi(x) - \psi(c_Q)\bigr)}_{\text{Term 3}}
+  \;+\; \underbrace{\bar G_Q\bigl(\psi(x) - \psi(c_Q)\bigr)}_{\text{Term 4}}.
+\end{align*}
+
+\emph{Term~2.} Exactly as in Proposition~\ref{prop:flux}, split $G - \overline{g_0}_Q = (\bar G_Q - \overline{g_0}_Q) + \overline{\nabla G}_Q\cdot(x - c_Q) + (G - A_Q)$ and apply Lemma~\ref{lem:quadrature}(1)--(2) together with Lemma~\ref{lem:mask}(M1)--(M2):
+\begin{align*}
+  &\sum_{Q \in \cP}\left|\iint_Q \bigl(G - \overline{g_0}_Q\bigr)\psi(c_Q)\,e^{2\pi i(x_1+x_2)}\,dx\right|\\
+  &\qquad \le\; 4\iint\vartheta^2|G - g_0| + \frac{7\sqrt{2}}{2}\iint\vartheta|\nabla G|_2 + 4\|D^2 G\|_{L^1, F}
+   \;\le\; A_{2,1} D.
+\end{align*}
+
+\emph{Term~3.} Write $\psi(x) - \psi(c_Q) = (\bar\psi_Q - \psi(c_Q)) + (\psi(x) - \bar\psi_Q)$. The constant piece ($|\bar\psi_Q - \psi(c_Q)| \le 2$) pulls outside the integral and obeys $|\iint_Q (G - \bar G_Q)e^{2\pi i(x_1+x_2)}| \le \frac{7\sqrt{2}}{2}\iint_Q \vartheta|\nabla G|_2 + 4\iint_Q |D^2 G|_F$, summing over $\cP$ to at most $C D$. For the oscillation piece $\psi(x) - \bar\psi_Q$, set $M_j(z) := \sup_{w \in z + [-2, 2]^2}|\partial_j G(w)|$ ($j \in \{1, 2\}$). Because $\diam(Q) = \sqrt{2} < 2$, we have $Q \subset z + [-2, 2]^2$ for every $z \in Q$, and since $\sup_{x \in Q}\iint_Q |y_j - x_j|\,dy = \frac12(\cos\theta_Q + \sin\theta_Q) < 1$, the mean-value theorem gives
+\[
+  \sup_{x \in Q}\bigl|G(x) - \bar G_Q\bigr|
+  \;\le\; \inf_{z \in Q}\bigl(M_1(z) + M_2(z)\bigr).
+\]
+Applying the 2D $L^1$ Poincar\'e inequality on $Q$ relative to $B_Q$ (with explicit constant $C_P = 5\sqrt{2}$, verified in Appendix~\ref{app:constants}) and passing $\inf_{z \in Q}(M_1(z) + M_2(z))$ inside the integral yields
+\[
+  \sum_{Q \in \cP}\iint_Q |G(x) - \bar G_Q|\,|\psi(x) - \bar\psi_Q|\,dx
+  \;\le\; C_P\sum_{j=1}^2 \iint_{\R^2} M_j(z)\,|\nabla\psi(z)|_2\,dz.
+\]
+By 1D and 2D FTC on $[-2, 2]^2$ together with Lemma~\ref{lem:mask}(M1), we have $\|M_j\|_\infty \le \frac23 K_1$,
+\begin{align*}
+  \max\!\left(\int_{\R}\sup_{z_1} M_j\,dz_2,\; \int_{\R}\sup_{z_2} M_j\,dz_1\right)
+  &\;\le\; \frac12\|D^2 G\|_{L^1, F} + 2\|D^3 G\|_{L^1, F} \;\le\; C D,\\
+  \|M_j\|_{L^1}
+  &\;\le\; \|\partial_j G\|_{L^1} + 8\|D^2 G\|_{L^1, F} + 16\|D^3 G\|_{L^1, F} \;\le\; \frac{C_{\mathrm{con}} D}{\Lambda}.
+\end{align*}
+Pairing $M_j$ against the three pieces of $\nabla\psi$ exactly as in Step~1 bounds Term~3 by $A_{3,1} D + A_{3,2}\tau D^2$.
+
+\emph{Term~4.} Again split $\psi(x) - \psi(c_Q) = (\bar\psi_Q - \psi(c_Q)) + (\psi(x) - \bar\psi_Q)$.
+\begin{enumerate}[label=(\alph*)]
+  \item For the constant piece $\sum_Q \bar G_Q(\bar\psi_Q - \psi(c_Q))\iint_Q e^{2\pi i(x_1+x_2)}$: on $\sin\theta_Q < a = 16\Lambda$, we have $|\bar\psi_Q - \psi(c_Q)| \le 0.3 K_1\tau$, so Lemma~\ref{lem:quadrature}(1) and Corollary~\ref{cor:sobolev} give $\le 1.2 K_1 C_{\mathrm{Sob}}\tau D^2$; on $\sin\theta_Q \ge a$, Lemma~\ref{lem:mask}(M4) gives $\overline{g_0}_Q = 0$, so $|\bar G_Q| \le \iint_Q |G - g_0|$, and $|\bar\psi_Q - \psi(c_Q)| \le 2$ together with~(M2) gives $\le 8\iint\vartheta^2|G - g_0| \le 4096 C_{\mathrm{con}} D$.
+
+  \item For $\sum_Q \bar G_Q\iint_Q (\psi(x) - \bar\psi_Q)e^{2\pi i(x_1+x_2)}$, average the 2D FTC identity
+  \[
+    \psi(x_1, x_2) - \psi(y_1, y_2) \;=\; \int_{y_1}^{x_1}\!\int_{y_2}^{x_2}\partial_1\partial_2\psi \;+\; \bigl(\psi(x_1, y_2) - \psi(y_1, y_2)\bigr) \;+\; \bigl(\psi(y_1, x_2) - \psi(y_1, y_2)\bigr)
+  \]
+  over $y \in B_Q$. Since every point $z$ in the rectangle spanned by $x \in Q$ and $y \in B_Q$ satisfies $Q \subset z + [-\sqrt{2}, \sqrt{2}]^2$ (area $8 < 11$), the mixed-derivative piece sums to at most $11\|\partial_1\partial_2\psi\|_{L^1} \le 11 C_{\mathrm{mode}}\tau D^2$. In the $x_1$-only piece (and symmetrically $x_2$-only), integrating $e^{2\pi i x_2}$ over vertical slices of $Q$ first gives
+  \[
+    \left|\iint_Q \bigl(\psi(x_1, y_2) - \psi(y_1, y_2)\bigr)e^{2\pi i(x_1+x_2)}\,dx\right|
+    \;\le\; 4\sin\theta_Q\int_{c_{Q,1}-1}^{c_{Q,1}+1}|\partial_1\psi(t, y_2)|\,dt.
+  \]
+  For $z \in c_Q + [-1, 1] \times [-0.2, 0.2]$ we have $Q \subset z + [-1 - \frac{\sqrt{2}}{2}, 1 + \frac{\sqrt{2}}{2}]\times[-0.2 - \frac{\sqrt{2}}{2}, 0.2 + \frac{\sqrt{2}}{2}]$ (area $< 6.2 < 7$), so averaging over $y \in B_Q$ has overlap multiplicity at most $7$. Splitting $\partial_1\psi$ into its three pieces:
+  \begin{itemize}
+    \item \emph{Transverse $\partial_1\Phi_{\mathrm{vert}}$:} the double-mollified field $\tilde{\tilde s} := \varphi_{0.05} * \tilde s$ satisfies $\tilde{\tilde s} \equiv \sin\theta_Q$ on $B_Q$ and $\|\partial_1\tilde{\tilde s}\|_{L^1} \le \|\partial_1\tilde s\|_{L^1} \le C_{\mathrm{con}} D$; slice Fubini with~\eqref{eq:transverse-lift} bounds this piece by $\frac{28}{0.16}\cdot 2\pi(\frac12 C_{\mathrm{con}} D)(20 C_{\mathrm{con}}\tau D)$.
+    \item \emph{Longitudinal $v_\tau\partial_2\Phi_{\mathrm{horiz}}$:} bounded via $|\bar G_Q|\sin\theta_Q \le 1$ by $\frac{28}{0.16}\cdot 2\pi\|v_\tau\partial_2\Phi_{\mathrm{horiz}}\|_{L^1}$.
+    \item \emph{Longitudinal $\frac12 h_\tau$:} on $\sin\theta_Q \le 8a = 128\Lambda$, $|\bar G_Q|\sin\theta_Q \le 128\Lambda$ gives $\le C\Lambda\|h_\tau\|_{L^1} \le C\tau D^2$. On far shells $\sin\theta_Q > 8a$, Lemma~\ref{lem:mask}(M3) gives
+    \[
+      \sum_{\sin\theta_Q > 8a} \bar G_Q\sin\theta_Q \;\le\; \iint_{\{\vartheta > 8a\}} G\vartheta\,dx \;\le\; \frac{64 C_{\mathrm{con}} D}{a} \;=\; \frac{4 C_{\mathrm{con}} D}{\Lambda};
+    \]
+    multiplying by $4\cdot 2\cdot \|\varphi_\rho * (\pi i h_\tau u_{\mathrm{pred}})\|_\infty \le 64\pi\Lambda$ cancels $\Lambda$ identically to yield at most $256\pi C_{\mathrm{con}} D < 640\pi C_{\mathrm{con}} D$.
+  \end{itemize}
+\end{enumerate}
+
+\emph{Term~1 (Main diagonal signal and radial-collar bridge).}
+By Lemma~\ref{lem:mask}(M4), every square with $\overline{g_0}_Q > 0$ satisfies $\sin\theta_Q < a = 16\Lambda \le 1.6 \times 10^{-3}$, so $\theta_Q < 0.002$ and $m(\theta_Q) \le -\frac12\theta_Q^2 \le 0$. Since $e^{2\pi i(c_{Q,1} + c_{Q,2})} = u_h(c_Q) u_v(c_Q)$, we obtain
+\[
+  -\operatorname{Re}(\text{Term 1})
+  \;\ge\; \frac12\sum_{\theta_Q \le \Lambda} \overline{g_0}_Q\,\theta_Q^2
+  \;-\; 2\sum_{\sin\theta_Q < 16\Lambda} \theta_Q^2\,\bigl|\psi(c_Q) - \overline{u_h(c_Q) u_v(c_Q)}\bigr|.
+\]
+Average $|\psi(c_Q) - \overline{u_h(c_Q) u_v(c_Q)}|$ over the pairwise disjoint disks $B(c_Q, 0.40) \subset Q$ (area $0.16\pi > \frac12$). On each disk, $|\psi(c_Q) - \psi(x)| \le 0.40 K_1\tau$, $|u_h u_v(x) - u_h u_v(c_Q)| \le 6\theta_Q \le 100\Lambda \le 100\tau$, and $\theta_Q^2 \le 1.1\,\rho_{\Lambda'}(x)^2$ ($\Lambda' = 8\Lambda$, $\Lambda'/\tau = 8\tau$). Corollary~\ref{cor:sobolev}, \eqref{eq:mode-bounds}, and~\eqref{eq:weighted-pred} therefore bound the error sum by $A_{1,\mathrm{err}}\tau D^2$. Finally, for every square with $\theta_Q \le \Lambda = \frac{1}{16} a$, we have $\sin\theta_Q \le \frac{1}{16} a$, so the radial-collar bound~\eqref{eq:radial-collar} gives
+\[
+  \frac12\sum_{\theta_Q \le \Lambda} \bigl(1 - \overline{g_0}_Q\bigr)\theta_Q^2
+  \;\le\; \frac12\cdot\frac{a^2}{256}\cdot\frac{2\sqrt{2}}{a}\,B_M
+  \;\le\; 0.01\, C_{\mathrm{con}} D.
+\]
+Combining Steps~1 and~2 and multiplying by $2$ establishes~\eqref{eq:rigidity} (with explicit values $C_{*,1} = 3 \times 10^4 C_{\mathrm{con}}$ and $C_{*,2} = 5 \times 10^6 C_{\mathrm{con}}^2$ verified in Appendix~\ref{app:constants}).
+
+\paragraph{Step 3 (Deduction of~\eqref{eq:defect-area}).}
+Set $\Lambda := \min(10^{-4},\; c_0^{2/3} D^{-2/3})$ and $\tau := 0.45\Lambda$. Since $D \le L^2$ and $\delta \le \frac12$, the lower-range hypothesis $\Lambda \ge \frac{\delta^2}{L^2}$ holds whenever $L \ge \frac{1}{8 c_0}$. If $L < \frac{1}{8 c_0}$, then trivially $|Z| \le L < \frac{1}{8} c_0^{-8/3} D^{5/3}$ (since $D \ge c_0$), which is far smaller than the main bound below. When $L \ge \frac{1}{8 c_0}$, every square with $\sin\theta_Q \le 2\tau = 0.90\Lambda$ obeys $\theta_Q \le \Lambda$, so inserting~\eqref{eq:rigidity} into~\eqref{eq:section-defect} and using $D \ge c_0$ gives
+\begin{align*}
+  \max\!\bigl(|Z_{\mathrm{horiz}}(x; \epsilon)|,\; |Z_{\mathrm{vert}}(y; \epsilon)|\bigr)
+  &\;\le\; \frac{C_{\mathrm{sec}}}{\epsilon}\!\left(\frac{D}{0.45\Lambda} + C_{*,1} D + C_{*,2}\Lambda^{1/2} D^2\right)\\
+  &\;\le\; \frac{C_{\mathrm{sec}}}{\epsilon}\!\left[\Bigl(\frac{10^4}{0.45} + C_{*,1}\Bigr)c_0^{-2/3} + C_{*,2} c_0^{1/3}\right] D^{5/3}\\
+  &\;=:\; C_{\mathrm{def}}(\epsilon)\, D^{5/3}.
+\end{align*}
+For every phase-defective square $Q \in \cA_{0.03}$, we have $\theta_Q \le \frac{0.03}{\sqrt{2}} < 0.0213$ and $\dist(c_{Q,a}, \Z + \frac12) \ge 0.03$ for some $a \in \{1, 2\}$, whence $|u_a(c_Q) - 1| \ge 2\sin(0.03\pi) > 0.188$. On the disk $B(c_Q, 0.40) \subset Q$ (area $> \frac12$), $|\nabla u_a| \le 2\pi\theta_Q$ restricts oscillation to $< 0.054$, so $|u_a(x) - 1| > 0.10$ on all of $B(c_Q, 0.40)$. Integrating over $[0, L]^2$ yields $\frac12|\cA_{0.03}| \le 2 C_{\mathrm{def}}(0.10)\, k D^{5/3}$, proving~\eqref{eq:defect-area} with $C_{\mathrm{A}} := 4 C_{\mathrm{def}}(0.10)$.
+\end{proof}
+
+%==============================================================================
+\section{Proof of the Lower Bound Across All Three Phases}\label{sec:lower}
+%==============================================================================
+
+We now combine the projection surplus inequality (Lemma~\ref{lem:sawtooth}), the fixed-phase harmonic flux bound (Proposition~\ref{prop:flux}), and the characteristic-flow estimates (Proposition~\ref{prop:rigidity}) to close all three lower-bound regimes uniformly.
+
+Fix any integer $k \ge 2$, any $\delta \in (0, \frac12]$, and any packing $\cP$ of $[0, L]^2$ ($L = k - \delta \ge \frac34 k$) with void area $D = D(\cP) \ge c_0$ (Lemma~\ref{lem:sawtooth}(2)).
+
+%------------------------------------------------------------------------------
+\subsection{Phase I: Tiny shortfall\texorpdfstring{ ($\delta \in (0, k^{-5/8}]$)}{}}\label{subsec:phase1}
+%------------------------------------------------------------------------------
+
+We show first that $D \ge c_1 k^{3/8}$ holds for \emph{all} $k \ge 2$ and $\delta \in (0, \frac12]$, regardless of how small $\delta$ is. The geometric idea is elementary: if a horizontal line $y \in [0, L]$ near a half-integer $m + \frac12$ intersects $k$ unit squares inside an interval of length $L < k$, then at least one of those squares must be sliced near a corner, forcing its vertical center $c_{Q,2}$ to sit near an integer $m$---far out of phase with the exterior grid. Every such square therefore lies inside the vertical phase-defect set $Z_{\mathrm{vert}}^{**}$, whose slice width is $O(D^{5/3})$ by Proposition~\ref{prop:rigidity}, while the corner-zone height of each square is $2\sin\theta_Q$, whose vertical slice supremum integrates to $O(D)$.
+
+\begin{proof}[Proof of the Phase~I lower bound]
+For $2 \le k \le 15$, $D \ge c_0$ gives $D \ge (c_0 \cdot 15^{-3/8}) k^{3/8}$, absorbed into $c_1$. Assume $k \ge 16$ and $2(D + \sqrt{2}\,C_{\mathrm{Sob}} D^2) \le \frac{1}{16} k$ (otherwise $D \ge (64\sqrt{2}\, C_{\mathrm{Sob}})^{-1/2} k^{1/2}$, which exceeds $c_1 k^{3/8}$).
+
+For each $y \in [0, L]$, let $n(y)$ be the number of squares $Q \in \cP$ intersecting the horizontal line $\ell_y := [0, L] \times \{y\}$, and let $v(y) := |V \cap \ell_y|$. Every rotated unit square satisfies
+\[
+  |Q \cap \ell_y| \;\le\; \sec\theta_Q \;\le\; 1 + \sin^2\theta_Q
+\]
+(since $\sec\theta - 1 = \frac{\sin^2\theta}{\cos\theta(1 + \cos\theta)} < 0.83\,\sin^2\theta$ on $[0, \frac{\pi}{4}]$). Thus any height $y \in [0, L]$ with $n(y) \le k - 1$ satisfies
+\[
+  \frac12 \;\le\; 1 - \delta \;=\; L - (k - 1) \;\le\; v(y) + \sum_{Q \cap \ell_y} \sin^2\theta_Q.
+\]
+Integrating over $y \in [0, L]$ (each square has vertical span $\cos\theta_Q + \sin\theta_Q \le \sqrt{2}$) and applying Corollary~\ref{cor:sobolev} gives
+\[
+  \bigl|\{y \in [0, L] : n(y) \le k - 1\}\bigr| \;\le\; 2\bigl(D + \sqrt{2}\, C_{\mathrm{Sob}} D^2\bigr) \;\le\; \frac{1}{16} k.
+\]
+
+Let $M_{\mathrm{mid}} := [0, L] \cap \bigcup_{m=0}^{k-1}[m + \frac38, m + \frac58]$ (so $|M_{\mathrm{mid}}| \ge \frac14 k - \frac18$) and $G_{\mathrm{mid}} := \{y \in M_{\mathrm{mid}} : n(y) \ge k\}$. For $k \ge 16$, we have $|G_{\mathrm{mid}}| \ge \frac14 k - \frac18 - \frac{1}{16} k \ge \frac18 k$. On every $y \in G_{\mathrm{mid}}$, we have $\sum_{Q \cap \ell_y}|Q \cap \ell_y| \le L < k \le n(y)$, so at least one square $Q \in \cP$ meeting $\ell_y$ satisfies $0 < |Q \cap \ell_y| < 1$. This means $y$ lies in the vertical corner zone
+\[
+  C_Q \;:=\; \bigl\{y' \in \R : \tfrac12(\cos\theta_Q - \sin\theta_Q) < |y' - c_{Q,2}| < \tfrac12(\cos\theta_Q + \sin\theta_Q)\bigr\},
+\]
+which consists of two symmetric intervals of total measure $|C_Q| = 2\sin\theta_Q$.
+
+Set $\cQ_{\mathrm{res}} := \{Q \in \cP : C_Q \cap G_{\mathrm{mid}} \ne \emptyset\}$ and
+\[
+  Z_{\mathrm{vert}}^{**}(y) \;:=\; Z_{\mathrm{vert}}\bigl(y; \tfrac18\bigr) \;\cup\; \bigl\{x \in [0, L] : \vartheta(x, y) > \tfrac{1}{100}\bigr\}.
+\]
+We claim that every $Q \in \cQ_{\mathrm{res}}$ lies inside $\{(x, y) \in [0, L]^2 : x \in Z_{\mathrm{vert}}^{**}(y)\}$. This is immediate if $\sin\theta_Q > \frac{1}{100}$. If $\sin\theta_Q \le \frac{1}{100}$, pick $y_* \in C_Q \cap G_{\mathrm{mid}}$ with $|y_* - (m + \frac12)| \le \frac18$ ($m \in \Z$). Since $0.4949 < |c_{Q,2} - y_*| < 0.5050$, we have $\dist(c_{Q,2}, \Z + \frac12) \ge 0.3699$, whence $|u_v(c_Q) - 1| \ge 2\sin(0.3699\pi) > 1.83$. Across all of $Q$, $|\nabla u_v| \le 2\pi\theta_Q$ limits oscillation to $< 0.045$, so $|u_v(x) - 1| > 1.78 > \frac18$ everywhere on $Q$, confirming the inclusion.
+
+By Remark~\ref{rem:quarter-disk} and 1D FTC from $\pm\infty$,
+\[
+  \bigl|\{x \in [0, L] : \vartheta(x, y) > \tfrac{1}{100}\}\bigr|
+  \;\le\; 400\int_{\R}\tilde s(x, y)\,dx
+  \;\le\; 200 C_{\mathrm{con}} D.
+\]
+Combined with~\eqref{eq:defect-area} and $D \ge c_0$, this gives $\sup_{y \in [0, L]}|Z_{\mathrm{vert}}^{**}(y)| \le C_{\mathrm{vert}}' D^{5/3}$. Since $G_{\mathrm{mid}} \subset \bigcup_{Q \in \cQ_{\mathrm{res}}} C_Q$ and the squares in $\cQ_{\mathrm{res}}$ are pairwise disjoint of unit area, Fubini and~\eqref{eq:slice-sup} yield
+\begin{align*}
+  \frac18 k \;\le\; |G_{\mathrm{mid}}|
+  &\;\le\; \sum_{Q \in \cQ_{\mathrm{res}}} 2\sin\theta_Q
+   \;=\; \sum_{Q \in \cQ_{\mathrm{res}}} \iint_Q 2\vartheta(x, y)\,dx\,dy\\
+  &\;\le\; 2\Bigl(\sup_{y \in [0, L]} |Z_{\mathrm{vert}}^{**}(y)|\Bigr)\int_0^L \sup_{x \in [0, L]} \vartheta(x, y)\,dy
+   \;\le\; 4 C_{\mathrm{vert}}' C_{\mathrm{con}}\, D^{8/3}.
+\end{align*}
+Rearranging gives $D \ge c_1 k^{3/8}$ for all $k \ge 2$ and $\delta \in (0, \frac12]$.
+\end{proof}
+
+%------------------------------------------------------------------------------
+\subsection{Phase II: Intermediate shortfall\texorpdfstring{ ($\delta \in [k^{-5/8}, k^{-3/7}]$)}{}}\label{subsec:phase2}
+%------------------------------------------------------------------------------
+
+In the intermediate regime, the shortfall $\delta$ is large enough that the sawtooth surplus $k\delta$ carries the main signal, while the near-lattice squares $\cG_{0.03}$ are still sharply controlled by the fixed-phase harmonic flux bound (Proposition~\ref{prop:flux}). The only remaining error comes from the phase-defective squares $\cA_{0.03}$, whose area is bounded by $C_{\mathrm{A}} k D^{5/3}$ (Proposition~\ref{prop:rigidity}), producing the $D^{11/3}/k$ balance.
+
+\begin{proof}[Proof of the Phase~II lower bound]
+We prove $D \ge c_2\min(k\delta,\, k^{6/11}\delta^{3/11})$ for all $k \ge 2$ and $\delta \in (0, 0.35]$. Set
+\[
+  \tau \;:=\; \frac{20 C_{\mathrm{con}} D}{L}, \qquad a \;:=\; 32\tau \;=\; \frac{640 C_{\mathrm{con}} D}{L}.
+\]
+If $a > 10^{-3}$, then $L \ge \frac34 k$ gives $D > \frac{3 \times 10^{-3}}{2560 C_{\mathrm{con}}} k$, exceeding $c_2\min(k\delta, k^{6/11}\delta^{3/11})$ immediately. Assume therefore $a \le 10^{-3}$; then $\tau = a/32 < 0.05$, so~\eqref{eq:sawtooth} holds, and $a \in (0, 10^{-3}] \subset (0, \frac18]$, so Proposition~\ref{prop:flux} applies.
+
+By Lemma~\ref{lem:mask}(M4), every square $Q \in \cP$ with $\overline{g_0}_Q > 0$ obeys $\sin\theta_Q < a \le 10^{-3}$, hence $\theta_Q < \min(0.01, \frac{0.03}{\sqrt{2}})$ and $Q \in \cG_{0.03} \sqcup \cA_{0.03}$. On $Q \in \cG_{0.03}$ with $\overline{g_0}_Q > 0$, \eqref{eq:near-lattice-pos} gives $-\iint_Q H_{12} \ge 0.06\,\theta_Q^2 \ge 0$; on $Q \in \cA_{0.03}$ with $\overline{g_0}_Q > 0$, \eqref{eq:moments} gives $|\overline{g_0}_Q\iint_Q H_{12}| \le 4 a^2$, totaling at most $4 a^2 |\cA_{0.03}|$. Proposition~\ref{prop:flux} therefore gives
+\[
+  0.06\sum_{Q \in \cG_{0.03},\; \theta_Q \le 2\tau} \overline{g_0}_Q\,\theta_Q^2 \;\le\; C_{\mathrm{flux}} D + 4 a^2 |\cA_{0.03}|.
+\]
+For every $Q \in \cG_{0.03}$ with $\theta_Q \le 2\tau = \frac{1}{16} a$, we have $\sin\theta_Q \le \frac{1}{16} a$, so the radial-collar bound~\eqref{eq:radial-collar} yields
+\[
+  0.06\sum_{Q \in \cG_{0.03},\; \theta_Q \le 2\tau} \bigl(1 - \overline{g_0}_Q\bigr)\theta_Q^2
+  \;\le\; 0.06\cdot\frac{a^2}{256}\cdot\frac{2\sqrt{2}}{a}\,B_M
+  \;<\; 0.001\, C_{\mathrm{con}} D.
+\]
+Adding the trivial bound $\sum_{Q \in \cA_{0.03},\, \theta_Q \le 2\tau} \theta_Q^2 \le 4\tau^2 |\cA_{0.03}|$, inserting into the sawtooth inequality~\eqref{eq:sawtooth}, and substituting $|\cA_{0.03}| \le C_{\mathrm{A}} k D^{5/3}$ from~\eqref{eq:defect-area} (with $a \le \frac{1280 C_{\mathrm{con}} D}{k}$ since $L \ge \frac12 k$) yields
+\[
+  \frac38\, k\,\delta \;\le\; \frac34\, L\,\delta \;\le\; C_3\, D \;+\; C_4\,\frac{D^{11/3}}{k}.
+\]
+Hence either $C_3 D \ge \frac{3}{16} k\delta$ or $C_4 D^{11/3}/k \ge \frac{3}{16} k\delta$, which proves $D \ge c_2\min(k\delta,\, k^{6/11}\delta^{3/11})$.
+\end{proof}
+
+%------------------------------------------------------------------------------
+\subsection{Phase III: Large shortfall\texorpdfstring{ ($\delta \in [k^{-3/7}, \frac12]$)}{} and uniform synthesis}\label{subsec:phase3}
+%------------------------------------------------------------------------------
+
+Once $\delta \ge k^{-3/7}$, the diagonal rigidity inequality~\eqref{eq:rigidity} enters the sawtooth bound~\eqref{eq:sawtooth} directly. Crucially, the Phase~I bound $D \ge c_1 k^{3/8}$ guarantees that the lower-range hypothesis $\Lambda \ge \delta^2/L^2$ of Proposition~\ref{prop:rigidity} holds automatically for every $k \ge k_0$ (an explicit universal constant $k_0 = 19{,}926$ in Appendix~\ref{app:constants}), allowing the Phase~III lower bound to reach all the way down to $\delta = k^{-3/7}$.
+
+\begin{proof}[Proof of the Phase~III lower bound]
+We prove $D \ge c_3 k^{3/5}\delta^{2/5}$ for all $k \ge 2$ and $\delta \in [k^{-3/7}, \frac12]$. Define the explicit threshold
+\[
+  k_0 \;:=\; \max\!\left(2,\; \bigl\lceil (120 C_{\mathrm{con}} c_1)^{-8/11} \bigr\rceil\right).
+\]
+For $2 \le k < k_0$, Phase~I gives $D \ge c_1 k^{3/8} \ge (c_1 k_0^{-9/40}) k^{3/5}\delta^{2/5}$ (using $\delta \le \frac12 < 1$), absorbed into $c_3$.
+
+Assume now $k \ge k_0$ and $\delta \in [k^{-3/7}, \frac12]$. Set $\tau := \frac{20 C_{\mathrm{con}} D}{L}$ and $\Lambda := 2\tau = \frac{40 C_{\mathrm{con}} D}{L}$. If $\Lambda > 10^{-4}$, then $L \ge \frac34 k$ gives $D > \frac{3 \times 10^{-4}}{160 C_{\mathrm{con}}} k \ge c_3 k^{3/5}\delta^{2/5}$ immediately. Assume therefore $\Lambda \le 10^{-4}$; then $\tau \le 5 \times 10^{-5} < 0.05$, so~\eqref{eq:sawtooth} holds. Moreover, since $L \ge \frac34 k$, $D \ge c_1 k^{3/8}$ (Phase~I), and $\delta^2 \le \frac14$, we have
+\[
+  40 C_{\mathrm{con}} L D \;\ge\; 30 C_{\mathrm{con}} c_1 k^{11/8} \;\ge\; \frac14 \;\ge\; \delta^2,
+\]
+so $\Lambda = \frac{40 C_{\mathrm{con}} D}{L} \ge \frac{\delta^2}{L^2}$ holds automatically! Applying Proposition~\ref{prop:rigidity}~\eqref{eq:rigidity} directly inside~\eqref{eq:sawtooth} (with $\Lambda \le \frac{80 C_{\mathrm{con}} D}{k}$) yields
+\[
+  \frac38\, k\,\delta \;\le\; \frac34\, L\,\delta \;\le\; (1 + C_{*,1})\, D \;+\; C_{*,2}\sqrt{80 C_{\mathrm{con}}}\,\frac{D^{5/2}}{k^{1/2}}.
+\]
+Hence $D \ge c_3\min(k\delta,\, k^{3/5}\delta^{2/5}) = c_3 k^{3/5}\delta^{2/5}$, because $k\delta \ge k^{3/5}\delta^{2/5} \iff \delta \ge k^{-2/3}$, and $\delta \ge k^{-3/7} > k^{-2/3}$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:exponents}]
+Phases~I--III together cover every integer $k \ge 2$ and every $\delta \in (0, \frac12]$:
+\begin{itemize}
+  \item On $\delta \in (0, k^{-5/8}]$, $\max(k^{3/8}, k^{6/11}\delta^{3/11}, k^{3/5}\delta^{2/5}) = k^{3/8}$, covered by Phase~I.
+  \item On $\delta \in [k^{-5/8}, \min(0.35, k^{-3/7})]$, we have $\delta \ge k^{-5/8} \iff k\delta \ge k^{6/11}\delta^{3/11}$, so Phase~II directly gives $D \ge c_2 k^{6/11}\delta^{3/11}$.
+  \item On $\delta \in [k^{-3/7}, \frac12]$, the maximum equals $k^{3/5}\delta^{2/5}$, covered by Phase~III.
+  \item Finally, $0.35 < k^{-3/7}$ occurs only for $2 \le k \le 11$ (as $0.35^{-7/3} \approx 11.58$), where
+  \[
+    \max\bigl(k^{3/8},\; k^{6/11}\delta^{3/11},\; k^{3/5}\delta^{2/5}\bigr) \;<\; 3\, k^{3/8},
+  \]
+  so Phase~I covers $2 \le k \le 11$ with factor $\frac13 c_1$.
+\end{itemize}
+Setting $c := \min(\frac13 c_1, c_2, c_3) > 0$, we have shown
+\[
+  D(\cP) \;\ge\; c\,\max\!\bigl(k^{3/8},\; k^{6/11}\delta^{3/11},\; k^{3/5}\delta^{2/5}\bigr)
+\]
+for every packing $\cP$ of $[0, k - \delta]^2$. Taking the infimum over all packings $\cP$ completes the proof of Theorem~\ref{thm:main}. Substituting $\delta = \frac12 k^{-\gamma}$ ($\gamma \ge 0$) into~\eqref{eq:main}, taking logarithms, and dividing by $\log k$ as $k \to \infty$ immediately yields Corollary~\ref{cor:exponents}.
+\end{proof}
+
+%==============================================================================
+\appendix
+\section{Explicit Universal Constants}\label{app:constants}
+%==============================================================================
+
+Because every estimate in Sections~\ref{sec:prelim}--\ref{sec:lower} is elementary and constructive, we can record concrete numerical values for all intermediate constants and certify explicit values $c = 10^{-20}$ and $C = 10^6$ in Theorem~\ref{thm:main}.
+
+\subsection{Explicit mollifier norms and 2D \texorpdfstring{$L^1$}{L1} Poincar\'e constants}
+
+\paragraph{Mollifier norms $K_1, K_2$.}
+For the radial $C_c^3(B(0, 1))$ kernel $\varphi_1(x) = f(|x|_2) = \frac{5}{\pi}(1 - r^2)_+^4$ of~\eqref{eq:explicit-mollifier}, direct differentiation gives
+\[
+  f'(r) = -\frac{40}{\pi}\, r(1 - r^2)^3, \qquad
+  \frac{f'(r)}{r} = -\frac{40}{\pi}(1 - r^2)^3, \qquad
+  f''(r) = -\frac{40}{\pi}(1 - r^2)^2(1 - 7 r^2)
+\]
+for $r \in [0, 1]$. Integrating in polar coordinates yields $\iint_{\R^2}\varphi_1 = 5\int_0^1 (1 - u)^4\,du = 1$ and
+\[
+  K_1 \;=\; 2\pi\int_0^1 r\,|f'(r)|\,dr \;=\; 80\int_0^1 r^2(1 - r^2)^3\,dr \;=\; 80\cdot\frac{16}{315} \;=\; \frac{256}{63} \;<\; 4.1.
+\]
+Since the Hessian of a radial function has eigenvalues $f''(r)$ and $f'(r)/r$, we have $|D^2\varphi_1|_F = \sqrt{f''(r)^2 + (f'(r)/r)^2} \le |f''(r)| + |f'(r)/r|$. Substituting $u = r^2$ (with $F(u) := u - \frac92 u^2 + 5 u^3 - \frac74 u^4$ satisfying $F'(u) = (1 - u)^2(1 - 7u)$, $F(0) = 0$, $F(1) = -\frac14$, and $F(\frac17) = \frac{89}{1372}$) gives
+\[
+  K_2 \;\le\; 80\int_0^1 r(1 - r^2)^3\,dr + 40\int_0^1 (1 - u)^2|1 - 7u|\,du
+  \;=\; 10 + 40\bigl(2 F(\tfrac17) + \tfrac14\bigr) \;<\; 25.19 \;<\; 26.
+\]
+
+\paragraph{2D $L^1$ Poincar\'e constant on $Q$ relative to a subset $B \subset Q$.}
+For any measurable subset $B \subset Q$ of area $|B| > 0$ and any $f \in C^1(\overline{Q})$, writing $\bar f_B := \frac{1}{|B|}\iint_B f$ and averaging $f(x) - f(y) = \int_0^1 \nabla f(y + t(x - y))\cdot(x - y)\,dt$ ($|x - y|_2 \le \sqrt{2}$) over $y \in B$ gives
+\[
+  \iint_Q |f(x) - \bar f_B|\,dx
+  \;\le\; \frac{\sqrt{2}}{|B|}\int_0^1 \!\iint_Q\!\iint_B |\nabla f(y + t(x - y))|_2\,dy\,dx\,dt.
+\]
+Splitting at $t_* \in (0, 1)$, changing variables $z = y + t(x - y)$ in $y$ for $t \in [0, t_*]$ (Jacobian $(1 - t)^2$) and in $x$ for $t \in [t_*, 1]$ (Jacobian $t^2$) bounds the integral by
+\[
+  \sqrt{2}\!\left(\frac{1}{|B|}\int_0^{t_*}\frac{dt}{(1 - t)^2} + \int_{t_*}^1 \frac{dt}{t^2}\right)\iint_Q |\nabla f|_2
+  \;=\; \sqrt{2}\!\left(\frac{1}{|B|}\cdot\frac{t_*}{1 - t_*} + \frac{1 - t_*}{t_*}\right)\iint_Q |\nabla f|_2.
+\]
+Choosing $\frac{t_*}{1 - t_*} = \sqrt{|B|}$ minimizes the bracket at $\frac{2\sqrt{2}}{\sqrt{|B|}}$. In particular:
+\begin{itemize}
+  \item for $B = B_Q = c_Q + [-0.20, 0.20]^2$ ($|B_Q| = 0.16$), $C_P = 5\sqrt{2} < 7.1$;
+  \item for $B = B(c_Q, 0.40)$ ($|B| = 0.16\pi > \frac12$), $C_P' = 4$.
+\end{itemize}
+
+\subsection{Certified constant table}
+
+Using $K_1 \le 4.1$, $K_2 \le 26$, $C_P = 5\sqrt{2}$, $C_P' = 4$, and $C_{\mathrm{loc}} = 2 \times 10^7$, every intermediate constant in Sections~\ref{sec:prelim}--\ref{sec:lower} is certified explicitly in Table~\ref{tab:constants}.
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Constant & Source / defining expression & Certified bound \\
+\midrule
+$C_{\mathrm{con}}$ & $20 K_1(\frac{\pi}{2} + 4\pi C_{\mathrm{loc}})$ (Lemma~\ref{lem:tilt-grad}) & $\approx 2.0425 \times 10^{10} < 2.1 \times 10^{10}$ \\
+$C_{\mathrm{Sob}}$ & $\frac{25}{64} C_{\mathrm{con}}^2$ (Corollary~\ref{cor:sobolev}) & $\le 1.73 \times 10^{20}$ \\
+$c_0$ & $\frac{3}{800 C_{\mathrm{con}}}$ (Lemma~\ref{lem:sawtooth}(2)) & $\ge 1.78 \times 10^{-13}$ \\
+$C_{\mathrm{flux}}$ & $1 + (2176 + 98 K_1) C_{\mathrm{con}}$ (Prop.~\ref{prop:flux}) & $\le 2600\, C_{\mathrm{con}} \le 5.46 \times 10^{13}$ \\
+$C_{\mathrm{fl}},\; C_{\mathrm{fl}}'$ & Lemma~\ref{lem:flow}(1)--(2) & $\le 6\, C_{\mathrm{con}},\;\; \le 540\, C_{\mathrm{con}}$ \\
+$C_{\mathrm{sec}},\; C_{\mathrm{pred}}$ & Lemma~\ref{lem:flow}(3)--(4) & $\le 20\, C_{\mathrm{con}},\;\; \le 240\, C_{\mathrm{con}}^2$ \\
+$C_{\mathrm{mode}}$ & Lemma~\ref{lem:mode}(3) & $\le 3.5 \times 10^4\, C_{\mathrm{con}}^2$ \\
+$C_{*,1},\; C_{*,2}$ & Prop.~\ref{prop:rigidity}~\eqref{eq:rigidity} & $\le 3.0 \times 10^4\, C_{\mathrm{con}},\; \le 5.0 \times 10^6\, C_{\mathrm{con}}^2$ \\
+$C_{\mathrm{def}}(\epsilon),\; C_{\mathrm{A}}$ & Prop.~\ref{prop:rigidity}~\eqref{eq:defect-area} & $\le 2.0 \times 10^{35}/\epsilon,\; \le 8.0 \times 10^{36}$ \\
+$c_1$ (Phase~I) & $(32 C_{\mathrm{vert}}' C_{\mathrm{con}})^{-3/8}$ (Section~\ref{subsec:phase1}) & $\ge 5 \times 10^{-19}$ \\
+$c_2$ (Phase~II) & $((3/16)/C_4)^{3/11}$ (Section~\ref{subsec:phase2}) & $\ge 5 \times 10^{-19}$ \\
+$k_0,\; c_3$ (Phase~III) & $\lceil (120 C_{\mathrm{con}} c_1)^{-8/11}\rceil,\; c_1 k_0^{-9/40}$ (Sec.~\ref{subsec:phase3}) & $k_0 = 19{,}926,\;\; c_3 \ge 10^{-20}$ \\
+$C_1,\; C_1'$ & Lemmas~\ref{lem:trap-int} and~\ref{lem:trap-real} & $12{,}500,\;\; 20{,}000$ \\
+$c,\; C$ & Theorem~\ref{thm:main}~\eqref{eq:main} & $c = 10^{-20},\;\; C = 10^6$ \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\caption{Summary of explicit universal constants from Sections~\ref{sec:prelim}--\ref{sec:lower} instantiated with $\varphi_1(x) = \frac{5}{\pi}(1 - |x|_2^2)_+^4$.}
+\label{tab:constants}
+\end{table}
+
+\begin{corollary}[Explicit numerical consequences]\label{cor:explicit-values}
+With the explicit constants of Table~\ref{tab:constants}:
+\begin{enumerate}
+  \item Theorem~\ref{thm:main} holds with $c = 10^{-20}$ and $C = 10^6$ for every integer $k \ge 2$ and every $\delta \in (0, \frac12]$.
+  \item At half-integers ($\delta = \frac12$, replacing $k$ by $k + 1$), $W_2(k + \frac12) \ge 10^{-20}\, k^{3/5}$ for every integer $k \ge 1$ (and $W_2(k + \frac12) \ge 5 \times 10^{-18}\, k^{3/5}$ for every $k \ge 2 \times 10^4$).
+  \item For the deficiency $c^*(k) = \lim_{\delta \to 0^+} W_2(k - \delta)$, Phase~I yields $c^*(k) \ge 5 \times 10^{-19}\, k^{3/8}$ for every integer $k \ge 2$.
+  \item Extending the Phase~III upper bound verbatim to $\delta \in (0, 1)$ (so every real $x \ge 10^4$ is written as $x = k - \delta$ with $k = \lceil x \rceil$ and $\delta \in [0, 1)$, while $x \in [1, 10^4]$ uses the $\lfloor x \rfloor \times \lfloor x \rfloor$ grid) gives $W_2(x) \le 10^6\, x^{3/5}$ for every real $x \ge 1$.
+\end{enumerate}
+\end{corollary}
+
+%==============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{Bui2025}
+H.~D. Bui,
+\emph{Square packing with $O(x^{0.6})$ wasted area},
+preprint, \href{https://arxiv.org/abs/2508.04603}{arXiv:2508.04603v2} (2025/2026).
+
+\bibitem{ChungGraham2020}
+F.~Chung and R.~Graham,
+\emph{Efficient packings of unit squares in a large square},
+Discrete Comput.\ Geom.\ \textbf{64} (2020), 690--699.
+
+\bibitem{ErdosGraham1975}
+P.~Erd\H{o}s and R.~L. Graham,
+\emph{On packing squares with equal squares},
+J.\ Combin.\ Theory Ser.\ A \textbf{19} (1975), 119--123.
+
+\bibitem{Gerko2026}
+A.~Gerko,
+\emph{Wasted area in a square packed with unit squares},
+preprint, \href{https://hexagonmath.org/2611.01452v1}{HexagonMath:2611.01452v1} (December 2026).
+
+\bibitem{Karakus2026}
+H.~Karaku\c{s},
+\emph{Square packing: wasted space, deficiency, and below-integer asymptotics},
+Lean~4 formalization and notes, \url{https://github.com/Hakkush-07/square-packing} (December 2026).
+
+\bibitem{McClenagan2026}
+R.~McClenagan,
+\emph{Optimally packing a large square by unit squares},
+preprint, \href{https://arxiv.org/abs/2602.01484}{arXiv:2602.01484} (2026).
+
+\bibitem{RothVaughan1978}
+K.~F. Roth and R.~C. Vaughan,
+\emph{Inefficiency in packing squares with unit squares},
+J.\ Combin.\ Theory Ser.\ A \textbf{24} (1978), no.~2, 170--186.
+
+\bibitem{Ryu2026}
+S.~Ryu,
+\emph{Packing $k^2 - c$ unit squares: an upper bound of order $k^{3/8}$ for the deficiency},
+preprint, Zenodo, \href{https://doi.org/10.5281/zenodo.23278927}{doi:10.5281/zenodo.23278927} (2026).
+
+\bibitem{SquaresProject2026}
+The Squares Project,
+\emph{Asymptotic Frontier},
+\url{https://squaremath.org/asymptotics.html} (2026).
+
+\end{thebibliography}
+
+\end{document}

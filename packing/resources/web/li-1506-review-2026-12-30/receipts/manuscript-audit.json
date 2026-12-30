@@ -1,0 +1,138 @@
+{
+  "kind": "stage4-r1506-manuscript-audit/v1",
+  "source_url": "https://github.com/lixc21/square-packing",
+  "pinned_commit": "4070f3cc76f126a5db341c4f28f7589e13ab83e0",
+  "mollifier_and_poincare": {
+    "K1_exact_fraction": "256/63",
+    "K1_exact_float": 4.0634920635,
+    "K1_lt_4_1": true,
+    "F_1_7_exact": "89/1372",
+    "K2_bound_fraction": "8640/343",
+    "K2_bound_float": 25.1895043732,
+    "K2_true_numerical": 20.166746,
+    "K2_bound_lt_25_19": true,
+    "K2_bound_lt_26": true,
+    "C_P_BQ_5sqrt2": 7.07106781,
+    "C_P_BQ_lt_7_1": true,
+    "C_P_prime_disk": 3.9894228,
+    "C_P_prime_lt_4": true
+  },
+  "table1_and_corollaries": {
+    "lemma_2_3": {
+      "wedge_coeff": 0.05600000000000001,
+      "C_loc_needed": 17857142.86,
+      "C_loc_paper": 20000000.0,
+      "passes": true
+    },
+    "table_1": {
+      "C_con_exact": "2.04253390e+10",
+      "C_con_K1_4_1": "2.06088479e+10",
+      "C_con_table1_bound": "2.10e+10",
+      "C_Sob_exact": "1.629666e+20",
+      "C_Sob_from_2_1e10": "1.722656e+20",
+      "C_Sob_table1_bound": "1.73e+20",
+      "c_0_exact": "1.835955e-13",
+      "c_0_from_2_1e10": "1.785714e-13",
+      "c_0_table1_bound": "1.78e-13",
+      "C_flux_K1_coeff": 97.013212,
+      "C_flux_over_Ccon": 2577.8,
+      "C_flux_from_2_1e10": "5.413380e+13",
+      "C_flux_table1_bound": "5.46e+13",
+      "C_fl_over_Ccon": 5.547863,
+      "C_fl_prime_over_Ccon": 528.7908,
+      "C_sec_D_over_Ccon": 18.375,
+      "C_sec_sum_coeff": 17.9334,
+      "C_pred_over_Ccon2": 231.0,
+      "C_mode_over_Ccon2_K1_4_1": 34491.34,
+      "C_mode_over_Ccon2_exact": 34489.45,
+      "C_mode_table1_bound_over_Ccon2": 35000.0,
+      "Prop54_rounded_inputs": {
+        "C_star1_over_Ccon": 23087.18,
+        "C_star2_over_Ccon2_using_Cmode": 4932042.76,
+        "C_star2_over_Ccon2_using_BoundC": 4634893.82,
+        "M_j_L1_at_Lambda_1e_4": 8653.42
+      },
+      "Prop54_exact_inputs": {
+        "C_star1_over_Ccon": 23050.9,
+        "C_star2_over_Ccon2_using_Cmode": 4837813.52,
+        "C_star2_over_Ccon2_using_BoundC": 4545157.47,
+        "M_j_L1_at_Lambda_1e_4": 8565.66
+      },
+      "C_star1_table1_over_Ccon": 30000.0,
+      "C_star2_table1_over_Ccon2": 5000000.0,
+      "C_star2_margin_rounded_pct": 1.359,
+      "C_def_eps_from_table1_inputs": "1.357152e+35",
+      "C_def_eps_from_exact_Ccon": "1.259221e+35",
+      "C_def_eps_table1_bound": "2.00e+35",
+      "C_A_table1_bound": "8.00e+36",
+      "c_1_main_from_table1_inputs": "9.731763e-19",
+      "c_1_main_from_exact_inputs": "1.169657e-18",
+      "c_1_table1_bound": "5.00e-19",
+      "c_2_main_from_table1_inputs": "8.216156e-19",
+      "c_2_lin": "2.060439e-16",
+      "c_2_a_big": "5.580357e-17",
+      "c_2_table1_bound": "5.00e-19",
+      "k_0_exact_Ccon": 19926,
+      "k_0_upper_Ccon_2_1e10": 19528,
+      "k_0_table1": 19926,
+      "c_3_small_k_unrounded": "5.390145e-20",
+      "c_3_Lambda_big": "8.928571e-17",
+      "c_3_lin": "2.976190e-16",
+      "c_3_main": "2.122146e-14",
+      "c_3_table1_bound": "1.00e-20",
+      "all_table1_inequalities_hold": true
+    },
+    "corollary_A1_2_half_integer": {
+      "two_neg_2_5": 0.75785828,
+      "ratio_at_k1": 1.148698,
+      "ratio_at_k2": 0.966591,
+      "naive_from_c_1e_20_gives": "7.578583e-21",
+      "naive_from_c_1e_20_fails_for_k_ge_2": true,
+      "true_from_unrounded_c3_5_39e_20": "4.084966e-20",
+      "true_exceeds_1e_20": true,
+      "large_k_ge_20000_true_coeff": "6.766592e-17",
+      "large_k_ge_20000_exceeds_5e_18": true
+    },
+    "corollary_A1_3_cstar_off_by_one": {
+      "paper_defines_cstar_as_lim_W2": true,
+      "standard_identity": "lim_{delta->0+} W_2(k - delta) = k^2 - M(k) = c*_std(k) + 1",
+      "k2_check": {
+        "cstar_std_2": 2,
+        "lim_W2_2_minus": 3,
+        "difference": 1
+      },
+      "unconditional_positive_threshold_k_for_5e_19": "6.349604e+48",
+      "unconditional_half_coeff_threshold_k_for_5e_19": "4.031747e+49",
+      "half_c1_from_table1_rounded": "4.865882e-19",
+      "half_c1_from_table1_ge_5e_19": false,
+      "half_c1_from_exact_unrounded": "5.848283e-19",
+      "half_c1_from_exact_ge_5e_19": true
+    }
+  },
+  "upper_bound_section3": {
+    "lemma_3_1_exact_area_cases": 180,
+    "lemma_3_1_max_rel_err": 6.208661816861935e-16,
+    "lemma_3_1_exact_area_passes": true,
+    "section_3_3_tested_points": 84,
+    "section_3_3_failures": [],
+    "max_C_over_envelope": 317928.97,
+    "max_C_over_x_3_5_all_delta_in_0_1": 231987.64,
+    "small_x_le_10000_grid_coeff": 79.6214,
+    "all_below_1e6": true
+  },
+  "quadrature_and_ibp": {
+    "max_abs_m_over_sin2": 1.0,
+    "min_neg_m_over_theta2_le_0_01": 0.999814,
+    "near_lattice_cos_sq_0_42pi_times_0_993": 0.061414,
+    "four_corner_ibp_lhs": 0.06600729,
+    "four_corner_ibp_rhs": 0.0659303,
+    "four_corner_ibp_abs_diff": 7.698e-05,
+    "four_corner_ibp_matches": true
+  },
+  "negative_controls": {
+    "ctrl1_naive_c_1e_20_fails_at_k2": true,
+    "ctrl2_cstar_std_differs_from_lim_W2_at_k2": true,
+    "ctrl3_mutated_lemma_3_1_detected": true,
+    "ctrl4_k0_sensitive_to_Ccon_rounding": true
+  }
+}

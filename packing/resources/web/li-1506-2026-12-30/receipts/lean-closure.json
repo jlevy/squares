@@ -1,0 +1,683 @@
+{
+  "kind": "lean-import-closure/v1",
+  "source_url": "https://github.com/lixc21/square-packing",
+  "commit": "4070f3cc76f126a5db341c4f28f7589e13ab83e0",
+  "tree": "346053c13e495fd4b3f945d1c6c3d983760637ca",
+  "root": ".",
+  "targets": [
+    "SquarePacking"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "packages": [
+    {
+      "name": "mathlib",
+      "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "input_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    {
+      "name": "plausible",
+      "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "input_rev": "main"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "input_rev": "main"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "input_rev": "main"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "input_rev": "main"
+    },
+    {
+      "name": "aesop",
+      "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "input_rev": "master"
+    },
+    {
+      "name": "Qq",
+      "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "input_rev": "master"
+    },
+    {
+      "name": "batteries",
+      "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "input_rev": "main"
+    },
+    {
+      "name": "Cli",
+      "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+      "input_rev": "v4.36.0"
+    }
+  ],
+  "libraries": [
+    "SquarePacking"
+  ],
+  "modules": [
+    {
+      "module": "SquarePacking",
+      "path": "SquarePacking.lean",
+      "blob": "9a21d0843a8c6d217475295acef88289e5cd625b",
+      "bytes": 41,
+      "lines": 3,
+      "imports": [
+        "SquarePacking.Main"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Basic",
+      "path": "SquarePacking/Basic.lean",
+      "blob": "4700a89f54bba5ed8a3f9b8353c4002305465d99",
+      "bytes": 17237,
+      "lines": 352,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.CharacteristicFlow",
+      "path": "SquarePacking/CharacteristicFlow.lean",
+      "blob": "d7f3d8ccc7c9c2104f10f322f8229499bd11cb71",
+      "bytes": 247088,
+      "lines": 3114,
+      "imports": [
+        "SquarePacking.Lower.RigidityHelpers"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Foundations",
+      "path": "SquarePacking/Foundations.lean",
+      "blob": "40b4905af4740ad17ed40ef494f2ab603576aff0",
+      "bytes": 178274,
+      "lines": 2457,
+      "imports": [
+        "SquarePacking.Lower.OrientationRigidity",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+        "Mathlib.MeasureTheory.Function.Floor"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.LevelSetMask",
+      "path": "SquarePacking/LevelSetMask.lean",
+      "blob": "ee98cdfb331e0f609a13c71835bfa07dbf76f9ed",
+      "bytes": 118741,
+      "lines": 1579,
+      "imports": [
+        "SquarePacking.Lower.ConvolutionPoincare"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.AngleAndWedge",
+      "path": "SquarePacking/Lower/AngleAndWedge.lean",
+      "blob": "5d9484dea2aa2fd7102f916c2872303ce049560a",
+      "bytes": 79124,
+      "lines": 1209,
+      "imports": [
+        "SquarePacking.Lower.Geometry",
+        "Mathlib.Analysis.Real.Pi.Bounds"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.BadSets",
+      "path": "SquarePacking/Lower/BadSets.lean",
+      "blob": "120f5ca05d98badee80388526987cefacc5a260b",
+      "bytes": 77646,
+      "lines": 1080,
+      "imports": [
+        "SquarePacking.Lower.SmoothedMode"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.ConvolutionPoincare",
+      "path": "SquarePacking/Lower/ConvolutionPoincare.lean",
+      "blob": "8027bde11c8e4fa00fe4cb403be276a0412151b8",
+      "bytes": 123060,
+      "lines": 1601,
+      "imports": [
+        "SquarePacking.Lower.Quadrature"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.FlowEngine",
+      "path": "SquarePacking/Lower/FlowEngine.lean",
+      "blob": "9bfbd340657dc4292dd15aef62ec70fe861f465f",
+      "bytes": 133388,
+      "lines": 1805,
+      "imports": [
+        "SquarePacking.LevelSetMask",
+        "Mathlib.MeasureTheory.Function.Jacobian",
+        "Mathlib.MeasureTheory.Function.JacobianOneDim",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.Geometry",
+      "path": "SquarePacking/Lower/Geometry.lean",
+      "blob": "7129acc00689a5a64f012f264f7ade7f9703bfed",
+      "bytes": 101946,
+      "lines": 1648,
+      "imports": [
+        "SquarePacking.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Pow",
+        "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.OrientationRigidity",
+      "path": "SquarePacking/Lower/OrientationRigidity.lean",
+      "blob": "023af88fd275eec8e22acc6b14024e28c580ea7b",
+      "bytes": 48846,
+      "lines": 721,
+      "imports": [
+        "SquarePacking.Lower.AngleAndWedge"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.PhaseDefect",
+      "path": "SquarePacking/Lower/PhaseDefect.lean",
+      "blob": "2c0dc6865b762a1752aaabce39b249bd538e8439",
+      "bytes": 197639,
+      "lines": 2450,
+      "imports": [
+        "SquarePacking.Lower.BadSets"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.PredictedPhase",
+      "path": "SquarePacking/Lower/PredictedPhase.lean",
+      "blob": "ccd46097faa98a5a68f0a8b91f8e01340eba7f0d",
+      "bytes": 119998,
+      "lines": 1520,
+      "imports": [
+        "SquarePacking.Lower.FlowEngine"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.Quadrature",
+      "path": "SquarePacking/Lower/Quadrature.lean",
+      "blob": "4aa2768c19979bf0538fb3a7b0d2460d66fedd26",
+      "bytes": 137764,
+      "lines": 1902,
+      "imports": [
+        "SquarePacking.Foundations",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.RigidityHelpers",
+      "path": "SquarePacking/Lower/RigidityHelpers.lean",
+      "blob": "edcc6c37cbb6ff3c570a1b2c8d42874dfcb3724b",
+      "bytes": 141024,
+      "lines": 1789,
+      "imports": [
+        "SquarePacking.Lower.PhaseDefect"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Lower.SmoothedMode",
+      "path": "SquarePacking/Lower/SmoothedMode.lean",
+      "blob": "f11f25c0fdd379dcf009798a6662fc338844bbb3",
+      "bytes": 176496,
+      "lines": 1992,
+      "imports": [
+        "SquarePacking.Lower.PredictedPhase"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.LowerBound",
+      "path": "SquarePacking/LowerBound.lean",
+      "blob": "cc14de0663f7471bedcd40149e93cd7b75fccae7",
+      "bytes": 89580,
+      "lines": 1216,
+      "imports": [
+        "SquarePacking.CharacteristicFlow"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.Main",
+      "path": "SquarePacking/Main.lean",
+      "blob": "6a5e8928c2b0c19c0fdfbb6adde355e854d01bf9",
+      "bytes": 2884,
+      "lines": 57,
+      "imports": [
+        "SquarePacking.UpperBound",
+        "SquarePacking.LowerBound"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.UpperBound",
+      "path": "SquarePacking/UpperBound.lean",
+      "blob": "dae6faf48e82ceac7860265754a6dad006533905",
+      "bytes": 78226,
+      "lines": 1242,
+      "imports": [
+        "SquarePacking.UpperBound.TrapezoidChunk"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.UpperBound.BentCutBlock",
+      "path": "SquarePacking/UpperBound/BentCutBlock.lean",
+      "blob": "87f0b6e5636fbd16d96998f3171698873e044878",
+      "bytes": 71910,
+      "lines": 1248,
+      "imports": [
+        "SquarePacking.UpperBound.RegionPacking"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.UpperBound.RegionPacking",
+      "path": "SquarePacking/UpperBound/RegionPacking.lean",
+      "blob": "3fce099579274aff8cfa0f07bd9f41ed877aeee6",
+      "bytes": 28119,
+      "lines": 533,
+      "imports": [
+        "SquarePacking.Basic"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.UpperBound.TrapezoidChain",
+      "path": "SquarePacking/UpperBound/TrapezoidChain.lean",
+      "blob": "395723ceddf8e7089e2aaa386eaa33eb0444ecf1",
+      "bytes": 65981,
+      "lines": 1054,
+      "imports": [
+        "SquarePacking.UpperBound.BentCutBlock"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePacking.UpperBound.TrapezoidChunk",
+      "path": "SquarePacking/UpperBound/TrapezoidChunk.lean",
+      "blob": "aede16b080eea4ad448a0431fa43e6607f542c37",
+      "bytes": 213237,
+      "lines": 3226,
+      "imports": [
+        "SquarePacking.UpperBound.TrapezoidChain"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    }
+  ],
+  "missing": [],
+  "external": {
+    "Mathlib": 22
+  },
+  "escapes": {
+    "\\bsorry\\b": 0,
+    "^\\s*axiom\\b": 0,
+    "\\bnative_decide\\b": 0,
+    "\\bofReduceBool\\b": 0,
+    "\\bimplemented_by\\b": 0,
+    "@\\[extern": 0,
+    "debug\\.skipKernelTC": 0,
+    "\\bunsafe\\b": 0,
+    "\\+native\\b": 0,
+    "\\bnative\\s*:=\\s*true\\b": 0,
+    "\\breduce(?:Bool|Nat)\\b": 0,
+    "\\btrustCompiler\\b": 0
+  },
+  "scope": [
+    "SquarePacking.lean",
+    "SquarePacking/Basic.lean",
+    "SquarePacking/CharacteristicFlow.lean",
+    "SquarePacking/Foundations.lean",
+    "SquarePacking/LevelSetMask.lean",
+    "SquarePacking/Lower/AngleAndWedge.lean",
+    "SquarePacking/Lower/BadSets.lean",
+    "SquarePacking/Lower/ConvolutionPoincare.lean",
+    "SquarePacking/Lower/FlowEngine.lean",
+    "SquarePacking/Lower/Geometry.lean",
+    "SquarePacking/Lower/OrientationRigidity.lean",
+    "SquarePacking/Lower/PhaseDefect.lean",
+    "SquarePacking/Lower/PredictedPhase.lean",
+    "SquarePacking/Lower/Quadrature.lean",
+    "SquarePacking/Lower/RigidityHelpers.lean",
+    "SquarePacking/Lower/SmoothedMode.lean",
+    "SquarePacking/LowerBound.lean",
+    "SquarePacking/Main.lean",
+    "SquarePacking/UpperBound.lean",
+    "SquarePacking/UpperBound/BentCutBlock.lean",
+    "SquarePacking/UpperBound/RegionPacking.lean",
+    "SquarePacking/UpperBound/TrapezoidChain.lean",
+    "SquarePacking/UpperBound/TrapezoidChunk.lean",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain"
+  ]
+}

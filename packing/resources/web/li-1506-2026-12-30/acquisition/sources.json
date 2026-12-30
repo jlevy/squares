@@ -1,0 +1,61 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-30T03:42Z",
+  "git_scope": "A blob-filtered clone of lixc21/square-packing (git clone --filter=blob:none) checked out at 4070f3cc76f126a5db341c4f28f7589e13ab83e0 (2026-12-30T11:15:06+08:00, 'Initial release: three-phase wasted area for 2D unit-square packing'), the revision jlevy/squares#1506 pins, the repository's only commit and its head by git ls-remote at 03:42:15Z. Retained: every file of the tree but .gitignore (150 bytes), namely the README, CITATION.cff and the dual licence; the manuscript paper/main (LaTeX and PDF); the build pins lean-toolchain, lakefile.toml and lake-manifest.json; and the whole Lean library, the root SquarePacking.lean and the 22 modules under SquarePacking/, 23 modules and 33,798 lines, whose root imports all of them. The repository holds no axioms file and no verification script. The import closure of SquarePacking, read from Git objects, is receipts/lean-closure.json. Nothing in this acquisition ran upstream code.",
+  "sources": [
+    {
+      "id": "li-1506",
+      "source_url": "https://github.com/lixc21/square-packing",
+      "source_ref": "4070f3cc76f126a5db341c4f28f7589e13ab83e0",
+      "source_commit": "4070f3cc76f126a5db341c4f28f7589e13ab83e0",
+      "committed_utc": "2026-12-30T03:15:06Z",
+      "git_tree": "346053c13e495fd4b3f945d1c6c3d983760637ca",
+      "archived_path": "packing/resources/web/li-1506-2026-12-30/square-packing",
+      "subtree_manifest": "packing/resources/web/li-1506-2026-12-30/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "CITATION.cff",
+        "LICENSE",
+        "README.md",
+        "SquarePacking.lean",
+        "SquarePacking/Basic.lean",
+        "SquarePacking/CharacteristicFlow.lean",
+        "SquarePacking/Foundations.lean",
+        "SquarePacking/LevelSetMask.lean",
+        "SquarePacking/Lower/AngleAndWedge.lean",
+        "SquarePacking/Lower/BadSets.lean",
+        "SquarePacking/Lower/ConvolutionPoincare.lean",
+        "SquarePacking/Lower/FlowEngine.lean",
+        "SquarePacking/Lower/Geometry.lean",
+        "SquarePacking/Lower/OrientationRigidity.lean",
+        "SquarePacking/Lower/PhaseDefect.lean",
+        "SquarePacking/Lower/PredictedPhase.lean",
+        "SquarePacking/Lower/Quadrature.lean",
+        "SquarePacking/Lower/RigidityHelpers.lean",
+        "SquarePacking/Lower/SmoothedMode.lean",
+        "SquarePacking/LowerBound.lean",
+        "SquarePacking/Main.lean",
+        "SquarePacking/UpperBound.lean",
+        "SquarePacking/UpperBound/BentCutBlock.lean",
+        "SquarePacking/UpperBound/RegionPacking.lean",
+        "SquarePacking/UpperBound/TrapezoidChain.lean",
+        "SquarePacking/UpperBound/TrapezoidChunk.lean",
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain",
+        "paper/main.pdf",
+        "paper/main.tex"
+      ],
+      "subtree_file_count": 31,
+      "subtree_total_bytes": 3318793,
+      "retained_file_count": 31,
+      "retained_total_bytes": 3318793,
+      "compressed": [],
+      "pinned_only": [],
+      "license": "Dual statement by Xingchen Li (LICENSE): Creative Commons Attribution 4.0 International (CC BY 4.0) for the manuscript and documentation (paper/, README.md, CITATION.cff), and the MIT License for the Lean 4 formalization code (SquarePacking/, lakefile.toml, lean-toolchain, lake-manifest.json); the root SquarePacking.lean, which the path list omits, is Lean code, and the statement applies its licences 'according to content type'. No file of the tree states AI assistance.",
+      "claims": [
+        "jlevy/squares#1506: for every integer k >= 2 and every 0 < delta <= 1/2, c_lb G(k, delta) <= W(k - delta) <= C_ub G(k, delta), where G(k, delta) = max(k^{3/8}, k^{6/11} delta^{3/11}, k^{3/5} delta^{2/5}), c_lb = 8.2251e-171 and C_ub = 2e24 are explicit rationals in Lean (SquarePacking.main_three_phase_theorem and main_three_phase_packing_theorem, SquarePacking/Main.lean), and c = 1e-20, C = 1e6 in the manuscript (paper/main.tex, Theorem 1.1 and Corollary A.1).",
+        "jlevy/squares#1506: W(k + 1/2) >= 2^{-2/5} c_lb k^{3/5} for every k >= 1 from SquarePacking.minWastedArea_three_fifths_lb, and 1e-20 k^{3/5} in the manuscript (Q-004); W(k - delta) <= C_ub k^{3/5} for 0 < delta <= 1/2 (explicit_three_fifths_ub, minWastedArea_three_fifths_ub), and W(x) <= 1e6 x^{3/5} for every real x >= 1 in the manuscript only (Q-005); and W(k - delta) >= c_phase1 k^{3/8} (SquarePacking.phase_I_lower_bound), hence c*(k) >= 5e-19 k^{3/8} for every k >= 2 in the manuscript's notation (Q-010)."
+      ]
+    }
+  ]
+}

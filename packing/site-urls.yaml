@@ -14942,6 +14942,14 @@ urls:
   first_published: '2026-10-13'
   lastmod: '2026-10-22'
   status: live
+- path: profiles/xingchen-li.html
+  canonical: profiles/xingchen-li.html
+  kind: page
+  generator: devtools.render_contributors:contributor_pages
+  producer: overview
+  first_published: '2026-10-13'
+  lastmod: '2026-10-22'
+  status: live
 - path: profiles/yohei-nakajima.html
   canonical: profiles/yohei-nakajima.html
   kind: page

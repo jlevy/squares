@@ -1,0 +1,41 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/render_asymptotics.py
+  - packing/devtools/site_urls.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Round 1 review fixes for Review A (A1-A8) and Review B (B1-B7) on pull request 1508,
+  committed at b2efd5f4f1 on intake/2026-12-30-pass. Fixes A-032/A-045/A-048 Lean
+  declaration names and namespaces (B1), A-045/A-048 local retained paper paths (B2, with
+  new test_retrieved_local_paths_exist), #1506's description of A-048's Lean L >= 2000^5
+  threshold and prose splice in packing/campaign/result-requests.yaml (B3), #1434/#1435
+  rung attribution (B7), executive frontier hero card quantifiers and conditionality on
+  A-024 (A4/B4), Figure 2 milestone filtering and Two-sided direction chips in
+  packing/devtools/render_asymptotics.py and asymptotic-waste-bounds.schema.yaml (A2/B6),
+  A-052/A-054 crossover orders (B5), Q-021 self-consistency and Q-010 pending_review
+  status (A3), reader-prose audit-mechanics cleanup with automated HTMLParser guard
+  (A1/A8), visible regime Unicode math (A5), li-1506 manifest lean-closure.json path
+  (A6), and exact measured asymptotics.html size 1,160,056 bytes (89,944 headroom) in
+  packing/devtools/site_urls.py and docs/project/site-urls.md (A7). No register entry in
+  results.yaml, evidence entry, rung, case record, house, drawing, verified lane or n = 11
+  bound changes, and no paper's methods, citations or layout change. Measured at
+  b2efd5f4f1 against origin/main (8341927b10): devtools.compare_paper_renders rendered all
+  four papers into empty site directories with Google Chrome (SQPACK_CHROMIUM), twice from
+  this tree and once with origin/main's copies swapped in of the five modified candidate
+  inputs (result-requests.yaml, hakan-karakus.md, render_asymptotics.py, site_urls.py,
+  tex_plain.py): all four papers are byte-identical across all three renders (55, 43, 43
+  and 43 files). No PDF was printed; each prints from that HTML, and every paper keeps its
+  version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.
