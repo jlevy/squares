@@ -1,0 +1,257 @@
+'SquarePacking.main_three_phase_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.main_three_phase_packing_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minWastedArea_three_fifths_ub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.three_phase_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minWastedArea_three_phase_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.three_phase_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minWastedArea_three_phase_ub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.phase_I_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.phase_II_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.phase_III_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.explicit_three_fifths_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minWastedArea_three_fifths_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.explicit_three_eighths_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minWastedArea_three_eighths_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.explicit_three_fifths_ub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.explicit_three_fifths_ub_all_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minWastedArea_three_fifths_ub_all_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.standardDeficiency_plus_one_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.standardDeficiency_ge_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.standardDeficiency_ge_half_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.wastedArea_half_int_ge_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.wastedArea_half_int_three_fifths_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minWastedArea_half_int_three_fifths_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minBoxSide_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minBoxSide_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minBoxSide_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minBoxSide_le_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.sqrt_le_minBoxSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.standardDeficiency_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.le_standardDeficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.standardDeficiency_lt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minBoxSide_sub_standardDeficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minBoxSide_sub_standardDeficiency_succ_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minBoxSide_sub_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.one_le_standardDeficiency_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minWastedArea_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.minWastedArea_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.wastedArea_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.c_lb_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.C_ub_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.C_three_fifths_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.c_half_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.c_phase1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquarePacking.main_three_phase_theorem : ∀ (k : ℕ),
+  2 ≤ k →
+    ∀ (δ : ℝ),
+      0 < δ →
+        δ ≤ 1 / 2 →
+          SquarePacking.c_lb * SquarePacking.threePhaseEnvelope k δ ≤ SquarePacking.minWastedArea (↑k - δ) ∧
+            SquarePacking.minWastedArea (↑k - δ) ≤ SquarePacking.C_ub * SquarePacking.threePhaseEnvelope k δ
+SquarePacking.main_three_phase_packing_theorem : ∀ (k : ℕ),
+  2 ≤ k →
+    ∀ (δ : ℝ),
+      0 < δ →
+        δ ≤ 1 / 2 →
+          (∀ (P : SquarePacking.Packing (↑k - δ)),
+              SquarePacking.c_lb * SquarePacking.threePhaseEnvelope k δ ≤ SquarePacking.wastedArea P) ∧
+            ∃ P, SquarePacking.wastedArea P ≤ SquarePacking.C_ub * SquarePacking.threePhaseEnvelope k δ
+SquarePacking.minWastedArea_three_fifths_ub : ∀ (k : ℕ),
+  2 ≤ k → ∀ (δ : ℝ), 0 < δ → δ ≤ 1 / 2 → SquarePacking.minWastedArea (↑k - δ) ≤ SquarePacking.C_ub * ↑k ^ (3 / 5)
+@SquarePacking.three_phase_lower_bound : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ ≤ 1 / 2 →
+          ∀ (P : SquarePacking.Packing (↑k - δ)),
+            SquarePacking.c_lb * SquarePacking.threePhaseEnvelope k δ ≤ SquarePacking.wastedArea P
+@SquarePacking.minWastedArea_three_phase_lb : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ ≤ 1 / 2 → SquarePacking.c_lb * SquarePacking.threePhaseEnvelope k δ ≤ SquarePacking.minWastedArea (↑k - δ)
+SquarePacking.three_phase_upper_bound : ∀ (k : ℕ),
+  2 ≤ k →
+    ∀ (δ : ℝ),
+      0 < δ → δ ≤ 1 / 2 → ∃ P, SquarePacking.wastedArea P ≤ SquarePacking.C_ub * SquarePacking.threePhaseEnvelope k δ
+SquarePacking.minWastedArea_three_phase_ub : ∀ (k : ℕ),
+  2 ≤ k →
+    ∀ (δ : ℝ),
+      0 < δ →
+        δ ≤ 1 / 2 → SquarePacking.minWastedArea (↑k - δ) ≤ SquarePacking.C_ub * SquarePacking.threePhaseEnvelope k δ
+@SquarePacking.phase_I_lower_bound : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ ≤ 1 / 2 →
+          ∀ (P : SquarePacking.Packing (↑k - δ)), SquarePacking.c_phase1 * ↑k ^ (3 / 8) ≤ SquarePacking.wastedArea P
+@SquarePacking.phase_II_lower_bound : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ ≤ 35 / 100 →
+          ∀ (P : SquarePacking.Packing (↑k - δ)),
+            SquarePacking.c_phase2 * min (↑k * δ) (↑k ^ (6 / 11) * δ ^ (3 / 11)) ≤ SquarePacking.wastedArea P
+@SquarePacking.phase_III_lower_bound : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ ≤ 1 / 2 →
+          ↑k ^ (-3 / 7) ≤ δ →
+            ∀ (P : SquarePacking.Packing (↑k - δ)),
+              SquarePacking.c_phase3 * (↑k ^ (3 / 5) * δ ^ (2 / 5)) ≤ SquarePacking.wastedArea P
+@SquarePacking.explicit_three_fifths_lb : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ ≤ 1 / 2 →
+          ∀ (P : SquarePacking.Packing (↑k - δ)),
+            SquarePacking.c_lb * (↑k ^ (3 / 5) * δ ^ (2 / 5)) ≤ SquarePacking.wastedArea P
+@SquarePacking.minWastedArea_three_fifths_lb : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      0 < δ → δ ≤ 1 / 2 → SquarePacking.c_lb * (↑k ^ (3 / 5) * δ ^ (2 / 5)) ≤ SquarePacking.minWastedArea (↑k - δ)
+@SquarePacking.explicit_three_eighths_lb : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ ≤ 1 / 2 →
+          ∀ (P : SquarePacking.Packing (↑k - δ)), SquarePacking.c_lb * ↑k ^ (3 / 8) ≤ SquarePacking.wastedArea P
+@SquarePacking.minWastedArea_three_eighths_lb : ∀ {k : ℕ},
+  2 ≤ k → ∀ {δ : ℝ}, 0 < δ → δ ≤ 1 / 2 → SquarePacking.c_lb * ↑k ^ (3 / 8) ≤ SquarePacking.minWastedArea (↑k - δ)
+SquarePacking.explicit_three_fifths_ub : ∀ (k : ℕ),
+  2 ≤ k → ∀ (δ : ℝ), 0 < δ → δ ≤ 1 / 2 → ∃ P, SquarePacking.wastedArea P ≤ SquarePacking.C_ub * ↑k ^ (3 / 5)
+SquarePacking.explicit_three_fifths_ub_all_real : ∀ (x : ℝ),
+  1 ≤ x → ∃ P, SquarePacking.wastedArea P ≤ SquarePacking.C_three_fifths * x ^ (3 / 5)
+SquarePacking.minWastedArea_three_fifths_ub_all_real : ∀ (x : ℝ),
+  1 ≤ x → SquarePacking.minWastedArea x ≤ SquarePacking.C_three_fifths * x ^ (3 / 5)
+SquarePacking.standardDeficiency_plus_one_ge : ∀ (k : ℕ),
+  2 ≤ k → SquarePacking.c_phase1 * ↑k ^ (3 / 8) ≤ ↑(SquarePacking.standardDeficiency k) + 1
+SquarePacking.standardDeficiency_ge_sub_one : ∀ (k : ℕ),
+  2 ≤ k → SquarePacking.c_phase1 * ↑k ^ (3 / 8) - 1 ≤ ↑(SquarePacking.standardDeficiency k)
+SquarePacking.standardDeficiency_ge_half_of_pos : ∀ (k : ℕ),
+  2 ≤ k →
+    1 ≤ SquarePacking.standardDeficiency k →
+      SquarePacking.c_phase1 / 2 * ↑k ^ (3 / 8) ≤ ↑(SquarePacking.standardDeficiency k)
+SquarePacking.wastedArea_half_int_ge_quarter : ∀ (k : ℕ) (P : SquarePacking.Packing (↑k + 1 / 2)),
+  1 / 4 ≤ SquarePacking.wastedArea P
+@SquarePacking.wastedArea_half_int_three_fifths_lb : ∀ {k : ℕ},
+  1 ≤ k → ∀ (P : SquarePacking.Packing (↑k + 1 / 2)), SquarePacking.c_half * ↑k ^ (3 / 5) ≤ SquarePacking.wastedArea P
+@SquarePacking.minWastedArea_half_int_three_fifths_lb : ∀ {k : ℕ},
+  1 ≤ k → SquarePacking.c_half * ↑k ^ (3 / 5) ≤ SquarePacking.minWastedArea (↑k + 1 / 2)
+SquarePacking.minBoxSide_sq : ∀ (k : ℕ), SquarePacking.minBoxSide (k ^ 2) = ↑k
+@SquarePacking.minBoxSide_mono : ∀ {m n : ℕ}, m ≤ n → SquarePacking.minBoxSide m ≤ SquarePacking.minBoxSide n
+@SquarePacking.minBoxSide_lt_iff : ∀ {n : ℕ} {B : ℝ},
+  SquarePacking.minBoxSide n < B ↔ ∃ L, 0 ≤ L ∧ L < B ∧ ∃ P, n ≤ Finset.card (SquarePacking.Packing.squares P)
+@SquarePacking.minBoxSide_le_of_packing : ∀ {L : ℝ},
+  0 ≤ L →
+    ∀ (P : SquarePacking.Packing L) {n : ℕ},
+      n ≤ Finset.card (SquarePacking.Packing.squares P) → SquarePacking.minBoxSide n ≤ L
+SquarePacking.sqrt_le_minBoxSide : ∀ (n : ℕ), √↑n ≤ SquarePacking.minBoxSide n
+SquarePacking.standardDeficiency_mem : ∀ (k : ℕ),
+  SquarePacking.standardDeficiency k ≤ k ^ 2 ∧
+    SquarePacking.minBoxSide (k ^ 2 - SquarePacking.standardDeficiency k) = ↑k
+@SquarePacking.le_standardDeficiency : ∀ {k c : ℕ},
+  c ≤ k ^ 2 → SquarePacking.minBoxSide (k ^ 2 - c) = ↑k → c ≤ SquarePacking.standardDeficiency k
+@SquarePacking.standardDeficiency_lt_sq : ∀ {k : ℕ}, 1 ≤ k → SquarePacking.standardDeficiency k < k ^ 2
+SquarePacking.minBoxSide_sub_standardDeficiency : ∀ (k : ℕ),
+  SquarePacking.minBoxSide (k ^ 2 - SquarePacking.standardDeficiency k) = ↑k
+@SquarePacking.minBoxSide_sub_standardDeficiency_succ_lt : ∀ {k : ℕ},
+  1 ≤ k → SquarePacking.minBoxSide (k ^ 2 - (SquarePacking.standardDeficiency k + 1)) < ↑k
+@SquarePacking.minBoxSide_sub_eq_iff : ∀ {k c : ℕ},
+  c ≤ k ^ 2 → (SquarePacking.minBoxSide (k ^ 2 - c) = ↑k ↔ c ≤ SquarePacking.standardDeficiency k)
+@SquarePacking.one_le_standardDeficiency_iff : ∀ {k : ℕ},
+  1 ≤ k → (1 ≤ SquarePacking.standardDeficiency k ↔ SquarePacking.minBoxSide (k ^ 2 - 1) = ↑k)
+@SquarePacking.minWastedArea_le : ∀ {L : ℝ} (P : SquarePacking.Packing L),
+  SquarePacking.minWastedArea L ≤ SquarePacking.wastedArea P
+SquarePacking.minWastedArea_nonneg : ∀ (L : ℝ), 0 ≤ SquarePacking.minWastedArea L
+@SquarePacking.wastedArea_nonneg : ∀ {L : ℝ} (P : SquarePacking.Packing L), 0 ≤ SquarePacking.wastedArea P
+SquarePacking.c_lb_pos : 0 < SquarePacking.c_lb
+SquarePacking.C_ub_pos : 0 < SquarePacking.C_ub
+SquarePacking.C_three_fifths_pos : 0 < SquarePacking.C_three_fifths
+SquarePacking.c_half_pos : 0 < SquarePacking.c_half
+SquarePacking.c_phase1_pos : 0 < SquarePacking.c_phase1
+structure SquarePacking.UnitSquare : Type
+number of parameters: 0
+fields:
+  SquarePacking.UnitSquare.center : Fin 2 → ℝ
+  SquarePacking.UnitSquare.angle : ℝ
+constructor:
+  SquarePacking.UnitSquare.mk (center : Fin 2 → ℝ) (angle : ℝ) : SquarePacking.UnitSquare
+def SquarePacking.UnitSquare.openRegion : SquarePacking.UnitSquare → Set (Fin 2 → ℝ) :=
+fun q =>
+  {x |
+    have dx := x 0 - SquarePacking.UnitSquare.center q 0;
+    have dy := x 1 - SquarePacking.UnitSquare.center q 1;
+    have u := Real.cos (SquarePacking.UnitSquare.angle q) * dx + Real.sin (SquarePacking.UnitSquare.angle q) * dy;
+    have v := -Real.sin (SquarePacking.UnitSquare.angle q) * dx + Real.cos (SquarePacking.UnitSquare.angle q) * dy;
+    |u| < 1 / 2 ∧ |v| < 1 / 2}
+structure SquarePacking.Packing (L : ℝ) : Type
+number of parameters: 1
+fields:
+  SquarePacking.Packing.squares : Finset SquarePacking.UnitSquare
+  SquarePacking.Packing.inBox : ∀ q ∈ SquarePacking.Packing.squares self,
+      ∀ x ∈ SquarePacking.UnitSquare.openRegion q, 0 ≤ x 0 ∧ x 0 ≤ L ∧ 0 ≤ x 1 ∧ x 1 ≤ L
+  SquarePacking.Packing.pairwiseDisjoint : Set.PairwiseDisjoint (↑(SquarePacking.Packing.squares self))
+      SquarePacking.UnitSquare.openRegion
+constructor:
+  SquarePacking.Packing.mk {L : ℝ} (squares : Finset SquarePacking.UnitSquare)
+    (inBox : ∀ q ∈ squares, ∀ x ∈ SquarePacking.UnitSquare.openRegion q, 0 ≤ x 0 ∧ x 0 ≤ L ∧ 0 ≤ x 1 ∧ x 1 ≤ L)
+    (pairwiseDisjoint : Set.PairwiseDisjoint (↑squares) SquarePacking.UnitSquare.openRegion) : SquarePacking.Packing L
+def SquarePacking.wastedArea : {L : ℝ} → SquarePacking.Packing L → ℝ :=
+fun {L} P => L ^ 2 - ↑(Finset.card (SquarePacking.Packing.squares P))
+def SquarePacking.minWastedArea : ℝ → ℝ :=
+fun L => sInf (Set.range fun P => SquarePacking.wastedArea P)
+def SquarePacking.minBoxSide : ℕ → ℝ :=
+fun n => sInf {L | 0 ≤ L ∧ ∃ P, n ≤ Finset.card (SquarePacking.Packing.squares P)}
+def SquarePacking.standardDeficiency : ℕ → ℕ :=
+fun k => sSup {c | c ≤ k ^ 2 ∧ SquarePacking.minBoxSide (k ^ 2 - c) = ↑k}
+def SquarePacking.threePhaseEnvelope : ℕ → ℝ → ℝ :=
+fun k δ => max (↑k ^ (3 / 8)) (max (↑k ^ (6 / 11) * δ ^ (3 / 11)) (↑k ^ (3 / 5) * δ ^ (2 / 5)))
+def SquarePacking.c_lb : ℝ :=
+min (SquarePacking.c_phase1 / 3) (min SquarePacking.c_phase2 SquarePacking.c_phase3)
+def SquarePacking.c_phase1 : ℝ :=
+min (SquarePacking.c_floor / 2) (min (1 / 112) (min (1 / (15 * SquarePacking.C_con)) SquarePacking.r_phase1))
+def SquarePacking.c_phase2 : ℝ :=
+min (33 / (89600 * SquarePacking.C_AS))
+  (min (899 / (1600 * (1 + 40 / 3 * SquarePacking.C_flux + 1 / 64 * SquarePacking.C_con))) SquarePacking.r_phase2)
+def SquarePacking.c_phase3 : ℝ :=
+min (SquarePacking.c_phase1 / 2)
+  (min (395 / (1024000 * SquarePacking.C_AS)) (min (18 / (25 * (1 + SquarePacking.C_rig1))) SquarePacking.r_phase3_pow))
+def SquarePacking.c_half : ℝ :=
+93 / 10 ^ 10
+def SquarePacking.r_phase1 : ℝ :=
+276 / 10 ^ 9
+def SquarePacking.r_phase2 : ℝ :=
+384 / 10 ^ 11
+def SquarePacking.r_phase3_pow : ℝ :=
+17 / 10 ^ 8
+def SquarePacking.C_ub : ℝ :=
+52
+def SquarePacking.C_three_fifths : ℝ :=
+15
+def SquarePacking.c_floor : ℝ :=
+min (1 / 2) (min (3 / (160 * SquarePacking.C_AS)) (min (1 / 16) (1 / (5 * SquarePacking.C_con))))
+def SquarePacking.C_con : ℝ :=
+2 * SquarePacking.K1_mol2D * 125 * (4 / 5) + SquarePacking.C_pair
+def SquarePacking.C_AS : ℝ :=
+4 * SquarePacking.C_con
+SquarePacking.main_three_phase_theorem : ∀ (k : ℕ),
+  (2 : ℕ) ≤ k →
+    ∀ (δ : ℝ),
+      (0 : ℝ) < δ →
+        δ ≤ (1 / 2 : ℝ) →
+          SquarePacking.c_lb * SquarePacking.threePhaseEnvelope k δ ≤ SquarePacking.minWastedArea (↑k - δ) ∧
+            SquarePacking.minWastedArea (↑k - δ) ≤ SquarePacking.C_ub * SquarePacking.threePhaseEnvelope k δ
+SquarePacking.minWastedArea_three_fifths_ub_all_real : ∀ (x : ℝ),
+  (1 : ℝ) ≤ x → SquarePacking.minWastedArea x ≤ SquarePacking.C_three_fifths * x ^ (3 / 5 : ℝ)
+SquarePacking.standardDeficiency_plus_one_ge : ∀ (k : ℕ),
+  (2 : ℕ) ≤ k → SquarePacking.c_phase1 * ↑k ^ (3 / 8 : ℝ) ≤ ↑(SquarePacking.standardDeficiency k) + (1 : ℝ)
+SquarePacking.standardDeficiency_ge_half_of_pos : ∀ (k : ℕ),
+  (2 : ℕ) ≤ k →
+    (1 : ℕ) ≤ SquarePacking.standardDeficiency k →
+      SquarePacking.c_phase1 / (2 : ℝ) * ↑k ^ (3 / 8 : ℝ) ≤ ↑(SquarePacking.standardDeficiency k)
+@SquarePacking.minWastedArea_half_int_three_fifths_lb : ∀ {k : ℕ},
+  (1 : ℕ) ≤ k → SquarePacking.c_half * ↑k ^ (3 / 5 : ℝ) ≤ SquarePacking.minWastedArea (↑k + (1 / 2 : ℝ))
+def SquarePacking.threePhaseEnvelope : ℕ → ℝ → ℝ :=
+fun k δ => max (↑k ^ (3 / 8 : ℝ)) (max (↑k ^ (6 / 11 : ℝ) * δ ^ (3 / 11 : ℝ)) (↑k ^ (3 / 5 : ℝ) * δ ^ (2 / 5 : ℝ)))

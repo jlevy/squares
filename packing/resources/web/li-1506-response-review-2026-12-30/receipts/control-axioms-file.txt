@@ -1,0 +1,9 @@
+mutant_changed_lines=1
+mutant_changed_at=13c13
+axioms_same_exit=0 (expected 0)
+'SquarePacking.main_three_phase_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+WORK/tmp.jY3RkRs4YS/mut/R1506bCtl/AxiomsMutant.lean:14:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.main_three_phase_theorem' depends on axioms: [propext, Classical.choice]
++ info: 'SquarePacking.main_three_phase_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms_mutant_exit=1 (expected 1)

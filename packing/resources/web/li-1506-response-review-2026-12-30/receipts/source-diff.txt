@@ -1,0 +1,108 @@
+# git log of lixc21/square-packing (all refs), then the diff 4070f3c..a6a3603
+a6a3603ede7bb017d347fc2098c80bb73d2e2c48 2026-12-31T01:43:36+08:00 2026-12-31T01:43:36+08:00 Xingchen Li | Tighten explicit constants, add all-real x >= 1 and deficiency bounds, axioms check, and CI
+4070f3cc76f126a5db341c4f28f7589e13ab83e0 2026-12-30T09:26:56+08:00 2026-12-30T11:15:06+08:00 Xingchen Li | Initial release: three-phase wasted area for 2D unit-square packing
+
+ .github/workflows/lean.yml                        |   21 +
+ README.md                                         |   27 +-
+ SquarePacking/Axioms.lean                         |   59 +++
+ SquarePacking/Basic.lean                          |  155 +++++-
+ SquarePacking/CharacteristicFlow.lean             | 3039 +++++++++++++++++++++++++++++++++++++++++++++++--------------------------------------------------------------
+ SquarePacking/Foundations.lean                    | 2552 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------------
+ SquarePacking/LevelSetMask.lean                   |  606 +++++++++++-----------
+ SquarePacking/Lower/AngleAndWedge.lean            |  533 +++++++++++++------
+ SquarePacking/Lower/BadSets.lean                  |  363 +++++++++++--
+ SquarePacking/Lower/ConvolutionPoincare.lean      | 1060 +++++++++++++++++++++++---------------
+ SquarePacking/Lower/FlowEngine.lean               |  438 +++++++++-------
+ SquarePacking/Lower/Geometry.lean                 |  752 ++++++++++++++++++++++++++-
+ SquarePacking/Lower/OrientationRigidity.lean      | 1661 +++++++++++++++++++++++++++++++++++++-----------------------
+ SquarePacking/Lower/PhaseDefect.lean              |  379 +++++++-------
+ SquarePacking/Lower/PredictedPhase.lean           |  146 +++---
+ SquarePacking/Lower/Quadrature.lean               |  542 ++++++++++++++++----
+ SquarePacking/Lower/RigidityHelpers.lean          |  182 ++++---
+ SquarePacking/Lower/SmoothedMode.lean             |  273 +++++-----
+ SquarePacking/LowerBound.lean                     | 1314 +++++++++++++++++++++++++++++++++++------------
+ SquarePacking/Main.lean                           |    8 +-
+ SquarePacking/UpperBound.lean                     | 1310 ++++-------------------------------------------
+ SquarePacking/UpperBound/BentCutBlock.lean        |  514 +++++++++++++++++++
+ SquarePacking/UpperBound/Depth1Oracle.lean        | 1177 ++++++++++++++++++++++++++++++++++++++++++
+ SquarePacking/UpperBound/Depth2Engine.lean        | 1160 ++++++++++++++++++++++++++++++++++++++++++
+ SquarePacking/UpperBound/OdeGlide.lean            | 3935 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ SquarePacking/UpperBound/SingleVerticalBlock.lean |  762 ++++++++++++++++++++++++++++
+ SquarePacking/UpperBound/ThreeFifths.lean         | 1784 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ SquarePacking/UpperBound/ThreePhaseLarge.lean     | 1310 +++++++++++++++++++++++++++++++++++++++++++++++
+ SquarePacking/UpperBound/ThreePhaseMid.lean       | 2136 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ SquarePacking/UpperBound/TrapezoidChain.lean      |  275 ++++++++++
+ SquarePacking/UpperBound/TrapezoidChunk.lean      | 3226 -------------------------------------------------------------------------------------------------------------------
+ paper/main.pdf                                    |  Bin 679520 -> 746413 bytes
+ paper/main.tex                                    | 1857 +++++++++++++++++++++++++++++++++----------------------------------
+ 33 files changed, 23058 insertions(+), 10498 deletions(-)
+
+# numstat (added, removed, path)
+21	0	.github/workflows/lean.yml
+22	5	README.md
+59	0	SquarePacking/Axioms.lean
+153	2	SquarePacking/Basic.lean
+1312	1727	SquarePacking/CharacteristicFlow.lean
+1851	701	SquarePacking/Foundations.lean
+307	299	SquarePacking/LevelSetMask.lean
+367	166	SquarePacking/Lower/AngleAndWedge.lean
+313	50	SquarePacking/Lower/BadSets.lean
+657	403	SquarePacking/Lower/ConvolutionPoincare.lean
+245	193	SquarePacking/Lower/FlowEngine.lean
+727	25	SquarePacking/Lower/Geometry.lean
+1025	636	SquarePacking/Lower/OrientationRigidity.lean
+192	187	SquarePacking/Lower/PhaseDefect.lean
+77	69	SquarePacking/Lower/PredictedPhase.lean
+438	104	SquarePacking/Lower/Quadrature.lean
+102	80	SquarePacking/Lower/RigidityHelpers.lean
+141	132	SquarePacking/Lower/SmoothedMode.lean
+980	334	SquarePacking/LowerBound.lean
+6	2	SquarePacking/Main.lean
+105	1205	SquarePacking/UpperBound.lean
+514	0	SquarePacking/UpperBound/BentCutBlock.lean
+1177	0	SquarePacking/UpperBound/Depth1Oracle.lean
+1160	0	SquarePacking/UpperBound/Depth2Engine.lean
+3935	0	SquarePacking/UpperBound/OdeGlide.lean
+762	0	SquarePacking/UpperBound/SingleVerticalBlock.lean
+1784	0	SquarePacking/UpperBound/ThreeFifths.lean
+1310	0	SquarePacking/UpperBound/ThreePhaseLarge.lean
+2136	0	SquarePacking/UpperBound/ThreePhaseMid.lean
+275	0	SquarePacking/UpperBound/TrapezoidChain.lean
+0	3226	SquarePacking/UpperBound/TrapezoidChunk.lean
+-	-	paper/main.pdf
+905	952	paper/main.tex
+
+# name-status
+A	.github/workflows/lean.yml
+M	README.md
+A	SquarePacking/Axioms.lean
+M	SquarePacking/Basic.lean
+M	SquarePacking/CharacteristicFlow.lean
+M	SquarePacking/Foundations.lean
+M	SquarePacking/LevelSetMask.lean
+M	SquarePacking/Lower/AngleAndWedge.lean
+M	SquarePacking/Lower/BadSets.lean
+M	SquarePacking/Lower/ConvolutionPoincare.lean
+M	SquarePacking/Lower/FlowEngine.lean
+M	SquarePacking/Lower/Geometry.lean
+M	SquarePacking/Lower/OrientationRigidity.lean
+M	SquarePacking/Lower/PhaseDefect.lean
+M	SquarePacking/Lower/PredictedPhase.lean
+M	SquarePacking/Lower/Quadrature.lean
+M	SquarePacking/Lower/RigidityHelpers.lean
+M	SquarePacking/Lower/SmoothedMode.lean
+M	SquarePacking/LowerBound.lean
+M	SquarePacking/Main.lean
+M	SquarePacking/UpperBound.lean
+M	SquarePacking/UpperBound/BentCutBlock.lean
+A	SquarePacking/UpperBound/Depth1Oracle.lean
+A	SquarePacking/UpperBound/Depth2Engine.lean
+A	SquarePacking/UpperBound/OdeGlide.lean
+A	SquarePacking/UpperBound/SingleVerticalBlock.lean
+A	SquarePacking/UpperBound/ThreeFifths.lean
+A	SquarePacking/UpperBound/ThreePhaseLarge.lean
+A	SquarePacking/UpperBound/ThreePhaseMid.lean
+M	SquarePacking/UpperBound/TrapezoidChain.lean
+D	SquarePacking/UpperBound/TrapezoidChunk.lean
+M	paper/main.pdf
+M	paper/main.tex
