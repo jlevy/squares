@@ -3,17 +3,20 @@ type: is
 id: is-01mapcxskvkkpkfdyf3f4razxn
 title: "Import Joost de Winter: s(341) <= 18.936435544052, a certified packing built from Nevska's 304 (#1443) with a row of 37, by Gemini Neon, JoostdeWinter/square-packing n341 at 4a6ea01 (first in 801599e); tie within 4e-12 with a Kaggle score whose coordinates are not public, order against #1422 and #1279, Nevska's credit and the 325-1024 partition path for the owner (#1448)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 3
-delegate: lane-i-1225
+version: 4
+delegate: lane-bm-1230
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-25T10:46:10.299Z
-updated_at: 2026-12-27T18:50:53.062Z
+updated_at: 2026-12-30T02:44:12.013Z
+started_at: 2026-12-30T02:44:12.013Z
 ---
 Triage (stage 1) of jlevy/squares#1448, entered in packing/campaign/result-requests.yaml with triage pending by lane-i-1225 (think-cko6) on 25 December 2026. Joost de Winter reports s(341) <= 18.936435544052 (rounded up; exact side 591763610751613/31250000000000 = 18.936435544051616), a certified packing that starts from Nevska's (Jeoffrey Dewever) packing of 304 (#1443), adds a row of 37 squares and is optimized again, made by Gemini Neon and checked by Claude Opus 5.6, with a .pin certificate, a Witness/v2 file and two integer checkers in n341/ of JoostdeWinter/square-packing. The issue links tree/main; this lane pins the head 4a6ea0134d7c72ff1d7f2255d597e2cd94510a4b (09:38:04Z on 25 December 2026), whose n341/ (11 files, 285,883 bytes) is unchanged since 801599ee1bdecb2228fcf93977fbcf4e1034846b (09:24:57Z), the commit that adds it. Main: 341 is beyond 324; the standing side is 4735464339740911/250000000000000 = 18.941857358963645 (Sergio Fernández Rubio (GeiserX)) in the published partition, manifest.json SHA-256 f99bcc1a...e5; the claim is 0.005421814912 below it and below Göbel's 10 + 13√2/2 = 19.1924. Nothing retained, checked or run.
 

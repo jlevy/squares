@@ -3,17 +3,20 @@ type: is
 id: is-01mapcxnf8b2nwa6t4c2dhpn1p
 title: "Import Hakan Karakuş: exact values s(281) = 17 and s(316) = 18, the cases k = 17 and 18 of s(k^2-8) = k, by directional-selector certificates refitted from Vachharajani's side-16 table, checked by a new C++ subdivision with the coverage outside Lean, Hakkush-07/square-packing eded2dc; registration before an audit of the checker (as think-6vw5 asks for #1424), the family statement and credit for the owner (#1447)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 3
-delegate: lane-i-1225
+version: 4
+delegate: lane-bm-1230
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-25T10:46:06.056Z
-updated_at: 2026-12-25T16:42:59.777Z
+updated_at: 2026-12-30T02:44:12.994Z
+started_at: 2026-12-30T02:44:12.993Z
 ---
 Triage (stage 1) of jlevy/squares#1447, entered in packing/campaign/result-requests.yaml with triage pending by lane-i-1225 (think-cko6) on 25 December 2026. Hakan Karakuş (Hakkush-07) reports s(281) = 17 and s(316) = 18, the cases k = 17 and 18 of s(k^2 - 8) = k, by directional-selector certificates (line integrals plus point masses) of total mass 280378745800/997920000 = 280.963149150 and 315326047760/997920000 = 315.983293009, refitted from Poojan Vachharajani's side-16 table of #1444 (T-531), with continuous coverage checked by a new C++ subdivision (verify.cpp, adapted from the seven-deletion checker of #1333) and a Lean deduction (Selectors.lean) that takes the mass and the coverage as hypotheses. Pinned at Hakkush-07/square-packing eded2dcbab72b6fbb4a9354e29db55b1489490a9 (the head, 08:42:42Z on 25 December 2026), verification/external/eight-deletions/selectors (17 files, 1,516,225 bytes). Main: 16.97 <= s(281) <= 17 (T-441) and 17.975 <= s(316) <= 18 (T-457), V3/C3 lower lanes, the grid above; no other report of either exact value in result-requests.yaml. Nothing retained, checked or run.
 
