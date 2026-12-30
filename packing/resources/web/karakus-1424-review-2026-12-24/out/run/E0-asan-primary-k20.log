@@ -1,0 +1,18 @@
+# 2026-12-30T06:05:32Z asan_k20.sh cover_k20.txt 
+# sha256 49e035fd26a5aed6b96421d79c6671b73d11fbcbfb4bc140f6820af75f326616
+# binary sha256 9a428d241788014114fbf411e876f5ae8a2eb024823a36efd46356e0785a0d04, limit 4000 CPU-s
+K^2 - total mass = 19792606921024 / 2473901162496 = 8.000564946198008..., so c = 8
+column  1/10  bounds 10442789  certified 5238625  outside 4419
+column  2/10  bounds 22296078  certified 11182513  outside 8812
+column  3/10  bounds 33060278  certified 16581860  outside 13198
+column  4/10  bounds 44698133  certified 22417960  outside 17733
+column  5/10  bounds 56657757  certified 28414708  outside 22741
+column  6/10  bounds 68625240  certified 34415167  outside 28186
+column  7/10  bounds 81075898  certified 40657150  outside 33758
+column  8/10  bounds 94990777  certified 47630891  outside 40035
+column  9/10  bounds 109093337  certified 54698390  outside 46477
+column 10/10  bounds 113299292  certified 56795568  outside 96956
+roots 388800 splits 56503724 first 49333128 paired 7462440 outside 96956 open 0 minimum 18617
+PASS: s(392) = 20
+# user 464.645 s, sys 0.587 s, wall 482.188 s
+# exit 0

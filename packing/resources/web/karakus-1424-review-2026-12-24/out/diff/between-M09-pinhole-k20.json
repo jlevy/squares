@@ -1,0 +1,18 @@
+{
+ "corpus": "pinhole-k20.json",
+ "table_sha256": "8dee8baa7114fdd1bfd3b9a5bdd6d335ae7a687105a876487f95cf27d8176fee",
+ "slack": 2097152,
+ "boxes": 600,
+ "boxes_where_a_bound_differs": 3,
+ "boxes_where_V_differs": 144,
+ "largest_difference_of_a_bound_ticks": {
+  "paired": 2,
+  "first_order": 2,
+  "area_value": 0
+ },
+ "variation_V_ticks_per_unit": {
+  "largest_fall": 2,
+  "largest_rise": 0
+ },
+ "least_ratio_of_V": 0.9999999999999001
+}

@@ -1,0 +1,151 @@
+Findings of the stage 4 review of issue 1424 (lane-r1424), frozen before the review
+document was finished. 2026-12-30 UTC. Receipts under out/. A draft of the document, with
+blanks for the runs still going, was begun while those runs finished; this file was
+written from the receipts.
+
+F1  The complete runs reproduce (replayed here). The folder's driver verify.py, unmodified,
+    with --all --jobs 1, an empty environment and no network interface, built the
+    unmodified verify.c with gcc 13.3.0 and ran the primary and the alternate subdivision
+    over the three tables in one process on one thread: exit 0, 2,497.9 CPU-s. Roots,
+    splits, first-order leaves, paired leaves, skips, bounds, least accepted bound:
+      19 primary    314928  99257674  89965698  9523917   82987  198747289   1538
+      19 alternate  361584  97247423  88500343  8982286  126378  194730052    138
+      20 primary    388800  56503724  49333128  7462440   96956  113299292  18617
+      20 alternate  446400  55056824  48215379  7226345   61500  110498548   2411
+      21 primary    470448  55392922  47456273  8249429  157668  111098624    437
+      21 alternate  540144  53935109  46228215  8129840  117198  108293164   4078
+    736,667,969 bounds in all. Every count equals PROOF.md section 6, the folder's README
+    and the issue. Last lines PASS: s(353) = 19, PASS: s(392) = 20, PASS: s(433) = 21
+    (out/run/driver-all.log). The reporter's timings and the linked CI run: not checked.
+
+F2  Identity (verified here). Commit 182e9237...; folder tree 2d30df8f...; 13 files; the
+    three table digests equal those in audit.py. cover.h 871c0e65...9d07 (418 lines),
+    verify.c 3a190a01...62a0 (105 lines). At the repository's head fb098468 of 30 December
+    the folder's cover.h, verify.c, verify.py, audit.py, probe.c and the three tables are
+    the same Git blobs; Check.lean, PROOF.md (one link) and README.md (three lines)
+    changed, and selectors/ (17 files, issue 1447) was added (out/identity.txt).
+
+F3  The masses (verified here). 218321375876563/618475290624 = 352.999350477...,
+    15152622782459/38654705664 = 391.999435053..., 267798996828677/618475290624 =
+    432.998700010...; k^2 - 8 less the mass 6.495e-4, 5.649e-4, 1.300e-3; c = 8. By this
+    lane's program, the C loader, audit.py and Check.lean run here (out/table/shape-*.json,
+    out/lean/check.log).
+
+F4  The verifier is not the audited checker (verified by reading and by diff). cover.h
+    differs from de Winter's src/cover.h in 79 lines and verify.c from his src/search.c in
+    15: the mesh as a parameter (CELL_BITS, SUBCELLS, FC, STEP), TIME_PAD and CLEARANCE
+    scaled with it, SLACK, the sides, two root partitions, one added refusal. The line part
+    is asa.jp's audited code with the mesh substituted; the area part is de Winter's
+    crossing estimate, which the review of issue 1416 reported apart.
+
+F5  No defect found in cover.h and verify.c (verified by reading, every line). Mesh
+    constants; crossing times and padding; the radius test; the jump tables; the knots of
+    pairmin; index ranges; rounding direction; overflow traps; the loader; coverage of the
+    reduced domain by both partitions; the symmetry reduction; the skip; termination.
+
+F6  The rounding allowance (verified by reading; recomputed; measured). Each crossing
+    time is low by less than M + 1 = 49 or 25 ticks, at most tau = 64 or 32: a bound per
+    crossing, as PROOF.md section 5 uses it. Its estimate recomputed: 67,620 ticks at side
+    19 and 19,050 at side 21; totals below 74,000 and 26,000 against SLACK 2,097,152
+    (primary) and 33,554,432 (alternate). Measured: at 15,100 boxes of one position the
+    area value was at most 6 ticks above and 11 below exact; with SLACK set to 0 (M06) no
+    bound exceeded an exact value by more than 7 ticks on any of 16 corpora, and by more
+    than 4 on the three tables (out/diff/run-*.json, out/diff/mutations.json).
+
+F7  The bounds against exact values (verified here). 31,505 boxes on the three tables: no
+    bound above an exact value, no area value below its allowance. The 300 boxes nearest a
+    violation on each table, at 59 points each (53,100 points): none. Largest fall of the
+    area against its allowance: 0.84 (side 19), 0.62 (side 20), 0.981 (side 21). pairmin
+    against the least of its integrand: 40,000 pairs, never above
+    (out/diff/run-k*.json, deep-k*.json, pairmin-k*.json).
+
+F8  Planted errors (verified here). Thirteen copies of cover.h with one error each
+    (programs/mutation-NN.diff), on 16 corpora. Violations, sides 19 / 20 / 21 on the
+    three tables unless a corpus is named:
+      M01 crossing charges J and A zero            3985 / 3798 / 3565
+      M02 charge per line a quarter                39 / 34 / 34
+      M03 half-diagonal jump dropped               0 / 0 / 0; pinhole 575 (19), 814 (20)
+      M04 radius test against the old cell         0 / 0 / 0; pinhole 683 (19), 1001 (20)
+      M05 pairmin knots on the old mesh            2 / 1 / 2; pairmin alone 5871, 4071 of 20000
+      M06 SLACK zero                               0 / 0 / 0; rough 67 (19), 261 (20)
+      M07 remainder and density change dropped     30 / 30 / 20
+      M08 addend walk in old cells                 2 / 1 / 0
+      M09 TIME_PAD zero                            0 on every corpus
+      M10 crossing step for the old cell           26914 / 26864 / 27447
+      M11 remainder of a line end alone dropped    0 / 2 / 1; stripe 4 (19), 9 (20)
+      M12 density change alone dropped             12 / 12 / 11
+      M13 angular charge A alone dropped           389 / 335 / 268
+    The unchanged verifier: 0 on every corpus. Twelve of thirteen detected. M09 changes no
+    bound by more than 5 ticks on 38,605 boxes (out/diff/between-M09-*.json), which the
+    allowance of 2,097,152 covers: it cannot be detected by a test of bounds. M03 is the
+    mutation the review of 1416 could not detect; M11 the term the review of 1405 could
+    not see dropped.
+
+F9  Against the audited checker on one measure (verified here). De Winter's side-22 table
+    cut to side 20 and 19, at mesh 12 for asa.jp's verify_exact.c and repeated at mesh 24
+    and 48 for this verifier: 3,502 and 2,100 boxes; area value within 9 and 8 ticks;
+    gradients within 2 ticks per unit; the small-tilt line part equal on every box;
+    variation of this verifier over the audited one 0.21 and 0.24 in the median; neither
+    above an exact value (out/diff/versus-k20.json, versus-k19.json).
+
+F10 Damaged tables (verified here). Refused on reading: asymmetric, negative, too large,
+    short, mass with c = 7, mass with c = 10, changed mesh in the header, extra number,
+    side-20 table to the side-21 binary. Refused by the search with "unresolved box":
+    corner block zero (least square 1 - 2.0e-2), corner quarter block zero (1 - 9.5e-5),
+    block (0,0) down 1 per cent (1 - 1.9e-4), blocks (1,3),(3,1) down 1 per cent
+    (1 - 4.6e-3), line 1 down 2 per cent (1 - 2.0e-2), block (4,4) down 30 parts in a
+    million (1 - 7.16e-6; root 130,246, lower estimate -3 ticks, 77.3 CPU-s). Block (4,4)
+    down 15 parts in a million (least known 1 + 2.57e-6): PASS, 113,420,928 bounds. The
+    driver refuses a file with the same numbers and one more newline by its hash
+    (out/controls/, out/damaged/).
+
+F11 Outside the verifier (verified here; evidence at points only). Upright limits:
+    2,985,984 / 831,744 / 921,600, none below 1, least excess 1.090e-5 / 1.230e-5 /
+    1.700e-5. Small-tilt limits on the mesh: 187,489 / 52,441 / 58,081 starts, least
+    7.389e-6 at (3,7), 1.180e-5 at (5,3), 1.681e-5 at (5,2), equal to the driver's; exact
+    tilted squares at u = 2^-36 within 8e-12 of them. 31,301 exact squares, none below 1.
+    The two exact values PROOF.md section 6 states are returned. asa.jp's checker has mesh
+    12 as a constant and the tables are not constant on blocks of that mesh. The greatest
+    tables of mesh 12 below the certificates are not covers (least upright excess -0.196,
+    -0.080, -0.011). The cut of de Winter's side-22 table to side 21 has mass 432.9901 and
+    is not a cover (700 upright limits below 1, least -0.0130; 931 of 10,482 exact squares
+    below 1). No table equals the cut of the one above it (48 cells of side 19 excepted).
+
+F12 Lean (verified here; built). Lean 4.36.0, Mathlib fc4f59e5 with its cache; lake build
+    SquarePacking.Finite.EightDeletions: completed, 5,863 jobs, 11 modules of the
+    repository, 2,177 lines. minimumSide_353, _392, _433: from w.mass = (an integer) and
+    w.Covers, minimumSide n = k. Axioms of each, of Table.exact_side, exists_tilted and
+    minimumSide_eight_deletions: propext, Classical.choice, Quot.sound. Covers is the
+    external coverage hypothesis: closed tile in the closed board, sine and cosine of the
+    angle not zero. No Lean term ties a file to w; Check.lean, run here, prints the three
+    masses. Word search over the 11 modules: none of sorry, axiom, native_decide, unsafe,
+    implemented_by, opaque, macro, elab, #eval, IO (out/lean/).
+
+F13 What the claim rests on (the main limit). One C program's PASS per side. The program
+    is audited by reading and by test, not proved; no second implementation of the
+    coverage decision exists; the two subdivisions are one program.
+
+F14 Small things in the source (notes). verify.c:101 prints "open 0" as a literal and
+    verify.py:52-54 checks it. The primary build has no bounds checking (verify.py:18) and
+    neither build covers the heap arrays (cover.h:51-52); under the address sanitizer the
+    primary verifier completes side 20 (464.6 CPU-s) and side 19 (1,240.6 CPU-s) with the
+    counts of F1, exit 0 and no report (out/run/E0-asan-*.log). NJ is written in cover.h:43 and again in
+    verify.py:42. A number too long for long long is undefined for fscanf in the standard
+    (cover.h:347). The comment at cover.h:10 and PROOF.md section 5 state the mass unit
+    differently. PROOF.md section 1 states coverage inside the open board; the program
+    and Lean take the closed one.
+
+F15 This lane's slips, none changing a result. r1424_plant.py block lowered part of a
+    diagonal block twice (corrected, control repeated). The first rough tables exceeded
+    k^2 in mass and were refused (remade). A helper paused itself once (jobs continued).
+    The frozen plan's disclosure names a model.
+
+F16 Disclosure. Reviewer: Claude. The reporter's assistants: ChatGPT and Codex. asa.jp's
+    checker: Claude Opus 5.6, by the review of 1399. De Winter's faster check: GPT-6.3
+    Astra, by the review of 1416. Both earlier audits: Claude.
+
+CPU on 30 December: about 9,200 s, 2.6 CPU-hours of 20 allowed: the driver run 2,498 s;
+the two sanitizer runs 1,705 s; exact values for the corpora on the three tables 1,729 s,
+for the built corpora 1,250 s, for the dense samples 735 s; table checks 460 s; damaged
+tables through the verifier 308 s; Lean 107 s; the rest about 360 s. The work of 24
+December was not timed.

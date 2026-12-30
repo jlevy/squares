@@ -1,0 +1,50 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/contributors/people/hakan-karakus.md
+  - packing/contributors/people/xingchen-li.md
+  - packing/devtools/render_asymptotics.py
+  - packing/devtools/site_urls.py
+  - packing/devtools/tex_plain.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Intake pass of 30 December 2026 on intake/2026-12-30-pass (9b5428a70d, continuing from
+  claude/determined-rubin-yjfy2a 65a82ec1b9): lands four blind Stage 4 mathematical and
+  static Lean 4 reviews for #1491 (think-5u5y, A-047), #1492/#1493 (think-9mpy/think-hd1g,
+  A-048 subsuming A-045 and A-032), #1505 (think-is5b, A-049/A-050) and #1506 (think-o8tz,
+  A-051..A-054) with their retained receipt packets; promotes those nine rows from pending
+  intake to review-audited in packing/frontier/asymptotic-waste-bounds.yaml, updates
+  packing/frontier/open-questions.yaml, packing/devtools/render_asymptotics.py,
+  packing/devtools/templates/asymptotics-article.md and packing/devtools/tex_plain.py
+  (adding \liminf/\limsup plain-text formatting), raises PAGE_BUDGET_EXCEPTIONS for
+  asymptotics.html in packing/devtools/site_urls.py from 1,100,000 to 1,250,000 bytes
+  (measured 1,159,748 bytes), adds contributor profile packing/contributors/people/xingchen-li.md
+  (registered in site-urls.yaml) and GitHub/X handles in hakan-karakus.md, fixes
+  bibliography credit lineage for [Li three-phase wasted area Lean 2026-12-30], and
+  updates packing/campaign/result-requests.yaml (#1434, #1435, #1491-#1493, #1505, #1506)
+  and packing/campaign/intake-watch.yaml. No register entry in results.yaml, evidence
+  entry, rung, case record, house, drawing, verified lane or n = 11 bound changes, and no
+  paper's methods, citations or layout change. Measured at 9b5428a70d against origin/main
+  (8341927b10): devtools.compare_paper_renders rendered all four papers into empty site
+  directories with Google Chrome (SQPACK_CHROMIUM), twice from this tree and once with
+  origin/main's copies swapped in of the five modified candidate inputs
+  (result-requests.yaml, hakan-karakus.md, render_asymptotics.py, site_urls.py,
+  tex_plain.py): all four papers are byte-identical across all three renders (55 files for
+  the explainer and 43 files for each of the other three). A companion render comparing
+  the tree with packing/contributors/people/xingchen-li.md present versus absent confirmed
+  0 file differences across all four papers (55, 43, 43, 43 files). The site deploys
+  continuously from main and needs no release disposition; its asymptotics and contributor
+  pages update with main. No PDF was printed; each prints from that HTML, and every paper
+  keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

@@ -1,0 +1,7 @@
+--- cover.h
++++ cover.h (M05)
+@@ -237,2 +237,2 @@
+-    if (lb >= 0) for (i64 k = lo >> FC; (k << FC) <= hi; k++) TRY(k << FC);
+-    if (la >= 0) for (i64 k = (lo + 3 * p->u0) >> FC; (k << FC) - 3 * p->u0 <= hi; k++) TRY((k << FC) - 3 * p->u0);
++    if (lb >= 0) for (i64 k = lo >> F; (k << F) <= hi; k++) TRY(k << F);
++    if (la >= 0) for (i64 k = (lo + 3 * p->u0) >> F; (k << F) - 3 * p->u0 <= hi; k++) TRY((k << F) - 3 * p->u0);

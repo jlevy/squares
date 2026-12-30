@@ -1,0 +1,49 @@
+{
+ "corpus": "rough-k20.json",
+ "table_sha256": "deec1fc2b45a6785006003ce2a6143313031bfbe04d97338a7d62fc305f4dbaf",
+ "side": 20,
+ "mesh": 24,
+ "slack": 2097152,
+ "by_kind": {
+  "random": {
+   "boxes": 1000,
+   "paired_bounds": 1000,
+   "paired_positive": 181,
+   "paired_least_exact_minus_bound": 2097147,
+   "first_order_bounds": 727,
+   "first_order_positive": 126,
+   "first_order_least_exact_minus_bound": 2097160,
+   "area_boxes": 1000,
+   "area_least_exact_minus_bound": 2097145.0,
+   "area_largest_drop_over_allowance": 0.7643713040299672
+  },
+  "point": {
+   "boxes": 3000,
+   "paired_bounds": 3000,
+   "paired_positive": 552,
+   "paired_least_exact_minus_bound": 2097146,
+   "first_order_bounds": 2231,
+   "first_order_positive": 406,
+   "first_order_least_exact_minus_bound": 2097150,
+   "area_boxes": 3000,
+   "area_least_exact_minus_bound": 2097146.0,
+   "area_value_above_exact_most": 6,
+   "area_value_below_exact_most": 11
+  },
+  "angle": {
+   "boxes": 500,
+   "paired_bounds": 500,
+   "paired_positive": 98,
+   "paired_least_exact_minus_bound": 112277675,
+   "first_order_bounds": 499,
+   "first_order_positive": 98,
+   "first_order_least_exact_minus_bound": 112277680,
+   "area_boxes": 500,
+   "area_least_exact_minus_bound": 2097147.0,
+   "area_largest_drop_over_allowance": 0.6824086798347219
+  }
+ },
+ "violations": 0,
+ "first_violations": [],
+ "cpu_seconds": 0.1
+}

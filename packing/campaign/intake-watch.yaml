@@ -5965,3 +5965,22 @@ repositories:
       December, `git log`, `git diff --stat`, `--name-status` and `--name-only`, `git rev-parse`
       of the trees, and `git show` of the README.md diff and of Diagram/Square.lean's. Not
       imported, nothing retained, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 8341927b100580865b815788b3d35fcf342c9b13
+    read_on: '2026-12-30'
+    note: >-
+      Main through pull request #1507 (8341927b10, merged 04:31:57Z on 30 December 2026):
+      records PR #1504's stage 7 replies, enters #1505 (A-049, A-050) and #1488's version 335
+      comment, and clarifies T-594's corner wording. All changes are internal to this
+      repository's intake record; nothing external to import.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 8fbd87c3e0c11ccf414bccd2a07a2c818f3f3bd2
+    read_on: '2026-12-30'
+    bead: think-x05n
+    note: >-
+      Two commits past the 740df9cd read (1eba6afdc7 at 02:58:03Z and 8fbd87c3e0 at 03:53:12Z
+      on 30 December 2026, touching 204 files strictly under lean/ and
+      notes/logic/arithmetic-clock-calibration/algebraic-ordinal-analysis/): intrinsic Laver
+      algebras, arithmetic bridge, and ordinal-analysis adapter only. Zero files changed under
+      notes/geometry/; nothing for square packing. Checked via GitHub compare API; nothing
+      retained or run.

@@ -1,0 +1,564 @@
+{
+  "kind": "r1505-static-audit/v1",
+  "commit": "fb098468dd0c894b28db1ca261bce46affb1d104",
+  "retained_file_count": 26,
+  "custody_mismatches": [],
+  "custody_pins": [
+    {
+      "path": ".github/workflows/verify.yml",
+      "bytes": 17353,
+      "sha256": "74a1bf58b40612a1e7825eba397474c18a4ee0f26f74fcf664c15dbd5c3b844c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "LICENSE-CC-BY-4.0",
+      "bytes": 14527,
+      "sha256": "419896aea50c15d6e40c5b4baf4bd346f78223b9a354c7357ad00262afdc08ec"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7033,
+      "sha256": "2db9d0851ee65f9b6086115ba796e0827b8b859e653c087cac94cea5be5c319e"
+    },
+    {
+      "path": "SquarePacking/Deficiency/Asymptotics.lean",
+      "bytes": 2758,
+      "sha256": "726323cafa7c1bebcff2f5cb55721354c1fd28ca90fbccd61d8e89c1260d4bd9"
+    },
+    {
+      "path": "SquarePacking/Deficiency/Basic.lean",
+      "bytes": 11160,
+      "sha256": "e8d8b5b1b280e079858f156e2d9677624790bb2966a9d29203fc0d498633d3bb"
+    },
+    {
+      "path": "SquarePacking/Deficiency/Coefficients/Limits.lean",
+      "bytes": 3688,
+      "sha256": "e269480128c91fb1f7256e5b535ba72501729466cc10cd13162e0fe0ca2346af"
+    },
+    {
+      "path": "SquarePacking/Deficiency/SharpLimit/Bounds.lean",
+      "bytes": 3052,
+      "sha256": "d4b3708e663d97fe5d19ea1345bce46b7589ff1badefb4f29f2386efb3dd3412"
+    },
+    {
+      "path": "SquarePacking/Deficiency/SharpLimit.lean",
+      "bytes": 4323,
+      "sha256": "cea6626ff471a9adf8488e38efb7f709314c686ac30670574f6a6ceb172c51e1"
+    },
+    {
+      "path": "SquarePacking/Deficiency/Thresholds/Basic.lean",
+      "bytes": 4897,
+      "sha256": "662e83b10049e28eee465be443b3f73bbd99c34076fef7636112dd97c5b4a5d7"
+    },
+    {
+      "path": "SquarePacking/Deficiency/Thresholds/Endpoints.lean",
+      "bytes": 5874,
+      "sha256": "1d2886fb8b0d12ac4730bc4a69e8e67067685f6d057448af4cdc47759b009846"
+    },
+    {
+      "path": "SquarePacking/Deficiency/Thresholds/Growth.lean",
+      "bytes": 7320,
+      "sha256": "9d3c06ad1b945c542d93797bc2ab464f775fbce55f03cc0c6c9589dde2fe2f4d"
+    },
+    {
+      "path": "SquarePacking/Deficiency/Thresholds/Numerical.lean",
+      "bytes": 3586,
+      "sha256": "410de89a2b6fa1e840be326a05a9c65ba429133bb698d6e2aa5a5927b8a613e5"
+    },
+    {
+      "path": "SquarePacking/Deficiency/Wall.lean",
+      "bytes": 3293,
+      "sha256": "d90582cea4ff382f7305bfdbd73f6afbc9f1ca8132c8898557037187ba3dca63"
+    },
+    {
+      "path": "SquarePacking/Deficiency/WallSequence.lean",
+      "bytes": 3580,
+      "sha256": "62cb563b05d21417d4cbbda20fcf7f5db27797659ca187b611ef87d53226978d"
+    },
+    {
+      "path": "SquarePacking/Geometry/Basic.lean",
+      "bytes": 11732,
+      "sha256": "3a100a2e454e928ab86f47b080ae29b5fff38efa7d8304a275bff9123f488394"
+    },
+    {
+      "path": "docs/grid-deficiency.md",
+      "bytes": 53962,
+      "sha256": "b23c42a017cd7f8c21dadd73ffa58839ff5dd7d344dfd58b4d1ad82f69fc3d3d"
+    },
+    {
+      "path": "docs/verification.md",
+      "bytes": 130310,
+      "sha256": "221d46bfa6597000166c25207eefad04fba4fb69925448c630ff6154b5485041"
+    },
+    {
+      "path": "lake-manifest.json",
+      "bytes": 3152,
+      "sha256": "5a74e8b8e20dce2b7734918a13289e4921529a2d69b82526806786818d4c5fcb"
+    },
+    {
+      "path": "lakefile.toml",
+      "bytes": 1311,
+      "sha256": "a07f14088251e64a78159ee03c5c6665707450d1dd9d738ad0c0ce719250fa58"
+    },
+    {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "papers/the-limiting-grid-deficiency-in-square-packing.pdf",
+      "bytes": 575806,
+      "sha256": "416ab8c0b81691f8988e526680491ac1d2ce0a40b3935553453fe56f7b7946bd"
+    },
+    {
+      "path": "papers/the-limiting-grid-deficiency-in-square-packing.tex",
+      "bytes": 140116,
+      "sha256": "9a48f7eb856779ffd29e70c318755a95642e2695f6f108c5467160e6c9d688a7"
+    },
+    {
+      "path": "verification/Axioms.lean",
+      "bytes": 661130,
+      "sha256": "c31e78169ad66d618d060c87a7e8c4bfb9881a1afe61c2791cd781b1b477858a"
+    },
+    {
+      "path": "verification/Imports.lean",
+      "bytes": 6570,
+      "sha256": "d540dc9e65448f8b1ce8e77c1fe7a0b8091a5fd6313289188e3be88775b4a418"
+    },
+    {
+      "path": "verification/Signatures.lean",
+      "bytes": 383435,
+      "sha256": "4e5fd4ad1d974b3e3f40a11c6bb9eed8de0d9edc7c4883d78f668c18dd7d8507"
+    }
+  ],
+  "closure_sharplimit_and_wallsequence": {
+    "targets": [
+      "SquarePacking.Deficiency.SharpLimit",
+      "SquarePacking.Deficiency.WallSequence"
+    ],
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "tree": "7d536467119bcfe2cdeaaee4ae91acb9f9139569",
+    "module_count": 1168,
+    "total_lines": 128118,
+    "total_bytes": 5977227,
+    "missing": [],
+    "external": {
+      "Mathlib": 2384
+    },
+    "escapes": {
+      "\\bsorry\\b": 0,
+      "^\\s*axiom\\b": 0,
+      "\\bnative_decide\\b": 0,
+      "\\bofReduceBool\\b": 0,
+      "\\bimplemented_by\\b": 0,
+      "@\\[extern": 0,
+      "debug\\.skipKernelTC": 0,
+      "\\bunsafe\\b": 0,
+      "\\+native\\b": 0,
+      "\\bnative\\s*:=\\s*true\\b": 0,
+      "\\breduce(?:Bool|Nat)\\b": 0,
+      "\\btrustCompiler\\b": 0
+    },
+    "by_library": {
+      "AboveInt": 4,
+      "SquarePacking": 1164
+    },
+    "by_namespace": {
+      "AboveInt.CoarseAboveInteger": 1,
+      "AboveInt.SignedTileBound": 1,
+      "AboveInt.SlitEnergy": 1,
+      "AboveInt.SlitStability": 1,
+      "SquarePacking.Deficiency": 342,
+      "SquarePacking.Finite": 3,
+      "SquarePacking.Fourier": 36,
+      "SquarePacking.Geometry": 17,
+      "SquarePacking.Transport": 30,
+      "SquarePacking.WastedSpace": 736
+    }
+  },
+  "closure_wallsequence_only": {
+    "targets": [
+      "SquarePacking.Deficiency.WallSequence"
+    ],
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "tree": "7d536467119bcfe2cdeaaee4ae91acb9f9139569",
+    "module_count": 1149,
+    "total_lines": 125708,
+    "total_bytes": 5870243,
+    "missing": [],
+    "external": {
+      "Mathlib": 2351
+    },
+    "escapes": {
+      "\\bsorry\\b": 0,
+      "^\\s*axiom\\b": 0,
+      "\\bnative_decide\\b": 0,
+      "\\bofReduceBool\\b": 0,
+      "\\bimplemented_by\\b": 0,
+      "@\\[extern": 0,
+      "debug\\.skipKernelTC": 0,
+      "\\bunsafe\\b": 0,
+      "\\+native\\b": 0,
+      "\\bnative\\s*:=\\s*true\\b": 0,
+      "\\breduce(?:Bool|Nat)\\b": 0,
+      "\\btrustCompiler\\b": 0
+    },
+    "by_library": {
+      "AboveInt": 4,
+      "SquarePacking": 1145
+    },
+    "by_namespace": {
+      "AboveInt.CoarseAboveInteger": 1,
+      "AboveInt.SignedTileBound": 1,
+      "AboveInt.SlitEnergy": 1,
+      "AboveInt.SlitStability": 1,
+      "SquarePacking.Deficiency": 326,
+      "SquarePacking.Fourier": 36,
+      "SquarePacking.Geometry": 17,
+      "SquarePacking.Transport": 30,
+      "SquarePacking.WastedSpace": 736
+    }
+  },
+  "modules_only_in_sharplimit": [
+    "SquarePacking.Deficiency.SharpLimit",
+    "SquarePacking.Deficiency.SharpLimit.Bounds",
+    "SquarePacking.Deficiency.Steps.Border",
+    "SquarePacking.Deficiency.Steps.Corner",
+    "SquarePacking.Deficiency.Steps.Envelope",
+    "SquarePacking.Deficiency.Steps.Intervals",
+    "SquarePacking.Deficiency.Steps.Join",
+    "SquarePacking.Deficiency.Steps.Overlap",
+    "SquarePacking.Deficiency.Thresholds.Basic",
+    "SquarePacking.Deficiency.Thresholds.Endpoints",
+    "SquarePacking.Deficiency.Thresholds.Excursions",
+    "SquarePacking.Deficiency.Thresholds.GapMean",
+    "SquarePacking.Deficiency.Thresholds.Gaps",
+    "SquarePacking.Deficiency.Thresholds.Growth",
+    "SquarePacking.Deficiency.Thresholds.Limits",
+    "SquarePacking.Deficiency.Thresholds.Numerical",
+    "SquarePacking.Finite.SevenDeletions.Charge",
+    "SquarePacking.Finite.SevenDeletions.Projection",
+    "SquarePacking.Finite.StrictCover"
+  ],
+  "aboveint_shortest_path_from_wallsequence": [
+    "SquarePacking.Deficiency.WallSequence",
+    "SquarePacking.Deficiency.WallSequence.Passage",
+    "SquarePacking.Deficiency.WallSequence.Shortfall",
+    "SquarePacking.Deficiency.WallSequence.Models",
+    "SquarePacking.Deficiency.WallSequence.Intervals",
+    "SquarePacking.Deficiency.WallSequence.Readiness",
+    "SquarePacking.Deficiency.WallSequence.Comparison",
+    "SquarePacking.Deficiency.WallSequence.Portions",
+    "SquarePacking.Deficiency.WallSequence.Uniform",
+    "SquarePacking.Deficiency.WallSequence.Charges",
+    "SquarePacking.Deficiency.WallSequence.Payments",
+    "SquarePacking.Deficiency.WallSequence.Remainder",
+    "SquarePacking.Deficiency.WallSequence.Excess",
+    "SquarePacking.Deficiency.WallSequence.Potential",
+    "SquarePacking.Deficiency.WallSequence.Orders",
+    "SquarePacking.Deficiency.WallSequence.Limits",
+    "SquarePacking.Deficiency.WallAllocation",
+    "SquarePacking.Deficiency.WallAllocation.Cut",
+    "SquarePacking.Deficiency.LocalEstimates.Drift",
+    "SquarePacking.Deficiency.LocalEstimates.Restriction",
+    "SquarePacking.WastedSpace.SharpWaste.Spans.RealBand",
+    "SquarePacking.WastedSpace.SharpWaste.VectorField",
+    "SquarePacking.WastedSpace.SharpWaste.SpeedError",
+    "SquarePacking.WastedSpace.SharpWaste.Secant",
+    "SquarePacking.WastedSpace.GridThreshold.PhaseSpeed",
+    "SquarePacking.WastedSpace.GridThreshold.Cells",
+    "AboveInt.SlitEnergy"
+  ],
+  "forbidden_sharplimit_deps_found": [],
+  "axioms_lean_total_guarded_theorems": 2823,
+  "axioms_lean_nonstandard_entries": {},
+  "target_theorem_coverage": {
+    "SquarePacking/Deficiency/Wall.lean": [
+      {
+        "theorem": "SquarePacking.Deficiency.Wall.critical_pos",
+        "in_axioms_lean": false,
+        "axioms_standard_only": false,
+        "in_signatures_lean": false
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.Wall.critical_pow",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": false
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.Wall.Budgets.coefficient",
+        "in_axioms_lean": false,
+        "axioms_standard_only": false,
+        "in_signatures_lean": false
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.Wall.coefficient_of_mesh",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.Wall.feasible_iff",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.Wall.critical_allocation",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      }
+    ],
+    "SquarePacking/Deficiency/WallSequence.lean": [
+      {
+        "theorem": "SquarePacking.Deficiency.WallSequence.obstruction",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": false
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.WallSequence.critical_le_liminf",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      }
+    ],
+    "SquarePacking/Deficiency/SharpLimit/Bounds.lean": [
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.grid_liminf",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.threshold_limsup",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.hosono_coefficient",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": false
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.grid_limsup_of_hosono",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      }
+    ],
+    "SquarePacking/Deficiency/SharpLimit.lean": [
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.grid_limit",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.threshold_limit",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.deficiency_limit",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.threshold_asymptotic",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.step_limit",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.gap_mean",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.below",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.above",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      },
+      {
+        "theorem": "SquarePacking.Deficiency.SharpLimit.critical_between",
+        "in_axioms_lean": true,
+        "axioms_standard_only": true,
+        "in_signatures_lean": true
+      }
+    ]
+  },
+  "closure_construct_scan": {
+    "set_option": {
+      "count": 7,
+      "hits": [
+        {
+          "path": "SquarePacking/Deficiency/Coefficients/Join.lean",
+          "line": 49,
+          "text": "set_option maxHeartbeats 800000 in"
+        },
+        {
+          "path": "SquarePacking/Deficiency/Steps/Join.lean",
+          "line": 22,
+          "text": "set_option maxHeartbeats 1200000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/FamilyPrice.lean",
+          "line": 53,
+          "text": "set_option maxHeartbeats 800000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/FlightLower.lean",
+          "line": 26,
+          "text": "set_option maxHeartbeats 600000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Spans/Distortion.lean",
+          "line": 57,
+          "text": "set_option maxHeartbeats 600000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Spans/ScaledEnergy.lean",
+          "line": 28,
+          "text": "set_option maxHeartbeats 1600000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Spans/ScaledJump.lean",
+          "line": 29,
+          "text": "set_option maxHeartbeats 1200000 in"
+        }
+      ]
+    },
+    "notation_syntax_macro_elab": {
+      "count": 6,
+      "hits": [
+        {
+          "path": "SquarePacking/Deficiency/WallSequence/Charges.lean",
+          "line": 21,
+          "text": "local notation \"\u2191\u2091\" => ENNReal.ofReal"
+        },
+        {
+          "path": "SquarePacking/Deficiency/WallSequence/Comparison.lean",
+          "line": 25,
+          "text": "local notation \"\u2191\u2091\" => ENNReal.ofReal"
+        },
+        {
+          "path": "SquarePacking/Deficiency/WallSequence/Passage.lean",
+          "line": 28,
+          "text": "local notation \"\u2191\u2091\" => ENNReal.ofReal"
+        },
+        {
+          "path": "SquarePacking/Deficiency/WallSequence/Payments.lean",
+          "line": 22,
+          "text": "local notation \"\u2191\u2091\" => ENNReal.ofReal"
+        },
+        {
+          "path": "SquarePacking/Deficiency/WallSequence/Shortfall.lean",
+          "line": 28,
+          "text": "local notation \"\u2191\u2091\" => ENNReal.ofReal"
+        },
+        {
+          "path": "SquarePacking/Deficiency/WallSequence/Uniform.lean",
+          "line": 21,
+          "text": "local notation \"\u2191\u2091\" => ENNReal.ofReal"
+        }
+      ]
+    },
+    "opaque": {
+      "count": 0,
+      "hits": []
+    },
+    "csimp": {
+      "count": 0,
+      "hits": []
+    },
+    "partial": {
+      "count": 0,
+      "hits": []
+    },
+    "instance": {
+      "count": 11,
+      "hits": [
+        {
+          "path": "SquarePacking/Deficiency/Ordered/Arc.lean",
+          "line": 36,
+          "text": "instance : IsFiniteMeasure unitPeriod := by"
+        },
+        {
+          "path": "SquarePacking/Deficiency/WallSequence/Projection.lean",
+          "line": 110,
+          "text": "instance projected_sFinite (j k : \u2115) : SFinite (s.projected control j k) := by"
+        },
+        {
+          "path": "SquarePacking/Fourier/MixedConvolution.lean",
+          "line": 17,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/Fourier/PackingMoments.lean",
+          "line": 16,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/Fourier/WeightedConvolution.lean",
+          "line": 22,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/Geometry/ExteriorGrid.lean",
+          "line": 57,
+          "text": "instance (a b : \u2115) : Countable (ExteriorIndex a b) := by"
+        },
+        {
+          "path": "SquarePacking/Geometry/RealExteriorGrid.lean",
+          "line": 24,
+          "text": "instance : Fintype ExteriorQuadrant :="
+        },
+        {
+          "path": "SquarePacking/Transport/RescaledFields.lean",
+          "line": 22,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/WastedSpace/Chords/Background.lean",
+          "line": 25,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/WastedSpace/GridThreshold/PhaseDerivatives.lean",
+          "line": 20,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Spans/PathArea.lean",
+          "line": 25,
+          "text": "instance pathMeasureSFinite (I G : Set \u211d) : SFinite (pathMeasure I G) := by"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "corpus": "curve-level-k20.json",
+ "table_sha256": "c2ee3389c16c4877107dc4585459f7027c1d9a51d9e4301bc0d80df2439611ec",
+ "side": 20,
+ "mesh": 24,
+ "slack": 2097152,
+ "by_kind": {
+  "curve": {
+   "boxes": 1500,
+   "paired_bounds": 1500,
+   "paired_positive": 0,
+   "paired_least_exact_minus_bound": 69458064935,
+   "first_order_bounds": 1500,
+   "first_order_positive": 0,
+   "first_order_least_exact_minus_bound": 4060400117,
+   "area_boxes": 1500,
+   "area_least_exact_minus_bound": 2097148.0,
+   "area_largest_drop_over_allowance": 2.8140823328838313e-09
+  }
+ },
+ "violations": 0,
+ "first_violations": [],
+ "cpu_seconds": 0.1
+}

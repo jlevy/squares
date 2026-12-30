@@ -1,0 +1,18 @@
+# 2026-12-30T06:01:39Z primary_k20 block44-15ppm-k20.txt 
+# sha256 1bf57fc031611bbd37af5f6da504bbaeeeb63f5efeb28ef40887b6675f361dff
+# binary sha256 fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad, limit 1500 CPU-s
+K^2 - total mass = 19792703221640 / 2473901162496 = 8.000603872820243..., so c = 8
+column  1/10  bounds 10442789  certified 5238625  outside 4419
+column  2/10  bounds 22296078  certified 11182513  outside 8812
+column  3/10  bounds 33060632  certified 16582037  outside 13198
+column  4/10  bounds 44784239  certified 22461013  outside 17733
+column  5/10  bounds 56779393  certified 28475526  outside 22741
+column  6/10  bounds 68746876  certified 34475985  outside 28186
+column  7/10  bounds 81197534  certified 40717968  outside 33758
+column  8/10  bounds 95112413  certified 47691709  outside 40035
+column  9/10  bounds 109214973  certified 54759208  outside 46477
+column 10/10  bounds 113420928  certified 56856386  outside 96956
+roots 388800 splits 56564542 first 49377545 paired 7478841 outside 96956 open 0 minimum 18425
+PASS: s(392) = 20
+# user 227.794 s, sys 0.032 s, wall 227.964 s
+# exit 0

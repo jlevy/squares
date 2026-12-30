@@ -1,0 +1,24 @@
+{
+ "corpus": "curve-stripe-k19.json",
+ "table_sha256": "8497bf81cbb9651ae002bb95978bc55181ad72714e9acd0f2f7acf4d232d4211",
+ "side": 19,
+ "mesh": 48,
+ "slack": 2097152,
+ "by_kind": {
+  "curve": {
+   "boxes": 1500,
+   "paired_bounds": 1500,
+   "paired_positive": 900,
+   "paired_least_exact_minus_bound": 7222546,
+   "first_order_bounds": 1500,
+   "first_order_positive": 908,
+   "first_order_least_exact_minus_bound": 7222555,
+   "area_boxes": 1500,
+   "area_least_exact_minus_bound": 2097148.0,
+   "area_largest_drop_over_allowance": 4.5666454237001446e-07
+  }
+ },
+ "violations": 0,
+ "first_violations": [],
+ "cpu_seconds": 0.1
+}

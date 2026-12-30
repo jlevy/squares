@@ -1,0 +1,16 @@
+{
+ "sha256": "38ff942fcc98971bf614e2a400d9bca5def81c44bf526f029c97017f615f941e",
+ "side": 20,
+ "mesh": 12,
+ "one_sided_limits": 207936,
+ "below_one": 151256,
+ "least_excess": "-5476740581/68719476736",
+ "least_excess_float": -0.07969706466246862,
+ "least_at_cells_a_side_b_side": [
+  48,
+  1,
+  48,
+  1
+ ],
+ "cpu_seconds": 0.1
+}

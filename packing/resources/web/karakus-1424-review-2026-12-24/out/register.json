@@ -1,0 +1,347 @@
+{
+ "manifest_sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5",
+ "claim": [
+  {
+   "n": 353,
+   "k": 19
+  },
+  {
+   "n": 392,
+   "k": 20
+  },
+  {
+   "n": 433,
+   "k": 21
+  }
+ ],
+ "contradictions": [],
+ "sides": [
+  {
+   "k": 19,
+   "n": 353,
+   "rows": [
+    {
+     "n": 353,
+     "d": 8,
+     "standing_side": "19",
+     "standing_tier": "grid",
+     "register_entries": [
+      {
+       "id": "T-441",
+       "kind": "lower-bound",
+       "class": "V3/C3"
+      },
+      {
+       "id": "T-454",
+       "kind": "lower-bound",
+       "class": "V3/C3"
+      }
+     ]
+    },
+    {
+     "n": 354,
+     "d": 7,
+     "standing_side": "19",
+     "standing_tier": "grid",
+     "register_entries": [
+      {
+       "id": "T-442",
+       "kind": "optimality",
+       "class": "V3/C3"
+      },
+      {
+       "id": "T-444",
+       "kind": "formalization",
+       "class": "V0/C1"
+      }
+     ]
+    },
+    {
+     "n": 355,
+     "d": 6,
+     "standing_side": "19",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 356,
+     "d": 5,
+     "standing_side": "19",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 357,
+     "d": 4,
+     "standing_side": "19",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 358,
+     "d": 3,
+     "standing_side": "19",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 359,
+     "d": 2,
+     "standing_side": "19",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 360,
+     "d": 1,
+     "standing_side": "19",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 361,
+     "d": 0,
+     "standing_side": "19",
+     "standing_tier": "grid",
+     "register_entries": []
+    }
+   ],
+   "largest_count_with_standing_side_below_k": 344,
+   "registered_lower": {
+    "T-441": "18971/1000",
+    "T-441_float": 18.971,
+    "T-458_at_k": "379/20",
+    "T-458_at_k_float": 18.95,
+    "larger": "T-441",
+    "issue_states_earlier_bound": "18971/1000",
+    "issue_figure_equals_T-441": true
+   },
+   "stated_mass": "352999350477/1000000000",
+   "n_minus_stated_mass": "649523/1000000000",
+   "n_minus_stated_mass_float": 0.000649523,
+   "stated_bounds_primary_alternate": [
+    198747289,
+    194730052
+   ],
+   "alternate_over_primary": 0.979787
+  },
+  {
+   "k": 20,
+   "n": 392,
+   "rows": [
+    {
+     "n": 392,
+     "d": 8,
+     "standing_side": "20",
+     "standing_tier": "grid",
+     "register_entries": [
+      {
+       "id": "T-441",
+       "kind": "lower-bound",
+       "class": "V3/C3"
+      },
+      {
+       "id": "T-454",
+       "kind": "lower-bound",
+       "class": "V3/C3"
+      }
+     ]
+    },
+    {
+     "n": 393,
+     "d": 7,
+     "standing_side": "20",
+     "standing_tier": "grid",
+     "register_entries": [
+      {
+       "id": "T-442",
+       "kind": "optimality",
+       "class": "V3/C3"
+      },
+      {
+       "id": "T-444",
+       "kind": "formalization",
+       "class": "V0/C1"
+      }
+     ]
+    },
+    {
+     "n": 394,
+     "d": 6,
+     "standing_side": "20",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 395,
+     "d": 5,
+     "standing_side": "20",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 396,
+     "d": 4,
+     "standing_side": "20",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 397,
+     "d": 3,
+     "standing_side": "20",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 398,
+     "d": 2,
+     "standing_side": "20",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 399,
+     "d": 1,
+     "standing_side": "20",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 400,
+     "d": 0,
+     "standing_side": "20",
+     "standing_tier": "grid",
+     "register_entries": []
+    }
+   ],
+   "largest_count_with_standing_side_below_k": 382,
+   "registered_lower": {
+    "T-441": "799/40",
+    "T-441_float": 19.975,
+    "T-458_at_k": "7981/400",
+    "T-458_at_k_float": 19.9525,
+    "larger": "T-441",
+    "issue_states_earlier_bound": "799/40",
+    "issue_figure_equals_T-441": true
+   },
+   "stated_mass": "195999717527/500000000",
+   "n_minus_stated_mass": "282473/500000000",
+   "n_minus_stated_mass_float": 0.000564946,
+   "stated_bounds_primary_alternate": [
+    113299292,
+    110498548
+   ],
+   "alternate_over_primary": 0.97528
+  },
+  {
+   "k": 21,
+   "n": 433,
+   "rows": [
+    {
+     "n": 433,
+     "d": 8,
+     "standing_side": "21",
+     "standing_tier": "grid",
+     "register_entries": [
+      {
+       "id": "T-441",
+       "kind": "lower-bound",
+       "class": "V3/C3"
+      },
+      {
+       "id": "T-454",
+       "kind": "lower-bound",
+       "class": "V3/C3"
+      }
+     ]
+    },
+    {
+     "n": 434,
+     "d": 7,
+     "standing_side": "21",
+     "standing_tier": "grid",
+     "register_entries": [
+      {
+       "id": "T-442",
+       "kind": "optimality",
+       "class": "V3/C3"
+      },
+      {
+       "id": "T-444",
+       "kind": "formalization",
+       "class": "V0/C1"
+      }
+     ]
+    },
+    {
+     "n": 435,
+     "d": 6,
+     "standing_side": "21",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 436,
+     "d": 5,
+     "standing_side": "21",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 437,
+     "d": 4,
+     "standing_side": "21",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 438,
+     "d": 3,
+     "standing_side": "21",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 439,
+     "d": 2,
+     "standing_side": "21",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 440,
+     "d": 1,
+     "standing_side": "21",
+     "standing_tier": "grid",
+     "register_entries": []
+    },
+    {
+     "n": 441,
+     "d": 0,
+     "standing_side": "21",
+     "standing_tier": "grid",
+     "register_entries": []
+    }
+   ],
+   "largest_count_with_standing_side_below_k": 423,
+   "registered_lower": {
+    "T-441": "10487/500",
+    "T-441_float": 20.974,
+    "T-458_at_k": "8801/420",
+    "T-458_at_k_float": 20.954761904761906,
+    "larger": "T-441",
+    "issue_states_earlier_bound": "10487/500",
+    "issue_figure_equals_T-441": true
+   },
+   "stated_mass": "43299870001/100000000",
+   "n_minus_stated_mass": "129999/100000000",
+   "n_minus_stated_mass_float": 0.00129999,
+   "stated_bounds_primary_alternate": [
+    111098624,
+    108293164
+   ],
+   "alternate_over_primary": 0.974748
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "corpus": "corpus-cut19.json",
+ "slack_new": 2097152,
+ "slack_old": 16384,
+ "boxes": 2100,
+ "both_prepared": 2100,
+ "paired_both": 2100,
+ "paired_new_higher": 1489,
+ "first_order_both": 1747,
+ "first_order_new_higher": 1358,
+ "largest_differences": {
+  "area_value_difference_ticks": 8,
+  "gradient_0_difference_ticks_per_unit": 1,
+  "gradient_1_difference_ticks_per_unit": 1,
+  "gradient_2_difference_ticks_per_unit": 2,
+  "line_part_small_tilt_difference_ticks": 0
+ },
+ "variation_new_over_old": {
+  "count": 4797,
+  "least": 0.00012629592939846545,
+  "median": 0.23561465788603875,
+  "largest": 307629549698.2437,
+  "above_one": 357
+ },
+ "bounds_above_an_exact_value": {
+  "new": 0,
+  "old": 0
+ }
+}

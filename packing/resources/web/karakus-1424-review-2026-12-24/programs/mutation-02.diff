@@ -1,0 +1,5 @@
+--- cover.h
++++ cover.h (M02)
+@@ -161 +161 @@
+-  i64 cx=min64(TON,(rhx+1)>>1),cy=min64(TON,(rhy+1)>>1);
++  i64 cx=min64(TON,(rhx+1)>>3),cy=min64(TON,(rhy+1)>>3);

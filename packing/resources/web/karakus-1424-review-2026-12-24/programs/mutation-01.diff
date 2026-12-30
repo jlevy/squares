@@ -1,0 +1,7 @@
+--- cover.h
++++ cover.h (M01)
+@@ -163,2 +163,2 @@
+-  e->J=(i128)jx.total*cx+(i128)jy.total*cy;
+-  e->A=shup((i128)jx.sumA*cx+(i128)jy.sumA*cy,8);
++  e->J=0;
++  e->A=0;

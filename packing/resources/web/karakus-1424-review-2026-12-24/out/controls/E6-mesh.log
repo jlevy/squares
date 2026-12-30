@@ -1,0 +1,6 @@
+# 2026-12-30T05:22:00Z primary_k20 mesh-k20.txt 
+# sha256 156c045861b149eb886e7fad7fadbb453592c14a92d54da8bd36c447ffa92978
+# binary sha256 fd0619f53753bdbda10a29d8d9bb29985fbfdfb0a11e99efc69bf72439fa05ad, limit 60 CPU-s
+REJECTED: wrong certificate type, board, mesh or scale
+# user 0.002 s, sys 0.000 s, wall 0.002 s
+# exit 1

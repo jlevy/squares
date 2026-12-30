@@ -1,0 +1,19 @@
+name = "square_packing"
+version = "0.1.0"
+keywords = ["math", "geometry", "packing"]
+defaultTargets = ["SquarePacking"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+maxHeartbeats = 800000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "SquarePacking"
+moreLeanArgs = ["-j", "2", "-s", "32768"]

@@ -1,0 +1,89 @@
+{
+  "kind": "r1505-math-checks/v1",
+  "commit": "fb098468dd0c894b28db1ca261bce46affb1d104",
+  "constants": {
+    "critical_pow8": "35184372088832/729",
+    "critical_decimal_30dp": "21.649744958009646939571857075240",
+    "hosono_diff_abs": "0E-58",
+    "margin_21_pow8_times_729": 7611507614663,
+    "margin_22_pow8_times_729": 4820139718912,
+    "hosono_normalized_error_exponent": "-1/40",
+    "threshold_limit_constant": "9/32768",
+    "gap_mean_constant": "3/4096",
+    "c_open_sq": "108/3125",
+    "c_open_decimal_20dp": "0.18590320061795601049",
+    "separated_lower_c_approx": 8.217219077813864,
+    "middle_lower_c_approx": 10.656414729341911,
+    "controls": {
+      "22_lt_c_star_rejected": true,
+      "c_star_lt_21_rejected": true,
+      "k_const_mutated_rejected": true
+    }
+  },
+  "exponents": {
+    "sec1_scales": {
+      "e": "-1/3",
+      "d": "-2/3",
+      "nu": "-5/6",
+      "mu": "-1/2",
+      "delta": "-1/12",
+      "R": "4/3",
+      "X": "5/3",
+      "k": "8/3"
+    },
+    "sec5_small_exponents": {
+      "sqrt_E_over_H": "-1/18",
+      "lam_over_Ht": "-1/36",
+      "t_sqrt_E_over_lam": "-1/36",
+      "b_sq_over_lam": "-5/9",
+      "H_b_sqrt_E": "-1/18"
+    },
+    "lean_ordered_cover_k_exponents": {
+      "B_term": "-1/96",
+      "K_term": "-5/8"
+    },
+    "sec7_to_11_checks": {
+      "inv_U_tau": "-1/90",
+      "U_over_T": "-1/72",
+      "b_short_over_delta": "-5/36",
+      "eTE_over_R": "-13/24",
+      "ehE_over_lamR": "0"
+    }
+  },
+  "ordered_covering": {
+    "o2_trials": 2000,
+    "o2_max_abs_error": 3.8838265936647076e-11,
+    "clip_and_dominant_trials": 10000,
+    "o3_trials": 5000,
+    "synthetic_single_cut": {
+      "k": 350,
+      "G_star": 0.02,
+      "Q": 0.028367,
+      "M_star": 0.01,
+      "eta_star": 0.0,
+      "split_j": 125,
+      "missed_left": 0.0,
+      "missed_right": 0.0
+    }
+  },
+  "staggered_and_jump_price": {
+    "w11_trials": 5000,
+    "priced_jump_trials": 5000,
+    "priced_jump_max_normal_ratio": 0.9994699737861807,
+    "priced_jump_max_coarse_ratio": 0.566666366981673
+  },
+  "open_list_and_four_walls": {
+    "scalar_max_checked_points": 10001,
+    "two_term_checked_points": 9999,
+    "two_term_min_strict_slack": 2.8709521228131862e-05,
+    "two_term_slack_at_b_one_eighth": 0.00488948253707977,
+    "extremizer_area": "18/125",
+    "open_list_trials": 20000,
+    "open_list_max_ratio_to_bound": 0.9999999704365348,
+    "both_sides_max_ratio_to_bound": 0.894661815471016,
+    "o23_exact_factor": 131072,
+    "amgm_exact_upper": "729/268435456",
+    "unit_equality_poly_checked_points": 1001,
+    "negative_control_c_open_tight": true
+  }
+}

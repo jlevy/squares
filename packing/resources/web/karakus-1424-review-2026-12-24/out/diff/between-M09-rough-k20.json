@@ -1,0 +1,18 @@
+{
+ "corpus": "rough-k20.json",
+ "table_sha256": "deec1fc2b45a6785006003ce2a6143313031bfbe04d97338a7d62fc305f4dbaf",
+ "slack": 2097152,
+ "boxes": 4500,
+ "boxes_where_a_bound_differs": 99,
+ "boxes_where_V_differs": 4500,
+ "largest_difference_of_a_bound_ticks": {
+  "paired": 2,
+  "first_order": 3,
+  "area_value": 0
+ },
+ "variation_V_ticks_per_unit": {
+  "largest_fall": 105,
+  "largest_rise": 0
+ },
+ "least_ratio_of_V": 0.875
+}
