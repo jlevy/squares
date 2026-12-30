@@ -5,8 +5,8 @@ title: "Intake #1506: three-phase bounds c max(k^(3/8), k^(6/11) delta^(3/11), k
 kind: task
 status: in_progress
 priority: 2
-version: 5
-delegate: coord-agy-1230
+version: 6
+delegate: coord-1225
 labels:
   - intake
   - result-import
@@ -17,7 +17,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-30T03:36:04.399Z
-updated_at: 2026-12-30T04:56:48.457Z
+updated_at: 2026-12-30T05:01:55.468Z
 started_at: 2026-12-30T03:36:29.598Z
 ---
 
