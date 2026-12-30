@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 347
+version: 348
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -188,7 +188,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-24T13:12:15.170Z
+updated_at: 2026-12-30T05:03:17.805Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -313,3 +313,22 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
 2026-12-24 ~13:15Z: PR 1431 merged at head b3bf19c7 (review of issue 1421; think-djhy closed; CI 16 success incl. packing-required, suite-c 689 s after a 901 s timeout on the earlier head). No defect found; all bounds conditional on the unregistered 1399 inequality. Verified: custody, the table as the note reads it, the hand proof by reading (ten unstated steps supplied), the seven bounds and both general bounds by exact recomputation (stated sides rounded down, 2.9e-5 to 4.5e-5 below what the criterion certifies). Not a theorem here: the cost table of the turn (proved by the source's one program; 992,947 sampled poses, no violation). Margins 2.4e-4 to 3.8e-4. Gains over main 0.0073 to 0.044. Review note for entry 1421 owed at the next records pass.
 
 2026-12-24 ~13:30Z: PR 1433 merged at head 66561b82 (CI 31 success incl. packing-required and pages-required): a memo of render_recent_results.held per case (asked 84,649 times for 324 cases per render); 476 result pages byte-identical by one SHA-256, four papers byte-identical; result-pages render 175 -> 127 CPU-s. Diagnosis (think-9wlv, left open for the owner's options): suite-c does not depend on what a PR changes (selection identical on every PR); it fails when its job draws a slow hosted runner (speed classes 1.45 to 1.6 apart); shard C is the heaviest and is cut on a stale cost for tests/test_site_head.py (recorded 236.5 s, now 355 s fast / about 600 s slow), whose time is three site renders that grow with the register (476 result pages). With the memo a slow runner passed at 899.7 s of 900: a mitigation, not a cure. Owner's options: re-record suite-file-costs.json from a hosted cohort or split the file (rebalance), or raise the limit to about 1100 s.
+## 30 Dec ~05:20Z: catch-up after the pause of 24 Dec 13:35Z to 30 Dec 04:55Z
+
+- Cause of the pause: the model usage limit stopped all three lanes and the coordinator; 136 hourly
+  renewals queued unread and were drained in one read on 30 Dec. No work was done in between.
+- The container was replaced: scratch, worktrees and lane runs are gone; bootstrap redone (uv 0.14,
+  CPython 3.14.7, submodule, npm ci, tbd 0.10.0, origin/HEAD). Coordinator branch fast-forwarded from
+  abaa0e6bc9 to main 8341927b10 (merge of PR 1507) and pushed.
+- The owner's other session (branch claude/determined-rubin-yjfy2a, lanes BJ/BK/BL) ran the intake over
+  those six days: issues 1399, 1405, 1416, 1418, 1421, 1424 closed, T-546 registered for issue 1424 under
+  owner decision A3 of 27 Dec, issues 1432, 1434, 1435 entered (Wave 6 PR 3, think-752p).
+- think-52ca closed as superseded: its draft PR 1437 was closed unmerged by the other session.
+- Sweep 30 Dec (a): 9 items without a bead. Issue 1506 and the replies on issues 1488 and 1505 belong to
+  the other session's open beads (think-ihae, think-o8tz, think-pu2m, think-6eev) and are left to it.
+  Unread comments on issue 1434 (29 Dec: author narrows the request to 19 counts and asks the rest be
+  recorded as superseded) and issue 1435 (29 Dec: 192 case pages weaker than the register; think-6k5p).
+- Relaunched with fresh lanes on the surviving branches: review of issue 1434 (think-nbqv, lane-r1434,
+  branch claude/review-1434-r1434) and review of issue 1424 (think-s34h, lane-r1424, branch
+  claude/review-1424-r1424). Review lanes touch no campaign or registry record while the other session
+  is editing them.
