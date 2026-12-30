@@ -1,0 +1,33 @@
+{
+ "name": "G445_21.217282@21.21735262",
+ "grid": "G445_21.217282.txt",
+ "sha256": "2e85378ded89e6867eaa74b8dfa75f9ba47551602c8bdc14f3e24fe2dd9f81fc",
+ "header_count": 445,
+ "grid_side": "10608641/500000",
+ "board_side": "1060867631/50000000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "1112499999705993438453826042701/2500000000000000000000000000",
+ "count_minus_mass": "294006561546173957299/2500000000000000000000000000",
+ "board_rects": 13081,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 55727814,
+ "leaves": 27863971,
+ "ang_splits": 4538570,
+ "cpu_s": 1707.0,
+ "wall_s_this_run": 881.8,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976760578,
+ "least_excess": 1.773585722730786e-10
+}

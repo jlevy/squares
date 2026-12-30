@@ -1,0 +1,33 @@
+{
+ "name": "G963_31.109661",
+ "grid": "G963_31.109661.txt",
+ "sha256": "28350e8a27bea19018bb7b8520a4b4f3c7d833ce04448170af91df8d0de5ced9",
+ "header_count": 963,
+ "grid_side": "31109661/1000000",
+ "board_side": "31109661/1000000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "96299999985859631121878520041/100000000000000000000000000",
+ "count_minus_mass": "14140368878121479959/100000000000000000000000000",
+ "board_rects": 28457,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 180464152,
+ "leaves": 90232140,
+ "ang_splits": 12348862,
+ "cpu_s": 5540.3,
+ "wall_s_this_run": 2969.2,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976718828,
+ "least_excess": 2.9032776183157694e-11
+}

@@ -1,0 +1,33 @@
+{
+ "name": "G485_22.120632",
+ "grid": "G485_22.120632.txt",
+ "sha256": "61c7c2e3f9c279721c4cd5bb698d48a8bbee52a3d394714c15e38d163cc6289a",
+ "header_count": 485,
+ "grid_side": "2765079/125000",
+ "board_side": "2765079/125000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "1212499999705960584603442768979/2500000000000000000000000000",
+ "count_minus_mass": "294039415396557231021/2500000000000000000000000000",
+ "board_rects": 12128,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 58309586,
+ "leaves": 29154857,
+ "ang_splits": 4807125,
+ "cpu_s": 1394.7,
+ "wall_s_this_run": 0.0,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976758146,
+ "least_excess": 1.687183726062358e-10
+}

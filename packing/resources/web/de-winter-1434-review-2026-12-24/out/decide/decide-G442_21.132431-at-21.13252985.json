@@ -1,0 +1,33 @@
+{
+ "name": "G442_21.132431@21.13252985",
+ "grid": "G442_21.132431.txt",
+ "sha256": "d80b9f6de2a26a0d4dda219a35a818faa2895697b31c5f3df6b977196530db19",
+ "header_count": 442,
+ "grid_side": "21132431/1000000",
+ "board_side": "422650597/20000000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "552499999853898875670441769949/1250000000000000000000000000",
+ "count_minus_mass": "146101124329558230051/1250000000000000000000000000",
+ "board_rects": 12209,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 51743378,
+ "leaves": 25871753,
+ "ang_splits": 4288071,
+ "cpu_s": 1393.6,
+ "wall_s_this_run": 0.0,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976837944,
+ "least_excess": 4.5221781874715816e-10
+}

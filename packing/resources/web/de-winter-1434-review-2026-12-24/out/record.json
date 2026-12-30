@@ -1,0 +1,110 @@
+{
+ "claims_not_below_an_upper_bound": [],
+ "least_gaps_to_an_upper_bound": [
+  [
+   0.075729159,
+   720
+  ],
+  [
+   0.078875566,
+   667
+  ],
+  [
+   0.079835299,
+   616
+  ]
+ ],
+ "results_yaml_sha256": "def57e3c2e56e1ac17de35de8a2b2bf13e314001332686f9069530f0f1393f6d",
+ "best_csv_sha256": "e5c2e09220391f0f8624fa786133baf5d850aa99bbc2c01827aeb493e4429d91",
+ "claimed_counts": 457,
+ "record": {
+  "matched_or_passed": 457,
+  "claim_stands_above": [],
+  "by_source": {
+   "T-454 (table), border step": 1,
+   "T-454 (table), border step, border step": 1,
+   "T-550 (bounds.csv)": 237,
+   "T-585 (rows)": 194,
+   "T-585 (stated)": 2,
+   "T-592 (stated)": 22
+  }
+ },
+ "record_without_T-591_T-592": {
+  "matched_or_passed": 440,
+  "claim_stands_above": [
+   442,
+   485,
+   530,
+   577,
+   578,
+   626,
+   677,
+   730,
+   785,
+   786,
+   842,
+   843,
+   901,
+   902,
+   962,
+   963,
+   964
+  ],
+  "by_source": {
+   "T-454 (table), border step": 1,
+   "T-454 (table), border step, border step": 1,
+   "T-550 (bounds.csv)": 237,
+   "T-585 (rows)": 199,
+   "T-585 (stated)": 2
+  }
+ },
+ "author_19": [
+  442,
+  485,
+  530,
+  577,
+  578,
+  626,
+  627,
+  677,
+  678,
+  730,
+  785,
+  786,
+  842,
+  843,
+  901,
+  902,
+  962,
+  963,
+  964
+ ],
+ "author_19_not_standing_before_1501": [
+  627,
+  678
+ ],
+ "standing_before_1501_not_in_author_19": [],
+ "verified_entries_only": {
+  "claim_stands_above": 449,
+  "claim_matched_or_passed": [
+   487,
+   532,
+   579,
+   580,
+   627,
+   678,
+   679,
+   680
+  ],
+  "least_median_greatest_gain": [
+   0.003756357,
+   0.0466010926,
+   0.1042509774
+  ],
+  "by_source_where_passed": {
+   "T-454 (table), border step": 5,
+   "T-454 (table), border step, border step": 2,
+   "T-454 (table), border step, border step, border step": 1
+  }
+ }
+}

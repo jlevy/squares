@@ -1,0 +1,33 @@
+{
+ "name": "G626_25.1084",
+ "grid": "G626_25.1084.txt",
+ "sha256": "c346beba7ba498294fe384fb6e070fdbf1ea0df24ce1e0fbbc859aa891f04ce8",
+ "header_count": 626,
+ "grid_side": "62771/2500",
+ "board_side": "62771/2500",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "1564999999691953531278775311267/2500000000000000000000000000",
+ "count_minus_mass": "308046468721224688733/2500000000000000000000000000",
+ "board_rects": 16181,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 103883378,
+ "leaves": 51941753,
+ "ang_splits": 8768051,
+ "cpu_s": 2701.7,
+ "wall_s_this_run": 908.4,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976737234,
+ "least_excess": 9.442402415515971e-11
+}

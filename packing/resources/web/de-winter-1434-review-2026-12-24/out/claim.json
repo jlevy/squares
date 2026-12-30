@@ -1,0 +1,287 @@
+{
+ "best_csv_sha256": "e5c2e09220391f0f8624fa786133baf5d850aa99bbc2c01827aeb493e4429d91",
+ "listed_counts": 457,
+ "listed_status": {
+  "above main": 457
+ },
+ "listed_not_above_main": [],
+ "listed_relations": [
+  ">"
+ ],
+ "gain_over_best_registered": {
+  "least": [
+   0.005509779481,
+   987
+  ],
+  "greatest": [
+   0.11014363763,
+   486
+  ],
+  "median": 0.048080921316,
+  "mean": 0.049499649377039386
+ },
+ "gain_over_registered_at_count": {
+  "least": [
+   0.005509779481,
+   987
+  ],
+  "greatest": [
+   0.11014363763,
+   486
+  ],
+  "median": 0.049592167962,
+  "mean": 0.051752433068687084
+ },
+ "least_gap_to_upper": [
+  [
+   0.075729159,
+   720
+  ],
+  [
+   0.078875566,
+   667
+  ],
+  [
+   0.079835299,
+   616
+  ],
+  [
+   0.08082706,
+   567
+  ],
+  [
+   0.081852481,
+   520
+  ]
+ ],
+ "row_800": {
+  "n": 800,
+  "in_issue_list": 1,
+  "registered_at_count": "T-180",
+  "registered_best": "28.320115765951",
+  "registered_best_id": "T-180",
+  "registered_best_from_n": "800",
+  "relation": ">",
+  "side": "28.364130123",
+  "proof": "period/CQP370000000-7-12w0.022-11400-158-26",
+  "source": "800",
+  "border": "0",
+  "status": "above main",
+  "gain_at_count": "0.044014357049",
+  "gain": "0.044014357049",
+  "gap_to_upper": "0.405902206978"
+ },
+ "counts_442_1000_outside_the_list": 102,
+ "outside_by_reason": {
+  "exact value in best.csv": [
+   478,
+   523,
+   570,
+   619,
+   670,
+   723,
+   778,
+   835,
+   894,
+   955
+  ],
+  "named by issue 1399": [
+   568,
+   617,
+   668,
+   721,
+   776,
+   833,
+   892,
+   953
+  ],
+  "named by issue 1405": [
+   521
+  ],
+  "named by issue 1416": [
+   476
+  ],
+  "named by issue 1421": [
+   775,
+   832,
+   891,
+   951,
+   952
+  ],
+  "no row in best.csv (closed in its baseline)": [
+   479,
+   480,
+   481,
+   482,
+   483,
+   484,
+   524,
+   525,
+   526,
+   527,
+   528,
+   529,
+   571,
+   572,
+   573,
+   574,
+   575,
+   576,
+   620,
+   621,
+   622,
+   623,
+   624,
+   625,
+   671,
+   672,
+   673,
+   674,
+   675,
+   676,
+   724,
+   725,
+   726,
+   727,
+   728,
+   729,
+   779,
+   780,
+   781,
+   782,
+   783,
+   784,
+   836,
+   837,
+   838,
+   839,
+   840,
+   841,
+   895,
+   896,
+   897,
+   898,
+   899,
+   900,
+   956,
+   957,
+   958,
+   959,
+   960,
+   961
+  ],
+  "not above the count's own registered bound": [
+   455,
+   456,
+   477,
+   522,
+   569,
+   618,
+   628,
+   629,
+   669,
+   722,
+   731,
+   732,
+   733,
+   777,
+   834,
+   893,
+   954
+  ]
+ },
+ "listed_by_family": {
+  "chord": 7,
+  "core": 1,
+  "micro": 32,
+  "period": 391,
+  "strict": 26
+ },
+ "listed_transfers": [
+  {
+   "n": 487,
+   "source": "486",
+   "border": "0"
+  },
+  {
+   "n": 530,
+   "source": "577",
+   "border": "1"
+  },
+  {
+   "n": 531,
+   "source": "578",
+   "border": "1"
+  },
+  {
+   "n": 532,
+   "source": "578",
+   "border": "1"
+  },
+  {
+   "n": 579,
+   "source": "578",
+   "border": "0"
+  },
+  {
+   "n": 627,
+   "source": "843",
+   "border": "4"
+  },
+  {
+   "n": 678,
+   "source": "843",
+   "border": "3"
+  },
+  {
+   "n": 679,
+   "source": "843",
+   "border": "3"
+  },
+  {
+   "n": 785,
+   "source": "962",
+   "border": "3"
+  },
+  {
+   "n": 786,
+   "source": "843",
+   "border": "1"
+  },
+  {
+   "n": 787,
+   "source": "843",
+   "border": "1"
+  },
+  {
+   "n": 842,
+   "source": "962",
+   "border": "2"
+  },
+  {
+   "n": 844,
+   "source": "843",
+   "border": "0"
+  },
+  {
+   "n": 901,
+   "source": "962",
+   "border": "1"
+  },
+  {
+   "n": 902,
+   "source": "963",
+   "border": "1"
+  },
+  {
+   "n": 903,
+   "source": "963",
+   "border": "1"
+  },
+  {
+   "n": 964,
+   "source": "963",
+   "border": "0"
+  }
+ ]
+}

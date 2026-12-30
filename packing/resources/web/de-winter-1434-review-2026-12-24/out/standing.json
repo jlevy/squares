@@ -1,0 +1,41 @@
+{
+ "range": [
+  325,
+  1000
+ ],
+ "manifest_sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5",
+ "results_reaching_range": {
+  "T-441": "values from R1330.json rows with relation '>=' (14 counts)",
+  "T-442": "exact s(k^2 - 7) = k, the value k at its counts",
+  "T-443": "exact s(k^2 - 7) = k, the value k at its counts",
+  "T-444": "a formalization of values T-442 holds",
+  "T-454": "values from R1344.json comparison_records (100 counts)",
+  "T-458": "five values in the claim text, and k - 0.95/k at k^2 - 8",
+  "T-462": "six values in the claim text",
+  "T-467": "a formalization of values T-442 and T-443 hold"
+ },
+ "claimed_counts": 457,
+ "claimed_counts_first_last": [
+  442,
+  1000
+ ],
+ "claimed_counts_by_best_registered_id": {
+  "T-180": 449,
+  "T-454": 8
+ },
+ "claimed_counts_where_floor_exceeds_at_count": [
+  457,
+  458,
+  459,
+  630,
+  631,
+  632,
+  734,
+  735
+ ],
+ "claimed_counts_with_other_registered_at_count": [],
+ "registered_lower_above_registered_upper": [],
+ "registered_lower_equal_to_upper": 104,
+ "claimed_counts_closed_on_main": [],
+ "rows": 676
+}

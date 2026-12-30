@@ -1,0 +1,25 @@
+Accelerated verification from scratch. Historical traversal counters may differ.
+best counts 1 n below 325 0 exact 0
+Traceback (most recent call last):
+  File "FOLDER_COPY/verify.py", line 460, in <module>
+    main()
+    ~~~~^^
+  File "FOLDER_COPY/verify.py", line 433, in main
+    for p,c,elapsed,rows in schedule(jobs,binary,args):
+                            ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "FOLDER_COPY/verify.py", line 275, in schedule
+    yield timed((p,items,binary,args))
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "FOLDER_COPY/verify.py", line 267, in timed
+    check(p,items,binary,args)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "FOLDER_COPY/verify.py", line 233, in check
+    periodic(name,items,binary,args)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "FOLDER_COPY/verify.py", line 84, in periodic
+    assert L == k + w.alpha + Q(d,w.S)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+exit 1
+0m0.002s 0m0.000s
+0m2.758s 0m0.060s
