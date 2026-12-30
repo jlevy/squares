@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 348
+version: 349
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -188,7 +188,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T05:03:17.805Z
+updated_at: 2026-12-30T07:35:16.393Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -332,3 +332,18 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
   branch claude/review-1434-r1434) and review of issue 1424 (think-s34h, lane-r1424, branch
   claude/review-1424-r1424). Review lanes touch no campaign or registry record while the other session
   is editing them.
+
+## 30 Dec ~08:00Z
+
+- PR 1510 merged (review of issue 1424, lane-r1424, head 1258cd4a, 15 success / 44 skipped, packing-required
+  success, clean; nothing re-run): one review document and its packet, no record touched. think-s34h closed.
+  Verdict: mass verified exactly; coverage replayed from the reporter's own program (736,667,969 bounds, no
+  open box, counts equal to the issue's); verifier read in full, no defect; 12 of 13 planted errors detected
+  (TIME_PAD = 0 not detected, covered by reading only); Lean built, coverage is its hypothesis. 2.6 CPU-h.
+- For the owner (none decided): rung of T-546 after this review; the audit does NOT carry to issue 1447
+  (different program selectors/verify.cpp) nor to 1444 (another author); bearing on 1416; credit and order
+  against 1399/1405/1416; marking of T-441/T-454 at 353, 392, 433; a second-method run; a second reader of
+  the crossing lemma; whether the reporter is sent the review's five questions.
+- Lane observation: the commit hook's whole-repo flowmark run reformats 22 tracked files on main that are
+  not the lane's (eight reviews of 27 Dec, a regularized-drawings README, thirteen frontier n-*.md).
+- PR 1509 (review of issue 1434) open as draft, lane still running. PR 1508 (other session) merged.
