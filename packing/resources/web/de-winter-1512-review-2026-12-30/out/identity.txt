@@ -1,0 +1,113 @@
+# Identity of the material of issue 1512, as read on 2026-12-30 (lane-r1512).
+JoostdeWinter/square-packing   commit 7577cdc91669bc8c8fbb7403019f7b5c915b40e2   tree 6cf4b53e8fea5d8644fbd894a07c9e71f230916b
+  committed 2026-12-30T09:27:04+01:00, "Add s(720) = 27, the 5.5 unit result, the counts 1001 to 1015 and two logs"
+  folder s720_proof: tree b92e4e1c3c2823431156ce396c28dbe15e718f8a, 46 files
+  head of the default branch when fetched on 2026-12-30: 7577cdc91669bc8c8fbb7403019f7b5c915b40e2 (2026-12-30T09:27:04+01:00, "Add s(720) = 27, the 5.5 unit result, the counts 1001 to 1015 and two logs")
+  commits after the pin that touch the folder: 0
+
+SHA-256 of the files of the folder at the pin (written out of Git objects), with line counts:
+364d5de8700a9ab724b084f0f2f0e8ec6a306120925f0278beb76134973484fe  ALIGNMENT.md   (132 lines)
+111859b35bde93cba862850a2d4078fa3397ec19cfb01e917a3f10b7d155933d  CHAINS.md   (112 lines)
+7159f4c997fdbec4474852d1c35b1d2d6c1af74327e2397e8bf9f9c82f5b55e7  Changes.md   (11 lines)
+f41abeef834913cd3bd799bacdbe74ce8be4367d91a6325b719a2bd7a2b06cbf  LICENSE-asa.txt   (21 lines)
+016bf796a38a40106e35d03e4439a52f0223e179f4be84581155c858928df260  LONG.md   (84 lines)
+fda71da81511dde68953596e845ba5b7f5e3bf17457e854dc2ae4bbd9c00f243  README.md   (50 lines)
+3cc2823b02df2d4c8b1eed1c1344752fe475f5e107cb2dc1a6ace4c8e5b0b914  Replay-Windows.cmd   (6 lines)
+c07ac5edeb9b8712d14b31401e589776898c0f0fd096cb0b82cdf4bc7a0dc951  SHA256SUMS   (45 lines)
+8eb11b4f1bd0b93d3de4cc1b19128bb0090f992120524d650b236d17439ffe6f  Side-27.pdf   (1553 lines)
+1911c449cf89e379fa08682bf03911f5ebfbdb9772205de2873760b066673a63  Upright.md   (38 lines)
+33868d76d5ed3ce5de56a679c85e5695dd3d947cdb5b596f91a8e60281b9d392  audit/README.md   (11 lines)
+b4f49e5f7ac27300d5a9844de2aa1fc3cfaab76fbdd94db65110f33754cc7767  audit/clip.log   (3 lines)
+d518c17984c223e0a4117aaf22cfc0cd5c8d0472a24c591d5944cb8bdf1fbaa0  audit/clip.py   (127 lines)
+7af2cc536b6aef89db2d68242bb284e111096376805cce6aa1ca2b0ac5f8d95a  audit/probe.c   (35 lines)
+d3f7230a20ee909fd006dc7d491d948bd6f9bb24d5eaed476e438ef42e793c15  audit/stress.txt   (33 lines)
+a1e357d6f882836748ce144a76f37db19504835822d45ad4de49f0d272034141  clean.log   (23 lines)
+998e0772cb0f55ee10cbddab9a94000505e57cc39178cac2788254a6ebb8bfdb  contacts.log   (14 lines)
+a425487e52c2029c11d6bf08481cbcd6baf4db7409fcc6778a671e354ad90ffc  contacts.py   (77 lines)
+8dd08500cc1305438623f856f59a32371e28357f7d7f80f31b98a60baa7edebf  extend/AllTilts.md   (167 lines)
+95b531049e380be86bdcda0dd7dd13551b59d76a74684698d82a434dab14f30f  extend/Arithmetic.md   (71 lines)
+32492e2ac354bc604fca4099e44826e107960e6461cbc7b89cbed9c5ac9a8786  extend/CHECK24.md   (60 lines)
+69ebdc9d5f4eac0f7748e4bb7aaf36751a28ad811a510b68b0bdd06d067a2923  extend/SmallTilt.md   (39 lines)
+9ece192d4e1f7c9b29629f5bb89acd23278854c287ea0828f8d9bd50a5d2557d  rectangle/README.md   (44 lines)
+d4224f2f95dc18d8c293917019939b9726cc0902370e76735e9dc0cfb2c9d1f1  rectangle/UPSTREAM.log   (23 lines)
+b3ace7a06f5174fea20e9a6cd285a6bfe250de08a22b9888209caa427b6c3d78  rectangle/check_c9.py   (46 lines)
+e708a06548ec96a120dcc4599118b2c99d88b48bf808c542b74270df274d5ed9  rectangle/column0.log   (4 lines)
+2d4050073e803ac0e24e28099cf4bc9b665c5dad6539699c217029cb90c20e9c  rectangle/corners.log   (10 lines)
+bf6cb115f952e79435840d2329030caf2a2bbfee27270aa286878654096a653a  rectangle/corners.py   (96 lines)
+21221da2e7aa658e97f1c7dca6bc50461cf09bc59fa7f1fcd4bf5d085af5d178  rectangle/cover_c9.txt   (2851 lines)
+0c7ffb302cafe728286dfc5c83484355b361d5df0b5510736d095bd7c1c2faed  rectangle/verify_exact.c   (384 lines)
+e3466beb97b77c8096edc086ad0f1cf3b71f06073411d50f1572ec32c4c51e0f  rectangles.log   (14 lines)
+68875d8da1f00508a3a0da72deb7717f91c087e93f47150a2584d134a42c8176  rectangles.py   (108 lines)
+196e2236132ccdb508d20cc5f70e0bcae57478e8c98fe88bea58d62989a612e1  repeat.log   (19 lines)
+9ee92482ea017df9c70d881d2a0983c22e6129e80a0cdf7fc880295e6b01f5a5  replay.log   (19 lines)
+d012e3cf06ee6e4e0a06323bd25b16787d2fa9df1dbf28e469418377fd6da2b2  replay.py   (78 lines)
+9d27e0f72d4516258fcf0a5fae883b1a575486b5c6a5fb5420920fccdf708607  rigorous/CORE-PROOF.md   (426 lines)
+f41abeef834913cd3bd799bacdbe74ce8be4367d91a6325b719a2bd7a2b06cbf  rigorous/LICENSE-asa.txt   (21 lines)
+0570bb4d2a28c3b8e6c0cb6dcbf37c00b460120f34354b755ebbb0ad582b153a  scalar.log   (19 lines)
+4377dbe0ab417003666fd1c30e2d3ac9feaa6eea3d8fffe5705269c684c38da9  side27.txt   (338 lines)
+36256be7bc1758f87de889df20e1ed7e5182903917083c2cb65520c03d85a959  strip-check.log   (12 lines)
+4f8e8b2b090ea0996ed83afd21ad0de2b119b08584d80b624a70bc1a59625e25  strip_check.py   (66 lines)
+b677345b8473c1ae0e5ad889cae8d6f0705d5e0e307aae0b0c18b81d58ab26d6  tests.log   (16 lines)
+d62c3897e9eedf4a49a9c2b4fb12c545790a050657c7c994694d8ba20d68f169  tests.py   (46 lines)
+ee22d2087028f5e5085a2f7d8c8b46f75916580df3825c2da093d6b96812d032  upright.log   (4 lines)
+7f0a7265ce3c6bb3404e87e19c5833fddf26f461c8672c7e1f4b3cae66213064  upright.py   (59 lines)
+37d5802a65dc63f04120a05d315560998800f28e775b1a694452d07b3ee8dca9  verify.c   (644 lines)
+
+The folder's SHA256SUMS, checked against those files: 45 OK, 0 not OK
+
+The checker and its relatives in the same repository at the pin (SHA-256, lines):
+37d5802a65dc63f04120a05d315560998800f28e775b1a694452d07b3ee8dca9  s720_proof/verify.c   (644 lines)
+d14e0de214b4c6f019802d814ed7ea4fb773ae60a4fb65d913737a7e98f62e3a  s891_s1671_proof/verify.c   (645 lines)
+56af76d5e2cce90458cbe3502572787f597287cc9150d137eaedf8e40ab3ec13  s775_s832_proof/verify.c   (670 lines)
+e14527bef2f53780a806d12658c4c3ece6c8df2035ade409ab50edc323ce6fbc  s1590_proof/verify.c   (645 lines)
+e06387bf6ff02ead257ddaa2cc4463986dfbd727f775da6512ed6eca1810f41b  s952_proof/verify31.c   (465 lines)
+ca81b3d92b8c005aa6482293e483d1e3d9625cd43789f118fc7c8b29d7505236  s891_s1671_proof/upstream/verify_exact.c   (387 lines)
+0c7ffb302cafe728286dfc5c83484355b361d5df0b5510736d095bd7c1c2faed  s720_proof/rectangle/verify_exact.c   (384 lines)
+b6b4fd2e05813b34abff773b9c907656f91541847c5e6ef86c1dc896221a6efc  s476_proof/original/certificates/verify_exact.c   (381 lines)
+
+The text between '#include <stdint.h>' and '#ifndef NO_MAIN' (the core Changes.md names), SHA-256:
+11edeab82e1b99324e50137580a4233ed5b22c1d6951194e9c3e9aa15a66283b  s720_proof/verify.c
+11edeab82e1b99324e50137580a4233ed5b22c1d6951194e9c3e9aa15a66283b  s891_s1671_proof/verify.c
+11edeab82e1b99324e50137580a4233ed5b22c1d6951194e9c3e9aa15a66283b  s775_s832_proof/verify.c
+11edeab82e1b99324e50137580a4233ed5b22c1d6951194e9c3e9aa15a66283b  s1590_proof/verify.c
+
+Lines changed (diff | grep -c '^[<>]') between s720_proof/verify.c and:
+      7  s891_s1671_proof/verify.c
+      7  s1590_proof/verify.c
+     36  s775_s832_proof/verify.c
+    369  s952_proof/verify31.c
+    539  s891_s1671_proof/upstream/verify_exact.c
+    544  s720_proof/rectangle/verify_exact.c
+    547  s476_proof/original/certificates/verify_exact.c
+
+diff s891_s1671_proof/verify.c s720_proof/verify.c (the checker of issue 1496 against this one), whole:
+29,30c29
+<  *   ./verify side30.txt [first_column last_column]
+<  *   ./verify side41.txt [first_column last_column]
+---
+>  *   ./verify side27.txt [first_column last_column]
+613c612
+<   if (strcmp(tag, "FINITE") || (a != 30 && a != 41)) die("only FINITE with K=30 or K=41, grid 24");
+---
+>   if (strcmp(tag, "FINITE") || a != 27) die("only FINITE with K=27, grid 24");
+616c615
+<   if(c < (N==30 ? 9 : 10)) die("insufficient deficit");
+---
+>   if(c != 9) die("insufficient deficit");
+
+Lines changed between asa.jp's audited checker (s476_proof/original/certificates/verify_exact.c) and
+     43  s720_proof/rectangle/verify_exact.c (the checker of the C9 pattern, not run here)
+
+Toolchain: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; Ubuntu clang version 18.1.3 (1ubuntu1); system Python 3.13.18 for the source's programs; the lane's Python 3.14.7
+CPU: Intel(R) Xeon(R) Processor @ 2.10GHz; avx512dq and avx512cd: 1
+
+Binaries built here from the unchanged verify.c (SHA-256):
+  as replay.py builds it (-O3 -march=native -fopenmp, signed-overflow and shift traps), and with -DQ24_SCALAR:
+  3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b    verify-vector
+  a5bbfbe43000f1d805074cc10f07e202f118c1612c036b053b904dceb25c7434    verify-scalar
+  gcc -O1 -g -march=native -fsanitize=address,undefined -fno-sanitize-recover=all, and with -DQ24_SCALAR:
+  fe3a5ec08c3948098b8035a14a4ce359cbf1885db70c2339d115ac6ddfe05643    verify-asan-vector
+  30cc2e053f5be8e7e3ddd546d8ef2f65daca55964b56de5c7afa119726e147f2    verify-asan-scalar
+  clang -O1 -g -march=native -fsanitize=unsigned-integer-overflow,unsigned-shift-base,implicit-conversion,signed-integer-overflow,shift -fsanitize-trap=all, and with -DQ24_SCALAR:
+  f7ae8cab03d7f4a5b9023080a9e0a57a75b323f893918d99046be6a3d1ab35a4    verify-clang-unsigned-vector
+  14fb9e7cfbb5c1ae730d56cb70a2c9616a91afacececef2a6e648dcfaad93aa0    verify-clang-unsigned-scalar

@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M22)
+@@ -361 +361 @@
+-  k->ht = to64(cdiv((i128)hu << (62 + 1 + R - M), k->a0.W)); /* |angle - angle(U)| <= 2 hu / (1 + u0^2) */
++  k->ht = to64(cdiv((i128)hu << (62 + R - M), k->a0.W)); /* |angle - angle(U)| <= 2 hu / (1 + u0^2) */

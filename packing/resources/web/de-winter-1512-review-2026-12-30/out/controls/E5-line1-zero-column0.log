@@ -1,0 +1,7 @@
+# 2026-12-30T10:31:26Z verify-vector line1-zero.txt 0 0
+# sha256 48699387c1a10bc356ffca877257aadfe307edf6adfb4ef5210a401394b50746
+# binary sha256 3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b, limit 300 CPU-s
+K^2 - total mass = 73168133016212 / 2473901162496 = 29.576013029716300..., so c = 29
+REJECTED: insufficient deficit
+# user 0.009 s, sys 0.000 s, wall 0.009 s
+# exit 1

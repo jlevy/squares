@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M03)
+@@ -157 +157 @@
+- unsigned rise=(unsigned)(((i128)mv*step1)>>(F+T+1-26))+1;
++ unsigned rise=0;

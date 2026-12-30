@@ -1,0 +1,6 @@
+# 2026-12-30T09:49:15Z verify-vector header-scale-small.txt 
+# sha256 c6d1f53ad1b4d69ab27b6fb42726dcfe0180b0738f5e2c4409cecd5f12bbf52c
+# binary sha256 3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b, limit 60 CPU-s
+REJECTED: scale
+# user 0.003 s, sys 0.000 s, wall 0.006 s
+# exit 1

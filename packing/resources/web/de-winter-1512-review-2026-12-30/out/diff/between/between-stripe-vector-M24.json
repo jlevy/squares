@@ -1,0 +1,24 @@
+{
+ "corpus": "corpus-stripe.json",
+ "table_sha256": "a7997bd5759522482d574bb2c256997793feb95570c6a7eb89e86009273639c6",
+ "slack": 1048576,
+ "boxes": 3000,
+ "boxes_where_a_bound_differs": 2365,
+ "boxes_where_V_differs": 0,
+ "largest_difference_of_a_bound_ticks": {
+  "returned": 8106479327379437,
+  "paired": 10104942199252986,
+  "first_order": 0,
+  "area_value": 0
+ },
+ "boxes_where_the_second_checker_is_higher": {
+  "returned": 0,
+  "paired": 1,
+  "first_order": 0
+ },
+ "variation_V_ticks_per_unit": {
+  "largest_fall": 0,
+  "largest_rise": 0
+ },
+ "least_ratio_of_V": 1.0
+}

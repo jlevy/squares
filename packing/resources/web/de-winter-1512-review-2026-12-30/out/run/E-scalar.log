@@ -1,0 +1,26 @@
+# 2026-12-30T09:13:48Z replay.py --threads 1 --scalar
+# replay.py sha256 d012e3cf06ee6e4e0a06323bd25b16787d2fa9df1dbf28e469418377fd6da2b2
+# verify.c sha256 37d5802a65dc63f04120a05d315560998800f28e775b1a694452d07b3ee8dca9
+# side27.txt sha256 4377dbe0ab417003666fd1c30e2d3ac9feaa6eea3d8fffe5705269c684c38da9
+# gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; Python 3.13.18
+M = 445301986169899/618475290624   720 - M = 223079381/618475290624
+K^2 - total mass = 22266002779988 / 2473901162496 = 9.000360692471278..., so c = 9
+start column  0 done: bounds 25277453, accepted boxes 12738559, special 18063, open 0, 65 s
+start column  1 done: bounds 55337689, accepted boxes 27868135, special 36875, open 0, 176 s
+start column  2 done: bounds 74219642, accepted boxes 37408588, special 55650, open 0, 267 s
+start column  3 done: bounds 97094166, accepted boxes 48944857, special 75364, open 0, 328 s
+start column  4 done: bounds 119099816, accepted boxes 60046227, special 96002, open 0, 387 s
+start column  5 done: bounds 142131253, accepted boxes 71660686, special 116249, open 0, 450 s
+start column  6 done: bounds 164152121, accepted boxes 82769537, special 137143, open 0, 507 s
+start column  7 done: bounds 186465231, accepted boxes 94024347, special 158361, open 0, 567 s
+start column  8 done: bounds 210201203, accepted boxes 105990341, special 180073, open 0, 632 s
+start column  9 done: bounds 231080964, accepted boxes 116528055, special 202134, open 0, 688 s
+start column 10 done: bounds 252646003, accepted boxes 127408412, special 224187, open 0, 745 s
+start column 11 done: bounds 275599370, accepted boxes 138983074, special 245958, open 0, 805 s
+start column 12 done: bounds 293430309, accepted boxes 147966747, special 327279, open 0, 855 s
+start column 13 done: bounds 293439574, accepted boxes 147968795, special 550176, open 0, 855 s
+smallest accepted bound: 1787 ticks of 1/(576*2^44)
+PROVED: s(27^2-9) = s(720) = 27
+PASS. All 14 columns, 3,048,192 starting boxes, no unresolved boxes.
+# user 779.715 s, sys 0.398 s, wall 857.212 s
+# exit 0

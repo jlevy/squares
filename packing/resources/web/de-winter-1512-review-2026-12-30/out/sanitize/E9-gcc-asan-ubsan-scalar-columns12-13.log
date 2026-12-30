@@ -1,0 +1,22 @@
+# 2026-12-30T10:32:37Z verify-asan-scalar side27.txt 12 13
+# sha256 4377dbe0ab417003666fd1c30e2d3ac9feaa6eea3d8fffe5705269c684c38da9
+# binary sha256 30cc2e053f5be8e7e3ddd546d8ef2f65daca55964b56de5c7afa119726e147f2, limit 1800 CPU-s
+K^2 - total mass = 22266002779988 / 2473901162496 = 9.000360692471278..., so c = 9
+start column 12 done: bounds 17830939, accepted boxes 8983673, special 81321, open 0, 78 s
+start column 13 done: bounds 17840204, accepted boxes 8985721, special 304218, open 0, 78 s
+
+=================================================================
+==6638==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 23514624 byte(s) in 1 object(s) allocated from:
+    #0 0x7f3d9b8fd340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x5642d37ec846 in jump_init SCRATCH/run/s720_proof/verify.c:114
+    #2 0x5642d37ec846 in tables SCRATCH/run/s720_proof/verify.c:592
+    #3 0x5642d37ec846 in main SCRATCH/run/s720_proof/verify.c:617
+    #4 0x7f3d9ac2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x7f3d9ac2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x5642d37cd624 in _start (SCRATCH/bin3/verify-asan-scalar+0x39624) (BuildId: f0b2f8984b82f8c93407f5c6bb24a4d7de31f9f3)
+
+SUMMARY: AddressSanitizer: 23514624 byte(s) leaked in 1 allocation(s).
+# user 77.918 s, sys 0.187 s, wall 78.323 s
+# exit 1

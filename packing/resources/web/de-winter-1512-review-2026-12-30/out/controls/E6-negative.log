@@ -1,0 +1,6 @@
+# 2026-12-30T09:49:15Z verify-vector negative.txt 
+# sha256 1f1da729a07cb2ad1ec1c8b385f5c621c39ba8e22705566fedf8d5c18aaede33
+# binary sha256 3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b, limit 60 CPU-s
+REJECTED: entry missing, negative or too large
+# user 0.003 s, sys 0.000 s, wall 0.007 s
+# exit 1

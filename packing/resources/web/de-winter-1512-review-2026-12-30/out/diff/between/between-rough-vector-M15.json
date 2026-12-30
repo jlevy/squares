@@ -1,0 +1,24 @@
+{
+ "corpus": "corpus-rough.json",
+ "table_sha256": "fa38899a8b07f53591991c22ce9b224e4394d52cd57502582e2aeda70b559a61",
+ "slack": 1048576,
+ "boxes": 4600,
+ "boxes_where_a_bound_differs": 1032,
+ "boxes_where_V_differs": 1032,
+ "largest_difference_of_a_bound_ticks": {
+  "returned": 259190535089894,
+  "paired": 259190535089894,
+  "first_order": 259190535089894,
+  "area_value": 0
+ },
+ "boxes_where_the_second_checker_is_higher": {
+  "returned": 1032,
+  "paired": 1032,
+  "first_order": 1032
+ },
+ "variation_V_ticks_per_unit": {
+  "largest_fall": 12966347218616320,
+  "largest_rise": 0
+ },
+ "least_ratio_of_V": 0.029263468681948686
+}

@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M02)
+@@ -156 +156 @@
+- unsigned base=(unsigned)(((i128)(rx-mv+32)*step1)>>(F+T+1-22))+1;
++ unsigned base=1;

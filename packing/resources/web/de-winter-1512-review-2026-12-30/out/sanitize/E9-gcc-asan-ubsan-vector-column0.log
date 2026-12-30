@@ -1,0 +1,9 @@
+# 2026-12-30T10:35:20Z verify-asan-vector side27.txt 0 0
+# sha256 4377dbe0ab417003666fd1c30e2d3ac9feaa6eea3d8fffe5705269c684c38da9
+# binary sha256 fe3a5ec08c3948098b8035a14a4ce359cbf1885db70c2339d115ac6ddfe05643, limit 3600 CPU-s
+K^2 - total mass = 22266002779988 / 2473901162496 = 9.000360692471278..., so c = 9
+start column  0 done: bounds 24655417, accepted boxes 12427566, special 18013, open 0, 91 s
+smallest accepted bound: 53443 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 0 to 0 accepted, no claim
+# user 90.826 s, sys 0.192 s, wall 91.151 s
+# exit 0

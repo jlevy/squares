@@ -1,0 +1,6 @@
+# 2026-12-30T09:49:15Z verify-vector asym.txt 
+# sha256 f95e2dc19a90e4cfc2340f8f25358d6028b437e70a94e358ffaab5cf249b6005
+# binary sha256 3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b, limit 60 CPU-s
+REJECTED: diagonal symmetry
+# user 0.006 s, sys 0.003 s, wall 0.013 s
+# exit 1

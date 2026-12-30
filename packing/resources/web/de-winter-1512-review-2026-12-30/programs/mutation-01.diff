@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M01)
+@@ -155 +155 @@
+- av=(av+3)>>2; if(av>L)av=L;
++ av=(av+3)>>4; if(av>L)av=L;

@@ -1,0 +1,10 @@
+# 2026-12-30T10:33:55Z verify-clang-unsigned-scalar side27.txt 12 13
+# sha256 4377dbe0ab417003666fd1c30e2d3ac9feaa6eea3d8fffe5705269c684c38da9
+# binary sha256 14fb9e7cfbb5c1ae730d56cb70a2c9616a91afacececef2a6e648dcfaad93aa0, limit 1800 CPU-s
+K^2 - total mass = 22266002779988 / 2473901162496 = 9.000360692471278..., so c = 9
+start column 12 done: bounds 17830939, accepted boxes 8983673, special 81321, open 0, 47 s
+start column 13 done: bounds 17840204, accepted boxes 8985721, special 304218, open 0, 47 s
+smallest accepted bound: 27471 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 12 to 13 accepted, no claim
+# user 46.830 s, sys 0.044 s, wall 46.942 s
+# exit 0

@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M29)
+@@ -331 +331 @@
+-  if(!ux || !uy || (first_tilt && (min64(abs64(dx),abs64(dy)) < ONE/8 || min64(abs64(dx),abs64(dy)) < 2*max64(rx,ry)))){sharp(xa,ya,dx,dy,rx,ry,stx,sty,rhx,rhy,A,e);return;}
++  if(!ux || !uy){sharp(xa,ya,dx,dy,rx,ry,stx,sty,rhx,rhy,A,e);return;}

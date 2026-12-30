@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M12)
+@@ -387 +387 @@
+-  i128 mov=(i128)(mv-8)*ib;
++  i128 mov=0;

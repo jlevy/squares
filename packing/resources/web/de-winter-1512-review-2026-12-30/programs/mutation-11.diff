@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M11)
+@@ -390 +390 @@
+-  k->V[2] = shup(e[0].W+e[1].W+e[2].W+e[3].W,T-E-12)+shup(mov*q+(i128)101*Ia,F+20-E)+4;
++  k->V[2] = shup(mov*q+(i128)101*Ia,F+20-E)+4;

@@ -1,0 +1,8 @@
+# 2026-12-30T09:32:21Z python3 -IB upright.py
+# sha256 7f0a7265ce3c6bb3404e87e19c5833fddf26f461c8672c7e1f4b3cae66213064
+Total mass 445301986169899/618475290624
+Minimum limiting weight 2473903027447/2473901162496 at mesh indices 144 144
+Excess numerator 1864951 over 2473901162496 after checking 390625 pairs
+PASS for the upright limit only.
+# user 0.227 s, sys 0.024 s, wall 0.252 s
+# exit 0

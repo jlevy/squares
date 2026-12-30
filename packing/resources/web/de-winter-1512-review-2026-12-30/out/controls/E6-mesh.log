@@ -1,0 +1,6 @@
+# 2026-12-30T09:49:15Z verify-vector mesh.txt 
+# sha256 ccc9ec59fbca1d7122ce04e54483682b52efb1e9b476818d53ca0b53220d4091
+# binary sha256 3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b, limit 60 CPU-s
+REJECTED: cannot read the certificate
+# user 0.003 s, sys 0.000 s, wall 0.006 s
+# exit 1

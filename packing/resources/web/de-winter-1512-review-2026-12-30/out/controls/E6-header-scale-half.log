@@ -1,0 +1,6 @@
+# 2026-12-30T09:49:15Z verify-vector header-scale-half.txt 
+# sha256 60286d004f1e0cc1362f3bcc82deaac90a3a38e444b3b5e74570139230feb9d6
+# binary sha256 3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b, limit 60 CPU-s
+REJECTED: entry missing, negative or too large
+# user 0.004 s, sys 0.000 s, wall 0.007 s
+# exit 1
