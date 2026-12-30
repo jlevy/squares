@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 357
+version: 358
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -193,7 +193,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T10:46:36.260Z
+updated_at: 2026-12-30T11:24:34.547Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -390,3 +390,18 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
   issue 1494) and T-592. Minor: the C++ engine does not check angular coverage (rests on geometry.py);
   2 of 7 planted engine errors not detected; periodic checker is a new unreviewed variant. 1.2 CPU-h.
 - Open sweep rows: watch reads of Hakkush-07/square-packing 6628225 and main.
+
+## 30 Dec ~11:40Z
+
+- PR 1516 merged (review of issue 1512, lane-r1512, head 6c79958d, 15 success / 44 skipped,
+  packing-required success, clean; 160 files, review document and packet only). think-jxhi closed.
+  Verdict: s(720) = 27 reproduces in full, scalar and AVX-512 paths, 3,048,192 start boxes, no open box,
+  counts equal to the reporter's logs; mass exact; verify.c (644 lines) is NOT the audited asa.jp checker
+  (547 lines of diff, new area estimate), read in full, no blocking defect; its core is byte-identical to
+  the unreviewed checkers of issues 1496 and 1498; 27 of 29 mutants detected, the two missed are harmless
+  by reading. 721..729 are already on main. Chain statement proved by reading given coverage. No-turned-
+  square statement: sides up to 27 by reading; beyond, only as strong as T-548 (issue 1450, V0/C0,
+  unreviewed). Family k >= 28: stated, not checked. 2.0 CPU-h.
+- For the owner: rung for s(720); credit and family order; registering the structural statements;
+  a review of issue 1450 next?; does the audit serve 1496 and 1498?; second method or reader; sending the
+  reporter the review's questions.
