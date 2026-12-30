@@ -59902,7 +59902,7 @@ results:
 
       The Lean source at the pin is retained in `packing/resources/web/karakus-strip-measure-lean-2026-11-29/`, 20 files there and 100 unchanged files by their named copies in the issue 1117 packet, and its listing of the 123 files is byte for byte the listing of the tree the replay built. The controls named are the replay's two: a false statement proved by `sorry`, which the source's guard form refuses, and the replay routine on a module that does not exist; no test re-runs them, since Lean is not installed in the gate.
 
-      A third party's run of the same commit, reported by Joost de Winter on the issue on 30 December 2026 with its logs retained as data in the replay packet's `third-party/`, agrees with the run here on the commit, the 6,136 jobs, the 102 modules and the axioms; it is not cited as evidence and carries no rung and no credit. `T-083` and `T-084` keep their own evidence and rungs, and the 17 case records list the replay in their evidence without citing it for a verified bound.
+      A third party's run of the same commit, reported by Joost de Winter on the issue on 30 December 2026 with its logs retained as data in the replay packet's `third-party/`, agrees with the run here on the commit, the 6,136 jobs, the 102 modules and the axioms; it is not cited as evidence and carries no rung and no credit. `T-083` and `T-084` keep their own evidence and rungs. No case record cites the replay: the 17 counts already hold their verified bounds on other evidence, and their adoption of it waits by a recorded deferral (think-9fop).
 
   - id: T-387
     kind: lower-bound
