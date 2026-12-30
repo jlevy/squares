@@ -3,9 +3,9 @@ type: is
 id: is-01mazt44g0de575f5f7ff82t6a
 title: "Stage 4 review of #1493 (Karakuş): s(k^2 + 1) - k = Theta(k^(-2/5)), grid optimal on [k, k + c k^(-2/5)), s(k^2 + m) - k = Theta(k^(-2/5) + m/k), sharp coefficient for m = o(k); the F5 review of the #1245 follow-up, A-032 and Q-015 (67b915fc4a47; not registered)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 6
+version: 7
 delegate: lane-r1492-1493-1230
 labels:
   - intake
@@ -14,9 +14,14 @@ dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-29T02:29:59.424Z
-updated_at: 2026-12-30T04:56:43.633Z
+updated_at: 2026-12-30T08:09:27.586Z
 started_at: 2026-12-29T08:27:21.890Z
+closed_at: 2026-12-30T08:09:27.586Z
+close_reason: "Completed blind Stage 4 mathematical and static Lean 4 reviews, promoted A-032/A-047..A-054 (subsuming A-045) to review_audited on squaremath.org/asymptotics.html (PR #1508 merged ea06805727, Pages deploy 8952613064 verified 11,594/11,594), and posted/recorded all Stage 7 replies and S4 News coverage (PR #1511 merged 57f524a7e9). Local Lean 4 builds remain tracked on think-hxer, think-6eev, and think-wi9d."
+resolution: null
+duplicate_of: null
 ---
 Stage 4 mathematical review owed for jlevy/squares#1493 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-614. This is the separate review that finding F5 of docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md asks for, of the follow-up to #1245 that A-032 tracks (think-unl7, at 8be3389); the issue proposes it as the answer to Q-015.
 

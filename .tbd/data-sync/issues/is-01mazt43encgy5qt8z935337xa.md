@@ -3,9 +3,9 @@ type: is
 id: is-01mazt43encgy5qt8z935337xa
 title: "Stage 4 review of #1492 (Karakuş): two orientations suffice for a large optimum iff s(n) is an integer, three inclinations needed at large noninteger optima, sharp orders by orientation count and explicit Q-005 bounds, in Lean (67b915fc4a47; A-048 pending intake, not registered)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 6
+version: 7
 delegate: lane-r1492-1493-1230
 labels:
   - intake
@@ -14,9 +14,14 @@ dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-29T02:29:58.356Z
-updated_at: 2026-12-30T04:56:43.623Z
+updated_at: 2026-12-30T08:09:27.580Z
 started_at: 2026-12-29T08:27:21.163Z
+closed_at: 2026-12-30T08:09:27.580Z
+close_reason: "Completed blind Stage 4 mathematical and static Lean 4 reviews, promoted A-032/A-047..A-054 (subsuming A-045) to review_audited on squaremath.org/asymptotics.html (PR #1508 merged ea06805727, Pages deploy 8952613064 verified 11,594/11,594), and posted/recorded all Stage 7 replies and S4 News coverage (PR #1511 merged 57f524a7e9). Local Lean 4 builds remain tracked on think-hxer, think-6eev, and think-wi9d."
+resolution: null
+duplicate_of: null
 ---
 Stage 4 mathematical review owed for jlevy/squares#1492 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-613.
 
