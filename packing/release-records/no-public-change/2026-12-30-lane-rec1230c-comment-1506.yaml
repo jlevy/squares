@@ -1,0 +1,25 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records lane rec1230c of 30 December 2026 (lane-rec1230c, think-5viq, under think-pinx):
+  on the entry of #1506 in packing/campaign/result-requests.yaml, moves read_through to
+  Xingchen Li's comment of 17:44:16Z (issuecomment-8229435775), records in the notes what
+  that comment states, answer by answer against the stage 4 review's findings F1 to F6
+  and its six questions, as stated and not checked, and names the follow-up review bead
+  think-d36k; and adds three watch reads to packing/campaign/intake-watch.yaml. No
+  register entry, evidence entry, rung, triage state, result state, case record, house,
+  drawing, verified lane, reply or n = 11 bound changes, A-051 to A-054 stay
+  review-audited at 4070f3cc, and no paper's methods, citations or layout change.
+  Measured at 046ee9717c, the head of the records, against origin/main bf351be2e1:
+  devtools.compare_paper_renders rendered each paper into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
+  with main's copies of the two changed files swapped in. All four papers are
+  byte-identical across the three renders, the explainer's 55 files and 43 for each of
+  the others; release impact names only the survey, through the requests record. The
+  site deploys continuously from main and needs no disposition (think-wdqo). No PDF is
+  printed, and every paper keeps its version.
