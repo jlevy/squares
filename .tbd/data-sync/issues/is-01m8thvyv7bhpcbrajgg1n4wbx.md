@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 370
+version: 371
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -200,7 +200,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T18:38:34.084Z
+updated_at: 2026-12-30T19:15:08.861Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -371,3 +371,19 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   claim is made". Credit and whether to import without an issue: owner's.
 - Fact for the 1506 follow-up review: standardDeficiency_ge_half_of_pos carries the hypothesis
   1 <= standardDeficiency k.
+
+## 30 Dec ~19:30Z
+
+- PR 1521 merged (review, lane-r1506b, head 2f6cc9ed, 15 success / 44 skipped, packing-required success,
+  clean, 28 files): review-2026-12-30-li-1506-response.md + packet li-1506-response-review-2026-12-30.
+  Lean at a6a3603 built here with their workflow's command: exit 0, 5,812 jobs, 30 modules; 12 guards match;
+  43 of 43 theorems on the three standard axioms; three controls refused; scan of 30 files clean.
+  F1..F5 resolved, F6 narrowed (Lean weaker than manuscript by 2,536x to 64,516x on four constants; stronger
+  on all-real upper bound 15 vs 16). minBoxSide and standardDeficiency read as the register's s(n), c*(k).
+  Defect D1 (major for A-054): standardDeficiency_ge_half_of_pos (LowerBound.lean:1741) assumes
+  1 <= standardDeficiency k; no Lean bridge to T-084/T-386. Manuscript largely a new proof: stated, not
+  checked. 1.47 CPU-h. think-d36k closed.
+- Owed, not done (other session's entry, think-ihae): rows A-051..A-054 still carry the first pin's
+  constants and "Lean build pending"; eight owner questions in the review (pin move, which constants,
+  second review, rung, A-054's three forms, think-wi9d, credit/Gemini disclosure, who answers the author).
+- Sweep (o) at 18:52Z: no new item. PR 1519 still held as draft, clean.
