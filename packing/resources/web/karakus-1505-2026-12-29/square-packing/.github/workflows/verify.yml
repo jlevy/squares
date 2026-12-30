@@ -1,0 +1,393 @@
+name: Verify square-packing theorems
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      replay_jobs:
+        description: Concurrent Lean replay processes
+        type: choice
+        options: ["1", "2", "3", "4"]
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  continuous-checks:
+    name: Continuous reductions for square and cube certificates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            verification/external/six-deletions
+            verification/external/seven-deletions
+            verification/external/square-packing
+            verification/external/square-sections
+            verification/external/tilted-rows
+            verification/external/steps
+            verification/external/grid-deficiency/data
+            verification/external/effective
+            verification/external/coefficients
+            verification/external/side-three
+            verification/external/sixteen
+            verification/external/twenty-marks
+            verification/external/planar
+            verification/external/narrow
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic solver
+        run: python3 -m pip install z3-solver==4.15.4.0
+      - name: Check selector bounds, board reductions and one-cube tests
+        run: |
+          python3 -IBu verification/external/seven-deletions/geometry.py
+          python3 -IBu verification/external/square-packing/reduction.py
+          python3 -IBu verification/external/square-sections/arithmetic.py
+      - name: Check the width and loss estimates for tilted rows
+        run: python3 -IBu verification/external/tilted-rows/arithmetic.py
+      - name: Check corner and border inequalities and the four interval witnesses
+        run: |
+          python3 -IBu verification/external/steps/geometry.py
+          python3 -IBu verification/external/steps/verify.py
+      - name: Check the two-level and Fourier inequalities for effective deficiency
+        run: python3 -IBu verification/external/effective/verify.py
+      - name: Compare both path recurrences and test signed blocks
+        run: |
+          python3 -IBu verification/external/coefficients/separated.py
+          python3 -IBu verification/external/coefficients/blocks.py
+      - name: Check single-tile inequalities for narrow rectangles
+        run: python3 -IBu verification/external/narrow/verify.py
+      - name: Check Göbel packings, the contact square and slicing geometry
+        run: |
+          python3 -IBu verification/external/planar/goebel.py
+          python3 -IBu verification/external/planar/contact.py
+          python3 -IBu verification/external/planar/slicing.py
+      - name: Check side-three geometry, face alternatives and mark layouts
+        run: |
+          python3 -IBu verification/external/side-three/near.py
+          python3 -IBu verification/external/side-three/tilted.py
+          python3 -IBu verification/external/side-three/centres.py
+          python3 -IBu verification/external/side-three/corners.py
+          python3 -IBu verification/external/side-three/incidence.py
+          python3 -IBu verification/external/sixteen/local/run.py
+          python3 -IBu verification/external/twenty-marks/cells.py
+          python3 -IBu verification/external/twenty-marks/reduction.py
+
+  square-packing:
+    name: Square packing (${{ matrix.group }} certificates)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [finite, half, rectangles]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # The geometric replays use local witnesses. The Lean job compares the full table.
+          sparse-checkout: |
+            /verification/external/square-packing/
+            !/verification/external/square-packing/data/survey.csv
+          sparse-checkout-cone-mode: false
+      - name: Reproduce the square and rectangle measures
+        run: bash verification/external/square-packing/verify.sh "${{ matrix.group }}"
+
+  orientations:
+    name: Orientation examples and Göbel packings (exact arithmetic)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            /verification/external/orientations/
+            /verification/external/tilted-rows/
+            /docs/assets/tilted-*.svg
+            /verification/external/goebel/
+            /docs/goebel-packings.md
+            /docs/assets/goebel-*.svg
+          sparse-checkout-cone-mode: false
+      - name: Check Göbel certificates, figures and comparison table
+        run: |
+          python3 -IBu verification/external/goebel/verify.py --tiles
+          python3 -IBu verification/external/goebel/half-unit/verify.py --tiles
+          python3 -IBu verification/external/goebel/ring.py
+          python3 -B verification/external/goebel/figures.py --check
+      - name: Check staircase blocks, the signed grid weight, strict compression and fixed tilts
+        run: |
+          python3 -IBu verification/external/orientations/block.py
+          python3 -IBu verification/external/orientations/signed_margin.py
+          python3 -IBu verification/external/orientations/compression_angles.py
+          python3 -IBu verification/external/orientations/three_tilt.py
+          python3 -IBu verification/external/orientations/fixed_tilt.py --test
+      - name: Verify both end walls and the full four-orientation packing
+        run: python3 -IBu verification/external/orientations/four-angle/verify.py
+      - name: Check the tilted strips, exact coordinates and diagrams
+        run: |
+          python3 -IBu verification/external/tilted-rows/certificates.py
+          python3 -IBu verification/external/tilted-rows/layouts.py --test
+          python3 -IBu verification/external/tilted-rows/figures.py --check
+
+  six-deletions:
+    name: Six deletions (finite boards and uniform rectangles)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/six-deletions
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the exact real-arithmetic checker
+        run: python3 -m pip install z3-solver==4.15.4.0
+      - name: Replay both side-nine checks, earlier boards, periodic wall and corners
+        run: python3 -IBu verification/external/six-deletions/all.py
+
+  interpolation:
+    name: Tapered interpolation and area corrections
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: |
+            /verification/external/interpolation/
+            /verification/external/effective/verify.py
+            /verification/external/square-packing/inputs.txt
+            /verification/external/seven-deletions/inputs.txt
+            /verification/external/six-deletions/shortened/claims.csv
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the real-arithmetic checker
+        run: python3 -m pip install z3-solver==4.15.4.0
+      - name: Check the projection and chord estimates and both interpolation rules
+        working-directory: verification/external/interpolation
+        run: |
+          python3 -IBu geometry.py
+          python3 -IBu test_bound.py
+      - name: Rebuild profiles and replay all periodic covering measures
+        run: python3 -IBu verification/external/interpolation/verify.py --geometry
+      - name: Check the five-unit intervals, perimeter bounds and uniform cutoff
+        run: python3 -IBu verification/external/interpolation/layers.py
+      - name: Check the three-term bound and the T-180 comparison
+        run: python3 -IBu verification/external/interpolation/simple.py
+      - name: Check the moving cuts, tapered chords and Fourier estimates
+        working-directory: verification/external/interpolation
+        run: |
+          python3 -IBu growth.py
+          python3 -IBu growth_tail.py
+
+  shortened-boards:
+    name: Lower bounds for 43 and 58 squares (${{ matrix.checker }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: [cover, cross]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/six-deletions/shortened
+      - name: Verify edits, budgets and the full placement domain
+        run: |
+          python3 -IBu verification/external/six-deletions/shortened/verify.py \
+            --checker "${{ matrix.checker }}" --sanitize
+
+  seven-deletions:
+    name: Seven deletions (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [small, 114, 137, 162, 189]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/seven-deletions
+      - name: Check the finite fields and account for shortfalls
+        run: bash verification/external/seven-deletions/verify.sh "${{ matrix.group }}"
+
+  eight-deletions:
+    name: Eight deletions (side ${{ matrix.side }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        side: [17, 18, 19, 20, 21]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: verification/external/eight-deletions
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check the directional selectors, point credits and all five slope bands
+        if: matrix.side < 19
+        run: bash verification/external/eight-deletions/selectors/verify.sh "${{ matrix.side }}"
+      - name: Check the measure, both subdivisions and rational placements
+        if: matrix.side >= 19
+        run: python3 -IBu verification/external/eight-deletions/verify.py --side "${{ matrix.side }}" --cc gcc --all
+
+  weighted-planes:
+    name: Weighted planes (external C++ check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reproduce all five subdivisions
+        run: bash verification/external/weighted-planes/verify.sh
+
+  square-sections:
+    name: Square-containing sections (Python and sanitized C++)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reproduce the 114-cube certificate with both checkers
+        run: sh verification/external/square-sections/verify.sh
+
+  twenty-marks:
+    name: Ordinary piercing at side three
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Replay the lower and upper bounds for twenty marks
+        run: bash verification/external/twenty-marks/verify.sh
+
+  dimension-seven:
+    name: Two hypercubes (external C++ checks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the allocation intervals and six starting simplices
+        run: bash verification/external/dimension-seven/verify.sh
+
+  side-three:
+    name: Side three (${{ matrix.group }} checks)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [motion, cross, assignment, propagation]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reproduce the interval searches
+        run: bash verification/external/side-three/verify.sh "${{ matrix.group }}"
+
+  sixteen:
+    name: Sixteen cubes (${{ matrix.group }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [midpoints, forced-points, grouped, patches, new]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the ownership reductions and common-face cases
+        run: bash verification/external/sixteen/verify.sh "${{ matrix.group }}"
+
+  verify:
+    name: Lean proofs and verifier inputs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check narrow rectangle examples and diagrams
+        run: python3 -IBu verification/external/narrow/examples.py --check
+      - name: Check grid deficiency tables, rational packings and plot
+        run: python3 -IB verification/external/grid-deficiency/figure.py --check
+      - name: Check covering measures, wall profiles and sparse orientation lists
+        run: |
+          python3 -IB verification/external/covering/lines.py
+          python3 -IB verification/external/covering/bands.py
+          python3 -IB verification/external/covering/sparse.py
+      - name: Check Markdown math formatting
+        run: python3 -IB verification/markdown_math.py
+      - name: Test Markdown checks and Lean replay tooling
+        run: python3 -IB -m unittest discover -s verification -p 'test_*.py'
+      - name: Check local Markdown links and Lean source references
+        run: python3 -IB verification/markdown_links.py
+      - name: Start measuring disk and memory use
+        id: resources
+        run: |
+          python3 -IB verification/ci_resources.py start
+          nohup python3 -IB verification/ci_resources.py watch </dev/null >"$RUNNER_TEMP/square-packing-resources/watch.log" 2>&1 &
+      - uses: leanprover/lean-action@v1
+        with:
+          build: "true"
+          use-mathlib-cache: "true"
+      - name: Record resources after Lean setup and build
+        if: always() && steps.resources.outcome == 'success'
+        run: python3 -IB verification/ci_resources.py built
+      - name: Check module coverage and proof dependencies
+        run: lean --run verification/Imports.lean
+      - name: Compare the finite bounds with the Lean and Python inputs
+        shell: bash
+        run: |
+          dir=verification/external/square-packing
+          python3 "$dir/verify.py" inputs | diff -u "$dir/inputs.txt" -
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Compare the six-deletion arrays, budgets and thresholds with Lean
+        shell: bash
+        run: |
+          dir=verification/external/six-deletions
+          python3 -IBu "$dir/all.py" --inputs | diff -u "$dir/inputs.txt" -
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+          lake env lean --run "$dir/Export.lean" --layout | python3 -IBu "$dir/all.py" --check-layout
+      - name: Compare both shortened meshes, budgets and selector images with Lean
+        shell: bash
+        run: |
+          dir=verification/external/six-deletions/shortened
+          lake env lean --run "$dir/Export.lean" | python3 -IBu "$dir/verify.py" --check-layout
+      - name: Compare all eight seven-deletion budgets with Lean
+        shell: bash
+        run: |
+          dir=verification/external/seven-deletions
+          python3 -IBu "$dir/check.py" --inputs | diff -u "$dir/inputs.txt" -
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Evaluate all five eight-deletion certificate masses in Lean
+        run: lake env lean --run verification/external/eight-deletions/Check.lean
+      - name: Check the fine-grid masses and wall envelopes on the Lean cells
+        run: lake env lean --run verification/external/square-packing/CheckFineGrid.lean
+      - name: Check theorem axioms
+        run: lake env lean verification/Axioms.lean
+      - name: Check public theorem statements and hypotheses
+        run: lake env lean verification/Signatures.lean
+      - name: Verify two-face orientation cover
+        run: bash verification/external/two-face/verify.sh
+      - name: Verify both six-face covers
+        run: bash verification/external/six-face/verify.sh
+      - name: Verify side-three subdivisions
+        run: bash verification/external/side-three-covers/verify.sh
+        env:
+          SQPACK_SKIP_BUILD: "1"
+      - name: Verify oblique polynomial certificates
+        run: bash verification/external/oblique/verify.sh
+      - name: Compare the weighted-plane input with the Lean definitions
+        shell: bash
+        run: |
+          dir=verification/external/weighted-planes
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Compare the reflected section weights with the Lean rows
+        shell: bash
+        run: |
+          dir=verification/external/square-sections
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/weights.txt" -
+      - name: Compare the twenty marks and five centre boxes with Lean
+        shell: bash
+        run: |
+          dir=verification/external/twenty-marks
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+          lake env lean --run "$dir/Export.lean" --cells | python3 -IBu "$dir/cells.py" --compare
+      - name: Compare the dimension-seven inputs with the Lean definitions
+        shell: bash
+        run: |
+          dir=verification/external/dimension-seven
+          lake env lean --run "$dir/Export.lean" | diff -u "$dir/inputs.txt" -
+      - name: Replay project modules through the Lean kernel
+        env:
+          REPLAY_JOBS: ${{ inputs.replay_jobs || vars.SQPACK_REPLAY_JOBS || '2' }}
+        run: |
+          python3 -IB verification/ci_resources.py replay
+          lake env bash verification/replay.sh --jobs "$REPLAY_JOBS"
+      - name: Summarize runner resources and phase timings
+        if: always() && steps.resources.outcome == 'success'
+        run: python3 -IB verification/ci_resources.py finish

@@ -41177,6 +41177,42 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş limiting grid deficiency Lean 2026-12-29]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş limiting grid deficiency Lean 2026-12-29]'
+    field: /credit
+  expected_text: Karakus after Hosono
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş limiting grid deficiency Lean 2026-12-29]'
+    field: /credit
+  expected_text: Karakus after Hosono
+  start: 14
+  end: 20
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

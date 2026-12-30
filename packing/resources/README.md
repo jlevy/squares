@@ -3262,6 +3262,16 @@ review.
   weak lower bounds from s(315) >= 17.9474575694 to s(1014) >= 31.9484028893 by
   whole-period extension and tapered interpolation of de Winter’s periodic covers.
 
+- **[Karakuş limiting grid deficiency Lean 2026-12-29]** — Hakan Karakuş (Hakkush-07),
+  Hakkush-07/square-packing@fb098468dd0c894b28db1ca261bce46affb1d104
+  (SquarePacking/Deficiency/WallSequence.lean, SharpLimit.lean,
+  papers/the-limiting-grid-deficiency-in-square-packing, Apache-2.0 Lean and CC BY 4.0
+  papers, jlevy/squares#1505; ChatGPT and Codex disclosed): reported Lean 4.36.0 proof,
+  with no hypothesis, that liminf c*(k)/k^(3/8) >= 64/18^(3/8) = 21.6497…, and a Lean
+  deduction that lim c*(k)/k^(3/8) = 64/18^(3/8) taking Hiroaki Hosono’s Theorem 2 of
+  jlevy/squares#1249 as an explicit hypothesis (pending intake A-049 and A-050, bead
+  `think-6eev`).
+
 - **[de Winter issue 1269 upper bounds 2026-12-15]** — Joost de Winter,
   JoostdeWinter/square-packing at 56662d3998ed55f216c1bca5cd948a8f9b0f4e1a (n497_n592/,
   added at 4d72ad16, MIT licence, jlevy/squares#1269; 497 refines prvsiyan’s packing and

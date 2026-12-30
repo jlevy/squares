@@ -65988,3 +65988,96 @@ issues:
     part of what #1461 claims or new here, and whether the logs of the one-core
     repetition the README describes (no table above 158 seconds, 24 minutes in all),
     which are not among the folder's 19, can be added for the replay to compare with.
+- number: 1505
+  title: 'Exact limit of c*(k)/k^(3/8)'
+  author: Hakkush-07
+  opened: '2026-12-29'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Hakan Karakuş reports a Lean 4.36.0 proof, with no hypothesis, that
+    liminf c*(k)/k^{3/8} ≥ 64/18^{3/8} = 21.649744958…, first for D(k) = c*(k) + 1, so that
+    s(k² − ⌊21k^{3/8}⌋) = k for all sufficiently large k; with Hiroaki Hosono's Theorem 2
+    (#1249, held as A-024) as the matching upper estimate, lim c*(k)/k^{3/8} = 64/18^{3/8},
+    which Lean proves taking that estimate as an explicit hypothesis. No explicit starting
+    k. At Hakkush-07/square-packing fb098468dd0c894b28db1ca261bce46affb1d104. Retained and
+    held as pending intake A-049 and A-050, not registered; the review and the build are
+    owed.
+  read_through: '2026-12-29T22:58:45Z'
+  results:
+  - key: sharp-lower-bound-three-eighths
+    claim: >-
+      liminf D(k)/k^{3/8} ≥ 64/18^{3/8} and liminf c*(k)/k^{3/8} ≥ 64/18^{3/8}, with no
+      hypothesis and no explicit starting k, so s(k² − ⌊21k^{3/8}⌋) = k for all
+      sufficiently large k, in Lean (SquarePacking.Deficiency.WallSequence.critical_le_liminf,
+      SquarePacking.Deficiency.SharpLimit.grid_liminf and SharpLimit.below;
+      papers/the-limiting-grid-deficiency-in-square-packing).
+    source: body
+    not_registered: >-
+      An asymptotic theorem whose threshold is not given, so no finite case the register
+      holds; the record keeps such theorems as rows of asymptotic-waste-bounds.yaml, and
+      this one is pending intake A-049 on the asymptotics page (with Q-010). It would give
+      #1117's A-014 the constant 64/18^{3/8}, and it supersedes the 8.21721907 of A-046's
+      unreviewed report. Whether modern asymptotic theorems also enter results.yaml is the
+      owner's (think-kqi1 keeps results.yaml and evidence.yaml finite). Its review and the
+      build of its Lean library are owed, on think-6eev until the owner opens their beads.
+    queued: true
+    bead: think-6eev
+  - key: limit-three-eighths
+    claim: >-
+      lim c*(k)/k^{3/8} = lim D(k)/k^{3/8} = 64/18^{3/8}, so s(k² − ⌊22k^{3/8}⌋) < k for all
+      sufficiently large k, in Lean (SharpLimit.grid_limit, deficiency_limit and above)
+      under the explicit hypothesis limsup c*(k)/k^{3/8} ≤ 64/18^{3/8}, which
+      SharpLimit.grid_limsup_of_hosono derives from Hosono's Theorem 2 taken as the
+      eventual inequality c*(k) ≤ 64(√2/6)^{3/4}k^{3/8} + Ck^{7/20} for some constant C.
+    source: body
+    not_registered: >-
+      An asymptotic theorem, held as pending intake A-050 on the asymptotics page; it is
+      conditional on A-024's Theorem 2, review-audited at V3/C1 (S4) by the ladder, not
+      formalized and not registered, so it stands no higher than A-049 and A-024 together.
+      If both hold, it answers the limiting-ratio part of Q-010; the effective constant
+      that question also asks for stays open. Registration is the owner's (think-kqi1), and
+      its review and build are owed with A-049's, on think-6eev.
+    queued: true
+    bead: think-6eev
+  - key: hosono-matching-upper-bound
+    claim: >-
+      c*(k) ≤ 64(√2/6)^{3/4}k^{3/8} + O(k^{7/20}), Hosono's Theorem 2 and §10 at
+      wand125/square-packing b4ed315701592dab2b5013aa07f6d749369dcd5d, which the issue
+      cites and credits to Hiroaki Hosono (wand125).
+    source: body
+    not_registered: >-
+      Already held: it is A-024 (#1249), review-audited at V3/C1 (S4) by the ladder and not
+      registered (think-kqi1). The issue does not claim it as new.
+    queued: false
+  beads: [think-6eev]
+  answer_bead: think-6eev
+  replies: []
+  close_when: >-
+    The acknowledgement names A-049 and A-050, the hypothesis A-050 takes from A-024, and
+    the beads that own the review, the build and the registration decision.
+  notes: >-
+    Entered on 30 December 2026 by lane-bk-1230 (think-6eev, under think-sy2r and
+    coord-1225) from the issue body; the issue had no comment and carried the intake label
+    when read on 30 December 2026. It pins fb098468dd0c894b28db1ca261bce46affb1d104,
+    the head by git ls-remote at 02:37Z, one commit past the 67b915f that #1491 to #1494
+    pin (committed 22:41:36Z on 29 December 2026). The source is retained at the pin in
+    packing/resources/web/karakus-1505-2026-12-29/ (the manuscript's LaTeX and PDF, the
+    proof outline, the 12 Lean files that state the linked theorems and their definitions,
+    verification/Signatures.lean, Axioms.lean and Imports.lean, and a static closure
+    receipt; the rest of the Lean tree pinned by the commit). The issue says: "I used
+    ChatGPT and Codex in developing the argument and formalizing it in Lean."
+
+    Read here, and nothing built or run: Lean's cStar and packingDeficiency are the
+    issue's c*(k) and D(k), over closed unit squares at any centre and angle with
+    disjoint open interiors, A-024's model; "for all sufficiently large k" is an eventual
+    statement with no threshold; the lower bounds take no hypothesis, and the limit
+    statements take the limsup bound, whose only derivation in the source assumes the
+    one-sided eventual form of the estimate A-024 holds, with the same coefficient. The
+    import closure of SquarePacking.Deficiency.SharpLimit is 1,168 project modules and
+    128,118 lines, with no kernel-escape token and none of the earlier path, middle-angle
+    or signed-block modules; the producer's CI run 52629701341 could not be read here.
+    The issue also leaves unmentioned what the same modules state about the fixed-deletion
+    thresholds K(d) (limsup K(d)/d^{8/3} ≤ 9/32768 with no hypothesis, and K(d) ~
+    (9/32768)d^{8/3} under it), which overlaps the import on think-mbrl.
