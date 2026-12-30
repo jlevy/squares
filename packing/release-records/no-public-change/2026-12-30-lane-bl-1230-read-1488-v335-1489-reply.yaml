@@ -1,0 +1,29 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The intake pass of 30 December 2026, lane BL (lane-bl-1230, think-xow8, under
+  think-sy2r and coord-1225). In packing/campaign/result-requests.yaml, #1488's entry
+  reads Joost de Winter's comment of 29 December (issuecomment-8203103345) on version 335
+  of goodpjw2008's dataset: read_through moves to it, one not-registered result,
+  goodpjw2008-v335-19-counts, is queued on think-pu2m, think-xow8 joins the beads, the
+  blocked reason adds the 19 counts to the owner's question, and two paragraphs of notes
+  are added. #1489's entry, closed, records the follow-up reply of 30 December
+  (issuecomment-8207380592) with T-580 at V0/C0, recorded and current, moves read_through
+  to it, and adds two paragraphs of notes. No other entry, register field, rung, status,
+  claim, case lane, house, drawing or n = 11 bound changes, and no paper's methods or
+  layout. The same branch adds the packet
+  packing/resources/web/kaggle-1488-v335-review-2026-12-30/, which no paper takes as an
+  input. check_release_impact --baseline-ref origin/main (6bccd857cf) names the survey as
+  the one component whose inputs include result-requests.yaml, so this record names it
+  alone. devtools.compare_paper_renders --baseline origin/main --path
+  packing/campaign/result-requests.yaml rendered all four papers into empty site
+  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
+  this tree and once with main's copy of the path swapped in: all four are byte-identical
+  across the three, the explainer's 55 files and 43 for each of the others. No PDF was
+  printed; each prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11,
+  v0.1.4 and v0.2.7.
