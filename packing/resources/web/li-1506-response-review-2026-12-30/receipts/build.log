@@ -1,0 +1,190 @@
+✔ [5752/5812] Built SquarePacking.Basic (5.0s)
+✔ [5754/5812] Built SquarePacking.UpperBound.RegionPacking (16s)
+✔ [5756/5812] Built SquarePacking.Lower.Geometry (66s)
+ℹ [5758/5812] Built SquarePacking.UpperBound.BentCutBlock (147s)
+info: SquarePacking/UpperBound/BentCutBlock.lean:1595:70: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5760/5812] Built SquarePacking.Lower.AngleAndWedge (130s)
+✔ [5762/5812] Built SquarePacking.UpperBound.TrapezoidChain (44s)
+✔ [5764/5812] Built SquarePacking.UpperBound.SingleVerticalBlock (138s)
+ℹ [5766/5812] Built SquarePacking.UpperBound.OdeGlide (182s)
+info: SquarePacking/UpperBound/OdeGlide.lean:587:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+info: SquarePacking/UpperBound/OdeGlide.lean:907:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+✔ [5768/5812] Built SquarePacking.Lower.OrientationRigidity (239s)
+✔ [5770/5812] Built SquarePacking.UpperBound.Depth1Oracle (290s)
+ℹ [5772/5812] Built SquarePacking.Foundations (366s)
+info: SquarePacking/Foundations.lean:1470:109: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1470:109: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1474:93: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1474:93: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1478:143: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1478:143: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1555:109: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1555:109: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1559:93: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1559:93: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1563:143: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1563:143: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1778:128: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1778:128: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1778:128: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1778:128: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1783:89: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1783:89: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1783:89: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1783:89: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1788:139: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1788:139: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1788:139: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:1788:139: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: SquarePacking/Foundations.lean:2484:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+✔ [5774/5812] Built SquarePacking.Lower.Quadrature (173s)
+✔ [5776/5812] Built SquarePacking.UpperBound.ThreeFifths (293s)
+✔ [5778/5812] Built SquarePacking.Lower.ConvolutionPoincare (38s)
+✔ [5780/5812] Built SquarePacking.UpperBound.Depth2Engine (397s)
+✔ [5782/5812] Built SquarePacking.LevelSetMask (193s)
+✔ [5784/5812] Built SquarePacking.Lower.FlowEngine (71s)
+✔ [5786/5812] Built SquarePacking.Lower.PredictedPhase (38s)
+✔ [5788/5812] Built SquarePacking.UpperBound.ThreePhaseLarge (242s)
+✔ [5790/5812] Built SquarePacking.UpperBound.ThreePhaseMid (404s)
+✔ [5792/5812] Built SquarePacking.UpperBound (2.8s)
+✔ [5794/5812] Built SquarePacking.Lower.SmoothedMode (299s)
+✔ [5796/5812] Built SquarePacking.Lower.BadSets (21s)
+✔ [5798/5812] Built SquarePacking.Lower.PhaseDefect (442s)
+✔ [5800/5812] Built SquarePacking.Lower.RigidityHelpers (20s)
+✔ [5802/5812] Built SquarePacking.CharacteristicFlow (41s)
+ℹ [5804/5812] Built SquarePacking.LowerBound (32s)
+info: SquarePacking/LowerBound.lean:938:80: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [5806/5812] Built SquarePacking.Main (1.4s)
+✔ [5808/5812] Built SquarePacking (1.3s)
+✔ [5811/5812] Built SquarePacking.Axioms (1.3s)
+Build completed successfully (5812 jobs).
