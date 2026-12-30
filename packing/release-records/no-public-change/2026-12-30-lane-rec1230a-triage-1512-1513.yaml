@@ -15,7 +15,7 @@ reason: >-
   entry, with one more result key, not registered, and read_through moved; and adds four
   watch reads to packing/campaign/intake-watch.yaml. No register entry, evidence entry,
   rung, case record, house, drawing, verified lane, reply or n = 11 bound changes, and no
-  paper's methods, citations or layout. Measured at d513ea498c, the lane's head, against
+  paper's methods, citations or layout. Measured at 048c73b5ea, the head of the records, against
   origin/main 57f524a7e9: devtools.compare_paper_renders rendered each paper into empty
   site directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice
   from this tree and once with main's copies of the two changed files swapped in. All
