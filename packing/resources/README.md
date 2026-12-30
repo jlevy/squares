@@ -3208,7 +3208,8 @@ review.
   Joost de Winter pointed to its packings at 17 counts in
   [jlevy/squares#1488](https://github.com/jlevy/squares/issues/1488) and asks no credit.
   This repository’s exact reading of the public rows, decided on both maintained routes,
-  gives `T-581`, `V3/C3`; the receipts, and no byte of the source, are in
+  gives `T-581`, `V3/C3`; the receipts are in the packet below, which keeps of the
+  source only four `per_n.csv` columns at the 17 counts, for the credit:
   [web/kaggle-1488-review-2026-12-29/](web/kaggle-1488-review-2026-12-29/README.md)
   (bead `think-pu2m`).
 
