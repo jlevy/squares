@@ -19694,6 +19694,269 @@ sources:
   - E-de-winter-1501-22-lower-report
   notes: 'T-592 (V0/C0, S3): registered immediately under owner decision A3 pending the audit of #1290''s area
     engine, the replay of the 19 tables and an independent decision of them (think-cq12).'
+- id: de-winter-1269-upper-bounds-2026-12-15
+  title: Joost de Winter’s exact rational upper bounds at n = 497 and 592 (issue 1269)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/56662d3998ed55f216c1bca5cd948a8f9b0f4e1a/n497_n592
+  local: resources/web/de-winter-1269-1270-review-2026-12-15/
+  source_key: '[de Winter issue 1269 upper bounds 2026-12-15]'
+  scope:
+    n_values:
+    - 497
+    - 592
+  reviewed: '2026-12-29'
+  source_date: '2026-12-15'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+  evidence:
+  - E-de-winter-1269-upper-report
+  - E-de-winter-1269-exact-feasibility
+  notes: >-
+    T-593 (V3/C3, S2, jlevy/squares#1269): 2 beyond-horizon exact rational upper bounds verified on
+    two routes.
+- id: de-winter-1270-n636-2026-12-15
+  title: Joost de Winter’s exact rational upper bound at n = 636 (issue 1270)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/56662d3998ed55f216c1bca5cd948a8f9b0f4e1a/n636
+  local: resources/web/de-winter-1269-1270-review-2026-12-15/
+  source_key: '[de Winter issue 1270 n636 2026-12-15]'
+  scope:
+    n_values:
+    - 636
+  reviewed: '2026-12-29'
+  source_date: '2026-12-15'
+  disposition: superseded-covered
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
+  evidence:
+  - E-de-winter-1270-n636-report
+  - E-de-winter-1270-exact-feasibility
+  notes: >-
+    T-594 (V3/C3, S2, jlevy/squares#1270): 1 beyond-horizon exact rational upper bound verified on
+    two routes. Superseded at 636 by shorter registered packings.
+- id: kaggle-1271-refined-layouts-2026-12-15
+  title: Eight public Kaggle layouts lightly refined by Joost de Winter, 328..971 (issue 1271)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1271
+  local: resources/web/de-winter-1271-review-2026-12-15/
+  source_key: '[Kaggle layouts refined in issue 1271 2026-12-15]'
+  scope:
+    n_values:
+    - 328
+    - 335
+    - 374
+    - 379
+    - 423
+    - 737
+    - 908
+    - 971
+  reviewed: '2026-12-29'
+  source_date: '2026-12-15'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md
+  evidence:
+  - E-kaggle-1271-upper-report
+  - E-kaggle-1271-exact-feasibility
+  notes: >-
+    T-595 (V3/C3, S2, jlevy/squares#1271): 8 beyond-horizon exact rational upper bounds verified on
+    two routes. The source is the issue's attachment eight-refinements.zip, cited at the issue's
+    address as issue 686's is; the packet pins the attachment's address, size and SHA-256
+    (out/archive-digests.json).
+- id: de-winter-1278-pinwheels-2026-12-16
+  title: Joost de Winter’s eight exact rational pinwheel upper bounds, 343..1000 (issue 1278)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/4d837b7774be62fbf86707f1e17df99a9ce4fee7/pinwheels_dec16
+  local: resources/web/de-winter-1278-review-2026-12-16/
+  source_key: '[de Winter issue 1278 pinwheels 2026-12-16]'
+  scope:
+    n_values:
+    - 343
+    - 421
+    - 556
+    - 707
+    - 876
+    - 937
+    - 999
+    - 1000
+  reviewed: '2026-12-29'
+  source_date: '2026-12-16'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md
+  evidence:
+  - E-de-winter-1278-upper-report
+  - E-de-winter-1278-exact-feasibility
+  notes: >-
+    T-596 (V3/C3, S2, jlevy/squares#1278): 8 beyond-horizon exact rational upper bounds verified on
+    two routes. Superseded at 707 and 999 by shorter registered packings.
+- id: kaggle-1281-refined-layouts-2026-12-19
+  title: Three public Kaggle layouts lightly refined by Joost de Winter at 805, 911 and 980 (issue 1281)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1281#issuecomment-7871217841
+  local: ../docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
+  source_key: '[Kaggle layouts refined in issue 1281 2026-12-19]'
+  scope:
+    n_values:
+    - 805
+    - 911
+    - 980
+  reviewed: '2026-12-29'
+  source_date: '2026-12-19'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
+  evidence:
+  - E-kaggle-1281-upper-report
+  - E-kaggle-1281-exact-feasibility
+  notes: >-
+    T-597 (V3/C3, S2, jlevy/squares#1281): 3 beyond-horizon exact rational upper bounds verified on
+    two routes. Superseded at 911 by shorter registered packings.
+- id: de-winter-1302-n373-2026-12-16
+  title: Joost de Winter’s exact rational upper bound at n = 373 (issue 1302)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/da4722b87cb17e8c2f1f2cb7bebf682a71f50589/n373_dec16
+  local: resources/web/de-winter-1302-review-2026-12-16/
+  source_key: '[de Winter issue 1302 n373 2026-12-16]'
+  scope:
+    n_values:
+    - 373
+  reviewed: '2026-12-29'
+  source_date: '2026-12-16'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md
+  evidence:
+  - E-de-winter-1302-n373-report
+  - E-de-winter-1302-exact-feasibility
+  notes: >-
+    T-598 (V3/C3, S2, jlevy/squares#1302): 1 beyond-horizon exact rational upper bound verified on
+    two routes.
+- id: de-winter-1332-upper-bounds-2026-12-19
+  title: Joost de Winter’s exact rational upper bounds at n = 678 and 731 (issue 1332)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/d0c696d31dfbc6cf2961de4282b0e471ceb8e809/n678_n731
+  local: ../docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+  source_key: '[de Winter issue 1332 upper bounds 2026-12-19]'
+  scope:
+    n_values:
+    - 678
+    - 731
+  reviewed: '2026-12-29'
+  source_date: '2026-12-19'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md
+  evidence:
+  - E-de-winter-1332-upper-report
+  - E-de-winter-1332-exact-feasibility
+  notes: >-
+    T-599 (V3/C3, S2, jlevy/squares#1332): 2 beyond-horizon exact rational upper bounds verified on
+    two routes.
+- id: kaggle-1358-goodpjw2008-v234-2026-12-20
+  title: goodpjw2008’s Union and Register Packings, Kaggle dataset version 234, at three counts (issue 1358)
+  role: source-repository
+  url: https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/234
+  local: resources/web/de-winter-1358-1362-review-2026-12-23/
+  source_key: '[goodpjw2008 Union Register v234 via issue 1358 2026-12-20]'
+  scope:
+    n_values:
+    - 934
+    - 982
+    - 993
+  reviewed: '2026-12-29'
+  source_date: '2026-12-20'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+  evidence:
+  - E-kaggle-1358-goodpjw2008-v234-upper-report
+  - E-kaggle-1358-goodpjw2008-v234-exact-feasibility
+  notes: >-
+    T-600 (V3/C3, S2, jlevy/squares#1358): 3 beyond-horizon exact rational upper bounds verified on
+    two routes.
+- id: kaggle-1362-goodpjw2008-v245-2026-12-21
+  title: goodpjw2008’s Union and Register Packings, Kaggle dataset version 245, at 43 counts (issue 1362)
+  role: source-repository
+  url: https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/245
+  local: resources/web/de-winter-1358-1362-review-2026-12-23/
+  source_key: '[goodpjw2008 Union Register v245 via issue 1362 2026-12-21]'
+  scope:
+    n_values:
+    - 327
+    - 330
+    - 334
+    - 375
+    - 413
+    - 420
+    - 448
+    - 454
+    - 455
+    - 456
+    - 465
+    - 537
+    - 555
+    - 589
+    - 602
+    - 605
+    - 634
+    - 650
+    - 685
+    - 738
+    - 740
+    - 747
+    - 762
+    - 795
+    - 801
+    - 802
+    - 814
+    - 853
+    - 861
+    - 863
+    - 873
+    - 877
+    - 912
+    - 916
+    - 920
+    - 929
+    - 967
+    - 968
+    - 970
+    - 975
+    - 978
+    - 981
+    - 987
+  reviewed: '2026-12-29'
+  source_date: '2026-12-21'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md
+  evidence:
+  - E-kaggle-1362-goodpjw2008-v245-upper-report
+  - E-kaggle-1362-goodpjw2008-v245-exact-feasibility
+  notes: >-
+    T-601 (V3/C3, S2, jlevy/squares#1362): 43 beyond-horizon exact rational upper bounds verified on
+    two routes. Superseded at 334, 413, 602, 605, 762, 795, 801, 802, 861, 912, 929, 970, 975 and
+    987 by shorter registered packings.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

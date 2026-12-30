@@ -131,6 +131,12 @@ def _rung(label: str, *, titled: bool = True) -> str:
 
 #: The significance ladder's top rung, the most bars its mark draws.
 SIGNIFICANCE_TOP = 5
+#: One bar of a significance meter: an empty element, the shortest HTML has. `site.css`
+#: draws each bar and fills the first `data-level` of them from the meter's own level,
+#: so a bar carries no class and no fill of its own. Every row of `results.html` holds
+#: a meter, and five classed bars with a `data-filled` each cost about 277 bytes a row
+#: more than these, 166,520 bytes of the 601-result page (think-onf6).
+SIGNIFICANCE_BAR = "<i></i>"
 
 
 def significance_mark(level: int, meaning: str = "") -> str:
@@ -138,14 +144,11 @@ def significance_mark(level: int, meaning: str = "") -> str:
 
     Its ink and tooltip distinguish importance from verification and confirmation;
     one accessible image names the score while its visual segments stay decorative.
+    The bars are `SIGNIFICANCE_BAR` five times; `site.css` fills the first `level`.
     """
     if not 0 <= level <= SIGNIFICANCE_TOP:
         raise ValueError("significance must be between zero and five")
-    bars = "".join(
-        '<span class="site-significance-bar" '
-        f'data-filled="{str(index < level).lower()}"></span>'
-        for index in range(SIGNIFICANCE_TOP)
-    )
+    bars = SIGNIFICANCE_BAR * SIGNIFICANCE_TOP
     title = f' title="{_esc(meaning)}"' if meaning else ""
     return (
         f'<span class="site-significance" data-level="{level}" role="img" '

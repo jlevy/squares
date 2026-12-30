@@ -769,8 +769,35 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "results.html": (
-        2_000_000,
+        1_900_000,
         (
+            "On 29 December 2026 (think-onf6) each row's significance meter keeps its "
+            "five bars as bare `<i></i>` elements that `site.css` fills from the meter's "
+            "own `data-level` (`overview_sections.SIGNIFICANCE_BAR`), in place of five "
+            "classed `site-significance-bar` spans with a `data-filled` each, the largest "
+            "part every row repeated alike (`devtools.measure_results_page bytes`: 225,418 "
+            "bytes of 601 rows, beside 396,730 of prepared KaTeX in 364 rows). That "
+            "reduces the 601-result page (with T-593..T-601) from 2,004,306 to 1,837,786 "
+            "source bytes, measured at ac4a4fda55 (-166,520 bytes, -8.3%, about 277 a "
+            "row; gzip 137,296 to 133,088), at a 90th-percentile row of 4,460 bytes "
+            "(4,736 before), as hosted CI's overview job writes the page, whose "
+            "GitHub-link decoration adds no byte to it. What a reader sees, hears and can "
+            "press is unchanged: the same boxes, fill, ink, forced-colors fill, "
+            "accessible name and tooltip. The measured ceiling tightens from 2,000,000 "
+            "to 1,900,000 bytes (100,000 below HARD_HTML_LIMIT, one think-k8vt intake "
+            "step), leaving 62,214 bytes of headroom (13 rows at 4,460 bytes with 4,234 "
+            "bytes to spare, room through 614 results) and 162,214 bytes (36 rows, "
+            "through 637) to the global hard limit. "
+            "At 10e8d03bee the page measures 1,838,594 bytes at the same row, leaving "
+            "61,406 bytes (13 rows with 3,426 to spare) and 161,406 (36 rows) to the hard "
+            "limit, so both room counts hold. "
+            "Timing was re-measured with `devtools.measure_results_page load`, baseline "
+            "and candidate alternately twice at three runs each on a shared host: worst "
+            "scenario medians of LCP 902 and 976 ms, longest task 303 and 270 ms, "
+            "blocking 350 and 274 ms (before, after); the three timed sorts of the 601 "
+            "rows 590 to 663 ms before and 610 to 709 ms after, the two filters 238 to "
+            "242 and 243 to 279 ms. Both are within the host's noise, since the meter "
+            "keeps its five elements and only bytes change. "
             "On 29 December 2026 (#1496, think-tqpp) T-586 and T-587 take the "
             "587-result page to 1,955,316 source bytes, past the 1,950,000 ceiling, at a "
             "90th-percentile row of 4,761 bytes; their two rows, 2,878 and 2,885 bytes, "

@@ -245,7 +245,9 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     # Joost de Winter's reported proofs, Hakan Karakuş's lower bounds, FFMeat's uniqueness
     # proof at 40 and 23 Kaggle packings verified at V3/C3; de Winter's reported
     # s(775) = 28 and s(832) = 29 (T-588/T-589, PR 1502); and his reported s(891) = 30
-    # and s(1671) = 41 (T-586/T-587, PR 1499).
+    # and s(1671) = 41 (T-586/T-587, PR 1499). His reported s(1590) = 40 (T-590,
+    # PR 1503, 29 December) is S4, so the box carries it among the newest S4 articles
+    # and opens without it.
     assert levels == (5,)
     assert selected[0]["id"] == "intake-2026-12-29-de-winter-karakus-reported"
     assert selected[1]["id"] == "intake-2026-12-29-de-winter-s775-s832"
@@ -255,6 +257,13 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
         ["T-588", "T-589"],
         ["T-586", "T-587"],
     ]
+    assert carried[:4] == [
+        "intake-2026-12-29-de-winter-karakus-reported",
+        "intake-2026-12-29-de-winter-s1590",
+        "intake-2026-12-29-de-winter-s775-s832",
+        "intake-2026-12-29-de-winter-s891-s1671",
+    ]
+    assert "intake-2026-12-29-de-winter-s1590" not in shown
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])
         assert f'href="news.html#{anchor}"' in home

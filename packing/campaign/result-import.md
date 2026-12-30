@@ -869,6 +869,10 @@ citing its evidence (think-g6d5), and `devtools.check_results` an entry whose sc
 evidence does not cover, or a recent case bound, upper or lower, that no entry covers
 (think-506q).
 
+A result dated into a past week changes the homepage activity chart’s pinned weeks, so
+run `tests/test_news_highlights.py` too: T-595, T-597 and T-600, dated into the week of
+14 December, failed it in hosted CI on 29 December (review F of PR 1504, F1).
+
 ## Stage 4: Validate
 
 Stage 4 is one W2 phase with two lanes that share no context: a replay of the
@@ -1832,6 +1836,8 @@ own score, with the result in its `result_ids`. S3 News stays optional, as
    `tests/test_news_highlights.py` and `tests/test_changelog_publication.py`, which pin
    the homepage box by id, and run `tests/test_home_recent.py`, which holds the box and
    the Changelog log under their byte ceilings.
+   A heavy card is shortened, not the box’s ceiling raised: PR 1495’s News title lost
+   its five math spans for that reason.
    Those tests do not measure the page itself, so run
    `uv run --frozen --all-extras --group dev python -m devtools.measure_news_page bytes`
    too: it prints `news.html`’s bytes against the budget `site_urls.page_budget` gives
@@ -1839,10 +1845,8 @@ own score, with the result in its `result_ids`. S3 News stays optional, as
    and 850,000 bytes on 29 December 2026), and a page near or past the trip point owes
    the owner the `decision` bead that “The page’s room” in
    [the News plan’s Process](../../docs/project/specs/active/plan-2026-10-23-news-pr-feed.md#process)
-   asks for. A heavy card is shortened, not its ceiling raised: PR 1495’s News title lost
-   its five math spans for that reason.
-   The records tier does not run these tests, and hosted CI does (deriving the lead from
-   the record instead is `think-2umh`).
+   asks for. The records tier does not run these tests, and hosted CI does (deriving the
+   lead from the record instead is `think-2umh`).
 3. **The gate is the backstop.** The records tier’s “synopsis agrees with the artifacts”
    step, which pull-request CI runs, passes `--announcement-base` to
    `devtools.render_changelog`. A result registered or raised on the branch under test

@@ -2145,15 +2145,25 @@ def test_the_live_record_blocks_each_issue_the_review_of_26_october_lists() -> N
     them on 29 December, waiting on the owner's decisions before the joint upload its
     author asked about on 28 December (think-31o1, think-8f45), and #1487 joined them the
     same day, its 27 tightened verified ceilings held for the owner's rulings on exact
-    restatements, report order and credit (think-r6gt). Each carries its type,
-    and the label taxonomy names every type the record uses."""
+    restatements, report order and credit (think-r6gt). #1488 joined them on 29 December
+    too, its version 330 packing at 818 and the Donutlol720 pointer held for the owner's
+    rulings on A2's reach and credit and on the pointer (think-pu2m, think-m4ot; review A
+    of PR 1504, A1). #1281 and #1302 joined them on 29 December, once registered as T-597
+    and T-598 under A2: #1281 held for the owner's rulings on the kind of each of its three
+    results, the per-count credit strings, the licence and retention of the Kaggle-derived
+    layouts, report order, and whether the 17 public-layout pointers of 16 December ride
+    with #1279's import (think-6502; review G of PR 1504, G1; review H, H3), and #1302 for the
+    owner's rulings on its credit line, the starting dataset's licence and retention, its
+    kind and report order at 373 (think-505i). #1278's block names the same four for its
+    eight counts (think-8f45). Each carries its type, and the label taxonomy names every
+    type the record uses."""
     by_type: dict[str, set[int]] = {}
     for entry in check_requests.load_record()["issues"]:
         if entry.get("blocked"):
             assert entry["state"] == "open", entry["number"]
             by_type.setdefault(entry["blocked"]["type"], set()).add(entry["number"])
     assert {kind: len(numbers) for kind, numbers in by_type.items()} == {
-        "owner-decision": 22,
+        "owner-decision": 25,
         "owner-reply": 2,
         "standing-hold": 9,
         "author": 1,

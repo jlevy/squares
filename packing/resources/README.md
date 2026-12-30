@@ -3182,6 +3182,25 @@ review.
   $s(442) > 21.149$ to $s(965) > 31.145$, three of them by one border step; reported,
   un-audited here. Retained in the same packet.
 
+- **[de Winter s41 second check 2026-12-29]** — Joost de Winter,
+  JoostdeWinter/square-packing@79b8acae (`s41_proof/second_check/`, MIT licence,
+  jlevy/squares#1489): a second check of 21 of the 37 exceptional cases of
+  [de Winter s41 exact 2026-12-28], by the checker of its ordinary cases on a board of
+  side 6.9266931, above the exact side; the other 16 cases and the exact side rest on
+  the folder’s `gpt/` programs alone.
+  Claude Opus 5.6 is disclosed as making the check; reported, not run here.
+  Retained in
+  [web/de-winter-1489-s41-second-check-2026-12-29/](web/de-winter-1489-s41-second-check-2026-12-29/README.md).
+
+- **[de Winter PDF sources 2026-12-29]** — Joost de Winter,
+  JoostdeWinter/square-packing@8323c898 (`pdf_sources/`, MIT licence,
+  jlevy/squares#1498): the Python and ReportLab scripts of `SquareMath-775-832.pdf` of
+  [de Winter s775 s832 exact 2026-12-29], the originals, and of `Proof.pdf` of
+  [de Winter s891 s1671 exact 2026-12-29], written afterwards to give the same PDF;
+  there is no TeX. GPT-6.3 Astra and Claude Opus 5.6 disclosed.
+  Retained, but its fonts, in
+  [web/de-winter-pdf-sources-2026-12-29/](web/de-winter-pdf-sources-2026-12-29/README.md).
+
 - **[goodpjw2008 Union Register v324 2026-12-28]** pins goodpjw2008’s Kaggle dataset
   Squares in Squares Union and Register Packings, version 324 (CC BY 4.0), by its
   versioned address and the SHA-256 digests of `submission.csv` and `per_n.csv`, which
@@ -3242,6 +3261,78 @@ review.
   witnesses of #1461, jlevy/squares#1494; ChatGPT and Codex disclosed): reported 229
   weak lower bounds from s(315) >= 17.9474575694 to s(1014) >= 31.9484028893 by
   whole-period extension and tapered interpolation of de Winter’s periodic covers.
+
+- **[de Winter issue 1269 upper bounds 2026-12-15]** — Joost de Winter,
+  JoostdeWinter/square-packing at 56662d3998ed55f216c1bca5cd948a8f9b0f4e1a (n497_n592/,
+  added at 4d72ad16, MIT licence, jlevy/squares#1269; 497 refines prvsiyan’s packing and
+  592 combines tilted sections from areebbb and avazaku; GPT-6.3 Astra disclosed): exact
+  rational packings at n = 497 and 592, dual-route verified at V3/C3 (T-593).
+
+- **[de Winter issue 1270 n636 2026-12-15]** — Joost de Winter,
+  JoostdeWinter/square-packing at 56662d3998ed55f216c1bca5cd948a8f9b0f4e1a (n636/, MIT
+  licence, jlevy/squares#1270; construction credits to samanyu1808, goodpjw2008, Alex
+  Chilton, Sergio Fernández Rubio and Evan Daniel; GPT-6.3 Astra disclosed): an exact
+  rational packing at n = 636 below Göbel’s 1979 bound 13 + 9*sqrt(2), dual-route
+  verified at V3/C3 (T-594) and superseded at 636 by T-561.
+
+- **[Kaggle layouts refined in issue 1271 2026-12-15]** — Alex Chilton, Squares in
+  Squares Starter Kit version 193 (328, 335, 374, 379, 423 and 908), and Evgen Dvorkin,
+  Squares in Squares Dataset v1 (Packing Atlas) version 55 (737 and 971), Kaggle
+  datasets: public layouts that Joost de Winter refined lightly and attached as exact
+  rational Witness/v2 files in eight-refinements.zip to jlevy/squares#1271 (SHA-256
+  6e5ebf1394c342d3b0c778e20e92619374afe2474c9adeccc4983e1d57fef245; no refinement credit
+  asked; GPT-6.3 Astra disclosed).
+  Dual-route verified at V3/C3 (T-595). Licences of the two datasets not recorded here.
+
+- **[de Winter issue 1278 pinwheels 2026-12-16]** — Joost de Winter,
+  JoostdeWinter/square-packing at 4d837b7774be62fbf86707f1e17df99a9ce4fee7
+  (pinwheels_dec16/, MIT licence with Evan Daniel’s MIT notice, jlevy/squares#1278;
+  GPT-6.3 Astra disclosed): eight exact rational pinwheel packings at n = 343, 421, 556,
+  707, 876, 937, 999 and 1000, the latest version at each count, dual-route verified at
+  V3/C3 in four passes (T-596); the lineage is the author’s comment of 23 December 2026
+  (earliest pinwheels of the type by Guilherme Dias da Fonseca and Samanyu-dev on
+  Kaggle, then the author’s 157 of #958 and Evan Daniel’s). The issue’s 735, 912 and 978
+  are left out at the author’s request.
+
+- **[Kaggle layouts refined in issue 1281 2026-12-19]** — Public Kaggle layouts whose
+  per-count credits are those of goodpjw2008’s Squares in Squares Union and Register
+  Packings (per_n.csv), lightly refined by Joost de Winter, who asks no credit, and
+  attached to jlevy/squares#1281 as three-refinements.2.zip (16 December 2026) and
+  SquareMath-1281-805-911-980.zip (19 December 2026, both under the MIT licence as the
+  author states; GPT-6.3 Astra disclosed): exact rational packings at n = 805, 911 and
+  980, dual-route verified at V3/C3 (T-597). Receipts outside Git.
+
+- **[de Winter issue 1302 n373 2026-12-16]** — Joost de Winter,
+  JoostdeWinter/square-packing at da4722b87cb17e8c2f1f2cb7bebf682a71f50589 (n373_dec16/,
+  MIT licence, jlevy/squares#1302; two 84-square blocks cropped from the 498-square
+  packing in pablodiegoo’s CC0 Kaggle dataset, which the issue asks to credit; GPT-6.3
+  Astra disclosed): an exact rational packing at n = 373, dual-route verified at V3/C3
+  (T-598).
+
+- **[de Winter issue 1332 upper bounds 2026-12-19]** — Joost de Winter,
+  JoostdeWinter/square-packing at d0c696d31dfbc6cf2961de4282b0e471ceb8e809 (n678_n731/,
+  MIT licence, jlevy/squares#1332; both start from the public 731-square layout of
+  goodpjw2008’s Kaggle Union Register credited to JoeGun (jonathan1506), Malyshev Danil
+  and Alessandro Daldossi; GPT-6.3 Astra disclosed): exact rational packings at n = 678
+  and 731, dual-route verified at V3/C3 (T-599). Receipts outside Git.
+
+- **[goodpjw2008 Union Register v234 via issue 1358 2026-12-20]** — goodpjw2008, Kaggle
+  dataset Squares in Squares Union and Register Packings, version 234 of 20 December
+  2026 (CC BY 4.0 as jlevy/squares#1358 gives it), whose credits name each count’s
+  authors; pointed to in #1358 by Joost de Winter, who asks no credit and attached exact
+  rational certificates (Squares-1358.zip, SHA-256
+  63dad161bfaf4b9c09c38951c1af7056aa863c1bd3446346f1560cd187370218). Three counts, 934,
+  982 and 993, registered as T-600.
+
+- **[goodpjw2008 Union Register v245 via issue 1362 2026-12-21]** — goodpjw2008, Kaggle
+  dataset Squares in Squares Union and Register Packings, version 245 of 21 December
+  2026 (CC BY 4.0 as jlevy/squares#1362 gives it); the per-count credits are those of
+  the archive’s credits.csv.
+  Joost de Winter converted 43 public packings to exact rational Witness/v2 files
+  (Squares-43.1.zip, SHA-256
+  b015227c6d9c19e180219beadac7bd3466141762b951e0018bdda63e514be92d) and asks no credit.
+  The 43 counts from 327 to 987 registered as T-601, superseded at 14 of them by shorter
+  registered packings.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

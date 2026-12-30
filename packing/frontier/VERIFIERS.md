@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **461** programs: **102** external and **359** first-party; **331** decide claims and **130** check premises.
-- **1014** of **1460** evidence entries name the programs that verified them: 522 independently re-implemented, 388 reproduced with the producer’s code, 70 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
+- **464** programs: **102** external and **362** first-party; **334** decide claims and **130** check premises.
+- **1023** of **1478** evidence entries name the programs that verified them: 531 independently re-implemented, 388 reproduced with the producer’s code, 70 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,7 +92,7 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 28 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 203 | 233 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 212 | 242 |
 | [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 171 | 202 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
@@ -491,8 +491,11 @@ second implementation agrees.
 | [`V-asa-verify-exact-c-replay`](#v-asa-verify-exact-c-replay) | asa.jp exact/verify_exact.c (replayed on #1416 s(476) and #1405 s(521)) | asa.jp | external | decides | 2 | 2 |
 | [`V-de-winter-1421-strip-audit`](#v-de-winter-1421-strip-audit) | Stage 4 clean-room strip-contraction audit (r1421_check.py, r1421_slabs.py, r1421_tiles.py) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-tessera-1402-contraction-audit`](#v-tessera-1402-contraction-audit) | Stage 4 audit and local replay of Tessera_Contraction_Proofs.zip exact Python scripts | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-r1318-exact-cleanroom`](#v-r1318-exact-cleanroom) | Clean-room exact-rational packing verifier r1318_exact.py | Squares Project (Levy) | first-party | decides | 19 | 19 |
+| [`V-r1318-exact-cleanroom`](#v-r1318-exact-cleanroom) | Clean-room exact-rational packing verifier r1318_exact.py | Squares Project (Levy) | first-party | decides | 21 | 21 |
 | [`V-check-algebraic-witness-independent`](#v-check-algebraic-witness-independent) | Independent exact algebraic witness verifier check_algebraic_witness_independent.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-r1269-1270-exact-cleanroom`](#v-r1269-1270-exact-cleanroom) | Clean-room exact-rational packing verifier r1269_1270_exact.py | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-r1271-exact-cleanroom`](#v-r1271-exact-cleanroom) | Clean-room exact-rational packing verifier verify_cleanroom_1271.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-r1278-exact-cleanroom`](#v-r1278-exact-cleanroom) | Clean-room exact-rational packing verifier r1278_exact.py | Squares Project (Levy) | first-party | decides | 2 | 2 |
 
 ## By Program
 
@@ -1876,6 +1879,15 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-nevska-1443-n304-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | T-575 |
 | `E-kaggle-1488-goodpjw2008-v324-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 17 of 17: Each of the 17 canonical facts: every square, wall and pair, on both maintained routes. | T-581 |
 | `E-kaggle-1488-miranda-v4-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 6 of 6: Each of the 6 canonical facts: every square, wall and pair, on both maintained routes. | T-582 |
+| `E-de-winter-1269-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-593 |
+| `E-de-winter-1270-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-594 |
+| `E-kaggle-1271-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room verify_cleanroom_1271.py), with negative controls at four representative counts (328, 374, 737 and 971). | T-595 |
+| `E-de-winter-1278-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-596 |
+| `E-kaggle-1281-exact-feasibility` | replayed here | independently re-implemented | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis verifier), with negative controls run on the first archive's witnesses. | T-597 |
+| `E-de-winter-1302-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-598 |
+| `E-de-winter-1332-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (a clean-room GMP separating-axis verifier), with negative controls. | T-599 |
+| `E-kaggle-1358-goodpjw2008-v234-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 934 (one of six representative counts across #1358 and #1362). | T-600 |
+| `E-kaggle-1362-goodpjw2008-v245-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 43 of 43: All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 327, 456, 605, 738 and 912 (five of six representative counts across #1358 and #1362). | T-601 |
 
 ### `V-check-rational-witness-independent`
 
@@ -8852,6 +8864,8 @@ Clean-room exact rational unit-square packing feasibility verifier using Python 
 | `E-de-winter-1472-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 4 of 4: All 4/4 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-572 |
 | `E-de-winter-1474-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 exact rational packings verified independently on Route 1 (sqpack) and Route 2 (r1318_exact.py) with negative controls. | T-573 |
 | `E-nevska-1443-n304-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 304 squares and 46,056 unordered pairs decided exactly on GMP Route 1 and clean-room Route 2 with controls. | T-575 |
+| `E-kaggle-1358-goodpjw2008-v234-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 3 of 3: All 3/3 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 934 (one of six representative counts across #1358 and #1362). | T-600 |
+| `E-kaggle-1362-goodpjw2008-v245-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 43 of 43: All 43/43 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate), with negative controls at 327, 456, 605, 738 and 912 (five of six representative counts across #1358 and #1362). | T-601 |
 
 ### `V-check-algebraic-witness-independent`
 
@@ -8867,6 +8881,53 @@ Maintained independent exact algebraic-number-field unit-square packing verifier
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1449-n295-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 295 squares and 43,365 unordered pairs decided exactly over Q(sqrt(2)) on two independent routes with negative controls. | T-574 |
+
+### `V-r1269-1270-exact-cleanroom`
+
+**Clean-room exact-rational packing verifier r1269_1270_exact.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact rational unit-square packing feasibility verifier written from the Witness/v2 schema before any source code was read, with synthetic self-tests, run as Route 2 beside V-sqpack-verify in the Stage 4 review of #1269 and #1270 (T-593, T-594).
+
+- Source: [`packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_exact.py`](../../packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_exact.py), [`packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_selftest.py`](../../packing/resources/web/de-winter-1269-1270-review-2026-12-15/programs/r1269_1270_selftest.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md`](../../docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Gemini (Google) (Blind Stage 4 review lane for #1269 and #1270, as the review states.), with its own prompt and code; authorship in common with the producer’s: none, Independent clean-room implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1269-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: All 2/2 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-593 |
+| `E-de-winter-1270-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1269_1270_exact.py), with negative controls. | T-594 |
+
+### `V-r1271-exact-cleanroom`
+
+**Clean-room exact-rational packing verifier verify_cleanroom_1271.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room standard-library exact rational unit-square packing verifier with synthetic self-tests, run as Route 2 beside V-sqpack-verify in the Stage 4 review of #1271 (T-595).
+
+- Source: [`packing/resources/web/de-winter-1271-review-2026-12-15/programs/verify_cleanroom_1271.py`](../../packing/resources/web/de-winter-1271-review-2026-12-15/programs/verify_cleanroom_1271.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md`](../../docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Gemini (Google) (Antigravity Stage 4 review lane for #1271, as the review states.), with its own prompt and code; authorship in common with the producer’s: none, Independent clean-room implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-kaggle-1271-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room verify_cleanroom_1271.py), with negative controls at four representative counts (328, 374, 737 and 971). | T-595 |
+
+### `V-r1278-exact-cleanroom`
+
+**Clean-room exact-rational packing verifier r1278_exact.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room Fraction unit-square packing verifier that imports nothing of sqpack, devtools or the source and decides each pair twice (separating axes and exact Sutherland-Hodgman clipping), run as Route 2 beside V-sqpack-verify in the Stage 4 reviews of #1278 (four passes, T-596) and #1302 (T-598).
+
+- Source: [`packing/resources/web/de-winter-1278-review-2026-12-16/programs/r1278_exact.py`](../../packing/resources/web/de-winter-1278-review-2026-12-16/programs/r1278_exact.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md`](../../docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md)
+- Independence: its authors read mathematics, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Blind Stage 4 review lane lane-r1278 (think-uq5s), reused unchanged for #1302 (lane-r1302, think-zym8), as the reviews state.), with its own prompt and code; authorship in common with the producer’s: none, Independent clean-room implementation sharing no code with producer scripts or sqpack.witness.exact_verify.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1278-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All 8/8 packings verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-596 |
+| `E-de-winter-1302-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The packing verified on Route 1 (sqpack.witness.exact_verify) and Route 2 (clean-room r1278_exact.py), with negative controls. | T-598 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

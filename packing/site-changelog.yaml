@@ -6,6 +6,34 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+- id: intake-2026-12-29-de-winter-s1590
+  date: '2026-12-29'
+  title: 'Reported exact value at 1590 (T-590)'
+  significance:
+    score: 4
+    rationale: >-
+      Registers Joost de Winter’s reported cell-and-segment proof, after asa.jp’s method
+      and checker, of s(1590) = 40 (T-590, S4), which with T-587 and T-555 would give
+      s(k^2 - 10) = k for every k of at least 40. It is unaudited, at V0/C0 under owner
+      decision A3.
+  topics: [optimality]
+  categories: [records]
+  pull_requests: [1503]
+  issues: [1500]
+  result_ids: [T-590]
+  summary: >-
+    A reported proof by [Joost de Winter](packing/contributors/people/joost-de-winter.md)
+    of $s(1590) = 40$ (`T-590`). It puts a weight table on cells of side 1/24 and on
+    grid-line segments of the $40 \times 40$ square, with exact mass $1589.988\ldots$ below
+    1590; the source's program, whose part before `main` is byte for byte that of the
+    checker of $s(1671) = 41$ (`T-587`), reports the covering. With `T-587` and asa.jp’s reported proof for $k \ge 42$
+    (`T-555`) it would extend $s(k^2 - 10) = k$ to every $k \ge 40$. It is registered at
+    `V0/C0` under decision A3; the audit and replay are pending (`think-6uza`).
+  references:
+  - label: The exact value at 1590 (T-590)
+    target: https://squaremath.org/result/t-590.html
+  - label: The retained table and checker at 1590
+    target: packing/resources/web/de-winter-s1590-exact-2026-12-29/README.md
 - id: intake-2026-12-29-de-winter-s775-s832
   date: '2026-12-29'
   title: 'Reported exact values at 775 and 832 (T-588, T-589)'
@@ -4794,6 +4822,11 @@ entries:
   - label: Revised verification and confirmation ladder
     target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1503
+  title: "Intake of #1500 and #1501: register de Winter's s(1590) = 40 as T-590 and his five-unit bound and 22 lower bounds as T-591 and T-592, with PR 1502's stage 7"
+  merged_at: '2026-12-29T19:08:42Z'
+  base_ref: main
+  merge_commit: e73b9c946a4bb6ab2d9621b5af7766e92c77fb38
 - number: 1502
   title: "Intake of #1498: register de Winter's s(775) = 28 and s(832) = 29 as T-588 and T-589, with PR 1499's stage 7"
   merged_at: '2026-12-29T16:03:41Z'
@@ -5847,6 +5880,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1503
   - 1502
   - 1499
   - 1497

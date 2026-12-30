@@ -122,9 +122,14 @@ the README, `SquareMath-775-832.pdf`, `Changes.md`, `Replay.md`, `Search.md`,
 `rigorous/LICENSE-asa.txt`, the fourteen logs, `replay.py`, `replay.cmd` and
 `reference.py`, the two tables, `verify.c`, `guidance.h` and the seven files under
 `tests/`. The PDF (515,442 bytes, five pages) is the proof note that the source’s README
-says to start with, and no source text of it is published, so it is retained, as
+says to start with, and no source text of it was published, so it is retained, as
 #1496’s `Proof.pdf` is (finding A4 of review A of PR 1499). It was first pinned by digest
-only and was fetched at the pin at 14:18Z with the digest the manifest had recorded. One
+only and was fetched at the pin at 14:18Z with the digest the manifest had recorded.
+Its source is published since 17:01:11Z on 29 December 2026: the Python and ReportLab
+scripts `note.py` and `refs.py` in `pdf_sources/` at `8323c89`, which the packet
+[`de-winter-pdf-sources-2026-12-29`](../de-winter-pdf-sources-2026-12-29/README.md)
+retains. That commit leaves the PDF unchanged, by the digest its `SHA256SUMS` states, and
+changes the folder’s README by one sentence linking the source. One
 is **pinned by digest only**: the root `LICENSE`, byte-identical to the copy the packet
 [`de-winter-s952-exact-2026-12-28`](../de-winter-s952-exact-2026-12-28/) retains; its
 basis, the MIT licence stated above, is this packet’s too.

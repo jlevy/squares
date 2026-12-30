@@ -1,0 +1,8 @@
+# .venv/bin/python -I resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/checks/rows93.py resources/web/de-winter-s58-s93-s217-selectors-2026-12-28/square-packing/s93_s217_proof/data93.txt.gz 2064
+# Python 3.14.7, 2026-12-29
+input data93.txt.gz decompressed sha256 6bd7eb2a7bab6fd1e266e6d8d526157983be3d99fdc336fe12a884070bf73b0a
+board side 10, positions in units 1/20, 100 heights, 40 pieces, weights in units 1/67108864
+rows 5227; last line n = 93, least claim 998902000/1000000000 = 499451/500000
+rows without a shift (all 14 values 0): 177; with a shift: 5050
+total weight with the 8 symmetries: 92.896719795 (exact 15585483337/167772160)
+row 2064 (from 1): h = 2.05, piece [1.95, 2.0], middle X = 1.975, weight 423752, shift 23 12 6 3 0 -20 -42 66 82 73 52 75 77 52

@@ -11,8 +11,10 @@ for registration in [jlevy/squares#1485](https://github.com/jlevy/squares/issues
 ($s(58) = 8$, bead `think-v6py`) and
 [jlevy/squares#1486](https://github.com/jlevy/squares/issues/1486) ($s(93) = 10$ and
 $s(217) = 15$, bead `think-pae0`). The claims below are stated as the source states
-them. Nothing here has read the argument, built `verify.cpp` or run any program of the
-source; the review, the replay and an independent checker are priced on `think-x5cg`.
+them. Nothing here has reviewed the argument, built `verify.cpp` or run any program of
+the source; the review, the replay and an independent checker are priced on
+`think-x5cg`. What was read and checked after triage is under
+[Checks Made Here After Triage](#checks-made-here-after-triage).
 
 ## Source and Pin
 
@@ -99,6 +101,40 @@ Readers take the plain path and decompress through
 | --- | --- | --- | --- |
 | `square-packing/s93_s217_proof/data217.txt.gz` | upstream | `619344164aa816e8a5c47d8a173d9c0e97dec593` | `3dd9860dbfccbae8e12ee096ccbfb04336686e7b9a62485ad63c486b2ce006fb` |
 | `square-packing/s93_s217_proof/data93.txt.gz` | upstream | `fd816b26542dd10f17e4c444c4e31cf4b740ea1f` | `6bd7eb2a7bab6fd1e266e6d8d526157983be3d99fdc336fe12a884070bf73b0a` |
+
+## Checks Made Here After Triage
+
+The author’s comments of 29 December 2026 on #1485
+([issuecomment-8191061227](https://github.com/jlevy/squares/issues/1485#issuecomment-8191061227))
+and #1486
+([issuecomment-8191419596](https://github.com/jlevy/squares/issues/1486#issuecomment-8191419596))
+answer the questions of the final replies; the intake of both (`think-cokq`) checked
+what the retained files and the source’s history can decide.
+
+- **Commit `3b869ec`, Step 5 (#1485).** The comment says the error in the old Step 5
+  was found by reading, that the program already subtracted $c\delta^2/8$, and that
+  `verify.cpp`, the table and the list of boxes did not change. By
+  `git diff --stat 3b869ec^ 3b869ec` on a clone without blobs of the source at
+  `8323c89`, the commit changes `s58_proof/PROOF.md` (10 lines), `PROOF.pdf`,
+  `README.md` and `SHA256SUMS` and `s93_s217_proof/README.md` and `SHA256SUMS`, and
+  nothing else. `verify.cpp`, `data58.txt` and `tree58.bin` have one Git blob each before
+  the commit, after it, at this pin and at `8323c89` (`4784a079…`, `fa39a316…`,
+  `d1def6e2…`); the first two are the blobs of the copies retained here, and the third has
+  the SHA-256 the manifest records, `0b8e38aa…`. Read, not run: the three corrections
+  `verify.cpp` makes (`listLoss`, line 118; `flatLoss`, line 143; `bow`, lines 119
+  and 121) are $c\delta^2/8$ with the bounds $c$ that `PROOF.md` lists for the 14
+  vectors, the directions $(\pm 1, t)$ and the directions $(\pm t, 1)$, with rounding
+  units added.
+- **`data93.txt` (#1486).** [`checks/rows93.py`](checks/rows93.py)
+  ([output](checks/rows93.txt)) reads the table as `verify.cpp`’s reader describes it:
+  5,227 rows, of which 177 have all 14 shift values 0 and 5,050 do not, with total weight
+  $15585483337/167772160 = 92.896719795\ldots$ over the board’s 8 symmetries, the stated
+  92.896720 rounded up. Row 2064, counted from 1, has height 2.05 and the piece
+  $[1.95, 2]$, whose middle is $X = 1.975$, and a shift, as the comment says. The
+  comment’s totals by asa.jp’s `packing_k10.txt` (largest 0.9953 over the 177 rows; 3,743
+  of the 5,050 above 1, the largest 1.160 at row 2064), computed in floating point by a
+  program the comment does not attach, are reported and not checked: no copy of
+  `packing_k10.txt` is retained in this repository.
 
 ## Check
 

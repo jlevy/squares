@@ -1,0 +1,37 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/site_resources.py
+  - packing/frontier/source-coverage.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The intake pass of 29 December 2026, lane BE (on lane-bc-1229, under think-sy2r): the
+  site's Other Square Packing Projects gains a card for each of the four sources of the
+  nine registrations T-593 to T-601 that had none, as
+  test_every_source_the_coverage_register_reviews_has_a_card requires: #1271's archive
+  (T-595), whose source-coverage entry is now cited at the issue's address, as #686's is,
+  with its notes saying so; the comment on #1281 (T-597); and goodpjw2008's Kaggle
+  versions 234 and 245 (T-600, T-601). The cards are in OTHER_SITES in
+  packing/devtools/site_resources.py, whose comment is extended, and the #1271 packet
+  README links the attachment it pins. No register field, rung, status, claim, case lane,
+  house, drawing or n = 11 bound changes, and no paper's methods or layout.
+  devtools.compare_paper_renders --baseline origin/main (e73b9c946a, whose
+  site_resources.py equals this branch's base ac4a4fda55 and whose source-coverage.yaml
+  also lacks lane AY's nine entries) --path packing/devtools/site_resources.py --path
+  packing/frontier/source-coverage.yaml rendered each paper into empty site directories,
+  the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and
+  once with main's copies of the two paths swapped in: all four papers are byte-identical
+  across the three, the explainer's 55 files and 43 for each of the others. No PDF was
+  printed; each prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11,
+  v0.1.4 and v0.2.7.

@@ -1,0 +1,32 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Completing review G's G5 fix on pull request 1504, made on lane-bb-1229 over f9c6cb745a
+  (under think-sy2r and coord-1225). T-595's claim in packing/frontier/results.yaml and
+  #1271's note in packing/campaign/result-requests.yaml listed T-172 among the earlier
+  registered sides at 379. T-172's claim says the 379 side its issue reports "is not
+  retained and has no row here", so T-172 registers no side at 379, and both lists now name
+  T-152, T-181 and T-182 only. No id, rung, status, claim number, case lane, house, drawing
+  or n = 11 bound changes, and no paper's methods or layout. On the tree with this change,
+  devtools.compare_paper_renders --baseline 10e8d03bee --path packing/frontier/results.yaml
+  --path packing/campaign/result-requests.yaml rendered each paper into empty site
+  directories, with the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
+  this tree and once with 10e8d03bee's copies of both paths swapped in, which also lack lane
+  BH's changes to them: all four papers are byte-identical across the three renders, the
+  explainer's 55 files and 43 for each of the others. No PDF was printed; each prints from
+  that HTML. Every paper keeps its version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

@@ -483,7 +483,7 @@ issues:
   summary: The owner’s global n17 research tracker requests a composed proof and explainer. 
     Exact endpoint feasibility and local ingredients are established separately; complete global
     exclusion and capture remain unresolved.
-  read_through: '2026-10-09T04:50:29Z'
+  read_through: '2026-12-29T10:58:37Z'
   results:
   - key: global-program
     claim: Establish global optimality of the Bidwell/Hämäläinen endpoint family for17 
@@ -707,7 +707,16 @@ issues:
     item and claims no global optimality. On 10 October Evan Daniel asked on #375 (https://github.com/jlevy/squares/issues/375#issuecomment-6101883016)
     that the n = 17 object be the exact form of #419 at evand/square-packing 8c47162, an upper bound
     only, and that its bookkeeping sit on #419 and here; it is held on #375 with the n = 17 intake
-    under think-x4v4.'
+    under think-x4v4.
+
+    Joost de Winter''s comment of 29 December 2026 (10:58:37Z, issuecomment-8183209540), read that
+    day (think-eihn, lane-az-1229, under think-sy2r); read_through moves to it. It asks the owner
+    whether the n = 17 intake hold on #358, #367, #375, #400, #405, #413, #494, #495 and #523 can be
+    lifted, or some of them closed, now that T-417 (V3/C3, 15 December) settles s(17) and
+    Overbeck''s Lean proof is T-537 (V3/C3, #1464). Checked here: those nine entries are the ones
+    this hold blocks; T-417 and T-537 read V3/C3; T-153 still reads V0/C1; and T-537 was reviewed
+    under a narrow exception that left the hold in place (think-v5er). Lifting it is the owner''s,
+    on think-x4v4; nothing here changes.'
 - number: 413
   title: 'n17: work status of 38 sub-pattern exclusions, to avoid duplicate work'
   author: wand125
@@ -49019,7 +49028,7 @@ issues:
     major, or minor findings) in
     docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
     #1272) and queued in the batched n = 325..1024 GCS partition publish bead think-31o1.
-  read_through: '2026-12-15T23:57:09Z'
+  read_through: '2026-12-29T10:58:19Z'
   results:
   - key: n497-upper
     claim: >-
@@ -49027,29 +49036,23 @@ issues:
       -0.000019958853 below standing corpus/n-325-1024/witnesses/v1 bound 22.780307202467),
       refining prvsiyan's published packing.
     source: body
-    not_registered: >-
-      Stage 4 accepted (V3/C3, S2) in
-      docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
-      #1272). Because n > 324 witnesses live in create-only GCS partitions rather than
-      results.yaml, Stage 5 adoption is queued with #1270 and #1271 in one batched GCS
-      partition publish (witnesses/v2..posters/v13) under think-31o1.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-593
+    evidence:
+    - E-de-winter-1269-upper-report
+    - E-de-winter-1269-exact-feasibility
   - key: n592-upper
     claim: >-
       s(592) <= 24.796759942813 (12-place ceiling; exact 66-decimal-place rational side,
       -0.002273647866 below standing corpus/n-325-1024/witnesses/v1 bound 24.799033590679),
       combining tilted sections from areebbb and avazaku.
     source: body
-    not_registered: >-
-      Stage 4 accepted (V3/C3, S3) in
-      docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
-      #1272). Because n > 324 witnesses live in create-only GCS partitions rather than
-      results.yaml, Stage 5 adoption is queued with #1270 and #1271 in one batched GCS
-      partition publish (witnesses/v2..posters/v13) under think-31o1.
-    queued: true
-    bead: think-31o1
-  beads: [think-31o1]
+    register:
+    - T-593
+    evidence:
+    - E-de-winter-1269-upper-report
+    - E-de-winter-1269-exact-feasibility
+  beads: [think-31o1, think-hcun]
   answer_bead: think-31o1
   replies:
   - url: https://github.com/jlevy/squares/issues/1269#issuecomment-7751653664
@@ -49073,9 +49076,7 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
-  close_when: >-
-    The batched n = 325..1024 GCS partition publish (think-31o1) deploys live and the
-    closing Stage 7 reply is posted on GitHub.
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Pinned at JoostdeWinter/square-packing@56662d3998ed55f216c1bca5cd948a8f9b0f4e1a
     (folder n497_n592 added at 4d72ad16e4610128e13e9ebf230e96402c10b671, MIT License).
@@ -49083,6 +49084,36 @@ issues:
     docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
     #1272; receipts in web/de-winter-1269-1270-review-2026-12-15/). Construction credits
     (prvsiyan, areebbb, avazaku, Evan Daniel) preserved.
+
+    The author's comment of 29 December 2026 (10:58:19Z, issuecomment-8183202001), read that day
+    (lane-ay-1229, think-hcun, under think-sy2r and coord-1225); read_through moves to it. It is
+    addressed to the owner, whom it opens by mentioning, and reads in full after that: "The packings
+    in these nine issues passed your exact checks between 15 and 23 December: #1269, #1270, #1271,
+    #1278, #1281, #1302, #1332, #1358 and #1362. They still wait for the joint upload (think-31o1).
+    On 28 December, later issues of the same kind were registered and closed before that upload, for
+    example #1318 (T-556), #1367 (T-560) and #1395 (T-565). Could these nine be registered in the
+    same way? Where a shorter packing is already registered, for example at 636 (T-561) and 707
+    (T-564), these can be recorded as superseded. For #1278, please leave out 735, 912 and 978, as I
+    asked on 26 December." It reports no result, states no side and carries no attachment. Against
+    the record, as facts on 29 December: each of the nine issues has a stage 4 review on main that
+    found its packings valid on two exact routes, and none had a register entry; #1318, #1367 and
+    #1395 were registered as T-556, T-560 and T-565 in Wave 6 PR 3 (#1479, merged 28 December) under
+    the owner's decision A2 of 27 December (think-752p, noted on think-31o1), which registers every
+    stage-4-verified upper bound for n = 325 to 1024 now and leaves the partition publish on
+    think-31o1; and T-561 at 636 and T-564 at 707 state sides below #1270's and #1278's, as the
+    comment says. Its question is the owner's, and A2 answers it: this pass registers the nine as
+    T-593 to T-601, each issue's entry saying which, with every count where a shorter packing is
+    registered stated as superseded in its entry's claim, and #1278's 735, 912 and 978 left out. The
+    register derives no frontier position above 324, so a supersession there is stated, not derived.
+    The comment asks nothing beyond registering the results, so it adds no ask.
+
+    2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
+    registered both beyond-horizon exact rational upper bounds, s(497) <= 22.780287243615 and s(592)
+    <= 24.796759942813, as T-593 at V3/C3 (S2) from
+    docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md, with evidence
+    E-de-winter-1269-upper-report and E-de-winter-1269-exact-feasibility, as the author's comment of
+    29 December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump,
+    stays on think-31o1.
 - number: 1270
   title: "s(636) ≤ 25.727422603429: packing below Göbel's bound"
   author: JoostdeWinter
@@ -49106,15 +49137,12 @@ issues:
       (ceiling 25.727422603429), beating Frits Göbel's 1979 bound 13 + 9*sqrt(2) by
       0.000499458 via a 4-block partition 22 + 408 + 126 + 80 = 636.
     source: body
-    not_registered: >-
-      Stage 4 accepted (V3/C3, S3) in
-      docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
-      #1272). Because n > 324 witnesses live in create-only GCS partitions rather than
-      results.yaml, Stage 5 adoption is queued with #1269 and #1271 in one batched GCS
-      partition publish (witnesses/v2..posters/v13) under think-31o1.
-    queued: true
-    bead: think-31o1
-  beads: [think-31o1]
+    register:
+    - T-594
+    evidence:
+    - E-de-winter-1270-n636-report
+    - E-de-winter-1270-exact-feasibility
+  beads: [think-31o1, think-hcun]
   answer_bead: think-31o1
   replies:
   - url: https://github.com/jlevy/squares/issues/1270#issuecomment-7751654543
@@ -49133,9 +49161,7 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
-  close_when: >-
-    The batched n = 325..1024 GCS partition publish (think-31o1) deploys live and the
-    closing Stage 7 reply is posted on GitHub.
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Pinned at JoostdeWinter/square-packing@56662d3998ed55f216c1bca5cd948a8f9b0f4e1a
     (folder n636, MIT License). Stage 4 blind exact-certificate review:
@@ -49143,6 +49169,16 @@ issues:
     #1272; receipts in web/de-winter-1269-1270-review-2026-12-15/). Construction credits
     (samanyu1808, goodpjw2008, Alex Chilton, Sergio Fernández Rubio, Evan Daniel)
     preserved.
+
+    2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
+    registered the beyond-horizon exact rational upper bound s(636) <= 25.727422603429 as T-594 at
+    V3/C3 (S2) from docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md,
+    with evidence E-de-winter-1270-n636-report and E-de-winter-1270-exact-feasibility, as the
+    author's comment of 29 December on #1269 asks. Adoption into the n = 325 to 1024 partition, with
+    the partition bump, stays on think-31o1. The register already holds a shorter packing at 636,
+    T-561's 25.727251868562 (prvsiyan, #1369, published 22 December 2026), so T-594 is recorded
+    there as superseded, in its claim, at the author's request; that it was below Göbel's 1979 bound
+    when reported stays in the claim.
 - number: 1271
   title: 'Pointer: Public Kaggle layouts beat the current bounds for 328, 335, 374, 379, 423, 737,
     908 and 971'
@@ -49171,16 +49207,12 @@ issues:
       20.993713390956, s(737) <= 27.638828568400, s(908) <= 30.605884508462, and s(971) <=
       31.636789314450 (12-place ceilings).
     source: body
-    not_registered: >-
-      Stage 4 accepted (V3/C3, 8/8 VALID across three independent exact routes and 16/16
-      tamper controls refused) in
-      docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md (PR #1273).
-      Because n > 324 witnesses live in create-only GCS partitions rather than
-      results.yaml, Stage 5 adoption is queued with #1269 and #1270 in one batched GCS
-      partition publish (witnesses/v2..posters/v13) under think-31o1.
-    queued: true
-    bead: think-31o1
-  beads: [think-31o1]
+    register:
+    - T-595
+    evidence:
+    - E-kaggle-1271-upper-report
+    - E-kaggle-1271-exact-feasibility
+  beads: [think-31o1, think-hcun]
   answer_bead: think-31o1
   replies:
   - url: https://github.com/jlevy/squares/issues/1271#issuecomment-7751655225
@@ -49199,9 +49231,7 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
-  close_when: >-
-    The batched n = 325..1024 GCS partition publish (think-31o1) deploys live and the
-    closing Stage 7 reply is posted on GitHub.
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Attachment eight-refinements.zip (755,446 bytes, SHA-256
     6e5ebf1394c342d3b0c778e20e92619374afe2474c9adeccc4983e1d57fef245) pinned by digest
@@ -49210,6 +49240,14 @@ issues:
     receipts in web/de-winter-1271-review-2026-12-15/). Original public Kaggle credits
     (Alex Chilton starter kit v193, Evgen Dvorkin Packing Atlas v55, plus standing
     evand_credit lineage) preserved.
+
+    2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
+    registered all eight beyond-horizon exact rational upper bounds as T-595 at V3/C3 (S2) from
+    docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md, with evidence
+    E-kaggle-1271-upper-report and E-kaggle-1271-exact-feasibility, as the author's comment of 29
+    December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump,
+    stays on think-31o1. At 379 T-595's side is below the earlier registered sides of T-152, T-181
+    and T-182. Credit is the original public Kaggle authors', as the author asks.
 - number: 1277
   title: Smaller certified upper bounds for n = 127, 232, 271, 304, 306 and 308
   author: JoostdeWinter
@@ -49359,76 +49397,44 @@ issues:
       the current bound 18.975591643489, by a pinwheel with a tilted core and four
       arms of aligned squares.
     source: body
-    not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 18.973352742316, the
-      first version, at 52aabe5, the issue body's. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. Credit, the kind of the result, the
-      Kaggle comparison, the retention and licence of the inputs and whether an earlier
-      version is recorded stay open for the owner in think-8f45.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-596
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
   - key: n421-upper
     claim: >-
       s(421) <= 20.969502679609 (ceiling at 12 places), stated as 0.002840716198 below
       the current bound 20.972343395807, by a pinwheel with a tilted core and four
       arms of aligned squares.
     source: body
-    not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 20.967154020948, the
-      third version, at 8a6dbbf (the comment of 10:15:56Z); the body's 20.969502679609 and
-      the first comment's 20.967154020954 are the two before it. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. Credit, the kind of the result, the
-      Kaggle comparison, the retention and licence of the inputs and whether an earlier
-      version is recorded stay open for the owner in think-8f45.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-596
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
   - key: n556-upper
     claim: >-
       s(556) <= 23.991916564342 (ceiling at 12 places), stated as 0.003547769691 below
       the current bound 23.995464334033, by a pinwheel with a tilted core and four
       arms of aligned squares.
     source: body
-    not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 23.991916564342, the
-      first version, at 52aabe5, the issue body's. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. Credit, the kind of the result, the
-      Kaggle comparison, the retention and licence of the inputs and whether an earlier
-      version is recorded stay open for the owner in think-8f45.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-596
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
   - key: n707-upper
     claim: >-
       s(707) <= 26.993335579635 (ceiling at 12 places), stated as 0.001789565798 below
       the current bound 26.995125145432, by a pinwheel with a tilted core and four
       arms of aligned squares.
     source: body
-    not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 26.993277762041, the
-      second version, at 84c3620 (the comment of 09:02:47Z); the body's 26.993335579635 is
-      the first. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. A later report states a smaller side
-      here, #1390 at 26.991645109444; the report-order ledger decides at stage 3 which is
-      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
-      licence of the inputs and whether an earlier version is recorded stay open for the
-      owner in think-8f45.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-596
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
   - key: n735-upper
     claim: >-
       s(735) <= 27.598709869299 (ceiling at 12 places), stated as 0.001532416016 below
@@ -49438,40 +49444,23 @@ issues:
       reference.
     source: body
     not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 27.598709869299, the
-      first version, at 52aabe5, the issue body's. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. A later report states a smaller side
-      here, #1365 at 27.596043116632; the report-order ledger decides at stage 3 which is
-      recorded. The author's comment of 26 December asks that this count be left out of
-      the joint upload, the shorter packing being in #1365; whether it is left out is the
-      owner's. Credit, the kind of the result, the Kaggle comparison, the retention and
-      licence of the inputs and whether an earlier version is recorded stay open for the
-      owner in think-8f45.
-    queued: true
-    bead: think-31o1
+      Left out at the author's request of 26 December 2026 (issuecomment-8093157625), which his
+      comment of 29 December on #1269 repeats; the other eight counts are registered as T-596
+      (lane-ay-1229, think-hcun, under owner decision A2). The stage 4 review found the packing
+      valid on both exact routes; nothing of it is registered or queued. A shorter packing is
+      registered at this count, T-558's 27.596043116632 (#1365).
+    queued: false
   - key: n876-upper
     claim: >-
       s(876) <= 29.989275671722 (ceiling at 12 places), stated as 0.004082037718 below
       the current bound 29.993357709440, by a pinwheel with a tilted core and four
       arms of aligned squares.
     source: body
-    not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 29.989254462592, the
-      fourth version, at 4d837b7 (the comment of 17:44:49Z); the body's 29.989275671722 and
-      the comments' 29.989254497074 and 29.989254462627 are the three before it. The stage 4
-      review (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md,
-      four passes, the last at 4d837b77) found every version valid on both exact routes,
-      with no blocking finding. Stage 5 adoption is queued in think-31o1's batched publish
-      of the partition, which names this count at 4d837b77. Credit, the kind of the result,
-      the Kaggle comparison, the retention and licence of the inputs and whether an earlier
-      version is recorded stay open for the owner in think-8f45.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-596
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
   - key: n912-upper
     claim: >-
       s(912) <= 30.687995153017 (ceiling at 12 places), stated as 0.003905944036 below
@@ -49480,41 +49469,23 @@ issues:
       and transposed and the remaining areas refilled.
     source: body
     not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 30.687995153017, the
-      first version, at 52aabe5, the issue body's. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. Later reports state smaller sides
-      here, #1362 at 30.687609589453 and #1369 at 30.687510516320, each of which a stage
-      4 review on main checked exactly; the report-order ledger decides at stage 3 which
-      are recorded. The author's comment of 26 December asks that this count be left out
-      of the joint upload, the shorter packing being in #1369; whether it is left out is
-      the owner's. Credit, the kind of the result, the Kaggle comparison, the retention and
-      licence of the inputs and whether an earlier version is recorded stay open for the
-      owner in think-8f45.
-    queued: true
-    bead: think-31o1
+      Left out at the author's request of 26 December 2026 (issuecomment-8093157625), which his
+      comment of 29 December on #1269 repeats; the other eight counts are registered as T-596
+      (lane-ay-1229, think-hcun, under owner decision A2). The stage 4 review found the packing
+      valid on both exact routes; nothing of it is registered or queued. Shorter packings are
+      registered at this count, T-561's 30.687510516320 (#1369) and T-601's 30.687609589453 (#1362).
+    queued: false
   - key: n937-upper
     claim: >-
       s(937) <= 30.993109385810 (ceiling at 12 places), stated as 0.006641943434 below
       the current bound 30.999751329243, by a pinwheel with a tilted core and four
       arms of aligned squares.
     source: body
-    not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 30.993108152723, the
-      third version, at 4d837b7 (the comment of 17:44:49Z); the body's 30.993109385810 and
-      the first comment's 30.993108152817 are the two before it. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. Credit, the kind of the result, the
-      Kaggle comparison, the retention and licence of the inputs and whether an earlier
-      version is recorded stay open for the owner in think-8f45.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-596
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
   - key: n978-upper
     claim: >-
       s(978) <= 31.748913583427 (ceiling at 12 places), stated as 0.001755964712 below
@@ -49524,84 +49495,61 @@ issues:
       refined.
     source: body
     not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 31.748913583427, the
-      first version, at 52aabe5, the issue body's. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. A later report states a smaller side
-      here, #1362 at 31.748891296977, which a stage 4 review on main checked exactly; the
-      report-order ledger decides at stage 3 which is recorded. The author's comment of 26
-      December asks that this count be left out of the joint upload, the shorter packing
-      being in #1362; whether it is left out is the owner's. Credit, the kind of the
-      result, the Kaggle comparison, the retention and licence of the inputs and whether an
-      earlier version is recorded stay open for the owner in think-8f45.
-    queued: true
-    bead: think-31o1
+      Left out at the author's request of 26 December 2026 (issuecomment-8093157625), which his
+      comment of 29 December on #1269 repeats; the other eight counts are registered as T-596
+      (lane-ay-1229, think-hcun, under owner decision A2). The stage 4 review found the packing
+      valid on both exact routes; nothing of it is registered or queued. A shorter packing is
+      registered at this count, T-601's 31.748891296977 (#1362).
+    queued: false
   - key: n999-upper
     claim: >-
       s(999) <= 31.994506042776 (ceiling at 12 places), stated as 0.000537119937 below
       the current bound 31.995043162713, by a pinwheel with a tilted core and four
       arms of aligned squares.
     source: body
-    not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 31.993784086525, the
-      third version, at 8a6dbbf (the comment of 10:15:56Z); the body's 31.994506042776 and
-      the first comment's 31.994504636621 are the two before it. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. A later report states a smaller side
-      here, #1395 at 31.992688923495; the report-order ledger decides at stage 3 which is
-      recorded. Credit, the kind of the result, the Kaggle comparison, the retention and
-      licence of the inputs and whether an earlier version is recorded stay open for the
-      owner in think-8f45.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-596
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
   - key: n1000-upper
     claim: >-
       s(1000) <= 31.996913641177 (ceiling at 12 places), stated as 0.000085083929
       below the current bound 31.996998725105, by a pinwheel with a tilted core and
       four arms of aligned squares.
     source: body
-    not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The smallest side any version states is 31.996790888867, the
-      second version, at 84c3620 (the comment of 09:02:47Z); the body's 31.996913641177 is
-      the first. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, four
-      passes, the last at 4d837b77) found every version valid on both exact routes, with no
-      blocking finding. Stage 5 adoption is queued in think-31o1's batched publish of the
-      partition, which names this count at 4d837b77. Credit, the kind of the result, the
-      Kaggle comparison, the retention and licence of the inputs and whether an earlier
-      version is recorded stay open for the owner in think-8f45.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-596
+    evidence:
+    - E-de-winter-1278-upper-report
+    - E-de-winter-1278-exact-feasibility
   asks:
   - what: Leave out 735, 912 and 978 from this issue in the joint upload
-    state: queued
+    state: done
     source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
-    bead: think-8f45
     note: >-
-      Whether these three counts are left out of the batched publish, and how the report
-      order treats them, is the owner's question; nothing is decided here.
+      Left out of the register on 29 December 2026 (lane-ay-1229, think-hcun): T-596 holds the other
+      eight counts, and the three results are no longer queued for the joint upload on think-31o1.
+      Shorter packings are registered at all three (T-558, T-561, T-601). Until then the record
+      held this as the owner's question, with report order at the three counts; how report order
+      treats them is not decided here and stays on think-8f45.
   - what: Use the credits of the comment of 23 December for the eight pinwheels
     state: queued
     source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
     bead: think-8f45
     note: >-
-      Which credit line the import carries at the eight pinwheel counts is the owner's
-      question; nothing is decided here.
+      T-596 carries the lineage of the comment of 23 December, as asked, registered on 29 December
+      2026 under owner decision A2 (lane-ay-1229, think-hcun). Which credit line stands at the eight
+      pinwheel counts is still the owner's question on think-8f45; nothing is decided here.
   - what: Record only the latest version at each count
-    state: queued
+    state: done
     source: https://github.com/jlevy/squares/issues/1278#issuecomment-8093157625
-    bead: think-8f45
     note: >-
-      Whether any earlier version is recorded is the owner's question; nothing is decided
-      here.
-  beads: [think-8f45, think-uq5s]
+      T-596 registers the latest and smallest version at each of the eight counts and no earlier one
+      (lane-ay-1229, think-hcun, 29 December 2026). Until then the record held whether any earlier
+      version is recorded as the owner's question; nothing records one, and that question stays on
+      think-8f45.
+  beads: [think-8f45, think-uq5s, think-hcun]
   answer_bead: think-8f45
   replies:
   - url: https://github.com/jlevy/squares/issues/1278#issuecomment-7810089676
@@ -49708,10 +49656,11 @@ issues:
   blocked:
     type: owner-decision
     reason: >-
-      The owner's decisions on the eleven counts before think-31o1's joint upload, which the
-      author's comment of 28 December lists as his to make: the credit, the Kaggle
-      comparison, the licence of the inputs and the three requests of 26 December
-      (think-8f45), and the date of the upload (think-31o1).
+      The owner's decisions on think-8f45: the credit line at the eight pinwheel counts, which T-596
+      carries as the author's comment of 23 December gives it; the kind of each of the eight results
+      under the exact-sides rule, whether a refinement, a new arrangement or a re-certification; the
+      licence and retention of the Kaggle-derived inputs; and report order at 735, 912 and 978, with
+      whether any earlier version at the eight counts is recorded.
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body; it had no comment. The
@@ -50089,6 +50038,27 @@ issues:
     here. It states no rung, so the rungs the confirmation of 17 December stated stand. The
     blocked:owner-decision label was added at 07:59:27Z on 29 December, so the issue now
     carries the label its block names.
+
+    2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
+    registered the eight pinwheels, s(343) <= 18.973352742316, s(421) <= 20.967154020948, s(556) <=
+    23.991916564342, s(707) <= 26.993277762041, s(876) <= 29.989254462592, s(937) <=
+    30.993108152723, s(999) <= 31.993784086525 and s(1000) <= 31.996790888867, each the latest and
+    smallest version at its count, as T-596 at V3/C3 (S2) from
+    docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md, with evidence
+    E-de-winter-1278-upper-report and E-de-winter-1278-exact-feasibility, as the author's comment of
+    29 December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump,
+    stays on think-31o1. 735, 912 and 978 are left out, as the author asked on 26 December and again
+    in his comment of 29 December on #1269, and shorter packings are registered at those counts
+    (T-558 at 735, T-561 and T-601 at 912, T-601 at 978); their three results are no longer queued.
+    At 707 and 999 the register holds shorter packings, T-564's 26.991645109444 (#1390) and T-565's
+    31.992688923495 (#1395), so T-596 is superseded there; at 343 its side is below T-135's and
+    T-141's. T-596's lineage sentence is the author's comment of 23 December, as he asked on 26
+    December; which credit line stands is the owner's, still open on think-8f45 with the kind of
+    each result, the licence and retention of the Kaggle-derived inputs and report order, so the
+    block names all four (review G of PR 1504, G1) and the issue does not close on this record. The
+    Kaggle comparison is noted in T-596's prose under A2. The claim blocks the eight witness files
+    lack (the review's F1, F10, F17 and F23) matter to the partition publish on think-31o1, not to
+    the register.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -50287,12 +50257,11 @@ issues:
       as 28.829189665147; it gives the Kaggle best of 15 December as 28.828932263392
       (Tyler Vigen), shorter by 0.000246.
     source: body
-    not_registered: >-
-      Verified V3/C3 in docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
-      (including Pass 2 addendum closing F1/F2 with MIT licence confirmation); queued for the batched
-      n = 325..1024 GCS corpus partition bump (witnesses/v2) under think-31o1.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-597
+    evidence:
+    - E-kaggle-1281-upper-report
+    - E-kaggle-1281-exact-feasibility
   - key: n911-upper
     claim: >-
       s(911) <= 30.661201381834, stated as 0.009189135022 below the SquareMath value
@@ -50300,12 +50269,11 @@ issues:
       as 30.661218524283; it gives the Kaggle best of 15 December as 30.660912561523
       (Cats and boxes), shorter by 0.000289.
     source: body
-    not_registered: >-
-      Verified V3/C3 in docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
-      (including Pass 2 addendum closing F1/F2 with MIT licence confirmation); queued for the batched
-      n = 325..1024 GCS corpus partition bump (witnesses/v2) under think-31o1.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-597
+    evidence:
+    - E-kaggle-1281-upper-report
+    - E-kaggle-1281-exact-feasibility
   - key: n980-upper
     claim: >-
       s(980) <= 31.770534967040, stated as 0.000002126898 below the SquareMath value
@@ -50313,13 +50281,12 @@ issues:
       as 31.770537094002; it gives the Kaggle best of 15 December as 31.770534967777
       (Cats and boxes), longer by 7e-10.
     source: body
-    not_registered: >-
-      Verified V3/C3 in docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md
-      (including Pass 2 addendum closing F1/F2 with MIT licence confirmation); queued for the batched
-      n = 325..1024 GCS corpus partition bump (witnesses/v2) under think-31o1.
-    queued: true
-    bead: think-31o1
-  beads: [think-6502]
+    register:
+    - T-597
+    evidence:
+    - E-kaggle-1281-upper-report
+    - E-kaggle-1281-exact-feasibility
+  beads: [think-6502, think-hcun]
   answer_bead: think-6502
   replies:
   - url: https://github.com/jlevy/squares/issues/1281#issuecomment-7809921882
@@ -50346,6 +50313,15 @@ issues:
     - result: n805-upper
     - result: n911-upper
     - result: n980-upper
+  blocked:
+    type: owner-decision
+    reason: >-
+      The owner's decisions on think-6502: the kind of each of the three results under the
+      exact-sides rule, whether a refinement, a new arrangement or a re-certification; the per-count
+      credit strings, which T-597 gives as those of goodpjw2008's per_n.csv; the licence and
+      retention of the Kaggle-derived layouts, which the author says keep their original terms;
+      report order at the three counts; and whether the 17 public-layout pointers of 16 December
+      ride with #1279's import (think-224f) or this one.
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body; it had no comment. The
@@ -50447,6 +50423,22 @@ issues:
     question the entry for #1318 holds open. The last clause agrees: think-224f is
     #1279's import bead and think-6502 this issue's, both open on owner questions.
     Nothing is registered or decided here, and triage stays pending.
+
+    2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
+    registered the three beyond-horizon exact rational upper bounds as T-597 at V3/C3 (S2) from
+    docs/project/reviews/review-2026-12-19-de-winter-1281-three-refinements.md, with evidence
+    E-kaggle-1281-upper-report and E-kaggle-1281-exact-feasibility, as the author's comment of 29
+    December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump,
+    stays on think-31o1. 805 and 911 carry the sides of SquareMath-1281-805-911-980.zip, the
+    author's comment of 19 December (28.829039919205 and 30.661173443856), which the review's Pass 2
+    addendum decided, smaller than the body's; 980 carries the body's 31.770534967040, smaller than
+    the second archive's 31.770534967350. At 911 the register holds a shorter packing, T-561's
+    30.661172113762 (#1369, 22 December), so T-597 is superseded there. The review's receipts and
+    its second route's program are retained outside Git, so T-597 names the review's Controls table
+    as its control record and only sqpack.witness.exact_verify as a registered verifier. The kind of
+    each result, the per-count credit strings, the licence and retention of the Kaggle-derived
+    layouts and report order at the three counts stay on think-6502, not decided here, and the block
+    names all four (review G of PR 1504, G1).
 - number: 1286
   title: 's(38) > 6.580002039 by near-axis refinement and shrinking, with a restricted Göbel staircase
     theorem: registration request'
@@ -51148,18 +51140,12 @@ issues:
       groups whose 84-square blocks started as crops of a public 498-square packing
       and were then optimised further.
     source: body
-    not_registered: >-
-      Beyond the n <= 324 register, so a witness of the n = 325 to 1024 corpus partition,
-      not a register entry. The stage 4 review
-      (docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md, at da4722b8)
-      found the packing valid on both exact routes, 0.003675505536 below the standing side
-      19.8036954362559171, with ten findings, all notes. Stage 5 adoption is queued in
-      think-31o1's batched publish of the partition, which names 373 at da4722b8. Credit,
-      the starting dataset's licence and retention, the kind of the result and how the
-      Kaggle tie is recorded stay open for the owner in think-505i.
-    queued: true
-    bead: think-31o1
-  beads: [think-505i, think-zym8]
+    register:
+    - T-598
+    evidence:
+    - E-de-winter-1302-n373-report
+    - E-de-winter-1302-exact-feasibility
+  beads: [think-505i, think-zym8, think-hcun]
   answer_bead: think-505i
   replies:
   - url: https://github.com/jlevy/squares/issues/1302#issuecomment-7810090488
@@ -51172,6 +51158,13 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  blocked:
+    type: owner-decision
+    reason: >-
+      The owner's decisions on think-505i: the credit line (the finder's statement, and how
+      pablodiegoo's CC0 dataset and the finder of its 498-square packing are credited), the
+      dataset's licence and retention, the kind under the exact-sides rule, and report order at
+      373.
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body (think-k6tb); it had no
@@ -51316,6 +51309,16 @@ issues:
     licence and the retention of the starting blocks, the kind of the result (option D's
     measurement, not run, would settle it against a named predecessor), the Kaggle tie, the
     witness's claim value and the author's unpublished earlier certificate.
+
+    2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
+    registered the beyond-horizon exact rational upper bound s(373) <= 19.800019930720 as T-598 at
+    V3/C3 (S2) from docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md, with
+    evidence E-de-winter-1302-n373-report and E-de-winter-1302-exact-feasibility, as the author's
+    comment of 29 December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the
+    partition bump, stays on think-31o1. T-598 states the starting crops of pablodiegoo's CC0
+    dataset, as the issue asks, and notes the Kaggle tie under A2; the other questions on
+    think-505i, the licence and retention of the starting dataset and the kind of the result, are
+    not decided here.
 - number: 1306
   title: 's(k^2-6)=k for all k >= 11: registration request'
   author: pj-mathematician
@@ -52567,21 +52570,22 @@ issues:
   - key: n678-upper
     claim: Exact rational upper bound s(678) <= 26.523859950518.
     source: body
-    not_registered: Verified V3/C3 in 
-      docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md; queued for the 
-      batched n = 325..1024 GCS witness partition bump under think-31o1.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-599
+    evidence:
+    - E-de-winter-1332-upper-report
+    - E-de-winter-1332-exact-feasibility
   - key: n731-upper
     claim: Exact rational upper bound s(731) <= 27.523850947699.
     source: body
-    not_registered: Verified V3/C3 in 
-      docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md; queued for the 
-      batched n = 325..1024 GCS witness partition bump under think-31o1.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-599
+    evidence:
+    - E-de-winter-1332-upper-report
+    - E-de-winter-1332-exact-feasibility
   beads:
   - think-31o1
+  - think-hcun
   answer_bead: think-31o1
   replies:
   - url: https://github.com/jlevy/squares/issues/1332#issuecomment-7870015619
@@ -52591,8 +52595,19 @@ issues:
     reported:
     - result: n678-upper
     - result: n731-upper
-  close_when: Batched GCS witness partition witnesses/v2 (think-31o1) publishes n = 678 and n = 
-    731 and the closing Stage 7 reply is posted.
+  close_when: The intake record gives the disposition and a reply records it on GitHub.
+  notes: >-
+    2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
+    registered both beyond-horizon exact rational upper bounds, s(678) <= 26.523859950518 and s(731)
+    <= 27.523850947699, as T-599 at V3/C3 (S2) from
+    docs/project/reviews/review-2026-12-19-de-winter-1332-n678-n731-upper.md, with evidence
+    E-de-winter-1332-upper-report and E-de-winter-1332-exact-feasibility, as the author's comment of
+    29 December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump,
+    stays on think-31o1. The review's receipts and its second route's program are retained outside
+    Git, so T-599 names the review's Controls table as its control record and only
+    sqpack.witness.exact_verify as a registered verifier. The credit the issue asks to keep and the
+    Kaggle ties are in T-599's prose; close_when, which waited on the partition publish, now reads
+    as the rule does.
 - number: 1344
   title: Strict lower bounds for 94 counts between 325 and 733, and s(n)² > n + 49/8 up to k = 
     20
@@ -53016,7 +53031,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-28T02:59:29Z'
+  read_through: '2026-12-29T14:39:41Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -53060,6 +53075,23 @@ issues:
     - T-465
     evidence:
     - E-n028-ffmeat-1357-lean-full-replay
+  - key: kernel-proof-v1-2-2026-12-29
+    claim: 'Version 1.2 (tag v1.2) proves the same minimum criterion as v1.1, equality included,
+      replacing all 27 native evaluations with certificates checked by the Lean kernel, and `#print
+      axioms Sq28.squares_in_squares_28` reports exactly [propext, Classical.choice, Quot.sound].
+      The submitting project reports a clean build from the release''s 27 input files of all 9,786
+      proof modules and two downstream checks, each passing a named `leanchecker -v` replay, with
+      the original statement accepted and the strict-inequality version rejected. Uniqueness of the
+      packing and quantitative stability still use v1.1.'
+    source: https://github.com/jlevy/squares/issues/1357#issuecomment-8189079377
+    not_registered: 'Not replayed here. Read from tag v1.2 (a7455e43) without building: its
+      kernel/README.md and VERIFICATION.md put the build at 117.70 CPU-hours with six workers (20 h
+      51 min), a 30.9 GiB process and 10,443,929,558 bytes of inputs, and claim no independent
+      replay. If it replays, T-465''s minimum would no longer rest on compiled evaluations, which
+      its next_rung names as what C3 needs; the uniqueness and stability half would not change. The
+      replay, and whether T-465 moves or splits, are the owner''s (think-94pq).'
+    queued: true
+    bead: think-94pq
   beads:
   - think-94pq
   - think-9s5t
@@ -53448,7 +53480,16 @@ issues:
 
     2026-12-27 (Wave 6 PR 1, think-752p, owner decision A3): promoted T-465 from V0/C1 to V3/C2 after
     recording PR #1409’s complete 27/27 decide +native replay (E-n028-ffmeat-1357-lean-full-replay), disclosing
-    Lean 4.36.0 compiler trust in composition.'
+    Lean 4.36.0 compiler trust in composition.
+
+    FFMeat''s comment of 29 December 2026 (14:39:41Z, issuecomment-8189079377), read that day
+    (think-eihn, lane-az-1229, under think-sy2r); read_through moves to it, mapped as
+    kernel-proof-v1-2-2026-12-29 and queued on think-94pq. Checked here from a blobless clone,
+    building and running nothing: tag v1.2 is a7455e430393cc564d8d11afdd629f1585c0f0f7 (12:39:35Z),
+    one commit after v1.1, which adds kernel/ (21 files, its 27 input parts being release assets not
+    fetched here) and changes README.md and SHA256SUMS alone; the theorem''s statement text in
+    kernel/CoreGoal159.lean is v1.1''s. T-465 carries a dated note that v1.2 reports no native
+    evaluation, unreplayed. Nothing is retained, as for v1.1, and no rung moves.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
@@ -53472,15 +53513,14 @@ issues:
       the author's comment of 21 December attaches exact rational certificates for the three and states
       31.793106496169 at 982 from the rational reconstruction.
     source: body
-    not_registered: Stage 4 dual-route exact rational verification complete for all 3 counts (934, 982,
-      993) (docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md; receipts
-      in packing/resources/web/de-winter-1358-1362-review-2026-12-23/; 46/46 valid on both GMP and stdlib
-      Fraction routes across both Witness/v2 and integer JSON, 13/13 self-tests, 30/30 controls, 0 monotonicity
-      inversions). Queued for beyond-324 corpus batch adoption under think-31o1.
-    queued: true
-    bead: think-31o1
+    register:
+    - T-600
+    evidence:
+    - E-kaggle-1358-goodpjw2008-v234-upper-report
+    - E-kaggle-1358-goodpjw2008-v234-exact-feasibility
   beads:
   - think-1uxe
+  - think-hcun
   answer_bead: think-1uxe
   replies:
   - url: https://github.com/jlevy/squares/issues/1358#issuecomment-8001289854
@@ -53541,7 +53581,17 @@ issues:
     998; the issue, this entry and the review''s table hold 934, 982 and 993, and neither 963 nor
     998 is a count of this issue. (2) main holds no rung for the result: results.yaml holds no
     result scoped to 934, 982 or 993 and the result is queued, not registered. The reply stands as
-    posted and nothing here corrects it.'
+    posted and nothing here corrects it.
+
+    2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
+    registered the three beyond-horizon exact rational upper bounds as T-600 at V3/C3 (S2) from
+    docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md, with
+    evidence E-kaggle-1358-goodpjw2008-v234-upper-report and
+    E-kaggle-1358-goodpjw2008-v234-exact-feasibility, as the author''s comment of 29 December on
+    #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump, stays on
+    think-31o1. At 982 T-600 registers 31.793106496169, the exact 12-place ceiling of the
+    certificate the review decided, which the archive comment gives; the body states
+    31.793106496170.'
 - number: 1359
   title: 's(548) ≤ 23.870793243329 and s(693) ≤ 26.792544383367: smaller certified upper bounds'
   author: JoostdeWinter
@@ -54026,15 +54076,14 @@ issues:
       873, 877, 912, 916, 920, 929, 967, 968, 970, 975, 978, 981 and 987. The body states one side, s(738)
       <= 27.671404250907; the rest are in the attachment's bounds.csv.
     source: body
-    not_registered: 'Stage 4 dual-route exact rational verification complete for all 43 counts in 327..987
-      (39 net-new tightest, 4 superseded by #1367/#1369) (docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md;
-      receipts in packing/resources/web/de-winter-1358-1362-review-2026-12-23/; 46/46 valid on both GMP
-      and stdlib Fraction routes across both Witness/v2 and integer JSON, 13/13 self-tests, 30/30 controls,
-      0 monotonicity inversions). Queued for beyond-324 corpus batch adoption under think-31o1.'
-    queued: true
-    bead: think-31o1
+    register:
+    - T-601
+    evidence:
+    - E-kaggle-1362-goodpjw2008-v245-upper-report
+    - E-kaggle-1362-goodpjw2008-v245-exact-feasibility
   beads:
   - think-tp9u
+  - think-hcun
   answer_bead: think-tp9u
   replies:
   - url: https://github.com/jlevy/squares/issues/1362#issuecomment-8001291062
@@ -54096,7 +54145,18 @@ issues:
     path, merged in #1392, counts 42 of the 46 as new bests, and the result is queued on think-31o1.
     Differing: main holds no rung for the result, which is queued and not registered, results.yaml
     holding no upper bound scoped to any of the 43 counts by this issue. The reply stands as posted
-    and nothing here corrects it.'
+    and nothing here corrects it.
+
+    2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
+    registered all 43 beyond-horizon exact rational upper bounds as T-601 at V3/C3 (S2) from
+    docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md, with
+    evidence E-kaggle-1362-goodpjw2008-v245-upper-report and
+    E-kaggle-1362-goodpjw2008-v245-exact-feasibility, as the author''s comment of 29 December on
+    #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump, stays on
+    think-31o1. At 14 of the 43 counts the register holds a shorter packing published later, so
+    T-601 is superseded there, as its claim lists: 334, 413, 602, 605, 762, 795, 801, 802, 861, 912,
+    929, 970, 975 and 987. At 375 its side is below the earlier registered sides of T-152 and T-161.
+    Its sides at 912 and 978 are below #1278''s, which are left out.'
 - number: 1363
   title: 's(29) > 5849/1000 = 5.849: a computer-assisted lower bound'
   author: JoostdeWinter
@@ -59356,7 +59416,7 @@ issues:
     a note on its implication for s(7), or where else. Main holds s(5) and the local rigidity of Göbel''s
     packing at fixed side, and says global uniqueness is not established. Triage is pending: both PDFs
     were refused, and nothing is retained, checked or registered.'
-  read_through: '2026-12-28T03:00:34Z'
+  read_through: '2026-12-29T15:25:44Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: 'Up to the symmetries of the container, the only optimal packing of five unit squares is Göbel''s:
@@ -59393,6 +59453,25 @@ issues:
       not raise the record''s lower bound on s(7). It is recorded here, out of scope, with that implication;
       nothing is queued and nothing was checked.'
     queued: false
+  - key: n5-lean-formalization-2026-12-29
+    claim: 'A Lean 4 formalization of the main claims of Karimi''s preprint, submitted to support
+      registration at V3/C3: github.com/crnlicp/squares, where the translation was run, and the fork
+      github.com/mohsensbu-jpg/squares, which Karimi maintains. As the comment states its
+      provenance: the proof, the central-disk theorem, the quadrant-pigeonhole lower bound and the
+      uniqueness classification are Karimi''s own work; "The Lean 4 translation was generated by
+      Claude Opus, prompted by my friend Alireza Mehrsina (`crnlicp`) at my request", and he claims
+      no co-authorship of the mathematics.'
+    source: https://github.com/jlevy/squares/issues/1440#issuecomment-8190411202
+    not_registered: 'Not built here. Read at 9b7bd4e9, both repositories'' head, from a blobless
+      clone: nine Lean files under lean/ for Lean 4.37.1 and Mathlib v4.37.1, none containing sorry,
+      admit, a declared axiom or native_decide, and an AxiomCheck.lean that requires the three
+      standard axioms for ten theorems. Its top-level statements are s(5) = 2 + 1/√2
+      (five_squares_optimal, isLeast_side_five), uniqueness up to relabelling at that side
+      (five_squares_unique) and the central-disk theorem for every r > 0 (central_disk), by the
+      route of the one-page proof Joost de Winter attached, its Plan.md says, not the preprint''s.
+      Whether it is built, and what it does for T-539, are the owner''s (think-52j2).'
+    queued: true
+    bead: think-52j2
   beads:
   - think-52j2
   answer_bead: think-52j2
@@ -59664,7 +59743,16 @@ issues:
 
     2026-12-27 (Wave 6 PR 1, think-752p): fetched both attached PDFs locally and audited Karimi’s 12-page
     preprint and the 1-page companion proof Squares-1440.2.pdf line by line; registered global uniqueness
-    at n = 5 as T-539 (V3/C2, S3).'
+    at n = 5 as T-539 (V3/C2, S3).
+
+    Karimi''s comment of 29 December 2026 (15:25:44Z, issuecomment-8190411202), read that day
+    (think-eihn, lane-az-1229, under think-sy2r); read_through moves to it, mapped as
+    n5-lean-formalization-2026-12-29 and queued on think-52j2. It submits a Lean 4 formalization
+    with the provenance and disclosure that result quotes, and offers build output, axiom checks or
+    a lemma-to-theorem mapping if needed. Checked here: by git ls-remote at 17:46Z, crnlicp/squares
+    and mohsensbu-jpg/squares both stand at 9b7bd4e93fde8b83794a3906445954b7fcb403ca (14:41:33Z, the
+    last of five commits from 14:25:13Z), read without building. T-539 (V3/C2) names such a
+    formalization as what C3 needs; nothing is registered or retained, and no rung moves.'
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -64328,7 +64416,7 @@ issues:
     Claude Opus 5.6 disclosed as doing the work. Main held 7.98035 <= s(58) <= 8 (T-441).
     Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under
     owner decision A3 as T-576; nothing here has audited or run it.
-  read_through: '2026-12-29T08:40:40Z'
+  read_through: '2026-12-29T15:59:32Z'
   results:
   - key: n58-exact-value-selector-table
     claim: >-
@@ -64388,6 +64476,29 @@ issues:
     think-x5cg owns without a target rung; and adds a question, for information and holding
     nothing open, on what the correction of Step 5 in 3b869ec fixed and whether a test or a
     reading found it. It states T-576 at V0/C0, recorded and current, and names think-x5cg.
+
+    The author's comment of 29 December 2026 (15:47:36Z, edited 15:59:32Z,
+    issuecomment-8191061227), read that day (think-cokq, lane-ax-1229); read_through moves
+    to its edit time. The text read is the edited one; GitHub's REST answer gives no earlier
+    text. It answers that question: the error was found by reading the argument, and no test
+    had failed. Step 5 bounds a whole range of slopes from the values at its two ends, which
+    works for a concave function; some functions in the proof bend slightly the wrong way,
+    so cδ²/8 is subtracted at the ends, and the old text justified this by an inequality in
+    the wrong direction. The new text replaces g(t) by g(t) − c(t − m)²/2, m the middle of
+    the range, which is concave, never larger than g, and equal to g − cδ²/8 at both ends.
+    "The program already subtracted exactly this amount. So verify.cpp, the table and the
+    list of boxes did not change." It closes: "Claude Opus 5.6 wrote this answer and checked
+    it against the commit." Checked here from the source's history, on a clone without blobs
+    at 8323c89: `git diff --stat 3b869ec^ 3b869ec` changes s58_proof/PROOF.md (10 lines),
+    PROOF.pdf, README.md and SHA256SUMS and s93_s217_proof/README.md and SHA256SUMS, and
+    nothing else; verify.cpp, data58.txt and tree58.bin have one Git blob each before the
+    commit, after it, at the pin c1e86ec and at 8323c89, the blobs of the retained copies
+    and, for tree58.bin, the SHA-256 the packet's manifest records. Read and not run,
+    verify.cpp's three corrections (lines 118, 119 to 121 and 143) take off cδ²/8 with the
+    bounds c that PROOF.md lists, with rounding units added. The packet's README records
+    both. So the correction is to PROOF.md's justification, and T-576's claim, ratings and
+    notes, which say of the proof text only that nothing here has audited it, are
+    unchanged. The question is answered, and nothing is asked back.
 - number: 1486
   title: Exact values s(93) = 10 and s(217) = 15
   author: JoostdeWinter
@@ -64407,7 +64518,7 @@ issues:
     held 9.975 <= s(93) <= 10 (T-438) and 14.96 <= s(217) <= 15 (T-441). Retained in
     de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under owner decision
     A3 as T-577 and T-578; nothing here has audited or run them.
-  read_through: '2026-12-29T08:40:40Z'
+  read_through: '2026-12-29T16:00:08Z'
   results:
   - key: n93-exact-value-selector-table
     claim: >-
@@ -64490,6 +64601,27 @@ issues:
     statement is registered; and adds a question, for information, on whether the method was
     run at 42, 57 or 74. It states T-577 and T-578 at V0/C0, recorded and current, and names
     think-x5cg.
+
+    The author's comment of 29 December 2026 (16:00:08Z, issuecomment-8191419596), read that
+    day (think-cokq, lane-ax-1229); read_through moves to it. It answers both points. On
+    T-549: "T-549 says that weights on points cannot prove s(93) = 10. My table puts weights
+    on selectors, and most of these have a shift, so they are not points. If both results
+    are right, asa.jp's weighted squares must claim some selector of my table with a total
+    weight above 1." Evaluated at the middle of each of the 5,227 rows of data93.txt with
+    asa.jp's packing_k10.txt, the 177 rows without a shift, ordinary points, have largest
+    total 0.9953, below 1 as T-549 requires, and 3,743 of the 5,050 rows with a shift have a
+    total above 1, the largest 1.160 at row 2064 (X = 1.975, h = 2.05): "This calculation
+    used a separate program with ordinary floating-point numbers." On 42, 57 and 74: the
+    method was not tried at 42 or 74; at 57 there is only the search for 58, both on a board
+    of side 8, whose lowest total, about 57.8, did not reach the 57 a proof would need, and
+    "This does not prove that the method never can." It closes: "Claude Opus 5.6 did these
+    calculations." Checked here on the retained table (the packet's checks/rows93.py): 5,227
+    rows, 177 with all 14 shift values 0 and 5,050 without, total weight
+    15585483337/167772160 = 92.896719795..., and row 2064, counted from 1, at X = 1.975,
+    h = 2.05 with a shift. The totals by packing_k10.txt are reported and not checked: no
+    copy of that file is retained here, and the comment attaches neither it nor the
+    program. T-577's notes now record the reconciliation as reported, and the consistency
+    control against T-549 stays on think-x5cg. Nothing is asked back.
 - number: 1487
   title: 'Lean 4 upper-bound proofs and exact witnesses tightening 27 verified upper bounds: registration
     request'
@@ -64611,7 +64743,7 @@ issues:
     version 4, both CC BY 4.0. It also points to a shorter packing of 818 (side 28.993788) in Donutlol720/squaresinsquares,
     left out of the archive because no licence file was found there. It says packing-witness verify passed
     on all 23 files at ac303ae4 and that Claude Opus 5.6 made the comparison and the certificates.'
-  read_through: '2026-12-29T08:40:46Z'
+  read_through: '2026-12-29T13:26:49Z'
   results:
   - key: kaggle-17-goodpjw2008-v324
     claim: 'Public packings in goodpjw2008''s Kaggle dataset Squares in Squares Union and Register Packings,
@@ -64641,7 +64773,26 @@ issues:
     not_registered: 'Not fetched or read in the pass of 29 December 2026: the issue gives no revision, and
       whether to import a public packing whose repository has no licence file, as T-335 did at 109 on the
       owner''s word, is the owner''s. The standing witness at 818 is GeiserX''s, side 28.995452477293878,
-      and no other report states an upper bound there.'
+      and no other report stated an upper bound there before the author''s comment of 29 December
+      2026, which asks that the version 330 packing (goodpjw2008-v330-n818) be used in this one''s
+      place; whether this pointer is then dropped is the owner''s too.'
+    queued: true
+    bead: think-pu2m
+  - key: goodpjw2008-v330-n818
+    claim: 'For 818, goodpjw2008''s Kaggle dataset Squares in Squares Union and Register Packings,
+      version 330 (CC BY 4.0), submission.csv lines 334155 to 334972, gives s(818) <=
+      28.993775260254, rounded up, shorter than the Donutlol720 packing, which the author asks this
+      one to replace. He requests no credit, says the credits are in per_n.csv, and states: "GPT-6.3
+      Astra made an exact rational version, and Claude Opus 5.6 checked it with separate code."'
+    source: https://github.com/jlevy/squares/issues/1488#issuecomment-8187036718
+    not_registered: 'Checked here, not registered. Version 330 was fetched from the Kaggle API on 29
+      December 2026: submission.csv, 26,328,650 bytes, SHA-256
+      83c21673e5b36249e60c2ec0cd2e335c9d96963c3b05248ba23c4aeb2b782526, whose lines 334155 to 334972
+      are exactly its 818 rows. Read by the kaggle-csv adapter and decided on both maintained exact
+      routes as T-581''s counts were, it is accepted on both with a 12-place ceiling of
+      28.993775260254, the comment''s, and the duplicate-square and outside-container controls are
+      refused on both. T-581 was registered under the owner''s decision A2 (think-752p); whether A2
+      covers this packing, and its credit, are the owner''s (think-pu2m).'
     queued: true
     bead: think-pu2m
   beads:
@@ -64677,6 +64828,11 @@ issues:
     - think-pu2m
     - think-m4ot
     - think-31o1
+  blocked:
+    type: owner-decision
+    reason: >-
+      Whether A2 covers the version 330 packing at 818 and its credit, and whether the
+      Donutlol720 pointer is imported or dropped (think-pu2m, think-m4ot).
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 29 December 2026 from the issue body (think-pu2m, lane-ap-1229, under think-sy2r);
     the issue had no comment when read. The account JoostdeWinter is Joost de Winter, as on his earlier
@@ -64738,7 +64894,17 @@ issues:
     pointer as not fetched, and names think-pu2m, think-m4ot and think-31o1. As posted it did not name
     the two evidence entries the draft names, so coord-1225 edited the comment at 09:05:36Z, before any
     answer, adding one sentence to its checks paragraph that names E-kaggle-1488-goodpjw2008-v324-exact-feasibility
-    and E-kaggle-1488-miranda-v4-exact-feasibility, both confirmed; nothing else in it changed.'
+    and E-kaggle-1488-miranda-v4-exact-feasibility, both confirmed; nothing else in it changed.
+
+    Joost de Winter''s comment of 29 December 2026 (13:26:49Z, issuecomment-8187036718), read that
+    day (think-eihn, lane-az-1229, under think-sy2r); read_through moves to it, mapped as
+    goodpjw2008-v330-n818 and queued on think-pu2m. It points, for 818, to goodpjw2008''s dataset at
+    version 330 in place of the Donutlol720 file, and asks no credit. Checked here as that result
+    says, with the receipts and the driver added to
+    packing/resources/web/kaggle-1488-review-2026-12-29/ (programs/check_818.py,
+    out/n818-v330.jsonl); nothing of the source is retained. Its side is below GeiserX''s standing
+    witness at 818 and below the Donutlol720 pointer. Registration, the credit (per_n.csv at version
+    330 names a chain from Areeb Ali to jazivxt) and adoption (think-m4ot) are the owner''s.'
 - number: 1489
   title: Exact value s(41) = 6.926693094468802…
   author: JoostdeWinter
@@ -64867,6 +65033,26 @@ issues:
     model; and adds a question, for information, on whether any other program has checked
     some of the 37 exceptional classes. It states T-580 at V0/C0, recorded and current, and
     names think-sqlc and think-rojb.
+
+    Source commit 79b8aca (16:00:27Z on 29 December 2026, "Add a second check of 21 of the
+    37 exceptional cases for 41 squares", with a Co-Authored-By trailer naming Claude Opus
+    5.6), read that day (think-cokq, lane-ax-1229). No comment on this issue follows the
+    final reply, so read_through is unchanged. It bears on that reply's question: it adds
+    s41_proof/second_check/ (README.md, check.py, trees.txt) and changes README.md,
+    ARGUMENT.md and SHA256SUMS to say that 21 of the 37 exceptional cases are checked again
+    by the checker of the 37,489 ordinary cases, written separately from the programs in
+    gpt/, run on a board of side 6.9266931, above L*, with 320 angle steps; that for the
+    other 16 that program found no proof on that board, the known packing belonging to some
+    of them; and that those 16 and the exact side still rest on gpt/ alone.
+    second_check/README.md says "Claude Opus 5.6 made this check on 29 December 2026,
+    directed by Joost de Winter." The packet de-winter-1489-s41-second-check-2026-12-29
+    retains the six files the commit adds or changes. Checked here by reading (its
+    checks/second41.py): trees.txt lists 21 cases, each exceptional.txt's at its index and
+    21 distinct classes among the 37, and the nine single cases of gpt/S41-Exact-Hard/nine/
+    are all among them, as the README says, which leaves 12 of the other 28 and 16 cases not
+    named. The run is reported and not made here: no source program was built or run.
+    T-580's notes, next rung and evidence now say so; its rungs do not move, and the review
+    (think-sqlc) and the replay (think-rojb) stay open. Nothing is asked back.
 - number: 1490
   title: 's(952) = 31, so s(k² − 9) = k for every k ≥ 31: registration request'
   author: JoostdeWinter
@@ -65391,6 +65577,15 @@ issues:
     It puts no informational question: the one question about this checker had been
     asked on #1490 and was answered there at 10:06:10Z. It states T-586 and T-587 at
     V0/C0, recorded and current, and names think-6uza and think-6y7b.
+
+    No comment on this issue follows the final reply, so read_through is unchanged. The
+    author's comment on #1498 of 29 December 2026 (17:05:21Z, issuecomment-8193301717)
+    links pdf_sources/ at 8323c89, which holds make_proof.py, a script for this folder's
+    Proof.pdf written afterwards, since the original could not be found; the packet
+    de-winter-pdf-sources-2026-12-29 retains it (think-cokq, lane-ax-1229), and #1498's
+    entry records what was checked. At 8323c89 this folder's SHA256SUMS still gives
+    Proof.pdf the SHA-256 of the copy this record retains, and its README gains one
+    sentence linking the source. T-586 and T-587 do not move.
 - number: 1498
   title: 's(775) = 28 and s(832) = 29, so s(k² − 9) = k for every k ≥ 28'
   author: JoostdeWinter
@@ -65414,7 +65609,7 @@ issues:
     (V0/C0), and no exact value at either count. Retained in
     de-winter-s775-s832-exact-2026-12-29 and registered at V0/C0 under owner decision A3
     as T-588 and T-589; nothing here has audited or run them.
-  read_through: '2026-12-29T16:32:46Z'
+  read_through: '2026-12-29T17:05:21Z'
   results:
   - key: n775-exact-value-cell-segment-table
     claim: >-
@@ -65516,11 +65711,36 @@ issues:
     of asa.jp's exact/verify_exact.c fetched at c393827 (SHA-256 b6b4fd2e…, 381 lines,
     not retained). Its paragraph on #1498 also named only two of the three changes in
     main; the third is the read of the tables' attribution line.
+
+    The author's comment of 29 December 2026 (17:05:21Z, issuecomment-8193301717), read that
+    day (think-cokq, lane-ax-1229); read_through moves to it. It answers the question: the
+    source text of both PDFs is online, in pdf_sources/ of JoostdeWinter/square-packing at
+    8323c89 (17:01:11Z). There is no TeX: both PDFs were made with Python and the ReportLab
+    library. note.py and refs.py are the original source files of SquareMath-775-832.pdf;
+    for #1496's Proof.pdf the original script could not be found, and make_proof.py was
+    written afterwards to give the same PDF. `python build.py` makes both again, and
+    "Compared with the published PDFs, the text is the same and every page looks
+    identical"; the tables, the logs and verify.c did not change. It closes: "GPT-6.3
+    Astra wrote the notes and the scripts. Claude Opus 5.6 prepared the folder and compared
+    the PDFs." The packet de-winter-pdf-sources-2026-12-29 retains pdf_sources/ at that
+    commit, but for the eleven files of pdf_sources/fonts/, eight fonts and their three
+    licence texts (3.4 MB, pinned by digest), with the two proof
+    folders' README.md and SHA256SUMS as the commit changes them. Checked here (its
+    checks/pdf_sources.py): the SHA-256 each SHA256SUMS states at 8323c89 for
+    SquareMath-775-832.pdf and Proof.pdf is that of the copy this record retains, in
+    de-winter-s775-s832-exact-2026-12-29 and de-winter-s891-s1671-exact-2026-12-29; each
+    SHA256SUMS changes its README's line only, so the tables, the logs and verify.c keep
+    their digests; and each README gains the sentence "Its source is in
+    [pdf_sources](../pdf_sources)." and nothing else. That the scripts make the published
+    PDFs is the source's statement and is not checked, since no source program was run.
+    Both PDF packets' READMEs now say where the sources are. No id, rung or status moves,
+    and nothing is asked back.
 - number: 1500
   title: 's(1590) = 40: 1590 unit squares do not fit in a square with side below 40'
   author: JoostdeWinter
   opened: '2026-12-29'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -65541,7 +65761,7 @@ issues:
     k = 40 of T-548's reported s(k² − 9) = k (V0/C0, registered cases to 1360). Retained in
     de-winter-s1590-exact-2026-12-29 and registered at V0/C0 under owner decision A3 as
     T-590; nothing here has audited or run it.
-  read_through: '2026-12-29T13:36:52Z'
+  read_through: '2026-12-29T19:37:31Z'
   results:
   - key: n1590-exact-value-cell-segment-table
     claim: >-
@@ -65565,7 +65785,21 @@ issues:
   - think-9c2z
   - think-6uza
   answer_bead: think-9c2z
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1500#issuecomment-8197537149
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n1590-exact-value-cell-segment-table
+      id: T-590
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-6uza
+    - think-6y7b
   close_when: The record registers the result or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-9c2z, lane-at-1229,
@@ -65586,11 +65820,27 @@ issues:
     bounds at 1590. Changes.md
     says the logged run used a more permissive input guard for a range of sides than the
     packaged checker.
+
+    The project's final comment of 29 December 2026 (19:37:31Z, issuecomment-8197537149),
+    posted from the jlevy account after the deploy of e73b9c946a, the merge of pull
+    request 1503 (Pages deployment 8939997066, success 19:22:28Z; `check_published_site
+    --commit e73b9c946a` 11,525 of 11,525; t-590.html answers 200 at V0/C0);
+    read_through moves to it. The issue was closed as completed at 19:37:32Z, and the
+    entry's state follows. think-9c2z, the answer bead, closes only once the pull request
+    that records this close has merged; think-6uza stays open for the read, the replay and
+    the independent checker, which is the one think-6y7b owes for T-579.
+
+    The comment states T-590 at V0/C0, recorded and current, and names think-6uza and
+    think-6y7b. It asks nothing. It adds that the 21-minute repetition on one core the
+    README describes has no log in the folder, and that by Changes.md no log there is of
+    the packaged verify.c; and that s(k² − 10) = k for every k ≥ 40, which would rest on
+    T-590 with T-587 and T-555, is not registered as a result of its own.
 - number: 1501
   title: 'A square of side up to √(k² + 6) holds at most k² unit squares, for k = 6 to 31'
   author: JoostdeWinter
   opened: '2026-12-29'
-  state: open
+  state: closed
+  closed: '2026-12-29'
   kind: result-report
   triage: done
   summary: >-
@@ -65609,7 +65859,7 @@ issues:
     de-winter-five-units-2026-12-29 and registered at V0/C0 under owner decision A3 as
     T-591 (rows 21 to 31) and T-592; nothing here has audited the engine or run the
     source's programs.
-  read_through: '2026-12-29T13:38:03Z'
+  read_through: '2026-12-29T19:37:33Z'
   results:
   - key: five-units-rows-21-to-31
     claim: >-
@@ -65677,7 +65927,29 @@ issues:
   - think-r58e
   - think-cq12
   answer_bead: think-r58e
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1501#issuecomment-8197537845
+    date: '2026-12-29'
+    by: jlevy
+    kind: final
+    reported:
+    - result: five-units-rows-21-to-31
+      id: T-591
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: lower-bounds-22-counts-442-to-965
+      id: T-592
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: five-units-rows-6-to-20
+    - result: capacity-k-plus-one-tenth
+    - result: fifteen-period-extensions-1001-to-1013
+    beads:
+    - think-cq12
   close_when: The import reply names T-591 and T-592 at V0/C0 and the bead that owns their review and replay.
   notes: >-
     Entered and registered on 29 December 2026 from the issue body (think-r58e,
@@ -65694,3 +65966,25 @@ issues:
     record before #1501 leaves 24 without the strict form, the issue's 24 less 627, 678
     and 731 (T-454) plus 1002, 1008 and 1013, where family.csv extends #1461's covers by 15
     whole periods beyond T-550's scope.
+
+    The project's final comment of 29 December 2026 (19:37:33Z, issuecomment-8197537845),
+    posted from the jlevy account after the deploy of e73b9c946a, the merge of pull
+    request 1503 (Pages deployment 8939997066, success 19:22:28Z; `check_published_site
+    --commit e73b9c946a` 11,525 of 11,525; t-591.html and t-592.html answer 200 at
+    V0/C0); read_through moves to it. The issue was closed as completed at 19:37:34Z, and
+    the entry's state follows. think-r58e, the answer bead, closes only once the pull
+    request that records this close has merged; think-cq12 stays open for the read of the
+    area engine, the replay of the 19 tables, the independent confirmation by the clean
+    room of #1246's review, and the totals of the three covers family.csv extends to
+    1002, 1008 and 1013.
+
+    The comment states T-591 and T-592 at V0/C0, recorded and current, names think-cq12,
+    and says why rows 6 to 20, P(k + 0.10) = k² and the 15-period extensions add nothing
+    registered. Two decisions it names are the owner's: whether T-591's registered scope
+    takes in rows 6 to 20, and whether to register the extensions' sides at 1001, 1002,
+    1007, 1008, 1012 and 1013, which exceed the record's lower bounds. It puts two
+    questions for information only, and says nothing waits on either, so neither is
+    recorded under awaiting_author: whether the 15-period extensions at 1001 to 1015 are
+    part of what #1461 claims or new here, and whether the logs of the one-core
+    repetition the README describes (no table above 158 seconds, 24 minutes in all),
+    which are not among the folder's 19, can be added for the replay to compare with.

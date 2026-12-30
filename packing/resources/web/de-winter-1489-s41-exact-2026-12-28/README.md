@@ -152,10 +152,21 @@ Run from `packing/` as
 and `… checks/classes41.py TREES EXCEPTIONAL`. `trees.txt` is pinned only; its digest in
 the receipt is the manifest’s.
 
+## Later Revision
+
+Commit `79b8aca` (16:00:27Z on 29 December 2026) adds `s41_proof/second_check/`, a second
+check of 21 of the 37 exceptional cases with the ordinary-case checker on a board of side
+6.9266931, and changes `README.md`, `ARGUMENT.md` and `SHA256SUMS` to say so; the other
+16 cases and the exact side still rest on `gpt/` alone. The packet
+[`de-winter-1489-s41-second-check-2026-12-29`](../de-winter-1489-s41-second-check-2026-12-29/README.md)
+retains those files at that commit. Every other file of the folder is unchanged, so this
+packet’s copies and pins stand.
+
 ## Still to Do
 
 - `think-sqlc`: the stage 4 review of the argument, the ordinary checker and its
-  rounding allowance, and the exceptional reduction.
+  rounding allowance, and the exceptional reduction, with the second check of 21
+  exceptional cases that the later packet retains.
 - `think-rojb`: the hosted data release of the pinned files, then the replay with the
   producer’s code (about 1 CPU-hour by the source’s figures), the cover checked exactly
   at radius 0.494301, an independent count of the classes the trees treat, and an exact

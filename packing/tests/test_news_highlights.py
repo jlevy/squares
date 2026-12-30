@@ -341,7 +341,9 @@ def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     # 19, and 28 (T-465, T-534..T-539), Poojan Vachharajani's reported proofs of
     # s(43) = 7 and s(248) = 16 (T-530/T-531), de Winter's s(30) proof T-464, FFMeat's
     # initial s(28) report T-465, and Vachharajani's s(38) and infinite-family proofs
-    # T-466/T-467, stay in the archive.
+    # T-466/T-467, stay in the archive. De Winter's reported s(1590) = 40 (T-590 at
+    # V0/C0, PR 1503, 29 December) is S4: the box carries it second, in the day's id
+    # order, hidden until a reader adds S4 to the choice.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
@@ -350,6 +352,18 @@ def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
         "intake-2026-12-29-de-winter-s775-s832",
         "intake-2026-12-29-de-winter-s891-s1671",
     ]
+    assert list(cards)[:4] == [
+        "intake-2026-12-29-de-winter-karakus-reported",
+        "intake-2026-12-29-de-winter-s1590",
+        "intake-2026-12-29-de-winter-s775-s832",
+        "intake-2026-12-29-de-winter-s891-s1671",
+    ]
+    s1590 = cards["intake-2026-12-29-de-winter-s1590"]
+    assert s1590.startswith("<section hidden ")
+    assert 'data-news-score="4"' in s1590.split(">", 1)[0]
+    assert 'datetime="2026-12-29"' in s1590
+    assert "T-590" in s1590
+    assert "V0/C0" in s1590
     s775 = cards["intake-2026-12-29-de-winter-s775-s832"]
     assert 'datetime="2026-12-29"' in s775
     assert "T-588" in s775
@@ -535,6 +549,7 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
         ),
         "intake-2026-12-29-de-winter-s891-s1671": (("Joost de Winter", "joost-de-winter"),),
         "intake-2026-12-29-de-winter-s775-s832": (("Joost de Winter", "joost-de-winter"),),
+        "intake-2026-12-29-de-winter-s1590": (("Joost de Winter", "joost-de-winter"),),
     }
     home = news_highlights.render(document)
     archive = render_changelog.render_news(document)
@@ -549,6 +564,7 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             f'<div class="site-news" data-news{attributes} data-contributor-plain>' in rendered
         )
         cards = _cards(rendered)
+        assert "intake-2026-12-29-de-winter-s1590" in cards
         assert "intake-2026-12-29-de-winter-s775-s832" in cards
         assert "intake-2026-12-29-de-winter-s891-s1671" in cards
         assert "intake-2026-12-29-de-winter-karakus-reported" in cards
@@ -788,9 +804,12 @@ def test_activity_chart_primary_credit_names_and_bar_ordering() -> None:
     assert len(oct5) == 17
     assert oct5[:4] == ["Hosono", "Ryu", "Levy", "Chaoweeraprasit"]
 
-    # Week 2026-12-14 leads with its S5 breakthroughs in chronological order.
+    # Week 2026-12-14 leads with its S5 breakthroughs in chronological order. Its S2
+    # upper bounds registered on 29 December under A2 (T-595, Chilton and Dvorkin, of
+    # 15 December; T-597 and T-600, goodpjw2008, of 19 and 20 December) come last,
+    # with Park's case exclusion of 18 December between them.
     dec14 = week_credits(date(2026, 12, 14))
-    assert len(dec14) == 9
+    assert len(dec14) == 12
     assert dec14[:6] == [
         "DrTorkal",
         "Vachharajani",
@@ -799,7 +818,7 @@ def test_activity_chart_primary_credit_names_and_bar_ordering() -> None:
         "Bystrov",
         "Strydom",
     ]
-    assert dec14[6:] == ["Gold14526", "Hosono", "Park"]
+    assert dec14[6:] == ["Gold14526", "Hosono", "Chilton", "Dvorkin", "Park", "goodpjw2008"]
 
 
 def test_activity_chart_stylesheet_uses_colour_tokens_only() -> None:

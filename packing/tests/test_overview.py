@@ -2233,8 +2233,7 @@ _LADDER_CELL_RE = re.compile(
     r'aria-label="Significance S(?P=s_level) of 5" title="(?P<s_title>[^"]*)">'
     r'<span aria-hidden="true">(?P<s_label>S\d)</span>'
     r'<span class="site-significance-bars" aria-hidden="true">'
-    r'(?P<bars>(?:<span class="site-significance-bar" '
-    r'data-filled="(?:true|false)"></span>)*)</span></span>)'
+    r"(?P<bars>(?:<i></i>)*)</span></span>)"
     r'<span class="site-ladders-meaning">(?P<meaning>[^<]*)</span></div>)?</div>'
 )
 
@@ -2251,10 +2250,7 @@ class _LADDER_CELL:  # noqa: N801
             cell = match.groupdict()
             if cell["s_label"]:
                 bars = cell["bars"] or ""
-                assert (
-                    bars.count("site-significance-bar") == overview_sections.SIGNIFICANCE_TOP
-                ), cell
-                assert bars.count('data-filled="true"') == int(cell["s_level"] or 0), cell
+                assert bars == overview_sections.SIGNIFICANCE_BAR * 5, cell
                 cell |= {
                     "label": cell["s_label"],
                     "scale": "S",
@@ -3599,8 +3595,7 @@ RUNG_CHIP = re.compile(
     r'aria-label="[^"]*"(?: title="[^"]*")?><span aria-hidden="true">)'
     r"([SVC]\d)</span>"
     r'(?:<span class="site-significance-bars" aria-hidden="true">'
-    r'(?:<span class="site-significance-bar" '
-    r'data-filled="(?:true|false)"></span>)*</span></span>)?'
+    r"(?:<i></i>)*</span></span>)?"
 )
 
 #: The order the site lists a result's rungs in: significance first (think-ucon).
@@ -6571,7 +6566,14 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: 1,955,316 bytes (P90 row 4,761 bytes), past 1,950,000; the measured ceiling moves to
 #: 2,000,000 bytes, `HARD_HTML_LIMIT` (matching `site_urls.PAGE_BUDGET_EXCEPTIONS`),
 #: leaving room through 596 results. The table's lightening is think-onf6.
-PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_000}
+#: On 29 December 2026 (think-onf6), each significance meter's five classed bars become
+#: bare `<i></i>` that `site.css` fills from the meter's `data-level`, which reduces the
+#: 601-result page (`T-593..T-601`) from 2,004,306 to 1,837,786 bytes at ac4a4fda55 (P90
+#: row 4,460 bytes; `devtools.measure_results_page`; 1,838,594 bytes at 10e8d03bee); the
+#: measured ceiling tightens to 1,900,000 bytes (matching
+#: `site_urls.PAGE_BUDGET_EXCEPTIONS`), leaving room through 614 results and through 637
+#: to `HARD_HTML_LIMIT`.
+PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_900_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
 #: entry of the seven days: 160 on 14 October and 40 more, then, at 1,250,000 bytes, 217
@@ -6602,8 +6604,14 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_00
 #: later intake can move it again, and the table's lightening is think-onf6. The test
 #: asserts the count itself since 29 December 2026: review A of PR 1499 (finding A2)
 #: found that main held 585 results against a room count of 583 while it stayed green,
-#: because the projection adds no rows once the register passes the count.
-RESULTS_ROOM_THROUGH = 596
+#: because the projection adds no rows once the register passes the count. After the 29
+#: December 2026 lightening (think-onf6), at 1,900,000 bytes, 601 results (1,837,786
+#: bytes at ac4a4fda55) and 13 more through 614 (4,460 bytes each, in the 62,214 bytes
+#: left, 4,234 to spare; at 10e8d03bee, 61,406 left and 3,426 to spare), timing
+#: re-measured (`devtools.measure_results_page load`); the intake that passes 614 may
+#: move the ceiling one measured step to `HARD_HTML_LIMIT`, which holds 36 such rows,
+#: through 637, and past that the table is lightened again.
+RESULTS_ROOM_THROUGH = 614
 
 
 def test_no_page_carries_a_result_overview(
@@ -6653,9 +6661,10 @@ def test_the_results_page_has_room_through_its_room_count(results: str) -> None:
     assert len(found) <= RESULTS_ROOM_THROUGH, (
         f"results.html holds {len(found)} results, past RESULTS_ROOM_THROUGH = "
         f"{RESULTS_ROOM_THROUGH}: the intake that passes the count re-measures the page, "
-        "its timing included, and lightens the table (think-onf6) before it moves the "
-        "count, as the comment above RESULTS_ROOM_THROUGH says; the ceiling is "
-        "HARD_HTML_LIMIT and does not move"
+        "its timing included (devtools.measure_results_page), and moves the count only "
+        "with the ceiling, as the comment above RESULTS_ROOM_THROUGH says: one measured "
+        "step up to HARD_HTML_LIMIT (think-k8vt), which never moves, and past that the "
+        "table is lightened (think-onf6)"
     )
     more = RESULTS_ROOM_THROUGH - len(found)
     projected = size + more * row
@@ -6666,6 +6675,43 @@ def test_the_results_page_has_room_through_its_room_count(results: str) -> None:
     assert projected < PAGE_CEILINGS[render_overview.RESULTS_PAGE]
     ceiling = site_urls.PAGE_BUDGET_EXCEPTIONS[render_overview.RESULTS_PAGE][0]
     assert ceiling == PAGE_CEILINGS[render_overview.RESULTS_PAGE]
+
+
+#: What a row of the results table spends on its significance meter, the label and the
+#: five bare bars (`overview_sections.significance_mark`): measured on 29 December 2026
+#: (think-onf6) by `devtools.measure_results_page`, down from 508 bytes a row on average
+#: with five classed bars.
+RESULTS_ROW_METER_BYTES = 231
+
+
+def test_a_results_row_carries_its_meter_in_its_lightened_shape(results: str) -> None:
+    """Every row of the results table holds one significance meter, five bare bars and
+    nothing more, in `RESULTS_ROW_METER_BYTES`: a class, a fill or an attribute put back
+    on the bars would cost every row again, which is the weight think-onf6 took off the
+    page. The tool's parts are the room test's rows, so the two read one page alike."""
+    from devtools import measure_results_page  # noqa: PLC0415
+
+    found = measure_results_page.measure(results)
+    shares = {share.name: share for share in found.parts}
+    bars = shares["significance bars"]
+    meter = shares["significance meter"]
+    assert bars.rows == meter.rows == found.rows
+    assert bars.most + meter.most == RESULTS_ROW_METER_BYTES, (bars, meter)
+    assert bars.total + meter.total == RESULTS_ROW_METER_BYTES * found.rows
+    table = results[results.index("site-table site-results") : results.index("</table>")]
+    marks = re.findall(
+        r'<span class="site-significance-bars" aria-hidden="true">(.*?)</span>', table
+    )
+    assert len(marks) == found.rows
+    assert set(marks) == {
+        overview_sections.SIGNIFICANCE_BAR * overview_sections.SIGNIFICANCE_TOP
+    }
+    assert (
+        found.p90_row
+        == sorted(
+            len(row.encode()) for row in re.findall(r'<tr id="t-\d+".*?</tr>', table, re.DOTALL)
+        )[int(found.rows * 0.9)]
+    )
 
 
 def test_the_site_writes_each_result_overview_once_and_drops_a_withdrawn_one(
@@ -8020,15 +8066,35 @@ def test_atlas_scale_refuses_an_invalid_exact_root_declaration(
 
 
 def test_significance_is_one_box_with_five_filled_or_empty_segments() -> None:
+    """A meter is its level once, in `data-level`, and five bare bars that `site.css`
+    fills up to it, in the forced-colors palette too; no bar carries a class or a fill of
+    its own, which cost every row of `results.html` about 277 bytes (think-onf6). The
+    browser test `test_significance_meter_spacing_rejects_oversized_boxes` measures the
+    fill."""
+    bars = overview_sections.SIGNIFICANCE_BAR * overview_sections.SIGNIFICANCE_TOP
     for level in range(overview_sections.SIGNIFICANCE_TOP + 1):
         mark = overview_sections.significance_mark(level, "Importance, not assurance.")
-        assert f'aria-label="Significance S{level} of 5"' in mark
-        assert 'title="Importance, not assurance."' in mark
-        assert mark.count('class="site-significance-bar"') == 5
-        assert mark.count('data-filled="true"') == level
-        assert mark.count('data-filled="false"') == 5 - level
+        assert mark == (
+            f'<span class="site-significance" data-level="{level}" role="img" '
+            f'aria-label="Significance S{level} of 5" title="Importance, not assurance.">'
+            f'<span aria-hidden="true">S{level}</span>'
+            f'<span class="site-significance-bars" aria-hidden="true">{bars}</span></span>'
+        )
+    assert overview_sections.SIGNIFICANCE_BAR == "<i></i>"
     with pytest.raises(ValueError, match="zero and five"):
         overview_sections.significance_mark(6)
+    css = (render_overview.TEMPLATES / "site.css").read_text(encoding="utf-8")
+    fills = re.findall(
+        r'\.site-significance\[data-level="(\d)"\] > \.site-significance-bars > '
+        r":nth-child\(-n \+ (\d)\)",
+        css,
+    )
+    levels = [(str(level), str(level)) for level in range(1, 6)]
+    assert fills == levels * 2, "one fill rule a level, and again for forced colors"
+    forced = css[css.index("@media (forced-colors: active) {\n  .site-significance[") :]
+    assert forced.index("background: CanvasText;") < forced.index("}\n}")
+    assert ".site-significance-bar " not in css
+    assert ".site-significance-bar[" not in css
 
 
 def test_all_results_places_collection_actions_after_the_table(

@@ -118,10 +118,17 @@ eleven logs, `replay.py` and `reference.py`, the two tables, the tests, `verify.
 `upstream/verify_exact.c`.
 
 `Proof.pdf` (591,301 bytes, five pages) is the proof note that the source’s README says
-to start with, and no source text of it is published, so this copy is the only one the
+to start with, and no source text of it was published, so this copy is the only one the
 record holds. The checks below cite its pages 2 and 5, and the audit `think-6uza` reads
 it. It was pinned by digest only until review A of PR 1499 (finding A4), and was then
 retained from the same commit, with the SHA-256 the manifest had recorded.
+A source is published since 17:01:11Z on 29 December 2026: `make_proof.py` in
+`pdf_sources/` at `8323c89`, which the packet
+[`de-winter-pdf-sources-2026-12-29`](../de-winter-pdf-sources-2026-12-29/README.md)
+retains. The author says the original script could not be found and this one was written
+afterwards to give the same PDF, so this copy of the PDF stays the record’s text of the
+note. That commit leaves the PDF unchanged, by the digest its `SHA256SUMS` states, and
+changes the folder’s README by one sentence linking the source.
 
 Five are **pinned by digest only**: the root `LICENSE`, `rigorous/CORE-PROOF.md`,
 `rigorous/LICENSE-asa.txt`, `upstream/LICENSE-asa.txt` and `replay.cmd`, which are
