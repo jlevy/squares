@@ -27,5 +27,8 @@ reason: >-
   directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
   that tree and once with main's copy of the path swapped in: all four are byte-identical
   across the three, the explainer's 55 files and 43 for each of the others. No PDF was
-  printed; each prints from that HTML. Every paper keeps its version: v0.4.36, v0.1.11,
+  printed; each prints from that HTML. The coordinator's 8c03ee02fe then corrected #1488's
+  29 December note to say what that packet retains, as its README now does (A5), and
+  measured again at 8c03ee02fe with the same command: all four papers are byte-identical
+  across the three renders, 55, 43, 43 and 43 files. Every paper keeps its version: v0.4.36, v0.1.11,
   v0.1.4 and v0.2.7.
