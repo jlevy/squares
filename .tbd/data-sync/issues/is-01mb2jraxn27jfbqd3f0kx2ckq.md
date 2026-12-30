@@ -3,16 +3,20 @@ type: is
 id: is-01mb2jraxn27jfbqd3f0kx2ckq
 title: "Stage 4 review of #1506 (Xingchen Li): three-phase bounds c max(k^(3/8), k^(6/11) delta^(3/11), k^(3/5) delta^(2/5)) <= W(k - delta) <= C max(...), in Lean (lixc21/square-packing 4070f3c; A-051 to A-054 pending intake, not registered)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 1
+version: 2
+delegate: lane-r1506-1230
 labels:
   - intake
   - review
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-30T04:18:56.052Z
-updated_at: 2026-12-30T04:18:56.052Z
+updated_at: 2026-12-30T04:56:42.809Z
+started_at: 2026-12-30T04:56:42.808Z
 ---
 Stage 4 mathematical review owed for jlevy/squares#1506 (Xingchen Li, lixc21/square-packing at 4070f3cc76f126a5db341c4f28f7589e13ab83e0), entered by lane-bo-1230 (30 December 2026 intake pass, think-sy2r) as pending intake A-051 to A-054, not registered. Opened as think-is5b was for #1505 (review A of PR 1507, A3) and think-5u5y for #1491.
 

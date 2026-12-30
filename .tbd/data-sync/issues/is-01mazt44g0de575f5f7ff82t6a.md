@@ -5,8 +5,8 @@ title: "Stage 4 review of #1493 (Karakuş): s(k^2 + 1) - k = Theta(k^(-2/5)), gr
 kind: task
 status: in_progress
 priority: 2
-version: 5
-delegate: coord-1225
+version: 6
+delegate: lane-r1492-1493-1230
 labels:
   - intake
   - review
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:29:59.424Z
-updated_at: 2026-12-29T08:28:03.921Z
+updated_at: 2026-12-30T04:56:43.633Z
 started_at: 2026-12-29T08:27:21.890Z
 ---
 Stage 4 mathematical review owed for jlevy/squares#1493 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-614. This is the separate review that finding F5 of docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md asks for, of the follow-up to #1245 that A-032 tracks (think-unl7, at 8be3389); the issue proposes it as the answer to Q-015.

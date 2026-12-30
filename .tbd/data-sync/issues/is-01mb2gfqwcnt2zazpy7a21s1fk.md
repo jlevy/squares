@@ -3,16 +3,20 @@ type: is
 id: is-01mb2gfqwcnt2zazpy7a21s1fk
 title: "Stage 4 review of #1505 (Karakuş): liminf D(k)/k^(3/8) >= 64/18^(3/8) and the limit under Hosono's Theorem 2, in Lean (Hakkush-07/square-packing fb09846; A-049 and A-050 pending intake, not registered)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 1
+version: 2
+delegate: lane-r1505-1230
 labels:
   - intake
   - review
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+hold: null
+hold_until: null
 created_at: 2026-12-30T03:39:17.259Z
-updated_at: 2026-12-30T03:39:17.259Z
+updated_at: 2026-12-30T04:56:42.392Z
+started_at: 2026-12-30T04:56:42.391Z
 ---
 Stage 4 mathematical review owed for jlevy/squares#1505 (Hakan Karakuş, Hakkush-07/square-packing at fb09846), entered by lane-bk-1230 (30 December 2026 intake pass, think-sy2r) as pending intake A-049 and A-050, not registered. Opened from review A of PR 1507 (finding A3), as think-5u5y, think-9mpy and think-hd1g were for #1491 to #1493.
 

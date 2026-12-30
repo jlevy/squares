@@ -5,8 +5,8 @@ title: "Stage 4 review of #1491 (Karakuş): sharp leading term W(k + r) = 2 min{
 kind: task
 status: in_progress
 priority: 2
-version: 5
-delegate: coord-1225
+version: 6
+delegate: lane-r1491-1230
 labels:
   - intake
   - review
@@ -15,7 +15,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T02:29:38.265Z
-updated_at: 2026-12-29T08:28:02.307Z
+updated_at: 2026-12-30T04:56:43.217Z
 started_at: 2026-12-29T08:27:20.454Z
 ---
 Stage 4 mathematical review owed for jlevy/squares#1491 (Hakan Karakuş, Hakkush-07/square-packing at 67b915fc4a47e7d2af7c763e2f30c10cb22c62d8), registered by lane-aq-1229 (29 December 2026 intake pass, think-sy2r) at V0/C0 as T-612.

@@ -5,16 +5,18 @@ title: "Intake #1506: three-phase bounds c max(k^(3/8), k^(6/11) delta^(3/11), k
 kind: task
 status: in_progress
 priority: 2
-version: 2
-delegate: lane-bo-1230
+version: 4
+delegate: coord-agy-1230
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01manxmttnaxjg8ep9zygxpgd5
+child_order_hints:
+  - is-01mb2mxhwe1n5kxr93cj9tnj4d
 hold: null
 hold_until: null
 created_at: 2026-12-30T03:36:04.399Z
-updated_at: 2026-12-30T03:36:29.598Z
+updated_at: 2026-12-30T04:56:44.173Z
 started_at: 2026-12-30T03:36:29.598Z
 ---
