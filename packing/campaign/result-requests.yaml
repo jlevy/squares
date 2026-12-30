@@ -67414,8 +67414,8 @@ issues:
     not_registered: >-
       Triage is pending (think-scef). A statement on the structure of near-full packings
       in rectangles and no bound on s(n); it rests in part on asa.jp's covering theorem of
-      #1450, held as T-548 at V0/C0. Where it is held is the owner's; its review is
-      think-jxhi's.
+      #1450, which T-548 records at V0/C0. Where the record keeps it is the owner's; its
+      review is think-jxhi's.
     queued: true
     bead: think-scef
   beads:
