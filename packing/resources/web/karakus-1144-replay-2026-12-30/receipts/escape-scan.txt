@@ -1,0 +1,25 @@
+# scan of all .lean files at 07ca71838f80616c9dafb20c8385cfc28ef3f78a: 103 files, 17006 lines
+token sorry: 0 matching lines
+token axiom: 0 matching lines
+token native_decide: 0 matching lines
+token unsafe: 0 matching lines
+token implemented_by: 0 matching lines
+token opaque: 0 matching lines
+token extern: 0 matching lines
+token reduceBool: 0 matching lines
+token ofReduceBool: 0 matching lines
+token sorryAx: 0 matching lines
+token debug.skipKernelTC: 0 matching lines
+token csimp: 0 matching lines
+token macro: 0 matching lines
+token elab: 0 matching lines
+token syntax: 0 matching lines
+token run_cmd: 0 matching lines
+token #eval: 0 matching lines
+token partial: 4 matching lines
+token set_option: 0 matching lines
+# every matching line for the tokens with a nonzero count:
+./SquarePacking/Geometry/OrientationGradient.lean:149:/-- The two Cartesian partial derivatives, identified with a Euclidean vector. -/
+./SquarePacking/Transport/Basic.lean:71:/-- The inverse vertical label has partial derivatives `1/J` and `f/J`. -/
+./SquarePacking/Transport/Basic.lean:119:most `2 C` times the tile-supremum budget, even on partial edges. -/
+./SquarePacking/Transport/PhaseIntegral.lean:59:/-- Integrate a bound on the discrepancy from the predicted rate, including partial

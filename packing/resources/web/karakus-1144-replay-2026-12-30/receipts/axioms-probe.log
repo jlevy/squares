@@ -1,0 +1,42 @@
+'SquarePacking.StripMeasure.rectangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.StripMeasure.rectangle_bound_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.StripMeasure.minimumSide_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.StripMeasure.minimumSide_sq_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.StripMeasure.stripMeasure_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.StripMeasure.Tile.one_lt_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SquarePacking.StripMeasure.rectangle_bound : ∀ {n : ℕ} {a b a' b' : ℝ} (P : SquarePacking.Packing (Fin n) a' b'),
+  2 ≤ a → 3 ≤ b → a' < a → b' < b → ↑n < a * (b - 1) + ↑(⌈a⌉₊ - 1)
+@SquarePacking.StripMeasure.minimumSide_lower : ∀ {N : ℕ},
+  8 ≤ N →
+    ¬IsSquare N →
+      have t := 1 / 2 + √(↑N - ↑⌊√↑N⌋₊ + 1 / 4);
+      t ≤ SquarePacking.minimumSide N ∧ √↑N < t
+@SquarePacking.StripMeasure.minimumSide_sq_sub_one : ∀ {k : ℕ}, 2 ≤ k → SquarePacking.minimumSide (k ^ 2 - 1) = ↑k
+def SquarePacking.minimumSide : ℕ → ℝ :=
+fun n => sInf (SquarePacking.feasibleSides n)
+def SquarePacking.feasibleSides : ℕ → Set ℝ :=
+fun n => {x | 0 ≤ x ∧ Nonempty (SquarePacking.Packing (Fin n) x x)}
+structure SquarePacking.Packing.{u_1} (ι : Type u_1) (a b : ℝ) : Type u_1
+number of parameters: 3
+fields:
+  SquarePacking.Packing.tile : ι → SquarePacking.UnitSquare
+  SquarePacking.Packing.contained : ∀ (i : ι), (self.tile i).closedTile ⊆ SquarePacking.rect a b
+  SquarePacking.Packing.disjoint : Pairwise fun i j => Disjoint (self.tile i).openTile (self.tile j).openTile
+constructor:
+  SquarePacking.Packing.mk.{u_1} {ι : Type u_1} {a b : ℝ} (tile : ι → SquarePacking.UnitSquare)
+    (contained : ∀ (i : ι), (tile i).closedTile ⊆ SquarePacking.rect a b)
+    (disjoint : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) : SquarePacking.Packing ι a b
+structure SquarePacking.UnitSquare : Type
+number of parameters: 0
+fields:
+  SquarePacking.UnitSquare.center : SquarePacking.Point
+  SquarePacking.UnitSquare.angle : ℝ
+constructor:
+  SquarePacking.UnitSquare.mk (center : SquarePacking.Point) (angle : ℝ) : SquarePacking.UnitSquare
+def SquarePacking.UnitSquare.closedTile : SquarePacking.UnitSquare → Set SquarePacking.Point :=
+fun q => q.coord ⁻¹' Set.Icc (-(1 / 2)) (1 / 2) ×ˢ Set.Icc (-(1 / 2)) (1 / 2)
+def SquarePacking.UnitSquare.openTile : SquarePacking.UnitSquare → Set SquarePacking.Point :=
+fun q => q.coord ⁻¹' Set.Ioo (-(1 / 2)) (1 / 2) ×ˢ Set.Ioo (-(1 / 2)) (1 / 2)
+def SquarePacking.rect : ℝ → ℝ → Set SquarePacking.Point :=
+fun a b => Set.Icc 0 a ×ˢ Set.Icc 0 b
+3.122 wall_s 2.286 user_s 0.873 sys_s
