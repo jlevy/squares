@@ -1,0 +1,126 @@
+Findings of the stage 4 review of issue 1513 (lane-r1513), frozen before the review
+document was finished. 2026-12-30 UTC. Receipts under out/. A draft of the document, with
+blanks for the run still going, was begun while that run finished; this file was written
+from the receipts.
+
+R1  Identity (verified here). Commit 7577cdc91669bc8c8fbb7403019f7b5c915b40e2, tree
+    6cf4b53e...; folder five_and_a_half_dec30, tree be715ce5..., 288 files, 4,781,096
+    bytes. SHA256SUMS d598cb93...b834 has 287 lines and every one holds; the one file it
+    omits is itself (out/identity.txt, out/tables.json).
+
+R2  The checkers against their ancestors (verified here). Area checker: against issue
+    1501's folder (c94cd767), which that issue's triage found byte-identical to issue
+    1290's (9547af04), one line differs in each of check.cpp (82), split.cpp (541),
+    quick.cpp (490) and geometry.py (53): the bound on the direction denominator E goes
+    from 10^13 to 2*10^14. spatial.h and group.h identical. Periodic checker:
+    src/check.cpp differs from issue 1461's (d195a287) and from issue 1501's copy by 129
+    lines added and 45 removed (integer curvature bound); verify.py identical to 1461's.
+    The 62 files under historical/ are byte-identical to files of 1461's folder; the 11
+    area tables of 1501 to that issue's (out/identity.txt).
+
+R3  The tables without the checkers (verified here, exact). 22 area tables: formats hold,
+    totals below n by 1.0e-6 to 1.05e-6, equal to prices.csv. 72 periodic tables (10 new,
+    62 earlier): formats hold, the period identities hold in all 72, C, S, P as in
+    prices.csv; all 1,080 rows of prices.csv rebuilt. family.csv: 950 rows, each
+    nonsquare from 50 to 1,023 once, every row holds. By source: 296 by issues 1325 and
+    1344, 83 by six deletions and exact values, 88 by the k^2 - 8 results, 432 by the
+    periodic tables of 1461, 16 by issue 1494, 11 by area tables of 1501, 24 by the new
+    tables. Theorem 1's twelve rows, the 24 of update-counts.csv, the 26 of
+    improvements.csv and the 15 of above1000.csv hold. Problems: none (out/tables.json).
+
+R4  The record (verified here; main at 57f524a7e9 and again at dd9a1b1275, same output).
+    All 26 bounds exceed the best registered lower bound, by 0.0014 to 0.0124; the
+    reporter's prior column equals the registered value at all 26. Registered source:
+    the case record at 50 (V3/C3); T-454 at 627 (V3/C3); T-592 at 11 counts, T-585 at 7,
+    T-550 at 6 (all V0/C0). Against V3 entries only the gains are 0.0035 to 0.1261. 23
+    of the 26 counts are among the 457 of issue 1434 (not 50, 732, 733); each is above
+    the unregistered value of issue 1290's file by 0.011 to 0.045. Entering the 21
+    tables and closing under G-006 and G-007 raises exactly these 26 counts.
+    Claim A: at V3 it holds for k = 8 to 20 and for no other k; as registered it holds
+    also for k = 22 to 25 and 27 to 30 (T-592); the new tables give k = 7, 21, 26, 31.
+    Claim B: at V3, 473 of 950 counts are settled: all 364 of rows 8 to 20, 13 of 14 in
+    row 7, 96 of 572 in rows 21 to 31. As registered, 923; open at 27: the 24 of
+    update-counts.csv and 1002, 1008, 1013. In rows 21 to 31 the 476 counts not settled
+    at V3 cite: new tables 23, tables of 1501 11, tables of 1461 426, issue 1494 16
+    (out/register.json, out/review-tables.md).
+
+R5  Dependencies on main. V3/C3: T-440, T-454, T-424 to T-427, T-438, T-439, T-442,
+    T-180. V3/C2: T-540, T-541, T-542. V0/C0, no review: T-550 (1461), T-584 and T-585
+    (1494), T-591 and T-592 (1501). No review on main has read the area checker or
+    either periodic checker. No entry for issue 1513; a triage record (think-ss8o)
+    reached main with the merge of pull request 1514 while this lane ran.
+
+R6  The replay (replayed from the reporter's programs). Fresh copy, env -i, network
+    namespace with only lo and that down, CPython 3.14.7 -IB, g++ 13.3.0, -O3
+    -march=native, --trap, two threads.
+      check.py (audit)                     exit 0     1.2 s
+      tests.py                             exit 0     0.1 s   15 rejection tests
+      capacity.py --audit                  exit 0     1.0 s
+      check.py --mode update               exit 0  1403.8 s wall, 1708.2 s user  21 tables
+      capacity.py                          exit 0   497.9 s wall,  694.6 s user  12 tables
+      r1513_rest.py (source's run_area)    exit 0   118.8 s wall,  173.4 s user   3 tables
+      check.py --mode historical           exit 0  1069.4 s wall, 1254.2 s user  60 tables
+    The manifest held after each run. 96 PASS lines over 92 distinct tables (22 area, 10
+    new periodic, 60 earlier periodic); every line equals the folder's log of that
+    table field by field. Area: 6,888 roots, 565,107,400 nodes, least leaf 2^48 + 32
+    (A-964-31.1369); A-50-7.45: 84 roots, 18,361,449 nodes, least 2^48 + 91. New
+    periodic: 3,936,417 regions, 57,499,004 boxes. Earlier periodic (60): 23,031,036
+    regions, 257,586,111 boxes (out/logs.json, out/e0-*.log, out/more-*.log).
+
+R7  The search for a light square (verified here; a sample). 36 boards (11 area, 10
+    periodic, 15 periodic with inserted periods), 60 descents each, 738,047 float
+    evaluations, 576 exact evaluations: none below one. Least exact mass 1 + 2.593e-5
+    (W-21.1763-8ba504 with six periods); least on an area table 1 + 5.419e-5 (A-50-7.45).
+    Float against exact: at most 2.8e-12. The direct totals of 25 periodic boards equal
+    C + 2jS + j^2 P (out/poses.json).
+
+R8  The checker's primitives (verified here). 4,000 random cases, seed 1513: no clip
+    above the exact area (2,018 cut cells; median shortfall 6.7e-10, largest 3.8e-9); 618
+    enclosures, none false; the octagon inside the unit squares at both ends and the
+    middle of 300 bins (out/clip.json).
+
+R9  Controls (out/controls.json, out/clip.json).
+    Undamaged roots: accepted, 6 of 6.
+    E1a densities times 999/1000: refused, 4 of 4.
+    E1b interior orbit zeroed (a square of exact mass 0.9613 exists): refused at both
+        roots. Wall orbit zeroed: accepted; no square below one found in the damaged
+        table (least 1.0000852), so the control shows nothing.
+    E1c total above n: refused on reading. E1d side raised by 1e-9: refused on reading.
+    E1e periodic, T raised; cells scaled; a line zeroed: refused, 3 of 3.
+    E1f periodic, period broken by 2^-24: refused on reading.
+    E2a allowance reversed: caught, 488. E2d enclosure threshold raised: caught, 263.
+    E2h cut-formula term dropped: caught, 243. E2g octagon grown: the checker aborts.
+    E2e 1/500 more mass credited: caught (accepts the scaled table at 2 roots).
+    E2b negative Green terms rounded toward zero: BLIND.
+    E2c max for min of the two triangle bounds: BLIND.
+    E2f a third of the angle children omitted: ACCEPTED by the checker, 63 of 364 bins.
+    Changed after the plan was frozen: E2e redesigned; E2g and E2h added.
+
+F1  minor  README.md line 45: the stored logs of ten new area tables predate the wider
+           bound on E. The replay at the pin gives the same counts.
+F2  minor  engine/accelerated/check.cpp lines 92 to 96 do not test that the children of
+           an angle bin cover it (E2f). The cover rests on geometry.py lines 37 to 59,
+           right as read.
+F3  minor  engine/periodic/src/check.cpp is a new variant (29 December). T-550 was
+           reported under the floating-point variant. Neither is reviewed on main.
+F4  note   The issue gives --threads 4 and "16 minutes on two cores"; logs/repeat.log
+           line 1 says 286 hashed files, the pin has 287.
+F5  note   geometry.py line 30 asserts max(outer) < 12*G; the C++ reader accepts <= 12*G.
+           Refusal only.
+F6  note   PROOF.md line 80 says the code uses the engine of issue 1290; it does, with
+           the bound on E widened, which lines 86 to 90 state. Every product with C, H, E
+           is formed in 128 bits; the largest is about 2e30.
+F7  note   Claim B uses 15 extensions past 1,000 (PROOF.md line 106) whose base tables
+           --mode update does not run. Replayed here within --mode historical.
+F8  note   The wall-orbit control (E1b) shows nothing. This review's shortfall.
+
+Not checked: coverage by a second method; the chord and second-derivative estimates of
+the periodic checker; the two-triangle bound and the rounding of Green's negative terms
+other than by reading; engine/ref/quick.cpp was not run; the tapered interpolation
+theorem of issue 1494; the geometry of issue 1344's proof at 731; two of the 62 earlier
+periodic tables, which the proof does not use; other machines and compilers.
+
+Text in the fetched material that addressed an agent or tried to direct this review:
+none found.
+
+CPU: about 1.2 CPU-hours of 15.

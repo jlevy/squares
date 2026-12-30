@@ -1,0 +1,43 @@
+issue 1513, tables and deductions, lane-r1513; folder digest lines 287, mismatches 0
+area tables 22 (11 new): all below n and equal to prices.csv: True
+  area/A-442-21.1544.txt NEW: N 127, n - M = 1.017674e-06
+  area/A-485-22.1474.txt: N 133, n - M = 1.023912e-06
+  area/A-50-7.45.txt NEW: N 209, n - M = 1.001571e-06
+  area/A-530-23.141.txt: N 139, n - M = 1.024168e-06
+  area/A-577-24.1352.txt: N 145, n - M = 1.024615e-06
+  area/A-578-24.1559.txt: N 145, n - M = 1.021400e-06
+  area/A-626-25.1298.txt: N 151, n - M = 1.028630e-06
+  area/A-627-25.1497.txt NEW: N 151, n - M = 1.027986e-06
+  area/A-677-26.1248.txt NEW: N 157, n - M = 1.031505e-06
+  area/A-730-27.1202.txt: N 163, n - M = 1.033929e-06
+  area/A-785-28.116.txt: N 169, n - M = 1.036987e-06
+  area/A-786-28.1337.txt: N 169, n - M = 1.042321e-06
+  area/A-787-28.1515.txt NEW: N 169, n - M = 1.038105e-06
+  area/A-842-29.112.txt: N 175, n - M = 1.041091e-06
+  area/A-843-29.1292.txt: N 175, n - M = 1.033003e-06
+  area/A-844-29.1463.txt NEW: N 175, n - M = 1.035592e-06
+  area/A-901-30.1083.txt: N 181, n - M = 1.047078e-06
+  area/A-902-30.1249.txt NEW: N 181, n - M = 1.044171e-06
+  area/A-903-30.1415.txt NEW: N 181, n - M = 1.044997e-06
+  area/A-962-31.1048.txt NEW: N 187, n - M = 1.048414e-06
+  area/A-963-31.1209.txt NEW: N 187, n - M = 1.039256e-06
+  area/A-964-31.1369.txt NEW: N 187, n - M = 1.044231e-06
+periodic tables 10 new, 62 historical; period identities hold in all new: True; historical without them: []
+  periodic/W-21.153-5829d1.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.264567
+  periodic/W-21.1572-6187e4.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.264872
+  periodic/W-21.158-f8df16.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.264273
+  periodic/W-21.1636-b2a9c0.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.269429
+  periodic/W-21.1638-bef674.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.269438
+  periodic/W-21.175-d89355.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.271068
+  periodic/W-21.1763-8ba504.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.271363
+  periodic/W-21.1775-47504e.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.271701
+  periodic/W-21.1976-4a5632.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.299314
+  periodic/W-21.219-4b4baa.txt: T 1000000000, depth 9, lines 40/40, line share of C 0.316541
+prices.csv rows 1080; rows not rebuilt 0
+family.csv rows n >= 50: 950 of 950 nonsquares, each once: True; failures: none
+  by source: {'#1325': 18, '#1325 and #1344': 276, '#1344': 2, '#1399': 72, '#1405': 8, '#1416': 8, '#1494': 16, 'area': 22, 'historical': 432, 'periodic': 13, 's(59) = 8': 5, 's(75) = 9 / #1309': 6, 'six deletions / #1290 and s(190)': 72}
+Theorem 1 rows 12, all positive, PROOF.md agrees: True
+update-counts.csv rows 24, all hold: True
+improvements.csv rows 26, all hold: True; gains 0.0014006254 to 0.01240448552; tables used are the 21 new: True
+above1000.csv rows 15, all hold: True
+problems: none
