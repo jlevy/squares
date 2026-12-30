@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 352
+version: 353
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -191,7 +191,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T08:55:53.580Z
+updated_at: 2026-12-30T08:57:00.593Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -350,3 +350,12 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
 - Lane observation: the commit hook's whole-repo flowmark run reformats 22 tracked files on main that are
   not the lane's (eight reviews of 27 Dec, a regularized-drawings README, thirteen frontier n-*.md).
 - PR 1509 (review of issue 1434) open as draft, lane still running. PR 1508 (other session) merged.
+
+## 30 Dec ~09:10Z
+
+- Main at 57f524a7e9 (PR 1511, the other session's stage 7 for PR 1508). Sweep (e): new issues 1512
+  (s(720) = 27 and chains) and 1513 (5.5 units empty, k = 7..31, 26 lower bounds), both de Winter at
+  square-packing 7577cdc, no bead anywhere; unread comment on issue 1501; three watch reads.
+- Owned: records lane think-35bc (lane-rec1230a, branch claude/intake-records-1230a), review of issue 1512
+  think-jxhi (lane-r1512), review of issue 1513 think-o5i2 (lane-r1513). Review of issue 1434 still
+  running on draft PR 1509; told to separate counts superseded only by unverified results (T-592 V0/C0).
