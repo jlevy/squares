@@ -5,8 +5,13 @@ First-party receipts for
 Winter points to 23 public Kaggle packings by other people and asks no credit.
 They support [T-581](../../../frontier/RESULTS.md) (17 counts) and
 [T-582](../../../frontier/RESULTS.md) (6 counts).
-No byte of either source is retained here, under OR-18: the files are pinned by SHA-256
-below, and the record cites them at their versioned dataset addresses.
+Of the sources, only four of goodpjw2008's `per_n.csv` columns at the 17 counts are
+retained: `credit`, `origin`, `improved_here` and `L_ours`, 20,567 bytes of cells copied
+into `out/summary.json` for the credit.
+CC BY 4.0 allows the copy with the attribution given below, and so little text is not the
+bulk data that OR-18 keeps out of Git.
+Nothing else of either source is retained: the files are pinned by SHA-256 below, and
+the record cites them at their versioned dataset addresses.
 
 ## Sources
 
@@ -36,7 +41,7 @@ not the issue's certificates.
   packing was taken from (`credit`), the author whose file had the layout first
   (`origin`) and whether it was improved there (`improved_here`), and names in its
   description the layouts' authors and the tools it used.
-  `out/summary.json` copies those three columns at the 17 counts.
+  `out/summary.json` copies those three columns, with `L_ours`, at the 17 counts.
   By #1488's table, the latest improvements at these counts are by penguin069,
   lucifer19, JoeGun, akibshaikh07, jazivxt, seddiktrk and goodpjw2008.
 - **Miranda's dataset** says its packings come from his own search, started from public

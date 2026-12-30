@@ -255,8 +255,14 @@ questions:
       deficiency projection c*(k) >= floor(0.06285 k^{1/3}) for every k >= 10^{24}. In pending
       intake (A-046, think-c2ve, unreviewed), Karakuş's 24 Dec 2026 commit e00f2f5c reports
       liminf D(k)/k^{3/8} >= 8.21721907 and explicit deletion bound s(k^2 - d) = k whenever
-      23^3 d^8 <= (2k)^3; not yet imported or checked.
-    related_ids: [A-011, A-014, A-024, A-046]
+      23^3 d^8 <= (2k)^3; not yet imported or checked. Also in pending intake, Hakan
+      Karakuş's jlevy/squares#1505 (29 December 2026) reports a Lean proof with no
+      hypothesis that liminf c*(k)/k^{3/8} >= 64/18^{3/8} = 21.6497... (A-049), and a Lean
+      deduction from Hosono's Theorem 2 (A-024), taken as an explicit hypothesis, that the
+      limit exists and equals 64/18^{3/8} (A-050). If A-049 and A-024 both hold, A-050
+      answers the limiting-ratio part; the lower constant is still not effective, since no
+      starting k is given. They await Stage 4 review (think-is5b) and a build (think-6eev).
+    related_ids: [A-011, A-014, A-024, A-046, A-049, A-050]
 
   - id: Q-011
     actor: c_star

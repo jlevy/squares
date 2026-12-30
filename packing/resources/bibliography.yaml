@@ -9345,6 +9345,15 @@ sources:
     dated: '2026-12-28'
     lineage: independent
     note: 'Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8 (verification/external/interpolation/, Apache-2.0, with Joost de Winter''s MIT witnesses of #1461, jlevy/squares#1494; ChatGPT and Codex disclosed): reported 229 weak lower bounds from s(315) >= 17.9474575694 to s(1014) >= 31.9484028893 by whole-period extension and tapered interpolation of de Winter''s periodic covers.'
+  - key: '[Karakuş limiting grid deficiency Lean 2026-12-29]'
+    authors:
+    - Karakuş
+    credit: Karakus after Hosono
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-29'
+    lineage: independent
+    note: 'Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@fb098468dd0c894b28db1ca261bce46affb1d104 (SquarePacking/Deficiency/WallSequence.lean, SharpLimit.lean, papers/the-limiting-grid-deficiency-in-square-packing, Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1505; ChatGPT and Codex disclosed): reported Lean 4.36.0 proof with no hypothesis that liminf c*(k)/k^(3/8) >= 64/18^(3/8) = 21.6497..., and a Lean deduction that lim c*(k)/k^(3/8) = 64/18^(3/8) taking Hiroaki Hosono''s Theorem 2 of jlevy/squares#1249 as an explicit hypothesis.'
   - key: '[de Winter issue 1269 upper bounds 2026-12-15]'
     authors:
     - de Winter
@@ -9373,8 +9382,9 @@ sources:
       (n636/, MIT licence, with Evan Daniel's and the Squares project's
       notices in n636/notices/ and CC BY 4.0 for goodpjw2008's Union Register v179 coordinates
       as n636/SOURCES.md gives them, with "Other" for the merged coordinates of Alex Chilton's
-      starter kit v193 and CC0 for its code (the 22-square corner rebuilt by the author from
-      scratch), jlevy/squares#1270; construction credits to samanyu1808,
+      starter kit v193 and CC0 for its code (the 22-square corner, its pattern from the kit's
+      493-square layout, rebuilt by the author with rational centres and rotations),
+      jlevy/squares#1270; construction credits to samanyu1808,
       goodpjw2008, Alex Chilton, Sergio Fernández Rubio and Evan Daniel; GPT-6.3 Astra disclosed):
       an exact
       rational packing at n = 636 below Göbel’s 1979 bound 13 + 9*sqrt(2), dual-route verified at

@@ -5284,69 +5284,6 @@ repositories:
       `git show` of the folder's README.md, NOTICE, verify.sh, credits and exceptions
       files, PROOF.md's headings and the theorem statements of the two Lean modules. Not
       imported, nothing retained, nothing checked, nothing run.
-  - url: https://github.com/JoostdeWinter/square-packing
-    read_through: 801599ee1bdecb2228fcf93977fbcf4e1034846b
-    read_on: '2026-12-25'
-    bead: think-oz4f
-    note: >-
-      One commit past the 2236f8f read: 801599e (09:24:57Z on 25 December 2026, "Add a
-      certified packing of 341 squares"), with a Co-Authored-By trailer naming Claude Opus
-      5.6; 12 files, 1,337 added lines. It adds n341/, 11 files and 285,883 bytes (README.md,
-      SHA256SUMS, the certificate n341.pin, the Witness/v2 file n341.yaml, a figure,
-      verification.log, verify.py, verify_vertices.py and three notices), and three lines of
-      the root README. Issue 1448, opened ten minutes later, reports it by a link to the branch;
-      triage is pending on think-oz4f. The read stops here: the head when read, 4a6ea01
-      (09:38:04Z), is three commits later, acb23a7, 8b5aeb3 and 4a6ea01, which add and
-      amend three_lower_bounds_dec25/ (lower bounds at 281, 315 and 316 by its README) and
-      leave n341/ unchanged; no issue reported them when read, and they are left to the next
-      sweep. Read from a clone made without a checkout, by `git log`, `git diff --stat`,
-      `git ls-tree -l`, three digests by `git cat-file` and `git show` of the folder's
-      README.md, SHA256SUMS, NOTICE.txt, verification.log and verify.py. Not imported,
-      nothing retained, nothing checked, nothing run.
-  # The intake pass of 25 December 2026, second slice, lane K (lane-k-1225b, under the
-  # epic think-sy2r): the triage of issues 1449 and 1450, and the watched commits of
-  # JoostdeWinter/square-packing that no issue reports.
-  - url: https://github.com/JoostdeWinter/square-packing
-    read_through: 4a6ea0134d7c72ff1d7f2255d597e2cd94510a4b
-    read_on: '2026-12-25'
-    bead: think-jpdt
-    note: >-
-      The three commits past the 801599e read that lane I left to the next sweep:
-      acb23a7 (09:30:02Z on 25 December 2026, "Add lower bounds for 281, 315 and 316
-      squares"; 43 files, 4,463 added lines, the folder three_lower_bounds_dec25 and two
-      lines of the root README), 8b5aeb3 (09:30:23Z, one line of the folder's SHA256SUMS)
-      and 4a6ea01 (09:38:04Z, "Name the AI model for the bounds of 281 and 315", one line
-      each of the folder's README.md and SHA256SUMS), each with a Co-Authored-By trailer
-      naming Claude Opus 5.6. The folder is 42 files and 53,294,303 bytes, three guide.xz
-      files among them of 33,327,784, 8,195,988 and 6,577,804 bytes. By its README it
-      claims s(281) > 278171/16384 = 16.978210, s(315) > 73467/4096 = 17.936279 and s(316)
-      > 147411/8192 = 17.994506, above main's T-441, T-440 and T-457 at those counts, by
-      board weights checked by a C program adapted from Karakuş's (#1424) and asa.jp's
-      (#1399) checkers, the logs giving 170.1, 93.4 and 309.3 s on two threads. No issue
-      reports them, so think-jpdt, an import bead with no issue, holds them; at 281 and 316
-      they are below the exact values #1447 claims. Read from a clone made without a
-      checkout, by `git log`, `git show --stat` and `git ls-tree -l`, and `git show` of the
-      folder's README.md, NOTICE.md, the two evidence logs and the second check's log. Not
-      imported, nothing retained, nothing checked, nothing run.
-  - url: https://github.com/JoostdeWinter/square-packing
-    read_through: 4d6eee8452be668e85e58aa1da9be3ebe4be094e
-    read_on: '2026-12-25'
-    bead: think-9g32
-    note: >-
-      One commit past the 4a6ea01 read: the head 4d6eee8 (13:46:23Z on 25 December 2026,
-      "Add an exact packing of 295 squares"), with a Co-Authored-By trailer naming Claude
-      Opus 5.6; 10 files, 6,692 lines added and 1 removed. It adds n295_dec25/, 9 files and
-      161,958 bytes (README.md, SHA256SUMS, a figure, the Witness/v2 file n295.yaml, the
-      exact centres n295_exact.json, verification.log, verify.py and two search programs
-      under search/), and changes the root README, which says the folder replaces the
-      packing of 16 November in n295/ (#1007, T-313). Issue 1449, opened 17 minutes later by
-      the account JoostdeWinter641, reports it by a link to the branch; triage is pending on
-      think-9g32. The eight SHA256SUMS lines match the blobs. The three commits before it
-      are the read above, held on think-jpdt. Read from a clone made without a checkout, by
-      `git log`, `git show --stat`, `git ls-tree -l`, `git cat-file` and `git show` of the
-      folder's README.md, SHA256SUMS, verification.log, verify.py and the headers of the
-      two coordinate files. Not imported, nothing retained, nothing checked beyond the
-      eight digests, nothing run.
   # The intake pass of 25 December 2026, second slice, lane L (lane-l-1225b, think-yema,
   # under the epic think-sy2r): FFMeat's licence comment on issue 1357 and the read of
   # main after #1445.
@@ -5860,6 +5797,18 @@ repositories:
       1dd4188 that lane AR (lane-ar-1229) entered for #1496 is removed, since this read
       covers that commit and every one before it, and so is the read through 2b8a0ac that
       lane AS entered for #1498, for the same reason.
+      On 30 December 2026 three more reads this one covers are removed by the same precedent
+      (lane-bj-1230, think-4en0, under think-sy2r and coord-1225), each of which named a bead
+      for what it found, all of it now registered: the read through 801599e (n341/, think-oz4f),
+      whose s(341) is T-568 (#1448) at V3/C3; the read through 4a6ea01
+      (three_lower_bounds_dec25/, think-jpdt), whose lower bounds at 281, 315 and 316 are T-535
+      (#1453) at V3/C3, the folder retained at 4d6eee8 in
+      de-winter-three-lower-bounds-2026-12-25; and the read through 4d6eee8 (n295_dec25/,
+      think-9g32), whose s(295) is T-574 (#1449) at V3/C3, adopted at 295 by #1480, the folder
+      retained at that commit in de-winter-1449-n295-upper-2026-12-25. Nothing they found is
+      unimported, so no read names those beads, and the notes of the 7eb5478 and 5ccd72b reads
+      above, which count from the 4d6eee8 read, mean the read removed here. The header of lane
+      K's slice, which introduced the 4a6ea01 and 4d6eee8 reads, goes with them.
   # The intake pass of 29 December 2026, lane lane-ap-1229 (think-sy2r).
   - url: https://github.com/Mira-Cult/math
     read_through: 6883e5d9a37eda94e4286991b659ff60e75d199d
@@ -5921,3 +5870,98 @@ repositories:
       revisions of seven earlier papers. Read by `git log`, `git diff --stat` from 5debee2
       to 67b915f, the abstracts of the new papers and the statements the issues link;
       nothing of the source ran.
+  # The intake pass of 30 December 2026, lane BK (lane-bk-1230, under the epic think-sy2r):
+  # the read of Hakkush-07/square-packing past 67b915f.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: fb098468dd0c894b28db1ca261bce46affb1d104
+    read_on: '2026-12-30'
+    bead: think-6eev
+    note: >-
+      One commit past the 67b915f read (think-mbrl): the head fb09846 (22:41:36Z on 29
+      December 2026, "lim c*(k)/k^(3/8) result, and reorganization of the papers and
+      documents"), 412 files, 38,663 lines added and 1,247 removed; 333 files are new, 318
+      of them under SquarePacking/Deficiency/ (the wall, window, ordered-cover and
+      SharpLimit modules), 77 are revised and 2 removed. #1505 pins it, and the packet
+      karakus-1505-2026-12-29 retains what it cites: the sharp lower bound
+      liminf c*(k)/k^(3/8) >= 64/18^(3/8) (pending intake A-049) and the limit, given
+      Hosono's Theorem 2 as a hypothesis (A-050), with the new manuscript The limiting
+      grid deficiency in square packing. The reorganization removes Five units above the
+      area bound, whose theorem A growing area correction for square packing now includes;
+      the revised A simple lower bound for square packing (#1494, T-584) cites Theorem 1 of
+      that paper in its place, so one of the two inputs held on think-mbrl moved. Twenty
+      papers are revised in LaTeX and PDF, among them the fixed-deletion thresholds paper
+      (187 lines changed), From square packing to cube packing and the signed-block
+      manuscript of A-046, and 17 documents. What #1505 does not report, that the same
+      modules state limsup K(d)/d^(8/3) <= 9/32768 for the fixed-deletion thresholds and,
+      under the hypothesis, K(d) ~ (9/32768) d^(8/3), overlaps the thresholds held on
+      think-mbrl. Read by `git log`, `git diff --shortstat` and `--name-status` from
+      67b915f to fb09846, the statements the issue links and the import closure of the
+      limit module from Git objects; nothing of the source ran.
+  # The intake pass of 30 December 2026, lane BJ (lane-bj-1230, think-4en0, under the epic
+  # think-sy2r and coord-1225): stage 7 for PR 1504, and the reads of main through #1504,
+  # FFMeat/packing-28-unit-squares through v1.2 and Mira-Cult/math through 740df9cd0805.
+  - url: https://github.com/jlevy/squares
+    read_through: 6bccd857cf90d9ccf5404d04308e566171a6f753
+    read_on: '2026-12-30'
+    note: >-
+      Main through #1504: the 150 commits past the ac303ae4af read (6 by Joshua Levy, 144 by
+      Claude), whose first-parent history is six merges, five of 29 December 2026 and one of 30
+      December. #1495 (dcbc2b22db, 07:56:18Z) is the intake pass of 29 December, which registers
+      T-576 to T-585 for #1485 to #1494, triages #1487 and reads three comments. #1497
+      (745fbc471c, 10:20:24Z) records PR 1495's stage 7, thirteen replies and five closes, with
+      its News item. #1499 (6cc935fb86, 13:37:14Z) registers T-586 and T-587 for #1496. #1502
+      (695291a0c0, 16:03:40Z) registers T-588 and T-589 for #1498, with PR 1499's stage 7. #1503
+      (e73b9c946a, 19:08:42Z) registers T-590 for #1500 and T-591 and T-592 for #1501, with PR
+      1502's stage 7. #1504 (6bccd857cf, 02:03:02Z on 30 December) registers #1269's nine
+      packings as T-593 to T-601 under owner decision A2, reads de Winter's answers on #1485,
+      #1486 and #1498 and the comments on #405, #1357, #1440 and #1488, and records PR 1503's
+      stage 7. Together they change 617 files, 109,334 lines added and 2,814 removed, 517 of
+      them in the twelve packets they add under packing/resources/web/. The register gains T-576
+      to T-601 and result-requests.yaml the entries of #1485 to #1494, #1496, #1498, #1500 and
+      #1501: each result registered is an import of a report by others that the record already
+      maps, and none of the commits carries a report from outside the project that the record
+      lacks. Nothing to import. Read by `git log --first-parent`, `git rev-list` and `git diff
+      --stat` from ac303ae4af to 6bccd857cf, and the six pull requests' titles through `gh api`.
+  - url: https://github.com/FFMeat/packing-28-unit-squares
+    read_through: a7455e430393cc564d8d11afdd629f1585c0f0f7
+    read_on: '2026-12-30'
+    bead: think-94pq
+    note: >-
+      One commit past the 88a67e2 read: the head a7455e4 (12:39:35Z on 29 December 2026, "Add a
+      kernel proof and clean rebuild record for the 28-square minimum"), tag v1.2, by FFMeat,
+      with no Co-Authored-By trailer. It changes 23 files, 13,094 lines added and 4 removed: it
+      adds kernel/, 21 files (the commit says the 27 input files are listed separately, and they
+      are release assets not fetched here), and changes README.md and SHA256SUMS; the trees of
+      proof/, solver/, lean/, results/ and audit/ are v1.1's. Pull request 1504 read it into
+      #1357's entry (commit f6d0913d41, think-eihn, lane-az-1229), which maps it as
+      kernel-proof-v1-2-2026-12-29, queued on think-94pq, and the project's follow-up of 30
+      December on #1357 (issuecomment-8207361482) states it as recorded and not replayed, with
+      T-465 at V3/C2. think-94pq, which owns the replay as the owner's decision, owns this
+      commit until a packet pins it or the bead decides it needs none. Read from a blobless
+      clone made without a checkout, by `git ls-remote` at 02:52Z on 30 December, `git log`,
+      `git diff --shortstat` and `--name-status` from 88a67e2 and `git rev-parse` of the
+      unchanged trees; nothing retained, nothing built, nothing run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 740df9cd08058788f9fa5498c60be143a45a6369
+    read_on: '2026-12-30'
+    bead: think-x05n
+    note: >-
+      12 commits past the 6883e5d read, which is an ancestor of the head, all by mira-aegis
+      between 18:51:58 on 28 December and 17:24:52 on 29 December 2026 (UTC -08:00); the head
+      740df9c is "Integrate checked algebraic ordinal analysis into shared Lean libraries". By
+      `git diff --stat` they change 2,574 files, 333,439 lines added and 2,780 removed, 2,458 of
+      them new: 2,510 under lean/ (the finite-order proof ingress, source-proof transport,
+      original-seed recoder, finite-order analysis, algebraic ordinal analysis, operational and
+      primitive-descent libraries), 63 under notes/logic/ (the algebraic ordinal analysis and
+      the Laver table portfolio's collected edition, now 32 papers, with its volume.pdf and
+      volume.tex), README.md's entry for that portfolio, and lean/README.md and
+      lean/ORDINAL-ANALYSIS.md. That is logic and proof theory, with nothing for this record:
+      the file names that mention packing name packed tables, packages and packets in Lean
+      developments, and Diagram/Square.lean, the lemma on renaming squares of the last read,
+      gains one blank line. Nothing under notes/geometry/ changes: its tree is cbd0229 at both
+      commits, and that of notes/geometry/unit-square-packing-18/ is e312d2e, the source of
+      T-383 and of the seven-tilt layout whose import think-x05n owns. No bound changes. Read
+      from a blobless clone made without a checkout, by `git ls-remote` at 02:52Z on 30
+      December, `git log`, `git diff --stat`, `--name-status` and `--name-only`, `git rev-parse`
+      of the trees, and `git show` of the README.md diff and of Diagram/Square.lean's. Not
+      imported, nothing retained, nothing run.
