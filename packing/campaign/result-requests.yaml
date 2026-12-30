@@ -44409,7 +44409,7 @@ issues:
     of T-083 (strip-measure lower bound) and T-084 (s(k^2 - 1) = k) added in
     Hakkush-07/square-packing@07ca7183 (Apache-2.0 code, CC BY 4.0 papers), one commit
     past #1117's pin 258736fc.
-  read_through: '2026-12-07T04:13:17Z'
+  read_through: '2026-12-30T14:41:48Z'
   results:
   - key: strip-measure-lean-formalization
     claim: >-
@@ -44457,6 +44457,34 @@ issues:
     audited line by line, purely algebraic Proposition 5.1, 0 escape tokens across all
     103 .lean files; V0/C1 pending ~2-10 min local Lean 4.36.0 replay -> V3/C3, S3
     formalization covering T-083 and T-084).
+    Comment of 30 December 2026 (14:41:48Z, issuecomment-8224397660, by Joost de Winter),
+    read by lane-v1144 (think-ty1k); read_through moves to it. It is a third party's
+    replay report and reports no result: Karakuş's code, unchanged at 07ca7183, run on
+    another computer, where `lake build` accepted all 102 files of the proof under Lean
+    4.36.0, `verification/Axioms.lean` passed with only propext, Classical.choice and
+    Quot.sound, and `verification/replay.sh` accepted all 102 files again; the logs are
+    at JoostdeWinter/square-packing 22820b4e3cd93b8add5eefdf805ba7b38e9d84ef, folder
+    karakus_1144_run_logs (MIT), and the comment says an AI system did the run. It asks
+    that all credit stay with Hakan Karakuş, which is where T-386's attribution already
+    has it: de Winter is credited with no part of the result, and the report maps no
+    new result key. Replay here on 30 December 2026 (lane-v1144, think-ty1k), the local
+    build the review left open, with its receipts in
+    packing/resources/web/karakus-1144-replay-2026-12-30/: the tree at 07ca7183 (123
+    files, 103 .lean) built from source under the pinned Lean 4.36.0 (611c117b) and
+    Mathlib fc4f59e5 (prebuilt from Mathlib's cache, not rebuilt), every Lean command
+    offline in an empty environment; `lake build` exit 0 over 6,136 jobs and 102 project
+    modules, `verification/Axioms.lean` exit 0, `verification/replay.sh` exit 0 over 102
+    modules, `#print axioms` of rectangle_bound, minimumSide_lower and
+    minimumSide_sq_sub_one each [propext, Classical.choice, Quot.sound], zero escape
+    tokens in the 103 files, and two controls refused as they must; about 11
+    CPU-minutes. The third party's logs, retained in the packet as data and not run,
+    agree with it on the commit, the Lean commit, the 6,136 jobs, the 102 module names
+    in the build and in the replay, and the axioms; no difference beyond machine and
+    timing. This entry's change records the comment and the replay only: T-386 stays at
+    V0/C1 with its evidence, reviews and next_rung as they were, no reply is recorded,
+    and the evidence entry that would cite the packet's receipts and the re-derivation
+    of the rungs are the import's (think-8n5b) under result-import.md, stage 4. The
+    comment was read after the last reply (11 December), so the issue owes a follow-up.
 - number: 1163
   title: "n = 146 and n = 293 — exact sides, minimal polynomials and Galois groups for Evan Daniel's
     layouts"

@@ -1,0 +1,39 @@
+Wed Dec 30 14:34:36 UTC 2026
+import SquarePacking
+open SquarePacking
+#check @StripMeasure.minimumSide_sq_sub_one
+#check @StripMeasure.minimumSide_lower
+#print axioms StripMeasure.minimumSide_sq_sub_one
+#print axioms StripMeasure.minimumSide_lower
+#print axioms StripMeasure.rectangle_bound
+#print minimumSide
+#print feasibleSides
+#print Packing
+example : minimumSide 8 = 3 := by simpa using StripMeasure.minimumSide_sq_sub_one (k := 3) (by norm_num)
+example : minimumSide 323 = 18 := by simpa using StripMeasure.minimumSide_sq_sub_one (k := 18) (by norm_num)
+--- output ---
+@StripMeasure.minimumSide_sq_sub_one : ∀ {k : ℕ}, 2 ≤ k → minimumSide (k ^ 2 - 1) = ↑k
+@StripMeasure.minimumSide_lower : ∀ {N : ℕ},
+  8 ≤ N →
+    ¬IsSquare N →
+      have t := 1 / 2 + √(↑N - ↑⌊√↑N⌋₊ + 1 / 4);
+      t ≤ minimumSide N ∧ √↑N < t
+'SquarePacking.StripMeasure.minimumSide_sq_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.StripMeasure.minimumSide_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.StripMeasure.rectangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SquarePacking.minimumSide : ℕ → ℝ :=
+fun n => sInf (feasibleSides n)
+def SquarePacking.feasibleSides : ℕ → Set ℝ :=
+fun n => {x | 0 ≤ x ∧ Nonempty (Packing (Fin n) x x)}
+structure SquarePacking.Packing.{u_1} (ι : Type u_1) (a b : ℝ) : Type u_1
+number of parameters: 3
+fields:
+  SquarePacking.Packing.tile : ι → UnitSquare
+  SquarePacking.Packing.contained : ∀ (i : ι), (self.tile i).closedTile ⊆ rect a b
+  SquarePacking.Packing.disjoint : Pairwise fun i j => Disjoint (self.tile i).openTile (self.tile j).openTile
+constructor:
+  SquarePacking.Packing.mk.{u_1} {ι : Type u_1} {a b : ℝ} (tile : ι → UnitSquare)
+    (contained : ∀ (i : ι), (tile i).closedTile ⊆ rect a b)
+    (disjoint : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) : Packing ι a b
+exit code: 0
+Wed Dec 30 14:34:57 UTC 2026

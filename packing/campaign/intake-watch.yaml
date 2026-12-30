@@ -6131,3 +6131,43 @@ repositories:
       from fb09846 to 6628225, `git show` of byproducts/hardy-littlewood/README.md and
       `git diff` of the changed documents, workflow and verification files; nothing
       retained, nothing built, nothing run.
+  # The replay lane of 30 December 2026 for issue 1144 (lane-v1144): the reads of main
+  # through #1517 and of JoostdeWinter/square-packing through the logs of a run of
+  # Karakuş's Lean proof.
+  - url: https://github.com/jlevy/squares
+    read_through: 5f1591ebb32cf72fc3ebb8d359cbc780c4d815ac
+    read_on: '2026-12-30'
+    note: >-
+      Main through #1517: the six commits past the 3a5cfbf8df read (five by Claude, one by
+      Joshua Levy), whose first-parent history is one merge, #1517 (5f1591ebb3, 12:27:04Z
+      on 30 December 2026). It records the returned stage 4 reviews of #1424, #1512, #1513
+      and #1434 in the notes of their entries in the requests record, extends the watch
+      reads, and adds its release record: three files, 432 lines added and 20 removed, all
+      under packing/campaign/ and packing/release-records/. results.yaml, the evidence
+      and every packet are unchanged, and none of the commits carries a report from
+      outside the project that the record lacks. Nothing to import. Read by `git log`,
+      `git rev-list --count`, `git diff --shortstat`, `--stat` and `--name-only` from
+      3a5cfbf8df to 5f1591ebb3 and `git diff` of result-requests.yaml.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 22820b4e3cd93b8add5eefdf805ba7b38e9d84ef
+    read_on: '2026-12-30'
+    note: >-
+      One commit past the 7577cdc read, which is its parent: the head 22820b4 (14:39:04Z
+      on 30 December 2026, "Add the logs of a run of Hakan Karakuş's Lean proof (issue
+      1144)", by Joost de Winter, with a Co-Authored-By trailer naming Claude Opus 5.6),
+      eight new files, 521 lines, all in karakus_1144_run_logs/: a README, build.log,
+      axioms.log, replay.log, statements.log, Print.lean, SHA256SUMS and a copy of
+      Karakuş's Apache-2.0 licence. They are the logs of a run, on de Winter's side, of
+      Hakkush-07/square-packing at 07ca7183, the pin of jlevy/squares#1144 and T-386:
+      `lake build`, `verification/Axioms.lean` and `verification/replay.sh` under Lean
+      4.36.0, each exit 0. The README says the theorem and proof are Hakan Karakuş's and
+      that de Winter claims no part of them. The commit states no bound, no packing and
+      no count of its own, and changes no other path, so what think-scef and think-ss8o
+      own under the 7577cdc reads is as it was. de Winter's comment of 14:41:48Z on #1144
+      links the folder; it is read into #1144's entry in result-requests.yaml as a third
+      party's replay report, and the folder is retained as data, not run, in
+      packing/resources/web/karakus-1144-replay-2026-12-30/third-party/, beside the
+      receipts of the replay made here the same day, with which it agrees. No new result;
+      nothing to import. Read from a blobless clone made without a checkout, by `git
+      ls-remote`, `git log`, `git diff --stat` from 7577cdc to 22820b4, `git ls-tree` and
+      `git show` of the eight files and of the root LICENSE.

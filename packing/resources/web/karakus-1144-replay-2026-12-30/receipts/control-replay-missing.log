@@ -1,0 +1,2 @@
+<stdin>:4:0: error: object file '$WORK/proj/.lake/build/lib/lean/SquarePacking/NoSuchModule.olean' of module SquarePacking.NoSuchModule does not exist
+control_replay_missing_exit=1
