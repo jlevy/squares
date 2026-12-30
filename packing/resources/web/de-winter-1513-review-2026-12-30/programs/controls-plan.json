@@ -1,0 +1,17 @@
+{"frozen": "2026-12-30, before any program of the source or of this lane was run",
+ "controls": [
+  {"id": "E0", "what": "author's check.py audit, tests.py, and check.py --mode update --threads 2 --trap, env -i, no network", "expect": "exit 0; 21 tables pass; counts equal the folder's logs"},
+  {"id": "E1a", "what": "area table densities scaled by 999/1000 (floor), one table below side 22 and one above", "expect": "refused at coverage"},
+  {"id": "E1b", "what": "one interior orbit and one wall orbit of an area table set to zero", "expect": "refused at coverage"},
+  {"id": "E1c", "what": "area table with one density raised until the total is at least n", "expect": "refused at the mass test"},
+  {"id": "E1d", "what": "area table header side raised by 1e-9 without moving the last knot", "expect": "refused on reading"},
+  {"id": "E1e", "what": "periodic table: threshold T raised by 1/1000; cell densities scaled by 999/1000; one line set to zero", "expect": "refused at coverage"},
+  {"id": "E1f", "what": "periodic table: one cell in the repeating part changed so the period identity fails", "expect": "refused by the period check"},
+  {"id": "E2a", "what": "split.cpp: allowance 4G of the supporting planes removed and reversed (K larger)", "expect": "r1513_clip.py finds a credited area above the exact one"},
+  {"id": "E2b", "what": "split.cpp: negative Green terms rounded toward zero instead of away", "expect": "r1513_clip.py finds a violation, or the control is recorded as blind"},
+  {"id": "E2c", "what": "split.cpp/spatial.h: min of the two triangle bounds replaced by max", "expect": "a damaged table of E1 is accepted, or recorded as blind"},
+  {"id": "E2d", "what": "split.cpp: enclosed() threshold K raised by G*G/16", "expect": "r1513_clip.py finds an enclosure that is false, and a damaged table is accepted"},
+  {"id": "E2e", "what": "proofcheck.py: pass threshold 2**48 lowered; engine M lowered by 1/1000", "expect": "the E1a table is accepted"},
+  {"id": "E2f", "what": "geometry.py: child bins 3a-1 dropped from the angle tree", "expect": "a table damaged only for those angles is accepted, or recorded as blind"},
+  {"id": "E3", "what": "exact masses at sampled poses of all 21 tables", "expect": "none below 1 (area) or T (periodic)"}
+ ]}

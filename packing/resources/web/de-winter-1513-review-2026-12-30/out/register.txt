@@ -1,0 +1,93 @@
+issue 1513 against the record on main, lane-r1513
+
+The 26 bounds (new; verified lane; registered lane; issue 1290 unregistered):
+  s(50) > 7.45: verified 7.4375955145 [universal floor] +0.0124044855; registered 7.4375955145 from n-050.md reported lane [universal floor] +0.0124044855; author's prior 7.43759551448 (#1325) minus registered 0.0000000000; 1290: 7.4375849860
+  s(442) > 21.1544: verified 21.0282788726 [T-180 V3/C3] +0.1261211274; registered 21.1490000000 from T-592 [T-592 V0/C0] +0.0054000000; author's prior 21.149 (#1501) minus registered 0.0000000000; 1290: 21.1325298500
+  s(487) >= 22.1976: verified 22.1740000000 [T-454 V3/C3] +0.0236000000; registered 22.1936000000 from T-550 (bounds.csv, d195a287) [T-550 V0/C0] +0.0040000000; author's prior 22.1936 (#1461) minus registered 0.0000000000; 1290: 22.1630220000
+  s(488) >= 22.219: verified 22.1740000000 [T-454 V3/C3] +0.0450000000; registered 22.2148000000 from T-550 (bounds.csv, d195a287) [T-550 V0/C0] +0.0042000000; author's prior 22.2148 (#1461) minus registered 0.0000000000; 1290: 22.1892190820
+  s(531) >= 23.1638: verified 23.1450000000 [T-454 V3/C3] +0.0188000000; registered 23.1559000000 from T-592 [T-592 V0/C0] +0.0079000000; author's prior 23.1559 (#1501) minus registered 0.0000000000; 1290: 23.1514240000
+  s(579) >= 24.1775: verified 24.1740000000 [T-454 V3/C3] +0.0035000000; registered 24.1749525855 from T-585 (issue-1494-rows.json) [T-585 V0/C0] +0.0025474145; author's prior 24.1749525855 (#1494) minus registered 0.0000000000; 1290: 24.1514240000
+  s(581) >= 24.219: verified 24.1740000000 [T-454 V3/C3] +0.0450000000; registered 24.2175993746 from T-585 (issue-1494-rows.json) [T-585 V0/C0] +0.0014006254; author's prior 24.2175993746 (#1494) minus registered 0.0000000000; 1290: 24.1933193570
+  s(627) > 25.1497: verified 25.1450000000 [T-454 V3/C3] +0.0047000000; registered 25.1450000000 from T-454 (Public-comparison.csv, 370c42de) at n = 731, less 2 by G-007's border step [T-454 V3/C3] +0.0047000000; author's prior 25.145 (#1344 via 731 via 678) minus registered 0.0000000000; 1290: 25.1221680000
+  s(677) > 26.1248: verified 26.0220019516 [T-180 V3/C3] +0.1027980484; registered 26.1202000000 from T-592 [T-592 V0/C0] +0.0046000000; author's prior 26.1202 (#1501) minus registered 0.0000000000; 1290: 26.1042310000
+  s(679) >= 26.1638: verified 26.1450000000 [T-454 V3/C3] +0.0188000000; registered 26.1590818125 from T-585 (issue-1494-rows.json) [T-585 V0/C0] +0.0047181875; author's prior 26.1590818125 (#1494) minus registered 0.0000000000; 1290: 26.1221680000
+  s(732) >= 27.1572: verified 27.1450000000 [T-454 V3/C3] +0.0122000000; registered 27.1500000000 from T-550 (bounds.csv, d195a287) [T-550 V0/C0] +0.0072000000; author's prior 27.15 (#1461) minus registered 0.0000000000; 1290: 27.1221680000
+  s(733) >= 27.1763: verified 27.1450000000 [T-454 V3/C3] +0.0313000000; registered 27.1724268304 from T-585 (issue-1494-rows.json) [T-585 V0/C0] +0.0038731696; author's prior 27.1724268304 (#1494) minus registered 0.0000000000; 1290: 27.1321103000
+  s(734) >= 27.1976: verified 27.1450000000 [T-454 V3/C3] +0.0526000000; registered 27.1936000000 from T-550 (bounds.csv, d195a287) [T-550 V0/C0] +0.0040000000; author's prior 27.1936 (#1461) minus registered 0.0000000000; 1290: 27.1530200630
+  s(787) > 28.1515: verified 28.0602347671 [T-180 V3/C3] +0.0912652329; registered 28.1473000000 from T-592 [T-592 V0/C0] +0.0042000000; author's prior 28.1473 (#1501) minus registered 0.0000000000; 1290: 28.1221680000
+  s(844) > 29.1463: verified 29.0579038868 [T-180 V3/C3] +0.0883961132; registered 29.1424000000 from T-592 [T-592 V0/C0] +0.0039000000; author's prior 29.1424 (#1501) minus registered 0.0000000000; 1290: 29.1221680000
+  s(845) >= 29.1636: verified 29.0772458169 [T-180 V3/C3] +0.0863541831; registered 29.1605726627 from T-585 (issue-1494-rows.json) [T-585 V0/C0] +0.0030273373; author's prior 29.1605726627 (#1494) minus registered 0.0000000000; 1290: 29.1229069000
+  s(848) >= 29.219: verified 29.1348118387 [T-180 V3/C3] +0.0841881613; registered 29.2148000000 from T-550 (bounds.csv, d195a287) [T-550 V0/C0] +0.0042000000; author's prior 29.2148 (#1461) minus registered 0.0000000000; 1290: 29.1898172150
+  s(902) > 30.1249: verified 30.0375308390 [T-180 V3/C3] +0.0873691610; registered 30.1170000000 from T-592 [T-592 V0/C0] +0.0079000000; author's prior 30.117 (#1501) minus registered 0.0000000000; 1290: 30.1096610000
+  s(903) > 30.1415: verified 30.0557464999 [T-180 V3/C3] +0.0857535001; registered 30.1375000000 from T-592 [T-592 V0/C0] +0.0040000000; author's prior 30.1375 (#1501) minus registered 0.0000000000; 1290: 30.1096610000
+  s(904) >= 30.158: verified 30.0743698211 [T-180 V3/C3] +0.0836301789; registered 30.1500000000 from T-550 (bounds.csv, d195a287) [T-550 V0/C0] +0.0080000000; author's prior 30.15 (#1461) minus registered 0.0000000000; 1290: 30.1187743000
+  s(905) >= 30.175: verified 30.0929802376 [T-180 V3/C3] +0.0820197624; registered 30.1708695694 from T-585 (issue-1494-rows.json) [T-585 V0/C0] +0.0041304306; author's prior 30.1708695694 (#1494) minus registered 0.0000000000; 1290: 30.1343119000
+  s(962) > 31.1048: verified 31.0181486397 [T-180 V3/C3] +0.0866513603; registered 31.1000000000 from T-592 [T-592 V0/C0] +0.0048000000; author's prior 31.1 (#1501) minus registered 0.0000000000; 1290: 31.0868260000
+  s(963) > 31.1209: verified 31.0361679535 [T-180 V3/C3] +0.0847320465; registered 31.1170000000 from T-592 [T-592 V0/C0] +0.0039000000; author's prior 31.117 (#1501) minus registered 0.0000000000; 1290: 31.1096610000
+  s(964) > 31.1369: verified 31.0537439490 [T-180 V3/C3] +0.0831560510; registered 31.1300000000 from T-592 [T-592 V0/C0] +0.0069000000; author's prior 31.13 (#1501) minus registered 0.0000000000; 1290: 31.1096610000
+  s(965) >= 31.153: verified 31.0717000290 [T-180 V3/C3] +0.0812999710; registered 31.1450000000 from T-592 [T-592 V0/C0] +0.0080000000; author's prior 31.145 (#1501) minus registered 0.0000000000; 1290: 31.1147819000
+  s(969) >= 31.219: verified 31.1430522735 [T-180 V3/C3] +0.0759477265; registered 31.2157744597 from T-585 (issue-1494-rows.json) [T-585 V0/C0] +0.0032255403; author's prior 31.2157744597 (#1494) minus registered 0.0000000000; 1290: 31.1935858760
+  {"count": 26, "raise_the_registered_record": 26, "tie": 0, "below": 0, "author_prior_equals_registered": 26}
+
+Claim A, s(k^2 + 1)^2 > k^2 + 13/2, by lane:
+  k = 7: verified 7.4375955145 (open; n-050.md verified lane); registered 7.4375955145 (open; n-050.md reported lane); folder table area/A-50-7.45.txt NEW
+  k = 8: verified 8.4235006700 (settles; n-065.md verified lane); registered 8.4235006700 (settles; n-065.md reported lane); folder table None
+  k = 9: verified 9.3875449400 (settles; n-082.md verified lane); registered 9.3875449400 (settles; n-082.md reported lane); folder table None
+  k = 10: verified 10.3556090600 (settles; n-101.md verified lane); registered 10.3556090600 (settles; n-101.md reported lane); folder table None
+  k = 11: verified 11.3195090300 (settles; n-122.md verified lane); registered 11.3284100000 (settles; T-550 (bounds.csv, d195a287)); folder table None
+  k = 12: verified 12.2964585400 (settles; n-145.md verified lane); registered 12.3040900000 (settles; T-550 (bounds.csv, d195a287)); folder table None
+  k = 13: verified 13.2756295700 (settles; n-170.md verified lane); registered 13.2774900000 (settles; T-550 (bounds.csv, d195a287)); folder table None
+  k = 14: verified 14.2559372500 (settles; n-197.md verified lane); registered 14.2596200000 (settles; T-550 (bounds.csv, d195a287)); folder table None
+  k = 15: verified 15.2439293600 (settles; n-226.md verified lane); registered 15.2439293600 (settles; n-226.md reported lane); folder table None
+  k = 16: verified 16.2219912500 (settles; n-257.md verified lane); registered 16.2219912500 (settles; n-257.md reported lane); folder table None
+  k = 17: verified 17.2129360100 (settles; n-290.md verified lane); registered 17.2129360100 (settles; n-290.md reported lane); folder table None
+  k = 18: verified 18.1968600000 (settles; T-454 (Public-comparison.csv, 370c42de)); registered 18.1968600000 (settles; T-454 (Public-comparison.csv, 370c42de)); folder table None
+  k = 19: verified 19.1867000000 (settles; T-454 (Public-comparison.csv, 370c42de)); registered 19.1867000000 (settles; T-454 (Public-comparison.csv, 370c42de)); folder table None
+  k = 20: verified 20.1774000000 (settles; T-454 (Public-comparison.csv, 370c42de)); registered 20.1774000000 (settles; T-454 (Public-comparison.csv, 370c42de)); folder table None
+  k = 21: verified 21.0282788726 (open; T-180 floor); registered 21.1490000000 (open; T-592); folder table area/A-442-21.1544.txt NEW
+  k = 22: verified 22.0267526316 (open; T-180 floor); registered 22.1474000000 (settles; T-592); folder table area/A-485-22.1474.txt
+  k = 23: verified 23.0253825986 (open; T-180 floor); registered 23.1410000000 (settles; T-592); folder table area/A-530-23.141.txt
+  k = 24: verified 24.0241459730 (open; T-180 floor); registered 24.1352000000 (settles; T-592); folder table area/A-577-24.1352.txt
+  k = 25: verified 25.0230241836 (open; T-180 floor); registered 25.1298000000 (settles; T-592); folder table area/A-626-25.1298.txt
+  k = 26: verified 26.0220019516 (open; T-180 floor); registered 26.1202000000 (open; T-592); folder table area/A-677-26.1248.txt NEW
+  k = 27: verified 27.0210665925 (open; T-180 floor); registered 27.1202000000 (settles; T-592); folder table area/A-730-27.1202.txt
+  k = 28: verified 28.0202074878 (open; T-180 floor); registered 28.1160000000 (settles; T-592); folder table area/A-785-28.116.txt
+  k = 29: verified 29.0195687178 (open; T-180 floor); registered 29.1120000000 (settles; T-592); folder table area/A-842-29.112.txt
+  k = 30: verified 30.0188319549 (open; T-180 floor); registered 30.1083000000 (settles; T-592); folder table area/A-901-30.1083.txt
+  k = 31: verified 31.0181486397 (open; T-180 floor); registered 31.1000000000 (open; T-592); folder table area/A-962-31.1048.txt NEW
+
+Claim B per k: nonsquares; settled by the verified lane; by the registered lane; open under each by the kind family.csv cites:
+  k = 7: 14; 13; 13; verified-open {"area (new)": [50]}; registered-open {"area (new)": [50]}
+  k = 8: 16; 16; 16; verified-open {}; registered-open {}
+  k = 9: 18; 18; 18; verified-open {}; registered-open {}
+  k = 10: 20; 20; 20; verified-open {}; registered-open {}
+  k = 11: 22; 22; 22; verified-open {}; registered-open {}
+  k = 12: 24; 24; 24; verified-open {}; registered-open {}
+  k = 13: 26; 26; 26; verified-open {}; registered-open {}
+  k = 14: 28; 28; 28; verified-open {}; registered-open {}
+  k = 15: 30; 30; 30; verified-open {}; registered-open {}
+  k = 16: 32; 32; 32; verified-open {}; registered-open {}
+  k = 17: 34; 34; 34; verified-open {}; registered-open {}
+  k = 18: 36; 36; 36; verified-open {}; registered-open {}
+  k = 19: 38; 38; 38; verified-open {}; registered-open {}
+  k = 20: 40; 40; 40; verified-open {}; registered-open {}
+  k = 21: 42; 9; 41; verified-open {"area (new)": [442], "#1494": [443, 445], "historical": [444, 446, 447, 448, 449, 450, 451, 452, 453, 454, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475]}; registered-open {"area (new)": [442]}
+  k = 22: 44; 8; 43; verified-open {"area": [485], "historical": [486, 487, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518, 519, 520], "periodic (new)": [488]}; registered-open {"periodic (new)": [488]}
+  k = 23: 46; 8; 45; verified-open {"area": [530], "periodic (new)": [531], "historical": [532, 533, 534, 535, 536, 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567]}; registered-open {"periodic (new)": [531]}
+  k = 24: 48; 8; 46; verified-open {"area": [577, 578], "periodic (new)": [579, 581], "#1494": [580], "historical": [582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 609, 610, 611, 612, 613, 614, 615, 616]}; registered-open {"periodic (new)": [579, 581]}
+  k = 25: 50; 9; 49; verified-open {"area": [626], "area (new)": [627], "historical": [629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662, 663, 664, 665, 666, 667]}; registered-open {"area (new)": [627]}
+  k = 26: 52; 9; 50; verified-open {"area (new)": [677], "periodic (new)": [679], "#1494": [680, 682, 686], "historical": [681, 683, 684, 685, 687, 688, 689, 690, 691, 692, 693, 694, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 718, 719, 720]}; registered-open {"area (new)": [677], "periodic (new)": [679]}
+  k = 27: 54; 9; 51; verified-open {"area": [730], "periodic (new)": [732, 733, 734], "historical": [735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 745, 746, 747, 748, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761, 762, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775]}; registered-open {"periodic (new)": [732, 733, 734]}
+  k = 28: 56; 9; 55; verified-open {"area": [785, 786], "area (new)": [787], "historical": [788, 789, 790, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802, 803, 804, 805, 806, 807, 808, 809, 810, 811, 812, 813, 814, 815, 816, 817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831], "#1494": [791, 792]}; registered-open {"area (new)": [787]}
+  k = 29: 58; 9; 56; verified-open {"area": [842, 843], "area (new)": [844], "periodic (new)": [845], "#1494": [846, 847], "historical": [848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879, 880, 881, 882, 883, 884, 885, 886, 887, 888, 889, 890]}; registered-open {"area (new)": [844], "periodic (new)": [845]}
+  k = 30: 60; 9; 56; verified-open {"area": [901], "area (new)": [902, 903], "periodic (new)": [904, 905], "historical": [906, 907, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951], "#1494": [908, 909]}; registered-open {"area (new)": [902, 903], "periodic (new)": [904, 905]}
+  k = 31: 62; 9; 54; verified-open {"area (new)": [962, 963, 964], "periodic (new)": [965, 969], "historical": [966, 967, 970, 972, 975, 976, 977, 978, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014], "#1494": [968, 971, 973, 974]}; registered-open {"area (new)": [962, 963, 964], "periodic (new)": [965, 969], "historical": [1002, 1008, 1013]}
+  {"nonsquares": 950, "verified_settles": 473, "registered_settles": 923, "registered_open": [50, 442, 488, 531, 579, 581, 627, 677, 679, 732, 733, 734, 787, 844, 845, 902, 903, 904, 905, 962, 963, 964, 965, 969, 1002, 1008, 1013], "rows_where_no_lane_holds_the_cited_side": [1001, 1002, 1007, 1008, 1012, 1013]}
+
+The 21 new tables entered and closed under G-006 and G-007:
+  registered lane, counts raised: [50, 442, 487, 488, 531, 579, 581, 627, 677, 679, 732, 733, 734, 787, 844, 845, 848, 902, 903, 904, 905, 962, 963, 964, 965, 969]
+  beyond the 26: []; of the 26 not raised: []
+  claim B open after the tables, verified lane: 450 
+  claim A open after the tables, verified lane: [22, 23, 24, 25, 27, 28, 29, 30]
+  claim B open after the tables, registered lane: 3 [1002, 1008, 1013]
+  claim A open after the tables, registered lane: []

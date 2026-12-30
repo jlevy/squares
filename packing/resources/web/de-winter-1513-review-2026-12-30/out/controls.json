@@ -1,0 +1,258 @@
+{
+ "cpu_seconds_of_this_process": 4.6,
+ "rows": [
+  {
+   "control": "E0+",
+   "what": "undamaged A-442-21.1544.txt, window ff, root 0",
+   "expect": "accepted",
+   "outcome": "accepted",
+   "depth": 7,
+   "angle_bins": 1644,
+   "least_over_2_48": 1.0000000000163958,
+   "seconds": 3.2
+  },
+  {
+   "control": "E0+",
+   "what": "undamaged A-442-21.1544.txt, window ff, root 41",
+   "expect": "accepted",
+   "outcome": "accepted",
+   "depth": 5,
+   "angle_bins": 364,
+   "least_over_2_48": 1.0000000003150795,
+   "seconds": 0.4
+  },
+  {
+   "control": "E0+",
+   "what": "undamaged A-442-21.1544.txt, window ff, root 83",
+   "expect": "accepted",
+   "outcome": "accepted",
+   "depth": 5,
+   "angle_bins": 129,
+   "least_over_2_48": 1.0000000000318856,
+   "seconds": 1.3
+  },
+  {
+   "control": "E0+",
+   "what": "undamaged A-627-25.1497.txt, window ll, root 0",
+   "expect": "accepted",
+   "outcome": "accepted",
+   "depth": 6,
+   "angle_bins": 550,
+   "least_over_2_48": 1.0000000001485105,
+   "seconds": 0.4
+  },
+  {
+   "control": "E0+",
+   "what": "undamaged A-627-25.1497.txt, window hh, root 41",
+   "expect": "accepted",
+   "outcome": "accepted",
+   "depth": 5,
+   "angle_bins": 364,
+   "least_over_2_48": 1.0000000012359855,
+   "seconds": 0.3
+  },
+  {
+   "control": "E1a",
+   "what": "A-442-21.1544.txt with densities times 999/1000, window ff, root 0",
+   "expect": "refused",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 0.4
+  },
+  {
+   "control": "E1a",
+   "what": "A-442-21.1544.txt with densities times 999/1000, window ff, root 41",
+   "expect": "refused",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 0.8
+  },
+  {
+   "control": "E1a",
+   "what": "A-627-25.1497.txt with densities times 999/1000, window ll, root 0",
+   "expect": "refused",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 0.2
+  },
+  {
+   "control": "E1a",
+   "what": "A-627-25.1497.txt with densities times 999/1000, window hh, root 41",
+   "expect": "refused",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 1.0
+  },
+  {
+   "control": "E1b",
+   "what": "A-442 with the wall orbit (0, 5) of density 8593106/10^10 set to zero, window ff, root 0",
+   "least_exact_mass_found_near_the_cell": 1.0000851620402538,
+   "the_same_search_before_the_damage": 1.0000917959172695,
+   "root_of_that_square": 0,
+   "expect": "either: no square below one was found, the damage may be inside the slack",
+   "outcome": "accepted",
+   "depth": 7,
+   "angle_bins": 1644,
+   "least_over_2_48": 1.0000000000163958,
+   "seconds": 3.2
+  },
+  {
+   "control": "E1b",
+   "what": "A-442 with the interior orbit (32, 35) of density 58472998965/10^10 set to zero, window ff, root 0",
+   "least_exact_mass_found_near_the_cell": 0.9613251103895125,
+   "the_same_search_before_the_damage": 1.0001818741794293,
+   "root_of_that_square": 81,
+   "expect": "refused",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 1.5
+  },
+  {
+   "control": "E1b",
+   "what": "A-442 with the interior orbit (32, 35) of density 58472998965/10^10 set to zero, window ff, root 81",
+   "least_exact_mass_found_near_the_cell": 0.9613251103895125,
+   "the_same_search_before_the_damage": 1.0001818741794293,
+   "root_of_that_square": 81,
+   "expect": "refused",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 0.7
+  },
+  {
+   "control": "E1c",
+   "what": "A-442 with one density raised by 0.01, so that the total passes 442",
+   "expect": "refused on reading",
+   "outcome": "refused",
+   "why": "The total is too large or zero"
+  },
+  {
+   "control": "E1d",
+   "what": "A-442 with the side of the header raised by 1e-9 and the knots unmoved",
+   "expect": "refused on reading",
+   "outcome": "refused",
+   "why": "Knot count or endpoints"
+  },
+  {
+   "control": "E0+p",
+   "what": "undamaged W-21.1763",
+   "expect": "accepted",
+   "outcome": "accepted",
+   "why": "exit 0: 0000 T 1000000000 weight 442.753 regions 376038 boxes 5858144 depth 50",
+   "seconds": 25.0
+  },
+  {
+   "control": "E1e-T",
+   "what": "W-21.1763 with the threshold T raised by 1/1000",
+   "expect": "refused",
+   "outcome": "refused",
+   "why": "exit 1: UNDECIDED region 0",
+   "seconds": 0.0
+  },
+  {
+   "control": "E1e-cells",
+   "what": "W-21.1763 with cell densities times 999/1000",
+   "expect": "refused",
+   "outcome": "refused",
+   "why": "exit 1: UNDECIDED region 0",
+   "seconds": 0.0
+  },
+  {
+   "control": "E1e-line",
+   "what": "W-21.1763 with the outermost weighted line (and its mirror images) set to zero",
+   "expect": "refused",
+   "outcome": "refused",
+   "why": "exit 1: UNDECIDED region 0",
+   "seconds": 0.0
+  },
+  {
+   "control": "E1f",
+   "what": "W-21.1763 with one cell density of the repeating part raised by 1/2^24",
+   "expect": "refused on reading",
+   "outcome": "refused",
+   "why": "on reading: "
+  },
+  {
+   "control": "E2c",
+   "what": "engine with max of the two triangle bounds, area/A-442-21.1544.txt, window ff, root 0",
+   "expect": "a damaged table accepted, or blind",
+   "outcome": "accepted",
+   "depth": 7,
+   "angle_bins": 1644,
+   "least_over_2_48": 1.0000000000163958,
+   "seconds": 3.5
+  },
+  {
+   "control": "E2c",
+   "what": "engine with max of the two triangle bounds, tables/A-442-21.1544.txt, window ff, root 0",
+   "expect": "a damaged table accepted, or blind",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 0.4
+  },
+  {
+   "control": "E2c",
+   "what": "engine with max of the two triangle bounds, tables/A-442-21.1544.txt, window ff, root 41",
+   "expect": "a damaged table accepted, or blind",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 0.8
+  },
+  {
+   "control": "E2c",
+   "what": "engine with max of the two triangle bounds, tables/A-442-zero-wall.txt, window ff, root 0",
+   "expect": "a damaged table accepted, or blind",
+   "outcome": "accepted",
+   "depth": 7,
+   "angle_bins": 1644,
+   "least_over_2_48": 1.0000000000163958,
+   "seconds": 3.0
+  },
+  {
+   "control": "E2c",
+   "what": "engine with max of the two triangle bounds, tables/A-442-zero-interior.txt, window ff, root 0",
+   "expect": "a damaged table accepted, or blind",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 1.3
+  },
+  {
+   "control": "E2c",
+   "what": "engine with max of the two triangle bounds, tables/A-442-zero-interior.txt, window ff, root 41",
+   "expect": "a damaged table accepted, or blind",
+   "outcome": "refused",
+   "why": "unresolved at depths (5, 6, 7, 8): ",
+   "seconds": 0.5
+  },
+  {
+   "control": "E2e",
+   "what": "engine crediting 1/500 more mass, A-442-21.1544.txt with densities times 999/1000, window ff, root 0",
+   "expect": "accepted, where the engine at the pin refuses",
+   "outcome": "accepted",
+   "depth": 5,
+   "angle_bins": 185,
+   "least_over_2_48": 1.0000000004130953,
+   "seconds": 0.2
+  },
+  {
+   "control": "E2e",
+   "what": "engine crediting 1/500 more mass, A-442-21.1544.txt with densities times 999/1000, window ff, root 41",
+   "expect": "accepted, where the engine at the pin refuses",
+   "outcome": "accepted",
+   "depth": 5,
+   "angle_bins": 364,
+   "least_over_2_48": 1.0000000352380383,
+   "seconds": 0.1
+  },
+  {
+   "control": "E2f",
+   "what": "undamaged A-442, window ff, root 41, with the children 3a - 1 left out of the angle tree",
+   "expect": "accepted: the engine does not check that the children cover their parent",
+   "angle_bins_full_tree": 364,
+   "outcome": "accepted",
+   "depth": 5,
+   "angle_bins": 63,
+   "least_over_2_48": 1.0000000071370039,
+   "seconds": 0.2
+  }
+ ]
+}

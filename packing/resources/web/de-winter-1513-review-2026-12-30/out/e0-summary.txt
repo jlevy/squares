@@ -1,0 +1,10 @@
+python: 3.14.7 (main, Sep 29 2026, 15:01:40) [Clang 22.1.3 ]
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+kernel: Linux 6.18.44-fc-v5796, cores visible 4
+network inside the box (/proc/net/dev): lo 
+e0-audit exit 0, wall 1.203 s, user 1.078 s, sys 0.052 s, started 2026-12-30T09:13:33Z
+e0-tests exit 0, wall 0.131 s, user 0.094 s, sys 0.009 s, started 2026-12-30T09:13:34Z
+e0-capacity-audit exit 0, wall 1.030 s, user 1.026 s, sys 0.004 s, started 2026-12-30T09:13:35Z
+e0-update exit 0, wall 1403.838 s, user 1708.169 s, sys 5.333 s, started 2026-12-30T09:13:36Z
+e0-capacity exit 0, wall 497.852 s, user 694.587 s, sys 5.263 s, started 2026-12-30T09:36:59Z
+folder unchanged after the run: SHA256SUMS holds

@@ -1,0 +1,15 @@
+Checked hashes of 287 files.
+731 input b5f07961f946fafa601293124362e4a968a5c5fe36ecc3f3baecf4f6f0b2ac97 adjusted mass 4790677768778253786086991349624239859243/6553600000000000000000000000000000000
+AUDIT ONLY. Skipping n=731 geometry.
+PASS 16 tapered interpolation deductions from 6 raw historical profiles.
+FAMILY 962 nonsquares including 939 at n <= 1000.
+5.5 theorem 950 including 927 through 1000.
+Inputs {'prior result': 477, 'new certificate': 35, 'other prior': 18, 'old periodic': 432} periodic profiles from #1461 60
+Other prior results {'#1494': 16, '#1344': 2}
+Tables 32 including 11 from #1501 and 21 additional tables
+Counts using previous tables [485, 530, 577, 578, 626, 730, 785, 786, 842, 843, 901]
+Counts needing new tables for 5.5 24 [50, 442, 488, 531, 579, 581, 627, 677, 679, 732, 733, 734, 787, 844, 845, 902, 903, 904, 905, 962, 963, 964, 965, 969]
+Historical comparison 26 higher endpoints through n=1000 after #1501
+PENDING 457 original rows. Before #1501: 17 survivors. After #1501: 0 survivors.
+PASS arithmetic and stated premises. The geometry is a separate step.
+AUDIT ONLY. To run covering geometry use --mode family or --mode all-new.
