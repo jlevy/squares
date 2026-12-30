@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 362
+version: 363
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -195,7 +195,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T14:55:42.936Z
+updated_at: 2026-12-30T15:45:02.309Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -438,3 +438,17 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
   issue 1424's summary still ends "Triage is pending" against triage done and T-546.
 - Owed on GitHub, unposted: acknowledgements on issues 1512 and 1513; follow-up on issue 1501 (think-cq12).
 - No lane running. All four reviews of this pass (1424, 1434, 1512, 1513) are on main.
+## 30 Dec ~16:00Z
+
+- Issue 1144: de Winter's comment of 14:41Z reports a third-party run of Karakus's Lean build at 07ca718.
+- PR 1518 merged (lane-v1144, head a501c38c, 16 success / 43 skipped, packing-required success, clean):
+  our own replay at the pin, Lean 4.36.0, Mathlib fc4f59e5 from cache: lake build exit 0 (6,136 jobs, 102
+  modules), Axioms.lean exit 0, replay.sh 102 modules accepted, axioms propext / Classical.choice /
+  Quot.sound for minimumSide_sq_sub_one, minimumSide_lower, rectangle_bound; 0 escape tokens in 103 files;
+  agrees with the third-party logs module for module. Packet karakus-1144-replay-2026-12-30; comment read;
+  watch reads of main and de Winter 22820b4. T-386 untouched at V0/C1. think-ty1k closed. ~0.7 CPU-h.
+- Next slice (result-import.md Stage 4 exit, Stage 5): raise T-386 to the rung check_results derives
+  (review of 7 Dec named V3/C3): new evidence entry, verifier entry, T-386 fields, source-coverage, views
+  and data pin. Open point: no packet retains the Lean source at 07ca718 (the 1117 packet is at 258736fc
+  without the 8 StripMeasure modules); a verifier entry needs the 103 files retained (Apache-2.0) or an
+  acquisition record. Stage 7 follow-up reply on issue 1144 owed after that.
