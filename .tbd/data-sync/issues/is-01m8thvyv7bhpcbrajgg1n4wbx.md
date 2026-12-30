@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 359
+version: 360
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -194,7 +194,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T11:24:43.888Z
+updated_at: 2026-12-30T12:03:49.089Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -406,3 +406,22 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
 - For the owner: rung for s(720); credit and family order; registering the structural statements;
   a review of issue 1450 next?; does the audit serve 1496 and 1498?; second method or reader; sending the
   reporter the review's questions.
+
+## 30 Dec ~12:20Z
+
+- PR 1509 merged (review of issue 1434, lane-r1434, head 281b7518, 15 success / 44 skipped,
+  packing-required success, clean; 75 files, review document and packet only). think-nbqv closed.
+  Verdict: nothing false or weaker than stated. Custody holds (2,681 digests). Author's replay PASS on 310
+  shared certificates. Project clean room decided all 11 boards behind the author's 19 counts and 5 more
+  (13 further rows); 8 periodic rows verified given one hand lemma; 383 periodic rows with a wall cut or
+  join and 34 strict/chord/core rows replayed from the author's program only. 12 of 12 negative controls
+  refused. About 15 CPU-h.
+- Supersession by rung: 8 counts are passed by a verified entry (T-454 with G-007; 627 and 678 already when
+  the issue was filed, against the author's list of 19). At the other 449 counts only V0/C0 entries
+  (T-592 22, T-550 235, T-585 192) pass the claim; issue 1290's bound exceeds the largest verified bound
+  there by 0.0038 to 0.1043. The owner-account reply of 30 Dec ("no new registration needed") compares
+  against the whole record including V0/C0.
+- For the owner: registration and rung of the 32 / 8 / 417 rows; whether a verified smaller bound stands
+  beside a reported larger one; how the superseded rows are recorded; wait for think-cq12 and think-rgn5?;
+  audit of the wall-cut and join lemmas (383 rows); credit; second review; closing; the entry of issue 1290.
+- Records note for issue 1434 still owed (records lane rec1230b is on 1424/1512/1513; next pass).
