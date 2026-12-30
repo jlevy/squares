@@ -5,7 +5,7 @@ title: "Stage 7 records for PR 1504 (6bccd857cf): the 17 replies and six closes 
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: coord-1225
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-30T02:30:14.546Z
-updated_at: 2026-12-30T03:18:43.112Z
+updated_at: 2026-12-30T03:40:46.450Z
 started_at: 2026-12-30T02:30:19.988Z
 ---
 
@@ -51,3 +51,6 @@ started_at: 2026-12-30T02:30:19.988Z
   All four papers are byte-identical against origin/main.
 
 Not done here: DATA_REVISION is not re-pinned; no push or PR.
+
+2026-12-30 (coord-1225), from review B of PR 1507 (suggestion, pre-existing, not changed by the PR): T-594's lineage. K1's parenthetical says what n636/SOURCES.md at 56662d39 says, that the corner pattern is from the 493-square layout of Chilton's kit v193, rebuilt with rational centres and rotations. The same SOURCES.md table cell also says "SquareMath credits the underlying construction to Frits Göbel", and T-594's construction credits do not name him. attribution.md keeps every supported link of a chain through an intermediate author. Whether T-594's credits add Göbel is an owner credit decision; nothing is changed until it is made.
+blocked_on: owner

@@ -5,7 +5,7 @@ title: "Import the pointer of #1488: 23 shorter public Kaggle packings as exact 
 kind: task
 status: in_progress
 priority: 2
-version: 8
+version: 9
 delegate: coord-1225
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01manxmttnaxjg8ep9zygxpgd5
 hold: null
 hold_until: null
 created_at: 2026-12-29T01:59:56.010Z
-updated_at: 2026-12-30T03:18:47.479Z
+updated_at: 2026-12-30T03:40:47.648Z
 started_at: 2026-12-29T02:00:14.207Z
 ---
 JoostdeWinter's archive of exact rational Witness/v2 files for 23 public Kaggle packings by other people, each at least 0.0003 below the record of 28 December 2026; credit belongs to the Kaggle authors.
@@ -120,3 +120,6 @@ Against the record, margins (record less exact side): T-401 0.002484309 (303); T
 (785), 0.000832716 (809), 0.000325042 (851), 0.002607206 (856), 0.002887629 (874),
 0.002330033 (909), 0.000774665 (917). per_n.csv's L_lb is below L_ours at 16 of the 19
 (all but 366, 909, 917), matching the comment's "at least 16".
+
+2026-12-30 (coord-1225), from review B of PR 1507 (suggestion): declared AI assistance. attribution.md asks records and READMEs to preserve declared AI assistance "in the source's own terms". T-581 and T-582 name the producer's model. The version 335 packet README and #1488's entry say the comment names two models and that the record does not repeat them. If the owner registers version 335's packings, the decision should say whether their entries follow T-581's precedent or record why the names are withheld.
+blocked_on: owner
