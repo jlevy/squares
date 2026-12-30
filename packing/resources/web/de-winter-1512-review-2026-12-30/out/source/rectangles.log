@@ -1,0 +1,18 @@
+# 2026-12-30T09:32:21Z python3 -IB rectangles.py
+# sha256 68875d8da1f00508a3a0da72deb7717f91c087e93f47150a2584d134a42c8176
+Side 27. Checked all 351 ordered sizes a <= b, 2 <= a,b <= 27
+Minimum outside the four exceptions (5230119435265, (2, 5)) in units of 1/2473901162496
+d 3 maximum remaining 33 at 6 by 6 upright at 27 at least 693
+d 4 maximum remaining 106 at 10 by 11 upright at 27 at least 619
+d 5 maximum remaining 251 at 16 by 16 upright at 27 at least 473
+d 6 maximum remaining 414 at 20 by 21 upright at 27 at least 309
+d 7 maximum remaining 545 at 23 by 24 upright at 27 at least 177
+d 8 maximum remaining 642 at 25 by 26 upright at 27 at least 79
+d 9 maximum remaining 693 at 26 by 27 upright at 27 at least 27
+C9. Checked all 153 ordered sizes 2 <= a <= b <= 18 and 18 strip identities
+Smallest deficit outside the four exceptions 314244676 / 150994944
+Smallest deficit for b >= 28 and a >= 5 in these units 607605335
+C9 rectangular extension 1359407904 / 150994944 and thin-rectangle bound checked
+PASS arithmetic only. Read ALIGNMENT.md for the geometry and dependencies.
+# user 0.120 s, sys 0.004 s, wall 0.125 s
+# exit 0

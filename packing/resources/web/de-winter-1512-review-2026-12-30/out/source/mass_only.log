@@ -1,0 +1,6 @@
+# 2026-12-30T09:32:22Z python3 -IB replay.py --mass-only
+# sha256 d012e3cf06ee6e4e0a06323bd25b16787d2fa9df1dbf28e469418377fd6da2b2
+M = 445301986169899/618475290624   720 - M = 223079381/618475290624
+Files and mass checked. Coverage was skipped.
+# user 0.052 s, sys 0.012 s, wall 0.065 s
+# exit 0

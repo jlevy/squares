@@ -1,0 +1,17 @@
+# The corpora of exact values built by r1512_diff.py (not kept: OR-18). Seeds, tables, sizes, SHA-256.
+# name  table  table_sha256  seed  boxes  exact_squares  cpu_seconds_to_build  bytes  sha256
+side27 side27.txt 4377dbe0ab417003666fd1c30e2d3ac9feaa6eea3d8fffe5705269c684c38da9 1512 11702 67414 688.4 7752958 fa5251f29393ed7975d3aac0910039dfd0d354733b2fd842fb7f061e26dbae1e
+rough rough-8.txt fa38899a8b07f53591991c22ce9b224e4394d52cd57502582e2aeda70b559a61 1513 4600 27100 283.2 3120065 3b00f3711074c04faf152a36466ab01f16f0b4aecbb10bf627b4164033ca7560
+stripe stripe-8.txt a7997bd5759522482d574bb2c256997793feb95570c6a7eb89e86009273639c6 1514 3000 15000 157.8 1775791 1f880b68e18e4be886b7dc542de05c6487e2f81075c075061e3dcd704576b748
+level level-8.txt 5963e415c6582a2cef9e44f46347acab2e922eb5f1506db1c3c6943f215fa2ac 1515 2100 10200 105.8 1223274 2c46f2123d275334ebdca692612e560acc52c3c467f13edc85a2bbce86d6befe
+lattice lattice-8.txt 1d6c9dd124886866d0e14fc2c56bc385d04ce18bcb3d659f337c31fd355dd72c 1516 3900 24000 273.8 2757046 04e7b2aaba26a15ad8fe8121891682158f73be234c99fc9c675c418ab6c97864
+holes pinhole-8.txt 2d3937b5dd30e6146df403d76aec883eeb84afe56462a26af9a97e03ec5bb2c4 1517 3000 33000 386.4 3140626 2ad9611040719a854558b7ed055915d09ee492bfc071c20c325151e508d54d64
+
+# Commands (SPOT is the directory of the 1424 packet's programs):
+# corpus side27.txt   SHIM 1512 OUT 2500 1500 600 2500 2000 2000 600
+# corpus rough-8.txt  SHIM 1513 OUT 1200 400 300 0 1200 1200 300
+# corpus stripe-8.txt SHIM 1514 OUT 600 300 600 0 300 300 900
+# corpus level-8.txt  SHIM 1515 OUT 300 100 600 0 100 100 900
+# corpus lattice-8.txt SHIM 1516 OUT 1500 300 0 0 600 1500 0
+# holes  pinhole-8.txt SHIM 1517 OUT 3000 53 53
+# SHIM is the eight-lane build of r1512_shim.c against the unchanged verify.c.

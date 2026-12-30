@@ -1,0 +1,14 @@
+# 2026-12-30T09:32:21Z python3 -IB rectangle/corners.py
+# sha256 bf6cb115f952e79435840d2329030caf2a2bbfee27270aa286878654096a653a
+tilt bound 3 33
+tilt bound 4 106
+tilt bound 5 251
+tilt bound 6 414
+tilt bound 7 545
+tilt bound 8 642
+tilt bound 9 693
+direct mesh sums: 676 side-27 rectangles, counting both orders
+C9 corner sums: 3481 sizes through 60 and four extended rectangles
+PASS arithmetic. The two geometric covering premises require separate proofs.
+# user 0.116 s, sys 0.024 s, wall 0.140 s
+# exit 0

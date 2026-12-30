@@ -1,0 +1,7 @@
+# 2026-12-30T09:32:36Z python3 -IB audit/clip.py
+# sha256 d518c17984c223e0a4117aaf22cfc0cd5c8d0472a24c591d5944cb8bdf1fbaa0; probe.c 7af2cc536b6aef89db2d68242bb284e111096376805cce6aa1ca2b0ac5f8d95a
+Poses 777 positive lower bounds compared 5439
+Least mass and narrowest comparison slack rounded for display 1.000002218168954 1.45645560291875e-10
+PASS exact clipping samples. Run replay.py separately for the full theorem.
+# user 4.242 s, sys 0.108 s, wall 4.704 s
+# exit 0

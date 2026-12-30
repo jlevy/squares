@@ -1,0 +1,9 @@
+{
+ "tested": 20000,
+ "least_exponent_of_u0": -44.0,
+ "pairmin_gave_no_value": 0,
+ "pairmin_above_the_least_of_its_integrand": 0,
+ "largest_excess_ticks": 0,
+ "largest_excess_within_the_tolerance_of_4_ticks": 1,
+ "examples": []
+}

@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M21)
+@@ -149 +149 @@
+- int lo=(int)max64(1,(x-rx+ONE-1)>>F),hi=(int)min64(n-1,(x+dx+rx)>>F);
++ int lo=(int)max64(1,(x+ONE-1)>>F),hi=(int)min64(n-1,(x+dx)>>F);

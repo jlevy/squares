@@ -1,0 +1,8 @@
+--- verify.c
++++ verify.c (M23)
+@@ -285 +285 @@
+-      i64 rel = ((xt + xe) >> 1), pm = cells[c].p + to64(((i128)a * rel) >> (F - E));
++      i64 rel = xt, pm = cells[c].p + to64(((i128)a * rel) >> (F - E));
+@@ -341 +341 @@
+-      i64 rel = ((xt + xe) >> 1), pm = cells[c].p + to64(((i128)a * rel) >> (F - E));
++      i64 rel = xt, pm = cells[c].p + to64(((i128)a * rel) >> (F - E));

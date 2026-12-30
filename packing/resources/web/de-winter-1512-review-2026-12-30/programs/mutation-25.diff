@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M25)
+@@ -401 +401 @@
+-  i64 a = max64(w + 6 * p->u0, p->Y0 + p->S0), o = w - (p->Y0 + p->SC0 - 6 * p->u1), b = p->Y0 + p->SC0;
++  i64 a = max64(w + 12 * p->u0, p->Y0 + p->S0), o = w - (p->Y0 + p->SC0 - 3 * p->u1), b = p->Y0 + p->SC0;

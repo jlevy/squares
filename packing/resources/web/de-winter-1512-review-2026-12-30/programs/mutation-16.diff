@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M16)
+@@ -486 +486 @@
+-#define COTREM(DD, EX) (12 * th2 + (EX) + to64(shup((i128)shup((i128)A * A, 30) * sat(cdiv((i128)(DD) << 60, sig)), 30)) + mix + grad)
++#define COTREM(DD, EX) (mix + grad)

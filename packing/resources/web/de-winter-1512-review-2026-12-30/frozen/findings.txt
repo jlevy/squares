@@ -1,0 +1,88 @@
+Findings of the stage 4 review of issue 1512 (lane-r1512, bead think-jxhi), frozen
+2026-12-30 before the review document was finished. Every number is from a receipt
+under out/ of this packet. The review's F-numbers follow these.
+
+F1  Complete runs. replay.py, unmodified, one thread, empty environment, no network,
+    gcc 13.3.0: eight-lane path 274,908,440 bounds, 138,705,365 accepted, 545,902
+    skipped, least 4,332 ticks, no open box, exit 0, 650 CPU-s; scalar path
+    293,439,574 bounds, 147,968,795 accepted, 550,176 skipped, least 1,787 ticks, no
+    open box, exit 0, 780 CPU-s. Both print PROVED: s(27^2-9) = s(720) = 27 and the
+    driver's PASS line. Every cumulative count of the 14 start columns equals
+    replay.log and scalar.log.
+F2  Identity. Commit 7577cdc91669bc8c8fbb7403019f7b5c915b40e2, folder tree
+    b92e4e1c3c2823431156ce396c28dbe15e718f8a, 46 files; SHA256SUMS 45 of 45.
+F3  Mass 445301986169899/618475290624; 720 less it 223079381/618475290624; by
+    r1424_spot.py, the C loader and replay.py --mass-only. Deficit class c = 9.
+F4  Lineage. verify.c differs from asa.jp's audited verify_exact.c (b6b4fd2e...) in 547
+    lines of diff; of 79 top-level definitions 43 are the same text, 26 changed, 10 in
+    neither (jump_init, crossings, sharp and the jump tables among them). The text
+    between '#include <stdint.h>' and '#ifndef NO_MAIN' has SHA-256 11edeab8...283b in
+    the checkers of s720, s891_s1671 (issue 1496), s775_s832 (issue 1498) and s1590;
+    whole-file diffs 7, 36 and 7 lines. None of those is reviewed on main. Against de
+    Winter's faster check of issue 1416 (cover.h and search.c): crossings, sharp,
+    jump_init, bound, search absent; edge 665 of 691 tokens, prepare 1,149 of 1,473.
+F5  Reading: no defect found. Domain and symmetry, the loader, the area value and its
+    gradient, crossings in both paths, the signed reduction (derived again from
+    AllTilts.md lines 96 to 125), sharp, the variation terms, the one-sided remainders,
+    pairmin, bound, search, the passage to tilt 0.
+F6  Rounding. CHECK24.md allows 281,088 ticks (2,048 + 262,144 + 4,096 + 4,096 + 8,192
+    + 512) against SLACK 1,048,576. Measured: returned bound plus SLACK within 13 ticks
+    of an exact value at worst; area value at 2,600 point boxes within +14 and -17.
+F7  Bounds against exact values. Six corpora, 28,302 boxes, 176,714 exact squares,
+    both paths: 0 violations. Largest fall of the area part over its allowance: 0.890
+    (certificate), 0.990 (rough), 0.981 (lattice), 0.9999 (holes). pairmin: 180,000
+    argument sets, never above the least of its integrand.
+F8  Planted errors. 29 copies, both paths, six corpora: 27 detected. Not detected: M18
+    (no bound differs on 22,302 boxes of four corpora; pairmin equal on 180,000 sets;
+    by reading the removed line only adds candidates) and M24 (conservative by
+    construction: the lane's slip). M06 only on the holes corpus (8 boxes of 3,000),
+    M15 only there (15 and 10). M06, M07, M26 change the eight-lane path only.
+F9  Damaged tables. Not covers by exact scans, and open boxes in the checker:
+    block (6,6) -3 ppm (limit -1.45e-6; one start box, both paths), block (6,6) -30 ppm
+    (43), block (3,9) -30 ppm (23 at the cap), block (12,12) -30 ppm (17 at the cap),
+    corner block emptied (24), line 1 -1 permil (14 at the cap), line 13 -1 permil (92
+    at the cap), cells times 999/1000 (29). Still a cover by the scans, and accepted on
+    its column: block (0,0) -30 ppm. Refused on reading: asym, negative, large, short,
+    header scale halved, mesh, extra, scale 2^15, side 26, cells times 1001/1000
+    (c = 8), line 1 emptied (c = 29, message 'insufficient deficit'). One more newline:
+    accepted by verify.c, refused by the driver's digest.
+F10 Sanitizers. gcc address and undefined-behaviour, columns 0, 12, 13, both paths: no
+    invalid access; counts equal the complete runs'; one leak report in the scalar
+    build, 23,514,624 bytes allocated at verify.c:114. clang 18 with traps on unsigned
+    overflow, unsigned shift and implicit conversion, same columns, both paths: no trap.
+F11 Outside the checker. 1,557,504 upright one-sided limits, none below 1, least excess
+    5785291/2473901162496; small-tilt limit at 97,969 starts, least excess
+    1864951/2473901162496 at cells (144,144), equal to the folder's upright.log; 10,896
+    exact squares, none below 1. The folder's clip.py: 777 poses, 5,439 comparisons, its
+    logged output.
+F12 CHAINS.md sections 1 and 2 read step by step; the proof is complete; four points
+    written out. The chain statement and 'both directions from 725' depend on the
+    side-27 certificate only. H = 465109856748 (lines 13 and 14); M + H/D = 724.512.
+F13 ALIGNMENT.md sections 1 to 3 read step by step; four points written out. For
+    a, b <= 27 the statement depends on the side-27 certificate only; for a side of 28
+    or more on asa.jp's covering theorem for the C9 pattern at every side from 38
+    (issue 1450, V0/C0 on main, no review; the folder reran one start column of 19).
+F14 Facts recomputed by r1512_facts.py from the two tables: H; the 60 entries of the
+    chain table; 351 restricted deficits, least 1873240733401/1236950581248 at 2 x 2,
+    least outside the four exceptions 5230119435265/2473901162496 at 2 x 5; the table
+    of remaining sizes for d = 1 to 9; C9: unit 150994944, formula equal to the cell sum
+    for 435 sizes, 314244676, 502602727, 689174352, 607605335; line cover 667/192,
+    899/192, 667/96. The folder's four programs give their logged output here.
+F15 Family statement. Only k = 27 examined. k = 28, 29: issue 1498; 30: issue 1496; 31:
+    issue 1490; 32 and up: issue 1450; each V0/C0 on main.
+F16 Beyond the issue: ALIGNMENT.md Theorems 2 and 3 and the grid counts, LONG.md. Read;
+    LONG.md once, not step by step.
+F17 Small things: verify.c:615 refuses a lighter table as 'insufficient deficit';
+    the premises h <= 1/2 cell and h_theta <= 1/64 are asserted nowhere near
+    verify.c:362; unsigned arithmetic at verify.c:154-162 and 236-252 outside the
+    driver's traps; the lanes of verify.c:164-232 outside every trap; a failing table
+    can take far longer to refuse than the certificate to pass; the corner cells
+    [0, 1/2)^2 of the certificate are zero.
+F18 The lane's slips: M24; the lattice table did not expose M15; the first level table
+    was too heavy; a block across the midline cannot be planted; the first curve boxes
+    were wider in tilt than the search's.
+F19 Disclosure: reviewer Claude; the reporter's work GPT-6.3 Astra by the issue; the
+    reporter's second check Claude Opus 5.6 by the issue, none of whose output is used.
+
+No text in the fetched material tried to instruct the reviewer.
+CPU: about 7,100 s (2.0 CPU-hours) of a limit of 15 hours.

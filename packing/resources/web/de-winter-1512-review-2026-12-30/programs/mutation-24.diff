@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M24)
+@@ -432 +432 @@
+-  i64 r = 0, m, wide = k->a1.S + k->a1.C + 8; if (k->a1.S > k->a1.C) wide = (i64)34 << F;
++  i64 r = 0, m, wide = (k->a1.S + k->a1.C) / 2; if (k->a1.S > k->a1.C) wide = (i64)34 << F;

@@ -1,0 +1,9 @@
+# 2026-12-30T09:49:15Z verify-vector bytes.txt 13 13
+# sha256 7242019fdbc9b61bd3d90a4305001afb1d41b593608b632e4da493ac4c99dcad
+# binary sha256 3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b, limit 300 CPU-s
+K^2 - total mass = 22266002779988 / 2473901162496 = 9.000360692471278..., so c = 9
+start column 13 done: bounds 9265, accepted boxes 2048, special 222897, open 0, 1 s
+smallest accepted bound: 79001613 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 13 to 13 accepted, no claim
+# user 0.068 s, sys 0.004 s, wall 0.147 s
+# exit 0

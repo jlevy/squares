@@ -1,0 +1,28 @@
+{
+ "corpus": "corpus-holes.json",
+ "table_sha256": "2d3937b5dd30e6146df403d76aec883eeb84afe56462a26af9a97e03ec5bb2c4",
+ "side": 8,
+ "mesh": 24,
+ "slack": 1048576,
+ "eight_lane_path": 0,
+ "by_kind": {
+  "hole": {
+   "boxes": 3000,
+   "returned_bounds": 3000,
+   "returned_positive": 0,
+   "returned_least_exact_minus_bound": 1048579,
+   "paired_bounds": 3000,
+   "paired_positive": 0,
+   "paired_least_exact_minus_bound": 1048579,
+   "first_order_bounds": 2543,
+   "first_order_positive": 0,
+   "first_order_least_exact_minus_bound": 1048586,
+   "area_boxes": 3000,
+   "area_least_exact_minus_bound": 1048579.0,
+   "area_largest_fall_over_allowance": 0.9999205503155052
+  }
+ },
+ "violations": 0,
+ "first_violations": [],
+ "cpu_seconds": 0.3
+}

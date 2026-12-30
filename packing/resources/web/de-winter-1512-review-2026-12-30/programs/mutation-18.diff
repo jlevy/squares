@@ -1,0 +1,4 @@
+--- verify.c
++++ verify.c (M18)
+@@ -415 +414,0 @@
+-  ws = max64(ws, p->Y0 + p->C1 - 6 * p->u0);

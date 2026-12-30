@@ -1,0 +1,24 @@
+{
+ "corpus": "corpus-holes.json",
+ "table_sha256": "2d3937b5dd30e6146df403d76aec883eeb84afe56462a26af9a97e03ec5bb2c4",
+ "slack": 1048576,
+ "boxes": 3000,
+ "boxes_where_a_bound_differs": 0,
+ "boxes_where_V_differs": 0,
+ "largest_difference_of_a_bound_ticks": {
+  "returned": 0,
+  "paired": 0,
+  "first_order": 0,
+  "area_value": 0
+ },
+ "boxes_where_the_second_checker_is_higher": {
+  "returned": 0,
+  "paired": 0,
+  "first_order": 0
+ },
+ "variation_V_ticks_per_unit": {
+  "largest_fall": 0,
+  "largest_rise": 0
+ },
+ "least_ratio_of_V": 1.0
+}

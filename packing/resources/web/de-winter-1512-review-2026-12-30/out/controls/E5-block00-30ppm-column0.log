@@ -1,0 +1,9 @@
+# 2026-12-30T09:55:46Z verify-vector block00-30ppm.txt 0 0
+# sha256 7153aa5cc0b5f63fb2879ad9da32ef9f01c87b6348ed76b5c2db61a219909343
+# binary sha256 3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b, limit 900 CPU-s
+K^2 - total mass = 22266003569724 / 2473901162496 = 9.000361011698259..., so c = 9
+start column  0 done: bounds 24655441, accepted boxes 12427578, special 18013, open 0, 61 s
+smallest accepted bound: 53443 ticks of 1/(576*2^44)
+PARTIAL RUN: columns 0 to 0 accepted, no claim
+# user 57.062 s, sys 0.039 s, wall 61.148 s
+# exit 0

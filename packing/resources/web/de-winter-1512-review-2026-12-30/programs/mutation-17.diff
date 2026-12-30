@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M17)
+@@ -487 +487 @@
+-#define TANREM(NUM, DD) (to64(shup((i128)th2 * ((to64(NUM) << 20) + to64(shup((DD), F - 22))), 21) + mixt + grad))
++#define TANREM(NUM, DD) (mixt + grad)

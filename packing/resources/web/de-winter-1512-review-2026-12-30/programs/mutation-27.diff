@@ -1,0 +1,8 @@
+--- verify.c
++++ verify.c (M27)
+@@ -131 +131 @@
+-        pairs[z*n*n+i]=(up<<32)|dn;
++        pairs[z*n*n+i]=m;
+@@ -133 +133 @@
+-        jump[z][i]=max64(p[j],max64(p[max64(0,j-d)],p[min64(n-1,j+d)]));
++        jump[z][i]=p[j];

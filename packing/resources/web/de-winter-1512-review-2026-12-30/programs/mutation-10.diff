@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M10)
+@@ -320 +320 @@
+-      J+=jj; W+=jj*coef;
++      J+=jj;
