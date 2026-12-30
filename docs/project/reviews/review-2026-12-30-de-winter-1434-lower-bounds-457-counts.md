@@ -30,7 +30,7 @@ side $L$, and since a least side is attained, $s(n) > L$.
 | `SHA256SUMS` | SHA-256 `8112dfc7…2ec3e`; 2,681 of 2,681 lines equal the files written out of Git at the pin |
 | The table, `best.csv` | SHA-256 `e5c2e092…9d91`; 817 rows, of which the issue names 457 |
 | The issue as read | body SHA-256 `9bd67a1f…727c`, the same body as on 24 December; comments `8137365255` (owner’s account, 28 December), `8183216470` (author, 29 December) and `8213714781` (owner’s account, 30 December, 07:32 UTC) |
-| The record | `main` at `e9efff9b6e`, and unchanged in what is compared here since `8341927b10`; `packing/frontier/results.yaml` SHA-256 `def57e3c…3f6d` |
+| The record | `main` at `6f197db66b`, and unchanged in what is compared here since `8341927b10`; `packing/frontier/results.yaml` SHA-256 `def57e3c…3f6d` |
 
 **Reviewer:** the blind stage 4 review lane `lane-r1434` (bead `think-nbqv`), an AI
 agent; see [AI Statement](#ai-statement).
