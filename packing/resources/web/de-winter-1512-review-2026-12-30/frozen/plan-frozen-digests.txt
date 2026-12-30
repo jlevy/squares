@@ -1,0 +1,6 @@
+# Frozen before any long run and before the proof texts were read (lane-r1512, issue 1512).
+# 2026-12-30T09:00:53Z; main at 57f524a7e9
+be04528183ada68fd94697c8f6b75497d5041d726a475178f667d97953beac3a  programs/plan.md
+d5c363e4e582fbba3de44999f2d5b6bc6661f97145601d91243ba12618bf595a  programs/controls-plan.json
+789f6d7e609a4cb8797435f7a8db22a4f7b26601ee8d113fea013f3ad2b4266c  programs/issue-1512.json
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  programs/issue-1512-comments.json
