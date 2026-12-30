@@ -1,0 +1,5 @@
+# 2026-12-30T09:32:22Z python3 -IB rectangle/check_c9.py --hashes-only
+# sha256 b3ace7a06f5174fea20e9a6cd285a6bfe250de08a22b9888209caa427b6c3d78
+Pinned C9 source and table match. Skipped the geometric proof.
+# user 0.041 s, sys 0.000 s, wall 0.041 s
+# exit 0

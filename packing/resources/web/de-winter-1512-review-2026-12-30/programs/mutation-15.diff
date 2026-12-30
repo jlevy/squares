@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M15)
+@@ -160 +160 @@
+- unsigned ryo=first?1:(unsigned)(ry>>(F-22))+2;
++ unsigned ryo=1;

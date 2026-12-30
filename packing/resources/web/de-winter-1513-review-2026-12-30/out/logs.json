@@ -1,0 +1,1514 @@
+{
+ "summary": {
+  "replayed_lines": 96,
+  "distinct_tables": 92,
+  "every_line_equals_the_folder_logs": true,
+  "lines_with_no_log_in_the_folder": [],
+  "lines_that_differ": [],
+  "area_tables": 22,
+  "area_roots": 6888,
+  "area_nodes": 565107400,
+  "area_leaves": 304261612,
+  "area_least_minimum_minus_2_48": 32,
+  "new_periodic_tables": 10,
+  "new_periodic_regions": 3936417,
+  "new_periodic_boxes": 57499004,
+  "earlier_periodic_tables": 60,
+  "earlier_periodic_regions": 23031036,
+  "earlier_periodic_boxes": 257586111,
+  "sum_of_reported_seconds": 3046.2
+ },
+ "rows": [
+  {
+   "table": "A-442-21.1544",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    84,
+    12456589,
+    6719094,
+    281474976712310
+   ],
+   "logs_of_the_folder": [
+    "A-442-21.1544.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-50-7.45",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    84,
+    18361449,
+    9549748,
+    281474976710747
+   ],
+   "logs_of_the_folder": [
+    "A-50-7.45.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-627-25.1497",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    336,
+    14252842,
+    7458923,
+    281474976712340
+   ],
+   "logs_of_the_folder": [
+    "A-627-25.1497.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-677-26.1248",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    336,
+    23340805,
+    12514452,
+    281474976711119
+   ],
+   "logs_of_the_folder": [
+    "A-677-26.1248.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-787-28.1515",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    336,
+    65980018,
+    36467704,
+    281474976710733
+   ],
+   "logs_of_the_folder": [
+    "A-787-28.1515.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-844-29.1463",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    336,
+    64892995,
+    35992420,
+    281474976710720
+   ],
+   "logs_of_the_folder": [
+    "A-844-29.1463.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-902-30.1249",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    336,
+    22220489,
+    11725635,
+    281474976710973
+   ],
+   "logs_of_the_folder": [
+    "A-902-30.1249.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-903-30.1415",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    336,
+    61349171,
+    33944157,
+    281474976710733
+   ],
+   "logs_of_the_folder": [
+    "A-903-30.1415.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-962-31.1048",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    336,
+    39753398,
+    21422288,
+    281474976710908
+   ],
+   "logs_of_the_folder": [
+    "A-962-31.1048.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-963-31.1209",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    336,
+    32281380,
+    17160470,
+    281474976711146
+   ],
+   "logs_of_the_folder": [
+    "A-963-31.1209.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-964-31.1369",
+   "replay": "e0-update.log",
+   "kind": "area",
+   "fields": [
+    336,
+    63999775,
+    35412678,
+    281474976710688
+   ],
+   "logs_of_the_folder": [
+    "A-964-31.1369.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.153-5829d1",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    581862,
+    7581108,
+    41
+   ],
+   "logs_of_the_folder": [
+    "W-21.153-5829d1.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.1572-6187e4",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    377382,
+    6059652,
+    37
+   ],
+   "logs_of_the_folder": [
+    "W-21.1572-6187e4.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.158-f8df16",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    377382,
+    6611098,
+    38
+   ],
+   "logs_of_the_folder": [
+    "W-21.158-f8df16.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.1636-b2a9c0",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    376698,
+    6222923,
+    34
+   ],
+   "logs_of_the_folder": [
+    "W-21.1636-b2a9c0.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.1638-bef674",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    376698,
+    5732416,
+    34
+   ],
+   "logs_of_the_folder": [
+    "W-21.1638-bef674.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.175-d89355",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    376038,
+    5519746,
+    41
+   ],
+   "logs_of_the_folder": [
+    "W-21.175-d89355.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.1763-8ba504",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    376038,
+    5858144,
+    50
+   ],
+   "logs_of_the_folder": [
+    "W-21.1763-8ba504.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.1775-47504e",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    376038,
+    4969808,
+    40
+   ],
+   "logs_of_the_folder": [
+    "W-21.1775-47504e.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.1976-4a5632",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    378090,
+    4780057,
+    42
+   ],
+   "logs_of_the_folder": [
+    "W-21.1976-4a5632.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "W-21.219-4b4baa",
+   "replay": "e0-update.log",
+   "kind": "periodic",
+   "fields": [
+    340191,
+    4164052,
+    44
+   ],
+   "logs_of_the_folder": [
+    "W-21.219-4b4baa.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-50-7.45",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    84,
+    18361449,
+    9549748,
+    281474976710747
+   ],
+   "logs_of_the_folder": [
+    "A-50-7.45.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-442-21.1544",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    84,
+    12456589,
+    6719094,
+    281474976712310
+   ],
+   "logs_of_the_folder": [
+    "A-442-21.1544.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-485-22.1474",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    11413017,
+    5899150,
+    281474976714042
+   ],
+   "logs_of_the_folder": [
+    "A-485-22.1474.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-530-23.141",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    7952032,
+    4110553,
+    281474976711884
+   ],
+   "logs_of_the_folder": [
+    "A-530-23.141.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-577-24.1352",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    11672297,
+    5994252,
+    281474976712887
+   ],
+   "logs_of_the_folder": [
+    "A-577-24.1352.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-626-25.1298",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    15537660,
+    8074349,
+    281474976712443
+   ],
+   "logs_of_the_folder": [
+    "A-626-25.1298.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-677-26.1248",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    23340805,
+    12514452,
+    281474976711119
+   ],
+   "logs_of_the_folder": [
+    "A-677-26.1248.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-730-27.1202",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    11651671,
+    6046383,
+    281474976711109
+   ],
+   "logs_of_the_folder": [
+    "A-730-27.1202.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-785-28.116",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    11542487,
+    6023148,
+    281474976713717
+   ],
+   "logs_of_the_folder": [
+    "A-785-28.116.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-842-29.112",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    14048209,
+    7284545,
+    281474976713067
+   ],
+   "logs_of_the_folder": [
+    "A-842-29.112.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-901-30.1083",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    13895781,
+    7263143,
+    281474976711267
+   ],
+   "logs_of_the_folder": [
+    "A-901-30.1083.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-962-31.1048",
+   "replay": "e0-capacity.log",
+   "kind": "area",
+   "fields": [
+    336,
+    39753398,
+    21422288,
+    281474976710908
+   ],
+   "logs_of_the_folder": [
+    "A-962-31.1048.log",
+    "repeat.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-578-24.1559",
+   "replay": "more-area-1501.log",
+   "kind": "area",
+   "fields": [
+    336,
+    13140720,
+    6632264,
+    281474976711895
+   ],
+   "logs_of_the_folder": [
+    "A-578-24.1559.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-786-28.1337",
+   "replay": "more-area-1501.log",
+   "kind": "area",
+   "fields": [
+    336,
+    13594302,
+    7160033,
+    281474976714566
+   ],
+   "logs_of_the_folder": [
+    "A-786-28.1337.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "A-843-29.1292",
+   "replay": "more-area-1501.log",
+   "kind": "area",
+   "fields": [
+    336,
+    21770313,
+    11406223,
+    281474976710751
+   ],
+   "logs_of_the_folder": [
+    "A-843-29.1292.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.424",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    362010,
+    4444892,
+    44
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.424.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.44",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    359463,
+    3367543,
+    50
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.44.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.4428",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    358662,
+    3665531,
+    44
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.4428.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.4602",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    358662,
+    3663060,
+    42
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.4602.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.4766",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    359463,
+    3759940,
+    40
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.4766.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.4916",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    359463,
+    4059321,
+    46
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.4916.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.509",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    360282,
+    3665790,
+    44
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.509.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.5108",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    360282,
+    3942629,
+    53
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.5108.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.5266",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    360282,
+    3702222,
+    52
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.5266.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.5426",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    359463,
+    4006297,
+    42
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.5426.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.56",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    358662,
+    4100615,
+    43
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.56.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.574",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    374538,
+    3879974,
+    41
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.574.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.584",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    374538,
+    4314839,
+    43
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.584.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.6022",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    374538,
+    3994273,
+    38
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.6022.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.623",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    375006,
+    3778612,
+    38
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.623.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.64",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    383733,
+    4258978,
+    43
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.64.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.6536",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    383733,
+    4099786,
+    46
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.6536.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.6672",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    383733,
+    4201806,
+    43
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.6672.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.68",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    383733,
+    4310806,
+    44
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.68.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.6834",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    383733,
+    4300781,
+    51
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.6834.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.699",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    383733,
+    4039764,
+    43
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.699.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.709",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    383733,
+    4001285,
+    41
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.709.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.7224",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    365997,
+    3985914,
+    52
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.7224.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.7378",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    365997,
+    3829519,
+    39
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.7378.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.75",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    391356,
+    3611440,
+    44
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.75.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.7614",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    379116,
+    3935340,
+    43
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.7614.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.7758",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    379116,
+    4120017,
+    46
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.7758.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.7912",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    379116,
+    4296623,
+    46
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.7912.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.8",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    379116,
+    4500322,
+    51
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.8.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.806",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    379116,
+    4285174,
+    50
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.806.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.8218",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    379116,
+    4661564,
+    44
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.8218.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.84",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    379116,
+    4344588,
+    41
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.84.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.857",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    379116,
+    4150155,
+    39
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.857.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.872",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    382656,
+    3834864,
+    37
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.872.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.88",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    402633,
+    4247216,
+    40
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.88.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.8852",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    402633,
+    4456010,
+    38
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.8852.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.8996",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    402633,
+    4673973,
+    45
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.8996.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.9174",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    402633,
+    4757871,
+    40
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.9174.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.92",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    402633,
+    4483232,
+    41
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.92.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.933",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    402633,
+    4477414,
+    40
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.933.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.9478",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    393993,
+    5362346,
+    38
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.9478.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "16.96",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    393993,
+    5723090,
+    37
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/16.96.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.24",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    391347,
+    4313768,
+    44
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.24.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.2612",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    376191,
+    4073548,
+    45
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.2612.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.2774",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    375498,
+    3788927,
+    47
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.2774.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.28",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    376191,
+    3864406,
+    42
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.28.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.2946",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    419970,
+    4066750,
+    41
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.2946.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.316",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    419970,
+    4294103,
+    50
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.316.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.32",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    419970,
+    4377047,
+    39
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.32.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.34",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    419970,
+    4040393,
+    40
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.34.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.3568",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    419970,
+    4830988,
+    42
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.3568.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.3714",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    419970,
+    4920453,
+    40
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.3714.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.375",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    438813,
+    4347203,
+    37
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.375.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.388",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    411501,
+    4476429,
+    50
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.388.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.4",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    411501,
+    4513035,
+    43
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.4.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "17.4068",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    411501,
+    4554226,
+    39
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/17.4068.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "21.17",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    376038,
+    6246560,
+    50
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/21.17.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "21.1936",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    378090,
+    6008857,
+    46
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/21.1936.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "21.21",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    340191,
+    4719906,
+    51
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/21.21.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  },
+  {
+   "table": "21.2148",
+   "replay": "more-historical.log",
+   "kind": "periodic",
+   "fields": [
+    340191,
+    4854096,
+    41
+   ],
+   "logs_of_the_folder": [
+    "earlier-profiles/21.2148.log"
+   ],
+   "equal_to_every_log": true,
+   "differing_logs": []
+  }
+ ]
+}

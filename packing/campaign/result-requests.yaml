@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-29'
+last_reviewed: '2026-12-30'
 issues:
 - number: 420
   title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -64688,7 +64688,7 @@ issues:
   summary: 'Notes that 457 raised lower bounds from #1290 (JoostdeWinter/square-packing lower_bounds_dec16/,
     n = 442..1000) remain unregistered; narrowed by the author on 29 December to 19 counts, all 19 of
     which are now strictly beaten on main by T-592 (17 counts) and T-454 via G-007 border steps (627, 678).'
-  read_through: '2026-12-29T10:58:55Z'
+  read_through: '2026-12-30T07:32:38Z'
   results:
   - key: lower-bounds-457-counts-from-1290
     claim: '457 raised lower bounds across n = 442..1000 from lower_bounds_dec16/ (310 shared certificates;
@@ -64717,6 +64717,15 @@ issues:
     beads:
     - think-7q1w
     - think-nbqv
+  - url: https://github.com/jlevy/squares/issues/1434#issuecomment-8213714781
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: lower-bounds-457-counts-from-1290
+    beads:
+    - think-nbqv
+    - think-7q1w
   close_when: 'The 457 lower bounds are verified and registered (or superseded by #1461 / #1501 / T-454)
     and the author is answered.'
   notes: >-
@@ -64730,6 +64739,11 @@ issues:
     in PR #1503) and the remaining two (627 and 678) by T-454 (V3/C3, s(731) > 27.145 via G-007
     border steps giving s(678) > 26.145 and s(627) > 25.145) as well as T-592's (V0/C0) s(843) > 29.1292.
     Zero new T-NNN registrations are needed; think-nbqv remains with bold-ritchie-coord1202.
+
+    The project's follow-up of 30 December 2026 (07:32:38Z, issuecomment-8213714781), posted after
+    PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064, check_published_site
+    11,594 of 11,594), confirms all 19 remaining counts are strictly beaten on main and names
+    think-nbqv and think-7q1w; read_through moves to it.
 - number: 1435
   title: Case pages 325 to 1024 do not show several registered results
   author: JoostdeWinter
@@ -64741,7 +64755,7 @@ issues:
   summary: Reports that case pages for n = 325..1024 omit registered exact values (T-426, T-442, T-443)
     and lower bounds (T-395, T-441, T-454, T-458, T-462) because assemble_n1024_lower_bounds does not
     read results.yaml; updated on 29 December with SquareMath-192.zip listing 192 stale case pages.
-  read_through: '2026-12-29T23:41:35Z'
+  read_through: '2026-12-30T07:32:39Z'
   results: []
   asks:
   - what: Update case pages 325 to 1024 from the register so registered exact values (T-426, T-442, T-443)
@@ -64766,6 +64780,13 @@ issues:
     reported: []
     beads:
     - think-6k5p
+  - url: https://github.com/jlevy/squares/issues/1435#issuecomment-8213715228
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported: []
+    beads:
+    - think-6k5p
   close_when: assemble_n1024_lower_bounds reads results.yaml so case pages 325..1024 reflect registered
     bounds (think-6k5p) and the author is answered.
   notes: >-
@@ -64778,6 +64799,11 @@ issues:
     registered V3/C2 exact values (T-540..T-542)), together
     with three suggestions for keeping case pages synced with results.yaml. All items are tracked
     on think-6k5p.
+
+    The project's follow-up of 30 December 2026 (07:32:39Z, issuecomment-8213715228), posted after
+    PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064, check_published_site
+    11,594 of 11,594), confirms SquareMath-192.zip and the three automation suggestions are queued
+    on think-6k5p; read_through moves to it.
 - number: 1472
   title: Upper bounds at 412, 591, 654, and 746
   author: JoostdeWinter
@@ -65979,7 +66005,7 @@ issues:
     67b915fc4a47e7d2af7c763e2f30c10cb22c62d8. Retained and promoted on 30 December 2026
     to review-audited A-047 (think-5u5y, accepted-with-notes, 0 blocking); not registered,
     and the local Lean build (think-hxer) remains owed.
-  read_through: '2026-12-29T08:40:47Z'
+  read_through: '2026-12-30T07:32:31Z'
   results:
   - key: sharp-leading-waste
     claim: >-
@@ -66008,6 +66034,13 @@ issues:
     reported:
     - result: sharp-leading-waste
     beads: [think-5u5y, think-hxer, think-kqi1]
+  - url: https://github.com/jlevy/squares/issues/1491#issuecomment-8213712055
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: sharp-leading-waste
+    beads: [think-hxer, think-kqi1]
   close_when: The acknowledgement names A-047 and the beads that own the review, the build and the registration decision.
   notes: >-
     Entered on 29 December 2026 by lane-aq-1229 (think-63jp, under
@@ -66030,6 +66063,13 @@ issues:
     recorded on think-5u5y, which needs think-kqi1's universal-scope design, the review on
     think-5u5y, and the build on think-hxer, estimated there at 4 to 6 CPU-hours, above this
     pass's cap, waiting for the owner or a later pass. It states no id or rung.
+
+    The project's follow-up of 30 December 2026 (07:32:31Z, issuecomment-8213712055), posted
+    after PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064,
+    check_published_site 11,594 of 11,594), reports promotion of A-047 to review-audited
+    (think-5u5y, accepted-with-notes, 0 blocking, 35/35 guarded, 1,468 modules 0 escapes),
+    links the live asymptotics.html anchors and Stage 4 review on main, and names think-hxer
+    and think-kqi1; read_through moves to it.
 - number: 1492
   title: Number of orientations an optimal square packing needs
   author: Hakkush-07
@@ -66045,7 +66085,7 @@ issues:
     every L > 0 (Q-005, Q-021), at Hakkush-07/square-packing 67b915fc4a47. Retained and
     promoted on 30 December 2026 to review-audited A-048 (think-9mpy, PASS at V3/C1 S4,
     subsuming A-045); not registered, and the local Lean build (think-hxer) remains owed.
-  read_through: '2026-12-29T08:40:48Z'
+  read_through: '2026-12-30T07:32:32Z'
   results:
   - key: orientations-at-large-optima
     claim: >-
@@ -66077,6 +66117,13 @@ issues:
     reported:
     - result: orientations-at-large-optima
     beads: [think-9mpy, think-hxer]
+  - url: https://github.com/jlevy/squares/issues/1492#issuecomment-8213712605
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: orientations-at-large-optima
+    beads: [think-hxer, think-kqi1]
   close_when: The acknowledgement names A-048 and the beads that own the review, the build and the registration decision.
   notes: >-
     Entered on 29 December 2026 by lane-aq-1229 (think-xmo2, under think-sy2r); no
@@ -66097,6 +66144,13 @@ issues:
     modules, with links to their anchors on the asymptotics page and Q-005, the question of
     register entries as the owner's decision recorded on think-9mpy, the review on
     think-9mpy, and the build on think-hxer, above this pass's cap. It states no id or rung.
+
+    The project's follow-up of 30 December 2026 (07:32:32Z, issuecomment-8213712605), posted
+    after PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064,
+    check_published_site 11,594 of 11,594), reports promotion of A-048 to review-audited
+    (think-9mpy, PASS at V3/C1 S4, subsuming A-045, 48/48 guarded, 104-module explicit Q-005
+    closure 0 escapes, minor finding F2), links live asymptotics.html anchors and the Stage 4
+    review on main, and names think-hxer and think-kqi1; read_through moves to it.
 - number: 1493
   title: Adding squares to an integer grid
   author: Hakkush-07
@@ -66113,7 +66167,7 @@ issues:
     review (A-032). Retained and promoted on 30 December 2026 to review-audited A-032
     (think-hd1g, PASS at V3/C1 S4); not registered, and the local Lean build (think-hxer)
     remains owed.
-  read_through: '2026-12-29T08:40:48Z'
+  read_through: '2026-12-30T07:32:34Z'
   results:
   - key: first-extra-square-exponent
     claim: >-
@@ -66144,6 +66198,13 @@ issues:
     reported:
     - result: first-extra-square-exponent
     beads: [think-hd1g, think-hxer]
+  - url: https://github.com/jlevy/squares/issues/1493#issuecomment-8213713122
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: first-extra-square-exponent
+    beads: [think-hxer, think-kqi1]
   close_when: The acknowledgement names A-032 and the beads that own the review, the build and the registration decision.
   notes: >-
     Entered on 29 December 2026 by lane-aq-1229 (think-6jqc, under think-sy2r); no
@@ -66164,6 +66225,13 @@ issues:
     owner's decision recorded on think-hd1g; the review on think-hd1g as the separate review
     finding F5 of the review of 14 December asks for, linked on main; and the build on
     think-hxer, above this pass's cap. It states no id or rung.
+
+    The project's follow-up of 30 December 2026 (07:32:34Z, issuecomment-8213713122), posted
+    after PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064,
+    check_published_site 11,594 of 11,594), reports promotion of A-032 to review-audited
+    (think-hd1g, PASS at V3/C1 S4, independent 228-module order-sharp closure 0 escapes,
+    minor finding F1), links live asymptotics.html anchors and the Stage 4 review on main,
+    and names think-hxer and think-kqi1; read_through moves to it.
 - number: 1494
   title: General lower bound for s(n) and 229 improvements for n ≤ 1024
   author: Hakkush-07
@@ -66741,7 +66809,7 @@ issues:
     de-winter-five-units-2026-12-29 and registered at V0/C0 under owner decision A3 as
     T-591 (rows 21 to 31) and T-592; nothing here has audited the engine or run the
     source's programs.
-  read_through: '2026-12-29T19:37:33Z'
+  read_through: '2026-12-30T08:32:57Z'
   results:
   - key: five-units-rows-21-to-31
     claim: >-
@@ -66805,6 +66873,30 @@ issues:
       1002, 1008 and 1013 T-591's strict form rests on them. Whether to register them is
       the owner's question on think-cq12.
     queued: false
+  - key: six-lower-bounds-1001-to-1013
+    claim: >-
+      Six lower bounds "that may be of use for the record", s(1001) ≥ 31.75,
+      s(1002) ≥ 31.7614, s(1007) ≥ 31.84, s(1008) ≥ 31.857, s(1012) ≥ 31.92 and
+      s(1013) ≥ 31.933, new as listed bounds: #1461's table stops at 1,000, and these
+      apply its weight tables at 15 more whole periods, with no new table. Each total
+      weight is below its count: 6564582227263161889/6553600000000000 at 1,002,
+      52833268397325574019777/52428800000000000000 at 1,008 and
+      530893877526001099641681/524288000000000000000 at 1,013. All 15 bounds from 1,001 to
+      1,015, with exact totals, are in five_units_dec29/above1000 at
+      7577cdc91669bc8c8fbb7403019f7b5c915b40e2.
+    source: https://github.com/jlevy/squares/issues/1501#issuecomment-8215104356
+    not_registered: >-
+      Stated, not checked, and not registered. The six sides are those of
+      fifteen-period-extensions-1001-to-1013, which the issue used as premises and the
+      author now reports as bounds; they are weak bounds by the folder's README, and they
+      exceed the largest lower bound main holds at their counts (31.7324, 31.7333,
+      31.8241, 31.8277, 31.9033 and 31.9061, from T-585 and T-584, both V0/C0) by 0.016 to
+      0.029. The folder is one commit past the packet's pin c94cd76 and is not retained.
+      Whether to register them stays the owner's question on think-cq12, which already
+      owns the totals at 1002, 1008 and 1013; #1513's proof uses the same 15 extensions
+      (think-ss8o).
+    queued: true
+    bead: think-cq12
   beads:
   - think-r58e
   - think-cq12
@@ -66870,6 +66962,28 @@ issues:
     part of what #1461 claims or new here, and whether the logs of the one-core
     repetition the README describes (no table above 158 seconds, 24 minutes in all),
     which are not among the folder's 19, can be added for the replay to compare with.
+
+    Joost de Winter's comment of 30 December 2026 (08:32:57Z, issuecomment-8215104356),
+    read on 30 December by lane-rec1230a (think-35bc, under think-pinx); read_through
+    moves to it. It answers both questions, and nothing in it was checked here. To the
+    first: the bounds at 1,001 to 1,015 "are new as listed bounds. The table in #1461
+    stops at 1,000. Its text says that the method also works for larger counts, and these
+    15 bounds apply it there. They reuse the weight tables of #1461, so there are no new
+    tables behind them." It lists six, at 1,001, 1,002, 1,007, 1,008, 1,012 and 1,013,
+    with the exact totals at 1,002, 1,008 and 1,013, mapped above as
+    six-lower-bounds-1001-to-1013, and links five_units_dec29/above1000 at 7577cdc (27
+    files, all new in that commit), where `fifteen.py` is said to check the totals and,
+    with `--geometry`, to repeat the geometric check of the 15 tables in whole numbers
+    "in one step where the program of #1461 used floating-point numbers". To the second:
+    the log of the one-core run of this issue's 19 tables is now
+    five_units_dec29/logs/repeat-one-core.log at 7577cdc, and
+    s1590_proof/repeat-one-core.log is added for #1500. The same commit changes
+    five_units_dec29/README.md and SHA256SUMS, so the folder's manifest is no longer the
+    151 lines the packet holds. The comment asks nothing. The issue stays closed; the
+    comment postdates the final reply, and think-cq12, which validates T-591 and T-592
+    and is open in another session, is where the new logs and the six sides are taken
+    up: this lane did not claim or edit it. Whether the six sides are registered, and
+    whether a follow-up is posted on the closed issue, are the owner's.
 - number: 1505
   title: 'Exact limit of c*(k)/k^(3/8)'
   author: Hakkush-07
@@ -66887,7 +67001,7 @@ issues:
     promoted on 30 December 2026 to review-audited A-049 and A-050 (think-is5b, sound,
     0 blocking/major/minor); not registered, and the local Lean build (think-6eev) remains
     owed.
-  read_through: '2026-12-30T04:55:17Z'
+  read_through: '2026-12-30T07:32:35Z'
   results:
   - key: sharp-lower-bound-three-eighths
     claim: >-
@@ -66950,6 +67064,17 @@ issues:
     - think-is5b
     - think-6eev
     - think-kqi1
+  - url: https://github.com/jlevy/squares/issues/1505#issuecomment-8213713801
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: sharp-lower-bound-three-eighths
+    - result: limit-three-eighths
+    - result: hosono-matching-upper-bound
+    beads:
+    - think-6eev
+    - think-kqi1
   close_when: >-
     The acknowledgement names A-049 and A-050, the hypothesis A-050 takes from A-024, and
     the beads that own the review, the build and the registration decision.
@@ -67005,6 +67130,13 @@ issues:
     to the author for information only, an explicit starting k and the scope of the
     producer's CI run 52629701341, and the posted text leaves both out; whether they are
     asked is the owner's (think-6eev, question 8).
+
+    The project's follow-up of 30 December 2026 (07:32:35Z, issuecomment-8213713801), posted
+    after PR #1508 merged (ea06805727) and deployed (Pages deployment 8952613064,
+    check_published_site 11,594 of 11,594), reports promotion of A-049 and A-050 to
+    review-audited (think-is5b, sound, 0 blocking/major/minor, 1,168 modules 0 escapes,
+    five unmentioned K(d) corollaries verified), links live asymptotics.html anchors and the
+    Stage 4 review on main, and names think-6eev and think-kqi1; read_through moves to it.
 - number: 1506
   title: 'Three-phase bounds for W_2(k - delta) across (0, 1/2] with explicit constants (Q-004, Q-005, Q-010, and intermediate phase): registration request'
   author: lixc21
@@ -67022,7 +67154,7 @@ issues:
     Retained and promoted on 30 December 2026 to review-audited A-051 to A-054 (think-o8tz,
     0 blocking, 3 major F1-F3, 3 minor F4-F6); not registered, and the local Lean build
     (think-wi9d) remains owed.
-  read_through: '2026-12-30T02:53:36Z'
+  read_through: '2026-12-30T07:32:37Z'
   results:
   - key: three-phase-theorem-lean
     claim: >-
@@ -67147,7 +67279,22 @@ issues:
     bead: think-wi9d
   beads: [think-ihae, think-o8tz, think-wi9d]
   answer_bead: think-ihae
-  replies: []
+  replies:
+  - url: https://github.com/jlevy/squares/issues/1506#issuecomment-8213714264
+    date: '2026-12-30'
+    by: jlevy
+    kind: acknowledgement
+    reported:
+    - result: three-phase-theorem-lean
+    - result: three-phase-theorem-manuscript
+    - result: intermediate-phase
+    - result: q004-half-integer-lower
+    - result: q005-three-fifths-upper
+    - result: q010-three-eighths-deficiency-lower
+    beads:
+    - think-wi9d
+    - think-ihae
+    - think-kqi1
   close_when: >-
     The reply names review-audited A-051 to A-054, the Stage 4 review findings (F1-F6: local
     Lean build pending on think-wi9d, off-by-one c*(k)+1 definition, Lean delta <= 1/2 scope,
@@ -67183,3 +67330,290 @@ issues:
     packing/contributors/people/xingchen-li.md (credited by full name Xingchen Li, disambiguated
     from Can Li) and bibliography credit "Xingchen Li after Karakus, Levy". Local Lean 4 build
     is priced on think-wi9d (~13 min / 0.43 CPU-h); registration remains with think-kqi1.
+
+    The project's acknowledgement and Stage 4 review reply of 30 December 2026 (07:32:37Z,
+    issuecomment-8213714264), posted after PR #1508 merged (ea06805727) and deployed (Pages
+    deployment 8952613064, check_published_site 11,594 of 11,594), reports full retention at
+    4070f3c, promotion of A-051 to A-054 to review-audited (think-o8tz, 0 blocking, findings
+    F1-F6), live asymptotics.html anchors and profiles/xingchen-li.html, and names think-wi9d,
+    think-ihae, and think-kqi1; read_through moves to it.
+- number: 1512
+  title: 's(720) = 27 and a chain of 27 squares in every optimal packing'
+  author: JoostdeWinter
+  opened: '2026-12-30'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports s(720) = 27, the case k = 27 of s(k² − 9) = k, by a table of
+    nonnegative weights on cells of side 1/24 and on segments of the lines x = j and y = j
+    in the open 27 by 27 square, of total weight 445301986169899/618475290624 < 720, giving
+    every closed unit square weight at least 1, decided by a checker after asa.jp's; so
+    s(n) = 27 for 720 ≤ n ≤ 729 and, with #1490, #1496, #1498 and asa.jp's #1450,
+    s(k² − 9) = k for every k ≥ 27. Two statements on how the squares lie come with it:
+    a chain of 27 unturned squares from wall to wall in every packing of 720 in side 27,
+    and no turned square in a whole-number rectangle that leaves at most two units empty.
+    In folder s720_proof of JoostdeWinter/square-packing at
+    7577cdc91669bc8c8fbb7403019f7b5c915b40e2 (MIT). GPT-6.3 Astra is disclosed as doing
+    the work, and Claude Opus 5.6 as repeating the full check. Main holds s(720) ≥ 26.96
+    (T-550) and the grid's 27 above. Triage is pending: nothing is retained, run or
+    registered, and every figure is stated, not checked.
+  read_through: '2026-12-30T08:32:33Z'
+  results:
+  - key: n720-exact-value-cell-segment-table
+    claim: >-
+      s(720) = 27, the case k = 27 of s(k² − 9) = k, and so s(n) = 27 for 720 ≤ n ≤ 729:
+      removing nine squares from the 27 × 27 grid gives the upper bound; a table
+      (side27.txt) of nonnegative densities in units of 2⁻³² on cells of side 1/24 and on
+      1/24 segments of the lines x = j and y = j inside the open 27 × 27 square gives every
+      closed unit square in it, in every position and direction, weight at least 1, with
+      total weight 445301986169899/618475290624 = 720 − 223079381/618475290624, about
+      719.99964, so 720 unit squares do not fit in a square of side below 27. verify.c
+      covers all positions and angles from 3,048,192 starting boxes in integers, leaving
+      no box open (10 minutes on two cores). The proof at side 27 uses no numerical result
+      from another side.
+    source: body
+    not_registered: >-
+      Triage is pending (think-scef): the source is pinned and not yet retained, and
+      nothing has been read against the claim or run here; the blind review and the replay
+      are think-jxhi's.
+    queued: true
+    bead: think-scef
+  - key: k2-minus-9-family-k-27-and-above
+    claim: >-
+      s(k² − 9) = k for every k ≥ 27, from this issue's case k = 27 together with #1498
+      (k = 28 and 29), #1496 (k = 30), #1490 (k = 31) and asa.jp's #1450 (every k ≥ 32),
+      each taken as a premise.
+    source: body
+    not_registered: >-
+      Triage is pending (think-scef). A consequence of the case k = 27 and of five
+      registered reports, T-588, T-589, T-586, T-579 and T-548, all at V0/C0; whether the
+      family for k ≥ 27 is an entry of its own is the owner's.
+    queued: true
+    bead: think-scef
+  - key: chain-of-27-unturned-squares
+    claim: >-
+      Every packing of 720 unit squares in a square of side 27 contains a chain of 27
+      unturned squares from one wall to the opposite wall, each sharing part of an edge
+      with the next; with 725 or more squares there are such chains in both directions
+      (CHAINS.md, with counts for 720 to 729).
+    source: body
+    not_registered: >-
+      Triage is pending (think-scef). A statement on the structure of optimal packings and
+      no bound on s(n); main holds nothing like it at 720. Where it is held is the
+      owner's; its review is think-jxhi's.
+    queued: true
+    bead: think-scef
+  - key: no-turned-square-at-most-two-empty-units
+    claim: >-
+      If a packing of unit squares in a rectangle with whole-number sides leaves at most
+      two units of area empty, none of its squares is turned; with three empty units a
+      turned square is possible, in an emptied 2 × 2 corner. For rectangles with a side
+      above 27 the proof uses asa.jp's covering theorem (ALIGNMENT.md, LONG.md).
+    source: body
+    not_registered: >-
+      Triage is pending (think-scef). A statement on the structure of near-full packings
+      in rectangles and no bound on s(n); it rests in part on asa.jp's covering theorem of
+      #1450, which T-548 records at V0/C0. Where the record keeps it is the owner's; its
+      review is think-jxhi's.
+    queued: true
+    bead: think-scef
+  beads:
+  - think-scef
+  - think-jxhi
+  answer_bead: think-scef
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 30 December 2026 from the issue body (think-scef, lane-rec1230a,
+    under think-35bc and think-pinx); the issue had no comment and no label when read at
+    08:56Z, and this lane added none and posted nothing: the intake label and the
+    acknowledgement are owed. The pin is the commit the issue names, 7577cdc (08:27:04Z on
+    30 December 2026, "Add s(720) = 27, the 5.5 unit result, the counts 1001 to 1015 and
+    two logs", with a Co-Authored-By trailer naming Claude Opus 5.6), the head by git
+    ls-remote at 08:57Z and the only commit that touches s720_proof/, 46 files; it is also
+    the source of #1513 and of the comment of 30 December on #1501. Read from a blobless
+    clone made without a checkout, by `git log`, `git ls-tree` and `git show` of
+    s720_proof/README.md and Changes.md; nothing built or run, and no file of the proof
+    read against its claim.
+
+    The source, as stated and not checked. The checker's geometric core is "byte-identical
+    between `#include <stdint.h>` and `#ifndef NO_MAIN`" to s891_s1671_proof/verify.c at
+    1dd4188 (#1496), asa.jp's method with the 1/24 mesh of #1496 and #1498. replay.log:
+    274,908,440 bounds evaluated, 138,705,365 leaf boxes accepted, none unresolved, the
+    smallest accepted margin 4,332 ticks of 1/(576 × 2⁴⁴); scalar.log, a second arithmetic
+    path; clean.log, about 17 minutes; repeat.log, Claude Opus 5.6's run of 30 December on
+    two cores in 10 minutes with the same counts. A separately written floating-point
+    search of 33 million positions found no unit square of mass below 1 + 1.4 × 10⁻⁷, and
+    audit/ tests the C lower bound on 777 rational placements; the source says neither is
+    part of the proof. "The new results have no Lean formalization here." The issue:
+    "The method and the original checker are by asa.jp. GPT-6.3 Astra did the work under
+    my direction. Claude Opus 5.6 repeated the full check, read the arguments for the two
+    extra results, and tested the weights with a separate program."
+
+    Against main at 57f524a7e9, as facts. 720 is above the 324 case records. The largest
+    lower bound main holds there is s(720) ≥ 26.96 (T-550, de Winter, #1461, V0/C0), and
+    the upper bound is the grid's 27, so the claim would close a gap of 0.04; it
+    contradicts nothing on main. s(721) = 27 is T-540's (asa.jp, s(k² − 8) = k for every
+    k ≥ 24, V3/C2), so of 720 to 729 only 720 is new. The other cases of s(k² − 9) = k are
+    all reports at V0/C0: T-548 (asa.jp, #1450, every k ≥ 32), T-579 (952, #1490), T-586
+    (891, #1496), T-589 (832) and T-588 (775, #1498); this issue's case would carry the
+    family down from k ≥ 28 to k ≥ 27.
+
+    Open for the owner in think-scef, not decided: whether s(720) = 27 is registered at
+    V0/C0 before the review returns, as T-579 and T-586 to T-590 were under decision A3;
+    whether the family for k ≥ 27 is an entry of its own; where the chain statement and
+    the statement on turned squares are held, neither being a bound on s(n); and the
+    credit, de Winter after asa.jp, with GPT-6.3 Astra and Claude Opus 5.6 disclosed. The
+    stage 4 review and replay are think-jxhi's (lane-r1512), run separately and blind;
+    this lane reviewed nothing.
+- number: 1513
+  title: 'A square of side up to √(k² + 6.5) holds at most k² unit squares, for k = 7 to 31'
+  author: JoostdeWinter
+  opened: '2026-12-30'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports that for 7 ≤ k ≤ 31 a square of side at least k and below
+    k + 1 that holds more than k² unit squares leaves more than 5½ units of its area
+    empty, so P(L) = k² for k ≤ L ≤ √(k² + 6.5): #1501's statement with 5½ in place of 5,
+    new at k = 7 and 21 ≤ k ≤ 31 and for 8 ≤ k ≤ 20 a consequence of #1290, #1325 and
+    #1344. 21 new weight tables, 11 area tables and 10 periodic covers, raise the lower
+    bound on s(n) at 26 counts from s(50) > 7.45 to s(969) ≥ 31.219, by 0.0014 to 0.0124.
+    In folder five_and_a_half_dec30 of JoostdeWinter/square-packing at
+    7577cdc91669bc8c8fbb7403019f7b5c915b40e2 (MIT). GPT-6.3 Astra is disclosed as doing
+    the work, and Claude Opus 5.6 as repeating the check of the 21 tables. All 26 exceed
+    what main holds at their counts, 11 of them a value of T-592 (#1501) and one, at 50,
+    the verified bound of T-440. Triage is pending: nothing is retained, run or
+    registered, and every figure of the source is stated, not checked.
+  read_through: '2026-12-30T08:33:39Z'
+  results:
+  - key: five-and-a-half-units-rows-7-to-31
+    claim: >-
+      For 7 ≤ k ≤ 31 and k ≤ L < k + 1, if n > k² unit squares fit in a square of side L
+      then L² − n > 11/2: for each of the 950 nonsquares from 50 to 1,023, s(n) = k + 1 or
+      s(n)² > n + 11/2 (PROOF.md, Theorem 2). For 8 ≤ k ≤ 20 from #1290, #1325 and #1344;
+      new at k = 7 and 21 ≤ k ≤ 31, by the 21 new tables, #1501's, #1461's periodic
+      covers, their 15-period extensions at 1,001 to 1,015 and #1494.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ss8o): the source is pinned and not yet retained, and
+      nothing has been run here. It would replace T-591's 5 units (rows 21 to 31, V0/C0,
+      validation on think-cq12) with 5½ and add rows 7 to 20; the blind review and the
+      replay are think-o5i2's.
+    queued: true
+    bead: think-ss8o
+  - key: capacity-k-squared-to-sqrt-k2-plus-13-halves
+    claim: >-
+      P(L) = k² for every k ≤ L ≤ √(k² + 13/2) and 7 ≤ k ≤ 31, where P(L) is the most unit
+      squares that fit in a square of side L; so exactly 49 fit at side 7.45 and exactly
+      961 at √967.5 (PROOF.md, Theorem 1). For k = 7 and 21 ≤ k ≤ 31 by twelve area
+      tables giving s(k² + 1) > B with B² > k² + 13/2, four of them new (50, 442, 677 and
+      962) and eight #1501's; for 8 ≤ k ≤ 20 from #1325 and #1344.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ss8o). The case n = k² + 1 of
+      five-and-a-half-units-rows-7-to-31, with a shorter proof of its own; T-591 holds the
+      same statement to √(k² + 6) for 21 ≤ k ≤ 31.
+    queued: true
+    bead: think-ss8o
+  - key: lower-bounds-26-counts-50-to-969
+    claim: >-
+      26 raised lower bounds (improvements.csv): strict, from 11 new area tables,
+      s(50) > 7.45, s(442) > 21.1544, s(627) > 25.1497, s(677) > 26.1248,
+      s(787) > 28.1515, s(844) > 29.1463, s(902) > 30.1249, s(903) > 30.1415,
+      s(962) > 31.1048, s(963) > 31.1209 and s(964) > 31.1369; weak, from 10 new periodic
+      covers of sides 21.153 to 21.219 extended by 1 to 10 whole periods,
+      s(487) ≥ 22.1976, s(488) ≥ 22.219, s(531) ≥ 23.1638, s(579) ≥ 24.1775,
+      s(581) ≥ 24.219, s(679) ≥ 26.1638, s(732) ≥ 27.1572, s(733) ≥ 27.1763,
+      s(734) ≥ 27.1976, s(845) ≥ 29.1636, s(848) ≥ 29.219, s(904) ≥ 30.158,
+      s(905) ≥ 30.175, s(965) ≥ 31.153 and s(969) ≥ 31.219. The issue body names three,
+      at 50, 442 and 962.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ss8o). All 26 exceed the largest lower bound main holds at
+      their counts: T-440's verified 7.43759551448 at 50, T-454's 25.145 at 627 (by two
+      border steps from 731), T-592's values at 11 counts, T-585's at 7 and T-550's at 6.
+      The blind review and the replay are think-o5i2's.
+    queued: true
+    bead: think-ss8o
+  beads:
+  - think-ss8o
+  - think-o5i2
+  answer_bead: think-ss8o
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 30 December 2026 from the issue body (think-ss8o, lane-rec1230a,
+    under think-35bc and think-pinx); the issue had no comment and no label when read at
+    08:56Z, and this lane added none and posted nothing: the intake label and the
+    acknowledgement are owed. The pin is the commit the issue names, 7577cdc (08:27:04Z on
+    30 December 2026, with a Co-Authored-By trailer naming Claude Opus 5.6), the head by
+    git ls-remote at 08:57Z and the only commit that touches five_and_a_half_dec30/, 288
+    files: 22 area tables, 10 periodic covers, the 62 earlier profiles under historical/,
+    97 logs, the engine, a copy of #1344's proof at 731 under prior731/ and Hakan
+    Karakuş's two interpolation modules under taper/. It is also the source of #1512 and
+    of the comment of 30 December on #1501. Read from a blobless clone made without a
+    checkout, by `git log`, `git ls-tree` and `git show` of README.md, PROOF.md's two
+    theorems, improvements.csv, update-files.csv, update-counts.csv and above1000.csv;
+    nothing built or run.
+
+    The source, as stated and not checked. `check.py --mode update` decides the 21 new
+    tables, 16 minutes on two cores for Claude Opus 5.6 on 30 December (logs/repeat.log),
+    which "also rebuilt the deductions for all nonsquares from 50 to 1,023 with separate
+    code and found no gap"; "The earlier theorems that the proof cites were not repeated."
+    The table at side 7.45 for 50 squares has a check of its own (check50.py) and two
+    more levels of angular refinement than the other boards. 24 counts needed new
+    evidence for the 5½ threshold, 50 and 23 in rows 21 to 31 (update-counts.csv), "a
+    different set from the 24 exceptions to the older five-unit calculation"; row 6 keeps
+    #1501's 5, and the proof no longer uses the reported equality at 43. PROOF.md also
+    states P(k + 0.1048) = k² for 1 ≤ k ≤ 31, from the table at 962 by border steps,
+    which the issue does not mention. The #1461 curvature calculation is replaced by
+    directed integer arithmetic, and all 62 earlier profiles were replayed with it. The
+    issue: "The proof builds on my earlier tables and on Hakan Karakuş's work in #1494.
+    GPT-6.3 Astra did the work under my direction. Claude Opus 5.6 repeated the check of
+    the 21 new tables, rebuilt the deductions with separate code, and tested the tables
+    with another separate program."
+
+    Against main at 57f524a7e9, as facts, by a comparison of this lane that reads the
+    record as checks/record_1501.py of the packet de-winter-five-units-2026-12-29 does,
+    with T-591 and T-592 counted in and the record closed under G-006 and G-007; the
+    program is not retained, so the import repeats it in its packet. The issue's three
+    examples: at 50, the one count inside the 324 case records, main's verified lower
+    bound is 7.43759551448 (T-440, #1325, V3/C3) against 7.45; at 442 it holds
+    s(442) > 21.149 and at 962 s(962) > 31.1, both T-592's (#1501, V0/C0, registered on
+    29 December), against 21.1544 and 31.1048. Of the other 23: at 627 main holds 25.145
+    (T-454, V3/C3, from 731 by two of G-007's border steps); at 531, 677, 787, 844, 902,
+    903, 963, 964 and 965, T-592's 23.1559, 26.1202, 28.1473, 29.1424, 30.117, 30.1375,
+    31.117, 31.13 and 31.145; at 579, 581, 679, 733, 845, 905 and 969, T-585's values
+    (#1494, V0/C0); at 487, 488, 732, 734, 848 and 904, T-550's (#1461, V0/C0). Each of
+    the 26 is above main's value by the gain improvements.csv states, and its "prior"
+    column names the issue whose entry main's value comes from at every count. So 11 of
+    T-592's 22 counts are raised again a day after they were registered.
+
+    The 5½ statement against main. T-591 registers #1501's 5 units for rows 21 to 31
+    only; whether its scope takes in rows 6 to 20 is still the owner's. With every lower
+    bound main holds, s(n) ≥ k + 1 or s(n)² > n + 11/2 already at every nonsquare of rows
+    7 to 31 but 27: 50, the 23 counts 442, 488, 531, 579, 581, 627, 677, 679, 732, 733,
+    734, 787, 844, 845, 902, 903, 904, 905, 962, 963, 964, 965 and 969, and 1002, 1008
+    and 1013. The first 24 are the rows of update-counts.csv exactly; the last three are
+    beyond T-550's scope, which ends at 1,000, and are where the proof uses the 15-period
+    extensions that the comment of 30 December on #1501 reports. Rows 8 to 20 hold on
+    main at every count, most of them through reports at V0/C0.
+
+    #1434, as facts: pending.csv "accounts for all 457 original entries of #1434" and
+    claims no new credit there; of the 19 counts that issue was narrowed to, this one
+    raises seven again, 442, 627, 677, 902, 962, 963 and 964, so the comparison in
+    #1434's entry (17 by T-592, 627 and 678 by T-454) would move at those seven if these
+    bounds were registered.
+
+    Open for the owner in think-ss8o, not decided: whether the 26 bounds and the 5½
+    statement are registered at V0/C0 before review, as T-591 and T-592 were under
+    decision A3; the scope of a registered 5½ statement, rows 7 to 31 or only the rows it
+    is new in; how T-591 and T-592 are marked where this supersedes them; the count 50,
+    where a verified bound would move a case record; whether the sides above 1,000 enter
+    with this import or with #1501's (think-cq12); and the credit, de Winter building on
+    Karakuş's #1494, with GPT-6.3 Astra and Claude Opus 5.6 disclosed. The stage 4 review
+    and replay are think-o5i2's (lane-r1513), run separately and blind; this lane
+    reviewed nothing.

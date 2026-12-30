@@ -1,0 +1,316 @@
+{
+ "manifest_sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5",
+ "results_sha256": "def57e3c2e56e1ac17de35de8a2b2bf13e314001332686f9069530f0f1393f6d",
+ "claim": {
+  "n": 720,
+  "k": 27
+ },
+ "contradictions": [],
+ "verified_exact_value_already_registered_at_720": [],
+ "rows": [
+  {
+   "n": 720,
+   "d": 9,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-550",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports 673 raised lower bounds from `n = 102` to `n = 1000`"
+    },
+    {
+     "id": "T-584",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`"
+    },
+    {
+     "id": "T-591",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`"
+    }
+   ]
+  },
+  {
+   "n": 721,
+   "d": 8,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-441",
+     "kind": "lower-bound",
+     "class": "V3/C3",
+     "headline": "de Winter raises 25 lower bounds across `n = 30..833` (8 standing below 325)"
+    },
+    {
+     "id": "T-540",
+     "kind": "optimality",
+     "class": "V3/C2",
+     "headline": "asa.jp proves `s(k² − 8) = k` for every `k ≥ 24` in Lean 4"
+    },
+    {
+     "id": "T-584",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`"
+    },
+    {
+     "id": "T-591",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`"
+    }
+   ]
+  },
+  {
+   "n": 722,
+   "d": 7,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-442",
+     "kind": "optimality",
+     "class": "V3/C3",
+     "headline": "de Winter proves `s(k² − 7) = k` for `19 ≤ k ≤ 33` (`n = 354..1082`)"
+    },
+    {
+     "id": "T-443",
+     "kind": "optimality",
+     "class": "V3/C3",
+     "headline": "Vachharajani proves `s(k² − 7) = k` for every `k ≥ 22` via periodic measure"
+    },
+    {
+     "id": "T-584",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`"
+    },
+    {
+     "id": "T-591",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`"
+    }
+   ]
+  },
+  {
+   "n": 723,
+   "d": 6,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-584",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`"
+    },
+    {
+     "id": "T-591",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`"
+    }
+   ]
+  },
+  {
+   "n": 724,
+   "d": 5,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-584",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`"
+    },
+    {
+     "id": "T-591",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`"
+    }
+   ]
+  },
+  {
+   "n": 725,
+   "d": 4,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-584",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`"
+    },
+    {
+     "id": "T-591",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`"
+    }
+   ]
+  },
+  {
+   "n": 726,
+   "d": 3,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-584",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`"
+    },
+    {
+     "id": "T-591",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`"
+    }
+   ]
+  },
+  {
+   "n": 727,
+   "d": 2,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-584",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`"
+    },
+    {
+     "id": "T-591",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`"
+    }
+   ]
+  },
+  {
+   "n": 728,
+   "d": 1,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": [
+    {
+     "id": "T-584",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "Karakuş reports `s(n) ≥ min{k + 1, √(n + 5), 4 + √((k − 4)² + m)}` for every `n ≥ 36`"
+    },
+    {
+     "id": "T-591",
+     "kind": "lower-bound",
+     "class": "V0/C0",
+     "headline": "de Winter reports `s(n)² > n + 5` unless `s(n) ≥ k + 1`, for `21 ≤ k ≤ 31`, so `P(√(k² + 6)) = k²`"
+    }
+   ]
+  },
+  {
+   "n": 729,
+   "d": 0,
+   "standing_side": "27",
+   "standing_tier": "grid",
+   "register_entries": []
+  }
+ ],
+ "family_and_dependencies": [
+  {
+   "id": "T-588",
+   "role": "k = 28, issue 1498",
+   "on_main": true,
+   "kind": "optimality",
+   "class": "V0/C0",
+   "headline": "de Winter reports exact value `s(775) = 28`",
+   "n_values": [
+    775
+   ]
+  },
+  {
+   "id": "T-589",
+   "role": "k = 29, issue 1498",
+   "on_main": true,
+   "kind": "optimality",
+   "class": "V0/C0",
+   "headline": "de Winter reports exact value `s(832) = 29`",
+   "n_values": [
+    832
+   ]
+  },
+  {
+   "id": "T-586",
+   "role": "k = 30, issue 1496",
+   "on_main": true,
+   "kind": "optimality",
+   "class": "V0/C0",
+   "headline": "de Winter reports exact value `s(891) = 30`",
+   "n_values": [
+    891
+   ]
+  },
+  {
+   "id": "T-579",
+   "role": "k = 31, issue 1490",
+   "on_main": true,
+   "kind": "optimality",
+   "class": "V0/C0",
+   "headline": "de Winter reports exact value `s(952) = 31`",
+   "n_values": [
+    952
+   ]
+  },
+  {
+   "id": "T-548",
+   "role": "k >= 32, issue 1450",
+   "on_main": true,
+   "kind": "optimality",
+   "class": "V0/C0",
+   "headline": "asa.jp reports Lean 4 proof of `s(k² − 9) = k` for every `k ≥ 32`",
+   "n_values": [
+    1015,
+    1080,
+    1147,
+    1216,
+    1287,
+    1360
+   ]
+  },
+  {
+   "id": "T-549",
+   "role": "the limits of the cover of issue 1450",
+   "on_main": true,
+   "kind": "method-limit",
+   "class": "V0/C0",
+   "headline": "asa.jp reports single-measure cover obstructions at `n = 20, 43, 74, 93`",
+   "n_values": [
+    20,
+    43,
+    74,
+    93
+   ]
+  },
+  {
+   "id": "T-587",
+   "role": "s(1671) = 41, issue 1496, same checker core",
+   "on_main": true,
+   "kind": "optimality",
+   "class": "V0/C0",
+   "headline": "de Winter reports exact value `s(1671) = 41`",
+   "n_values": [
+    1671
+   ]
+  }
+ ]
+}

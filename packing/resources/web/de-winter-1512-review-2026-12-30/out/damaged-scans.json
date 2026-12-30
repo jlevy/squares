@@ -1,0 +1,257 @@
+{
+ "what": "r1424_spot.py upright and r1424_limit.py scan of the 1424 packet, unchanged, on each damaged copy of side27.txt that the loader accepts",
+ "tables": {
+  "block00-30ppm": {
+   "sha256": "7153aa5cc0b5f63fb2879ad9da32ef9f01c87b6348ed76b5c2db61a219909343",
+   "upright": {
+    "one_sided_limits": 1557504,
+    "below_one": 0,
+    "least_excess": "716855/309237645312",
+    "least_excess_float": 2.318136264673538e-06,
+    "least_at_cells_a_side_b_side": [
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   "small_tilt_limit": {
+    "starts": 97969,
+    "least_limit_minus_one": "1864951/2473901162496",
+    "least_limit_minus_one_float": 7.538502460293886e-07,
+    "at_cells": [
+     144,
+     144
+    ],
+    "at_tile_units": [
+     "6",
+     "6"
+    ]
+   }
+  },
+  "block1212-30ppm": {
+   "sha256": "617c2930e8aa092fbd9b8f58824d6e7ed7fde21d974b10709dcdfc9b4a7db351",
+   "upright": {
+    "one_sided_limits": 1557504,
+    "below_one": 4,
+    "least_excess": "-13258393/618475290624",
+    "least_excess_float": -2.143722344448583e-05,
+    "least_at_cells_a_side_b_side": [
+     288,
+     -1,
+     288,
+     -1
+    ]
+   },
+   "small_tilt_limit": {
+    "starts": 97969,
+    "least_limit_minus_one": "-13263505/618475290624",
+    "least_limit_minus_one_float": -2.1445488932335542e-05,
+    "at_cells": [
+     288,
+     288
+    ],
+    "at_tile_units": [
+     "12",
+     "12"
+    ]
+   }
+  },
+  "block39-30ppm": {
+   "sha256": "2fbe7358e40a48f90c363a47e3af8807aa6a6ab6c625690f47746aca2005f3e7",
+   "upright": {
+    "one_sided_limits": 1557504,
+    "below_one": 8,
+    "least_excess": "-23002295/2473901162496",
+    "least_excess_float": -9.297984636052408e-06,
+    "least_at_cells_a_side_b_side": [
+     72,
+     1,
+     216,
+     1
+    ]
+   },
+   "small_tilt_limit": {
+    "starts": 97969,
+    "least_limit_minus_one": "-45456479/2473901162496",
+    "least_limit_minus_one_float": -1.837441191633439e-05,
+    "at_cells": [
+     216,
+     72
+    ],
+    "at_tile_units": [
+     "9",
+     "3"
+    ]
+   }
+  },
+  "block66-30ppm": {
+   "sha256": "032909e0b3ab7b7397661a9f4525619e1084cdf615231bd6b39dd1105ffaa9be",
+   "upright": {
+    "one_sided_limits": 1557504,
+    "below_one": 4,
+    "least_excess": "-1964639/309237645312",
+    "least_excess_float": -6.3531689294096495e-06,
+    "least_at_cells_a_side_b_side": [
+     144,
+     1,
+     144,
+     1
+    ]
+   },
+   "small_tilt_limit": {
+    "starts": 97969,
+    "least_limit_minus_one": "-1647053/77309411328",
+    "least_limit_minus_one_float": -2.1304689451224273e-05,
+    "at_cells": [
+     144,
+     144
+    ],
+    "at_tile_units": [
+     "6",
+     "6"
+    ]
+   }
+  },
+  "block66-3ppm": {
+   "sha256": "19d8362dcbd667e5e1786f6e37e4d0bf1f2865b5013a2ca57a457157b88c7e3a",
+   "upright": {
+    "one_sided_limits": 1557504,
+    "below_one": 0,
+    "least_excess": "5785291/2473901162496",
+    "least_excess_float": 2.3385295612064915e-06,
+    "least_at_cells_a_side_b_side": [
+     0,
+     1,
+     24,
+     1
+    ]
+   },
+   "small_tilt_limit": {
+    "starts": 97969,
+    "least_limit_minus_one": "-1796171/1236950581248",
+    "least_limit_minus_one_float": -1.4520960070917176e-06,
+    "at_cells": [
+     144,
+     144
+    ],
+    "at_tile_units": [
+     "6",
+     "6"
+    ]
+   }
+  },
+  "corner-full": {
+   "sha256": "e9037e79732b73fe5a546fb8bf5f0ac3fffa22c7a3a7ad4cb6adc0bd328f928a",
+   "upright": {
+    "one_sided_limits": 1557504,
+    "below_one": 52,
+    "least_excess": "-68470163/25769803776",
+    "least_excess_float": -0.002656992020395895,
+    "least_at_cells_a_side_b_side": [
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   "small_tilt_limit": {
+    "starts": 97969,
+    "least_limit_minus_one": "-68470163/25769803776",
+    "least_limit_minus_one_float": -0.002656992020395895,
+    "at_cells": [
+     0,
+     0
+    ],
+    "at_tile_units": [
+     "0",
+     "0"
+    ]
+   }
+  },
+  "line1-1permil": {
+   "sha256": "2ff1bc537ad70c5c63e09756003fa6c80e4c0a8294c0a6b69987a0661c4bccb2",
+   "upright": {
+    "one_sided_limits": 1557504,
+    "below_one": 156,
+    "least_excess": "-1230698207/1236950581248",
+    "least_excess_float": -0.0009949453322203932,
+    "least_at_cells_a_side_b_side": [
+     0,
+     1,
+     0,
+     1
+    ]
+   },
+   "small_tilt_limit": {
+    "starts": 97969,
+    "least_limit_minus_one": "-1230698207/1236950581248",
+    "least_limit_minus_one_float": -0.0009949453322203932,
+    "at_cells": [
+     0,
+     0
+    ],
+    "at_tile_units": [
+     "0",
+     "0"
+    ]
+   }
+  },
+  "line13-1permil": {
+   "sha256": "6b189384cb3af864c7740968d47702ca29aa3ee4b5b7f24b0c390ab1c739b127",
+   "upright": {
+    "one_sided_limits": 1557504,
+    "below_one": 392,
+    "least_excess": "-73118339/206158430208",
+    "least_excess_float": -0.00035467062358899665,
+    "least_at_cells_a_side_b_side": [
+     0,
+     1,
+     288,
+     1
+    ]
+   },
+   "small_tilt_limit": {
+    "starts": 97969,
+    "least_limit_minus_one": "-75441107/206158430208",
+    "least_limit_minus_one_float": -0.00036593753126605105,
+    "at_cells": [
+     0,
+     288
+    ],
+    "at_tile_units": [
+     "0",
+     "12"
+    ]
+   }
+  },
+  "scale-down": {
+   "sha256": "de77ab22946b9bd409fcf6621e107be862a0aa9c47a545eb84f729b8af6de14c",
+   "upright": {
+    "one_sided_limits": 1557504,
+    "below_one": 3328,
+    "least_excess": "-506763371/618475290624",
+    "least_excess_float": -0.0008193752906259357,
+    "least_at_cells_a_side_b_side": [
+     312,
+     -1,
+     312,
+     -1
+    ]
+   },
+   "small_tilt_limit": {
+    "starts": 97969,
+    "least_limit_minus_one": "-506763371/618475290624",
+    "least_limit_minus_one_float": -0.0008193752906259357,
+    "at_cells": [
+     312,
+     312
+    ],
+    "at_tile_units": [
+     "13",
+     "13"
+    ]
+   }
+  }
+ }
+}

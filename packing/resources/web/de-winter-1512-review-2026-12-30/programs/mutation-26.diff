@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M26)
+@@ -205 +205 @@
+-     __mmask8 active=(__mmask8)((1u<<min64(8,hi+1-k))-1);
++     __mmask8 active=(__mmask8)((1u<<min64(7,hi+1-k))-1);

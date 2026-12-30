@@ -5984,3 +5984,96 @@ repositories:
       algebras, arithmetic bridge, and ordinal-analysis adapter only. Zero files changed under
       notes/geometry/; nothing for square packing. Checked via GitHub compare API; nothing
       retained or run.
+  # The records pass of 30 December 2026, lane rec1230a (lane-rec1230a, think-35bc, under
+  # the epic think-pinx): the reads of main through #1511, JoostdeWinter/square-packing
+  # through 7577cdc91669 and Mira-Cult/math through b2b8e04d29b2, each head by `git
+  # ls-remote` at 08:57Z on 30 December.
+  - url: https://github.com/jlevy/squares
+    read_through: 57f524a7e992edf891951ff04126d5e012bfed99
+    read_on: '2026-12-30'
+    note: >-
+      Main through #1511: the 31 commits past the 8341927b10 read (16 by Joshua Levy, 15 by
+      Claude), whose first-parent history is three merges of 30 December 2026. #1508
+      (ea06805727, 07:09:48Z) lands the stage 4 reviews of #1491, #1492 and #1493, #1505
+      and #1506 with their receipt packets, promotes their rows on the asymptotics page to
+      review-audited, enters #1506 with the packet li-1506-2026-12-30, and reads the
+      comments on #1434 and #1435. #1510 (3eb96426dd, 07:35:11Z) is the review of #1424,
+      s(353) = 19, s(392) = 20 and s(433) = 21, with its packet. #1511 (57f524a7e9,
+      08:09:04Z) records PR 1508's stage 7, seven replies, with its News item. Together
+      they change 240 files, 61,911 lines added and 373 removed, 206 of the files in the
+      six packets they add under packing/resources/web/. results.yaml does not change:
+      what moves is the asymptotic rows, five review documents and the requests record,
+      each an import or a review of a report by others that the record already maps, and
+      none of the commits carries a report from outside the project that the record
+      lacks. Nothing to import. Read by `git log --first-parent`, `git rev-list` and `git
+      diff --stat` from 8341927b10 to 57f524a7e9, and the three pull requests' titles
+      through `gh api`.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 7577cdc91669bc8c8fbb7403019f7b5c915b40e2
+    read_on: '2026-12-30'
+    bead: think-scef
+    note: >-
+      One commit past the 8323c89 read: the head 7577cdc (08:27:04Z on 30 December 2026,
+      "Add s(720) = 27, the 5.5 unit result, the counts 1001 to 1015 and two logs", by
+      Joost de Winter, with a Co-Authored-By trailer naming Claude Opus 5.6), 367 files,
+      44,112 lines added and 3 removed, 363 of the files new. It adds s720_proof/, 46
+      files: the proof that s(720) = 27 by a table of weights on cells of side 1/24 and on
+      segments of the integer lines (side27.txt, total 445301986169899/618475290624), its
+      checker verify.c after asa.jp's, four run logs, and the notes CHAINS.md, ALIGNMENT.md
+      and LONG.md on a chain of 27 unturned squares and on turned squares in nearly full
+      rectangles. jlevy/squares#1512 reports it and pins this commit; its entry in
+      result-requests.yaml maps four results at triage pending, none registered, and no
+      packet retains the folder, so think-scef, the import of #1512, owns it until a
+      packet pins the commit. The rest of the commit is in the read below. Read from a
+      blobless clone made without a checkout, by `git log`, `git diff --shortstat` and
+      `--name-status` from 8323c89, `git ls-tree`, and `git show` of s720_proof/README.md
+      and Changes.md; nothing retained, nothing built, nothing run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 7577cdc91669bc8c8fbb7403019f7b5c915b40e2
+    read_on: '2026-12-30'
+    bead: think-ss8o
+    note: >-
+      Read through 7577cdc, as above. The commit adds five_and_a_half_dec30/, 288 files:
+      the statement that a square of side at least k and below k + 1 holding more than k²
+      unit squares leaves more than 5½ units empty, for 7 ≤ k ≤ 31, with 21 new weight
+      tables (11 under area/, 10 under periodic/), 26 raised lower bounds from 50 to 969
+      in improvements.csv, the 62 earlier periodic profiles, 97 logs and the engine.
+      jlevy/squares#1513 reports it and pins this commit; its entry maps three results at
+      triage pending, none registered, and no packet retains the folder, so think-ss8o,
+      the import of #1513, owns it until a packet pins the commit. The commit also adds
+      five_units_dec29/above1000/, 27 files, the 15-period extensions of #1461's covers at
+      1,001 to 1,015 with exact totals, and two logs, five_units_dec29/logs/
+      repeat-one-core.log and s1590_proof/repeat-one-core.log, and changes the root
+      README.md, five_units_dec29/README.md and SHA256SUMS (151 lines to 178) and one line
+      of s1590_proof/README.md. Those paths are what the author's comment of 08:32:57Z on
+      jlevy/squares#1501 links: it is read into #1501's entry, which maps six sides at
+      1,001 to 1,013 as reported and not registered, and #1513's proof uses the same 15
+      extensions, so think-ss8o owns them here too; the packets
+      de-winter-five-units-2026-12-29 and de-winter-s1590-exact-2026-12-29 pin c94cd76 and
+      07982ab and do not hold the new files. Read by the same commands, and `git show` of
+      five_and_a_half_dec30/README.md, PROOF.md, improvements.csv, update-files.csv,
+      update-counts.csv and above1000.csv and of five_units_dec29/above1000/README.md;
+      nothing retained, nothing built, nothing run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: b2b8e04d29b2feb6ed19c098f61b4e7f83bea706
+    read_on: '2026-12-30'
+    bead: think-x05n
+    note: >-
+      Six commits past the 8fbd87c3 read, which is an ancestor of the head, all by
+      mira-aegis between 05:49:21Z and 07:14:18Z on 30 December 2026: 1cfcaa5 ("Publish a
+      single collapsing ordinal notation for finite-order arithmetic"), 7a9e23f, 89f4586,
+      98d6064, 51d33dc and the head b2b8e04 ("Establish uniform third-order
+      well-foundedness of the grade-zero collapse"). By `git diff --shortstat` they change
+      133 files, 22,899 lines added and 1 removed, 129 of them new: 128 under lean/ (the
+      new finite-order-collapsing and collapsing-ordinals libraries, with files in
+      pra-logic, arithmetic-coding and ordinal-analysis-adapters), four under
+      notes/logic/collapsing-ordinal-notation/ and one line of README.md. That is ordinal
+      analysis and proof theory, with nothing for this record: the ten file names that
+      match geometry or packing are LazyPRAGeometry*.lean, eight modules of the collapse
+      compiler, and PackedArithmetic.lean and PackedCourse.lean under pra-logic. Nothing
+      under notes/geometry/ changes: its tree is cbd0229 at both commits, and that of
+      notes/geometry/unit-square-packing-18/ is e312d2e, the source of T-383 and of the
+      seven-tilt layout whose import think-x05n owns. No bound changes. Read from a
+      blobless clone made without a checkout, by `git ls-remote`, `git log`, `git diff
+      --shortstat`, `--name-status` and `--name-only` from 8fbd87c to b2b8e04 and `git
+      rev-parse` of the trees. Not imported, nothing retained, nothing run.

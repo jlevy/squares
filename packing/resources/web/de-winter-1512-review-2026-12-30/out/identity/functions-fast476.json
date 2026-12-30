@@ -1,0 +1,531 @@
+{
+ "subject": "verify.c",
+ "subject_sha256": "37d5802a65dc63f04120a05d315560998800f28e775b1a694452d07b3ee8dca9",
+ "definitions": [
+  "i64",
+  "i128",
+  "ONE",
+  "TON",
+  "BIG",
+  "FAIL",
+  "TICK",
+  "SLACK",
+  "n",
+  "SC",
+  "first_tilt",
+  "g",
+  "PAD",
+  "LT",
+  "PH",
+  "die",
+  "to64",
+  "min64",
+  "max64",
+  "abs64",
+  "abs128",
+  "shup",
+  "fdiv",
+  "cdiv",
+  "clamp",
+  "sat",
+  "Ang",
+  "angle",
+  "mulcot",
+  "multan",
+  "philo",
+  "phihi",
+  "Edge",
+  "Cell",
+  "cells",
+  "Q24_VECTOR",
+  "jump",
+  "pairs",
+  "jump_init",
+  "crossings",
+  "Dir",
+  "direction",
+  "cross",
+  "sharp",
+  "edge",
+  "Box",
+  "Ctx",
+  "prepare",
+  "hterm",
+  "Pair",
+  "Hi",
+  "Lo",
+  "pairmin",
+  "TRY",
+  "wlow",
+  "whigh",
+  "lines_small",
+  "End",
+  "Lin",
+  "addend",
+  "first_order",
+  "COTREM",
+  "TANREM",
+  "bound",
+  "outside",
+  "halve",
+  "Stat",
+  "search",
+  "QA",
+  "SH",
+  "rd",
+  "cellA",
+  "lineA",
+  "frac",
+  "mass_report",
+  "load_finite",
+  "tables",
+  "isqrt2",
+  "decimal_arg"
+ ],
+ "ancestors_sha256": {
+  "fast476": "32f2ed7f0173b0e28a779f8ea8a31e0da7cdfc5cfbe74a20b4aff1f1fc7e4541"
+ },
+ "by_definition": {
+  "i64": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "i128": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 39,
+    "tokens_differing": 1
+   }
+  },
+  "ONE": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "TON": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "BIG": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "FAIL": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "TICK": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "SLACK": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 12,
+    "tokens_differing": 39
+   }
+  },
+  "n": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "SC": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 8,
+    "tokens_differing": 9
+   }
+  },
+  "first_tilt": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "g": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 14,
+    "tokens_differing": 12
+   }
+  },
+  "PAD": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "LT": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "PH": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "die": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "to64": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "min64": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "max64": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "abs64": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "abs128": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "shup": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "fdiv": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "cdiv": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "clamp": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "sat": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "Ang": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "angle": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 140,
+    "tokens_differing": 6
+   }
+  },
+  "mulcot": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "multan": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "philo": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "phihi": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "Edge": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 17,
+    "tokens_differing": 1
+   }
+  },
+  "Cell": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 11,
+    "tokens_differing": 8
+   }
+  },
+  "cells": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "Q24_VECTOR": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "jump": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "pairs": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "jump_init": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "crossings": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "Dir": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "direction": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 186,
+    "tokens_differing": 81
+   }
+  },
+  "cross": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "sharp": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "edge": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 691,
+    "tokens_differing": 665
+   }
+  },
+  "Box": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "Ctx": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "prepare": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 1473,
+    "tokens_differing": 1149
+   }
+  },
+  "hterm": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "Pair": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "Hi": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 161,
+    "tokens_differing": 2
+   }
+  },
+  "Lo": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "pairmin": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 145,
+    "tokens_differing": 26
+   }
+  },
+  "TRY": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 300,
+    "tokens_differing": 4
+   }
+  },
+  "wlow": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "whigh": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "lines_small": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 669,
+    "tokens_differing": 4
+   }
+  },
+  "End": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "Lin": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "addend": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 667,
+    "tokens_differing": 25
+   }
+  },
+  "first_order": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 563,
+    "tokens_differing": 4
+   }
+  },
+  "COTREM": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 62,
+    "tokens_differing": 1
+   }
+  },
+  "TANREM": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 1731,
+    "tokens_differing": 169
+   }
+  },
+  "bound": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "outside": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 74,
+    "tokens_differing": 5
+   }
+  },
+  "halve": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "Stat": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "search": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "QA": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "SH": {
+   "fast476": {
+    "status": "absent"
+   }
+  },
+  "rd": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 77,
+    "tokens_differing": 11
+   }
+  },
+  "cellA": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "lineA": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "frac": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "mass_report": {
+   "fast476": {
+    "status": "same"
+   }
+  },
+  "load_finite": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 305,
+    "tokens_differing": 38
+   }
+  },
+  "tables": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 398,
+    "tokens_differing": 366
+   }
+  },
+  "isqrt2": {
+   "fast476": {
+    "status": "changed",
+    "tokens": 96,
+    "tokens_differing": 3
+   }
+  },
+  "decimal_arg": {
+   "fast476": {
+    "status": "absent"
+   }
+  }
+ }
+}

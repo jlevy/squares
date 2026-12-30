@@ -1,0 +1,18 @@
+# 2026-12-30T09:32:21Z python3 -IB contacts.py
+# sha256 a425487e52c2029c11d6bf08481cbcd6baf4db7409fcc6778a671e354ad90ffc
+Mass 445301986169899/618475290624
+Cut ceiling in units of 1/103079215104 465109856748
+n  general  one_axis  sum_of_axis_counts  upright  grid
+720 27 27 27 27 0
+721 53 27 54 53 0
+722 79 54 108 79 0
+723 104 106 187 106 0
+724 129 158 293 158 0
+725 153 231 447 231 5
+726 177 316 626 316 6
+727 200 422 842 422 115
+728 223 551 1098 551 370
+729 245 701 1389 701 660
+PASS contact arithmetic. This check is separate from the full coverage proof.
+# user 0.103 s, sys 0.016 s, wall 0.123 s
+# exit 0

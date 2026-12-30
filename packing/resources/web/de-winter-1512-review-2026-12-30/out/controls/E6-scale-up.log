@@ -1,0 +1,7 @@
+# 2026-12-30T09:49:15Z verify-vector scale-up.txt 
+# sha256 98cab9228e2185b04aae7799bac2e994b041273672adacdf75658eea74f1f9a7
+# binary sha256 3a718136b3a8c7dfafac0d22993335a7be474ff06fce6b863e9760f59df90f9b, limit 60 CPU-s
+K^2 - total mass = 21075573055916 / 2473901162496 = 8.519165347192837..., so c = 8
+REJECTED: insufficient deficit
+# user 0.009 s, sys 0.000 s, wall 0.021 s
+# exit 1

@@ -1,0 +1,9 @@
+--- verify.c
++++ verify.c (M04)
+@@ -203 +203 @@
+-     z=_mm512_maskz_mov_epi64(_mm512_cmple_epi64_mask(MINV(fr,VS(VQ(L),fr)),dz),z);
++     z=VQ(0);
+@@ -246,2 +246 @@
+-   int z=(fr>dz&&fr<L-dz&&dz<L)?0:1;
+-   if(dz>L)z=33-__builtin_clz((dz-1)>>22);
++   int z=0;

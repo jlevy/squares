@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M07)
+@@ -146 +146 @@
+- int up=(dg<0);
++ int up=(dg>0);

@@ -1,0 +1,5 @@
+--- verify.c
++++ verify.c (M13)
+@@ -57 +57 @@
+-#define SLACK ((i64)1 << 20)  /* See CHECK24.md. */
++#define SLACK ((i64)0)  /* See CHECK24.md. */

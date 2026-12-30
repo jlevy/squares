@@ -1,0 +1,25 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 7 follow-up for pull request 1508 on intake/2026-12-30-stage7-1508 (6f39685e4f,
+  after ea06805727 deployed in Pages deployment 8952613064 with check_published_site
+  11,594 of 11,594 passing): records the seven GitHub replies posted on 30 December 2026
+  for #1491 (issuecomment-8213712055), #1492 (issuecomment-8213712605), #1493
+  (issuecomment-8213713122), #1505 (issuecomment-8213713801), #1506
+  (issuecomment-8213714264), #1434 (issuecomment-8213714781) and #1435
+  (issuecomment-8213715228) in packing/campaign/result-requests.yaml, and adds pull
+  request 1508's S4 News entry and delivery coverage to packing/site-changelog.yaml and
+  CHANGELOG.md. No register entry in results.yaml, evidence entry, rung, case record,
+  house, drawing, verified lane or n = 11 bound changes, and no paper's methods,
+  citations or layout change. Measured at 6f39685e4f against origin/main (ea06805727):
+  devtools.compare_paper_renders --baseline origin/main --path
+  packing/campaign/result-requests.yaml --paper paper:square-packing-methods-survey
+  rendered the survey into empty site directories with Google Chrome (SQPACK_CHROMIUM),
+  twice from this tree and once with origin/main's copy swapped in: byte-identical across
+  all three renders (43 files). No PDF was printed; the survey keeps v0.2.7 (and the
+  three n = 11 papers keep v0.4.36, v0.1.11 and v0.1.4).

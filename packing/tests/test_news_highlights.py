@@ -352,12 +352,19 @@ def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
         "intake-2026-12-29-de-winter-s775-s832",
         "intake-2026-12-29-de-winter-s891-s1671",
     ]
-    assert list(cards)[:4] == [
+    assert list(cards)[:5] == [
+        "asymptotic-reviews-karakus-li-2026-12-30",
         "intake-2026-12-29-de-winter-karakus-reported",
         "intake-2026-12-29-de-winter-s1590",
         "intake-2026-12-29-de-winter-s775-s832",
         "intake-2026-12-29-de-winter-s891-s1671",
     ]
+    asym_rev = cards["asymptotic-reviews-karakus-li-2026-12-30"]
+    assert asym_rev.startswith("<section hidden ")
+    assert 'data-news-score="4"' in asym_rev.split(">", 1)[0]
+    assert 'datetime="2026-12-30"' in asym_rev
+    assert "A-047" in asym_rev
+    assert "A-049" in asym_rev
     s1590 = cards["intake-2026-12-29-de-winter-s1590"]
     assert s1590.startswith("<section hidden ")
     assert 'data-news-score="4"' in s1590.split(">", 1)[0]
@@ -483,6 +490,10 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
     document: render_changelog.Document,
 ) -> None:
     expected = {
+        "asymptotic-reviews-karakus-li-2026-12-30": (
+            ("Hakan Karakuş", "hakan-karakus"),
+            ("Xingchen Li", "xingchen-li"),
+        ),
         "bystrov-s18-lean4-formalization-t451": (("Viktor Bystrov", "viktor-bystrov"),),
         "daniel-1245-above-integer-lower-bounds-lean": (
             ("Evan Daniel", "evan-daniel"),

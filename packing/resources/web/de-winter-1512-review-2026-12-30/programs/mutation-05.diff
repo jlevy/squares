@@ -1,0 +1,8 @@
+--- verify.c
++++ verify.c (M05)
+@@ -189 +189 @@
+-   V off=VM(VQ(n),VA(VQ(lo),lane));
++   V off=VM(VQ(n),VA(VQ(lo-1),lane));
+@@ -248 +248 @@
+-   i64 jmp=jump[z][k*n+j];
++   i64 jmp=jump[z][(k-1)*n+j];
