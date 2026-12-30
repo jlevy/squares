@@ -1,0 +1,59 @@
+# devtools.lean_closure at the pin for SquarePacking.Main: summary of a receipt
+# that is not committed as lean-closure.json.
+#
+# The full receipt (kind lean-import-closure/v1, 19,618 bytes, SHA-256
+# 62acfc0957c137031dea6b86bd05b5ec2da720fa4cb71de39836a3b9fc22a89a) is not committed inside receipts/ because tests/test_lean_closure.py
+# binds every committed lean-import-closure/v1 receipt under resources/web/*/receipts/
+# to .lean modules retained under resources/web/, and this review packet retains no
+# upstream source files (retention is stage 2 / the import lane).
+#
+# Reproducible command (from packing/, with lixc21/square-packing checked out at $SRC):
+#   uv run --frozen --all-extras --group dev python -m devtools.lean_closure \
+#     $SRC --commit 4070f3cc76f126a5db341c4f28f7589e13ab83e0 --root . \
+#     SquarePacking.Main --source-url https://github.com/lixc21/square-packing --json OUT
+commit       4070f3cc76f126a5db341c4f28f7589e13ab83e0
+tree         346053c13e495fd4b3f945d1c6c3d983760637ca
+toolchain    leanprover/lean4:v4.36.0
+libraries    SquarePacking
+targets      SquarePacking.Main
+modules      22 (33,795 lines); all project modules except root SquarePacking.lean (3 lines)
+missing      none
+external     Mathlib (22 import lines)
+scope        25 paths: 22 modules + lake-manifest.json, lakefile.toml, lean-toolchain
+escapes      0 total across all 12 tokens:
+               0  \bsorry\b
+               0  ^\s*axiom\b
+               0  \bnative_decide\b
+               0  \bofReduceBool\b
+               0  \bimplemented_by\b
+               0  @\[extern
+               0  debug\.skipKernelTC
+               0  \bunsafe\b
+               0  \+native\b
+               0  \bnative\s*:=\s*true\b
+               0  \breduce(?:Bool|Nat)\b
+               0  \btrustCompiler\b
+
+# Module table (path, lines, bytes, git blob)
+SquarePacking/Basic.lean                               352 lines    17237 bytes  4700a89f54bba5ed8a3f9b8353c4002305465d99
+SquarePacking/CharacteristicFlow.lean                 3114 lines   247088 bytes  d7f3d8ccc7c9c2104f10f322f8229499bd11cb71
+SquarePacking/Foundations.lean                        2457 lines   178274 bytes  40b4905af4740ad17ed40ef494f2ab603576aff0
+SquarePacking/LevelSetMask.lean                       1579 lines   118741 bytes  ee98cdfb331e0f609a13c71835bfa07dbf76f9ed
+SquarePacking/Lower/AngleAndWedge.lean                1209 lines    79124 bytes  5d9484dea2aa2fd7102f916c2872303ce049560a
+SquarePacking/Lower/BadSets.lean                      1080 lines    77646 bytes  120f5ca05d98badee80388526987cefacc5a260b
+SquarePacking/Lower/ConvolutionPoincare.lean          1601 lines   123060 bytes  8027bde11c8e4fa00fe4cb403be276a0412151b8
+SquarePacking/Lower/FlowEngine.lean                   1805 lines   133388 bytes  9bfbd340657dc4292dd15aef62ec70fe861f465f
+SquarePacking/Lower/Geometry.lean                     1648 lines   101946 bytes  7129acc00689a5a64f012f264f7ade7f9703bfed
+SquarePacking/Lower/OrientationRigidity.lean           721 lines    48846 bytes  023af88fd275eec8e22acc6b14024e28c580ea7b
+SquarePacking/Lower/PhaseDefect.lean                  2450 lines   197639 bytes  2c0dc6865b762a1752aaabce39b249bd538e8439
+SquarePacking/Lower/PredictedPhase.lean               1520 lines   119998 bytes  ccd46097faa98a5a68f0a8b91f8e01340eba7f0d
+SquarePacking/Lower/Quadrature.lean                   1902 lines   137764 bytes  4aa2768c19979bf0538fb3a7b0d2460d66fedd26
+SquarePacking/Lower/RigidityHelpers.lean              1789 lines   141024 bytes  edcc6c37cbb6ff3c570a1b2c8d42874dfcb3724b
+SquarePacking/Lower/SmoothedMode.lean                 1992 lines   176496 bytes  f11f25c0fdd379dcf009798a6662fc338844bbb3
+SquarePacking/LowerBound.lean                         1216 lines    89580 bytes  cc14de0663f7471bedcd40149e93cd7b75fccae7
+SquarePacking/Main.lean                                 57 lines     2884 bytes  6a5e8928c2b0c19c0fdfbb6adde355e854d01bf9
+SquarePacking/UpperBound.lean                         1242 lines    78226 bytes  dae6faf48e82ceac7860265754a6dad006533905
+SquarePacking/UpperBound/BentCutBlock.lean            1248 lines    71910 bytes  87f0b6e5636fbd16d96998f3171698873e044878
+SquarePacking/UpperBound/RegionPacking.lean            533 lines    28119 bytes  3fce099579274aff8cfa0f07bd9f41ed877aeee6
+SquarePacking/UpperBound/TrapezoidChain.lean          1054 lines    65981 bytes  395723ceddf8e7089e2aaa386eaa33eb0444ecf1
+SquarePacking/UpperBound/TrapezoidChunk.lean          3226 lines   213237 bytes  aede16b080eea4ad448a0431fa43e6607f542c37

@@ -424,6 +424,8 @@ def test_tex_plain_operators_braces_roots_and_url_safety() -> None:
         (r"\sup_{\delta \in (0, 1]} S^*(\delta)", "sup_(\u03b4 \u2208 (0, 1]) S*(\u03b4)"),
         (r"\inf_{x > 0} W(x)", "inf_(x > 0) W(x)"),
         (r"\max_{i} \alpha_i", "max_i \u03b1_i"),
+        (r"\liminf_{k \to \infty} c^*(k)/k^{3/8}", "liminf_(k to \u221e) c*(k)/k^(3/8)"),
+        (r"\limsup_{d \to \infty} K(d)/d^{8/3}", "limsup_(d to \u221e) K(d)/d^(8/3)"),
         (r"\deg_{\mathbb{Q}}(s(n))", "deg_\u211a(s(n))"),
     ):
         out = tex_plain.plain_formula(tex)
@@ -1342,6 +1344,48 @@ def test_exponents_read_as_fractions_and_kickers_carry_no_mathematics() -> None:
     start = body.index('<div id="pending-intake"')
     pending = body[start : body.index("</ul></div>", start)]
     assert not re.search(r"think-[a-z0-9]{4}|intake-watch|Stage 4", pending)
+    # Visible article paragraphs and figure captions stay free of internal audit mechanics.
+    from html.parser import HTMLParser  # noqa: PLC0415
+
+    class _VisibleProse(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.popover_depth = 0
+            self.capture_depth = 0
+            self.chunks: list[str] = []
+
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            classes = dict(attrs).get("class") or ""
+            if tag == "div" and (self.popover_depth > 0 or "site-popover" in classes.split()):
+                self.popover_depth += 1
+            elif self.popover_depth == 0 and tag in ("p", "figcaption"):
+                self.capture_depth += 1
+
+        def handle_endtag(self, tag: str) -> None:
+            if tag == "div" and self.popover_depth > 0:
+                self.popover_depth -= 1
+            elif tag in ("p", "figcaption") and self.capture_depth > 0:
+                self.capture_depth -= 1
+
+        def handle_data(self, data: str) -> None:
+            if self.popover_depth == 0 and self.capture_depth > 0:
+                self.chunks.append(data)
+
+    prose_parser = _VisibleProse()
+    prose_parser.feed(body)
+    visible_prose = " ".join(prose_parser.chunks)
+    assert "Wasted Space" in body
+    assert len(visible_prose) > 1000
+    assert not re.search(r"think-[a-z0-9]{4}|intake-watch|Stage 4|\bblind\b", visible_prose)
+    # Figure 2 plots exponent milestones only (no Dec 2026 stacked dots at cx="718.4").
+    fig2_start = body.index('id="fig-w-squeeze"')
+    fig2_block = body[fig2_start : body.index("</figure>", fig2_start)]
+    assert 'cx="718.4"' not in fig2_block
+    # Two-sided/exact rows render Two-sided direction chips instead of Lower.
+    for two_sided_id in ("A-047", "A-050", "A-051", "A-032"):
+        row_match = re.search(rf'<tr id="{two_sided_id}"[^>]*>.*?</tr>', body, re.DOTALL)
+        assert row_match is not None, f"missing row {two_sided_id}"
+        assert ">Two-sided<" in row_match.group(0), two_sided_id
 
 
 def test_derived_rungs_single_source_of_truth_and_clean_popover_prose() -> None:

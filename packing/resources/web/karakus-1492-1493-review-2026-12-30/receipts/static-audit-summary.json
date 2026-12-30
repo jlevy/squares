@@ -1,0 +1,869 @@
+{
+  "kind": "stage4-review-static-audit-summary/v1",
+  "source_url": "https://github.com/Hakkush-07/square-packing",
+  "pinned_commit": "67b915fc4a47e7d2af7c763e2f30c10cb22c62d8",
+  "closure_groups": {
+    "1492_q005_explicit": {
+      "targets": [
+        "SquarePacking.WastedSpace.Orientations",
+        "SquarePacking.WastedSpace.TwoOrientations"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 104,
+      "total_lines": 18855,
+      "total_bytes": 971949,
+      "missing": [],
+      "external": {
+        "Mathlib": 170
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 0,
+      "vendor_evand_modules": [],
+      "sharp_transition_family_count": 0
+    },
+    "1492_three_orientations_upper_only": {
+      "targets": [
+        "SquarePacking.WastedSpace.Orientations"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 96,
+      "total_lines": 17761,
+      "total_bytes": 919690,
+      "missing": [],
+      "external": {
+        "Mathlib": 143
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 0,
+      "vendor_evand_modules": [],
+      "sharp_transition_family_count": 0
+    },
+    "1492_two_orientations_all_sides_only": {
+      "targets": [
+        "SquarePacking.WastedSpace.TwoOrientations"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 104,
+      "total_lines": 18855,
+      "total_bytes": 971949,
+      "missing": [],
+      "external": {
+        "Mathlib": 170
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 0,
+      "vendor_evand_modules": [],
+      "sharp_transition_family_count": 0
+    },
+    "1492_core_no_sharp": {
+      "targets": [
+        "SquarePacking.WastedSpace.NonintegerOptima",
+        "SquarePacking.WastedSpace.CompressionAngles",
+        "SquarePacking.WastedSpace.FixedOrientations.Improvement",
+        "SquarePacking.WastedSpace.Chords",
+        "SquarePacking.WastedSpace.TwoOrientationLower",
+        "SquarePacking.WastedSpace.Orientations",
+        "SquarePacking.WastedSpace.TwoOrientations",
+        "SquarePacking.WastedSpace.TwoOrientationBelow",
+        "SquarePacking.WastedSpace.OrientationThreshold",
+        "SquarePacking.WastedSpace.GridThreshold"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 264,
+      "total_lines": 51273,
+      "total_bytes": 2636104,
+      "missing": [],
+      "external": {
+        "Mathlib": 544
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 7,
+      "vendor_evand_modules": [
+        "AboveInt",
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.RigidityAboveInteger",
+        "AboveInt.SignedTileBound",
+        "AboveInt.SlitEnergy",
+        "AboveInt.SlitStability",
+        "AboveInt.SqrtAboveInteger"
+      ],
+      "sharp_transition_family_count": 0
+    },
+    "1492_sharp_gap": {
+      "targets": [
+        "SquarePacking.WastedSpace.SharpWaste.Gap.Strict",
+        "SquarePacking.WastedSpace.ThreeAngles"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 1203,
+      "total_lines": 129753,
+      "total_bytes": 6118348,
+      "missing": [],
+      "external": {
+        "Mathlib": 2327
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 4,
+      "vendor_evand_modules": [
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.SignedTileBound",
+        "AboveInt.SlitEnergy",
+        "AboveInt.SlitStability"
+      ],
+      "sharp_transition_family_count": 1060
+    },
+    "1493_order_and_gap": {
+      "targets": [
+        "SquarePacking.WastedSpace.GridThreshold",
+        "SquarePacking.WastedSpace.OrientationThreshold",
+        "SquarePacking.WastedSpace.AboveGridWaste",
+        "SquarePacking.Finite.UniformGap"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 228,
+      "total_lines": 46306,
+      "total_bytes": 2397108,
+      "missing": [],
+      "external": {
+        "Mathlib": 448
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 7,
+      "vendor_evand_modules": [
+        "AboveInt",
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.RigidityAboveInteger",
+        "AboveInt.SignedTileBound",
+        "AboveInt.SlitEnergy",
+        "AboveInt.SlitStability",
+        "AboveInt.SqrtAboveInteger"
+      ],
+      "sharp_transition_family_count": 0
+    },
+    "1493_grid_threshold_only": {
+      "targets": [
+        "SquarePacking.WastedSpace.GridThreshold"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 123,
+      "total_lines": 31161,
+      "total_bytes": 1686845,
+      "missing": [],
+      "external": {
+        "Mathlib": 199
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 7,
+      "vendor_evand_modules": [
+        "AboveInt",
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.RigidityAboveInteger",
+        "AboveInt.SignedTileBound",
+        "AboveInt.SlitEnergy",
+        "AboveInt.SlitStability",
+        "AboveInt.SqrtAboveInteger"
+      ],
+      "sharp_transition_family_count": 0
+    },
+    "1493_above_grid_waste_only": {
+      "targets": [
+        "SquarePacking.WastedSpace.AboveGridWaste"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 120,
+      "total_lines": 28004,
+      "total_bytes": 1493817,
+      "missing": [],
+      "external": {
+        "Mathlib": 202
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 4,
+      "vendor_evand_modules": [
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.SignedTileBound",
+        "AboveInt.SlitEnergy",
+        "AboveInt.SlitStability"
+      ],
+      "sharp_transition_family_count": 0
+    },
+    "1493_transition_sharp": {
+      "targets": [
+        "SquarePacking.WastedSpace.Transition"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 884,
+      "total_lines": 106853,
+      "total_bytes": 5129655,
+      "missing": [],
+      "external": {
+        "Mathlib": 1759
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 7,
+      "vendor_evand_modules": [
+        "AboveInt",
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.RigidityAboveInteger",
+        "AboveInt.SignedTileBound",
+        "AboveInt.SlitEnergy",
+        "AboveInt.SlitStability",
+        "AboveInt.SqrtAboveInteger"
+      ],
+      "sharp_transition_family_count": 650
+    },
+    "1493_all": {
+      "targets": [
+        "SquarePacking.WastedSpace.GridThreshold",
+        "SquarePacking.WastedSpace.OrientationThreshold",
+        "SquarePacking.WastedSpace.AboveGridWaste",
+        "SquarePacking.Finite.UniformGap",
+        "SquarePacking.WastedSpace.Transition"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 893,
+      "total_lines": 108044,
+      "total_bytes": 5187025,
+      "missing": [],
+      "external": {
+        "Mathlib": 1779
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 7,
+      "vendor_evand_modules": [
+        "AboveInt",
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.RigidityAboveInteger",
+        "AboveInt.SignedTileBound",
+        "AboveInt.SlitEnergy",
+        "AboveInt.SlitStability",
+        "AboveInt.SqrtAboveInteger"
+      ],
+      "sharp_transition_family_count": 650
+    },
+    "1492_1493_union_with_gap": {
+      "targets": [
+        "SquarePacking.WastedSpace.NonintegerOptima",
+        "SquarePacking.WastedSpace.CompressionAngles",
+        "SquarePacking.WastedSpace.FixedOrientations.Improvement",
+        "SquarePacking.WastedSpace.Chords",
+        "SquarePacking.WastedSpace.TwoOrientationLower",
+        "SquarePacking.WastedSpace.Orientations",
+        "SquarePacking.WastedSpace.TwoOrientations",
+        "SquarePacking.WastedSpace.TwoOrientationBelow",
+        "SquarePacking.WastedSpace.OrientationThreshold",
+        "SquarePacking.WastedSpace.GridThreshold",
+        "SquarePacking.WastedSpace.AboveGridWaste",
+        "SquarePacking.Finite.UniformGap",
+        "SquarePacking.WastedSpace.Transition",
+        "SquarePacking.WastedSpace.SharpWaste.Gap.Strict",
+        "SquarePacking.WastedSpace.ThreeAngles"
+      ],
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "libraries": [
+        "AboveInt",
+        "FineGridTable",
+        "Sqpack",
+        "SquarePacking"
+      ],
+      "module_count": 1411,
+      "total_lines": 158654,
+      "total_bytes": 7529198,
+      "missing": [],
+      "external": {
+        "Mathlib": 2775
+      },
+      "nonzero_escapes": {},
+      "vendor_evand_count": 7,
+      "vendor_evand_modules": [
+        "AboveInt",
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.RigidityAboveInteger",
+        "AboveInt.SignedTileBound",
+        "AboveInt.SlitEnergy",
+        "AboveInt.SlitStability",
+        "AboveInt.SqrtAboveInteger"
+      ],
+      "sharp_transition_family_count": 1137
+    }
+  },
+  "independence_checks": {
+    "q005_explicit_evand_free": true,
+    "q005_explicit_sharp_free": true,
+    "1492_core_sharp_free": true,
+    "1493_order_and_gap_sharp_free": true,
+    "all_groups_zero_escapes": true,
+    "all_groups_zero_missing": true
+  },
+  "axioms_and_signatures": {
+    "axioms_lean_total_print_axioms": 2420,
+    "axioms_lean_parsed_guard_blocks": 2420,
+    "axioms_lean_unparsed_blocks": 0,
+    "axioms_lean_name_mismatches": [],
+    "axioms_lean_nonstandard_axioms": [],
+    "issue_1492": {
+      "total_checked": 48,
+      "present_in_axioms_lean": 48,
+      "missing_from_axioms_lean": [],
+      "present_in_signatures_lean": 48,
+      "missing_from_signatures_lean": [],
+      "axioms_by_decl": {
+        "SquarePacking.WastedSpace.NonintegerOptima.exact_optimum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.NonintegerOptima.necessary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.NonintegerOptima.distinct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.NonintegerOptima.exceptions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.NonintegerOptima.three_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.NonintegerOptima.decay": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.NonintegerOptima.savings": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.NonintegerOptima.side_attained": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.fixed_orientations_above_grid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.fixed_orientations_improvement": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.one_orientation_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.one_orientation_linear": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_two_thirds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.three_orientation_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.minimumWaste_three_fifths_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.orientationWaste_three_fifths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_all_sides": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_above_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_below_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_compression": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_deletions_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_above_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_below_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_compression_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_deletions_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_extra_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_extra_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_extra_upright": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.one_orientation_grid_plateau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.two_orientation_grid_plateau": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.three_orientation_extra_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.minimumSide_extra_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.CompressionAngles.three_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.CompressionAngles.three_explicit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.CompressionAngles.three_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.CompressionAngles.four_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.CompressionAngles.four_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.CompressionAngles.interval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.CompressionAngles.optimal_inclinations": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.CompressionAngles.three_orientations": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.SharpWaste.Gap.strict_comparison": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.SharpWaste.Gap.strict_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.three_orientation_comparison": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.three_orientation_excess_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.Goebel.side_two": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.Goebel.side_three": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "issue_1493": {
+      "total_checked": 17,
+      "present_in_axioms_lean": 16,
+      "missing_from_axioms_lean": [
+        "SquarePacking.WastedSpace.minimumWaste_above_grid"
+      ],
+      "present_in_signatures_lean": 15,
+      "missing_from_signatures_lean": [
+        "SquarePacking.WastedSpace.minimumWaste_above_grid_of_obstruction",
+        "SquarePacking.WastedSpace.minimumWaste_above_grid"
+      ],
+      "axioms_by_decl": {
+        "SquarePacking.WastedSpace.exists_gridWasteObstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.minimumWaste_above_grid_of_obstruction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.minimumSide_extra_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.minimumSide_one_more_two_fifths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.grid_plateau_two_fifths": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.minimumSide_extra_upper": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.above_grid_waste": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.uniform_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.critical_grid_uniform": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.critical_grid_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.critical_waste_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.first_extra_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.first_extra_asymptotic": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.above_critical_waste_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.sublinear_extra_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "SquarePacking.WastedSpace.critical_count_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "directives_scan_union": {
+    "scanned_module_count": 1411,
+    "counts": {
+      "set_option": 14,
+      "notation_macro_syntax_elab": 0,
+      "instance": 11,
+      "nonstandard_axiom_tokens": 0
+    },
+    "hits": {
+      "set_option": [
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/ClockRetest.lean",
+          "line": 40,
+          "text": "set_option maxHeartbeats 1100000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/FamilyPrice.lean",
+          "line": 53,
+          "text": "set_option maxHeartbeats 800000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/FlightLower.lean",
+          "line": 26,
+          "text": "set_option maxHeartbeats 600000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/HistoryRuns.lean",
+          "line": 53,
+          "text": "set_option maxHeartbeats 800000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/OrdinaryPrice.lean",
+          "line": 27,
+          "text": "set_option maxHeartbeats 600000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/RestartBand.lean",
+          "line": 57,
+          "text": "set_option maxHeartbeats 800000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/RestartRuns.lean",
+          "line": 43,
+          "text": "set_option maxHeartbeats 900000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/SpanTest.lean",
+          "line": 34,
+          "text": "set_option maxHeartbeats 600000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/Strict.lean",
+          "line": 24,
+          "text": "set_option maxHeartbeats 1600000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/StripRuns.lean",
+          "line": 43,
+          "text": "set_option maxHeartbeats 1000000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Gap/StripTolerance.lean",
+          "line": 32,
+          "text": "set_option maxHeartbeats 800000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Spans/Distortion.lean",
+          "line": 57,
+          "text": "set_option maxHeartbeats 600000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Spans/ScaledEnergy.lean",
+          "line": 28,
+          "text": "set_option maxHeartbeats 1600000 in"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Spans/ScaledJump.lean",
+          "line": 29,
+          "text": "set_option maxHeartbeats 1200000 in"
+        }
+      ],
+      "notation_macro_syntax_elab": [],
+      "instance": [
+        {
+          "path": "SquarePacking/Fourier/MixedConvolution.lean",
+          "line": 17,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/Fourier/PackingMoments.lean",
+          "line": 16,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/Fourier/WeightedConvolution.lean",
+          "line": 22,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/Geometry/ExteriorGrid.lean",
+          "line": 57,
+          "text": "instance (a b : \u2115) : Countable (ExteriorIndex a b) := by"
+        },
+        {
+          "path": "SquarePacking/Geometry/RealExteriorGrid.lean",
+          "line": 24,
+          "text": "instance : Fintype ExteriorQuadrant :="
+        },
+        {
+          "path": "SquarePacking/Transport/RescaledFields.lean",
+          "line": 22,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/WastedSpace/Chords/Background.lean",
+          "line": 25,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/WastedSpace/GridThreshold/FourCorners.lean",
+          "line": 18,
+          "text": "private instance : Fintype Quarter :="
+        },
+        {
+          "path": "SquarePacking/WastedSpace/GridThreshold/PhaseDerivatives.lean",
+          "line": 20,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/WastedSpace/GridThreshold/TileDissection.lean",
+          "line": 20,
+          "text": "local instance : Measure.IsAddHaarMeasure (volume : Measure Point) :="
+        },
+        {
+          "path": "SquarePacking/WastedSpace/SharpWaste/Spans/PathArea.lean",
+          "line": 25,
+          "text": "instance pathMeasureSFinite (I G : Set \u211d) : SFinite (pathMeasure I G) := by"
+        }
+      ],
+      "nonstandard_axiom_tokens": []
+    }
+  },
+  "retained_snapshot_custody": {
+    "retained_files_checked": 136,
+    "missing_in_checkout": [],
+    "mismatches": [],
+    "all_match": true,
+    "negative_control_1byte_mutation_caught": true,
+    "key_file_sha256": {
+      "SquarePacking/Finite/UniformGap.lean": "3d0caebb78838d8cfb8cd94feb14a4d8b7d5c695f2c39b4d898970ae381f5e24",
+      "SquarePacking/WastedSpace/GridThreshold.lean": "9236a40dbcf1b016c894254c1ca3aca46bb0fb1b802aafb678d114b13f6ab278",
+      "SquarePacking/WastedSpace/NonintegerOptima/Optimal.lean": "c5a88a6f80a57edfe5f5412921c9d5190a3cec71d2cfc9cbfaea1f1c794fd0cd",
+      "SquarePacking/WastedSpace/Orientations.lean": "8c396b6acaca6e4d35146253316ccb6981b56d98e5767f0fca5578305c5dd34d",
+      "SquarePacking/WastedSpace/Transition.lean": "8c8cbea420cab302979207fa7febd3b04419a7069b3649d9f171d5341f2d04c0",
+      "SquarePacking/WastedSpace/TwoOrientations.lean": "494ab30f8eb63cf078c7fdd04a05abe16839d698bf686ab30e99fe47943e54a1",
+      "lake-manifest.json": "5a74e8b8e20dce2b7734918a13289e4921529a2d69b82526806786818d4c5fcb",
+      "lakefile.toml": "a07f14088251e64a78159ee03c5c6665707450d1dd9d738ad0c0ce719250fa58",
+      "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "verification/Axioms.lean": "6712597666ad5758c4d1ef2a9ca997ff5be63d0528dbd8b07d9163d69a777377"
+    }
+  }
+}
