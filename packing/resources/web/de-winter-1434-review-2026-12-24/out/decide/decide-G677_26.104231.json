@@ -1,0 +1,33 @@
+{
+ "name": "G677_26.104231",
+ "grid": "G677_26.104231.txt",
+ "sha256": "2fa481337bc38c7437093f471df9d9b06b165b476d49f1918bc0ebdae3afa49f",
+ "header_count": 677,
+ "grid_side": "26104231/1000000",
+ "board_side": "26104231/1000000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "84624999984256536016148106759/125000000000000000000000000",
+ "count_minus_mass": "15743463983851893241/125000000000000000000000000",
+ "board_rects": 17380,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 124157312,
+ "leaves": 62078720,
+ "ang_splits": 10525511,
+ "cpu_s": 3119.9,
+ "wall_s_this_run": 1092.3,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976766915,
+ "least_excess": 1.9987211885563738e-10
+}

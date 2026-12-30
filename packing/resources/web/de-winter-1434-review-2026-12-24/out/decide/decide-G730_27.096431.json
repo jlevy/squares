@@ -1,0 +1,33 @@
+{
+ "name": "G730_27.096431",
+ "grid": "G730_27.096431.txt",
+ "sha256": "e7e1a1065f32b095f867548dc02bbea88f707871b72aa4505023aa01626ca8bd",
+ "header_count": 730,
+ "grid_side": "27096431/1000000",
+ "board_side": "27096431/1000000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "228124999959955782460646229219/312500000000000000000000000",
+ "count_minus_mass": "40044217539353770781/312500000000000000000000000",
+ "board_rects": 19961,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 135658620,
+ "leaves": 67829374,
+ "ang_splits": 11088824,
+ "cpu_s": 3684.7,
+ "wall_s_this_run": 1235.9,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976714845,
+ "least_excess": 1.48823176004953e-11
+}

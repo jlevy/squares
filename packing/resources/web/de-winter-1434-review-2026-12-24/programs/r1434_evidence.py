@@ -22,6 +22,13 @@ Evidence classes, in the order of strength this review uses:
      replay. Every row of class A or B is also replayed.
   D  stated, not checked: no `PASS` line.
 
+Each row also says which register entry gives the largest bound of main at the count, at
+which rung, and whether any entry at a verified rung passes the claim. The last column,
+`supersession`, is one of
+
+  passed by a verified entry      an entry above V0, closed under G-006 and G-007, passes it;
+  passed only by entries at V0    every entry that passes it is registered as reported.
+
 The transfer inequality is recomputed for every row: a source exclusion of m squares at
 side L + t gives one of n squares at side L when m <= n + (j + t)^2 - j^2, j = isqrt(n);
 with t = 0 this is deletion, m <= n.
@@ -121,10 +128,16 @@ def main(argv: list[str]) -> int:
                 "author_says": rec["author_says"],
                 "record_best": rec["record_best"],
                 "record_best_from": rec["record_best_from"],
+                "record_best_rungs": rec["record_best_rungs"],
                 "record_verdict": rec["record_verdict"],
+                "record_minus_claim": rec["record_minus_claim"],
                 "verified_best": rec["verified_best"],
+                "verified_from": rec["verified_from"],
                 "verified_verdict": rec["verified_verdict"],
                 "claim_minus_verified": rec["claim_minus_verified"],
+                "supersession": "passed only by entries at V0"
+                if rec["verified_verdict"] == "stands above"
+                else "passed by a verified entry",
             }
         )
 
@@ -137,11 +150,14 @@ def main(argv: list[str]) -> int:
     by_class = Counter(str(r["evidence_class"]) for r in out)
     by_group: Counter[str] = Counter()
     above_verified: Counter[str] = Counter()
+    superseded: dict[str, list[int]] = {}
     for r in out:
         key = f"{r['author_says']} / class {r['evidence_class']} / {r['family']}"
         by_group[key] += 1
         if r["verified_verdict"] == "stands above":
             above_verified[str(r["evidence_class"])] += 1
+        key = f"{r['supersession']} / largest on main: {r['record_best_rungs']}"
+        superseded.setdefault(key, []).append(int(str(r["n"])))
     summary = {
         "rows": len(out),
         "certificates_named_by_the_rows": len(certs),
@@ -160,6 +176,7 @@ def main(argv: list[str]) -> int:
         "rows_by_evidence_class": dict(sorted(by_class.items())),
         "rows_by_author_statement_class_and_family": dict(sorted(by_group.items())),
         "rows_above_the_verified_record_by_class": dict(sorted(above_verified.items())),
+        "counts_by_supersession": dict(sorted(superseded.items())),
         "class_A_counts": [r["n"] for r in out if r["evidence_class"] == "A"],
         "class_B_counts": [r["n"] for r in out if r["evidence_class"] == "B"],
         "clean_room_boards_decided": sorted(

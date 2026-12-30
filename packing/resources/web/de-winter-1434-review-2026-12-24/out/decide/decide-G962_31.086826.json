@@ -1,0 +1,33 @@
+{
+ "name": "G962_31.086826",
+ "grid": "G962_31.086826.txt",
+ "sha256": "3388479559a9b62441cc59ce34f5f85c9fbe875be5630cdae4419257b2ba4556",
+ "header_count": 962,
+ "grid_side": "15543413/500000",
+ "board_side": "15543413/500000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "150312499978103976953725343563/156250000000000000000000000",
+ "count_minus_mass": "21896023046274656437/156250000000000000000000000",
+ "board_rects": 27261,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 187576344,
+ "leaves": 93788236,
+ "ang_splits": 13500981,
+ "cpu_s": 5343.8,
+ "wall_s_this_run": 1797.8,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976713465,
+ "least_excess": 9.979572723750607e-12
+}

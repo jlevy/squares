@@ -108,8 +108,9 @@
   {
    "id": "K1",
    "what": "the clean room on unmodified boards",
-   "outcome": "see out/decide/ and out/evidence.json",
-   "passed": null
+   "outcome": "22 boards DECIDED, 128 of 128 angle intervals each: the 16 boards of the 32 grid rows (four at the wider side the row uses, and the grid for 442 also at its own side), the five stored boards of the eight periodic rows with no join, and the stored board of the field that serves 800; 48413.5 CPU-s; the source's verifier has a PASS line for each of the 21 certificates",
+   "passed": true,
+   "receipt": "out/decide/, out/evidence.json"
   },
   {
    "id": "K2, K3",

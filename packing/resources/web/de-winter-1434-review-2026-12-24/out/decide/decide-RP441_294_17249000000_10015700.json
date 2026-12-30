@@ -1,0 +1,33 @@
+{
+ "name": "RP441_294_17249000000_10015700",
+ "grid": "RP441_294_17249000000_10015700.txt",
+ "sha256": "221a93138ff8f2de63fcb31902e637679f6b9fd843878536a6ba096a40fe1a47",
+ "header_count": 293,
+ "grid_side": "17249/1000",
+ "board_side": "17249/1000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "713148812507108993504244831/2441406250000000000000000",
+ "count_minus_mass": "2183218742891006495755169/2441406250000000000000000",
+ "board_rects": 8141,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 30290350,
+ "leaves": 15145239,
+ "ang_splits": 2556559,
+ "cpu_s": 889.5,
+ "wall_s_this_run": 319.3,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976720587,
+ "least_excess": 3.5281999544167775e-11
+}

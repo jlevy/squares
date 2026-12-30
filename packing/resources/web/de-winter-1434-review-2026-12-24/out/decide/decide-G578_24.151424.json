@@ -1,0 +1,33 @@
+{
+ "name": "G578_24.151424",
+ "grid": "G578_24.151424.txt",
+ "sha256": "67d80c5c6be7090c637685d8ba9c908a5e81f57b967d7884dad9fdc57633ca98",
+ "header_count": 578,
+ "grid_side": "377366/15625",
+ "board_side": "377366/15625",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "1444999999692534500014322279691/2500000000000000000000000000",
+ "count_minus_mass": "307465499985677720309/2500000000000000000000000000",
+ "board_rects": 16345,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 104011280,
+ "leaves": 52005704,
+ "ang_splits": 9166718,
+ "cpu_s": 3037.7,
+ "wall_s_this_run": 1573.5,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976711571,
+ "least_excess": 3.2507330161024584e-12
+}
