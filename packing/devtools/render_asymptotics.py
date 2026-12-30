@@ -55,17 +55,12 @@ _UNDATED_PLOT_YEARS: dict[str, float] = {
     "A-002": 1977.0,
 }
 
-#: Verified (year, month) dates for 2025-2026 W(x) milestones in Figure 2's monthly panel.
+#: Verified (year, month) dates for 2025-2026 exponent-squeeze W(x) milestones in Figure 2.
 _MONTHLY_PLOT_DATES: dict[str, tuple[int, int]] = {
     "A-006": (2025, 8),  # Bui (arXiv:2508.04603)
     "A-007": (2026, 2),  # McClenagan (arXiv:2602.01484)
     "A-015": (2026, 11),  # Bian (2026-11-29)
     "A-013": (2026, 11),  # Karakuş (2026-11-29)
-    "A-045": (2026, 12),  # Karakuş (2026-12-22, subsumed by A-048)
-    "A-047": (2026, 12),  # Karakuş (#1491, 2026-12-28)
-    "A-048": (2026, 12),  # Karakuş (#1492, 2026-12-28)
-    "A-052": (2026, 12),  # Li (#1506, 2026-12-30)
-    "A-053": (2026, 12),  # Li (#1506, 2026-12-30)
 }
 
 #: Certified Ryu v1.1 (A-023) Theorem 1.1 upper-envelope tiers: (k_min, C_i, a_i).
@@ -852,6 +847,7 @@ def _direction_chip(direction: str) -> str:
     label, kind = {
         "upper": ("Upper", "upper-bound"),
         "lower": ("Lower", "lower-bound"),
+        "two_sided": ("Two-sided", "optimality"),
         "structural": ("Structural", "structural"),
     }[direction]
     return f'<span class="site-chip site-asym-chip" data-kind="{kind}">{_esc(label)}</span>'
@@ -1634,7 +1630,16 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
     def _month_index(ym: tuple[int, int]) -> float:
         return float((ym[0] - 2025) * 12 + (ym[1] - 7))
 
+    def _dedup_pts(pts: list[str]) -> list[str]:
+        out: list[str] = []
+        for pt in pts:
+            if not out or out[-1] != pt:
+                out.append(pt)
+        return out
+
     # Split YAML upper bounds into classical (left panel) and 2025-2026 monthly (right panel).
+    # Post-2024 constant refinements omitted from _MONTHLY_PLOT_DATES do not fall into the
+    # 1975-2024 classical panel (exponent already closed at 3/5 in Nov 2026).
     left_up: list[tuple[str, float, float, bool]] = []
     right_up: list[tuple[str, float, float, bool]] = []
     for row in canonical_asymptotic_rows(asym, "upper_bounds"):
@@ -1650,6 +1655,8 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
         elif rid in _UNDATED_PLOT_YEARS:
             yr = _UNDATED_PLOT_YEARS[rid]
         else:
+            continue
+        if yr >= 2025.0:
             continue
         left_up.append((rid, yr, exp, erroneous))
 
@@ -1669,7 +1676,10 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
             continue
         raw_yr = row.get("year")
         if raw_yr is not None:
-            left_low.append((rid, float(raw_yr), exp))
+            yr = float(raw_yr)
+            if yr >= 2025.0:
+                continue
+            left_low.append((rid, yr, exp))
 
     # Left panel running-minimum upper envelope extending to break edge lx1.
     valid_left_up = sorted(
@@ -1810,16 +1820,16 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
     # Step curves across both panels plus dotted standing-bound bridges across the break.
     elems.extend(
         [
-            _svg_path("asym-curve-upper", "M " + " L ".join(up_left_pts)),
-            _svg_path("asym-curve-lower", "M " + " L ".join(low_left_pts)),
+            _svg_path("asym-curve-upper", "M " + " L ".join(_dedup_pts(up_left_pts))),
+            _svg_path("asym-curve-lower", "M " + " L ".join(_dedup_pts(low_left_pts))),
             _svg_line(
                 "asym-curve-upper", lx1, sy(standing_up), rx0, sy(standing_up), dash="3 3"
             ),
             _svg_line(
                 "asym-curve-lower", lx1, sy(standing_low), rx0, sy(standing_low), dash="3 3"
             ),
-            _svg_path("asym-curve-upper", "M " + " L ".join(up_right_pts)),
-            _svg_path("asym-curve-lower", "M " + " L ".join(low_right_pts)),
+            _svg_path("asym-curve-upper", "M " + " L ".join(_dedup_pts(up_right_pts))),
+            _svg_path("asym-curve-lower", "M " + " L ".join(_dedup_pts(low_right_pts))),
         ]
     )
 
@@ -1928,13 +1938,15 @@ def w_exponent_squeeze_svg(asym: Mapping[str, Any]) -> str:
         "(Aug 2025) and McClenagan (Feb 2026 arXiv preprint from his 2024 thesis) reach "
         f"{_math('3/5')} from above, then Bian ({_math('5/9')}) and Karaku\u015f "
         f"(Lean-verified {_math('3/5')}, both Nov 2026) close the exponent squeeze. "
-        "December 2026 blind reviews add Karaku\u015f\u2019s sharp leading constant "
+        "December 2026 independent mathematical and static Lean reviews add "
+        f"Karaku\u015f\u2019s sharp leading constant "
         f"({_math('A = 10/3^{3/5} \\approx 5.1728')}, "
         '<a href="#A-047">A-047</a>) and explicit upper bound '
         f"{_math('1800 L^{3/5}')} ({_math('L \\ge 2000^5')}, "
         '<a href="#A-048">A-048</a>) alongside Li\u2019s explicit lower and upper bounds '
-        '(<a href="#A-052">A-052</a>, <a href="#A-053">A-053</a>); local Lean builds '
-        "for those December proofs and V4/C4 oversight remain open."
+        '(<a href="#A-052">A-052</a>, <a href="#A-053">A-053</a>) at the already-closed '
+        "exponent 3/5; local Lean builds for those December proofs and V4/C4 oversight "
+        "remain open."
     )
     return _figure(
         "fig-w-squeeze",
@@ -2635,26 +2647,29 @@ def executive_frontier_cards() -> str:
     cards = (
         (
             "Regime 1 \u00b7 Wasted Space",
-            _math("W(k + r) \\sim 2A(1 - r)^{2/5}k^{3/5}"),
+            _math("W(k + r) \\sim 2A(1 - r)^{2/5}k^{3/5} \\ (0 < r < 1)"),
             (
                 "Review-audited Lean lower bound (unregistered, locally built A-013); "
-                "Dec 2026 audited Lean proofs give sharp <em>A</em> = 10/3<sup>3/5</sup> "
-                "\u2248 5.1728 (<em>W</em>(<em>k</em> + 1/2) \u223c 7.8405\u2009<em>k</em>"
-                "<sup>3/5</sup>, A-047), explicit upper 1800\u2009<em>L</em><sup>3/5</sup> "
-                "(<em>L</em> \u2265 2000<sup>5</sup>, A-048), and Li\u2019s explicit lower "
-                "constant (A-052); Dec Lean builds pending."
+                "Dec 2026 statically audited Lean 4 proofs (local builds pending) give "
+                "sharp <em>A</em> = 10/3<sup>3/5</sup> \u2248 5.1728 for fixed "
+                "0 < <em>r</em> < 1 (<em>W</em>(<em>k</em> + 1/2) \u223c 7.8405\u2009"
+                "<em>k</em><sup>3/5</sup>, A-047), explicit upper 1800\u2009<em>L</em>"
+                "<sup>3/5</sup> (<em>L</em> \u2265 2000<sup>5</sup>, A-048), and "
+                "Li\u2019s explicit lower constant (A-052)."
             ),
             "#wasted-space",
         ),
         (
             "Regime 2 \u00b7 Deficiency",
-            _math("c^*(k) / k^{3/8} \\to 64 / 18^{3/8}"),
+            _math("c^*(k) / k^{3/8} \\to 64 / 18^{3/8} \\ (\\text{given A-024})"),
             (
-                "Review-audited Lean lower bound (unregistered, A-014) and uniform upper "
-                "\u230825\u2009<em>K</em><sup>3/8</sup>\u2309 \u2212 2 (<em>K</em> \u2265 2, "
-                "A-024). Dec 2026 reviews audit sharp liminf \u2265 64/18<sup>3/8</sup> "
-                "\u2248 21.6497 (A-049, matching A-024\u2019s limit in A-050) and Li\u2019s "
-                "explicit <em>k</em><sup>3/8</sup> floor (A-054); Dec Lean builds pending."
+                "Review-audited Lean lower bound (unregistered, locally built A-014) and "
+                "unformalized uniform upper \u230825\u2009<em>K</em><sup>3/8</sup>\u2309 "
+                "\u2212 2 (<em>K</em> \u2265 2, A-024). Dec 2026 statically audited Lean 4 "
+                "proofs (local builds pending) give unconditional liminf \u2265 "
+                "64/18<sup>3/8</sup> \u2248 21.6497 (A-049, matching A-024\u2019s upper "
+                "coefficient to give conditional limit A-050) and Li\u2019s explicit "
+                "<em>k</em><sup>3/8</sup> floor (A-054)."
             ),
             "#deficiency",
         ),
@@ -2662,9 +2677,9 @@ def executive_frontier_cards() -> str:
             "Regime 3 \u00b7 Side Length",
             _math("\\delta_k \\sim (10/3^{3/5})\\,k^{-2/5}"),
             (
-                "Review-audited Lean proof (A-032, building on Daniel #1245) closes the "
-                "exponent to \u0398(<em>k</em><sup>\u22122/5</sup>) with sharp constant "
-                "<em>A</em> \u2248 5.1728 (A-047; Dec Lean build pending). "
+                "Statically audited Lean 4 proof (A-032, building on Daniel #1245; local "
+                "build pending) closes the exponent to \u0398(<em>k</em><sup>\u22122/5</sup>) "
+                "with sharp constant <em>A</em> \u2248 5.1728 (A-047, local build pending). "
                 "Refereed 4 \u2264 <em>n</em><sub>2</sub> \u2264 43; T-395 (V3/C3) gives "
                 "\u2265 7; Hajba, Ellsworth and Couzo\u2019s <em>n</em> = 1765 gives "
                 "\u2264 42."
@@ -2729,7 +2744,7 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         ("upper", row) for row in canonical_asymptotic_rows(asym, "upper_bounds")
     ]
     entries.extend(
-        ("lower", row)
+        (str(row.get("direction") or "lower"), row)
         for row in canonical_asymptotic_rows(asym, "lower_bounds")
         if row.get("actor") == "W"
     )
@@ -2755,7 +2770,12 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
             bound_cell = _format_plain_scripts(str(row.get("bound") or row.get("result") or ""))
         regime = str(row.get("regime") or row.get("side_condition") or "Good-squares reduction")
         authors_str = _authors_year(row["authors"], row.get("year"))
-        dir_label = {"upper": "Upper", "lower": "Lower", "structural": "Structural"}[direction]
+        dir_label = {
+            "upper": "Upper",
+            "lower": "Lower",
+            "two_sided": "Two-sided",
+            "structural": "Structural",
+        }[direction]
         raw_bound = str(row.get("bound") or row.get("result") or rid).strip()
         detail_rows: list[tuple[str, str]] = []
         if disp and _needs_popover_formula(row, str(disp)):
@@ -2832,6 +2852,7 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
         '<option value="">All</option>'
         '<option value="upper">Upper</option>'
         '<option value="lower">Lower</option>'
+        '<option value="two_sided">Two-sided</option>'
         '<option value="structural">Structural</option>'
         "</select></label>\n"
         '  <label>Standing <select data-filter="wstanding">'
@@ -2870,7 +2891,7 @@ def waste_bounds_table(asym: Mapping[str, Any]) -> str:
 def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
     """Section 2a sortable/filterable table for asymptotic and uniform c*(k) bounds."""
     entries: list[tuple[str, Mapping[str, Any]]] = [
-        ("lower", row)
+        (str(row.get("direction") or "lower"), row)
         for row in canonical_asymptotic_rows(asym, "lower_bounds")
         if row.get("actor") == "c_star"
     ]
@@ -2905,7 +2926,7 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         )
         regime = str(row.get("regime") or row.get("side_condition") or "")
         authors_str = _authors_year(row["authors"], row.get("year"))
-        dir_label = "Upper" if direction == "upper" else "Lower"
+        dir_label = {"upper": "Upper", "lower": "Lower", "two_sided": "Two-sided"}[direction]
         raw_bound = str(row["bound"]).strip()
         detail_rows: list[tuple[str, str]] = []
         if disp and _needs_popover_formula(row, str(disp)):
@@ -2976,6 +2997,7 @@ def deficiency_bounds_table(asym: Mapping[str, Any]) -> str:
         '<option value="">All</option>'
         '<option value="upper">Upper</option>'
         '<option value="lower">Lower</option>'
+        '<option value="two_sided">Two-sided</option>'
         "</select></label>\n"
         '  <label>Standing <select data-filter="cstanding">'
         '<option value="">All</option>'
@@ -3120,7 +3142,7 @@ def above_integer_table(asym: Mapping[str, Any]) -> str:
         direction = str(row["direction"])
         standing = str(row["standing"])
         eff = str(row["effectiveness"])
-        dir_label = "Upper" if direction == "upper" else "Lower"
+        dir_label = {"upper": "Upper", "lower": "Lower", "two_sided": "Two-sided"}[direction]
         authors_str = _authors_year(row["authors"], row.get("year"))
         disp = str(row["display_bound"])
         links: list[str] = []

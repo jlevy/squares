@@ -64697,10 +64697,10 @@ issues:
     not_registered: 'Superseded on main across all 457 counts: Joost de Winter narrowed the open subset
       on 29 December (comment 8183216470, 10:58Z) to 19 counts (442, 485, 530, 577, 578, 626, 627, 677,
       678, 730, 785, 786, 842, 843, 901, 902, 962, 963, 964); eight hours later (19:08Z) PR #1503
-      registered T-592 (#1501), strictly beating lower_bounds_dec16/best.csv at 17 of those 19 counts,
+      registered T-592 (V0/C0, #1501), strictly beating lower_bounds_dec16/best.csv at 17 of those 19 counts,
       and the remaining two (627 at 25.122168, 678 at 26.122168) are strictly beaten by T-454 (V3/C3,
       s(731) > 27.145 via G-007 border steps giving s(678) > 26.145 and s(627) > 25.145) and also by
-      T-592''s s(843) > 29.1292 via G-007. Active review bead think-nbqv tracks reconciliation before close.'
+      T-592''s (V0/C0) s(843) > 29.1292 via G-007. Active review bead think-nbqv tracks reconciliation before close.'
     queued: true
     bead: think-7q1w
   beads:
@@ -64726,9 +64726,9 @@ issues:
     30 December 2026; read_through moves to it. The comment narrows the request to 19 remaining
     counts (442, 485, 530, 577, 578, 626, 627, 677, 678, 730, 785, 786, 842, 843, 901, 902, 962,
     963, 964) and asks that the rest be recorded as superseded. Exact comparison against main on
-    30 December confirms all 19 are now strictly beaten: 17 by T-592 (#1501, merged 8 hours later
+    30 December confirms all 19 are now strictly beaten: 17 by T-592 (V0/C0, #1501, merged 8 hours later
     in PR #1503) and the remaining two (627 and 678) by T-454 (V3/C3, s(731) > 27.145 via G-007
-    border steps giving s(678) > 26.145 and s(627) > 25.145) as well as T-592's s(843) > 29.1292.
+    border steps giving s(678) > 26.145 and s(627) > 25.145) as well as T-592's (V0/C0) s(843) > 29.1292.
     Zero new T-NNN registrations are needed; think-nbqv remains with bold-ritchie-coord1202.
 - number: 1435
   title: Case pages 325 to 1024 do not show several registered results
@@ -64774,7 +64774,8 @@ issues:
     Joost de Winter's comment of 29 December 2026 (23:41:35Z, issuecomment-8203667129) read on
     30 December 2026; read_through moves to it. Attached SquareMath-192.zip was inspected locally
     (Upper.csv: 106 rows behind registered V3/C3 packings; Lower.csv: 100 rows behind registered
-    V3/C3/V3/C2 lower bounds; Exact.csv: 11 open s(k^2 - 8) = k cases for k = 22..32), together
+    V3/C3 lower bounds (T-454); Exact.csv: 11 open s(k^2 - 8) = k cases for k = 22..32 behind
+    registered V3/C2 exact values (T-540..T-542)), together
     with three suggestions for keeping case pages synced with results.yaml. All items are tracked
     on think-6k5p.
 - number: 1472
@@ -67115,9 +67116,10 @@ issues:
       finding F3 confirms the Lean covers only side lengths with fractional part at least 1/2
       and states nothing of the rest, so it does not answer Q-005 (which asks for every
       x ≥ x_0 with machine-checked verification); the manuscript's bound would, once
-      formalized and checked. Karakuş's review-audited A-048 (think-9mpy) gives
-      W(L) ≤ 1800 L^{3/5} in Lean for every L > 0 (build owed on think-hxer). Local Lean 4
-      build for A-053 remains owed on think-wi9d.
+      formalized and checked. Karakuş's review-audited A-048 (think-9mpy) proves
+      W(L) ≤ W_3(L) ≤ 1800 L^{3/5} in Lean for L ≥ 2000^5 alongside W_2(L) ≤ 5 L^{2/3} for
+      L ≥ 0, splicing arithmetically to every L > 0 (minor finding F2; build owed on
+      think-hxer). Local Lean 4 build for A-053 remains owed on think-wi9d.
     queued: true
     bead: think-wi9d
   - key: q010-three-eighths-deficiency-lower

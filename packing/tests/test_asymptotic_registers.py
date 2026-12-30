@@ -498,3 +498,22 @@ def test_math_correctness_review_invariants() -> None:
         bad_asym, general_doc=gen, questions_doc=qs
     )
     assert any("standing 'verified' requires load-bearing result_ids" in e for e in errs)
+
+
+def test_retrieved_local_paths_exist() -> None:
+    """Every asymptotic row claiming retrieved: true with a local path must resolve."""
+    asym = _load_without_softschema("asymptotic-waste-bounds.yaml")
+    resources = FRONTIER.parent / "resources"
+    missing: list[str] = []
+    sections = ("upper_bounds", "lower_bounds", "deficiency_upper_bounds", "related_results")
+    for section in sections:
+        for row in asym.get(section, []):
+            local = row.get("local")
+            if row.get("retrieved") is not True or not local:
+                continue
+            rel = str(local)
+            exts = (".pdf", ".tex", ".md", ".txt", ".html")
+            candidates = [resources / rel, *(resources / f"{rel}{ext}" for ext in exts)]
+            if not any(path.exists() for path in candidates):
+                missing.append(f"{row['id']}: {rel}")
+    assert not missing, f"missing retrieved local paths: {missing}"

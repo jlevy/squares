@@ -125,6 +125,7 @@ properties:
           pattern: '^A-[0-9]{3}$'
           description: Optional pointer when a legacy row has its canonical displayed record in another section.
         actor: {$ref: '#/$defs/actor'}
+        direction: {enum: [lower, two_sided]}
         regime: {type: string, minLength: 1}
         display_bound: {type: string, minLength: 1}
         table_bound: {type: string, minLength: 1}
@@ -284,7 +285,7 @@ properties:
       required: [id, direction, display_bound, regime, authors, year, effectiveness, standing, note]
       properties:
         id: {type: string, pattern: '^A-[0-9]{3}$'}
-        direction: {enum: [upper, lower]}
+        direction: {enum: [upper, lower, two_sided]}
         display_bound: {type: string, minLength: 1}
         table_bound: {type: string, minLength: 1}
         display_equation: {$ref: '#/$defs/display_equation'}
@@ -374,6 +375,7 @@ properties:
           pattern: '^A-[0-9]{3}$'
           description: Optional pointer when a legacy row has its canonical displayed record in another section.
         actor: {$ref: '#/$defs/actor'}
+        direction: {enum: [lower, two_sided]}
         table_bound: {type: string, minLength: 1}
         short_title: {type: string, minLength: 1}
         result: {type: string}

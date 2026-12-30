@@ -64,11 +64,12 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "row popovers carrying display-math equations and linked T-NNN, register, "
             "case, and GitHub issue citations across prose and notes; prepared HTML "
             "measured 1,038,427 bytes on 25 December 2026 (ceiling 1,100,000) and "
-            "1,159,748 bytes on 30 December 2026 after blind Stage 4 reviews promoted "
-            "A-032, A-045, A-047 to A-054 into the main W(x), c*(k), and above-integer "
-            "tables with full row popovers. Raising the ceiling to 1,250,000 leaves "
-            "90,252 bytes of headroom well below the hard two-megabyte limit; byte "
-            "measurement only, timing was not re-measured."
+            "1,160,056 bytes on 30 December 2026 (check_page_budgets) after independent "
+            "mathematical and static Lean reviews promoted A-032, A-045, and A-047 to "
+            "A-054 into the main W(x), c*(k), and above-integer tables with full row "
+            "popovers. Raising the ceiling to 1,250,000 leaves 89,944 bytes of headroom "
+            "well below the hard two-megabyte limit; byte measurement only, timing was "
+            "not re-measured."
         ),
     ),
     "news.html": (

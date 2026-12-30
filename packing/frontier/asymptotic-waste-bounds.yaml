@@ -212,7 +212,7 @@ upper_bounds:
     evidence_class: review_audited
     review_artifact: docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md
     issue: 1492
-    lean_ref: SquarePacking.WastedSpace.Orientations.minimumWaste_three_fifths_upper
+    lean_ref: SquarePacking.WastedSpace.minimumWaste_three_fifths_upper
     contributors: [hakan-karakus]
     bound: >-
       W_2(L) <= 36 L^{2/3} (L >= 4,000,000^3), W_3(L) <= 1800 L^{3/5} (L >= 2000^5),
@@ -224,7 +224,7 @@ upper_bounds:
     authors: [Hakan Karakuş]
     year: 2026
     source_key: "[Karakuş orientations Lean 2026-12-28]"
-    local: web/karakus-1491-1494-2026-12-28/square-packing/papers/the-number-of-orientations-in-optimal-square-packings
+    local: web/karakus-1491-1494-2026-12-28/square-packing/papers/three-orientations-suffice-for-optimal-order-square-packing
     retrieved: true
     note: >-
       Earlier watch-read pin Hakkush-07/square-packing@6e51f3b4fa4dfd233ae5b3d99cdba45ed1c8ac5a
@@ -243,12 +243,12 @@ upper_bounds:
     evidence_class: review_audited
     review_artifact: docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md
     issue: 1492
-    lean_ref: SquarePacking.WastedSpace.Orientations.minimumWaste_three_fifths_upper
+    lean_ref: SquarePacking.WastedSpace.minimumWaste_three_fifths_upper
     contributors: [hakan-karakus]
     bound: >-
       W(L) <= W_3(L) <= 1800 L^{3/5} for every L >= 2000^5 and W_2(L) <= 5 L^{2/3} for
-      every L >= 0 in Lean (SquarePacking.WastedSpace.Orientations.minimumWaste_three_fifths_upper,
-      three_orientation_upper, TwoOrientations.two_orientation_all_sides), splicing
+      every L >= 0 in Lean (SquarePacking.WastedSpace.minimumWaste_three_fifths_upper,
+      three_orientation_upper, two_orientation_all_sides), splicing
       arithmetically to W(L) <= W_3(L) <= 1800 L^{3/5} for every L > 0 (since
       5 * 2000^{1/3} < 63 < 1800). Also proves the sharp orientation hierarchy:
       W_1(k + r) = Theta_r(k), W_2(k + r) = Theta(k^{2/3}), W_3(k + r) = Theta(k^{3/5}),
@@ -259,7 +259,7 @@ upper_bounds:
     authors: [Hakan Karakuş]
     year: 2026
     source_key: "[Karakuş orientations Lean 2026-12-28]"
-    local: web/karakus-1491-1494-2026-12-28/square-packing/papers/the-number-of-orientations-in-optimal-square-packings
+    local: web/karakus-1491-1494-2026-12-28/square-packing/papers/three-orientations-suffice-for-optimal-order-square-packing
     retrieved: true
     note: >-
       Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@67b915fc4a47e7d2af7c763e2f30c10cb22c62d8
@@ -280,7 +280,7 @@ upper_bounds:
       selective 104-module replay suffices for Q-005 V3/C3).
   - id: A-053
     actor: W
-    regime: "All x >= 1 in manuscript (10^6 x^{3/5}); Lean covers k - delta for 0 < delta <= 1/2 (2*10^{24} k^{3/5}, build pending)"
+    regime: "All x ≥ 1 in manuscript (10^6 x^{3/5}); Lean covers k − δ for 0 < δ ≤ 1/2 (2 × 10^{24} k^{3/5}, build pending)"
     display_bound: "W(x) \\le 10^6\\,x^{3/5} \\ (x \\ge 1,\\text{ ms.}); \\ W(k - \\delta) \\le 2\\times 10^{24}\\,k^{3/5} \\ (\\delta \\le 1/2,\\text{ Lean})"
     table_bound: "W(x) \\le 10^6\\,x^{3/5} \\ (x \\ge 1,\\text{ ms.}); \\ W(k - \\delta) \\le 2\\times 10^{24}\\,k^{3/5} \\ (\\delta \\le 1/2,\\text{ Lean})"
     short_title: "W(x) \\le 10^6\\,x^{3/5} \\ (\\text{ms.}); \\ 2\\times 10^{24}\\,k^{3/5} \\ (\\delta \\le 1/2,\\text{ Lean})"
@@ -1008,13 +1008,14 @@ lower_bounds:
       (v4.33.1), with no committed build/axiom receipt in dcf08a68 (finding F2).
       RUNGS, read by the epistemics.md ladder: V0/C1 for the unbuilt Lean 4.36.0
       formalization (V3/C1 as an audited public mathematical proof; S4), tracked for
-      local Lean 4 replay (lake build AboveInt, #print axioms, replayFromImports,
+      local Lean 4.36.0 replay (lake build AboveInt, #print axioms, replayFromImports,
       ~2-3 min wall with Mathlib cache) to promote to V3/C3; no human oversight record
       or second kernel yet, so below V4/C4 and rung 5. Not yet registered in results.yaml
       (tracked under think-kqi1), so no V/C rung is derived here.
 
   - id: A-047
     actor: W
+    direction: two_sided
     regime: "Sharp leading term across 0 <= r <= 1 (A = 10/3^{3/5} ~= 5.1728; 4 orientations suffice, 3 do not; local Lean build pending)"
     display_bound: "W(k + r) = 2\\min\\{kr,\\, A(1 - r)^{2/5}k^{3/5}\\} + o(k^{3/5}), \\; A = 10/3^{3/5} \\approx 5.1728"
     table_bound: "W(k + r) = 2\\min\\{kr,\\, A(1 - r)^{2/5}k^{3/5}\\} + o(k^{3/5}), \\; A = 10/3^{3/5} \\approx 5.1728"
@@ -1076,7 +1077,8 @@ lower_bounds:
 
   - id: A-051
     actor: W
-    regime: "Three-phase below-integer law for all k >= 2, 0 < delta <= 1/2 (manuscript c = 10^{-20}, C = 10^6; Lean build pending)"
+    direction: two_sided
+    regime: "Three-phase below-integer law for all k ≥ 2, 0 < δ ≤ 1/2 (manuscript c = 10^{−20}, C = 10^6; Lean build pending)"
     display_bound: "c\\,G(k,\\delta) \\le W(k - \\delta) \\le C\\,G(k,\\delta), \\; G = \\max(k^{3/8}, k^{6/11}\\delta^{3/11}, k^{3/5}\\delta^{2/5})"
     table_bound: "c\\,G(k,\\delta) \\le W(k - \\delta) \\le C\\,G(k,\\delta), \\; G = \\max(k^{3/8}, k^{6/11}\\delta^{3/11}, k^{3/5}\\delta^{2/5})"
     short_title: "c\\,G(k,\\delta) \\le W(k - \\delta) \\le C\\,G(k,\\delta) \\ (k \\ge 2,\\; 0 < \\delta \\le 1/2)"
@@ -1168,8 +1170,9 @@ lower_bounds:
     corollary: >-
       Supplies the first review-audited explicit lower constant for W(k + 1/2) at exponent
       3/5 (bearing directly on Q-004, with k_0 = 1). Passes Daniel's unreviewed explicit
-      sqrt(k)/28000 (A-043) only past k ~= 10^{1658} (Lean constant) or k ~= 10^{156}
-      (manuscript constant).
+      sqrt(k)/28000 (A-043) only past k ~= 10^{1658} (Lean constant) or k ~= 10^{129}
+      (manuscript 5*10^{-18} branch for k >= 20,000; k ~= 10^{156} using the all-k
+      10^{-20} constant).
     complementary_case: >-
       Complements Karakuş's sharp but non-effective leading constant 7.8405 k^{3/5} (A-047)
       and locally replayed A-013.
@@ -1243,6 +1246,7 @@ lower_bounds:
 
   - id: A-050
     actor: c_star
+    direction: two_sided
     regime: "Sharp two-sided limit combining A-049 with Hosono's A-024 (conditional on unformalized A-024; local Lean build pending)"
     display_bound: "\\lim_{k \\to \\infty} c^*(k)/k^{3/8} = 64/18^{3/8} \\approx 21.6497 \\ (\\text{given A-024})"
     table_bound: "\\lim_{k \\to \\infty} c^*(k)/k^{3/8} = 64/18^{3/8} \\approx 21.6497 \\ (\\text{given Hosono A-024})"
@@ -1334,7 +1338,8 @@ lower_bounds:
       Supplies the first review-audited explicit k^{3/8} lower constant (effective half of
       Q-010). Because the constant is tiny, Ryu's A-011 (floor(0.06285 k^{1/3}) from
       k >= 10^{24}) remains far larger on moderate k, and A-054 passes A-037 (c*(k) >= 2)
-      only past k ~= 10^{248} (Lean) or k ~= 10^{49} (manuscript).
+      only past k ~= 10^{248} (Lean) or k ~= 10^{50} (manuscript: ~4.0*10^{49} to match
+      c*(k) >= 2, ~1.2*10^{50} to reach c*(k) >= 3).
     complementary_case: >-
       Complements Karakuş's sharp non-effective lower coefficient 64/18^{3/8} (A-049) and
       Ryu's effective cube-root bound (A-011).
@@ -2018,11 +2023,11 @@ above_integer_bounds:
     note: Lean development audited mathematically and statically (0 escape tokens); local Lean build pending for V3/C3. Also proves an effective signed tile bound yielding s(k^2 + m) - k >= c m^{1/3} k^{-2/3} without Fourier rigidity. Karakuş's A-032 (#1493) imports seven AboveInt modules and raises the exponent to the sharp -2/5.
 
   - id: A-032
-    direction: lower
+    direction: two_sided
     display_bound: "\\delta_k = \\Theta(k^{-2/5}); \\ s(k^2 + m) - k = \\Theta(k^{-2/5} + m/k) \\ (1 \\le m \\le k); \\ \\delta_k \\sim (10/3^{3/5})k^{-2/5}"
     table_bound: "\\delta_k = \\Theta(k^{-2/5}); \\ s(k^2 + m) - k = \\Theta(k^{-2/5} + m/k); \\ \\delta_k \\sim (10/3^{3/5})k^{-2/5}"
     short_title: "\\delta_k = \\Theta(k^{-2/5}) \\text{ and } \\delta_k \\sim (10/3^{3/5})k^{-2/5}"
-    regime: "All k >= 1, 1 <= m <= k (unconditional via A-048; exact grid shelf [k, k + c k^{-2/5}); sharp leading constant A = 10/3^{3/5} via A-047; local Lean build pending)"
+    regime: "All k ≥ 1, 1 ≤ m ≤ k (unconditional via A-048; exact grid shelf [k, k + c k^{−2/5}); sharp leading constant A = 10/3^{3/5} via A-047; local Lean build pending)"
     exponent: -0.40000
     authors: [Hakan Karakuş]
     contributors: [hakan-karakus]
@@ -2033,11 +2038,13 @@ above_integer_bounds:
     evidence_class: review_audited
     review_artifact: docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md
     issue: 1493
-    lean_ref: SquarePacking.WastedSpace.GridThreshold.minimumSide_extra_two_fifths
+    lean_ref: SquarePacking.WastedSpace.minimumSide_one_more_two_fifths
     note: >-
       Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@67b915fc4a47 (#1493, updating
       earlier 8be3389 with an unconditional matching upper bound via A-048; imports 7 MIT
-      AboveInt modules from Daniel's A-031). Blind Stage 4 review (think-hd1g,
+      AboveInt modules from Daniel's A-031; unconditional public Lean theorems
+      SquarePacking.WastedSpace.minimumSide_one_more_two_fifths and minimumSide_extra_lower,
+      paired with minimumSide_extra_upper). Blind Stage 4 review (think-hd1g,
       docs/project/reviews/review-2026-12-30-karakus-1492-1493-orientations-and-grid.md,
       answering finding F5 of the 14 Dec review): PASS at V3/C1 (S4), 0 blocking, 0 major,
       1 minor finding (F1: one stale manuscript sentence on upper-bound input). Positively

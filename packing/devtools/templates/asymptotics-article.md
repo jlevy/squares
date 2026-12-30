@@ -59,8 +59,8 @@ Fifty-one years of upper bounds descending from
 registration in `results.yaml`), establishing $W(k + 1/2) = \Theta(k^{3/5})$ and
 settling all three [Chung–Graham 2020 challenges](#Q-002).
 
-In late December 2026, blind Stage 4 mathematical and static Lean 4 reviews (all with
-zero kernel-escape tokens and local Lean builds pending for `V3/C3`) audited the sharp
+In late December 2026, independent mathematical and static Lean 4 reviews (all with zero
+kernel-escape tokens and local Lean builds pending for `V3/C3`) audited the sharp
 leading constants and explicit bounds at exponent $3/5$:
 [Karakuş’s uniform row-waste theorem](#A-047)
 ($W(k + r) = 2\min\{kr, A(1 - r)^{2/5}k^{3/5}\} + o(k^{3/5})$ with
@@ -110,17 +110,17 @@ Lean proof, ineffective constant) and
 [Hiroaki Hosono’s uniform $c^*(K) \le \lceil 25 K^{3/8}\rceil - 2$](#A-024) for every
 $K \ge 2$ ([`#1249`](https://github.com/jlevy/squares/issues/1249), review-audited with
 clean-room checks, unregistered) pin the order at $c^*(k) = \Theta(k^{3/8})$. In late
-December 2026, blind Stage 4 reviews audited both the sharp leading constant and an
-explicit $k^{3/8}$ lower constant (both awaiting local Lean 4 builds for `V3/C3`):
-[Karakuş’s unconditional lower limit](#A-049) proves
+December 2026, independent mathematical and static Lean 4 reviews audited both the sharp
+leading constant and an explicit $k^{3/8}$ lower constant (both awaiting local Lean 4
+builds for `V3/C3`): [Karakuş’s unconditional lower limit](#A-049) proves
 $\liminf c^*(k)/k^{3/8} \ge 64/18^{3/8} \approx 21.649745$ (giving
 $s(k^2 - \lfloor 21 k^{3/8}\rfloor) = k$ eventually, ineffective threshold), matching
 the leading coefficient of Hosono’s Theorem 2 (`A-024`) to give
 $\lim c^*(k)/k^{3/8} = 64/18^{3/8}$ ([`A-050`](#A-050), conditional on unformalized
 `A-024`), while [Xingchen Li’s Phase I bound](#A-054) proves the first explicit
-$k^{3/8}$ lower constant for $c^*(k) + 1$ ($5\times 10^{-19}$ in the manuscript,
-$2.5248\times 10^{-93}$ in Lean, giving $c^*(k) \ge (a_1/2)\,k^{3/8}$ for every
-$k \ge 2$ via [`A-036`](#A-036)). On moderate finite scales,
+$k^{3/8}$ lower constant for $c^*(k) + 1$ ($a_1 = 5\times 10^{-19}$ in the manuscript,
+$a_1 \approx 2.5248\times 10^{-93}$ in Lean, giving $c^*(k) \ge (a_1/2)\,k^{3/8}$ for
+every $k \ge 2$ via [`A-036`](#A-036)). On moderate finite scales,
 [Sungjoon Ryu’s cube-root bound](#A-011) remains far larger than `A-054`: the preprint
 states finite thresholds at $0.06\,k^{1/3}$ ($k \ge 3.5\times 10^{17}$),
 $0.0625\,k^{1/3}$ ($k \ge 10^{21}$), and $\liminf (k^2 - M(k))/k^{1/3} \ge 0.06285$,
@@ -197,7 +197,7 @@ diversity (`OptimaNeedManyAngles`) open.
 {{ABOVE_INTEGER_TABLE}}
 
 [Karakuş’s above-integer proof](#A-032) (building on [Evan Daniel’s `AboveInt`](#A-031))
-passed blind Stage 4 review with both bounds unconditional
+passed independent mathematical and static Lean 4 review with both bounds unconditional
 ($\delta_k = \Theta(k^{-2/5})$, exact grid shelf $[k, k + c k^{-2/5})$, and
 $s(k^2 + m) - k = \Theta(k^{-2/5} + m/k)$ in an independent 228-module closure), refined
 to $\delta_k \sim (10/3^{3/5})\,k^{-2/5}$ in [`A-047`](#A-047) (local Lean 4 builds
