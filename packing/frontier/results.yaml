@@ -77758,7 +77758,9 @@ results:
       (12-place rational ceilings): s(636) <= 25.727422603429.
 
 
-      From JoostdeWinter/square-packing (n636/, MIT licence, jlevy/squares#1270; a four-block
+      From JoostdeWinter/square-packing (n636/, MIT licence, with Evan Daniel's and the Squares
+      project's notices in n636/notices/ and CC BY 4.0 for goodpjw2008's Union Register v179
+      coordinates as n636/SOURCES.md gives them, jlevy/squares#1270; a four-block
       partition 22 + 408 + 126 + 80 = 636, with the construction credits the record preserves to
       samanyu1808, goodpjw2008, Alex Chilton, Sergio Fernández Rubio and Evan Daniel; GPT-6.3 Astra
       disclosed). The exact side 502488722723207230897/19531250000000000000 is below Frits Göbel’s
@@ -77842,7 +77844,8 @@ results:
 
       Stage 4 (docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md) verified
       all 8/8 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2
-      (clean-room verify_cleanroom_1271.py) with all negative controls rejected, establishing V3/C3;
+      (clean-room verify_cleanroom_1271.py) with all negative controls rejected (run at four
+      representative counts, 328, 374, 737 and 971), establishing V3/C3;
       each side is below the standing published witness of the n = 325 to 1024 partition at the
       review.
 
@@ -77882,8 +77885,8 @@ results:
       relation: project
       date: '2026-12-15'
       scope: >-
-        Dual-route exact rational verification and negative controls for all 8/8 packings of
-        jlevy/squares#1271.
+        Dual-route exact rational verification of all 8/8 packings of jlevy/squares#1271, with
+        negative controls at four representative counts (328, 374, 737 and 971).
       verdict: accepted
       covers:
       - T-595
@@ -78071,8 +78074,8 @@ results:
       relation: project
       date: '2026-12-19'
       scope: >-
-        Dual-route exact rational verification and negative controls for all 3/3 packings of
-        jlevy/squares#1281.
+        Dual-route exact rational verification of all 3/3 packings of jlevy/squares#1281, with
+        negative controls run on the first archive's witnesses.
       verdict: accepted
       covers:
       - T-597
@@ -78273,7 +78276,8 @@ results:
       Stage 4 (docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md)
       verified all 3/3 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2
       (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate) with
-      all negative controls rejected, establishing V3/C3; each side is below the standing published
+      all negative controls rejected (run at 934, one of six representative counts across #1358
+      and #1362), establishing V3/C3; each side is below the standing published
       witness of the n = 325 to 1024 partition at the review.
     scope:
       n_values:
@@ -78304,8 +78308,8 @@ results:
       relation: project
       date: '2026-12-23'
       scope: >-
-        Dual-route exact rational verification and negative controls for all 3/3 packings of
-        jlevy/squares#1358.
+        Dual-route exact rational verification of all 3/3 packings of jlevy/squares#1358, with
+        negative controls at 934 (one of six representative counts across #1358 and #1362).
       verdict: accepted
       covers:
       - T-600
@@ -78358,7 +78362,8 @@ results:
       Stage 4 (docs/project/reviews/review-2026-12-23-de-winter-1358-1362-kaggle-46-upper-bounds.md)
       verified all 43/43 packings independently on Route 1 (sqpack.witness.exact_verify) and Route 2
       (clean-room r1318_exact.py, on both the Witness/v2 file and the integer JSON certificate) with
-      all negative controls rejected, establishing V3/C3; each side is below the standing published
+      all negative controls rejected (run at 327, 456, 605, 738 and 912, five of six representative
+      counts across #1358 and #1362), establishing V3/C3; each side is below the standing published
       witness of the n = 325 to 1024 partition at the review.
 
 
@@ -78439,8 +78444,9 @@ results:
       relation: project
       date: '2026-12-23'
       scope: >-
-        Dual-route exact rational verification and negative controls for all 43/43 packings of
-        jlevy/squares#1362.
+        Dual-route exact rational verification of all 43/43 packings of jlevy/squares#1362, with
+        negative controls at 327, 456, 605, 738 and 912 (five of six representative counts across
+        #1358 and #1362).
       verdict: accepted
       covers:
       - T-601

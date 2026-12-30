@@ -50319,8 +50319,9 @@ issues:
       The owner's decisions on think-6502: the kind of each of the three results under the
       exact-sides rule, whether a refinement, a new arrangement or a re-certification; the per-count
       credit strings, which T-597 gives as those of goodpjw2008's per_n.csv; the licence and
-      retention of the Kaggle-derived layouts, which the author says keep their original terms; and
-      report order at the three counts.
+      retention of the Kaggle-derived layouts, which the author says keep their original terms;
+      report order at the three counts; and whether the 17 public-layout pointers of 16 December
+      ride with #1279's import (think-224f) or this one.
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Entered at triage on 16 December 2026 from the issue body; it had no comment. The

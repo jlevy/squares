@@ -2151,7 +2151,8 @@ def test_the_live_record_blocks_each_issue_the_review_of_26_october_lists() -> N
     of PR 1504, A1). #1281 and #1302 joined them on 29 December, once registered as T-597
     and T-598 under A2: #1281 held for the owner's rulings on the kind of each of its three
     results, the per-count credit strings, the licence and retention of the Kaggle-derived
-    layouts and report order (think-6502; review G of PR 1504, G1), and #1302 for the
+    layouts, report order, and whether the 17 public-layout pointers of 16 December ride
+    with #1279's import (think-6502; review G of PR 1504, G1; review H, H3), and #1302 for the
     owner's rulings on its credit line, the starting dataset's licence and retention, its
     kind and report order at 373 (think-505i). #1278's block names the same four for its
     eight counts (think-8f45). Each carries its type, and the label taxonomy names every
