@@ -6077,3 +6077,57 @@ repositories:
       blobless clone made without a checkout, by `git ls-remote`, `git log`, `git diff
       --shortstat`, `--name-status` and `--name-only` from 8fbd87c to b2b8e04 and `git
       rev-parse` of the trees. Not imported, nothing retained, nothing run.
+  # The records lane of 30 December 2026 that recorded the returned reviews of #1424,
+  # #1434, #1512 and #1513 (lane-rec1230b, under think-pinx): the reads of main through
+  # #1509 and of Hakkush-07/square-packing past fb09846.
+  - url: https://github.com/jlevy/squares
+    read_through: 3a5cfbf8df057bd6f68e57933fa073f0ec011b77
+    read_on: '2026-12-30'
+    note: >-
+      Main through #1509: the 26 commits past the 57f524a7e9 read (22 by Claude, 4 by
+      Joshua Levy), whose first-parent history is four merges of 30 December 2026. #1514
+      (dd9a1b1275, 09:34:03Z) enters #1512 and #1513 in the requests record at triage
+      pending, reads the comment of 30 December on #1501 and adds four watch reads, with
+      its release record: three files. #1515 (e9efff9b6e, 10:46:32Z) is the stage 4 review
+      of #1513, more than 5½ units empty for k = 7 to 31 and 26 lower bounds, with its
+      packet de-winter-1513-review-2026-12-30: 50 files. #1516 (6f197db66b, 11:24:27Z) is
+      the stage 4 review of #1512, s(720) = 27 and the two statements on how the squares
+      lie, with its packet de-winter-1512-review-2026-12-30: 160 files. #1509 (3a5cfbf8df,
+      12:03:45Z) is the stage 4 review of #1434, de Winter's lower bounds of #1290 at 457
+      counts from 442 to 1000, with its packet de-winter-1434-review-2026-12-24: 75
+      files. Together they change 288 files, 57,325 lines added and 2 removed, 282 of the
+      files in the three packets under packing/resources/web/. results.yaml does not
+      change: what moves is three review documents, their receipts and the campaign
+      records, each a triage or a review of a report by another that the record already
+      maps, and none of the commits carries a report from outside the project that the
+      record lacks. Nothing to import. Read by `git log --first-parent`, `git rev-list`
+      and `git diff --shortstat` and `--name-only` from 57f524a7e9 to 3a5cfbf8df, and the
+      four pull requests' titles and merge times through `gh api`.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 6628225a548ad38a45cf56eba8097e902fd9000c
+    read_on: '2026-12-30'
+    note: >-
+      One commit past the fb09846 read (think-6eev), which is its parent: the head 6628225
+      (09:50:24Z on 30 December 2026, "Hardy Littlewood maximal constant lower bound
+      improvement", by Hakkush-07), 38 files, 274,070 lines added and 7 removed, 23 of the
+      files new. It adds byproducts/hardy-littlewood/, eight files: a lower bound
+      c_2 ≥ 227122773650525/127238609992919 > 1.78501457 for the optimal weak type (1,1)
+      constant of the centered Hardy–Littlewood maximal operator over axis-parallel
+      squares in the plane, by two alternating columns of atoms, with two C++ replays of
+      a finite integer condition over 270,922 base rectangles (background.txt, 270,924
+      lines); the Lean modules SquarePacking/HardyLittlewood.lean and three under
+      HardyLittlewood/; nine files under vendor/lin/, seven Lean files of Yongxi Lin's
+      centered-maximal project with its licence (Apache 2.0) and a README; and the manuscript Two columns for the centered square
+      maximal inequality in LaTeX and PDF. The 15 changed files add the new library, its
+      CI job, its axiom and signature checks and its rows to the README, CITATION.cff and
+      four documents. That is harmonic analysis, a constant of a maximal inequality, which
+      the source files under byproducts/ and lists in its README as a topic of its own; it
+      states no bound on s(n), no packing, no count and no asymptotic row of this record.
+      No path under SquarePacking/Finite, SquarePacking/WastedSpace,
+      SquarePacking/Deficiency, verification/external or results/ changes, so what #1505
+      pins and what think-6eev and think-mbrl hold is as it was. No issue reports the
+      commit. Nothing to import. Read from a blobless clone made without a checkout, by
+      `git ls-remote`, `git log`, `git diff --shortstat`, `--stat` and `--name-status`
+      from fb09846 to 6628225, `git show` of byproducts/hardy-littlewood/README.md and
+      `git diff` of the changed documents, workflow and verification files; nothing
+      retained, nothing built, nothing run.
