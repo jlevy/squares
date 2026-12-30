@@ -1810,7 +1810,7 @@ pending_intake:
     authors: [Xingchen Li]
     date: "2026-12-30"
     source_ref: "lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (jlevy/squares#1506)"
-    bead: think-ihae
+    bead: think-o8tz
     issue: 1506
     status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. Read here: the statements take every k >= 2 and 0 < delta <= 1/2 and the constants are the issue's; the manuscript's c and C are not stated in Lean. If it holds, it gives A-033's lower bound an explicit constant for every k >= 2 and settles the order of the three-phase profile, whose sharp constants it leaves open."
 
@@ -1821,7 +1821,7 @@ pending_intake:
     authors: [Xingchen Li]
     date: "2026-12-30"
     source_ref: "lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (jlevy/squares#1506)"
-    bead: think-ihae
+    bead: think-o8tz
     issue: 1506
     status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. Read here: 2^{-2/5} c_lb is the uniform constant the statements give, and no larger one. If it holds, it answers Q-004 with an explicit c and k_0 = 1, though its bound passes A-043's sqrt(k)/28000 only from about k = 10^{1658}."
 
@@ -1832,7 +1832,7 @@ pending_intake:
     authors: [Xingchen Li]
     date: "2026-12-30"
     source_ref: "lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (jlevy/squares#1506)"
-    bead: think-ihae
+    bead: think-o8tz
     issue: 1506
     status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. The Lean covers half of each unit interval, so it would not answer Q-005 as worded; the manuscript's bound for every x >= 1 would, once formalized and checked. A-048 reports W(L) <= 1800 L^{3/5} in Lean for every L > 0."
 
@@ -1843,7 +1843,7 @@ pending_intake:
     authors: [Xingchen Li]
     date: "2026-12-30"
     source_ref: "lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (jlevy/squares#1506)"
-    bead: think-ihae
+    bead: think-o8tz
     issue: 1506
     status_note: "Retained on 30 December 2026; not yet reviewed or registered, and its Lean library not yet built here. Read here: a packing of k^2 - m squares below side k fits at some side k - delta, so the Lean bound gives D(k) > c_phase1 k^{3/8} and c*(k) >= floor(c_phase1 k^{3/8}), by an argument the Lean does not state; with A-036's c*(k) >= 1, c*(k) >= (c_phase1/2) k^{3/8} for every k >= 2. If it holds, that answers the effective half of Q-010 and gives A-014 an explicit constant; its bound passes A-037's c*(k) >= 2 only from about k = 10^{248}, and the limit half stays open."
 

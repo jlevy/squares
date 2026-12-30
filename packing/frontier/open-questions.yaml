@@ -130,7 +130,7 @@ questions:
       think-ubio) reports the first explicit Lean lower bound of Roth-Vaughan order,
       W(k + 1/2) >= sqrt(k)/28000 for all k >= 1, without compactness (awaiting Stage 4 review).
       Also in pending intake, Xingchen Li's jlevy/squares#1506 (30 December 2026, A-052,
-      think-ihae) reports a Lean bound W(k - delta) >= c_lb k^{3/5} delta^{2/5} for k >= 2 and
+      think-ihae, review think-o8tz) reports a Lean bound W(k - delta) >= c_lb k^{3/5} delta^{2/5} for k >= 2 and
       0 < delta <= 1/2 with the explicit rational c_lb = 8.2251 * 10^{-171}, which gives
       W(k + 1/2) >= 2^{-2/5} c_lb k^{3/5} for every k >= 1, and a manuscript constant
       10^{-20}. If it holds, it answers this question with k_0 = 1; it awaits Stage 4 review
@@ -157,7 +157,7 @@ questions:
       Lean commit 6e51f3b4 reports W_3(L) <= 1800 L^{3/5} and unrestricted W(L) <= 1800 L^{3/5}
       for L >= 2000^5; if verified at Stage 4, that would supply an explicit constant at the
       sharp 3/5 exponent. Xingchen Li's jlevy/squares#1506 (30 December 2026, A-053,
-      think-ihae, unreviewed) reports W(x) <= 10^6 x^{3/5} for every real x >= 1 in a
+      think-ihae, unreviewed, review think-o8tz) reports W(x) <= 10^6 x^{3/5} for every real x >= 1 in a
       manuscript, and in Lean W(k - delta) <= 2 * 10^{24} k^{3/5} only for 0 < delta <= 1/2,
       the side lengths whose fractional part is at least 1/2; the Lean part alone would not
       answer this question as worded.
@@ -272,7 +272,8 @@ questions:
       limit exists and equals 64/18^{3/8} (A-050). If A-049 and A-024 both hold, A-050
       answers the limiting-ratio part; the lower constant is still not effective, since no
       starting k is given. They await Stage 4 review (think-is5b) and a build (think-6eev).
-      Xingchen Li's jlevy/squares#1506 (30 December 2026, A-054, think-ihae, unreviewed)
+      Xingchen Li's jlevy/squares#1506 (30 December 2026, A-054, think-ihae, unreviewed,
+      review think-o8tz)
       reports a Lean bound that every packing
       in a square of side k - delta, for k >= 2 and 0 < delta <= 1/2, wastes at least
       c_phase1 k^{3/8} with the explicit rational c_phase1 = 2.5248 * 10^{-93}. Read here,

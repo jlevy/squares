@@ -66904,8 +66904,8 @@ issues:
       k ≥ 2 and 0 < δ ≤ 1/2, and the stated constants. If its lower half holds, it gives the
       uniform bound W(k − δ) ≫ k^{3/8} of Karakuş's A-033 (pending, think-s786) an explicit
       constant for every k ≥ 2. Whether modern asymptotic theorems also enter results.yaml
-      is the owner's (think-kqi1). Its review and the build of its Lean library are owed,
-      on think-ihae until the owner opens their beads.
+      is the owner's (think-kqi1). Its review is think-o8tz. The build of its Lean library
+      is owed on think-ihae until the owner opens its bead.
     queued: true
     bead: think-ihae
   - key: three-phase-theorem-manuscript
@@ -66918,7 +66918,7 @@ issues:
       Held with the Lean statement as A-051. Not formalized: the Lean states neither
       10^{-20} nor 10^6 and fixes other intermediate constants (C_loc = 5 × 10^7 and
       K_1 = 84, where the manuscript has 2 × 10^7 and 4.1). The manuscript is not refereed.
-      Its review is owed with A-051's, on think-ihae.
+      Its review is think-o8tz, with A-051's.
     queued: true
     bead: think-ihae
   - key: intermediate-phase
@@ -66997,7 +66997,7 @@ issues:
       think-ihae.
     queued: true
     bead: think-ihae
-  beads: [think-ihae]
+  beads: [think-ihae, think-o8tz]
   answer_bead: think-ihae
   replies: []
   close_when: >-
@@ -67040,8 +67040,12 @@ issues:
     chains, a replay is about 13 to 52 CPU-minutes, plus the toolchain and the Mathlib
     cache.
 
-    Open for the owner in think-ihae, not decided: registration (think-kqi1) and the beads
-    for the review and the build; a contributor profile for Xingchen Li, credited by full
+    The Stage 4 review is think-o8tz, opened on 30 December 2026 by the coordinator, as
+    think-is5b was for #1505 (review A of pull request 1507, A3); the build and the
+    registration decision stay with think-ihae and think-kqi1.
+
+    Open for the owner in think-ihae, not decided: registration (think-kqi1) and the bead
+    for the build; a contributor profile for Xingchen Li, credited by full
     name since Can Li and Jiamin Li are already credited; the bibliography's lineage,
     entered as credits-project because the manuscript cites this project's Asymptotic
     Frontier; whether Karakuş's proposed profile gets a row and how the intermediate
