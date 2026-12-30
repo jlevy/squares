@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 369
+version: 370
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -200,7 +200,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T18:01:48.683Z
+updated_at: 2026-12-30T18:38:34.084Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -358,3 +358,16 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   de Winter repo 3 commits (a packing of 327 squares); lixc21 repo past every pin.
 - Launched: records lane think-5viq (lane-rec1230c) and follow-up review of issue 1506 think-d36k
   (lane-r1506b, branch claude/review-1506-response-r1506b).
+
+## 30 Dec ~19:00Z
+
+- PR 1520 merged (records, lane-rec1230c, head 1f8e7cd4, 16 success / 43 skipped, packing-required success,
+  clean, three files): issue 1506's comment read in per finding (stated, not checked; rows A-051..A-054
+  unchanged, think-d36k named as the follow-up review); watch reads. think-5viq closed.
+- No-issue find, import bead think-edg3 (unclaimed): de Winter n327/ at 23780a2 claims
+  s(327) <= 18 + f ~ 18.580898765875 (degree 7), about 0.0023927 below T-601 (goodpjw2008, V3/C3,
+  18.583291474398); README credits a public 580 packing (goodpjw2008 Union Register v339, jazivxt, JoeGun)
+  and says Tyler Vigen's Kaggle score of 24 Dec equals the side and came first; "No optimality or priority
+  claim is made". Credit and whether to import without an issue: owner's.
+- Fact for the 1506 follow-up review: standardDeficiency_ge_half_of_pos carries the hypothesis
+  1 <= standardDeficiency k.
