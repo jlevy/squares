@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 356
+version: 357
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -193,7 +193,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-30T09:34:08.538Z
+updated_at: 2026-12-30T10:46:36.260Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -376,3 +376,17 @@ New at 11:52Z: issue 1424 (Hakkush-07, 11:27Z: s(353) = 19, s(392) = 20, s(433) 
 - For the owner: register 1512/1513 at V0/C0 before review under A3?; where the structure statements live;
   scope of a registered 5.5 statement and marking of T-591/T-592; count 50; the six bounds at 1,001..1,013
   and which import carries them; credit.
+
+## 30 Dec ~11:00Z
+
+- Labels: intake added to issues 1512 and 1513 (github-workflows grant; the sweep's instruction).
+  Acknowledgement replies still unposted, asked of the owner.
+- PR 1515 merged (review of issue 1513, lane-r1513, head 730803f8, 15 success / 44 skipped,
+  packing-required success, clean; 50 files, review document and packet only). think-o5i2 closed.
+  Verdict: author's checks replayed at the pin, 96 PASS lines over 92 tables equal to the folder's logs;
+  clean-room exact totals hold for all 22 area and 72 periodic tables; all 26 bounds follow and exceed
+  main; k = 8..20 confirmed from V3 entries only; k = 7, 21, 26, 31 rest on one new area table each;
+  the 5.5 statement for rows 21..31 is conditional on unverified T-550, T-585 (not replayed: theorem of
+  issue 1494) and T-592. Minor: the C++ engine does not check angular coverage (rests on geometry.py);
+  2 of 7 planted engine errors not detected; periodic checker is a new unreviewed variant. 1.2 CPU-h.
+- Open sweep rows: watch reads of Hakkush-07/square-packing 6628225 and main.
