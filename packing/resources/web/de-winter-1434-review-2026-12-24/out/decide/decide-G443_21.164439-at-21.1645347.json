@@ -1,0 +1,33 @@
+{
+ "name": "G443_21.164439@21.1645347",
+ "grid": "G443_21.164439.txt",
+ "sha256": "d3e0cd2ab0c0dbadd5891979a1093f7fc03132ddc18a8d943ecfa20d1bfecf91",
+ "header_count": 443,
+ "grid_side": "21164439/1000000",
+ "board_side": "211645347/10000000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "27687499992683417535920939127/62500000000000000000000000",
+ "count_minus_mass": "7316582464079060873/62500000000000000000000000",
+ "board_rects": 12153,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 51238368,
+ "leaves": 25619248,
+ "ang_splits": 4169463,
+ "cpu_s": 1419.1,
+ "wall_s_this_run": 780.9,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976720737,
+ "least_excess": 3.581490659598785e-11
+}

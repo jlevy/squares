@@ -1,0 +1,16 @@
+Accelerated verification from scratch. Historical traversal counters may differ.
+best counts 19 n below 325 0 exact 0
+PASS micro/G442_21.132431 rows 1 CPU 5.54 s
+PASS micro/G485_22.120632 rows 1 CPU 9.34 s
+PASS micro/G577_24.116486 rows 2 CPU 14.33 s
+PASS micro/G578_24.151424 rows 1 CPU 19.05 s
+PASS micro/G626_25.1084 rows 1 CPU 14.01 s
+PASS micro/G677_26.104231 rows 1 CPU 16.43 s
+PASS micro/G730_27.096431 rows 1 CPU 17.79 s
+PASS micro/G843_29.122168 rows 4 CPU 28.55 s
+PASS micro/G962_31.086826 rows 4 CPU 31.05 s
+PASS micro/G963_31.109661 rows 3 CPU 30.16 s
+PASS 10 shared certificates CPU 188.85 s wall 190.84 s
+exit 0
+0m0.003s 0m0.000s
+3m8.674s 0m0.322s

@@ -1,0 +1,18 @@
+{
+ "frozen_before": "any file of JoostdeWinter/square-packing was cloned or opened by this lane",
+ "cap_cpu_minutes_each": 20,
+ "exception": "R0, the full replay: up to 150 CPU-minutes, by the coordinator",
+ "controls": [
+  {"id": "T1", "what": "r1434_claim.py self-tests on synthetic rows: a bound equal to best_registered; a bound 10^-9 above the standing side; a count outside the issue's list given a row", "must_show": "each flagged"},
+  {"id": "T2", "what": "r1434_standing.py against a copy of results.yaml in which one lower-bound entry gains a count of the 457 in its scope", "must_show": "the program stops (the scope and its receipt disagree), so a registration it cannot read is not silently ignored"},
+  {"id": "R0", "what": "the folder's `verify.py --replay best --fast --jobs 2`, unmodified, offline", "must_show": "the last line `PASS 310 shared certificates`; CPU time recorded"},
+  {"id": "R1", "what": "one certificate of the replay corrupted: in the data file of the certificate that serves the count 800, the largest density (or weight) entry halved; if the folder checks digests first, the digest record is updated too so that the mathematics and not the digest is what refuses", "must_show": "the folder's verifier refuses that certificate; run restricted to it if the driver allows, otherwise the full driver, which must fail fast"},
+  {"id": "R2", "what": "best.csv with the bound at 800 raised by 10^-3 and nothing else changed (digest records updated if any)", "must_show": "the folder's replay refuses the row: a bound in the table must not be accepted above what its certificate gives"},
+  {"id": "R3", "what": "the folder's own digest lists, if it has any", "must_show": "every listed file matches"},
+  {"id": "K1", "what": "the clean-room checker on the sampled certificates, unmodified", "must_show": "every premise exact; mass below the count; the covering inequality decided within the cap, or recorded undecided with the time"},
+  {"id": "K2", "what": "the clean-room checker on two mutants of the certificate for 800: every density scaled by 999/1000; the board side raised by 10^-3", "must_show": "both refused, the first at the covering inequality, the second at the covering inequality or the mass"},
+  {"id": "K3", "what": "the folder's verifier and the clean room on the same sampled certificates and on the K2 mutants", "must_show": "the same verdict on each"},
+  {"id": "K4", "what": "transfers: for every one of the 457 rows that rests on a certificate for another count, the inequality that carries it, recomputed", "must_show": "holds at every such row"}
+ ],
+ "after_reading_the_source": "controls that depend on the certificate format are specialized after the folder's prose is read, and are labelled so"
+}

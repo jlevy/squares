@@ -1,0 +1,33 @@
+{
+ "name": "G486_22.163022",
+ "grid": "G486_22.163022.txt",
+ "sha256": "29dba1996ccac455f32764391737c429f7f773eb3ff091ae16a7852d3c0bb3b0",
+ "header_count": 486,
+ "grid_side": "11081511/500000",
+ "board_side": "11081511/500000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "1214999999702450158031697693341/2500000000000000000000000000",
+ "count_minus_mass": "297549841968302306659/2500000000000000000000000000",
+ "board_rects": 13473,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 68243530,
+ "leaves": 34121829,
+ "ang_splits": 5799543,
+ "cpu_s": 1861.5,
+ "wall_s_this_run": 629.1,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976720851,
+ "least_excess": 3.621991595537111e-11
+}

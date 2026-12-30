@@ -1,0 +1,31 @@
+Accelerated verification from scratch. Historical traversal counters may differ.
+best counts 1 n below 325 0 exact 0
+Traceback (most recent call last):
+  File "FOLDER_COPY/verify.py", line 460, in <module>
+    main()
+    ~~~~^^
+  File "FOLDER_COPY/verify.py", line 433, in main
+    for p,c,elapsed,rows in schedule(jobs,binary,args):
+                            ~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "FOLDER_COPY/verify.py", line 275, in schedule
+    yield timed((p,items,binary,args))
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "FOLDER_COPY/verify.py", line 267, in timed
+    check(p,items,binary,args)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "FOLDER_COPY/verify.py", line 237, in check
+    n,L=mid(name,binary,args,folder)
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "FOLDER_COPY/verify.py", line 122, in mid
+    n,L,mass,got=blocks.check(path,binary,args.workers,hints)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "FOLDER_COPY/micro/blocks.py", line 58, in check
+    got=replay.directions(binary,workers,rows,[(name,box)],hints)
+  File "FOLDER_COPY/full_batch.py", line 106, in directions
+    result = group(groups[0])
+  File "FOLDER_COPY/full_batch.py", line 92, in group
+    raise RuntimeError((name, indices, depths, result.stdout, result.stderr))
+RuntimeError: ('b00', range(0, 84), {0: 5, 1: 5, 2: 5, 3: 5, 4: 5, 5: 5, 6: 5, 7: 5, 8: 5, 9: 5, 10: 5, 11: 5, 12: 5, 13: 5, 14: 5, 15: 5, 16: 5, 17: 5, 18: 5, 19: 5, 20: 5, 21: 5, 22: 5, 23: 5, 24: 5, 25: 5, 26: 8, 27: 5, 28: 5, 29: 5, 30: 5, 31: 5, 32: 5, 33 [... 1545 characters of the checker's output omitted ...] 892 2220\nPASS 23 23198 11432 1550102 25 281474983929043 2254\nPASS 24 23182 11472 1551026 25 281474988950806 2244\nPASS 25 23539 11718 1586618 25 281474976759103 2339\n', 'unresolved angle 9753 4686347089 5975030208 bound 195434332705565\nRetrying a full root with the original traversal.\nunresolved angle 9840 4686102230 5975031573 bound 195434332705565\n')
+exit 1
+0m0.002s 0m0.000s
+0m12.361s 0m0.068s

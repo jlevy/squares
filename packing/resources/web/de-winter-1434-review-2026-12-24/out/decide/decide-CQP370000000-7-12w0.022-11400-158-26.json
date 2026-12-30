@@ -1,0 +1,33 @@
+{
+ "name": "CQP370000000-7-12w0.022-11400-158-26",
+ "grid": "CQP370000000-7-12w0.022-11400-158-26.txt",
+ "sha256": "208b0f1c63e3ea8d86a2bb7b083bf42f15211c61b97904779fdb71997696f735",
+ "header_count": 297,
+ "grid_side": "1737/100",
+ "board_side": "1737/100",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "148338946847570561/500000000000000",
+ "count_minus_mass": "161053152429439/500000000000000",
+ "board_rects": 6096,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 54588330,
+ "leaves": 27294229,
+ "ang_splits": 5240677,
+ "cpu_s": 1518.1,
+ "wall_s_this_run": 511.9,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976716300,
+ "least_excess": 2.0051516003150027e-11
+}

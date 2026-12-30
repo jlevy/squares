@@ -1,0 +1,33 @@
+{
+ "name": "RP529_291_17159000000_10015700",
+ "grid": "RP529_291_17159000000_10015700.txt",
+ "sha256": "7aa0a7b26d8b46ad3ec27f76a555bc08d628025c1ce8f853d3c46ec13cf14209",
+ "header_count": 291,
+ "grid_side": "17159/1000",
+ "board_side": "17159/1000",
+ "mutation": null,
+ "loader_ok": true,
+ "premises_ok": true,
+ "premise_errors": [],
+ "total_mass": "725853070836644741681306800393/2500000000000000000000000000",
+ "count_minus_mass": "1646929163355258318693199607/2500000000000000000000000000",
+ "board_rects": 7505,
+ "bins": 128,
+ "t_end": "83/200",
+ "depths": [
+  14,
+  6,
+  10
+ ],
+ "intervals_decided": 128,
+ "intervals_failed": [],
+ "intervals_not_run": [],
+ "nodes": 27642192,
+ "leaves": 13821160,
+ "ang_splits": 2366714,
+ "cpu_s": 772.0,
+ "wall_s_this_run": 259.6,
+ "status": "DECIDED",
+ "least_accepted_int": 281474976894166,
+ "least_excess": 6.519584871966799e-10
+}
