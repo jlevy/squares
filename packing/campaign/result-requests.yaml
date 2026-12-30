@@ -483,7 +483,7 @@ issues:
   summary: The owner’s global n17 research tracker requests a composed proof and explainer. 
     Exact endpoint feasibility and local ingredients are established separately; complete global
     exclusion and capture remain unresolved.
-  read_through: '2026-12-29T10:58:37Z'
+  read_through: '2026-12-30T02:27:10Z'
   results:
   - key: global-program
     claim: Establish global optimality of the Bidwell/Hämäläinen endpoint family for17 
@@ -680,6 +680,14 @@ issues:
     reported:
     - result: global-program
       status: incomplete
+  - url: https://github.com/jlevy/squares/issues/405#issuecomment-8207360490
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: global-program
+    beads:
+    - think-x4v4
   blocked:
     type: standing-hold
     reason: >-
@@ -716,7 +724,23 @@ issues:
     Overbeck''s Lean proof is T-537 (V3/C3, #1464). Checked here: those nine entries are the ones
     this hold blocks; T-417 and T-537 read V3/C3; T-153 still reads V0/C1; and T-537 was reviewed
     under a narrow exception that left the hold in place (think-v5er). Lifting it is the owner''s,
-    on think-x4v4; nothing here changes.'
+    on think-x4v4; nothing here changes.
+
+    The project''s follow-up of 30 December 2026 (02:27:10Z, issuecomment-8207360490), owed for
+    Joost de Winter''s comment of 29 December as the paragraph above says, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull request
+    1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site --commit 6bccd857cf`
+    11,589 of 11,589); read_through moves to it, and that follow-up is no longer owed (think-4en0,
+    lane-bj-1230, under think-sy2r and coord-1225). It says the nine issues the comment lists (#358,
+    #367, #375, #400, #405, #413, #494, #495 and #523) are the nine the record holds under the n =
+    17 intake hold the owner set on 13 October 2026, pending Overbeck''s candidate proof T-153
+    (think-x4v4), which still stands at V0/C1; that T-417, DrTorkal''s optimality proof for 17
+    squares, is at V3/C3 (15 December 2026) and T-537, Overbeck''s Lean formalization from #1464, at
+    V3/C3 (27 December 2026), reviewed under a narrow exception to the hold for #1464 alone that
+    left it in place for these issues (think-v5er, closed); and that whether the hold is lifted, and
+    whether any of the issues is closed, is the owner''s decision on think-x4v4, nothing decided. It
+    states no rung for this entry''s result, which maps to no register entry, names think-x4v4 as
+    holding the decision, and asks nothing. The hold and the entry''s block stand.'
 - number: 413
   title: 'n17: work status of 38 sub-pattern exclusions, to avoid duplicate work'
   author: wand125
@@ -49016,7 +49040,8 @@ issues:
   title: 's(497) ≤ 22.780287243615 and s(592) ≤ 24.796759942813: smaller certified upper bounds'
   author: JoostdeWinter
   opened: '2026-12-15'
-  state: open
+  state: closed
+  closed: '2026-12-30'
   kind: result-report
   triage: done
   summary: >-
@@ -49028,7 +49053,7 @@ issues:
     major, or minor findings) in
     docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
     #1272) and queued in the batched n = 325..1024 GCS partition publish bead think-31o1.
-  read_through: '2026-12-29T10:58:19Z'
+  read_through: '2026-12-30T02:26:46Z'
   results:
   - key: n497-upper
     claim: >-
@@ -49076,6 +49101,29 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  - url: https://github.com/jlevy/squares/issues/1269#issuecomment-8207352235
+    date: '2026-12-30'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n497-upper
+      id: T-593
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n497-upper
+      id: E-de-winter-1269-exact-feasibility
+      status: confirmed
+    - result: n592-upper
+      id: T-593
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n592-upper
+      id: E-de-winter-1269-exact-feasibility
+      status: confirmed
+    beads:
+    - think-31o1
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Pinned at JoostdeWinter/square-packing@56662d3998ed55f216c1bca5cd948a8f9b0f4e1a
@@ -49114,11 +49162,37 @@ issues:
     E-de-winter-1269-upper-report and E-de-winter-1269-exact-feasibility, as the author's comment of
     29 December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump,
     stays on think-31o1.
+
+    The project's final comment of 30 December 2026 (02:26:46Z, issuecomment-8207352235), posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of
+    pull request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site
+    --commit 6bccd857cf` 11,589 of 11,589, result/t-593.html to result/t-601.html among them, each
+    answering 200); read_through moves to it, and the follow-up owed for the author's comment of 29
+    December is no longer owed. The issue was closed as completed at 02:27:28Z, and the entry's
+    state follows (think-4en0, lane-bj-1230, under think-sy2r and coord-1225). think-hcun, which
+    registered the nine, is closed; think-31o1, the answer bead, stays open for the adoption into
+    the n = 325 to 1024 partition and its publish.
+
+    The comment answers the author's question of 29 December: under the owner's decision A2 of 27
+    December, recorded on think-752p and think-31o1, the nine issues it lists are registered now,
+    one entry each, as T-593 to T-601, each confirmed at V3/C3 from its stage 4 review, the joint
+    upload being no precondition; where the register already held a shorter packing the claim says
+    the bound is superseded there (636, 707, 911, 999 and 14 of #1362's counts); and #1278's 735,
+    912 and 978 are left out, as asked on 26 December. For this issue it states T-593 at V3/C3,
+    confirmed, re-verified on two independent exact routes (sqpack.witness.exact_verify and
+    r1269_1270_exact.py), and E-de-winter-1269-exact-feasibility confirmed on the same two, with
+    neither bound superseded. It says six of the nine close with their replies and three stay open
+    on decisions that are the owner's, #1278 on think-8f45, #1281 on think-6502 and #1302 on
+    think-505i, and that adoption into the published partition, with its publish, stays on
+    think-31o1, on which the register entries do not wait. It asks nothing. Its items state no
+    position: above 324 the record states a supersession in the claim rather than deriving it, and
+    check_requests reads T-593 as current, which the comment does not say.
 - number: 1270
   title: "s(636) ≤ 25.727422603429: packing below Göbel's bound"
   author: JoostdeWinter
   opened: '2026-12-15'
-  state: open
+  state: closed
+  closed: '2026-12-30'
   kind: result-report
   triage: done
   summary: >-
@@ -49129,7 +49203,7 @@ issues:
     assistance. Stage 4 accepted (V3/C3, S3, zero blocking, major, or minor findings) in
     docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
     #1272) and queued in the batched n = 325..1024 GCS partition publish bead think-31o1.
-  read_through: '2026-12-15T23:57:12Z'
+  read_through: '2026-12-30T02:26:48Z'
   results:
   - key: n636-upper-below-goebel
     claim: >-
@@ -49161,6 +49235,21 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  - url: https://github.com/jlevy/squares/issues/1270#issuecomment-8207353162
+    date: '2026-12-30'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n636-upper-below-goebel
+      id: T-594
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n636-upper-below-goebel
+      id: E-de-winter-1270-exact-feasibility
+      status: confirmed
+    beads:
+    - think-31o1
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Pinned at JoostdeWinter/square-packing@56662d3998ed55f216c1bca5cd948a8f9b0f4e1a
@@ -49179,12 +49268,31 @@ issues:
     T-561's 25.727251868562 (prvsiyan, #1369, published 22 December 2026), so T-594 is recorded
     there as superseded, in its claim, at the author's request; that it was below Göbel's 1979 bound
     when reported stays in the claim.
+
+    The project's final comment of 30 December 2026 (02:26:48Z, issuecomment-8207353162), posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of
+    pull request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site
+    --commit 6bccd857cf` 11,589 of 11,589, result/t-593.html to result/t-601.html among them, each
+    answering 200); read_through moves to it. The issue was closed as completed at 02:27:29Z, and
+    the entry's state follows (think-4en0, lane-bj-1230, under think-sy2r and coord-1225).
+    think-hcun is closed; think-31o1, the answer bead, stays open for the adoption and its publish.
+
+    The comment states T-594 at V3/C3, confirmed, re-verified on two independent exact routes
+    (sqpack.witness.exact_verify and r1269_1270_exact.py), and E-de-winter-1270-exact-feasibility
+    confirmed on the same two; that T-594 is superseded at 636, as the author suggested in his
+    comment of 29 December on #1269, by T-561's 25.727251868562 (#1369, published 22 December),
+    which T-594's claim says, and that it was below Göbel's bound when reported stays in the record;
+    and that adoption stays on think-31o1, where the partition would take the shorter packing at
+    636. It names think-31o1 and asks nothing. Its items state no position: above 324 the record
+    states a supersession in the claim rather than deriving it, and check_requests reads T-594 as
+    current where the comment says superseded, so an item stating it would read as a reply owed.
 - number: 1271
   title: 'Pointer: Public Kaggle layouts beat the current bounds for 328, 335, 374, 379, 423, 737,
     908 and 971'
   author: JoostdeWinter
   opened: '2026-12-15'
-  state: open
+  state: closed
+  closed: '2026-12-30'
   kind: result-report
   triage: done
   summary: >-
@@ -49197,7 +49305,7 @@ issues:
     major, or minor findings) in
     docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md (PR #1273)
     and queued in the batched n = 325..1024 GCS partition publish bead think-31o1.
-  read_through: '2026-12-15T23:40:36Z'
+  read_through: '2026-12-30T02:26:51Z'
   results:
   - key: kaggle-eight-upper-bounds
     claim: >-
@@ -49231,6 +49339,21 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  - url: https://github.com/jlevy/squares/issues/1271#issuecomment-8207354032
+    date: '2026-12-30'
+    by: jlevy
+    kind: final
+    reported:
+    - result: kaggle-eight-upper-bounds
+      id: T-595
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: kaggle-eight-upper-bounds
+      id: E-kaggle-1271-exact-feasibility
+      status: confirmed
+    beads:
+    - think-31o1
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     Attachment eight-refinements.zip (755,446 bytes, SHA-256
@@ -49248,6 +49371,25 @@ issues:
     December on #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump,
     stays on think-31o1. At 379 T-595's side is below the earlier registered sides of T-152, T-181
     and T-182. Credit is the original public Kaggle authors', as the author asks.
+
+    The project's final comment of 30 December 2026 (02:26:51Z, issuecomment-8207354032), posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of
+    pull request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site
+    --commit 6bccd857cf` 11,589 of 11,589, result/t-593.html to result/t-601.html among them, each
+    answering 200); read_through moves to it. The issue was closed as completed at 02:27:30Z, and
+    the entry's state follows (think-4en0, lane-bj-1230, under think-sy2r and coord-1225).
+    think-hcun is closed; think-31o1, the answer bead, stays open for the adoption and its publish.
+
+    The comment states T-595 at V3/C3, confirmed, for the eight counts, re-verified on two
+    independent exact routes (sqpack.witness.exact_verify and verify_cleanroom_1271.py), and
+    E-kaggle-1271-exact-feasibility confirmed on the same two; that these are the eight public
+    Kaggle layouts from Alex Chilton's Starter Kit v193 and Evgen Dvorkin's Packing Atlas v55 that
+    the author refined lightly, the credit being the original authors', as he asked; that no shorter
+    packing is registered at any of the eight counts, and at 379 the side is below the earlier
+    registered T-152, T-181 and T-182; and that adoption stays on think-31o1. It names think-31o1
+    and asks nothing. Its items state no position: above 324 the record states a supersession in the
+    claim rather than deriving it, and check_requests reads T-595 as current, which the comment does
+    not say.
 - number: 1277
   title: Smaller certified upper bounds for n = 127, 232, 271, 304, 306 and 308
   author: JoostdeWinter
@@ -49389,7 +49531,7 @@ issues:
     23 December, and that only the latest version at each count be recorded. His comment
     of 28 December asks the owner whether a date is planned for the joint upload and
     lists the open points as the owner's to decide.
-  read_through: '2026-12-29T08:40:44Z'
+  read_through: '2026-12-30T02:26:54Z'
   results:
   - key: n343-upper
     claim: >-
@@ -49653,6 +49795,81 @@ issues:
     - result: n999-upper
     - result: n1000-upper
     beads: [think-31o1, think-8f45]
+  - url: https://github.com/jlevy/squares/issues/1278#issuecomment-8207354926
+    date: '2026-12-30'
+    by: jlevy
+    kind: import
+    reported:
+    - result: n343-upper
+      id: T-596
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n343-upper
+      id: E-de-winter-1278-exact-feasibility
+      status: confirmed
+    - result: n421-upper
+      id: T-596
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n421-upper
+      id: E-de-winter-1278-exact-feasibility
+      status: confirmed
+    - result: n556-upper
+      id: T-596
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n556-upper
+      id: E-de-winter-1278-exact-feasibility
+      status: confirmed
+    - result: n707-upper
+      id: T-596
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n707-upper
+      id: E-de-winter-1278-exact-feasibility
+      status: confirmed
+    - result: n735-upper
+    - result: n876-upper
+      id: T-596
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n876-upper
+      id: E-de-winter-1278-exact-feasibility
+      status: confirmed
+    - result: n912-upper
+    - result: n937-upper
+      id: T-596
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n937-upper
+      id: E-de-winter-1278-exact-feasibility
+      status: confirmed
+    - result: n978-upper
+    - result: n999-upper
+      id: T-596
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n999-upper
+      id: E-de-winter-1278-exact-feasibility
+      status: confirmed
+    - result: n1000-upper
+      id: T-596
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n1000-upper
+      id: E-de-winter-1278-exact-feasibility
+      status: confirmed
+    beads:
+    - think-8f45
+    - think-31o1
   blocked:
     type: owner-decision
     reason: >-
@@ -50059,6 +50276,32 @@ issues:
     Kaggle comparison is noted in T-596's prose under A2. The claim blocks the eight witness files
     lack (the review's F1, F10, F17 and F23) matter to the partition publish on think-31o1, not to
     the register.
+
+    The project's import reply of 30 December 2026 (02:26:54Z, issuecomment-8207354926), posted from
+    the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull
+    request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site --commit
+    6bccd857cf` 11,589 of 11,589, result/t-593.html to result/t-601.html among them, each answering
+    200); read_through moves to it (think-4en0, lane-bj-1230, under think-sy2r and coord-1225). The
+    issue stays open on the owner's decisions its block records, and has carried the label
+    blocked:owner-decision since 07:59:27Z on 29 December.
+
+    The comment states T-596 at V3/C3, confirmed, for the eight pinwheels, each at its latest and
+    smallest version as asked on 26 December, re-verified on two independent exact routes
+    (sqpack.witness.exact_verify and r1278_exact.py, over the four passes of the stage 4 review),
+    and E-de-winter-1278-exact-feasibility confirmed on the same two; that T-596 is superseded at
+    707 and 999 by T-564's 26.991645109444 (#1390) and T-565's 31.992688923495 (#1395), as its claim
+    says, and at 343 its side is below the earlier registered T-135 and T-141; and that 735, 912 and
+    978 are left out as asked, no longer queued for the joint upload, with shorter packings
+    registered at all three (T-558 at 735, T-561 and T-601 at 912, T-601 at 978), and no earlier
+    version at the eight counts registered. It names think-8f45 for four decisions that are the
+    owner's, which the block names: the credit line at the eight counts, where T-596 carries the
+    lineage of the comment of 23 December as asked; the kind of each result under the exact-sides
+    rule; the licence and retention of the Kaggle-derived inputs; and report order at 735, 912 and
+    978, with whether any earlier version is recorded. It names think-31o1 for the adoption, where
+    the partition would take the shorter packings at 707 and 999. It asks the author nothing. Its
+    items state no position: above 324 the record states a supersession in the claim rather than
+    deriving it, and check_requests reads T-596 as current where the comment says superseded at 707
+    and 999, so an item stating it would read as a reply owed.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -50248,7 +50491,7 @@ issues:
     title repeats that of #1279; the body covers these three counts only. It says
     Kaggle teams report shorter sides at 805 and 911 without public coordinates and
     that 980 ties the best Kaggle score.
-  read_through: '2026-12-20T03:11:54Z'
+  read_through: '2026-12-30T02:26:56Z'
   results:
   - key: n805-upper
     claim: >-
@@ -50313,6 +50556,38 @@ issues:
     - result: n805-upper
     - result: n911-upper
     - result: n980-upper
+  - url: https://github.com/jlevy/squares/issues/1281#issuecomment-8207355889
+    date: '2026-12-30'
+    by: jlevy
+    kind: import
+    reported:
+    - result: n805-upper
+      id: T-597
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n805-upper
+      id: E-kaggle-1281-exact-feasibility
+      status: confirmed
+    - result: n911-upper
+      id: T-597
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n911-upper
+      id: E-kaggle-1281-exact-feasibility
+      status: confirmed
+    - result: n980-upper
+      id: T-597
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n980-upper
+      id: E-kaggle-1281-exact-feasibility
+      status: confirmed
+    beads:
+    - think-6502
+    - think-31o1
   blocked:
     type: owner-decision
     reason: >-
@@ -50439,6 +50714,31 @@ issues:
     each result, the per-count credit strings, the licence and retention of the Kaggle-derived
     layouts and report order at the three counts stay on think-6502, not decided here, and the block
     names all four (review G of PR 1504, G1).
+
+    The project's import reply of 30 December 2026 (02:26:56Z, issuecomment-8207355889), posted from
+    the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull
+    request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site --commit
+    6bccd857cf` 11,589 of 11,589, result/t-593.html to result/t-601.html among them, each answering
+    200); read_through moves to it (think-4en0, lane-bj-1230, under think-sy2r and coord-1225). The
+    issue stays open on the owner's decisions its block records; it was labelled
+    blocked:owner-decision at 02:27:35Z, so it now carries the label its block names.
+
+    The comment states T-597 at V3/C3, confirmed, re-verified on two independent exact routes
+    (sqpack.witness.exact_verify and the clean-room GMP separating-axis verifier of the stage 4
+    sweep, with its Pass 2 addendum), and E-kaggle-1281-exact-feasibility confirmed; that the sides
+    at 805 and 911 come from SquareMath-1281-805-911-980.zip of 19 December and 980 from
+    three-refinements.2.zip, the smaller side there, with the per-count credits of goodpjw2008's
+    per_n.csv and none asked by the author; that T-597 is superseded at 911 by T-561's
+    30.661172113762 (#1369), as its claim says; and that the Kaggle leaderboard sides the issue
+    cites were not read here and, under A2 (think-752p), do not hold up registration. It names
+    think-6502 for five decisions that are the owner's, which the block names: the kind of each
+    result under the exact-sides rule; the per-count credit strings; the licence and retention of
+    the Kaggle-derived layouts, the author's own refinements and code being under the MIT licence as
+    he confirmed on 19 December; report order at the three counts; and whether the 17 public-layout
+    pointers of 16 December ride with #1279's import or this issue. It names think-31o1 for the
+    adoption. It asks the author nothing. Its items state no position: above 324 the record states a
+    supersession in the claim rather than deriving it, and check_requests reads T-597 as current
+    where the comment says superseded at 911, so an item stating it would read as a reply owed.
 - number: 1286
   title: 's(38) > 6.580002039 by near-axis refinement and shrinking, with a restricted Göbel staircase
     theorem: registration request'
@@ -51130,7 +51430,7 @@ issues:
     credited for them. It notes that a Kaggle team, Nevska, reports the same side to
     all 50 printed decimals with coordinates that are not public and were not used,
     and says GPT-6.3 Astra did the work.
-  read_through: '2026-12-17T15:00:06Z'
+  read_through: '2026-12-30T02:26:59Z'
   results:
   - key: n373-upper
     claim: >-
@@ -51158,6 +51458,22 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  - url: https://github.com/jlevy/squares/issues/1302#issuecomment-8207356850
+    date: '2026-12-30'
+    by: jlevy
+    kind: import
+    reported:
+    - result: n373-upper
+      id: T-598
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n373-upper
+      id: E-de-winter-1302-exact-feasibility
+      status: confirmed
+    beads:
+    - think-505i
+    - think-31o1
   blocked:
     type: owner-decision
     reason: >-
@@ -51319,6 +51635,28 @@ issues:
     dataset, as the issue asks, and notes the Kaggle tie under A2; the other questions on
     think-505i, the licence and retention of the starting dataset and the kind of the result, are
     not decided here.
+
+    The project's import reply of 30 December 2026 (02:26:59Z, issuecomment-8207356850), posted from
+    the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull
+    request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site --commit
+    6bccd857cf` 11,589 of 11,589, result/t-593.html to result/t-601.html among them, each answering
+    200); read_through moves to it (think-4en0, lane-bj-1230, under think-sy2r and coord-1225). The
+    issue stays open on the owner's decisions its block records; it was labelled
+    blocked:owner-decision at 02:27:35Z, so it now carries the label its block names.
+
+    The comment states T-598 at V3/C3, confirmed, re-verified on two independent exact routes
+    (sqpack.witness.exact_verify and r1278_exact.py), and E-de-winter-1302-exact-feasibility
+    confirmed on the same two; that T-598's claim states that the two 84-square blocks started as
+    crops of the 498-square packing in pablodiegoo's CC0 Kaggle dataset, as the author asked; that
+    no shorter packing is registered at 373; and that the Kaggle tie the issue reports was not read
+    here and, under A2 (think-752p), does not hold up registration. It names think-505i for four
+    decisions that are the owner's, which the block names: the credit line (who is named as the
+    finder, with which statement of the AI tools used, and how pablodiegoo's dataset and the finder
+    of its 498-square packing are credited); the dataset's licence and retention; the kind of the
+    result under the exact-sides rule; and report order at 373. It names think-31o1 for the
+    adoption. It asks the author nothing. Its items state no position: above 324 the record states a
+    supersession in the claim rather than deriving it, and check_requests reads T-598 as current,
+    which the comment does not say.
 - number: 1306
   title: 's(k^2-6)=k for all k >= 11: registration request'
   author: pj-mathematician
@@ -52558,14 +52896,15 @@ issues:
   title: 's(731) ≤ 27.523850947699 and s(678) ≤ 26.523859950518: smaller certified upper bounds'
   author: JoostdeWinter
   opened: '2026-12-19'
-  state: open
+  state: closed
+  closed: '2026-12-30'
   kind: result-report
   triage: done
   summary: Joost de Winter submits MIT-licensed exact rational packings for n = 678 (<= 
     26.523859950518) and n = 731 (<= 27.523850947699) at 
     JoostdeWinter/square-packing@d0c696d31dfb. Both confirmed V3/C3 on dual exact GMP routes and
     queued for the batched n = 325..1024 GCS partition bump under think-31o1.
-  read_through: '2026-12-19T15:51:46Z'
+  read_through: '2026-12-30T02:27:02Z'
   results:
   - key: n678-upper
     claim: Exact rational upper bound s(678) <= 26.523859950518.
@@ -52595,6 +52934,29 @@ issues:
     reported:
     - result: n678-upper
     - result: n731-upper
+  - url: https://github.com/jlevy/squares/issues/1332#issuecomment-8207357797
+    date: '2026-12-30'
+    by: jlevy
+    kind: final
+    reported:
+    - result: n678-upper
+      id: T-599
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n678-upper
+      id: E-de-winter-1332-exact-feasibility
+      status: confirmed
+    - result: n731-upper
+      id: T-599
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: n731-upper
+      id: E-de-winter-1332-exact-feasibility
+      status: confirmed
+    beads:
+    - think-31o1
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: >-
     2026-12-29 (lane-ay-1229, think-hcun, under owner decision A2, think-752p, and think-sy2r):
@@ -52608,6 +52970,25 @@ issues:
     sqpack.witness.exact_verify as a registered verifier. The credit the issue asks to keep and the
     Kaggle ties are in T-599's prose; close_when, which waited on the partition publish, now reads
     as the rule does.
+
+    The project's final comment of 30 December 2026 (02:27:02Z, issuecomment-8207357797), posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of
+    pull request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site
+    --commit 6bccd857cf` 11,589 of 11,589, result/t-593.html to result/t-601.html among them, each
+    answering 200); read_through moves to it. The issue was closed as completed at 02:27:31Z, and
+    the entry's state follows (think-4en0, lane-bj-1230, under think-sy2r and coord-1225).
+    think-hcun is closed; think-31o1, the answer bead, stays open for the adoption and its publish.
+
+    The comment states T-599 at V3/C3, confirmed, for 678 and 731, re-verified on two independent
+    exact routes (sqpack.witness.exact_verify and the clean-room GMP separating-axis verifier of the
+    stage 4 sweep), and E-de-winter-1332-exact-feasibility confirmed; that both start from the
+    public 731-square layout in goodpjw2008's Kaggle Union Register, credited there to JoeGun
+    (jonathan1506), Malyshev Danil and Alessandro Daldossi, whose credit T-599 keeps; that no
+    shorter packing is registered at either count; and that the Kaggle scores the issue cites were
+    not read here and, under A2 (think-752p), do not hold up registration. It names think-31o1 for
+    the adoption and asks nothing. Its items state no position: above 324 the record states a
+    supersession in the claim rather than deriving it, and check_requests reads T-599 as current,
+    which the comment does not say.
 - number: 1344
   title: Strict lower bounds for 94 counts between 325 and 733, and s(n)² > n + 49/8 up to k = 
     20
@@ -53031,7 +53412,7 @@ issues:
     the Lean compiler, runtime and C toolchain. It reports a producer run of 30,753 s (about 7.38 CPU-hours),
     claims no external replay or human review, asks to keep Ellsworth's credit for the packing, and says
     OpenAI Codex selected the case, developed the argument and wrote the formalization.
-  read_through: '2026-12-29T14:39:41Z'
+  read_through: '2026-12-30T02:27:12Z'
   results:
   - key: n28-exact-value
     claim: 's(28) = (7 + 6t - t^2)/(1 + 2t - t^2) = 5.8244446166740592969586..., with t the unique real
@@ -53209,6 +53590,22 @@ issues:
     - result: review-answers-v1-1-2026-12-26
       id: E-n028-ffmeat-1357-lean-full-replay
       status: confirmed
+  - url: https://github.com/jlevy/squares/issues/1357#issuecomment-8207361482
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n28-exact-value
+      id: T-465
+      verification: V3
+      confirmation: C2
+    - result: n28-uniqueness-and-stability
+      id: T-465
+      verification: V3
+      confirmation: C2
+    - result: kernel-proof-v1-2-2026-12-29
+    beads:
+    - think-94pq
   close_when: Wave 5B merges to main, deploys, and Stage 7 reply is posted on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. Credit name by the issue: FFMeat. The pin it asks for is FFMeat/packing-28-unit-squares at
@@ -53489,12 +53886,32 @@ issues:
     one commit after v1.1, which adds kernel/ (21 files, its 27 input parts being release assets not
     fetched here) and changes README.md and SHA256SUMS alone; the theorem''s statement text in
     kernel/CoreGoal159.lean is v1.1''s. T-465 carries a dated note that v1.2 reports no native
-    evaluation, unreplayed. Nothing is retained, as for v1.1, and no rung moves.'
+    evaluation, unreplayed. Nothing is retained, as for v1.1, and no rung moves.
+
+    The project''s follow-up of 30 December 2026 (02:27:12Z, issuecomment-8207361482), owed for
+    FFMeat''s comment of 29 December as the paragraph above records, posted from the jlevy account
+    by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull request 1504 (Pages
+    deployment 8947819938, success 02:15:31Z; `check_published_site --commit 6bccd857cf` 11,589 of
+    11,589); read_through moves to it, and that follow-up is no longer owed (think-4en0,
+    lane-bj-1230, under think-sy2r and coord-1225). It acknowledges version 1.2,
+    kernel-proof-v1-2-2026-12-29, as recorded and not replayed: pinned at tag v1.2, commit
+    a7455e430393cc564d8d11afdd629f1585c0f0f7, read here without building, it adds kernel/ and
+    updates README.md and SHA256SUMS, the other v1.1 files are unchanged, and the statement of
+    Sq28.squares_in_squares_28 in kernel/CoreGoal159.lean has v1.1''s text; the kernel proof, the
+    axiom report [propext, Classical.choice, Quot.sound] and the clean build of 9,786 modules are
+    recorded as the author''s project''s own checks, with no replay of v1.2 run here and nothing of
+    it retained. It states T-465 at V3/C2, its C2 resting on v1.1''s 27 compiled decide +native
+    evaluations and its next rung naming a kernel-checked reduction of them as one way to C3, with a
+    dated note on T-465 that v1.2 reports such a proof, unreplayed; and that the uniqueness of the
+    packing and the stability bound still rest on v1.1. It names think-94pq for the owner''s
+    decision on the replay, a Lean build that VERIFICATION.md times at 117.70 CPU-hours from 10.44
+    GB of inputs, and on what T-465 would then say. It asks nothing, and the issue stays closed.'
 - number: 1358
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 934, 982 and 993'
   author: JoostdeWinter
   opened: '2026-12-21'
-  state: open
+  state: closed
+  closed: '2026-12-30'
   kind: result-report
   triage: done
   summary: 'Joost de Winter points, following #1279, to three more counts, 934, 982 and 993, where a public
@@ -53504,7 +53921,7 @@ issues:
     A comment by the author on 21 December attaches exact rational certificates for the three with two
     geometric checkers covering 1,409,910 pairs, asks that they be considered for registration, and says
     GPT-6.3 Astra assisted with the conversion and verification.'
-  read_through: '2026-12-23T17:00:59Z'
+  read_through: '2026-12-30T02:27:04Z'
   results:
   - key: kaggle-934-982-993-public-packings
     claim: Public packings in goodpjw2008's Squares in Squares Union and Register Packings, Kaggle dataset
@@ -53533,6 +53950,21 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  - url: https://github.com/jlevy/squares/issues/1358#issuecomment-8207358702
+    date: '2026-12-30'
+    by: jlevy
+    kind: final
+    reported:
+    - result: kaggle-934-982-993-public-packings
+      id: T-600
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: kaggle-934-982-993-public-packings
+      id: E-kaggle-1358-goodpjw2008-v234-exact-feasibility
+      status: confirmed
+    beads:
+    - think-31o1
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223) and its one
     comment, the author''s of 21 December 2026 (10:40:57Z, issuecomment-7909401453). The source as the
@@ -53591,7 +54023,27 @@ issues:
     #1269 asks. Adoption into the n = 325 to 1024 partition, with the partition bump, stays on
     think-31o1. At 982 T-600 registers 31.793106496169, the exact 12-place ceiling of the
     certificate the review decided, which the archive comment gives; the body states
-    31.793106496170.'
+    31.793106496170.
+
+    The project''s final comment of 30 December 2026 (02:27:04Z, issuecomment-8207358702), posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of
+    pull request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site
+    --commit 6bccd857cf` 11,589 of 11,589, result/t-593.html to result/t-601.html among them, each
+    answering 200); read_through moves to it. The issue was closed as completed at 02:27:32Z, and
+    the entry''s state follows (think-4en0, lane-bj-1230, under think-sy2r and coord-1225).
+    think-1uxe, the answer bead, closes only once the pull request that records this close has
+    merged; think-hcun is closed, and think-31o1 stays open for the adoption and its publish.
+
+    The comment states T-600 at V3/C3, confirmed, for 934, 982 and 993, re-verified on two
+    independent exact routes (sqpack.witness.exact_verify and r1318_exact.py, run on both encodings,
+    in the stage 4 review of 23 December), and E-kaggle-1358-goodpjw2008-v234-exact-feasibility
+    confirmed on the same two; that these are the public packings of goodpjw2008''s dataset, version
+    234, credited as it credits them, the author asking for no credit; that at 982 the record takes
+    the exact 12-place ceiling of the certificate, 31.793106496169, where the issue body states
+    31.793106496170; and that no shorter packing is registered at the three counts. It names
+    think-31o1 for the adoption and asks nothing. Its items state no position: above 324 the record
+    states a supersession in the claim rather than deriving it, and check_requests reads T-600 as
+    current, which the comment does not say.'
 - number: 1359
   title: 's(548) ≤ 23.870793243329 and s(693) ≤ 26.792544383367: smaller certified upper bounds'
   author: JoostdeWinter
@@ -54056,7 +54508,8 @@ issues:
   title: 'Pointer: public Kaggle packings beat the SquareMath upper bounds at 43 more counts'
   author: JoostdeWinter
   opened: '2026-12-21'
-  state: open
+  state: closed
+  closed: '2026-12-30'
   kind: result-report
   triage: done
   summary: 'Joost de Winter attaches an archive of exact rational Witness/v2 files for 43 public packings
@@ -54066,7 +54519,7 @@ issues:
     archive''s credits.csv. The issue says the packings beat the verified grid bounds at 605, 762 and
     877, improve the bounds of #1278 at 912 and 978, and give s(738) <= 27.671404250907; that this project''s
     packing-witness verify passed on all 43 files at 08087d53; and that GPT-6.3 Astra did the work.'
-  read_through: '2026-12-23T17:01:01Z'
+  read_through: '2026-12-30T02:27:07Z'
   results:
   - key: kaggle-43-public-packings
     claim: Exact rational Witness/v2 files for 43 public packings in goodpjw2008's Squares in Squares
@@ -54096,6 +54549,21 @@ issues:
       confirmation: C3
       status: reviewed
     beads: [think-31o1]
+  - url: https://github.com/jlevy/squares/issues/1362#issuecomment-8207359582
+    date: '2026-12-30'
+    by: jlevy
+    kind: final
+    reported:
+    - result: kaggle-43-public-packings
+      id: T-601
+      verification: V3
+      confirmation: C3
+      status: confirmed
+    - result: kaggle-43-public-packings
+      id: E-kaggle-1362-goodpjw2008-v245-exact-feasibility
+      status: confirmed
+    beads:
+    - think-31o1
   close_when: The intake record gives the disposition and a reply records it on GitHub.
   notes: 'Entered at triage on 23 December 2026 from the issue body (think-1h4i, lane-t1223); it had no
     comment. The attachment, https://github.com/user-attachments/files/36651454/Squares-43.1.zip, answered
@@ -54156,7 +54624,31 @@ issues:
     think-31o1. At 14 of the 43 counts the register holds a shorter packing published later, so
     T-601 is superseded there, as its claim lists: 334, 413, 602, 605, 762, 795, 801, 802, 861, 912,
     929, 970, 975 and 987. At 375 its side is below the earlier registered sides of T-152 and T-161.
-    Its sides at 912 and 978 are below #1278''s, which are left out.'
+    Its sides at 912 and 978 are below #1278''s, which are left out.
+
+    The project''s final comment of 30 December 2026 (02:27:07Z, issuecomment-8207359582), posted
+    from the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of
+    pull request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site
+    --commit 6bccd857cf` 11,589 of 11,589, result/t-593.html to result/t-601.html among them, each
+    answering 200); read_through moves to it. The issue was closed as completed at 02:27:33Z, and
+    the entry''s state follows (think-4en0, lane-bj-1230, under think-sy2r and coord-1225).
+    think-tp9u, the answer bead, closes only once the pull request that records this close has
+    merged; think-hcun is closed, and think-31o1 stays open for the adoption and its publish.
+
+    The comment states T-601 at V3/C3, confirmed, for 43 exact rational upper bounds from 327 to
+    987, re-verified on two independent exact routes (sqpack.witness.exact_verify and
+    r1318_exact.py, run on both encodings, in the stage 4 review of 23 December), and
+    E-kaggle-1362-goodpjw2008-v245-exact-feasibility confirmed on the same two; that these are the
+    public packings of goodpjw2008''s dataset, version 245, credited as its credits.csv credits
+    them, the author asking for no credit; that shorter packings published later are registered at
+    14 of the 43 counts, 334 (T-567), 413 (T-570), 602 (T-571), 605 (T-565), 762 (T-561 and T-564),
+    795 (T-581), 801 (T-561), 802 (T-571), 861 (T-560), 912 (T-561), 929 (T-567), 970 (T-566 and
+    T-581), 975 (T-566) and 987 (T-582), T-601''s claim giving each side, none at the other 29, and
+    at 375 a side below the earlier registered T-152 and T-161; and that adoption stays on
+    think-31o1, where the partition would take the shorter packings at the 14. It names think-31o1
+    and asks nothing. Its items state no position: above 324 the record states a supersession in the
+    claim rather than deriving it, and check_requests reads T-601 as current where the comment says
+    superseded at 14 counts, so an item stating it would read as a reply owed.'
 - number: 1363
   title: 's(29) > 5849/1000 = 5.849: a computer-assisted lower bound'
   author: JoostdeWinter
@@ -59416,7 +59908,7 @@ issues:
     a note on its implication for s(7), or where else. Main holds s(5) and the local rigidity of Göbel''s
     packing at fixed side, and says global uniqueness is not established. Triage is pending: both PDFs
     were refused, and nothing is retained, checked or registered.'
-  read_through: '2026-12-29T15:25:44Z'
+  read_through: '2026-12-30T02:27:15Z'
   results:
   - key: n5-uniqueness-and-alternative-proof
     claim: 'Up to the symmetries of the container, the only optimal packing of five unit squares is Göbel''s:
@@ -59527,6 +60019,22 @@ issues:
       id: E-karimi-1440-n5-proof-audit
       status: confirmed
     - result: seven-squares-golden-rectangle
+    beads:
+    - think-52j2
+  - url: https://github.com/jlevy/squares/issues/1440#issuecomment-8207362389
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n5-uniqueness-and-alternative-proof
+      id: T-539
+      verification: V3
+      confirmation: C2
+    - result: n5-one-page-proof-and-disk-theorem-all-radii
+      id: T-539
+      verification: V3
+      confirmation: C2
+    - result: n5-lean-formalization-2026-12-29
     beads:
     - think-52j2
   close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -59752,7 +60260,25 @@ issues:
     a lemma-to-theorem mapping if needed. Checked here: by git ls-remote at 17:46Z, crnlicp/squares
     and mohsensbu-jpg/squares both stand at 9b7bd4e93fde8b83794a3906445954b7fcb403ca (14:41:33Z, the
     last of five commits from 14:25:13Z), read without building. T-539 (V3/C2) names such a
-    formalization as what C3 needs; nothing is registered or retained, and no rung moves.'
+    formalization as what C3 needs; nothing is registered or retained, and no rung moves.
+
+    The project''s follow-up of 30 December 2026 (02:27:15Z, issuecomment-8207362389), owed for
+    Karimi''s comment of 29 December as the paragraph above records, posted from the jlevy account
+    by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull request 1504 (Pages
+    deployment 8947819938, success 02:15:31Z; `check_published_site --commit 6bccd857cf` 11,589 of
+    11,589); read_through moves to it, and that follow-up is no longer owed (think-4en0,
+    lane-bj-1230, under think-sy2r and coord-1225). It acknowledges the Lean 4 formalization,
+    n5-lean-formalization-2026-12-29, as recorded and not built, with the provenance and the
+    disclosure as the comment states them: both repositories stand at
+    9b7bd4e93fde8b83794a3906445954b7fcb403ca, which holds nine Lean files under lean/ for Lean
+    4.37.1 with Mathlib v4.37.1 and an AxiomCheck.lean that requires the three standard axioms, with
+    the headline theorems five_squares_optimal and isLeast_side_five, five_squares_unique and
+    central_disk for every r > 0, and, as Plan.md says, follows the route of the one-page proof
+    Joost de Winter attached rather than the preprint''s. It states T-539 at V3/C2, whose next rung
+    names a Lean formalization of Theorem 7 or of the one-page proof as what would reach C3, and
+    names think-52j2 for the owner''s decision whether the formalization is built here, how the
+    record takes it and whether any of the material offered is needed, nothing decided. It asks
+    nothing, and the issue stays closed.'
 - number: 1443
   title: Seven improved upper bounds from Nevska’s packings, including a new refinement for n = 757
   author: JoostdeWinter
@@ -64416,7 +64942,7 @@ issues:
     Claude Opus 5.6 disclosed as doing the work. Main held 7.98035 <= s(58) <= 8 (T-441).
     Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under
     owner decision A3 as T-576; nothing here has audited or run it.
-  read_through: '2026-12-29T15:59:32Z'
+  read_through: '2026-12-30T02:27:18Z'
   results:
   - key: n58-exact-value-selector-table
     claim: >-
@@ -64445,6 +64971,19 @@ issues:
     date: '2026-12-29'
     by: jlevy
     kind: final
+    reported:
+    - result: n58-exact-value-selector-table
+      id: T-576
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-x5cg
+  - url: https://github.com/jlevy/squares/issues/1485#issuecomment-8207363283
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
     reported:
     - result: n58-exact-value-selector-table
       id: T-576
@@ -64499,6 +65038,23 @@ issues:
     both. So the correction is to PROOF.md's justification, and T-576's claim, ratings and
     notes, which say of the proof text only that nothing here has audited it, are
     unchanged. The question is answered, and nothing is asked back.
+
+    The project's follow-up of 30 December 2026 (02:27:18Z, issuecomment-8207363283), owed for the
+    author's answer on Step 5 of 29 December as the paragraph above records, posted from the jlevy
+    account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull request
+    1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site --commit 6bccd857cf`
+    11,589 of 11,589); read_through moves to it, and that follow-up is no longer owed (think-4en0,
+    lane-bj-1230, under think-sy2r and coord-1225). It gives what was checked here from the source's
+    history: 3b869ec changes s58_proof/PROOF.md (five lines replaced), PROOF.pdf, README.md and
+    SHA256SUMS, and s93_s217_proof/README.md and SHA256SUMS, and nothing else; verify.cpp,
+    data58.txt and tree58.bin keep the same Git blob before it, after it, at the pin c1e86ec and at
+    8323c89, verify.cpp and data58.txt being the copies the packet
+    de-winter-s58-s93-s217-selectors-2026-12-28 retains and tree58.bin, not retained, having the
+    SHA-256 recorded there; and verify.cpp, read and not run, subtracts cδ²/8 in all three curvature
+    corrections, with the bounds c that PROOF.md lists plus rounding units, so the program already
+    did what the new Step 5 justifies. It states T-576 at V0/C0, recorded and current, says neither
+    the argument nor verify.cpp has been audited or run here, and names think-x5cg for the review
+    and replay, which will read Step 5 in its new form. It asks nothing, and the issue stays closed.
 - number: 1486
   title: Exact values s(93) = 10 and s(217) = 15
   author: JoostdeWinter
@@ -64518,7 +65074,7 @@ issues:
     held 9.975 <= s(93) <= 10 (T-438) and 14.96 <= s(217) <= 15 (T-441). Retained in
     de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under owner decision
     A3 as T-577 and T-578; nothing here has audited or run them.
-  read_through: '2026-12-29T16:00:08Z'
+  read_through: '2026-12-30T02:27:20Z'
   results:
   - key: n93-exact-value-selector-table
     claim: >-
@@ -64559,6 +65115,25 @@ issues:
     date: '2026-12-29'
     by: jlevy
     kind: final
+    reported:
+    - result: n93-exact-value-selector-table
+      id: T-577
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n217-exact-value-selector-table
+      id: T-578
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-x5cg
+  - url: https://github.com/jlevy/squares/issues/1486#issuecomment-8207364185
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
     reported:
     - result: n93-exact-value-selector-table
       id: T-577
@@ -64622,6 +65197,22 @@ issues:
     copy of that file is retained here, and the comment attaches neither it nor the
     program. T-577's notes now record the reconciliation as reported, and the consistency
     control against T-549 stays on think-x5cg. Nothing is asked back.
+
+    The project's follow-up of 30 December 2026 (02:27:20Z, issuecomment-8207364185), owed for the
+    author's comment of 29 December as the paragraph above records, posted from the jlevy account by
+    coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull request 1504 (Pages
+    deployment 8947819938, success 02:15:31Z; `check_published_site --commit 6bccd857cf` 11,589 of
+    11,589); read_through moves to it, and that follow-up is no longer owed (think-4en0,
+    lane-bj-1230, under think-sy2r and coord-1225). It gives what was checked here on the retained
+    data93.txt with checks/rows93.py: 5,227 rows, 177 with all 14 shift values 0 and 5,050 with a
+    shift; total weight 15585483337/167772160 = 92.896719795...; and row 2064, counted from 1, at X
+    = 1.975, h = 2.05, with a shift. It gives as reported and not checked the totals by asa.jp's
+    packing_k10.txt (largest 0.9953 over the 177 rows without a shift; 3,743 of the 5,050 with a
+    shift above 1, the largest 1.160), since no copy of that file is kept here and the comment
+    includes neither it nor its program; T-577's notes record the reconciliation as reported, and
+    the consistency check against T-549 stays with think-x5cg. It records the answer on 42, 57 and
+    74 as given. It states T-577 and T-578 at V0/C0, recorded and current, names think-x5cg for the
+    audit and replay, and asks nothing; the issue stays closed.
 - number: 1487
   title: 'Lean 4 upper-bound proofs and exact witnesses tightening 27 verified upper bounds: registration
     request'
@@ -65586,7 +66177,7 @@ issues:
     T-587. Retained in de-winter-s891-s1671-exact-2026-12-29 and
     registered at V0/C0 under owner decision A3 as T-586 and T-587; nothing here has
     audited or run them.
-  read_through: '2026-12-29T13:58:59Z'
+  read_through: '2026-12-30T02:27:23Z'
   results:
   - key: n891-exact-value-cell-segment-table
     claim: >-
@@ -65647,6 +66238,25 @@ issues:
     beads:
     - think-6uza
     - think-6y7b
+  - url: https://github.com/jlevy/squares/issues/1496#issuecomment-8207365132
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n891-exact-value-cell-segment-table
+      id: T-586
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n1671-exact-value-cell-segment-table
+      id: T-587
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-6uza
   close_when: The record registers both results or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-tqpp, lane-ar-1229,
@@ -65693,6 +66303,20 @@ issues:
     entry records what was checked. At 8323c89 this folder's SHA256SUMS still gives
     Proof.pdf the SHA-256 of the copy this record retains, and its README gains one
     sentence linking the source. T-586 and T-587 do not move.
+
+    The project's follow-up of 30 December 2026 (02:27:23Z, issuecomment-8207365132), posted from
+    the jlevy account by coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull
+    request 1504 (Pages deployment 8947819938, success 02:15:31Z; `check_published_site --commit
+    6bccd857cf` 11,589 of 11,589); read_through moves to it (think-4en0, lane-bj-1230, under
+    think-sy2r and coord-1225). It is a short note on where this folder's Proof.pdf now has its
+    source, as the paragraph above records from #1498's entry: pdf_sources/ at 8323c89, linked in
+    the author's comment of 29 December on #1498, holds make_proof.py, written afterwards to give
+    the same Proof.pdf since the original script could not be found, and is retained in
+    de-winter-pdf-sources-2026-12-29; at 8323c89 this folder's SHA256SUMS still gives Proof.pdf the
+    SHA-256 of the copy retained here, and the only change to its README is the sentence linking the
+    source; and no script has been run here, so the record keeps the PDF as the note's text. It
+    states T-586 and T-587 at V0/C0, recorded and current, names think-6uza for their review and
+    replay, and asks nothing; the issue stays closed.
 - number: 1498
   title: 's(775) = 28 and s(832) = 29, so s(k² − 9) = k for every k ≥ 28'
   author: JoostdeWinter
@@ -65716,7 +66340,7 @@ issues:
     (V0/C0), and no exact value at either count. Retained in
     de-winter-s775-s832-exact-2026-12-29 and registered at V0/C0 under owner decision A3
     as T-588 and T-589; nothing here has audited or run them.
-  read_through: '2026-12-29T17:05:21Z'
+  read_through: '2026-12-30T02:27:26Z'
   results:
   - key: n775-exact-value-cell-segment-table
     claim: >-
@@ -65776,6 +66400,25 @@ issues:
     beads:
     - think-6uza
     - think-6y7b
+  - url: https://github.com/jlevy/squares/issues/1498#issuecomment-8207366058
+    date: '2026-12-30'
+    by: jlevy
+    kind: follow-up
+    reported:
+    - result: n775-exact-value-cell-segment-table
+      id: T-588
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    - result: n832-exact-value-cell-segment-table
+      id: T-589
+      verification: V0
+      confirmation: C0
+      status: recorded
+      position: current
+    beads:
+    - think-6uza
   close_when: The record registers both results or says why not, and a reply records it on GitHub.
   notes: >-
     Entered at triage on 29 December 2026 from the issue body (think-mpqw, lane-as-1229,
@@ -65842,6 +66485,25 @@ issues:
     PDFs is the source's statement and is not checked, since no source program was run.
     Both PDF packets' READMEs now say where the sources are. No id, rung or status moves,
     and nothing is asked back.
+
+    The project's follow-up of 30 December 2026 (02:27:26Z, issuecomment-8207366058), owed for the
+    author's comment of 29 December as the paragraph above records, posted from the jlevy account by
+    coord-1225 (think-sy2r) after the deploy of 6bccd857cf, the merge of pull request 1504 (Pages
+    deployment 8947819938, success 02:15:31Z; `check_published_site --commit 6bccd857cf` 11,589 of
+    11,589); read_through moves to it, and that follow-up is no longer owed (think-4en0,
+    lane-bj-1230, under think-sy2r and coord-1225). It says pdf_sources/ at 8323c89 is retained in
+    de-winter-pdf-sources-2026-12-29, its eight fonts and their three licence texts (3.4 MB) pinned
+    by digest and not retained, with the two proof folders' README.md and SHA256SUMS as that commit
+    changes them, and that no script has been run here. It gives the checks of
+    checks/pdf_sources.py: the SHA-256 each folder's SHA256SUMS gives at 8323c89 for
+    SquareMath-775-832.pdf and for Proof.pdf matches the copy this record retains; each SHA256SUMS
+    changes only its README's line, so the tables, the logs and verify.c keep their digests; each
+    README gains the sentence linking pdf_sources and nothing else; and the four timing files match
+    Replay.md's eight-thread native rows. It records as reported the statement that build.py
+    reproduces the published PDFs, and says the README of each PDF's packet, here and for #1496, now
+    says where its source is and that make_proof.py was written afterwards to give the same
+    Proof.pdf. It states T-588 and T-589 at V0/C0, recorded and current, names think-6uza for their
+    review and replay, and asks nothing; the issue stays closed.
 - number: 1500
   title: 's(1590) = 40: 1590 unit squares do not fit in a square with side below 40'
   author: JoostdeWinter
