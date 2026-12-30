@@ -3272,6 +3272,15 @@ review.
   jlevy/squares#1249 as an explicit hypothesis (pending intake A-049 and A-050, bead
   `think-6eev`).
 
+- **[Li three-phase wasted area Lean 2026-12-30]** — Xingchen Li (lixc21),
+  lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (paper/main.tex and
+  main.pdf, SquarePacking/Main.lean, CC BY 4.0 manuscript and MIT Lean,
+  jlevy/squares#1506; AI assistance stated in the issue): reported Lean 4.36.0 two-sided
+  bounds c max(k^(3/8), k^(6/11) δ^(3/11), k^(3/5) δ^(2/5)) ≤ W(k − δ) ≤ C max(…) for
+  every integer k ≥ 2 and 0 < δ ≤ 1/2, with explicit rationals c_lb ≈ 8.2251 × 10^(−171)
+  and C_ub = 2 × 10^24, and c = 10^(−20), C = 10^6 in the manuscript (pending intake
+  A-051 to A-054, bead `think-ihae`).
+
 - **[de Winter issue 1269 upper bounds 2026-12-15]** — Joost de Winter,
   JoostdeWinter/square-packing at 56662d3998ed55f216c1bca5cd948a8f9b0f4e1a (n497_n592/,
   added at 4d72ad16, MIT licence, jlevy/squares#1269; 497 refines prvsiyan’s packing and

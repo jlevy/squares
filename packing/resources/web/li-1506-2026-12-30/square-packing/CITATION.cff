@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or formalization, please cite it as below."
+type: software
+title: "square-packing: Three-Phase Characterization of Wasted Area in Unit-Square Packing Below Integers"
+authors:
+  - family-names: "Li"
+    given-names: "Xingchen"
+    orcid: "https://orcid.org/0000-0002-2472-5466"
+    affiliation: "Department of Automation, Tsinghua University, Beijing, China"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - "square packing"
+  - "wasted area"
+  - "Erdős–Graham problem"
+  - "combinatorial geometry"
+  - "Lean 4"
+preferred-citation:
+  type: article
+  title: "Three-Phase Characterization of Wasted Area in Unit-Square Packing Below Integers"
+  authors:
+    - family-names: "Li"
+      given-names: "Xingchen"
+      orcid: "https://orcid.org/0000-0002-2472-5466"
+      affiliation: "Department of Automation, Tsinghua University, Beijing, China"
+  year: 2026

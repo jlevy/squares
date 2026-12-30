@@ -66870,3 +66870,179 @@ issues:
     The Stage 4 review is think-is5b, opened on 30 December 2026 from review A of pull
     request 1507 (A3), as think-5u5y, think-9mpy and think-hd1g were for #1491 to #1493; the
     build and the registration decision stay with think-6eev and think-kqi1.
+- number: 1506
+  title: 'Three-phase bounds for W_2(k - delta) across (0, 1/2] with explicit constants (Q-004, Q-005, Q-010, and intermediate phase): registration request'
+  author: lixc21
+  opened: '2026-12-30'
+  state: open
+  kind: result-report
+  triage: done
+  summary: >-
+    Xingchen Li reports, in a manuscript and a Lean 4.36.0 library, that for every integer
+    k ≥ 2 and 0 < δ ≤ 1/2, c·G(k, δ) ≤ W(k − δ) ≤ C·G(k, δ), where
+    G(k, δ) = max(k^{3/8}, k^{6/11}δ^{3/11}, k^{3/5}δ^{2/5}): c = 10^{-20} and C = 10^6 in
+    the manuscript, and the explicit rationals c_lb ≈ 8.2251 × 10^{-171} and
+    C_ub = 2 × 10^{24} in Lean, with consequences for Q-004, Q-005 and Q-010 and the
+    intermediate phase. At lixc21/square-packing 4070f3cc76f126a5db341c4f28f7589e13ab83e0.
+    Retained and held as pending intake A-051 to A-054, not registered; the review and the
+    build are owed.
+  read_through: '2026-12-30T02:53:36Z'
+  results:
+  - key: three-phase-theorem-lean
+    claim: >-
+      For every integer k ≥ 2 and every 0 < δ ≤ 1/2, c_lb·G(k, δ) ≤ W(k − δ) ≤ C_ub·G(k, δ),
+      with the explicit positive rationals c_lb ≈ 8.2251 × 10^{-171} and C_ub = 2 × 10^{24}
+      and the phase constants c_phase1 ≈ 2.5248 × 10^{-93}, c_phase2 ≈ 4.5199 × 10^{-117},
+      c_phase3 ≈ 8.2251 × 10^{-171} and K0_phase3 ≈ 3.0697 × 10^{77}, in Lean
+      (SquarePacking.main_three_phase_theorem and main_three_phase_packing_theorem,
+      SquarePacking/Main.lean).
+    source: body
+    not_registered: >-
+      An asymptotic theorem over every k ≥ 2, so no finite case the register holds; it is
+      pending intake A-051 on the asymptotics page. Read here and not built, the statements
+      say what the issue says: the record's unrestricted W for the source's W_2, every
+      k ≥ 2 and 0 < δ ≤ 1/2, and the stated constants. If its lower half holds, it gives the
+      uniform bound W(k − δ) ≫ k^{3/8} of Karakuş's A-033 (pending, think-s786) an explicit
+      constant for every k ≥ 2. Whether modern asymptotic theorems also enter results.yaml
+      is the owner's (think-kqi1). Its review and the build of its Lean library are owed,
+      on think-ihae until the owner opens their beads.
+    queued: true
+    bead: think-ihae
+  - key: three-phase-theorem-manuscript
+    claim: >-
+      The same two-sided bound with c = 10^{-20} and C = 10^6, from an explicit C³ radial
+      mollifier (paper/main.tex, Theorem 1.1, the constant table of Appendix A and
+      Corollary A.1).
+    source: body
+    not_registered: >-
+      Held with the Lean statement as A-051. Not formalized: the Lean states neither
+      10^{-20} nor 10^6 and fixes other intermediate constants (C_loc = 5 × 10^7 and
+      K_1 = 84, where the manuscript has 2 × 10^7 and 4.1). The manuscript is not refereed.
+      Its review is owed with A-051's, on think-ihae.
+    queued: true
+    bead: think-ihae
+  - key: intermediate-phase
+    claim: >-
+      W(k − δ) = Θ(k^{6/11}δ^{3/11}) for k^{-5/8} ≤ δ ≤ k^{-3/7}, strictly above the
+      two-phase envelope max(k^{3/8}, k^{3/5}δ^{2/5}) inside that band, with transitions at
+      δ = k^{-5/8} and δ = k^{-3/7}: the profile Hakan Karakuş proposed.
+    source: body
+    not_registered: >-
+      A reading of A-051: the middle term of G is the largest exactly on that band, so the
+      two-sided bound gives the order there, with Lean constants about 2.4 × 10^{194} apart.
+      The record holds Karakuş's profile only in his retained notes, as an estimate under
+      review with no row (docs/wasted-space.md, "Estimates under review", at 67b915f in
+      packing/resources/web/karakus-1491-1494-2026-12-28/ and at 5debee2 in
+      zhang-1470-q022-multipliers-2026-12-26/); his sharp leading term at fixed offset is
+      pending intake A-047. Alex Gerko's preprint 2611.01452v1, which the issue credits
+      with lower bounds away from integers and for δ ≥ Ck^{-1/4}, is pinned by #1470's
+      entry and not held. Registration and the credit for the band are the owner's, on
+      think-ihae.
+    queued: true
+    bead: think-ihae
+  - key: q004-half-integer-lower
+    claim: >-
+      W(k + 1/2) ≥ 2^{-2/5}c_lb·k^{3/5} ≈ 6.2335 × 10^{-171}k^{3/5} for every integer k ≥ 1,
+      from SquarePacking.minWastedArea_three_fifths_lb at δ = 1/2 with k + 1 for k; the
+      manuscript states 10^{-20}k^{3/5} for every k ≥ 1 and 5 × 10^{-18}k^{3/5} for
+      k ≥ 2 × 10^4.
+    source: body
+    not_registered: >-
+      Pending intake A-052, with Q-004. Read here, 2^{-2/5}c_lb is the uniform k^{3/5}
+      constant the Lean statements give and no larger one, since c_phase3 = c_lb. If it
+      holds, it answers Q-004 with k_0 = 1: Karakuş's A-013 is ineffective, and Evan
+      Daniel's A-043 (pending, think-ubio) is of order √k, which this bound passes only
+      from about k = 10^{1658}. The manuscript's 10^{-20} for every k ≥ 1 does not follow
+      from c = 10^{-20} alone, which gives 2^{-2/5} × 10^{-20}(k + 1)^{3/5}, below
+      10^{-20}k^{3/5} from k = 2. It needs the Phase III constant c_3 ≥ 2^{2/5} × 10^{-20};
+      the table's formula c_1k_0^{-9/40} gives about 5.39 × 10^{-20}, but the bound it states
+      is c_3 ≥ 10^{-20}. Asked of the author. Its review is owed with A-051's, on
+      think-ihae.
+    queued: true
+    bead: think-ihae
+  - key: q005-three-fifths-upper
+    claim: >-
+      W(x) ≤ 10^6x^{3/5} for every real x ≥ 1 in the manuscript, by its Phase III
+      construction extended to 0 < δ < 1; in Lean, W(k − δ) ≤ C_ub·k^{3/5} for k ≥ 2 and
+      0 < δ ≤ 1/2 (SquarePacking.explicit_three_fifths_ub and
+      minWastedArea_three_fifths_ub).
+    source: body
+    not_registered: >-
+      Pending intake A-053, with Q-005. The Lean covers the side lengths whose fractional
+      part is at least 1/2 and states nothing of the rest, so it would not answer Q-005,
+      which asks for every x ≥ x_0 with machine-checked verification; the manuscript's bound
+      would, once formalized and checked. Karakuş's A-048 (pending, think-9mpy) reports
+      W(L) ≤ 1800 L^{3/5} in Lean for every L > 0. Its review is owed with A-051's, on
+      think-ihae.
+    queued: true
+    bead: think-ihae
+  - key: q010-three-eighths-deficiency-lower
+    claim: >-
+      W(k − δ) ≥ c_phase1·k^{3/8} for every k ≥ 2 and 0 < δ ≤ 1/2, with
+      c_phase1 ≈ 2.5248 × 10^{-93} (SquarePacking.phase_I_lower_bound), and in the
+      manuscript c*(k) ≥ 5 × 10^{-19}k^{3/8} for every k ≥ 2; the limit of c*(k)/k^{3/8}
+      is not claimed.
+    source: body
+    not_registered: >-
+      Pending intake A-054, with Q-010. No Lean statement mentions c*(k) or a deficiency.
+      The manuscript defines c*(k) as k² less the most squares that fit below side k,
+      which is the record's D(k) = c*(k) + 1, so its bound is D(k) ≥ 5 × 10^{-19}k^{3/8}.
+      Read here, the step is short and holds: k² − m squares that fit below side k fit at
+      some side k − δ, so the Lean bound gives D(k) > c_phase1·k^{3/8} and
+      c*(k) ≥ ⌊c_phase1·k^{3/8}⌋, and with A-036's c*(k) ≥ 1 for k ≥ 2,
+      c*(k) ≥ (c_phase1/2)k^{3/8} for every k ≥ 2. If it holds, that answers the effective
+      half of Q-010, which nothing on the record answers yet, and gives A-014 an explicit
+      constant; the bound passes A-037's c*(k) ≥ 2 only from about k = 10^{248}, and
+      A-049's larger liminf has no starting k. Its review is owed with A-051's, on
+      think-ihae.
+    queued: true
+    bead: think-ihae
+  beads: [think-ihae]
+  answer_bead: think-ihae
+  replies: []
+  close_when: >-
+    The acknowledgement names A-051 to A-054, what the Lean states and what it leaves to
+    the manuscript (the constants 10^{-20} and 10^6, the upper bound past δ = 1/2, and
+    c*(k)), and the beads that own the review, the build and the registration decision.
+  notes: >-
+    Entered on 30 December 2026 by lane-bo-1230 (think-ihae, under think-sy2r and
+    coord-1225) from the issue body; the issue had no comment and carried the intake label
+    when read on 30 December 2026. It pins 4070f3cc76f126a5db341c4f28f7589e13ab83e0, the
+    repository's only commit and its head by git ls-remote at 03:42:15Z. That commit's
+    committer date is 03:15:06Z (author date 01:26:56Z), 22 minutes after the issue was
+    opened at 02:53:36Z, so the body was edited to name it or the commit was amended and
+    pushed again; REST shows no edit history, and the issue's updated_at, 03:36:03Z, is
+    its labelling. The source is retained whole but for .gitignore in
+    packing/resources/web/li-1506-2026-12-30/: the manuscript's LaTeX and PDF, the 23 Lean
+    modules, the build pins, the README, CITATION.cff and the dual licence (CC BY 4.0 for
+    the manuscript, MIT for the Lean), with a static closure receipt. The issue says: "The
+    proof was developed through discussions with Gemini, and the Lean 4 formalization was
+    carried out with Gemini." No file of the repository states AI assistance. The credit
+    asked is Xingchen Li's, with an affiliation the record's credit omits
+    (attribution.md) and an ORCID; no contributor profile exists for him, so the rows
+    name him in authors only.
+
+    Read here, and nothing built or run. Packing L is a finite set of open unit squares at
+    any centre and angle, inside [0, L]² and pairwise disjoint; wastedArea is L² less
+    their number, and minWastedArea its infimum. That is the record's W and A-024's model;
+    the record's W_2 is two-orientation waste. The statements take k : ℕ with 2 ≤ k and
+    real δ with 0 < δ ≤ 1/2, and threePhaseEnvelope is G with real powers. Each constant
+    is a rational expression in named constants; computed exactly here from their
+    definitions, c_lb = c_phase3 ≈ 8.22509 × 10^{-171}, c_phase1 ≈ 2.52485 × 10^{-93},
+    c_phase2 ≈ 4.51991 × 10^{-117} and K0_phase3 ≈ 3.06969 × 10^{77}, the issue's values.
+    C_ub is large enough that the (k − 1)² grid meets the upper bound for every k up to
+    about 10^{38}, and the Lean uses the grid below k = 10^{24}. The import closure of the
+    root SquarePacking is 23 modules and 33,798 lines, the issue's count, with Mathlib the
+    only external root and no kernel-escape token. The repository has no axioms file or
+    verification script: the axioms [propext, Classical.choice, Quot.sound] and the
+    5,798-job lake build --wfail are the issue's report. From the issue's 774 seconds on
+    12 cores with a cached Mathlib and two threads a process, and a library of two import
+    chains, a replay is about 13 to 52 CPU-minutes, plus the toolchain and the Mathlib
+    cache.
+
+    Open for the owner in think-ihae, not decided: registration (think-kqi1) and the beads
+    for the review and the build; a contributor profile for Xingchen Li, credited by full
+    name since Can Li and Jiamin Li are already credited; the bibliography's lineage,
+    entered as credits-project because the manuscript cites this project's Asymptotic
+    Frontier; whether Karakuş's proposed profile gets a row and how the intermediate
+    phase's credit is shared; and whether Gerko's preprint is imported.

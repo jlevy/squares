@@ -9354,6 +9354,14 @@ sources:
     dated: '2026-12-29'
     lineage: independent
     note: 'Hakan Karakuş (Hakkush-07), Hakkush-07/square-packing@fb098468dd0c894b28db1ca261bce46affb1d104 (SquarePacking/Deficiency/WallSequence.lean, SharpLimit.lean, papers/the-limiting-grid-deficiency-in-square-packing, Apache-2.0 Lean and CC BY 4.0 papers, jlevy/squares#1505; ChatGPT and Codex disclosed): reported Lean 4.36.0 proof with no hypothesis that liminf c*(k)/k^(3/8) >= 64/18^(3/8) = 21.6497..., and a Lean deduction that lim c*(k)/k^(3/8) = 64/18^(3/8) taking Hiroaki Hosono''s Theorem 2 of jlevy/squares#1249 as an explicit hypothesis.'
+  - key: '[Li three-phase wasted area Lean 2026-12-30]'
+    authors:
+    - Xingchen Li
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-30'
+    lineage: credits-project
+    note: 'Xingchen Li (lixc21), lixc21/square-packing@4070f3cc76f126a5db341c4f28f7589e13ab83e0 (paper/main.tex and main.pdf, Three-Phase Characterization of Wasted Area in Unit-Square Packing Below Integers, and the Lean 4.36.0 library SquarePacking/; CC BY 4.0 manuscript and MIT Lean; jlevy/squares#1506, where AI assistance is stated): reported two-sided bounds c G(k, delta) <= W(k - delta) <= C G(k, delta) with G = max(k^(3/8), k^(6/11) delta^(3/11), k^(3/5) delta^(2/5)) for every integer k >= 2 and 0 < delta <= 1/2, with c = 10^-20 and C = 10^6 in the manuscript and explicit rationals c_lb = 8.2251e-171 and C_ub = 2e24 in Lean. The manuscript cites this project''s Asymptotic Frontier page and frames the bounds against its open questions Q-004, Q-005 and Q-010.'
   - key: '[de Winter issue 1269 upper bounds 2026-12-15]'
     authors:
     - de Winter
