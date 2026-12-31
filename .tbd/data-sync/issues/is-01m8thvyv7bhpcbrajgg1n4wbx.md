@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 402
+version: 403
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -217,7 +217,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T16:56:46.977Z
+updated_at: 2026-12-31T17:32:28.820Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -566,3 +566,14 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   claude/review-1535-r1535, budget 12 CPU-h: Lean build and axioms at the pin, definitions and exported
   statements read against the claims, the conjecture as published).
 - PR 1519 still held as draft, clean.
+
+## 31 Dec ~17:40Z
+
+- PR 1536 merged (records, lane-rec1231f, head 329bbb51, 16 success / 43 skipped, packing-required success,
+  clean, three files): issue 1535 at triage pending, five queued keys under think-wctf (three-orientation
+  3/5 upper; order over three ranges; sharp leading excess; comparison with packing away from integers;
+  Karabash-Soifer strict enlargement), review bead think-w0kt listed; second read of 098ae00 saying the
+  issue now reports it; reads of main and Mira-Cult/math through b2572ba (nothing on packing).
+  The issue gives no Lean theorem names (five file links), no limits statement, no licence statement; the
+  uniform three-orientation bound is in a file it does not link. think-42jd closed.
+- Review lane think-w0kt still running. PR 1519 still held as draft.
