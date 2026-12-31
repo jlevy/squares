@@ -1,0 +1,25 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records lane rec1231g of 31 December 2026 (lane-rec1231g, think-9ub9, under think-pinx):
+  enters #1537 in packing/campaign/result-requests.yaml at triage pending, Manish
+  Goregaokar's report of s(55) ≥ 997/128 by a 14-ray directional-selector measure, with
+  one result queued on think-5ggg, stated and not checked and not registered; and adds
+  two watch reads to packing/campaign/intake-watch.yaml, of main through pull request
+  1536 and of Mira-Cult/math through 54eba0a, which reach no paper. No register entry,
+  evidence entry, asymptotic row, general theorem, open question, rung, case record,
+  house, drawing, verified lane, reply or n = 11 bound changes: the lower bound at 55
+  stays T-440's, and no paper's methods, citations or layout change. Measured at
+  1bd7a225c2, the head of the records, against origin/main 07d252f638:
+  devtools.compare_paper_renders rendered each paper into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
+  with main's copies of the two changed files swapped in. All four papers are
+  byte-identical across the three renders, the explainer's 55 files and 43 for each of
+  the others; release impact names only the survey, through the requests record. The
+  site deploys continuously from main and needs no disposition (think-wdqo). No PDF is
+  printed, and every paper keeps its version.

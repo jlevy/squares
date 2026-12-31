@@ -69219,3 +69219,162 @@ issues:
     the packing law the comparison and the equivalent s(k² + 1)² − k² rest on. None of the
     three changes in this entry's change: if the claims stand, G-021's statement and Q-008's
     status are out of date, and revising them follows the review.
+- number: 1537
+  title: 's(55) >= 997/128: registration request'
+  author: Manishearth
+  opened: '2026-12-31'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Manish Goregaokar (GitHub Manishearth) reports s(55) ≥ 997/128 = 7.7890625, a lower
+    bound, by a certificate he calls an 828-segment 14-ray chiral directional-selector
+    measure, with a Rust verifier and a Lean 4 abstract soundness reduction, in
+    Manishearth/agentic-math at commit 67ac3f55697211c403ba742934e9b0cd943397a3 (stated
+    Apache-2.0). It is his second report by this method, after s(57) ≥ 2027/256 of
+    #1526. He credits Joost de Winter's #1485, building on #1454, for the 14-ray
+    directional-selector framework, and discloses that agents (mostly Gemini models and
+    some Claude Opus) did the LP search, the verifier and the Lean formalization. Main
+    holds s(55) > 48649389/6250000 = 7.78390224 (T-440, de Winter, #1325, V3/C3) in both
+    lower lanes, which the claim would raise by 258013/50000000 = 0.00516026. Triage is
+    pending: nothing is retained or registered, and everything here is the issue's
+    statement, not checked.
+  read_through: '2026-12-31T18:21:44Z'
+  results:
+  - key: n55-lower-bound-14-ray-selector-measure
+    claim: >-
+      s(55) ≥ 997/128 = 7.7890625 for unrestricted unit-square packings with
+      independent rotations and disjoint interiors: squares/lower/n55/witness.json
+      (stated SHA-256
+      54d2149e6f228fc4c19ad3e6766e5508f6c29499049e31e7d0f2ea97957fe0b8), an
+      828-segment 14-ray chiral directional-selector measure, 443 zero-shift
+      line-measure segments and 385 segments with non-zero 14-ray shifts, with
+      threshold θ = 1 and exact D_4-symmetrized total mass
+      118,104,096,225/2,147,483,648 ≈ 54.996505484451 < 55, margin
+      7,504,415/2,147,483,648. The issue says its Rust program selector-verify checks
+      the structure and the total mass in exact rationals and covers [R(t), L/2]² ×
+      (0, 1] by an adaptive branch-and-bound in i128 fixed point at scale 2^40, with
+      near-critical affine charts on (0, 1/128] and 7 regular slabs on (1/128, 1],
+      reporting 580,766 verified boxes, 0 pruned, depth 40 and 0 uncovered boxes in
+      about 695 seconds on 4 threads, with 12 of 12 tests passing; and that Lean 4
+      proves the abstract counting reduction
+      Squares.Lower.selectorMeasure_no_packing_lt with no sorry and no native_decide.
+      The concrete 14-ray formulas and the coverage check run in Rust and not in
+      Lean's kernel, and the repository holds no second coverage checker.
+    source: body
+    not_registered: >-
+      Triage is pending (think-5ggg): the source is pinned by the issue, a commit of
+      Manishearth/agentic-math, and not retained. As stated, it exceeds the largest
+      lower bound on main at 55, 48649389/6250000 = 7.78390224 (T-440, V3/C3), by
+      258013/50000000 = 0.00516026, and is below the upper bound, 7.94577100750392
+      verified. Nothing of it was checked here: no file was cloned, downloaded, built
+      or run. The stage 4 review is think-w2m8's (lane-r1537), started at the same
+      time and not returned. The method is de Winter's of issue 1485, which the record
+      has at V0/C0 and unreviewed; the review of #1526 found that coverage there rests
+      on the reporter's one Rust program, which no retained or reviewed checker can
+      stand in for, and whether the same holds of this table at this pin is that
+      review's to say. The class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-5ggg
+  beads:
+  - think-5ggg
+  - think-w2m8
+  answer_bead: think-5ggg
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 31 December 2026 from the issue body (think-5ggg,
+    lane-rec1231g, think-9ub9 under think-pinx); the issue, opened at 18:21:44Z, had no
+    comment when read at 19:05Z, and carried the intake label, added from the jlevy
+    account at 18:55:45Z. This lane added no label and posted nothing: the
+    acknowledgement is owed. The reporter is the reporter of #1526, s(57) ≥ 2027/256 by
+    the same method from the same repository, entered on the same day (think-5d6y) and
+    reviewed in pull request 1529; this is the second of the results that issue said
+    would follow ("The linked repo has some other goodies that I'll get around to
+    cleaning up and reporting."). Unlike #1526, this issue has no text before the form.
+
+    The source, as stated and not checked. The repository is
+    https://github.com/Manishearth/agentic-math, pinned by the issue at commit
+    67ac3f55697211c403ba742934e9b0cd943397a3, "(Apache-2.0)". The files it names, all
+    under squares/ at that commit: lower/n55/witness.json, with the SHA-256 the claim
+    quotes; lower/n55/SHA256SUMS and lower/n55/README.md, "Checksums & notes";
+    lower/n57/PROOF.md, "Proof & math-to-code audit map (shared verifier)", which is the
+    proof document of #1526 and not one written for 55; rust/selector-verify/, the Rust
+    verifier; lean/Squares/Lower/Selector.lean, the "Lean 4 abstract soundness
+    reduction"; and lean/Squares/Verify.lean, which it says reports only the axioms
+    propext, Classical.choice and Quot.sound. It states Lean 4 v4.37.0 with mathlib4 at
+    b19a33db3379b26e9dd8e640ee93c4f0548fca0a, and two runs of the repository's own
+    continuous integration, 52956314450 "(passing on `67ac3f5`)" for the checksums, the
+    Rust tests and "verify-n55", which is of the pinned commit, and 52911344254
+    "(passing on `620d747`; `squares/lean/` unchanged since)" for the Lean build, which
+    by the issue's own account is not. Neither run was opened. The pin is not the commit
+    the review of #1526 read, 28c6d3c7f0f28f16fb181078a300288c382da24d: whether
+    selector-verify, PROOF.md or the Lean files differ between the two is unread here,
+    and is the review's and stage 1's. `git ls-remote` showed the repository's head at
+    19:04Z on 31 December as ff019061527d0e906280e2ba0c9fc890790806a0, which is not the
+    pin: what the later commits change is unread, and which revision the packet pins is
+    stage 1's. Nothing was cloned, downloaded, built or run, and the licence is the
+    issue's statement, not read from the repository. The commands given: "sha256sum -c
+    squares/lower/n55/SHA256SUMS", then in squares/rust/selector-verify "cargo test
+    --release" and "cargo run --release -- verify ../../lower/n55/witness.json"; and in
+    squares/lean "lake exe cache get", "lake build Squares Squares.Verify", "lake env
+    lean Squares/Verify.lean" and "lake env leanchecker Squares.Verify".
+
+    The issue's own statements, quoted with their Markdown links reduced to the link
+    text. Its limits: "What the checkers share. Same repository and author.
+    `selector-verify` is the sole checker in the repository for the concrete 3D coverage
+    step; `Selector.lean` covers only the abstract counting reduction." and "Not done.
+    The concrete 14-ray evaluation formulas, curvature inequalities, Step 6 chart
+    partition, and `580,766`-box 3D coverage check run in Rust (`selector-verify`), not
+    inside Lean's kernel. No second independent coverage checker is included in the
+    repository." Its credit line: "Credit name. Manish Goregaokar." Its lineage
+    statement: "Lineage and credit. Uses the 14-ray directional-selector framework
+    introduced by Joost de Winter in #1485 (building on #1454). Prior `n = 55` lower
+    bound $\frac{48649389}{6250000} = 7.78390224$ is by Joost de Winter (#1325).
+    Witness, Rust verifier, and Lean abstract soundness formalization are by Manish
+    Goregaokar with AI assistance." Its disclosure: "AI assistance. Developed by Manish
+    Goregaokar using agents (mostly Gemini models + some Claude Opus) for LP search,
+    verifier implementation, and Lean formalization. All formal Lean theorems are
+    checked by the Lean 4 kernel and `leanchecker`, and the computational certificate is
+    checked by `selector-verify` with exact integer/rational arithmetic and release
+    overflow checks enabled." Its licence statement is the one word in the repository
+    line: "Repository: Manishearth/agentic-math pinned at commit
+    https://github.com/Manishearth/agentic-math/commit/67ac3f55697211c403ba742934e9b0cd943397a3
+    (Apache-2.0)." The issue names this one result and no other, and this entry keys
+    one. Stage 1's list of every claim the release makes is owed in think-5ggg.
+
+    Against main at 07d252f638, as facts read from the case record and the register, not
+    from the issue. The largest lower bound main holds at 55 is T-440's s(55) >
+    48649389/6250000 = 7.78390224, strict (Joost de Winter, #1325 Claim B,
+    JoostdeWinter/square-packing, V3/C3, S4), the reported lower bound of the case
+    record by E-de-winter-1325-lower-report and its verified lower bound by
+    E-de-winter-1325-lower-replay. The issue cites main at that same commit and gives
+    the same fraction for both lanes, with T-440 and #1325, so its figures for main
+    agree with main; it writes the held bound without the strict sign. The claimed side
+    is larger by 258013/50000000 = 0.00516026, as the issue says. The upper bound at 55
+    is 7.94577100750391 reported (Kingbird, Thomas Schadt, improved by David Ellsworth)
+    and 7.94577100750392 verified, which the claim leaves unchanged, so it contradicts
+    nothing on main, and the case stays open either way. The issue's arithmetic agrees
+    with itself: 997/128 − 48649389/6250000 = 258013/50000000, 443 + 385 = 828,
+    2,147,483,648 = 2^31, and 55 − 118,104,096,225/2,147,483,648 =
+    7,504,415/2,147,483,648 ≈ 0.003494515549. No other open entry of this file states a
+    bound at 55. Of the issues the lineage statement names, #1485 is Joost de Winter's
+    s(58) = 8, whose entry describes a table of weights on directional selectors with a
+    shift of 14 numbers on each piece of each line (T-576, reported, V0/C0); T-577 and
+    T-578, his s(93) = 10 and s(217) = 15 of #1486, are reported at V0/C0 by the same
+    method; #1454 is his eight raised lower bounds (T-534, V3/C3); and #1325 is the
+    source of T-440. The verifier here is the reporter's own Rust program, not de
+    Winter's. What this record holds of it is the review of #1526, of the commit 28c6d3c
+    and the table for 57: it read that program in full and replayed that run, and it is
+    not a review of this pin or of this table. The watch read of
+    JoostdeWinter/square-packing at e7e96c6 records that de Winter has since run a
+    modified copy of the same program, from 28c6d3c, on his table for 58.
+
+    Open for the owner in think-5ggg, not decided: whether the bound is registered
+    before the review returns; the evidence class and the rung; the credit, Goregaokar
+    for the witness, the verifier and the formalization after de Winter's framework,
+    with the AI agents disclosed; and, as asked under #1526 and not answered, whether
+    Manishearth/agentic-math joins the watched repositories before a packet or a
+    register source names it. It is not a watched repository, and this lane added no
+    watch entry for it. The stage 4 review is think-w2m8's (lane-r1537), run separately;
+    this lane reviewed nothing.
