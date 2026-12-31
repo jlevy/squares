@@ -1,0 +1,4 @@
+1. chord of a zero-shift row equals the interval: 400 tiles
+2. 18-direction reduction: inside points pass 520 directions: 300 intervals; 600 outside points fail; empty 135
+3. exact against binary64, 60 tiles: largest difference 1.9984014443252818e-15
+4. claim equal for the seven other images of a tile: 42 comparisons

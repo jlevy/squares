@@ -1,0 +1,38 @@
+bound 1.000199947 | middle x 1.500000 y 3.750000 t 0.000000 claim 1.000200966 (claim - bound +1.02e-06) | descent to x 1.500000 y 3.750000 t 0.0000002 exact claim 1.0000257023
+bound 1.000199930 | middle x 1.500000 y 3.750000 t 0.000000 claim 1.000198431 (claim - bound -1.50e-06) | descent to x 1.500000 y 3.750000 t 0.0000002 exact claim 1.0000257065
+bound 1.000199912 | middle x 1.500000 y 3.750000 t 0.000000 claim 1.000198777 (claim - bound -1.14e-06) | descent to x 1.500000 y 3.750000 t 0.0000002 exact claim 1.0000257065
+bound 1.000199807 | middle x 1.500000 y 3.750000 t 0.000000 claim 1.000198431 (claim - bound -1.38e-06) | descent to x 1.500000 y 3.750000 t 0.0000002 exact claim 1.0000257065
+bound 1.000199931 | middle x 1.500000 y 3.750000 t 0.000001 claim 1.000198499 (claim - bound -1.43e-06) | descent to x 1.500000 y 3.750000 t 0.0000005 exact claim 1.0000257603
+bound 1.000199983 | middle x 1.500000 y 3.750000 t 0.000000 claim 1.000201658 (claim - bound +1.67e-06) | descent to x 1.500000 y 3.750000 t 0.0000002 exact claim 1.0000257023
+bound 1.000199877 | middle x 1.500000 y 3.750000 t 0.000000 claim 1.000201658 (claim - bound +1.78e-06) | descent to x 1.500000 y 3.750000 t 0.0000002 exact claim 1.0000257023
+bound 1.000199912 | middle x 1.500000 y 3.750000 t 0.000000 claim 1.000200966 (claim - bound +1.05e-06) | descent to x 1.500000 y 3.750000 t 0.0000002 exact claim 1.0000257023
+bound 1.000199890 | middle x 1.519875 y 3.834147 t 0.082472 claim 1.000205488 (claim - bound +5.60e-06) | descent to x 1.520545 y 3.834917 t 0.0839662 exact claim 1.0001488395
+bound 1.000199658 | middle x 1.519876 y 3.834147 t 0.082476 claim 1.000203683 (claim - bound +4.03e-06) | descent to x 1.520550 y 3.834917 t 0.0839640 exact claim 1.0001429745
+bound 1.000199427 | middle x 1.519877 y 3.834147 t 0.082480 claim 1.000203486 (claim - bound +4.06e-06) | descent to x 1.520545 y 3.834917 t 0.0839662 exact claim 1.0001492908
+bound 1.000199422 | middle x 1.519877 y 3.834151 t 0.082480 claim 1.000203990 (claim - bound +4.57e-06) | descent to x 1.519880 y 3.834154 t 0.0824862 exact claim 1.0002013292
+bound 1.000198762 | middle x 1.519879 y 3.834154 t 0.082483 claim 1.000205067 (claim - bound +6.30e-06) | descent to x 1.520551 y 3.834917 t 0.0839652 exact claim 1.0001429296
+bound 1.000198886 | middle x 1.519881 y 3.834154 t 0.082487 claim 1.000203177 (claim - bound +4.29e-06) | descent to x 1.520533 y 3.834897 t 0.0839257 exact claim 1.0001444595
+bound 1.000199010 | middle x 1.519883 y 3.834154 t 0.082491 claim 1.000202423 (claim - bound +3.41e-06) | descent to x 1.520536 y 3.834917 t 0.0839670 exact claim 1.0001574842
+bound 1.000199134 | middle x 1.519884 y 3.834154 t 0.082495 claim 1.000201669 (claim - bound +2.53e-06) | descent to x 1.520626 y 3.834843 t 0.0841312 exact claim 1.0001509639
+bound 1.000199889 | middle x 2.707477 y 3.487023 t 0.218845 claim 1.000200286 (claim - bound +3.97e-07) | descent to x 2.708354 y 3.489057 t 0.2229632 exact claim 1.0001558736
+bound 1.000199995 | middle x 2.707477 y 3.487030 t 0.218845 claim 1.000200882 (claim - bound +8.87e-07) | descent to x 2.708354 y 3.489057 t 0.2229632 exact claim 1.0001558736
+bound 1.000199897 | middle x 2.707479 y 3.487023 t 0.218853 claim 1.000200309 (claim - bound +4.12e-07) | descent to x 2.708353 y 3.489056 t 0.2229639 exact claim 1.0001560011
+bound 1.000199973 | middle x 2.707481 y 3.487023 t 0.218853 claim 1.000200605 (claim - bound +6.32e-07) | descent to x 2.708354 y 3.489057 t 0.2229632 exact claim 1.0001558738
+bound 1.000199809 | middle x 2.707479 y 3.487030 t 0.218853 claim 1.000200299 (claim - bound +4.90e-07) | descent to x 2.708354 y 3.489057 t 0.2229638 exact claim 1.0001558829
+bound 1.000199862 | middle x 2.707479 y 3.487030 t 0.218861 claim 1.000200177 (claim - bound +3.15e-07) | descent to x 2.708354 y 3.489057 t 0.2229632 exact claim 1.0001558736
+bound 1.000199677 | middle x 2.707481 y 3.487030 t 0.218861 claim 1.000200115 (claim - bound +4.38e-07) | descent to x 2.708354 y 3.489057 t 0.2229630 exact claim 1.0001558738
+bound 1.000199891 | middle x 2.707481 y 3.487030 t 0.218868 claim 1.000200251 (claim - bound +3.60e-07) | descent to x 2.708354 y 3.489057 t 0.2229632 exact claim 1.0001558736
+bound 1.000199961 | middle x 3.704401 y 3.232984 t 0.838707 claim 1.003173370 (claim - bound +2.97e-03) | descent to x 3.704966 y 3.232536 t 0.8552552 exact claim 1.0000656767
+bound 1.000199958 | middle x 3.704403 y 3.232984 t 0.838707 claim 1.000202223 (claim - bound +2.27e-06) | descent to x 3.704992 y 3.232514 t 0.8548707 exact claim 1.0000796513
+bound 1.000199514 | middle x 3.704403 y 3.232984 t 0.838723 claim 1.000201822 (claim - bound +2.31e-06) | descent to x 3.704957 y 3.232540 t 0.8550118 exact claim 1.0000653468
+bound 1.000199689 | middle x 3.704403 y 3.232984 t 0.838723 claim 1.000201935 (claim - bound +2.25e-06) | descent to x 3.704959 y 3.232470 t 0.8550888 exact claim 1.0027243881
+bound 1.000199295 | middle x 3.704403 y 3.232984 t 0.838737 claim 1.000201548 (claim - bound +2.25e-06) | descent to x 3.705089 y 3.232607 t 0.8530254 exact claim 1.0029361778
+bound 1.000199469 | middle x 3.704403 y 3.232990 t 0.838730 claim 1.000200845 (claim - bound +1.38e-06) | descent to x 3.704387 y 3.233113 t 0.8382885 exact claim 1.0001893653
+bound 1.000199644 | middle x 3.704405 y 3.232993 t 0.838730 claim 1.000200717 (claim - bound +1.07e-06) | descent to x 3.704991 y 3.232505 t 0.8549732 exact claim 1.0000792096
+bound 1.000198901 | middle x 3.704403 y 3.232984 t 0.838753 claim 1.003171758 (claim - bound +2.97e-03) | descent to x 3.704956 y 3.232544 t 0.8549865 exact claim 1.0000649442
+boxes read: 32
+boxes whose middle claims less than the verifier's bound minus 1e-5: 0
+largest claim-at-middle minus bound: 2.973e-03   least: -1.499e-06
+least exact claim found from these boxes: 1.000025702307 at [np.float64(1.500000085), np.float64(3.74999996), 2.41e-07]
+exact claims below 1: 0
+time: real 41.477 user 41.889 sys 0.075

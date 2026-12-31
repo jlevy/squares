@@ -1,0 +1,69 @@
+⚠ [5323/5326] Built Squares.Geometry (5.3s)
+warning: Squares/Geometry.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5324/5326] Ran Squares.Geometry:irArts
+warning: Squares/Geometry.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5325/5326] Built Squares.Lower.Selector (7.0s)
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Analysis.LocallyConvex.Separation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Data.Fintype.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [5326/5326] Ran Squares.Lower.Selector:irArts
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Analysis.LocallyConvex.Separation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Lower/Selector.lean: imports `Mathlib.Data.Fintype.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Squares/Geometry.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (5326 jobs).
+time: real 14.675 user 14.079 sys 2.644
+build exit: 0
+Squares.Lower.selectorMeasure_no_packing_lt : ∀ (n : ℕ) (L θ : ℝ) (pieces : List Squares.Lower.SelectorPiece),
+  0 < θ →
+    Squares.Lower.totalMass pieces < ↑n * θ →
+      (∀ (s : Squares.UnitSquare), Squares.Lower.InFundDomain L s → θ ≤ Squares.Lower.claimedWeight L pieces s) →
+        ∀ (L' : ℝ), 0 < L' → L' < L → Squares.NoPacking n L'
+'Squares.Lower.selectorMeasure_no_packing_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Lower.claims_disjoint_of_closed_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Lower.exists_strictly_tilted_closed_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Lower.exists_d4_fundDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Lower.pieceClaimLowerBound_of_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.containedIn_iff_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Squares.Lower.InFundDomain : ℝ → Squares.UnitSquare → Prop :=
+fun L s => Squares.ContainedIn s L ∧ s.cx ≤ L / 2 ∧ s.cy ≤ L / 2 ∧ 0 < s.cos ∧ 0 < s.sin ∧ s.sin ≤ s.cos
+def Squares.Lower.claimedWeight : ℝ → List Squares.Lower.SelectorPiece → Squares.UnitSquare → ℝ :=
+fun L pieces sq => ∑ g, (List.map (fun p => p.w * Squares.Lower.pieceClaimMeasure p (g.actSquare L sq)) pieces).sum
+def Squares.Lower.totalMass : List Squares.Lower.SelectorPiece → ℝ :=
+fun pieces => 8 * (List.map (fun p => p.w * (p.b - p.a)) pieces).sum
+def Squares.Lower.Claims : Squares.UnitSquare → (ℝ × ℝ → ℝ) → Prop :=
+fun sq q => ∀ (v : ℝ × ℝ), |q v - (sq.cx * v.1 + sq.cy * v.2)| ≤ Squares.Lower.shadowHalfWidth sq v
+def Squares.NoPacking : ℕ → ℝ → Prop :=
+fun n L => ¬Squares.ValidPacking n L
+def Squares.ValidPacking : ℕ → ℝ → Prop :=
+fun n L =>
+  ∃ f, (∀ (i : Fin n), Squares.ContainedIn (f i) L) ∧ ∀ (i j : Fin n), i ≠ j → Squares.InteriorDisjoint (f i) (f j)
+time: real 1.858 user 1.201 sys 0.560
+axioms exit: 0

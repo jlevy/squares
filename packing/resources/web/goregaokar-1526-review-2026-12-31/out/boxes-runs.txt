@@ -1,0 +1,11 @@
+threshold-6-5 depth 0: 64 lines, time: real 6.315 user 12.462 sys 0.108, exit: 1
+threshold-6-5 depth 3: 64 lines, time: real 74.527 user 148.580 sys 0.368, exit: 1
+threshold-6-5 depth 6: 64 lines, time: real 96.080 user 191.544 sys 0.403, exit: 1
+threshold-6-5 depth 9: 64 lines, time: real 112.534 user 224.437 sys 0.411, exit: 1
+threshold-6-5 depth 16: 64 lines, time: real 158.714 user 316.590 sys 0.507, exit: 1
+threshold-51-50 depth 0: 64 lines, time: real 9.406 user 18.697 sys 0.064, exit: 1
+threshold-51-50 depth 6: 64 lines, time: real 35.219 user 70.163 sys 0.076, exit: 1
+threshold-51-50 depth 12: 64 lines, time: real 42.228 user 84.078 sys 0.144, exit: 1
+threshold-raised depth 6: 64 lines, time: real 13.556 user 26.869 sys 0.020, exit: 1
+threshold-raised depth 12: 64 lines, time: real 17.043 user 32.523 sys 0.008, exit: 1
+threshold-raised depth 20: 64 lines, time: real 56.516 user 107.860 sys 0.040, exit: 1

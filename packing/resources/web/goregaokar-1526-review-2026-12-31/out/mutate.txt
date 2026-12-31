@@ -1,0 +1,25 @@
+slab-0 | row 203 weight lowered by 222475/67108864; a tile with slope in (0, 1/128] claims less than 1 | 0.9998999987279296
+slab-1 | row 169 weight lowered by 1238895/67108864; a tile with slope in (1/128, 1/64] claims less than 1 | 0.9998999999105012
+slab-2 | row 169 weight lowered by 620531/67108864; a tile with slope in (1/64, 1/32] claims less than 1 | 0.9998999992017966
+slab-3 | row 169 weight lowered by 561285/67108864; a tile with slope in (1/32, 1/16] claims less than 1 | 0.9998999992880557
+slab-4 | row 381 weight lowered by 659933/67108864; a tile with slope in (1/16, 1/8] claims less than 1 | 0.9998999989389626
+slab-5 | row 647 weight lowered by 51115/67108864; a tile with slope in (1/8, 1/4] claims less than 1 | 0.9998999991675045
+slab-6 | row 187 weight lowered by 152727/67108864; a tile with slope in (1/4, 1/2] claims less than 1 | 0.9998999992146356
+slab-7 | row 417 weight lowered by 182027/67108864; a tile with slope in (1/2, 1] claims less than 1 | 0.9998999998252055
+row-removed | row 647 removed | 0.9639824313798125
+shift-altered | row 775 f_neg[3] changed by 64/128 | 0.9982958256074745
+side-raised-512 | side 4055/512, rows unchanged | 0.9950415687476466
+side-raised-256 | side 2028/256, rows unchanged | 0.9915702329490865
+threshold-raised | threshold 1001/1000; 57 * 1001/1000 is above the mass, and a known tile claims less than 1001/1000 | 1.0001558736420375
+threshold-sharp | threshold 5001/5000 = 1.0002, above the least claim of r1526_scan.py, 1.000156 | 1.0001558736420375
+chirality | f_pos and f_neg exchanged in every row | 0.901167473334778
+mass-above | row 21 weight raised by 250739/67108864: eight times the mass is 57 + 27/4294967296 | 
+mass-equal: no row's weight unit divides the gap; not written
+malformed-negative-weight | row 0 weight_num -1 | 
+malformed-empty-interval | row 0 a_num = b_num | 
+malformed-fractional-height | row 0 h_num not an integer | 
+malformed-missing-field | row 0 without f_neg | 
+malformed-zero-denominator | side_den 0 | 
+unknown-field | one extra field at the top and one in row 0; otherwise the original (strictness probe) | 
+tightest | row 203 weight lowered by 7128/67108864; the least tile found by r1526_local.py claims less than 1 | 0.9999899960530614
+time: real 88.402 user 88.663 sys 0.047
