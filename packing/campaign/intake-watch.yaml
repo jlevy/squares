@@ -6353,3 +6353,20 @@ repositories:
       of the commits carries a report from outside the project that the record lacks.
       Nothing to import. Read by `git log --first-parent`, `git rev-list --count`,
       `git diff --shortstat` and `--stat` from 5c6f443709 to b21fdd4157.
+  # The records lane of 31 December 2026 (b) (lane-rec1231b): the read of main through
+  # #1525.
+  - url: https://github.com/jlevy/squares
+    read_through: c6da1605b033ecaac07d233abb876860dd2c0d4b
+    read_on: '2026-12-31'
+    note: >-
+      Main through #1525: the three commits past the b21fdd4157 read (two by Claude, one
+      by Joshua Levy), whose first-parent history is one merge. #1525 (c6da1605b0,
+      01:30:08Z on 31 December 2026) enters #1523 and #1524 in
+      packing/campaign/result-requests.yaml at triage pending, adds one watch read of main
+      to packing/campaign/intake-watch.yaml, and adds its release record,
+      packing/release-records/no-public-change/2026-12-31-lane-rec1231a-issues-1523-1524.yaml:
+      3 files, 216 lines added and 1 removed. results.yaml, the case records and the
+      evidence are unchanged, and none of the commits carries a report from outside the
+      project that the record lacks. Nothing to import. Read by `git log --first-parent`,
+      `git rev-list --count`, `git diff --shortstat` and `--stat` from b21fdd4157 to
+      c6da1605b0.
