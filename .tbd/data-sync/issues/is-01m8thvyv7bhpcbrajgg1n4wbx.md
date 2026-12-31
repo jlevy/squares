@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 384
+version: 385
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -208,7 +208,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T03:01:33.637Z
+updated_at: 2026-12-31T03:25:15.138Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -444,3 +444,19 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
 - Label intake added. Launched: records lane think-vgyv (lane-rec1231b: enter 1526, read the 1524 comment,
   watch read) and stage 4 review think-00o7 (lane-r1526, budget 8 CPU-h, branch claude/review-1526-r1526).
 - Running: think-pri7 (review of 1523/1524, three certificates). PR 1519 still held as draft.
+
+## 31 Dec ~04:10Z
+
+- PR 1527 merged (review, lane-r1523, head 1dda5eaa, 15 success / 44 skipped, packing-required success,
+  clean, 37 files): review-2026-12-31-flowers-1523-1524-lower-bounds-53-54.md + packet
+  flowers-1523-1524-review-2026-12-31 (no certificate retained: the gists carry no licence). Three
+  certificates (53, 54 body, 54 comment): every stated figure reproduced; counting and exact sides by own
+  exact program; coverage replayed with the retained check.cpp (digest equals registry) and cross.cpp (the
+  reporter did not run it), with overflow traps; 46 damaged copies refused by both; falsification search
+  0 of 180 below threshold. No second method, no human reading. Notes: certificates tuned to about 1e-6 of
+  check.cpp's limit (de Winter's own: 3e-5 and 4e-4); share 99.99% of mass with de Winter's certificates;
+  F4 a g++ -O3 + sanitizer box-count difference in a give-up decision (cannot pass a box); F5 a column in
+  the 27 Dec review is an upper bound not the exact maximum. 2.85 CPU-h. think-pri7 closed.
+- Owner questions (review): rung given producer != checker author and tight tuning; which 54 claim is
+  recorded; supersession of T-534 at 53/54 and how de Winter is shown; lineage wording; credit name and AI
+  disclosure; licence before registering; whether each small raise is reviewed as it comes.
