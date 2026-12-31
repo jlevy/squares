@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 401
+version: 402
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -217,7 +217,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T16:55:47.069Z
+updated_at: 2026-12-31T16:56:46.977Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -554,3 +554,15 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   a build of the pinned trees (note on the 1505 entry; think-6eev, think-is5b, think-hxer named).
   Reads of main through c30efe20 and Mira-Cult/math through 4d50c47. think-layt closed.
 - The lane stopped a stalled git grep of its own by pattern (pkill -f); no other lane was running then.
+
+## 31 Dec ~17:10Z
+
+- Sweeps 14:52Z, 15:52Z: only Mira-Cult/math (batched). 16:52Z: new issue 1535 (Karakus 15:59Z): the
+  covering results of commit 098ae00 submitted for review and registration under Q-008 and G-021; claims
+  both parts of Q-008, the sharp law with 20/3^(3/5), and a disproof of the Karabash-Soifer conjecture
+  (Theta(sqrt k) extra tiles); it refers to our PR 1534.
+- Label intake added. Launched: records lane think-42jd (lane-rec1231f: enter 1535 under import bead
+  think-wctf, reads of main and Mira-Cult) and stage 4 first slice think-w0kt (lane-r1535, branch
+  claude/review-1535-r1535, budget 12 CPU-h: Lean build and axioms at the pin, definitions and exported
+  statements read against the claims, the conjecture as published).
+- PR 1519 still held as draft, clean.
