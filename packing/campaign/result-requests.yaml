@@ -68988,3 +68988,234 @@ issues:
     entry has merged and the deploy is verified, and then recorded under `replies` as
     `final`. No close is owed: the reporter closed the issue himself. think-jwgj owns
     the comment and closes only after the pull request that records it has merged.
+- number: 1535
+  title: 'Sharp asymptotics for square covering and the Karabash–Soifer conjecture (Q-008)'
+  author: Hakkush-07
+  opened: '2026-12-31'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Hakan Karakuş (GitHub Hakkush-07) reports, with Lean proofs and two manuscripts at
+    Hakkush-07/square-packing 098ae007992d0569d616e00ca7e20a57f3987fcb, that he has "proved
+    both parts of Q-008", on covering a square of side L with N(L) closed unit squares, C(L)
+    = N(L) − L² and Δ = ⌈L⌉ − L: C(L) = O(L^{3/5}) uniformly in L with at most three
+    orientations; the order of C(L) in three ranges of Δ with transitions at L^{−5/8} and
+    L^{−3/7}; the sharp law C(L) = (20/3^{3/5}) L^{3/5} Δ^{2/5} + o(L^{3/5}); C(L) ~ W(L)
+    uniformly away from the integers, with C(k + 1/2) ~ W(k + 1/2) ~ 10(2/3)^{3/5} k^{3/5};
+    and Π(k) − k² ~ (20/3^{3/5}) k^{3/5} for the fewest tiles Π(k) that cover a side
+    strictly above k, which he states disproves the Karabash–Soifer conjecture of Θ(√k). He
+    asks for review and registration under Q-008 and G-021, credits himself, and discloses
+    ChatGPT and Codex. Main holds G-021 (C(x) ≤ (16√2 + 38) x^{5/8}, Wang, Dong and Li 2016,
+    "no valid O(x^{3/5}) proof for covering waste C(x) is on record"), Q-008 as open in both
+    halves, and the packing side in A-047 (#1491, review-audited). Triage is pending:
+    nothing is retained, registered, built or run, and every claim is as stated and not
+    checked.
+  read_through: '2026-12-31T15:59:03Z'
+  results:
+  - key: covering-three-fifths-upper-three-orientations
+    claim: >-
+      C(L) = O(L^{3/5}) uniformly in the side length, "even with at most three
+      orientations": Q-008's first half. The issue gives the manuscript Covering a square
+      with unit squares (papers/covering-a-square-with-unit-squares.pdf) and
+      SquarePacking/SquareCovering/Order.lean, "Order bounds and disproof in Lean", and says
+      the build of SquarePacking.SquareCovering.Order "checks the three-orientation bound
+      and the disproof". It names no theorem. Read at the pin, Order.lean states
+      half_integer, excess b (k + 1/2) = Θ(k^{3/5}) for every orientation budget b ≥ 3, and
+      the uniform bound is excess_three_fifths_upper in
+      SquarePacking/SquareCovering/Construction/UpperBound.lean, a file the issue does not
+      link: excess b L ≤ 614400 L^{3/5} for every L ≥ 1 and b ≥ 3, from
+      three_orientation_upper.
+    source: body
+    not_registered: >-
+      Triage is pending (think-wctf): the source is pinned by the issue, a commit of
+      Hakkush-07/square-packing, and not retained. Stated and not checked: the Lean
+      statements named were read at the pin and nothing was built or run. Main holds no
+      O(x^{3/5}) bound for covering: G-021 gives Wang, Dong and Li's (16√2 + 38) x^{5/8} as
+      the best valid bound and Q-008 asks this question. No finite case of the register is
+      in it, so by the record's practice for asymptotic theorems it would be an A-row or a
+      revision of G-021 and Q-008 and not a register entry (think-kqi1). The class, the rung
+      and the credit are the owner's.
+    queued: true
+    bead: think-wctf
+  - key: covering-order-three-ranges
+    claim: >-
+      The order of C(L) through "the entire approach to an integer from below, with
+      transitions at Δ = L^{−5/8} and Δ = L^{−3/7}", for unrestricted covers. The issue
+      gives SquarePacking/SquareCovering/Profile/Order.lean, "order bounds", and no formula
+      for the ranges. Read at the pin, that file states profile_theta, excess ⊤ = Θ(profile)
+      as L → ∞ over all real sides, integers included, with profile_lower, grid_order and
+      transitions; the manuscript's Theorem 1, as the watch read of 31 December recorded it,
+      gives the three orders as LΔ for 0 < Δ ≤ L^{−5/8}, L^{6/11} Δ^{3/11} for L^{−5/8} ≤ Δ
+      ≤ L^{−3/7} and L^{3/5} Δ^{2/5} for L^{−3/7} ≤ Δ < 1.
+    source: body
+    not_registered: >-
+      Triage is pending (think-wctf): pinned by the issue and not retained. Stated and not
+      checked. Main holds no lower bound and no order for C(x): G-021 is an upper bound
+      only, and Q-008's current state records one fact below it, C(x) ≥ 1 − d at x = k +
+      k^{−2}. A-051 (#1506) is the three-phase law with the same exponents for
+      packing waste below an integer, a different function. No finite case of the register
+      is in it, so by the record's practice for asymptotic theorems it would be an A-row or
+      a revision of G-021 and Q-008 and not a register entry (think-kqi1). The class, the
+      rung and the credit are the owner's.
+    queued: true
+    bead: think-wctf
+  - key: covering-sharp-leading-excess
+    claim: >-
+      "Uniformly over all real sides as L → ∞", C(L) = (20/3^{3/5}) L^{3/5} Δ^{2/5} +
+      o(L^{3/5}), and "the error is o(L^{3/5} Δ^{2/5}) whenever Δ L^{3/7} → ∞", for covers
+      with arbitrary rotations, overlap and overhang. The issue gives the manuscript The
+      leading cost of covering a square (papers/the-leading-cost-of-covering-a-square.pdf)
+      and SquarePacking/SquareCovering/Sharp/Limits.lean, "Sharp limits". Read at the pin,
+      that file states sharp_additive (the additive law, o(L^{3/5}) over all real L),
+      sharp_relative (the ratio tends to the coefficient when Δ L^{3/7} → ∞) and
+      sharp_lower.
+    source: body
+    not_registered: >-
+      Triage is pending (think-wctf): pinned by the issue and not retained. Stated and not
+      checked. Main holds no leading constant for C(x). The coefficient 20/3^{3/5} =
+      10.345637… is twice A-047's A = 10/3^{3/5}. No finite case of the register is in it,
+      so by the record's practice for asymptotic theorems it would be an A-row or a revision
+      of G-021 and Q-008 and not a register entry (think-kqi1). The class, the rung and the
+      credit are the owner's.
+    queued: true
+    bead: think-wctf
+  - key: covering-packing-comparison-away-from-integers
+    claim: >-
+      "For unrestricted covers, the excess is asymptotic to the packing waste W(L) uniformly
+      away from the integers. In particular, C(k + 1/2) ~ W(k + 1/2) ~ 10(2/3)^{3/5}
+      k^{3/5}": Q-008's second half, which asks only for Θ. The issue gives
+      SquarePacking/SquareCovering/SharpComparison.lean, "Packing comparison". Read at the
+      pin, that file states fraction_comparison (for r_k → c in (0, 1), excess ⊤ (k + r_k) ~
+      minimumWaste (k + r_k) ~ (20/3^{3/5}) (1 − c)^{2/5} k^{3/5}), half_integer_asymptotics
+      (the displayed half-integer statement), relative_comparison and
+      inverse_square_contrast, and imports SquarePacking.WastedSpace.BelowInteger.Relative
+      for the packing side.
+    source: body
+    not_registered: >-
+      Triage is pending (think-wctf): pinned by the issue and not retained. Stated and not
+      checked. The packing half is on main and is not new: W(k + r) ~ 2A(1 − r)^{2/5}
+      k^{3/5} for fixed 0 < r < 1 is A-047's fixed-fraction limit (#1491, review-audited at
+      67b915f, its local Lean build owed on think-hxer), so W(k + 1/2) ~ 10(2/3)^{3/5}
+      k^{3/5} follows from A-047, and what the issue adds is the covering half and the
+      equivalence. Q-008 holds the comparison as open and records that it fails pointwise at
+      x = k + k^{−2}, which the source also states. The Lean proof of the comparison rests
+      on the packing theorems behind A-047, at this commit and not at A-047's pin. No finite
+      case of the register is in it, so by the record's practice for asymptotic theorems it
+      would be an A-row or a revision of G-021 and Q-008 and not a register entry
+      (think-kqi1). The class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-wctf
+  - key: karabash-soifer-strict-enlargement
+    claim: >-
+      For Π(k) = min over ε > 0 of N(k + ε), "the fewest tiles that can cover a square of
+      side strictly greater than the integer k", Π(k) − k² ~ (20/3^{3/5}) k^{3/5} ~ s(k² +
+      1)² − k², where s(n) is the least side that packs n unit squares. "This disproves the
+      Karabash–Soifer conjecture (Problem 5 and Conjecture 14, pp. 36–37), which predicts
+      Θ(√k) extra tiles. The order bounds alone suffice for the disproof." The issue links
+      the conjecture at www.wfnmc.org/mc20101.pdf, page 10 of the file, and gives
+      SquarePacking/SquareCovering/Order.lean for the disproof and
+      SquarePacking/SquareCovering/Sharp/Enlargement.lean, "Strict enlargement", for the
+      constant. Read at the pin, Order.lean states extra_theta (extra b = Θ(k^{3/5}) for b ≥
+      3), extra_lower and extra_not_sqrt (extra b is not O(√k), for every budget b ≥ 1), and
+      Enlargement.lean states extra_limit and extra_asymptotic (extra ⊤ ~ (20/3^{3/5})
+      k^{3/5}).
+    source: body
+    not_registered: >-
+      Triage is pending (think-wctf): pinned by the issue and not retained. Stated and not
+      checked. The record holds no statement of the conjecture: Karabash and Soifer's
+      covering papers are on main only as references in the retained Chung and Graham and
+      Wang, Dong and Li papers, and no frontier record names them. So whether the Lean extra
+      and the issue's Π(k) are the quantity Problem 5 and Conjecture 14 are about, as
+      published, is the stage 4 review's (think-w0kt), and the linked paper was not fetched
+      here. The packing equivalent is on main: s(k² + 1) − k ~ A k^{−2/5} with A =
+      10/3^{3/5} is a consequence A-047 lists, and s(k² + 1)² − k² ~ 2A k^{3/5} is that
+      statement times s(k² + 1) + k ~ 2k. No finite case of the register is in it, so by the
+      record's practice for asymptotic theorems it would be an A-row or a revision of G-021
+      and Q-008 and not a register entry (think-kqi1). The class, the rung and the credit
+      are the owner's.
+    queued: true
+    bead: think-wctf
+  beads:
+  - think-wctf
+  - think-w0kt
+  answer_bead: think-wctf
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 31 December 2026 from the issue body (think-wctf, lane-rec1231f,
+    think-42jd under think-pinx); the issue, opened at 15:59:03Z, had no comment when read
+    at 17:00Z, and carried the intake label, added from the jlevy account at 16:55:39Z,
+    which is its updated_at. This lane added no label and posted nothing: the
+    acknowledgement is owed. Nothing here decides a triage, a class, a rung or a credit.
+
+    The import bead. think-wctf was opened at 13:49Z, two hours before the issue, by the
+    watch read of this commit (lane-w098, pull request 1534, merged at 14:23:25Z), for a
+    find that no issue then reported: its title still ends "(no issue)" and "owner decides
+    import or read", and it is open and unclaimed. The issue, which opens "Following up on
+    #1534", answers the first of those and makes the second a request for registration; the
+    bead is named here as it stands and is not edited by this lane. Its description holds
+    the claim table the watch read made from the two manuscripts. The stage 4 review's first
+    slice is think-w0kt (lane-r1535, started at 16:55Z): the Lean build and axiom audit at
+    the pin, and the covering definitions and exported statements against Q-008, G-021 and
+    the conjecture as published.
+
+    The source, as stated and not checked. The issue asks: "Please pin revision `098ae00`",
+    which is 098ae007992d0569d616e00ca7e20a57f3987fcb, the repository's head by `git
+    ls-remote` at 17:00Z. It links, all at that commit: the two manuscripts under papers/
+    named in the keys; the five Lean files named in the keys; docs/square-covering.md,
+    "Proof outline"; docs/verification.md at its section on square covering, "Verification
+    guide"; and the producer's CI run 52968689716, of which it says: "All 34 CI jobs passed,
+    including the axiom and theorem statement checks and a separate kernel replay of the
+    same Lean proofs. The first build below checks the three-orientation bound and the
+    disproof. The second checks the full covering development." The run was not read here.
+    The commands it gives are a clone, "git switch --detach
+    098ae007992d0569d616e00ca7e20a57f3987fcb", "lake exe cache get", "lake build
+    SquarePacking.SquareCovering.Order" and "lake build SquarePacking.SquareCovering"; none
+    was run. Its definitions: "Let N(L) be the fewest closed unit squares needed to cover
+    [0,L]^2, allowing arbitrary rotations, overlap and overhang. Write C(L) = N(L) − L^2 and
+    Δ = ⌈L⌉ − L." It names no theorem of the Lean; the names in the keys were read here from
+    the linked files at the pin, from a blobless clone made without a checkout, by `git
+    show` and `git grep` of the statements only. Nothing was retained, built or run.
+
+    The issue's own statements, quoted with their Markdown links reduced to the link text.
+    Its credit and disclosure, which is its last paragraph: "Please credit Hakan Karakuş. I
+    used ChatGPT and Codex in developing the arguments and formalizing them in Lean.
+    Independent review is welcome." Its lineage: "The proofs adapt packing arguments from
+    #1491, the Hexagon manuscript and X. Li's work discussed in #1506. A key step in the
+    sharp lower bound is to control both coordinate directions without counting the same
+    overlap twice." The Hexagon manuscript is linked as hexagonmath.org/pdf/2611.01452v1,
+    and both manuscripts' bibliographies carry it as "Wasted area in a square packed with
+    unit squares". The issue has no statement of what is not done, no limits section and no
+    licence statement; each of the two manuscripts, by the watch read, is a "working
+    manuscript" and "prepared with AI assistance".
+
+    Against the watch read of this commit (intake-watch.yaml, lane-w098), which read the
+    manuscripts and not this issue. The issue states nothing the read's claim table lacks in
+    substance, and two things more sharply: it gives C(k + 1/2) ~ W(k + 1/2) ~ 10(2/3)^{3/5}
+    k^{3/5}, where the read recorded C(k + 1/2) ≍ k^{3/5} and the general (20/3^{3/5}) (1 −
+    r)^{2/5} k^{3/5}, of which it is the case r = 1/2 (half_integer_asymptotics, a theorem
+    the read did not name); and it says C is "asymptotic to" W "uniformly away from the
+    integers", where the read recorded constant factors away from integers and equivalence
+    along r_k → r in (0, 1). It says "disproves the Karabash–Soifer conjecture" and gives
+    Θ(√k) as its prediction, where the first manuscript says "rules out the square-root
+    prediction of Karabash and Soifer" and cites A. Soifer, Mathematics Competitions 23
+    (2010), 27–38, Problem 5 and Conjecture 14. It compares Π(k) − k² with s(k² + 1)² − k²
+    only, where the source has s(k² + m)² − k² for every eventually positive m = o(k^{3/5}).
+    And it leaves unmentioned what the same commit also states: the explicit constants (C ≤
+    614400 L^{3/5} for L ≥ 1, and C(L) ≤ (20/3^{3/5}) L^{3/5} Δ^{2/5} + 10^13 L^{11/20}),
+    the inverse law for the largest side S(n) that n tiles cover (side_additive,
+    deletion_bounds), side_stable (S(k² + m) = k eventually for m = o(k^{3/5})), the two
+    Python samples under verification/external/square-covering/, and the 34 changed files
+    under SquarePacking/WastedSpace/SharpWaste/, which the notes of #1505's entry cover.
+    Whether any of those is an import of its own is stage 1's.
+
+    What main holds. G-021 (general-theorems.yaml, adjacent, literature): C(x) ≤ (16√2 + 38)
+    x^{5/8} for sufficiently large x, "best valid upper bound on record; Chung-Graham 2020
+    Thm 2 inherited the W_5 flaw". Q-008 (open-questions.yaml, open, attributed to Chung and
+    Graham 2009 §5): whether C(x) = O(x^{3/5}) for all x and whether C(x) = Θ(W(x)) on
+    domains bounded away from integers; "remain open". A-047 (#1491, review-audited;
+    think-hxer owns its build): W(k + r) = 2 min{kr, A(1 − r)^{2/5} k^{3/5}} + o(k^{3/5}),
+    the packing law the comparison and the equivalent s(k² + 1)² − k² rest on. None of the
+    three changes in this entry's change: if the claims stand, G-021's statement and Q-008's
+    status are out of date, and revising them follows the review.
