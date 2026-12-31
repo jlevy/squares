@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 393
+version: 394
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -212,7 +212,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T12:55:51.163Z
+updated_at: 2026-12-31T12:56:25.256Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -508,4 +508,15 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   clean, one file): reads of main through 59aed1d and Mira-Cult/math through 1c9581c (four commits, all
   ordinal analysis and proof theory; notes/geometry trees unchanged; nothing on packing; bead think-x05n
   as before). think-mimo closed. That repository pushes several times an hour.
+- PR 1519 still held as draft, clean.
+
+## 31 Dec ~13:05Z
+
+- Sweeps 10:52Z, 11:52Z: only Mira-Cult/math commits (batched). 12:52Z: new issue 1532 (Yamakawa2236,
+  credit name Keita Yamakawa: s(530) <= 23.5194646774) WITHDRAWN by the reporter at 12:42Z (T-581 from
+  issue 1488 is stronger); comment on issue 1485 (de Winter 12:32Z: Goregaokar's Rust verifier, modified,
+  accepts the 843-row table behind s(58) = 8, 1,112,426 boxes); de Winter repo one commit e7e96c6.
+- Label intake added to 1532. Review bead think-0ggm created then closed as not needed (withdrawn).
+  Launched records lane think-xo60 (lane-rec1231e): 1532 as withdrawn, 1485 comment, reads of main,
+  de Winter and Mira-Cult.
 - PR 1519 still held as draft, clean.
