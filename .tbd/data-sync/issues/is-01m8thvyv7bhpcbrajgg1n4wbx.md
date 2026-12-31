@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 408
+version: 409
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -220,7 +220,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T19:38:02.694Z
+updated_at: 2026-12-31T19:50:14.107Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -602,3 +602,23 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   assistance (Gemini, some Claude) disclosed. Reads of main and Mira-Cult/math through 54eba0a.
   think-9ub9 closed.
 - Running: think-w0kt (1535 Lean track), think-w2m8 (1537 review). PR 1519 still held as draft.
+
+## 31 Dec ~20:10Z
+
+- PR 1539 merged (review, lane-r1535, head a1113e4b, 15 success / 44 skipped, packing-required success,
+  clean, 62 new files: review-2026-12-31-karakus-1535-square-covering-lean.md + packet
+  karakus-1535-review-2026-12-31). First slice, Lean track only; registers nothing. Built at 098ae00
+  (Lean 4.36.0, 24,061 jobs, 2,905 modules; one module outside the covering closure needed a solo pass
+  after an OOM), offline under env -i. Kernel replay 2,904 of 2,905 (the root module, which declares
+  nothing, cannot load here: vm.max_map_count). 82 of 82 named theorems and all 13,744 constants of the
+  covering closure on the three standard axioms; 0 escape tokens in the closure; 4 controls as expected.
+  All five claims proved in Lean, statements match or are stronger: excess b L <= 614400 L^(3/5) for all
+  L >= 1 and b >= 3; profile_theta; sharp_additive and sharp_upper (+10^13 L^(11/20)); half_integer
+  asymptotics; extra_not_sqrt and extra_sqrt_lower. Conjecture as printed in Soifer 2010 (p. 37,
+  Conjecture 14: P(n) = n^2 + Theta(n^(1/2))) matches what is negated; the 2008 original not read.
+  Findings: F1 uniform C ~ W is only sequence-form in the source (derived in the packet); F2 the
+  subsequential-limit set has no Lean statement; F3 explicit constants beat 3L only beyond 1.9e13 and
+  G-021's bound only beyond 1e150; F4 manuscripts differ from Lean in parameters; F5 source CI unread;
+  F6 2008 note unread. Definitions read by one AI reviewer. 4.7 CPU-h. 8 owner questions.
+  think-w0kt closed.
+- Running: think-w2m8 (1537 review). PR 1519 still held as draft.
