@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 378
+version: 379
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -205,7 +205,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T01:00:46.478Z
+updated_at: 2026-12-31T01:30:14.090Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -415,3 +415,11 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   claude/intake-records-1231a) and stage 4 review think-pri7 (lane-r1523, branch
   claude/review-1523-1524-r1523). Acknowledgements owed on GitHub, not posted (owner's answer pending).
 - PR 1519 still held as draft, clean.
+
+## 31 Dec ~01:40Z
+
+- PR 1525 merged (records, lane-rec1231a, head 113925e4, 16 success / 43 skipped, packing-required success,
+  clean, three files): issues 1523 and 1524 at triage pending, import beads think-wce7 (53) and think-9h4f
+  (54), review bead think-pri7 listed. Main at both counts: T-534 (de Winter, V3/C3), 7.67599426 and
+  7.73856132; claims are 0.00012574 and 0.00029 above. Reporter new to the record. think-9vo1 closed.
+- Review lane think-pri7 still running.
