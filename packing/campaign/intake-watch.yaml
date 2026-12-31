@@ -6402,7 +6402,7 @@ repositories:
       Read by `git log --first-parent`, `git rev-list --count`, `git diff --shortstat`
       and `--name-only` from 64f0ae412e to 4585e6c43a and across each merge.
   # The records lane of 31 December 2026 (d) (lane-rec1231d, think-mimo): the reads of
-  # main through #1530 and of Mira-Cult/math through three commits that release its
+  # main through #1530 and of Mira-Cult/math through four commits that release its
   # ordinal-analysis edition and document its capability interface.
   - url: https://github.com/jlevy/squares
     read_through: 59aed1da8cac0a777ef87cd4a4d43ed74429b137
@@ -6450,3 +6450,23 @@ repositories:
       --shortstat`, `--name-status` and `--name-only` from b2b8e04 to 3a5ec8a, a search
       of that diff's text, and `git rev-parse` of the trees. Not imported, nothing
       retained, nothing run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 1c9581c8236c01ddb4c4ecb8438c4fb324349f63
+    read_on: '2026-12-31'
+    bead: think-x05n
+    note: >-
+      One commit past the 3a5ec8a read above, which is its parent, pushed while this lane
+      worked: the head 1c9581c (10:01:54Z on 31 December 2026, "Verify concrete native
+      Laver ranks and expose exact chart capabilities", by mira-aegis), 21 files, 1,678
+      lines added and 45 removed, 11 of them new: 19 under lean/ (7 in laver-algebras, 5
+      in laver-ordinal-mathlib, 7 in ordinal-analysis-adapters) and EVIDENCE.md and
+      claim-index.json under
+      notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/. That is Laver
+      tables and ordinal analysis, with nothing for this record: no changed path matches
+      geometry, packing or square, and the diff's text mentions no square packing. The
+      trees of notes/geometry/ (cbd0229) and of notes/geometry/unit-square-packing-18/
+      (e312d2e) are as at the last four reads, so think-x05n's source is unchanged. No
+      bound changes. Read from the same blobless clone, by `git ls-remote`, `git fetch`,
+      `git log`, `git diff --shortstat`, `--name-status` and `--name-only` from 3a5ec8a
+      to 1c9581c, a search of that diff's text, and `git rev-parse` of the trees. Not
+      imported, nothing retained, nothing run.
