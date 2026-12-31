@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 398
+version: 399
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -215,7 +215,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T13:49:13.932Z
+updated_at: 2026-12-31T14:23:31.015Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -538,3 +538,17 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
 - New row, not simple: Hakkush-07/square-packing 098ae00, "square covering", 396 files, 335 Lean files
   under SquareCovering, 34 changed under WastedSpace/SharpWaste (bears on think-6eev issue 1505 and
   think-mbrl, the other session's). Launched a read lane (lane-w098).
+
+## 31 Dec ~14:40Z
+
+- PR 1534 merged (records, lane-w098, head 48ceaec5, 16 success / 43 skipped, packing-required success,
+  clean, three files): read of Hakkush-07/square-packing 098ae00. Covering is NOT out of scope: main holds
+  G-021 (Wang-Dong-Li C(x) <= (16 sqrt2 + 38) x^(5/8), "no valid O(x^{3/5}) proof ... on record") and
+  Q-008 (C(x) = O(x^(3/5))? C = Theta(W) away from integers?). The commit (two AI-assisted manuscripts,
+  335 Lean files) claims both halves of Q-008 and a sharp constant K = 20/3^(3/5): stated, not checked,
+  no issue. Import bead think-wctf (unclaimed; owner decides import or read). No new packing statement:
+  the s(k^2+1) asymptotic is A-047's (issue 1491). 34 SharpWaste files generalized (angleKernel
+  definition changed); no pinned theorem's statement changes, pins unmoved, but a build at the head is not
+  a build of the pinned trees (note on the 1505 entry; think-6eev, think-is5b, think-hxer named).
+  Reads of main through c30efe20 and Mira-Cult/math through 4d50c47. think-layt closed.
+- The lane stopped a stalled git grep of its own by pattern (pkill -f); no other lane was running then.
