@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 395
+version: 397
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -210,10 +210,11 @@ child_order_hints:
   - is-01mb62qhgbxdmt3ws3ytxdbw8z
   - is-01mb62qj3vnenw78fe0v4kkrkm
   - is-01mb63450wnvxth1qw3mks4hkk
+  - is-01mb65299h9xt9rmxgfj3pp212
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T13:02:43.740Z
+updated_at: 2026-12-31T13:36:41.383Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -521,3 +522,18 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   Launched records lane think-xo60 (lane-rec1231e): 1532 as withdrawn, 1485 comment, reads of main,
   de Winter and Mira-Cult.
 - PR 1519 still held as draft, clean.
+
+## 31 Dec ~13:50Z
+
+- PR 1533 merged (records, lane-rec1231e, head fcd324ed, 16 success / 43 skipped, packing-required success,
+  clean, three files): issue 1532 entered closed / triage done / not registered (reporter withdrew and
+  closed it himself; owner's rule of 14 Oct on a weaker later report quoted; claim 0.001118903951 above
+  T-581); answer bead think-jwgj; comment on issue 1485 read as stated (T-576 stays V0/C0, think-x5cg
+  untouched; the new wall code runs only under SELECTOR_N58_TIGHT_WALL, so the 57 control tests the unit
+  change alone); reads of main, de Winter e7e96c6 (s58_proof/second_check, 11 files), Mira-Cult/math
+  through 4eae415 (nothing on packing). think-xo60 closed.
+- Owed on GitHub, unposted: final comment on closed issue 1532; follow-up on closed issue 1485
+  (think-x5cg's); plus the earlier seven.
+- New row, not simple: Hakkush-07/square-packing 098ae00, "square covering", 396 files, 335 Lean files
+  under SquareCovering, 34 changed under WastedSpace/SharpWaste (bears on think-6eev issue 1505 and
+  think-mbrl, the other session's). Launched a read lane (lane-w098).
