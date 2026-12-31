@@ -6472,7 +6472,7 @@ repositories:
       imported, nothing retained, nothing run.
   # The records lane of 31 December 2026 (e) (lane-rec1231e, think-xo60): the reads of
   # main through #1531, of JoostdeWinter/square-packing through a second check of the
-  # table for 58 squares, and of Mira-Cult/math through 22 commits of ordinal analysis.
+  # table for 58 squares, and of Mira-Cult/math through 24 commits of ordinal analysis.
   - url: https://github.com/jlevy/squares
     read_through: 487425353ed9e6e9b0dd890eeedf3a15e5b8e4f5
     read_on: '2026-12-31'
@@ -6565,5 +6565,27 @@ repositories:
       unclaimed. No bound changes. Read from a blobless clone made without a checkout,
       by `git ls-remote`, `git log`, `git rev-list --count`, `git diff --shortstat`,
       `--name-status` and `--name-only` from 1c9581c to 217779a, a search of that diff's
+      text, and `git rev-parse` of the trees. Not imported, nothing retained, nothing
+      run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 4eae415ca1b76bfc964841f9f4b1e2cefe75af05
+    read_on: '2026-12-31'
+    bead: think-x05n
+    note: >-
+      Two commits past the 217779a read above, which is the parent of the first, pushed
+      while this lane worked, both by mira-aegis on 31 December 2026: 98101c4
+      (13:02:45Z, "Add formation-indexed aggregate ordinal capability and checked
+      concrete syntax") and the head 4eae415 (13:06:31Z, "Refresh 263-page edition and
+      evidence index for checked aggregate syntax and Goodstein proofs"). Together 34
+      files, 2,260 lines added and 42 removed, 12 of them new: 27 under lean/ (17 in
+      ordinal-analysis-adapters, 4 in ordinal-analysis, 6 in typed-query-calculus) and 7
+      under notes/logic/arithmetic-clock-calibration/. That is ordinal analysis, with
+      nothing for this record: no changed path matches geometry, packing or square, and
+      the diff's text contains neither "packing" nor "square". The trees of
+      notes/geometry/ (cbd0229) and of notes/geometry/unit-square-packing-18/ (e312d2e)
+      are as at the reads above, so think-x05n's source is unchanged. No bound changes.
+      The repository pushes several times an hour, so a later head is expected. Read
+      from the same blobless clone, by `git fetch`, `git log`, `git diff --shortstat`,
+      `--name-status` and `--name-only` from 217779a to 4eae415, a search of that diff's
       text, and `git rev-parse` of the trees. Not imported, nothing retained, nothing
       run.
