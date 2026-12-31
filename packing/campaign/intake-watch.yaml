@@ -6377,3 +6377,27 @@ repositories:
       the record lacks. Nothing to import. Read by `git log --first-parent`,
       `git rev-list --count`, `git diff --shortstat` and `--stat` from b21fdd4157 to
       64f0ae412e and across each merge.
+  # The records lane of 31 December 2026 that recorded the returned reviews of #1523,
+  # #1524 and #1526 (lane-rec1231c): the read of main through #1529.
+  - url: https://github.com/jlevy/squares
+    read_through: 4585e6c43a9bbdbd27f4fe19d6e72c8a5f124d7b
+    read_on: '2026-12-31'
+    note: >-
+      Main through #1529: the seven commits past the 64f0ae412e read (five by Claude, two
+      by Joshua Levy), whose first-parent history is two merges of 31 December 2026. #1528
+      (d9aa435ddd, 03:48:55Z) enters #1526 in packing/campaign/result-requests.yaml at
+      triage pending, reads the comment of 01:34:37Z on #1524 into that issue's entry as a
+      second queued result, adds one watch read of main to
+      packing/campaign/intake-watch.yaml, and adds its release record,
+      packing/release-records/no-public-change/2026-12-31-lane-rec1231b-issue-1526.yaml:
+      3 files, 248 lines added and 3 removed. #1529 (4585e6c43a, 05:08:51Z) adds this
+      project's stage 4 review of #1526,
+      docs/project/reviews/review-2026-12-31-goregaokar-1526-s57-selector.md, and its
+      packet packing/resources/web/goregaokar-1526-review-2026-12-31/, which keeps the
+      review's programs and receipts and the digests of the witness and the source, and
+      none of the source's files: 82 files, 19,636 lines added and none removed.
+      Together: 85 files, 19,884 lines added and 3 removed. results.yaml, the case
+      records, the evidence and verifiers.yaml are unchanged, and none of the commits
+      carries a report from outside the project that the record lacks. Nothing to import.
+      Read by `git log --first-parent`, `git rev-list --count`, `git diff --shortstat`
+      and `--name-only` from 64f0ae412e to 4585e6c43a and across each merge.
