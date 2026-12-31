@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 388
+version: 389
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -209,7 +209,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T05:08:57.275Z
+updated_at: 2026-12-31T05:39:37.888Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -488,3 +488,12 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
 - Source head (f63d0413) claims s(42) >= 6.90 against T-438's 6.875 and holds upper-bound Lean files incl.
   N536 "new verified packing": none reported, none read. Owner questions in the review (7).
 - Launched records lane (lane-rec1231c) for review notes on 1523/1524/1526.
+
+## 31 Dec ~05:50Z
+
+- PR 1530 merged (records, lane-rec1231c, head 0f0ad0f1, 16 success / 43 skipped, packing-required success,
+  clean, three files): review notes on entries of issues 1523, 1524 (both keys), 1526; summaries and
+  not_registered wording brought up to date; watch read of main through 4585e6c4. No triage, rung, credit
+  or reply field moved (checked in the diff). think-sdd3 closed.
+- Owed on GitHub, unposted: acknowledgements on 1512, 1513, 1523, 1524, 1526; follow-ups on 1501, 1144.
+- PR 1519 still held as draft.
