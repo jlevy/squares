@@ -6577,8 +6577,8 @@ repositories:
       (13:02:45Z, "Add formation-indexed aggregate ordinal capability and checked
       concrete syntax") and the head 4eae415 (13:06:31Z, "Refresh 263-page edition and
       evidence index for checked aggregate syntax and Goodstein proofs"). Together 34
-      files, 2,260 lines added and 42 removed, 12 of them new: 27 under lean/ (17 in
-      ordinal-analysis-adapters, 4 in ordinal-analysis, 6 in typed-query-calculus) and 7
+      files, 2,260 lines added and 42 removed, 12 of them new: 27 under lean/ (16 in
+      ordinal-analysis-adapters, 5 in ordinal-analysis, 6 in typed-query-calculus) and 7
       under notes/logic/arithmetic-clock-calibration/. That is ordinal analysis, with
       nothing for this record: no changed path matches geometry, packing or square, and
       the diff's text contains neither "packing" nor "square". The trees of
