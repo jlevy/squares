@@ -1,0 +1,33 @@
+# git diff --shortstat 6628225a548ad38a45cf56eba8097e902fd9000c 098ae007992d0569d616e00ca7e20a57f3987fcb
+ 396 files changed, 44436 insertions(+), 193 deletions(-)
+# status counts (A added, M modified)
+    345 A
+     51 M
+# modified files by directory
+      1 .github/workflows/verify.yml
+      1 CITATION.cff
+      1 README.md
+      1 SquarePacking.lean
+     34 SquarePacking/WastedSpace/SharpWaste
+      1 docs/adding-squares.md
+      1 docs/covering-measures.md
+      1 docs/lean.md
+      1 docs/notation.md
+      1 docs/projects.md
+      1 docs/references.md
+      1 docs/verification.md
+      1 docs/wasted-space.md
+      1 papers/README.md
+      1 papers/citations.bib
+      1 verification/Axioms.lean
+      1 verification/Imports.lean
+      1 verification/Signatures.lean
+# definition and statement files of the packing library: changed files since each earlier pin
+67b915fc4a47e7d2af7c763e2f30c10cb22c62d8: 0 of 9 changed
+fb098468dd0c894b28db1ca261bce46affb1d104: 0 of 9 changed
+6628225a548ad38a45cf56eba8097e902fd9000c: 0 of 9 changed
+# commit
+098ae007992d0569d616e00ca7e20a57f3987fcb
+tree 60248bff8d3f8aa395fcf993c2c2b5e453e3078e
+author date 2026-12-31T15:57:14+03:00
+subject square covering

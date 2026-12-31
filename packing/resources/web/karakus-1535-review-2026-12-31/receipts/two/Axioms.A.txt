@@ -1,0 +1,414 @@
+OUT/two/Axioms.A.lean:5046:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.CubePacking.eventually_lt_deficiency_ratio`
+OUT/two/Axioms.A.lean:5045:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.CubePacking.eventually_lt_deficiency_ratio' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.CubePacking.eventually_lt_deficiency_ratio`
+OUT/two/Axioms.A.lean:5051:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.CubePacking.deficiency_liminf_onePlane`
+OUT/two/Axioms.A.lean:5050:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.CubePacking.deficiency_liminf_onePlane' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.CubePacking.deficiency_liminf_onePlane`
+OUT/two/Axioms.A.lean:5436:14: error(lean.unknownIdentifier): Unknown constant `UnitSquarePacking.Ryu.packs_ryu_thm12`
+OUT/two/Axioms.A.lean:5435:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'UnitSquarePacking.Ryu.packs_ryu_thm12' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `UnitSquarePacking.Ryu.packs_ryu_thm12`
+OUT/two/Axioms.A.lean:5441:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.cStar_isBigO_two_fifths`
+OUT/two/Axioms.A.lean:5440:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.cStar_isBigO_two_fifths' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.cStar_isBigO_two_fifths`
+OUT/two/Axioms.A.lean:5446:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.UnitCube.mem_closedTile_extrude`
+OUT/two/Axioms.A.lean:5445:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.UnitCube.mem_closedTile_extrude' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.UnitCube.mem_closedTile_extrude`
+OUT/two/Axioms.A.lean:5451:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.packingNumber_three_shell`
+OUT/two/Axioms.A.lean:5450:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.packingNumber_three_shell' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.packingNumber_three_shell`
+OUT/two/Axioms.A.lean:5456:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_shell`
+OUT/two/Axioms.A.lean:5455:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_shell' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_shell`
+OUT/two/Axioms.A.lean:5461:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.packingDeficiency_three_shell`
+OUT/two/Axioms.A.lean:5460:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.packingDeficiency_three_shell' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.packingDeficiency_three_shell`
+OUT/two/Axioms.A.lean:5466:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_isBigO_of_planar`
+OUT/two/Axioms.A.lean:5465:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_isBigO_of_planar' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_isBigO_of_planar`
+OUT/two/Axioms.A.lean:5471:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.cStar_three_isBigO_of_planar`
+OUT/two/Axioms.A.lean:5470:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.cStar_three_isBigO_of_planar' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.cStar_three_isBigO_of_planar`
+OUT/two/Axioms.A.lean:5476:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.cStar_three_eleven_eighths`
+OUT/two/Axioms.A.lean:5475:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.cStar_three_eleven_eighths' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.cStar_three_eleven_eighths`
+OUT/two/Axioms.A.lean:5481:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.cStar_three_seven_fifths`
+OUT/two/Axioms.A.lean:5480:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.cStar_three_seven_fifths' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.cStar_three_seven_fifths`
+OUT/two/Axioms.A.lean:5486:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.chord_count_angularFlux`
+OUT/two/Axioms.A.lean:5485:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.chord_count_angularFlux' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.chord_count_angularFlux`
+OUT/two/Axioms.A.lean:5491:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.cStar_three_linear_of_angular_moment`
+OUT/two/Axioms.A.lean:5490:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.cStar_three_linear_of_angular_moment' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.cStar_three_linear_of_angular_moment`
+OUT/two/Axioms.A.lean:5496:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.CubicExterior.volumeReal_extended_uncovered`
+OUT/two/Axioms.A.lean:5495:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.CubicExterior.volumeReal_extended_uncovered' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.CubicExterior.volumeReal_extended_uncovered`
+OUT/two/Axioms.A.lean:5501:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.CubicExterior.integral_endPhase_jump`
+OUT/two/Axioms.A.lean:5500:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.CubicExterior.integral_endPhase_jump' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.CubicExterior.integral_endPhase_jump`
+OUT/two/Axioms.A.lean:5506:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.UnitCube.hasDerivAt_transported_phase`
+OUT/two/Axioms.A.lean:5505:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.UnitCube.hasDerivAt_transported_phase' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.UnitCube.hasDerivAt_transported_phase`
+OUT/two/Axioms.A.lean:5511:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_of_phase_balance`
+OUT/two/Axioms.A.lean:5510:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_of_phase_balance' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_of_phase_balance`
+OUT/two/Axioms.A.lean:5516:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_halfInteger_of_phase_balance`
+OUT/two/Axioms.A.lean:5515:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_halfInteger_of_phase_balance' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_halfInteger_of_phase_balance`
+OUT/two/Axioms.A.lean:5521:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.affine_face_gap`
+OUT/two/Axioms.A.lean:5520:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.affine_face_gap' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.affine_face_gap`
+OUT/two/Axioms.A.lean:5526:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.UnitCube.common_axis_of_zero_in_each_normal`
+OUT/two/Axioms.A.lean:5525:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.UnitCube.common_axis_of_zero_in_each_normal' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.UnitCube.common_axis_of_zero_in_each_normal`
+OUT/two/Axioms.A.lean:5531:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.UnitCube.det_normalTensor`
+OUT/two/Axioms.A.lean:5530:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.UnitCube.det_normalTensor' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.UnitCube.det_normalTensor`
+OUT/two/Axioms.A.lean:5536:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.UnitCube.axial_mixed_tensor_eq_zero`
+OUT/two/Axioms.A.lean:5535:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.UnitCube.axial_mixed_tensor_eq_zero' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.UnitCube.axial_mixed_tensor_eq_zero`
+OUT/two/Axioms.A.lean:5541:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.cStar_three_thirteen_twelfths_of_counting`
+OUT/two/Axioms.A.lean:5540:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.cStar_three_thirteen_twelfths_of_counting' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.cStar_three_thirteen_twelfths_of_counting`
+OUT/two/Axioms.A.lean:5546:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.locallyAxial_seven_sixths_of_counting`
+OUT/two/Axioms.A.lean:5545:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.locallyAxial_seven_sixths_of_counting' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.locallyAxial_seven_sixths_of_counting`
+OUT/two/Axioms.A.lean:5551:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.tendsto_cStar_ratio_of_angular_moment`
+OUT/two/Axioms.A.lean:5550:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.tendsto_cStar_ratio_of_angular_moment' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.tendsto_cStar_ratio_of_angular_moment`
+OUT/two/Axioms.A.lean:5556:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.CubicExterior.Cell.endPhase_eq`
+OUT/two/Axioms.A.lean:5555:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.CubicExterior.Cell.endPhase_eq' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.CubicExterior.Cell.endPhase_eq`
+OUT/two/Axioms.A.lean:5561:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.angularMoment_le_divergence`
+OUT/two/Axioms.A.lean:5560:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.angularMoment_le_divergence' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.angularMoment_le_divergence`
+OUT/two/Axioms.A.lean:5566:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.angularMoment_of_smoothed_divergence`
+OUT/two/Axioms.A.lean:5565:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.angularMoment_of_smoothed_divergence' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.angularMoment_of_smoothed_divergence`
+OUT/two/Axioms.A.lean:5571:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.tendsto_cStar_ratio_of_smoothed_conservation`
+OUT/two/Axioms.A.lean:5570:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.tendsto_cStar_ratio_of_smoothed_conservation' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.tendsto_cStar_ratio_of_smoothed_conservation`
+OUT/two/Axioms.A.lean:5576:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.UnitCube.angularWeight_lipschitzOn_sphere`
+OUT/two/Axioms.A.lean:5575:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.UnitCube.angularWeight_lipschitzOn_sphere' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.UnitCube.angularWeight_lipschitzOn_sphere`
+OUT/two/Axioms.A.lean:5581:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.CubicExterior.Cell.angularFlux_eq_zero`
+OUT/two/Axioms.A.lean:5580:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.CubicExterior.Cell.angularFlux_eq_zero' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.CubicExterior.Cell.angularFlux_eq_zero`
+OUT/two/Axioms.A.lean:5586:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.divergence_smoothedAngular_eq`
+OUT/two/Axioms.A.lean:5585:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.divergence_smoothedAngular_eq' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.divergence_smoothedAngular_eq`
+OUT/two/Axioms.A.lean:5591:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.smoothed_conservation_of_local`
+OUT/two/Axioms.A.lean:5590:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.smoothed_conservation_of_local' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.smoothed_conservation_of_local`
+OUT/two/Axioms.A.lean:5596:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.tendsto_cStar_ratio_of_local_conservation`
+OUT/two/Axioms.A.lean:5595:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.tendsto_cStar_ratio_of_local_conservation' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.tendsto_cStar_ratio_of_local_conservation`
+OUT/two/Axioms.A.lean:5601:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.UnitCube.completeChord_projection_formula`
+OUT/two/Axioms.A.lean:5600:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.UnitCube.completeChord_projection_formula' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.UnitCube.completeChord_projection_formula`
+OUT/two/Axioms.A.lean:5606:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.UnitCube.completeChord_costs`
+OUT/two/Axioms.A.lean:5605:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.UnitCube.completeChord_costs' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.UnitCube.completeChord_costs`
+OUT/two/Axioms.A.lean:5611:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.middleHalves_selected_area`
+OUT/two/Axioms.A.lean:5610:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.middleHalves_selected_area' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.middleHalves_selected_area`
+OUT/two/Axioms.A.lean:5616:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.selected_footprint_count`
+OUT/two/Axioms.A.lean:5615:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.selected_footprint_count' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.selected_footprint_count`
+OUT/two/Axioms.A.lean:5621:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.selected_chord_cost`
+OUT/two/Axioms.A.lean:5620:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.selected_chord_cost' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.selected_chord_cost`
+OUT/two/Axioms.A.lean:5626:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.cStar_ratio_three_fifths_of_local_conservation`
+OUT/two/Axioms.A.lean:5625:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.cStar_ratio_three_fifths_of_local_conservation' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.cStar_ratio_three_fifths_of_local_conservation`
+OUT/two/Axioms.A.lean:5631:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.classify_packing_junction`
+OUT/two/Axioms.A.lean:5630:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.classify_packing_junction' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.classify_packing_junction`
+OUT/two/Axioms.A.lean:5636:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.testFlux_eq_zero_of_zero_waste`
+OUT/two/Axioms.A.lean:5635:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.testFlux_eq_zero_of_zero_waste' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.testFlux_eq_zero_of_zero_waste`
+OUT/two/Axioms.A.lean:5641:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.uniform_testFlux_of_small_waste`
+OUT/two/Axioms.A.lean:5640:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.uniform_testFlux_of_small_waste' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.uniform_testFlux_of_small_waste`
+OUT/two/Axioms.A.lean:5646:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.divergence_smoothedAngular_eq_testFlux`
+OUT/two/Axioms.A.lean:5645:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.divergence_smoothedAngular_eq_testFlux' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.divergence_smoothedAngular_eq_testFlux`
+OUT/two/Axioms.A.lean:5651:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.small_angular_divergence_of_small_local_waste`
+OUT/two/Axioms.A.lean:5650:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.small_angular_divergence_of_small_local_waste' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.small_angular_divergence_of_small_local_waste`
+OUT/two/Axioms.A.lean:5656:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.face_matching_at_contact`
+OUT/two/Axioms.A.lean:5655:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.face_matching_at_contact' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.face_matching_at_contact`
+OUT/two/Axioms.A.lean:5661:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.local_conservation_at_face_contact`
+OUT/two/Axioms.A.lean:5660:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.local_conservation_at_face_contact' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.local_conservation_at_face_contact`
+OUT/two/Axioms.A.lean:5666:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.octant_tilt_product_le`
+OUT/two/Axioms.A.lean:5665:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.octant_tilt_product_le' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.octant_tilt_product_le`
+OUT/two/Axioms.A.lean:5670:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.volume_swept_face_le`
+OUT/two/Axioms.A.lean:5669:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.volume_swept_face_le' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.volume_swept_face_le`
+OUT/two/Axioms.A.lean:5675:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.volume_exposed_heights_le`
+OUT/two/Axioms.A.lean:5674:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.volume_exposed_heights_le' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.volume_exposed_heights_le`
+OUT/two/Axioms.A.lean:5680:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.opposing_faces_at_relative_interiors`
+OUT/two/Axioms.A.lean:5679:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.opposing_faces_at_relative_interiors' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.opposing_faces_at_relative_interiors`
+OUT/two/Axioms.A.lean:5685:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.SeparatingPlane.contactGraph_connected`
+OUT/two/Axioms.A.lean:5684:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.SeparatingPlane.contactGraph_connected' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.SeparatingPlane.contactGraph_connected`
+OUT/two/Axioms.A.lean:5690:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Junction.SeparatingPlane.separating_normals_at_contacts`
+OUT/two/Axioms.A.lean:5689:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Junction.SeparatingPlane.separating_normals_at_contacts' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Junction.SeparatingPlane.separating_normals_at_contacts`
+OUT/two/Axioms.A.lean:5695:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.chord_count_in_direction`
+OUT/two/Axioms.A.lean:5694:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.chord_count_in_direction' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.chord_count_in_direction`
+OUT/two/Axioms.A.lean:5700:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.waste_of_common_axis`
+OUT/two/Axioms.A.lean:5699:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.waste_of_common_axis' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.waste_of_common_axis`
+OUT/two/Axioms.A.lean:5705:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.halfInteger_waste_of_common_axis`
+OUT/two/Axioms.A.lean:5704:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.halfInteger_waste_of_common_axis' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.halfInteger_waste_of_common_axis`
+OUT/two/Axioms.A.lean:5710:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.Packing.strict_count_of_common_axis`
+OUT/two/Axioms.A.lean:5709:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.Packing.strict_count_of_common_axis' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.Packing.strict_count_of_common_axis`
+OUT/two/Axioms.A.lean:5715:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.small_ratioKernel_divergence`
+OUT/two/Axioms.A.lean:5714:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.small_ratioKernel_divergence' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.small_ratioKernel_divergence`
+OUT/two/Axioms.A.lean:5720:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.cStar_ratio_of_linear_window`
+OUT/two/Axioms.A.lean:5719:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.cStar_ratio_of_linear_window' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.cStar_ratio_of_linear_window`
+OUT/two/Axioms.A.lean:6025:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.CubicWaste.comparable_boxes`
+OUT/two/Axioms.A.lean:6024:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.CubicWaste.comparable_boxes' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.CubicWaste.comparable_boxes`
+OUT/two/Axioms.A.lean:6030:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.exists_locallyAxial_packing_three_halves`
+OUT/two/Axioms.A.lean:6029:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.exists_locallyAxial_packing_three_halves' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.exists_locallyAxial_packing_three_halves`
+OUT/two/Axioms.A.lean:6035:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_upper`
+OUT/two/Axioms.A.lean:6034:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_upper' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_upper`
+OUT/two/Axioms.A.lean:6040:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_isBigO_three_halves`
+OUT/two/Axioms.A.lean:6039:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_isBigO_three_halves' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_isBigO_three_halves`
+OUT/two/Axioms.A.lean:6045:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_fraction_upper`
+OUT/two/Axioms.A.lean:6044:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_fraction_upper' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_fraction_upper`
+OUT/two/Axioms.A.lean:6050:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_halfInteger_upper`
+OUT/two/Axioms.A.lean:6049:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_halfInteger_upper' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_halfInteger_upper`
+OUT/two/Axioms.A.lean:6055:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_fixed_fraction_theta_of_lower`
+OUT/two/Axioms.A.lean:6054:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_fixed_fraction_theta_of_lower' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_fixed_fraction_theta_of_lower`
+OUT/two/Axioms.A.lean:6060:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_fixed_fraction_theta_of_phase_balance`
+OUT/two/Axioms.A.lean:6059:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_fixed_fraction_theta_of_phase_balance' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_fixed_fraction_theta_of_phase_balance`
+OUT/two/Axioms.A.lean:6065:14: error(lean.unknownIdentifier): Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_halfInteger_theta_of_phase_balance`
+OUT/two/Axioms.A.lean:6064:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.HypercubePacking.minimumWaste_three_halfInteger_theta_of_phase_balance' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ error: Unknown constant `SquarePacking.HypercubePacking.minimumWaste_three_halfInteger_theta_of_phase_balance`

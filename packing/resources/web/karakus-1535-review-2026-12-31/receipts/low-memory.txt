@@ -1,0 +1,26 @@
+Transcribed from the session of 31 December 2026: the commands of r1535_low_memory.sh, typed
+in that order between build passes 2 and 4, and what each printed. WORK and RAMDIR as in the
+other receipts; MODULE is SquarePacking.Finite.FineGrid.Certificate.
+
+1. r1535_set_aside.py WORK/proj RAMDIR/mathlib-build/lib/lean MODULE > WORK/logs/set-aside.txt
+   95550 lines; RAMDIR/mathlib-build/lib/lean held 113503 files.
+2. tar -C RAMDIR/mathlib-build/lib/lean -cf - -T set-aside.txt | xz -1 -T3 > WORK/aside.tar.xz
+   real 2m0.394s  user 5m53.346s  sys 0m4.156s
+   1298420308 bytes
+3. xz -dc WORK/aside.tar.xz | tar -tf - | wc -l
+   entries=95550 expected=95550
+4. the 95550 files removed from RAMDIR
+   RAMDIR then held 1.6G (du), from 6.8G; the session's shmem charge fell from 7241056256 to
+   1677602816 bytes
+5. r1535_build.sh WORK MODULE                         (build pass 3)
+   72.628 wall_s 78.102 user_s 4.299 sys_s, build_exit=0
+   resident size of the one lean process, sampled every 10 s: 2677, 6075, 7485 MiB
+6. xz -dc WORK/aside.tar.xz | tar -C RAMDIR/mathlib-build/lib/lean -xpf -
+   restore_exit=0; 113503 files again; the archive was then deleted
+7. r1535_build.sh WORK SquarePacking                  (build pass 4)
+   14.328 wall_s, build_exit=0, six modules built, "Build completed successfully (24061 jobs)"
+
+The kernel's record of the three processes killed before step 1 (dmesg, memory cgroup):
+   pass 1: lean, anon-rss 5831796 kB, beside two other lean processes
+   pass 2: lean, anon-rss 6286432 kB, alone; then lake itself, anon-rss 257584 kB
+The session's memory limit: 14338285568 bytes.

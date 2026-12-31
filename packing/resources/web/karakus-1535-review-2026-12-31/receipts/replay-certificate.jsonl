@@ -1,0 +1,2 @@
+{"module": "SquarePacking.Finite.FineGrid.Certificate", "ok": true, "seconds": 39.49}
+{"summary": true, "modules": 1, "replayed": 1, "failed": [], "jobs": 1, "wall_seconds": 39.5, "check_program_sha256": "1cffb68bffce687b0d3f203a12d18d8c3a113cfc3c55a53717493512e8c977f8"}

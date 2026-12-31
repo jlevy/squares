@@ -1,0 +1,334 @@
+@number_le_iff : ∀ {b : ℕ∞} {L : ℝ} {n : ℕ}, 1 ≤ b → 0 ≤ L → (number b L ≤ n ↔ CanCover b n L)
+@number_attained : ∀ {b : ℕ∞}, 1 ≤ b → ∀ (L : ℝ), CanCover b (number b L) L
+@area_le_number : ∀ {b : ℕ∞} {L : ℝ}, 1 ≤ b → 0 ≤ L → L ^ 2 ≤ ↑(number b L)
+@number_le_grid : ∀ {b : ℕ∞} {L : ℝ}, 1 ≤ b → 0 < L → number b L ≤ ⌈L⌉₊ ^ 2
+@number_integer : ∀ {b : ℕ∞}, 1 ≤ b → ∀ {k : ℕ}, 0 < k → number b ↑k = k ^ 2
+@number_zero : ∀ {b : ℕ∞}, 1 ≤ b → number b 0 = 1
+@side_attained : ∀ {b : ℕ∞} {n : ℕ}, 1 ≤ b → 0 < n → CanCover b n (side b n)
+@number_le_iff_le_side : ∀ {b : ℕ∞} {n : ℕ} {L : ℝ}, 1 ≤ b → 0 < L → (number b L ≤ n ↔ L ≤ side b n)
+enlargement_isLeast : ∀ (b : ℕ∞) (k : ℕ), IsLeast ((fun ε => number b (↑k + ε)) '' Set.Ioi 0) (enlargement b k)
+@enlargement_stable : ∀ {b : ℕ∞}, 1 ≤ b → ∀ (k : ℕ), ∃ δ, 0 < δ ∧ ∀ ε ∈ Set.Ioc 0 δ, number b (↑k + ε) = enlargement b k
+@number_right : ∀ {b : ℕ∞}, 1 ≤ b → ∀ (k : ℕ), ∀ᶠ (L : ℝ) in nhdsWithin (↑k) (Set.Ioi ↑k), number b L = enlargement b k
+@enlargement_isLeast_side : ∀ {b : ℕ∞}, 1 ≤ b → ∀ (k : ℕ), IsLeast {n | ↑k < side b n} (enlargement b k)
+@side_eq_integer_iff : ∀ {b : ℕ∞} {n k : ℕ}, 1 ≤ b → (side b n = ↑k ↔ k ^ 2 ≤ n ∧ n < enlargement b k)
+@excess_le_grid_gap : ∀ {L : ℝ} {b : ℕ∞}, 1 ≤ b → 1 ≤ L → excess b L ≤ 3 * L * (↑⌈L⌉₊ - L)
+@three_orientation_upper : ∀ {L : ℝ},
+  1 ≤ L →
+    have δ := ↑⌈L⌉₊ - L;
+    excess 3 L ≤ min (3 * L * δ) (614400 * max (√L) (L ^ (3 / 5) * δ ^ (2 / 5)))
+@excess_three_fifths_upper : ∀ {L : ℝ} {b : ℕ∞}, 3 ≤ b → 1 ≤ L → excess b L ≤ 614400 * L ^ (3 / 5)
+@excess_three_fifths_isBigO : ∀ {b : ℕ∞}, 3 ≤ b → excess b =O[Filter.atTop] fun L => L ^ (3 / 5)
+excess_quadratic_lower : ∃ C > 0,
+  ∀ {b : ℕ∞} {L : ℝ}, 1 ≤ b → 1 ≤ L → L * (↑⌈L⌉₊ - L) ≤ C * (excess b L + excess b L ^ 2)
+@excess_away_from_next_integer : ∀ {δ : ℝ},
+  0 < δ → ∃ c > 0, ∀ᶠ (L : ℝ) in Filter.atTop, δ ≤ ↑⌈L⌉₊ - L → ∀ {b : ℕ∞}, 1 ≤ b → c * L ^ (3 / 5) ≤ excess b L
+excess_gap : ∃ C > 0,
+  ∀ {b : ℕ∞} {L : ℝ},
+    1 ≤ b →
+      1 ≤ L →
+        have E := excess b L;
+        L * (↑⌈L⌉₊ - L) ≤ C * (E + min (E ^ (11 / 3) / L) (E ^ (5 / 2) / √L))
+@Profile.first : ∀ {L δ : ℝ}, 0 < L → 0 ≤ δ → δ ≤ L ^ (-(5 / 8)) → envelope L δ = L * δ
+@Profile.middle : ∀ {L δ : ℝ},
+  0 < L → L ^ (-(5 / 8)) ≤ δ → δ ≤ L ^ (-(3 / 7)) → envelope L δ = L ^ (6 / 11) * δ ^ (3 / 11)
+@Profile.last : ∀ {L δ : ℝ}, 1 ≤ L → L ^ (-(3 / 7)) ≤ δ → envelope L δ = L ^ (3 / 5) * δ ^ (2 / 5)
+@Profile.transitions : ∀ {L : ℝ},
+  1 ≤ L →
+    have x := L ^ (-(5 / 8));
+    have y := L ^ (-(3 / 7));
+    envelope L x = L ^ (3 / 8) ∧
+      envelope L y = L ^ (3 / 7) ∧
+        envelope L x = L ^ (6 / 11) * x ^ (3 / 11) ∧ envelope L y = L ^ (6 / 11) * y ^ (3 / 11)
+@profile_upper : ∀ {L : ℝ}, 10 ^ 80 ≤ L → excess ⊤ L ≤ 3000000000000 * profile L
+profile_lower : ∃ C > 0, ∀ {b : ℕ∞} {L : ℝ}, 1 ≤ b → 1 ≤ L → profile L ≤ C * excess b L
+grid_order : ∃ K > 0, ∀ {L : ℝ}, 1 ≤ L → ↑⌈L⌉₊ - L ≤ L ^ (-(5 / 8)) → ↑⌈L⌉₊ ^ 2 - L ^ 2 ≤ K * excess ⊤ L
+profile_theta : excess ⊤ =Θ[Filter.atTop] profile
+@one_le_extra : ∀ {b : ℕ∞}, 1 ≤ b → ∀ (k : ℕ), 1 ≤ extra b k
+@extra_upper : ∀ {b : ℕ∞} {k : ℕ}, 3 ≤ b → 1 ≤ k → extra b k ≤ 614400 * ↑k ^ (3 / 5)
+extra_sqrt_lower : ∃ c > 0, ∀ {b : ℕ∞} {k : ℕ}, 1 ≤ b → 1 ≤ k → c * √↑k ≤ extra b k
+extra_lower : ∃ c > 0, ∀ᶠ (k : ℕ) in Filter.atTop, ∀ {b : ℕ∞}, 1 ≤ b → c * ↑k ^ (3 / 5) ≤ extra b k
+@extra_theta : ∀ {b : ℕ∞}, 3 ≤ b → extra b =Θ[Filter.atTop] fun k => ↑k ^ (3 / 5)
+@extra_not_sqrt : ∀ {b : ℕ∞}, 1 ≤ b → ¬extra b =O[Filter.atTop] fun k => √↑k
+@side_stable : ∀ {b : ℕ∞},
+  1 ≤ b →
+    ∀ {m : ℕ → ℕ},
+      ((fun k => ↑(m k)) =o[Filter.atTop] fun k => ↑k ^ (3 / 5)) → ∀ᶠ (k : ℕ) in Filter.atTop, side b (k ^ 2 + m k) = ↑k
+@half_integer : ∀ {b : ℕ∞}, 3 ≤ b → (fun k => excess b (↑k + 1 / 2)) =Θ[Filter.atTop] fun k => ↑k ^ (3 / 5)
+@sharp_upper : ∀ {L : ℝ},
+  1 ≤ L → excess ⊤ L ≤ Sharp.coefficient * (L ^ (3 / 5) * (↑⌈L⌉₊ - L) ^ (2 / 5)) + 10 ^ 13 * L ^ (11 / 20)
+@sharp_upper_relative : ∀ {α : Type u_1} {l : Filter α} {L : α → ℝ},
+  Filter.Tendsto L l Filter.atTop →
+    Filter.Tendsto (fun i => (↑⌈L i⌉₊ - L i) * L i ^ (3 / 7)) l Filter.atTop →
+      ∀ {ε : ℝ},
+        0 < ε → ∀ᶠ (i : α) in l, excess ⊤ (L i) / (L i ^ (3 / 5) * (↑⌈L i⌉₊ - L i) ^ (2 / 5)) ≤ Sharp.coefficient + ε
+@sharp_lower : ∀ {ε : ℝ},
+  0 < ε →
+    ∀ᶠ (L : ℝ) in Filter.atTop,
+      1 ≤ (↑⌈L⌉₊ - L) * L ^ (3 / 7) → (Sharp.coefficient - ε) * (L ^ (3 / 5) * (↑⌈L⌉₊ - L) ^ (2 / 5)) ≤ excess ⊤ L
+@sharp_relative : ∀ {α : Type u_1} {l : Filter α} {L : α → ℝ},
+  Filter.Tendsto L l Filter.atTop →
+    Filter.Tendsto (fun i => (↑⌈L i⌉₊ - L i) * L i ^ (3 / 7)) l Filter.atTop →
+      Filter.Tendsto (fun i => excess ⊤ (L i) / (L i ^ (3 / 5) * (↑⌈L i⌉₊ - L i) ^ (2 / 5))) l (nhds Sharp.coefficient)
+sharp_additive : (fun L => excess ⊤ L - Sharp.coefficient * (L ^ (3 / 5) * (↑⌈L⌉₊ - L) ^ (2 / 5))) =o[Filter.atTop]
+  fun L => L ^ (3 / 5)
+@excess_le_waste : ∀ {δ : ℝ},
+  0 < δ →
+    ∃ C > 0, ∀ᶠ (L : ℝ) in Filter.atTop, δ ≤ integerDistance L → ∀ {b : ℕ∞}, 3 ≤ b → excess b L ≤ C * minimumWaste L
+@waste_le_excess : ∀ {δ : ℝ},
+  0 < δ →
+    ∃ C > 0, ∀ᶠ (L : ℝ) in Filter.atTop, δ ≤ integerDistance L → ∀ {b : ℕ∞}, 1 ≤ b → minimumWaste L ≤ C * excess b L
+half_integer_comparison : ∃ D > 0,
+  ∃ F > 0,
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      ∀ {b : ℕ∞},
+        3 ≤ b →
+          have x := ↑k + 1 / 2;
+          excess b x ≤ D * minimumWaste x ∧ minimumWaste x ≤ F * excess b x
+@moving_fraction_excess_limit : ∀ {r : ℕ → ℝ} {c : ℝ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, r k ∈ Set.Ioc 0 1) →
+    Filter.Tendsto r Filter.atTop (nhds c) →
+      Filter.Tendsto (fun k => excess ⊤ (↑k + r k) / ↑k ^ (3 / 5)) Filter.atTop
+        (nhds (Sharp.coefficient * (1 - c) ^ (2 / 5)))
+@fraction_excess_relative : ∀ {r : ℕ → ℝ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, r k ∈ Set.Ioo 0 1) →
+    Filter.Tendsto (fun k => (1 - r k) * ↑k ^ (3 / 7)) Filter.atTop Filter.atTop →
+      Filter.Tendsto (fun k => excess ⊤ (↑k + r k) / ((1 - r k) ^ (2 / 5) * ↑k ^ (3 / 5))) Filter.atTop
+        (nhds Sharp.coefficient)
+Sharp.coefficient_eq_twice : Sharp.coefficient = 2 * WastedSpace.FourAngles.sideCoefficient
+@fraction_comparison : ∀ {r : ℕ → ℝ} {c : ℝ},
+  c ∈ Set.Ioo 0 1 →
+    Filter.Tendsto r Filter.atTop (nhds c) →
+      (Asymptotics.IsEquivalent Filter.atTop (fun k => excess ⊤ (↑k + r k)) fun k => minimumWaste (↑k + r k)) ∧
+        Asymptotics.IsEquivalent Filter.atTop (fun k => minimumWaste (↑k + r k)) fun k =>
+          Sharp.coefficient * (1 - c) ^ (2 / 5) * ↑k ^ (3 / 5)
+half_integer_asymptotics : (Asymptotics.IsEquivalent Filter.atTop (fun k => excess ⊤ (↑k + 1 / 2)) fun k =>
+    minimumWaste (↑k + 1 / 2)) ∧
+  Asymptotics.IsEquivalent Filter.atTop (fun k => minimumWaste (↑k + 1 / 2)) fun k =>
+    10 * (2 / 3) ^ (3 / 5) * ↑k ^ (3 / 5)
+@relative_comparison : ∀ {r : ℕ → ℝ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, r k ∈ Set.Ioo 0 1) →
+    Filter.Tendsto (fun k => (1 - r k) * ↑k ^ (3 / 7)) Filter.atTop Filter.atTop →
+      Asymptotics.IsEquivalent Filter.atTop (fun k => minimumWaste (↑k + r k)) fun k =>
+        min (2 * ↑k * r k + r k ^ 2) (excess ⊤ (↑k + r k))
+@inverse_square_waste : ∀ {k : ℕ}, 3 ≤ k → minimumWaste (↑k + 1 / ↑k ^ 2) = 2 / ↑k + 1 / ↑k ^ 4
+inverse_square_contrast : Filter.Tendsto (fun k => minimumWaste (↑k + 1 / ↑k ^ 2)) Filter.atTop (nhds 0) ∧
+  Filter.Tendsto (fun k => excess ⊤ (↑k + 1 / ↑k ^ 2) / ↑k ^ (3 / 5)) Filter.atTop (nhds Sharp.coefficient)
+extra_limit : Filter.Tendsto (fun k => extra ⊤ k / ↑k ^ (3 / 5)) Filter.atTop (nhds Sharp.coefficient)
+extra_asymptotic : Asymptotics.IsEquivalent Filter.atTop (extra ⊤) fun k => Sharp.coefficient * ↑k ^ (3 / 5)
+grid_thresholds : (Asymptotics.IsEquivalent Filter.atTop (extra ⊤) fun k => Sharp.coefficient * ↑k ^ (3 / 5)) ∧
+  (Asymptotics.IsEquivalent Filter.atTop (fun k => Sharp.coefficient * ↑k ^ (3 / 5)) fun k =>
+      2 * ↑k * (minimumSide (k ^ 2 + 1) - ↑k)) ∧
+    Asymptotics.IsEquivalent Filter.atTop (fun k => 2 * ↑k * (minimumSide (k ^ 2 + 1) - ↑k)) fun k =>
+      minimumSide (k ^ 2 + 1) ^ 2 - ↑k ^ 2
+@extra_equivalent_area : ∀ {m : ℕ → ℕ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, 1 ≤ m k) →
+    ((fun k => ↑(m k)) =o[Filter.atTop] fun k => ↑k ^ (3 / 5)) →
+      Asymptotics.IsEquivalent Filter.atTop (extra ⊤) fun k => minimumSide (k ^ 2 + m k) ^ 2 - ↑k ^ 2
+@side_relative_limit : ∀ {ι : Type u_1} {l : Filter ι} {n : ι → ℕ},
+  Filter.Tendsto n l Filter.atTop →
+    (∀ᶠ (i : ι) in l, ¬IsSquare (n i)) →
+      Filter.Tendsto (fun i => Inverse.gap (n i) * √↑(n i) ^ (3 / 7)) l Filter.atTop →
+        Filter.Tendsto (fun i => (√↑(n i) - side ⊤ (n i)) / sideCorrection (n i)) l (nhds 1)
+side_additive : (fun n => √↑n - side ⊤ n - sideCorrection n) =o[Filter.atTop] fun n => √↑n ^ (-(2 / 5))
+deletion_bounds : ∃ c > 0,
+  ∃ C > 0,
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      ∀ (m : ℕ),
+        ↑k ^ (3 / 8) ≤ ↑m →
+          m ≤ k →
+            c * deletionScale ↑k ↑m ≤ ↑(k ^ 2 - m) - side ⊤ (k ^ 2 - m) ^ 2 ∧
+              ↑(k ^ 2 - m) - side ⊤ (k ^ 2 - m) ^ 2 ≤ C * deletionScale ↑k ↑m
+few_deletions : ∃ C > 0,
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (m : ℕ),
+      1 ≤ m →
+        ↑m ≤ ↑k ^ (3 / 8) → ↑k - √↑(k ^ 2 - m) ≤ ↑k - side ⊤ (k ^ 2 - m) ∧ ↑k - side ⊤ (k ^ 2 - m) ≤ C * ↑k ^ (-(5 / 8))
+one_deletion : ∃ C > 0,
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ↑k - √↑(k ^ 2 - 1) ≤ ↑k - side ⊤ (k ^ 2 - 1) ∧ ↑k - side ⊤ (k ^ 2 - 1) ≤ C * ↑k ^ (-(5 / 8))
+WastedSpace.first_extra_limit : Filter.Tendsto (fun k => ↑k ^ (2 / 5) * (minimumSide (k ^ 2 + 1) - ↑k)) Filter.atTop
+  (nhds WastedSpace.FourAngles.sideCoefficient)
+@WastedSpace.critical_count_limit : ∀ {m : ℕ → ℕ} {b : ℝ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, 1 ≤ m k) →
+    Filter.Tendsto (fun k => ↑(m k) / ↑k ^ (3 / 5)) Filter.atTop (nhds b) →
+      Filter.Tendsto (fun k => ↑k ^ (2 / 5) * (minimumSide (k ^ 2 + m k) - ↑k)) Filter.atTop
+          (nhds (WastedSpace.FourAngles.sideCoefficient + b / 2)) ∧
+        Filter.Tendsto (fun k => ↑k ^ (2 / 5) * (WastedSpace.CompressionAngles.side 4 (k ^ 2 + m k) - ↑k)) Filter.atTop
+          (nhds (WastedSpace.FourAngles.sideCoefficient + b / 2))
+@WastedSpace.moving_fraction_waste_limits : ∀ {r : ℕ → ℝ} {c : ℝ},
+  0 < c →
+    (∀ᶠ (k : ℕ) in Filter.atTop, r k ∈ Set.Icc 0 1) →
+      Filter.Tendsto r Filter.atTop (nhds c) →
+        Filter.Tendsto (fun k => minimumWaste (↑k + r k) / ↑k ^ (3 / 5)) Filter.atTop
+            (nhds (WastedSpace.FourAngles.coefficientAt c)) ∧
+          Filter.Tendsto (fun k => WastedSpace.orientationWaste 4 (↑k + r k) / ↑k ^ (3 / 5)) Filter.atTop
+            (nhds (WastedSpace.FourAngles.coefficientAt c))
+@WastedSpace.BelowInteger.relative_waste : ∀ {r : ℕ → ℝ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, r k ∈ Set.Ico 0 1) →
+    Filter.Tendsto (fun k => (1 - r k) * ↑k ^ (3 / 7)) Filter.atTop Filter.atTop →
+      Asymptotics.IsEquivalent Filter.atTop (fun k => minimumWaste (↑k + r k)) fun k =>
+        min (2 * ↑k * r k + r k ^ 2) (WastedSpace.FourAngles.coefficientAt (r k) * ↑k ^ (3 / 5))
+minimumWaste_away_from_integers : ∃ c > 0,
+  ∀ {δ x : ℝ}, 0 < δ → 1 / δ ≤ x → δ ≤ integerDistance x → c * δ ^ (3 / 5) * x ^ (3 / 5) ≤ minimumWaste x
+@WastedSpace.minimumWaste_three_fifths_upper : ∀ {L : ℝ}, 2000 ^ 5 ≤ L → minimumWaste L ≤ 1800 * L ^ (3 / 5)
+@three_orientation_upper : ∀ {L : ℝ},
+  (1 : ℝ) ≤ L →
+    have δ := (↑⌈L⌉₊ : ℝ) - L;
+    excess (3 : ℕ∞) L ≤ min ((3 : ℝ) * L * δ) ((614400 : ℝ) * max (√L) (L ^ (3 / 5 : ℝ) * δ ^ (2 / 5 : ℝ)))
+@excess_three_fifths_upper : ∀ {L : ℝ} {b : ℕ∞},
+  (3 : ℕ∞) ≤ b → (1 : ℝ) ≤ L → excess b L ≤ (614400 : ℝ) * L ^ (3 / 5 : ℝ)
+@excess_three_fifths_isBigO : ∀ {b : ℕ∞}, (3 : ℕ∞) ≤ b → excess b =O[Filter.atTop] fun (L : ℝ) => L ^ (3 / 5 : ℝ)
+profile_theta : excess ⊤ =Θ[Filter.atTop] profile
+@extra_theta : ∀ {b : ℕ∞}, (3 : ℕ∞) ≤ b → extra b =Θ[Filter.atTop] fun (k : ℕ) => (↑k : ℝ) ^ (3 / 5 : ℝ)
+@extra_not_sqrt : ∀ {b : ℕ∞}, (1 : ℕ∞) ≤ b → ¬extra b =O[Filter.atTop] fun (k : ℕ) => √(↑k : ℝ)
+@sharp_upper : ∀ {L : ℝ},
+  (1 : ℝ) ≤ L →
+    excess ⊤ L ≤
+      Sharp.coefficient * (L ^ (3 / 5 : ℝ) * ((↑⌈L⌉₊ : ℝ) - L) ^ (2 / 5 : ℝ)) + (10 : ℝ) ^ (13 : ℕ) * L ^ (11 / 20 : ℝ)
+@sharp_lower : ∀ {ε : ℝ},
+  (0 : ℝ) < ε →
+    ∀ᶠ (L : ℝ) in Filter.atTop,
+      (1 : ℝ) ≤ ((↑⌈L⌉₊ : ℝ) - L) * L ^ (3 / 7 : ℝ) →
+        (Sharp.coefficient - ε) * (L ^ (3 / 5 : ℝ) * ((↑⌈L⌉₊ : ℝ) - L) ^ (2 / 5 : ℝ)) ≤ excess ⊤ L
+@sharp_relative : ∀ {α : Type u_1} {l : Filter α} {L : α → ℝ},
+  Filter.Tendsto L l Filter.atTop →
+    Filter.Tendsto (fun (i : α) => ((↑⌈L i⌉₊ : ℝ) - L i) * L i ^ (3 / 7 : ℝ)) l Filter.atTop →
+      Filter.Tendsto (fun (i : α) => excess ⊤ (L i) / (L i ^ (3 / 5 : ℝ) * ((↑⌈L i⌉₊ : ℝ) - L i) ^ (2 / 5 : ℝ))) l
+        (nhds Sharp.coefficient)
+sharp_additive : (fun (L : ℝ) =>
+    excess ⊤ L - Sharp.coefficient * (L ^ (3 / 5 : ℝ) * ((↑⌈L⌉₊ : ℝ) - L) ^ (2 / 5 : ℝ))) =o[Filter.atTop]
+  fun (L : ℝ) => L ^ (3 / 5 : ℝ)
+@excess_le_waste : ∀ {δ : ℝ},
+  (0 : ℝ) < δ →
+    ∃ C > (0 : ℝ),
+      ∀ᶠ (L : ℝ) in Filter.atTop, δ ≤ integerDistance L → ∀ {b : ℕ∞}, (3 : ℕ∞) ≤ b → excess b L ≤ C * minimumWaste L
+@waste_le_excess : ∀ {δ : ℝ},
+  (0 : ℝ) < δ →
+    ∃ C > (0 : ℝ),
+      ∀ᶠ (L : ℝ) in Filter.atTop, δ ≤ integerDistance L → ∀ {b : ℕ∞}, (1 : ℕ∞) ≤ b → minimumWaste L ≤ C * excess b L
+@fraction_comparison : ∀ {r : ℕ → ℝ} {c : ℝ},
+  c ∈ Set.Ioo (0 : ℝ) (1 : ℝ) →
+    Filter.Tendsto r Filter.atTop (nhds c) →
+      (Asymptotics.IsEquivalent Filter.atTop (fun (k : ℕ) => excess ⊤ ((↑k : ℝ) + r k)) fun (k : ℕ) =>
+          minimumWaste ((↑k : ℝ) + r k)) ∧
+        Asymptotics.IsEquivalent Filter.atTop (fun (k : ℕ) => minimumWaste ((↑k : ℝ) + r k)) fun (k : ℕ) =>
+          Sharp.coefficient * ((1 : ℝ) - c) ^ (2 / 5 : ℝ) * (↑k : ℝ) ^ (3 / 5 : ℝ)
+half_integer_asymptotics : (Asymptotics.IsEquivalent Filter.atTop (fun (k : ℕ) => excess ⊤ ((↑k : ℝ) + (1 / 2 : ℝ)))
+    fun (k : ℕ) => minimumWaste ((↑k : ℝ) + (1 / 2 : ℝ))) ∧
+  Asymptotics.IsEquivalent Filter.atTop (fun (k : ℕ) => minimumWaste ((↑k : ℝ) + (1 / 2 : ℝ))) fun (k : ℕ) =>
+    (10 : ℝ) * (2 / 3 : ℝ) ^ (3 / 5 : ℝ) * (↑k : ℝ) ^ (3 / 5 : ℝ)
+@relative_comparison : ∀ {r : ℕ → ℝ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, r k ∈ Set.Ioo (0 : ℝ) (1 : ℝ)) →
+    Filter.Tendsto (fun (k : ℕ) => ((1 : ℝ) - r k) * (↑k : ℝ) ^ (3 / 7 : ℝ)) Filter.atTop Filter.atTop →
+      Asymptotics.IsEquivalent Filter.atTop (fun (k : ℕ) => minimumWaste ((↑k : ℝ) + r k)) fun (k : ℕ) =>
+        min ((2 : ℝ) * (↑k : ℝ) * r k + r k ^ (2 : ℕ)) (excess ⊤ ((↑k : ℝ) + r k))
+inverse_square_contrast : Filter.Tendsto (fun (k : ℕ) => minimumWaste ((↑k : ℝ) + (1 : ℝ) / (↑k : ℝ) ^ (2 : ℕ)))
+    Filter.atTop (nhds (0 : ℝ)) ∧
+  Filter.Tendsto (fun (k : ℕ) => excess ⊤ ((↑k : ℝ) + (1 : ℝ) / (↑k : ℝ) ^ (2 : ℕ)) / (↑k : ℝ) ^ (3 / 5 : ℝ))
+    Filter.atTop (nhds Sharp.coefficient)
+extra_limit : Filter.Tendsto (fun (k : ℕ) => extra ⊤ k / (↑k : ℝ) ^ (3 / 5 : ℝ)) Filter.atTop (nhds Sharp.coefficient)
+grid_thresholds : (Asymptotics.IsEquivalent Filter.atTop (extra ⊤) fun (k : ℕ) =>
+    Sharp.coefficient * (↑k : ℝ) ^ (3 / 5 : ℝ)) ∧
+  (Asymptotics.IsEquivalent Filter.atTop (fun (k : ℕ) => Sharp.coefficient * (↑k : ℝ) ^ (3 / 5 : ℝ)) fun (k : ℕ) =>
+      (2 : ℝ) * (↑k : ℝ) * (minimumSide (k ^ (2 : ℕ) + (1 : ℕ)) - (↑k : ℝ))) ∧
+    Asymptotics.IsEquivalent Filter.atTop
+      (fun (k : ℕ) => (2 : ℝ) * (↑k : ℝ) * (minimumSide (k ^ (2 : ℕ) + (1 : ℕ)) - (↑k : ℝ))) fun (k : ℕ) =>
+      minimumSide (k ^ (2 : ℕ) + (1 : ℕ)) ^ (2 : ℕ) - (↑k : ℝ) ^ (2 : ℕ)
+@extra_equivalent_area : ∀ {m : ℕ → ℕ},
+  (∀ᶠ (k : ℕ) in Filter.atTop, (1 : ℕ) ≤ m k) →
+    ((fun (k : ℕ) => (↑(m k) : ℝ)) =o[Filter.atTop] fun (k : ℕ) => (↑k : ℝ) ^ (3 / 5 : ℝ)) →
+      Asymptotics.IsEquivalent Filter.atTop (extra ⊤) fun (k : ℕ) =>
+        minimumSide (k ^ (2 : ℕ) + m k) ^ (2 : ℕ) - (↑k : ℝ) ^ (2 : ℕ)
+side_additive : (fun (n : ℕ) => √(↑n : ℝ) - side ⊤ n - sideCorrection n) =o[Filter.atTop] fun (n : ℕ) =>
+  √(↑n : ℝ) ^ (-(2 / 5 : ℝ))
+deletion_bounds : ∃ c > (0 : ℝ),
+  ∃ C > (0 : ℝ),
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      ∀ (m : ℕ),
+        (↑k : ℝ) ^ (3 / 8 : ℝ) ≤ (↑m : ℝ) →
+          m ≤ k →
+            c * deletionScale (↑k : ℝ) (↑m : ℝ) ≤ (↑(k ^ (2 : ℕ) - m) : ℝ) - side ⊤ (k ^ (2 : ℕ) - m) ^ (2 : ℕ) ∧
+              (↑(k ^ (2 : ℕ) - m) : ℝ) - side ⊤ (k ^ (2 : ℕ) - m) ^ (2 : ℕ) ≤ C * deletionScale (↑k : ℝ) (↑m : ℝ)
+@[reducible] def SquarePacking.Point : Type :=
+ℝ × ℝ
+def SquarePacking.rect : ℝ → ℝ → Set Point :=
+fun a b => Set.Icc (0 : ℝ) a ×ˢ Set.Icc (0 : ℝ) b
+structure SquarePacking.UnitSquare : Type
+number of parameters: 0
+fields:
+  SquarePacking.UnitSquare.center : Point
+  SquarePacking.UnitSquare.angle : ℝ
+constructor:
+  SquarePacking.UnitSquare.mk (center : Point) (angle : ℝ) : UnitSquare
+def SquarePacking.UnitSquare.coord : UnitSquare → Point → Point :=
+fun q p =>
+  ((p.1 - q.center.1) * Real.cos q.angle + (p.2 - q.center.2) * Real.sin q.angle,
+    -(p.1 - q.center.1) * Real.sin q.angle + (p.2 - q.center.2) * Real.cos q.angle)
+def SquarePacking.UnitSquare.closedTile : UnitSquare → Set Point :=
+fun q => q.coord ⁻¹' Set.Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ) ×ˢ Set.Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ)
+def SquarePacking.UnitSquare.openTile : UnitSquare → Set Point :=
+fun q => q.coord ⁻¹' Set.Ioo (-(1 / 2 : ℝ)) (1 / 2 : ℝ) ×ˢ Set.Ioo (-(1 / 2 : ℝ)) (1 / 2 : ℝ)
+def SquarePacking.orientation : ℝ → Real.Angle :=
+fun θ => ↑((4 : ℝ) * θ)
+def SquarePacking.SquareCovering.Covers.{u_1} : {ι : Type u_1} → (ι → UnitSquare) → Set Point → Prop :=
+fun {ι} tile U => ∀ p ∈ U, ∃ i, p ∈ (tile i).closedTile
+def SquarePacking.SquareCovering.UsesAtMost.{u_1} : {ι : Type u_1} → (ι → UnitSquare) → ℕ∞ → Prop :=
+fun {ι} tile b => (Set.range fun i => orientation (tile i).angle).encard ≤ b
+def SquarePacking.SquareCovering.CanCover : ℕ∞ → ℕ → ℝ → Prop :=
+fun b n L => ∃ tile, Covers tile (rect L L) ∧ UsesAtMost tile b
+def SquarePacking.SquareCovering.number : ℕ∞ → ℝ → ℕ :=
+fun b L => sInf {n | CanCover b n L}
+def SquarePacking.SquareCovering.excess : ℕ∞ → ℝ → ℝ :=
+fun b L => ↑(number b L) - L ^ (2 : ℕ)
+def SquarePacking.SquareCovering.side : ℕ∞ → ℕ → ℝ :=
+fun b n => sSup (insert (0 : ℝ) {L | (0 : ℝ) < L ∧ CanCover b n L})
+def SquarePacking.SquareCovering.enlargement : ℕ∞ → ℕ → ℕ :=
+fun b k => sInf ((fun ε => number b (↑k + ε)) '' Set.Ioi (0 : ℝ))
+def SquarePacking.SquareCovering.extra : ℕ∞ → ℕ → ℝ :=
+fun b k => ↑(enlargement b k) - ↑k ^ (2 : ℕ)
+def SquarePacking.SquareCovering.envelope : ℝ → ℝ → ℝ :=
+fun L δ => min (L * δ) (max (L ^ (6 / 11 : ℝ) * δ ^ (3 / 11 : ℝ)) (L ^ (3 / 5 : ℝ) * δ ^ (2 / 5 : ℝ)))
+def SquarePacking.SquareCovering.profile : ℝ → ℝ :=
+fun L => envelope L (↑⌈L⌉₊ - L)
+def SquarePacking.SquareCovering.Sharp.coefficient : ℝ :=
+(20 : ℝ) / (3 : ℝ) ^ (3 / 5 : ℝ)
+def SquarePacking.SquareCovering.Inverse.q : ℕ → ℝ :=
+fun n => √↑n
+def SquarePacking.SquareCovering.Inverse.offset : ℕ → ℝ :=
+fun n => Inverse.q n - ↑⌊Inverse.q n⌋₊
+def SquarePacking.SquareCovering.Inverse.gap : ℕ → ℝ :=
+fun n => (1 : ℝ) - Inverse.offset n
+def SquarePacking.SquareCovering.Inverse.unitScale : ℕ → ℝ :=
+fun n => Inverse.q n ^ (-(2 / 5 : ℝ))
+def SquarePacking.SquareCovering.Inverse.scale : ℕ → ℝ :=
+fun n => Inverse.unitScale n * Inverse.gap n ^ (2 / 5 : ℝ)
+def SquarePacking.SquareCovering.sideCorrection : ℕ → ℝ :=
+fun n => min (Inverse.offset n) (Sharp.coefficient / (2 : ℝ) * Inverse.scale n)
+def SquarePacking.SquareCovering.deletionScale : ℝ → ℝ → ℝ :=
+fun k m => max ((k * m) ^ (3 / 11 : ℝ)) (k ^ (1 / 5 : ℝ) * m ^ (2 / 5 : ℝ))
+structure SquarePacking.Packing.{u_1} (ι : Type u_1) (a b : ℝ) : Type u_1
+number of parameters: 3
+fields:
+  SquarePacking.Packing.tile : ι → UnitSquare
+  SquarePacking.Packing.contained : ∀ (i : ι), (self.tile i).closedTile ⊆ rect a b
+  SquarePacking.Packing.disjoint : Pairwise fun i j => Disjoint (self.tile i).openTile (self.tile j).openTile
+constructor:
+  SquarePacking.Packing.mk.{u_1} {ι : Type u_1} {a b : ℝ} (tile : ι → UnitSquare)
+    (contained : ∀ (i : ι), (tile i).closedTile ⊆ rect a b)
+    (disjoint : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) : Packing ι a b
+def SquarePacking.packingNumber : ℝ → ℝ → ℕ :=
+fun a b => Nat.findGreatest (fun n => Nonempty (Packing (Fin n) a b)) ⌊a * b⌋₊
+def SquarePacking.minimumWaste : ℝ → ℝ :=
+fun x => x * x - ↑(packingNumber x x)
+def SquarePacking.feasibleSides : ℕ → Set ℝ :=
+fun n => {x | (0 : ℝ) ≤ x ∧ Nonempty (Packing (Fin n) x x)}
+def SquarePacking.minimumSide : ℕ → ℝ :=
+fun n => sInf (feasibleSides n)
+def SquarePacking.integerDistance : ℝ → ℝ :=
+fun x => |x - ↑(round x)|
+def SquarePacking.WastedSpace.FourAngles.sideCoefficient : ℝ :=
+(10 / 3 : ℝ) * (3 : ℝ) ^ (2 / 5 : ℝ)
+def SquarePacking.WastedSpace.FourAngles.scaleFactor : ℝ → ℝ :=
+fun Δ => (12 : ℝ) * √(2 : ℝ) * Δ
+def SquarePacking.WastedSpace.FourAngles.coefficientAt : ℝ → ℝ :=
+fun r => (10 / 3 : ℝ) * WastedSpace.FourAngles.scaleFactor ((1 : ℝ) - r) ^ (2 / 5 : ℝ)

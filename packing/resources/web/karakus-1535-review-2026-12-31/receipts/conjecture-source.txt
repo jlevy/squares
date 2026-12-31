@@ -1,0 +1,10 @@
+url: https://www.wfnmc.org/mc20101.pdf
+cited_by: issue 1535, as "#page=10" (Problem 5 and Conjecture 14, pp. 36-37)
+fetched: 2026-12-31T17:08:13Z, once, HTTP 200
+bytes: 213940
+sha256: 9bc3813f50d17f410565292498d2fb57e4669a06a2d1a72239c13c3b51357aa9
+pages: 12 (file page 10 is printed page 36, file page 11 is printed page 37)
+title: Alexander Soifer, "Building a Bridge III: from Problems of Mathematical Olympiads to Open Problems of Mathematics"
+journal: Mathematics Competitions, Vol 23 No 1, 2010, pp. 27-38 (World Federation of National Mathematics Competitions)
+licence: none stated in the file
+retained: no

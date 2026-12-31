@@ -1,0 +1,24 @@
+{
+ "Axioms": {
+  "checks": 3126,
+  "passed_under_A": 3057,
+  "passed_under_B": 1082,
+  "passed_only_under_B": 69,
+  "passed_under_neither": [],
+  "errors_outside_any_check_A": [],
+  "errors_outside_any_check_B_count": 0,
+  "covering_checks": 299,
+  "covering_checks_passed_under_A": 299
+ },
+ "Signatures": {
+  "checks": 1029,
+  "passed_under_A": 1024,
+  "passed_under_B": 267,
+  "passed_only_under_B": 5,
+  "passed_under_neither": [],
+  "errors_outside_any_check_A": [],
+  "errors_outside_any_check_B_count": 38,
+  "covering_checks": 105,
+  "covering_checks_passed_under_A": 105
+ }
+}
