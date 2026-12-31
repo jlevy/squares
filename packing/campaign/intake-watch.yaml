@@ -6589,3 +6589,142 @@ repositories:
       `--name-status` and `--name-only` from 217779a to 4eae415, a search of that diff's
       text, and `git rev-parse` of the trees. Not imported, nothing retained, nothing
       run.
+  # The records lane of 31 December 2026 for the watch read of Karakuş's square covering
+  # commit (lane-w098, think-layt, under think-pinx): the reads of main through #1533, of
+  # Hakkush-07/square-packing past 6628225, and of Mira-Cult/math through ten more
+  # commits of logic.
+  - url: https://github.com/jlevy/squares
+    read_through: c30efe20d4c5c93e3aeceb51a29020bc12b2b663
+    read_on: '2026-12-31'
+    note: >-
+      Main through #1533: the five commits past the 487425353e read (four by Claude, one
+      by Joshua Levy), whose first-parent history is one merge. #1533 (c30efe20d4,
+      13:36:35Z on 31 December 2026) enters #1532 in the requests record as withdrawn,
+      reads the comment of 31 December on #1485 into its entry, adds watch reads of main,
+      of JoostdeWinter/square-packing and of Mira-Cult/math, and adds its release
+      record: 3 files, 367 lines added and 1 removed, all under packing/campaign/ and
+      packing/release-records/. results.yaml, the case records, the evidence and every
+      packet are unchanged, and none of the commits carries a report from outside the
+      project that the record lacks. Nothing to import. Read by `git log
+      --first-parent`, `git rev-list --count`, `git diff --shortstat` and `--stat` from
+      487425353e to c30efe20d4.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 098ae007992d0569d616e00ca7e20a57f3987fcb
+    read_on: '2026-12-31'
+    bead: think-wctf
+    note: >-
+      One commit past the 6628225 read, which is its parent: the head 098ae00 (12:57:14Z
+      on 31 December 2026, "square covering", by Hakkush-07), 396 files, 44,436 lines
+      added and 193 removed; 345 files are new and 51 changed. It opens a new subject,
+      covering a square with unit squares: N(L) is the fewest closed unit squares, free
+      to turn, overlap and cross the walls, whose union contains [0,L]^2, C(L) = N(L) −
+      L^2 the excess, Δ = ⌈L⌉ − L. New are 335 Lean files (SquarePacking/SquareCovering.lean
+      and 334 under SquarePacking/SquareCovering/, 36,958 lines), two working manuscripts
+      in LaTeX and PDF, each "prepared with AI assistance", two documents and a figure,
+      three files under verification/external/square-covering/, and 2,551 lines added to
+      verification/Signatures.lean, Axioms.lean and Imports.lean with none removed.
+
+      What it claims, as stated and not checked. Covering a square with unit squares:
+      Theorem 1, uniformly for large nonintegral L, C(L) ≍ LΔ for 0 < Δ ≤ L^(−5/8),
+      L^(6/11) Δ^(3/11) for L^(−5/8) ≤ Δ ≤ L^(−3/7) and L^(3/5) Δ^(2/5) for L^(−3/7) ≤ Δ <
+      1 (Lean profile_theta); Theorem 2, with at most three orientations, C(L) ≤ C^(3)(L)
+      ≪ min{LΔ, max(√L, L^(3/5) Δ^(2/5))}, so C(k + 1/2) ≍ k^(3/5) and Π(k) − k^2 ≍
+      k^(3/5) for Π(k) = min over ε > 0 of N(k + ε), which it says "rules out the
+      square-root prediction of Karabash and Soifer" (Lean three_orientation_upper,
+      extra_theta, extra_not_sqrt, and excess_three_fifths_upper: C ≤ 614400 L^(3/5) for
+      every L ≥ 1). The leading cost of covering a square: Theorem "Sharp excess", C(L) =
+      K L^(3/5) Δ^(2/5) + o(L^(3/5)) with K = 20/3^(3/5) = 10.345637…, and the ratio tends
+      to K when Δ L^(3/7) → ∞ (Lean sharp_additive, sharp_relative, and sharp_upper: C(L)
+      ≤ K L^(3/5) Δ^(2/5) + 10^13 L^(11/20) for L ≥ 1); Theorem "Inverse law", for S(n)
+      the largest side n tiles cover, √n − S(n) = min{r, (K/2) t} + o(n^(−1/5)) with r =
+      √n − ⌊√n⌋ and t = n^(−1/5) (1 − r)^(2/5) (Lean side_additive), and with k^2 − m
+      tiles, k^(3/8) ≤ m ≤ k, an unused area of order max{(km)^(3/11), k^(1/5) m^(2/5)}
+      (deletion_bounds). All of that is covering.
+
+      Its statements that involve packing are comparisons, in section 8 of the second
+      manuscript and the documents: C and W within constant factors of each other away
+      from integers (Lean excess_le_waste, waste_le_excess, half_integer_comparison);
+      W(k + r_k) ~ C(k + r_k) ~ K (1 − r)^(2/5) k^(3/5) for r_k → r in (0, 1)
+      (fraction_comparison); W(L) ~ min{2k r_k + r_k^2, C(L)} when (1 − r_k) k^(3/7) → ∞
+      (relative_comparison); at L = k + k^(−2) the waste is 2/k + k^(−4) for k ≥ 3 while
+      C(L) ~ K k^(3/5) (inverse_square_contrast); and Π(k) − k^2 ~ K k^(3/5) ~ 2k (s(k^2
+      + 1) − k) ~ s(k^2 + m)^2 − k^2 for every eventually positive m = o(k^(3/5))
+      (grid_thresholds, extra_equivalent_area). The packing half of each is on main and
+      is not proved anew here: s(k^2 + 1) − k ~ A k^(−2/5) with A = 10/3^(3/5) = K/2 and
+      the fixed-fraction limit of W are consequences A-047 lists (#1491, review-audited
+      at 67b915f), s(k^2 + 1)^2 − k^2 ~ 2A k^(3/5) is the first multiplied by s(k^2 + 1) +
+      k ~ 2k, and the manuscript takes it from the source's earlier paper The first extra
+      square and the waste transition and from first_extra_limit and critical_count_limit
+      in SquarePacking/WastedSpace/Transition.lean, a file this commit does not change
+      and whose two theorems the review of #1491 names. The commit states no new or
+      changed bound on s(n), W(x) or c*(k), no packing and no count.
+
+      The covering claims have no issue, and the record does hold the problem: G-021 gives
+      Wang, Dong and Li's C(x) ≤ (16√2 + 38) x^(5/8) as the best valid bound and says "no
+      valid O(x^{3/5}) proof for covering waste C(x) is on record", and Q-008 asks whether
+      C(x) = O(x^(3/5)) and whether C(x) = Θ(W(x)) away from integers. The manuscripts
+      cite Q-008, A-047 and A-051 of this project's asymptotics page, #1491, #1505, #1506
+      and the review of #1506 on main, and claim both halves of Q-008. So this is a find
+      for an import and not a read with nothing in it: think-wctf holds it, open and
+      unclaimed, for the owner to decide between a packet at 098ae00 with a review, and
+      a read only.
+
+      The 34 changed files under SquarePacking/WastedSpace/SharpWaste/ (422 lines added,
+      189 removed; none renamed, added or removed) generalize lemmas of the packing proof
+      so that the covering proof can use them. Charging/Tube.lean gives the structure Tube
+      two parameters, a velocity field and a section reading, whose defaults are the
+      packing ones, and 17 of the files name the new parameter; SlopeFit, SectionTransport,
+      PairTransport, HorizontalTrace, HorizontalCharacter, VerticalTest, ColumnModel and
+      ProfileDistance keep each theorem under its name and add a variant with a weaker
+      hypothesis (window_slope_bounded, compare_slopes_bounded, pair_transport_bounded,
+      transported_fit_bounded, integrableOn_sectionError_bounded, and five ending
+      _of_measurable or _of_integrable), such as a bound ‖H y‖ ≤ M in place of ‖H y‖ = 1;
+      Charging/Trimmed.lean proves order from a new lemma overlap, which holds for a
+      cover too; and TurnKernel.lean changes one definition:
+      angleKernel is now the mean of the old kernel, renamed turnAverage, and its
+      reflection in the diagonal, with a new angleKernel_swap. No file under
+      SquarePacking/Deficiency, SquarePacking/Finite, results/ or elsewhere under
+      WastedSpace changes, and no line of verification/Signatures.lean or Axioms.lean is
+      removed or altered, so the source's own checks of uniform_row_waste (A-047),
+      minimumWaste_three_fifths_upper (A-048), SharpLimit.grid_liminf (A-049) and
+      SharpLimit.grid_limit (A-050) read as they did. No theorem that an entry or packet
+      on main pins changes its statement: the pins are commits, 258736fc for #1117,
+      07ca7183 for #1144, 67b915f for #1491 to #1494 and fb09846 for #1505, and none
+      moves. What does change is the proof below two of them at the head. Four modules
+      under SquarePacking/Deficiency/ (MovingWindows/Separation and Smooth,
+      WallEndpoints/Error and Model) import four of the changed files directly, and the
+      sharp-waste proof behind A-047 is built on that directory, so a build or review
+      made at 098ae00 would not be a build or
+      review of the trees that think-hxer (the build at 67b915f), think-6eev and
+      think-is5b (#1505 at fb09846) own; those stay at their pins. think-mbrl's claims
+      are untouched. Read from a blobless clone made without a checkout of the root, by
+      `git ls-remote`, `git log`, `git show --stat`, `git diff --shortstat`, `--numstat`
+      and `--name-status` from 6628225 to 098ae00, the abstracts, introductions, theorems
+      and bibliographies of the two manuscripts, the READMEs and changed documents, the
+      diff of the 34 files, and the statements of the Lean theorems named above;
+      nothing retained, nothing built, nothing run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 4d50c47eefc64695810e513201d3ddbe1d159ccb
+    read_on: '2026-12-31'
+    bead: think-x05n
+    note: >-
+      Ten commits past the 4eae415 read, which is the parent of the first, all by
+      mira-aegis on 31 December 2026 and none a merge, from 27f3af8 (13:13:47Z, "Release
+      verified textbook Buchholz proof-theory adapter for Π¹₁-CA plus bar induction") to
+      the head 4d50c47 (13:46:20Z, "Release exact controlled reflection, canonical literal
+      PRA collapse, and closed coded model proofs"). By `git diff --shortstat` they
+      change 164 files, 11,208 lines added and 689 removed, 98 of them new: 156 under
+      lean/ (stock-provability, parameter-free-readers, the adapters under
+      ordinal-analysis-adapters, graded-clock-reflection, pa-logic, l2-logic and others)
+      and 8 under notes/logic/arithmetic-clock-calibration/. That is proof theory and
+      ordinal analysis, with nothing for this record: no changed path matches geometry,
+      packing or square, and the diff's text does not contain "packing"; its one line
+      with "square" is a comment on "square-pair graph coordinates". The trees of
+      notes/geometry/ (cbd0229) and of notes/geometry/unit-square-packing-18/ (e312d2e)
+      are as at the reads above, so the source of T-383 and of the seven-tilt layout whose
+      import think-x05n owns is unchanged. No bound changes. One read: the repository
+      pushes several times an hour, and a later head is left to the next sweep. Read
+      from a blobless clone made without a checkout, by `git ls-remote`, `git log`, `git
+      rev-list --count`, `git diff --shortstat`, `--name-status` and `--name-only` from
+      4eae415 to 4d50c47, a search of that diff's text, and `git rev-parse` of the trees.
+      Not imported, nothing retained, nothing run.

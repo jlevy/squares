@@ -67393,6 +67393,18 @@ issues:
     review-audited (think-is5b, sound, 0 blocking/major/minor, 1,168 modules 0 escapes,
     five unmentioned K(d) corollaries verified), links live asymptotics.html anchors and the
     Stage 4 review on main, and names think-6eev and think-kqi1; read_through moves to it.
+
+    Watch read of 31 December 2026 (lane-w098, think-layt, under think-pinx; no state of
+    this entry changes). The source's next commit but one, 098ae00 ("square covering",
+    12:57:14Z on 31 December 2026), changes 34 files under
+    SquarePacking/WastedSpace/SharpWaste/, four of which modules under
+    SquarePacking/Deficiency/ import directly. It changes no file under
+    SquarePacking/Deficiency/ and removes or alters no line of
+    verification/Signatures.lean or Axioms.lean, so the statements of this issue's
+    theorems read as at the pin, and the pin fb09846, which the packet, think-6eev's build
+    and think-is5b's review are of, does not move. The read in intake-watch.yaml through
+    098ae00 says what changed; the commit's own subject, covering a square with unit
+    squares, is held on think-wctf.
 - number: 1506
   title: 'Three-phase bounds for W_2(k - delta) across (0, 1/2] with explicit constants (Q-004, Q-005, Q-010, and intermediate phase): registration request'
   author: lixc21
