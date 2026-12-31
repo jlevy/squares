@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 385
+version: 386
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -208,7 +208,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T03:25:15.138Z
+updated_at: 2026-12-31T03:48:59.840Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -460,3 +460,13 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
 - Owner questions (review): rung given producer != checker author and tight tuning; which 54 claim is
   recorded; supersession of T-534 at 53/54 and how de Winter is shown; lineage wording; credit name and AI
   disclosure; licence before registering; whether each small raise is reviewed as it comes.
+
+## 31 Dec ~04:35Z
+
+- PR 1528 merged (records, lane-rec1231b, head f0c7838b, 16 success / 43 skipped, packing-required success,
+  clean, three files): issue 1526 at triage pending, import bead think-5d6y, review bead think-00o7 listed;
+  issue 1524's comment as key n54-lower-bound-weighted-lines-revision-2 under think-9h4f; watch read of
+  main through 64f0ae41. Main at 57: T-438, s(57) > 3957/500 strict (Karakus, V3/C3), both lanes.
+  Manishearth/agentic-math head f63d0413 is already past the pin 28c6d3c; by the issue's own account
+  neither of its CI runs is of the pinned commit. Watching that repository sooner: owner's question.
+  think-vgyv closed. Review think-00o7 still running.
