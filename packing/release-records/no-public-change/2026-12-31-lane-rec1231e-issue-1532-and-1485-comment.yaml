@@ -1,0 +1,25 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records lane rec1231e of 31 December 2026 (lane-rec1231e, think-xo60, under think-pinx):
+  enters #1532 in packing/campaign/result-requests.yaml as closed by its reporter, who
+  withdrew the request, with its one result not registered and not queued, since main
+  already held T-581's smaller side at 530; reads the author's comment of 12:32:54Z on
+  #1485 into that issue's entry as stated and not checked, moving its read_through; and
+  adds three watch reads to packing/campaign/intake-watch.yaml, of main, of
+  JoostdeWinter/square-packing and of Mira-Cult/math. No register entry, evidence entry,
+  rung, case record, house, drawing, verified lane, reply or n = 11 bound changes: T-581
+  stays the upper bound at 530 and T-576 stays reported at V0/C0, and no paper's
+  methods, citations or layout change. Measured at 04e0cd44e6, the head of the records,
+  against origin/main 487425353e: devtools.compare_paper_renders rendered each paper
+  into empty site directories, the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with main's copies of the two changed
+  files swapped in. All four papers are byte-identical across the three renders, the
+  explainer's 55 files and 43 for each of the others; release impact names only the
+  survey, through the requests record. The site deploys continuously from main and needs
+  no disposition (think-wdqo). No PDF is printed, and every paper keeps its version.
