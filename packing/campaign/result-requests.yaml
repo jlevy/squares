@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-30'
+last_reviewed: '2026-12-31'
 issues:
 - number: 420
   title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -68034,3 +68034,179 @@ issues:
     reference for T-550's tables. As facts at 11:29Z on 30 December: the issue carries
     the intake label, added from the jlevy account at 09:56:11Z, and has no comment; the
     acknowledgement stays owed, and this lane posted nothing.
+- number: 1523
+  title: 's(53) >= 7.67612: registration request'
+  author: jareth89-gif
+  opened: '2026-12-31'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Anthony Flowers (GitHub jareth89-gif) reports s(53) ≥ 191903/25000 = 7.67612, a lower
+    bound only, by a certificate of weights on line segments in the text format of Joost
+    de Winter's lower_bounds_dec22_lines: 53.txt in the gist
+    jareth89-gif/d71a6955ec0bd4a1b359a011ad6e8da4 at revision
+    011450de83379489d34b4acc8722c6b9caa03eac. He states that de Winter's unmodified
+    src/check.cpp passes it, credits de Winter for the method, and discloses that AI
+    agents (Claude and Codex) carried out the weight search and the replay at his
+    direction. Main holds s(53) ≥ 383799713/50000000 = 7.67599426 (T-534, de Winter,
+    #1454, V3/C3), which the claim would raise by 0.00012574. Triage is pending: nothing
+    is retained or registered, and the certificate was not downloaded.
+  read_through: '2026-12-31T00:33:08Z'
+  results:
+  - key: n53-lower-bound-weighted-lines
+    claim: >-
+      s(53) ≥ 191903/25000 = 7.67612, a lower bound only: 53.txt, weights on line segments
+      in the upstream text format (side 7676120000/1000000000), of total rounded weight
+      49,858,979,584, eight below 53 times the threshold 940,735,464. Joost de Winter's
+      unmodified src/check.cpp (lower_bounds_dec22_lines), in integer arithmetic, reports
+      PASS, n 53, margin 8, regions 250002, boxes 1267739, depth 51; his exact weight
+      audit also accepted it, and a damaged copy (one weight set to −1) was refused, exit
+      2. cross.cpp was not run.
+    source: body
+    not_registered: >-
+      Triage is pending (think-wce7): the certificate is pinned by the issue, a gist
+      revision, and not yet retained or downloaded. The claim is as stated and not
+      checked here. It exceeds the largest lower bound on main at 53,
+      383799713/50000000 = 7.67599426 (T-534, V3/C3), by 0.00012574, and is below the
+      best packing's side, 13/2 + √7/2 = 7.82287565553229. The stage 4 review is
+      think-pri7's; the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-wce7
+  beads:
+  - think-wce7
+  - think-pri7
+  answer_bead: think-wce7
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 31 December 2026 from the issue body (think-wce7, lane-rec1231a,
+    think-9vo1 under think-pinx); the issue had no comment when read at 00:59Z, and
+    carried the intake label, added from the jlevy account at 00:55:28Z. This lane added
+    no label and posted nothing: the acknowledgement is owed. The reporter is new to the
+    record: no entry of this file, no credit, no source key and no watched repository
+    names jareth89-gif or Flowers before this issue and #1524, which he opened 13 minutes
+    later with the same form at 54.
+
+    The source, as stated and not checked. The certificate is one file, 53.txt, at
+    https://gist.github.com/jareth89-gif/d71a6955ec0bd4a1b359a011ad6e8da4, revision
+    011450de83379489d34b4acc8722c6b9caa03eac, which `git ls-remote` showed as the gist's
+    head at 01:00Z on 31 December; nothing was cloned, downloaded, built or run, and no
+    licence is stated in the issue. The command given: "`g++ -O3 -std=c++17 -pthread -o
+    check src/check.cpp && ./check 53.txt 2` (our run was built with clang++ on
+    Windows)". The issue's own limits: "What the checkers share. The checker and the
+    method are both de Winter's; we have no independent checker of our own for this
+    form." and "Not done. `cross.cpp` was not run. No formalisation. No outside party has
+    checked it." Its credit line: "Credit name. Anthony Flowers, independent researcher
+    (GitHub @jareth89-gif)." Its lineage statement: "Lineage and credit. Builds directly
+    on de Winter's weighted-line method and published 53 certificate (#1454, #1325);
+    credit to him for the method. Our contribution is the re-solved weights at a larger
+    side." Its disclosure: "AI assistance. Yes. The weight search and the replay were
+    carried out by AI agents (Claude and Codex) at my direction."
+
+    Against main at b21fdd4157, as facts. The largest lower bound main holds at 53 is
+    T-534's s(53) ≥ 383799713/50000000 = 7.67599426 (Joost de Winter, #1454, symmetric
+    1D line-segment measures, V3/C3), the reported and the verified lower bound of the
+    case record; the claimed side is larger by 6287/50000000 = 0.00012574, as the issue
+    says. The upper bound is the best packing's 13/2 + √7/2 = 7.82287565553229, which the
+    claim leaves unchanged, so it contradicts nothing on main. The issue's arithmetic
+    agrees with itself: 7676120000/1000000000 = 191903/25000, and 53 × 940,735,464 − 8 =
+    49,858,979,584. The checker it names, src/check.cpp of lower_bounds_dec22_lines, is
+    one of the two that T-534's stage 4 audited line by line and replayed; the other,
+    src/cross.cpp, is the one the issue says was not run. That audit is of the programs
+    and not of this certificate.
+
+    Open for the owner in think-wce7, not decided: whether the bound is registered before
+    the review returns; the evidence class and the rung; and the credit, Flowers for the
+    re-solved weights after de Winter's method and published certificate, with the AI
+    agents disclosed. The stage 4 review and replay are think-pri7's (lane-r1523), run
+    separately; this lane reviewed nothing.
+- number: 1524
+  title: 's(54) >= 7.73885132: registration request'
+  author: jareth89-gif
+  opened: '2026-12-31'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Anthony Flowers (GitHub jareth89-gif) reports s(54) ≥ 193471283/25000000 =
+    7.73885132, a lower bound only, by a certificate of weights on line segments in the
+    text format of Joost de Winter's lower_bounds_dec22_lines: 54.txt in the gist
+    jareth89-gif/28024d4f7749cddb268b18a0348ca6f9 at revision
+    a918fa06ada821e18fcf938b070588c6bd4fe8f3. He states that de Winter's unmodified
+    src/check.cpp and exact weight audit pass it, credits de Winter for the method, and
+    discloses that AI agents (Claude and Codex) carried out the weight search and the
+    replay at his direction. Main holds s(54) ≥ 193464033/25000000 = 7.73856132 (T-534,
+    de Winter, #1454, V3/C3), which the claim would raise by 0.00029. Triage is pending:
+    nothing is retained or registered, and the certificate was not downloaded.
+  read_through: '2026-12-31T00:46:00Z'
+  results:
+  - key: n54-lower-bound-weighted-lines
+    claim: >-
+      s(54) ≥ 193471283/25000000 = 7.73885132, a lower bound only: 54.txt, weights on line
+      segments in the upstream text format (side 7738851320/1000000000), of total rounded
+      weight 18,124,646,560, two below 54 times the threshold 335,641,603. Joost de
+      Winter's unmodified src/check.cpp (lower_bounds_dec22_lines), in integer
+      arithmetic, reports PASS, margin 2, regions 227997, boxes 798503, depth 44, and the
+      exact weight audit verify.audit accepts it; a damaged copy (one weight set to −1)
+      was refused by both. cross.cpp was not run.
+    source: body
+    not_registered: >-
+      Triage is pending (think-9h4f): the certificate is pinned by the issue, a gist
+      revision, and not yet retained or downloaded. The claim is as stated and not
+      checked here. It exceeds the largest lower bound on main at 54,
+      193464033/25000000 = 7.73856132 (T-534, V3/C3), by 0.00029, and is below the best
+      packing's side, 7 − √2/2 + √(1 + √2) = 7.84666719284348. The stage 4 review is
+      think-pri7's; the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-9h4f
+  beads:
+  - think-9h4f
+  - think-pri7
+  answer_bead: think-9h4f
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 31 December 2026 from the issue body (think-9h4f, lane-rec1231a,
+    think-9vo1 under think-pinx); the issue had no comment when read at 00:59Z, and
+    carried the intake label, added from the jlevy account at 00:55:29Z. This lane added
+    no label and posted nothing: the acknowledgement is owed. The reporter is new to the
+    record: no entry of this file, no credit, no source key and no watched repository
+    names jareth89-gif or Flowers before #1523, opened 13 minutes earlier with the same
+    form at 53, and this issue.
+
+    The source, as stated and not checked. The certificate is one file, 54.txt, at
+    https://gist.github.com/jareth89-gif/28024d4f7749cddb268b18a0348ca6f9, revision
+    a918fa06ada821e18fcf938b070588c6bd4fe8f3, which `git ls-remote` showed as the gist's
+    head at 01:00Z on 31 December; it is a second gist, not #1523's. Nothing was cloned,
+    downloaded, built or run, and no licence is stated in the issue. The command given:
+    "`g++ -O3 -std=c++17 -pthread -o check src/check.cpp && ./check 54.txt 2` (our run
+    was built with clang++ on Windows)". The issue's own limits: "What the checkers
+    share. The checker and the method are both de Winter's; we have no independent
+    checker of our own for this form." and "Not done. `cross.cpp` was not run. No
+    formalisation. No outside party has checked it." Its credit line: "Credit name.
+    Anthony Flowers, independent researcher (GitHub @jareth89-gif)." Its lineage
+    statement: "Lineage and credit. Builds directly on de Winter's weighted-line method
+    and published 54 certificate (#1454); credit to him for the method. Our contribution
+    is the re-solved weights at a larger side." Its disclosure: "AI assistance. Yes. The
+    weight search and the replay were carried out by AI agents (Claude and Codex) at my
+    direction."
+
+    Against main at b21fdd4157, as facts. The largest lower bound main holds at 54 is
+    T-534's s(54) ≥ 193464033/25000000 = 7.73856132 (Joost de Winter, #1454, symmetric
+    1D line-segment measures, V3/C3), the reported and the verified lower bound of the
+    case record; the issue quotes it as 7.73856132 without the T-id. The claimed side is
+    larger by 7250/25000000 = 0.00029, as the issue says. The upper bound is the best
+    packing's 7 − √2/2 + √(1 + √2) = 7.84666719284348, which the claim leaves unchanged,
+    so it contradicts nothing on main. The issue's arithmetic agrees with itself:
+    7738851320/1000000000 = 193471283/25000000, and 54 × 335,641,603 − 2 =
+    18,124,646,560. The checker it names, src/check.cpp of lower_bounds_dec22_lines, is
+    one of the two that T-534's stage 4 audited line by line and replayed; the other,
+    src/cross.cpp, is the one the issue says was not run. That audit is of the programs
+    and not of this certificate.
+
+    Open for the owner in think-9h4f, not decided: whether the bound is registered before
+    the review returns; the evidence class and the rung; and the credit, Flowers for the
+    re-solved weights after de Winter's method and published certificate, with the AI
+    agents disclosed. The stage 4 review and replay are think-pri7's (lane-r1523), run
+    separately; this lane reviewed nothing.

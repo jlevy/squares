@@ -6338,3 +6338,18 @@ repositories:
       `git log`, `git show --stat` and `git show` of cd3585e, `git diff --shortstat` from
       23780a2, and `git show` of n327/README.md piped to `sha256sum`; nothing retained,
       nothing built, nothing run.
+  # The records lane of 31 December 2026 (a) (lane-rec1231a): the read of main through
+  # #1522.
+  - url: https://github.com/jlevy/squares
+    read_through: b21fdd4157b50f6c081126df24beddcfef3abcca
+    read_on: '2026-12-31'
+    note: >-
+      Main through #1522: the three commits past the 5c6f443709 read (two by Claude, one
+      by Joshua Levy), whose first-parent history is one merge. #1522 (b21fdd4157,
+      23:29:07Z on 30 December 2026) adds two watch reads to
+      packing/campaign/intake-watch.yaml, of main through #1521 and of
+      JoostdeWinter/square-packing through cd3585e: 1 file, 57 lines added and none
+      removed. results.yaml, the requests record and the evidence are unchanged, and none
+      of the commits carries a report from outside the project that the record lacks.
+      Nothing to import. Read by `git log --first-parent`, `git rev-list --count`,
+      `git diff --shortstat` and `--stat` from 5c6f443709 to b21fdd4157.
