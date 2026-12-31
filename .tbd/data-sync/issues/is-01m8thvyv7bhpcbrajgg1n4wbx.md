@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 390
+version: 391
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -210,7 +210,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T09:55:18.759Z
+updated_at: 2026-12-31T10:29:59.973Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -498,3 +498,12 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   or reply field moved (checked in the diff). think-sdd3 closed.
 - Owed on GitHub, unposted: acknowledgements on 1512, 1513, 1523, 1524, 1526; follow-ups on 1501, 1144.
 - PR 1519 still held as draft.
+
+## 31 Dec ~10:35Z
+
+- Sweeps 05:52Z to 08:52Z: no new item. 09:52Z: Mira-Cult/math three commits.
+- PR 1531 merged (records, lane-rec1231d, head bb2cdcb0, 15 success / 44 skipped, packing-required success,
+  clean, one file): reads of main through 59aed1d and Mira-Cult/math through 1c9581c (four commits, all
+  ordinal analysis and proof theory; notes/geometry trees unchanged; nothing on packing; bead think-x05n
+  as before). think-mimo closed. That repository pushes several times an hour.
+- PR 1519 still held as draft, clean.
