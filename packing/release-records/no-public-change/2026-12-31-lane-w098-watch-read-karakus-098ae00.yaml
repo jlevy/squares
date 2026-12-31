@@ -1,0 +1,26 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records lane w098 of 31 December 2026 (lane-w098, think-layt, under think-pinx): adds
+  three watch reads to packing/campaign/intake-watch.yaml, of main through pull request
+  1533, of Hakkush-07/square-packing through 098ae00 (square covering, held on
+  think-wctf for the owner) and of Mira-Cult/math through 4d50c47, which reach no
+  paper; and appends one dated paragraph to the notes of #1505's entry in
+  packing/campaign/result-requests.yaml, saying that the commit changes 34 Lean files
+  under the directory the issue's proof imports from, changes none of its statements and
+  leaves its pin where it was. No state of that entry changes, and no register entry,
+  evidence entry, asymptotic row, open question, rung, case record, house, drawing,
+  verified lane, reply or n = 11 bound changes; no paper's methods, citations or layout
+  change. Measured at e56e15ce42, the head of the records, against origin/main c30efe20d4:
+  devtools.compare_paper_renders rendered each paper into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
+  with main's copies of the two changed files swapped in. All four papers are
+  byte-identical across the three renders, the explainer's 55 files and 43 for each of
+  the others; release impact names only the survey, through the requests record. The
+  site deploys continuously from main and needs no disposition (think-wdqo). No PDF is
+  printed, and every paper keeps its version.
