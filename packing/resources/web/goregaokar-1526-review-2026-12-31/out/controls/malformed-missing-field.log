@@ -1,0 +1,3 @@
+LOAD FAILED: failed to parse witness JSON: missing field `f_neg` at line 26 column 5
+time: real 0.004 user 0.004 sys 0.000
+exit: 1

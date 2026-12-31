@@ -1,0 +1,9 @@
+=== Directional-Selector Square-Packing Lower-Bound Verifier ===
+Witness file : /tmp/claude-0/s/759257056719/scratchpad/lane-r1526/mutants/malformed-empty-interval.json
+Target claim : s(57) >= 2027/256 (7.917968750000)
+Max B&B depth: 48
+Fixed-point  : exact i128, SCALE = 2^40 = 1099511627776
+
+VERIFICATION FAILED: segment 0 has invalid interval [1536, 1536] (require a < b)
+time: real 0.005 user 0.006 sys 0.000
+exit: 1

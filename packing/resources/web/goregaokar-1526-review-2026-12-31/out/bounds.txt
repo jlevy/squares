@@ -1,0 +1,7 @@
+phi in [-pi/4, 0]: grid 8001 x 4001 least slack 0.0988890481092346 at t 0.77375 phi -0.7853981633974483
+largest fall between grid points (Lipschitz) 0.0012676990816987241
+slack on the whole rectangle is at least 0.09762134902753587 -> inequality holds there: True
+phi in [0, pi/2] (settled by algebra): grid least slack 6.123233995736766e-17 at t 0.0 phi 1.5707963267948966 -> nonnegative: True
+14 half widths, 2 kinds, 4 slope ranges, 399 interior slopes each: largest H'' minus its bound -0.47355611 -> never above: True
+LEN100 against ceil(100 sqrt((a^2+b^2)/2)): True [571, 292, 159, 100, 159, 292, 571]
+Step 6 minorants on (0, 1/128], 2000 slopes: least slack 9.0946e-13 1.5255e-8 -> both nonnegative: True

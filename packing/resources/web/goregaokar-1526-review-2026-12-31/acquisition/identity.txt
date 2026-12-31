@@ -1,0 +1,95 @@
+head of origin when cloned: f63d0413e87a7ee6a2fdeb72b6c923cfaf3ccc43
+pin: 28c6d3c7f0f28f16fb181078a300288c382da24d
+pin date and subject: 2026-12-31T02:16:53+00:00 Merge branch 'squares-n57-proof-steps' into main (self-contained Steps 1-7 in n=57 PROOF.md)
+tree: 9e385ebb1a3b038aca7ad200fcac77d9f68847d8
+commits to the pin: 38  files: 88
+commits after the pin at origin: 2
+files of the claim changed after the pin:
+(end of list)
+tree squares/lower/n57: 213d5c73706b56b9167894d7740581dbf81908e0
+tree squares/rust/selector-verify: 77ecd7fc5c125e317952ce10832a0b6c01b1e2c0
+tree squares/lean: 24d033549f8dbdbfe9e75765c16e898e014a10c3
+changed since 03263ff (the commit of the stated verifier CI run):
+  squares/lower/n57/PROOF.md
+changed under squares/lean since 9fb8002 (the commit of the stated Lean CI run):
+(end of list)
+files, bytes:
+  4116  ATTRIBUTIONS.md
+  11357  LICENSE
+  14400  squares/lean/Squares/Geometry.lean
+  54959  squares/lean/Squares/Lower/Selector.lean
+  3158  squares/lean/lake-manifest.json
+  303  squares/lean/lakefile.toml
+  25  squares/lean/lean-toolchain
+  23534  squares/lower/n57/PROOF.md
+  5336  squares/lower/n57/README.md
+  960  squares/lower/n57/SHA256SUMS
+  333019  squares/lower/n57/witness.json
+  5259  squares/rust/selector-verify/Cargo.lock
+  428  squares/rust/selector-verify/Cargo.toml
+  6063  squares/rust/selector-verify/src/fixed.rs
+  12166  squares/rust/selector-verify/src/geometry.rs
+  15346  squares/rust/selector-verify/src/lib.rs
+  9066  squares/rust/selector-verify/src/main.rs
+  48783  squares/rust/selector-verify/src/verify.rs
+  6174  squares/rust/selector-verify/src/witness.rs
+sha256:
+  3649b5daa012c213509fa6019240687b588e9a619e93ca7366784332ea21c47d  squares/lower/n57/PROOF.md
+  03033231cc5c5b4ada92491128524a64528f8bb2446e01a2a41abedb3f7a6c6c  squares/lower/n57/README.md
+  893d9f9c0aabc252ba600d33cd45fcbba8c4213e9ec4b0d5427a77939b0695b3  squares/lower/n57/SHA256SUMS
+  6f9862483d0e5cf11093898376039d4f41f186eb01339c0859153b32ea0ae9dd  squares/lower/n57/witness.json
+  1f07c760f763b97ac1214cad7d24293a8e2579d4132210ec890216c2f16fba07  squares/rust/selector-verify/Cargo.lock
+  4b841e61f0c2436a6998cd42c0c56191dbbb7567ffb03a5cebb422fdbce26451  squares/rust/selector-verify/Cargo.toml
+  d282058814a0322793ccc4e8cda4367ea92ed94dde783d9efa6427c6913c15ee  squares/rust/selector-verify/src/fixed.rs
+  a5dac91db7893e971c5ae6a955bcb5ff552b6ad0d86db846b224242276161365  squares/rust/selector-verify/src/geometry.rs
+  4cb04a5498c4cad99a68d54d66bc634b2624a090a8c25952545a369c4d938b53  squares/rust/selector-verify/src/lib.rs
+  249f707a7704d0de89b379b91b804bdb89130734928b95930dc5ea9b69c447d2  squares/rust/selector-verify/src/main.rs
+  b4d9ea3cebb1c7605f6851016216f4b8766a757f2795ca217b9dc8d10bc4a85f  squares/rust/selector-verify/src/verify.rs
+  cee7e684ffc23795bf992503e80d93da81dd9f1fb88a433bb26c88af0934513f  squares/rust/selector-verify/src/witness.rs
+  5288b869846674bbd24dc99b2e4af72df20e6afe42ab83fa23059abd00475425  squares/lean/Squares/Geometry.lean
+  a3669b5b165132c480d62b3387bbabe9f8b95da0e07f9956c85b550d267b3f6b  squares/lean/Squares/Lower/Selector.lean
+  5393989831e67a2f6868d500795419ae8501900e8c75d8d2a2e932b0090deb0f  squares/lean/lakefile.toml
+  be169c77bce72645103e2ae89ab799d7048917efc5e3bedff6a029536e009696  squares/lean/lake-manifest.json
+  32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  squares/lean/lean-toolchain
+  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE
+  2b911ba7efa91a3f66d48d81ce44522c9af2a6e681d806223f0d6937a0a461aa  ATTRIBUTIONS.md
+lines:
+     145 squares/lower/n57/PROOF.md
+     171 squares/rust/selector-verify/src/fixed.rs
+     300 squares/rust/selector-verify/src/geometry.rs
+     366 squares/rust/selector-verify/src/lib.rs
+     280 squares/rust/selector-verify/src/main.rs
+    1468 squares/rust/selector-verify/src/verify.rs
+     156 squares/rust/selector-verify/src/witness.rs
+     311 squares/lean/Squares/Geometry.lean
+    1102 squares/lean/Squares/Lower/Selector.lean
+    4299 total
+the source's SHA256SUMS, from the repository's root:
+  squares/lower/n57/witness.json: OK
+  squares/rust/selector-verify/Cargo.toml: OK
+  squares/rust/selector-verify/Cargo.lock: OK
+  squares/rust/selector-verify/src/fixed.rs: OK
+  squares/rust/selector-verify/src/geometry.rs: OK
+  squares/rust/selector-verify/src/lib.rs: OK
+  squares/rust/selector-verify/src/main.rs: OK
+  squares/rust/selector-verify/src/verify.rs: OK
+  squares/rust/selector-verify/src/witness.rs: OK
+witness: CR bytes 23797, LF bytes 23797; blob 4cbd4d9c26099600da355d6e1daecf171d1ec5c1; working file hashes to blob 4cbd4d9c26099600da355d6e1daecf171d1ec5c1
+.gitattributes:
+  * text=auto
+  *.lean text eol=lf
+  *.rs text eol=lf
+  *.py text eol=lf
+  *.md text eol=lf
+  *.toml text eol=lf
+  *.json text eol=lf
+  *.yml text eol=lf
+  *.yaml text eol=lf
+  SHA256SUMS text eol=lf
+git status --short:
+   M squares/lower/n57/witness.json
+   M squares/upper/witnesses/n536.json
+(end of list)
+unsafe in the crate: squares/rust/selector-verify/src/fixed.rs:0 squares/rust/selector-verify/src/geometry.rs:0 squares/rust/selector-verify/src/lib.rs:0 squares/rust/selector-verify/src/main.rs:0 squares/rust/selector-verify/src/verify.rs:0 squares/rust/selector-verify/src/witness.rs:0 
+f64 or f32 by file: squares/rust/selector-verify/src/fixed.rs:0 squares/rust/selector-verify/src/geometry.rs:0 squares/rust/selector-verify/src/lib.rs:19 squares/rust/selector-verify/src/main.rs:22 squares/rust/selector-verify/src/verify.rs:0 squares/rust/selector-verify/src/witness.rs:0 
+authors: Manish Goregaokar;

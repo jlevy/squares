@@ -1,0 +1,42 @@
+Geometry.lean: 311 lines, sha256 5288b869846674bbd24dc99b2e4af72df20e6afe42ab83fa23059abd00475425
+  sorry            0
+  admit            0
+  native_decide    0
+  implemented_by   0
+  extern           0
+  unsafe           0
+  opaque           0
+  partial          0
+  #eval            0
+  run_cmd          0
+  run_elab         0
+  initialize       0
+  IO\.             0
+  ofReduceBool     0
+  Lean\.Elab       0
+  set_option       0
+  axiom decl       0
+  macro/elab/syntax 0
+  decide           0
+  imports: import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse;import Mathlib.Tactic.Linarith;import Mathlib.Tactic.Ring;import Mathlib.Tactic.Positivity;
+Selector.lean: 1102 lines, sha256 a3669b5b165132c480d62b3387bbabe9f8b95da0e07f9956c85b550d267b3f6b
+  sorry            0
+  admit            0
+  native_decide    0
+  implemented_by   0
+  extern           0
+  unsafe           0
+  opaque           0
+  partial          0
+  #eval            0
+  run_cmd          0
+  run_elab         0
+  initialize       0
+  IO\.             0
+  ofReduceBool     0
+  Lean\.Elab       0
+  set_option       0
+  axiom decl       0
+  macro/elab/syntax 0
+  decide           3
+  imports: import Squares.Geometry;import Mathlib.Analysis.LocallyConvex.Separation;import Mathlib.Analysis.Normed.Module.FiniteDimension;import Mathlib.MeasureTheory.Measure.Lebesgue.Basic;import Mathlib.Data.Fintype.Card;import Mathlib.Data.Fintype.BigOperators;import Mathlib.Data.Fintype.Prod;

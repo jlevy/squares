@@ -1,0 +1,13 @@
+boxes read: 704  used: 465  skipped as thinner than the log's rounding: 239
+points evaluated: 18600
+points with claim below the verifier's bound by more than 2e-9: 0
+least (claim - bound) over all boxes: 2.735623e-10 in threshold-51-50-d12.log
+by depth: boxes, least and greatest of (least claim in the box - bound)
+  depth  0:   30 boxes  6.688e-01  1.035e+00
+  depth  3:   55 boxes  2.736e-10  1.262e-04
+  depth  6:  119 boxes  2.736e-10  3.566e-02
+  depth  9:   60 boxes  2.736e-10  5.003e-05
+  depth 12:  101 boxes  2.736e-10  6.433e-02
+  depth 16:   50 boxes  2.736e-10  4.811e-05
+  depth 20:   50 boxes  5.064e-06  1.371e-02
+time: real 28.993 user 29.015 sys 0.016
