@@ -1,0 +1,24 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records lane rec1231a of 31 December 2026 (lane-rec1231a, think-9vo1, under think-pinx):
+  adds to packing/campaign/result-requests.yaml the entries of #1523 and #1524, Anthony
+  Flowers's reports of s(53) ≥ 191903/25000 and s(54) ≥ 193471283/25000000, each with
+  triage pending, one queued result that is not registered, its import bead (think-wce7,
+  think-9h4f) and the review bead think-pri7, and moves last_reviewed to 31 December; and
+  adds one watch read of main to packing/campaign/intake-watch.yaml. No register entry,
+  evidence entry, rung, case record, house, drawing, verified lane, reply or n = 11 bound
+  changes: T-534 stays the lower bound at 53 and 54, and no paper's methods, citations or
+  layout change. Measured at 80b3c26a5a, the head of the records, against origin/main
+  b21fdd4157: devtools.compare_paper_renders rendered each paper into empty site
+  directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
+  this tree and once with main's copies of the two changed files swapped in. All four
+  papers are byte-identical across the three renders, the explainer's 55 files and 43 for
+  each of the others; release impact names only the survey, through the requests record.
+  The site deploys continuously from main and needs no disposition (think-wdqo). No PDF
+  is printed, and every paper keeps its version.
