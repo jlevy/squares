@@ -1,0 +1,3 @@
+plain: TOTALS early exits at line 188: 5648, at line 198: 133418, boxes 798503, depth 44; first block of region 377: two agrees with the source's arithmetic: True, one: True, avg: True; least(two) printed 338372733080139792, recomputed 338372733080139792
+trap: TOTALS early exits at line 188: 5648, at line 198: 496553, boxes 1317613, depth 54; first block of region 377: two agrees with the source's arithmetic: False, one: True, avg: True; least(two) printed 334771740125997979, recomputed 338372733080139792
+same inputs in both builds: True

@@ -1,0 +1,144 @@
+{
+ "certificate_sha256": "96638ce0204d7bfbce11bcc223c392109bd75206c36d02ef59688b5a33afe15b",
+ "n": 54,
+ "N": 7738861320,
+ "T": 353268275,
+ "seed": 1523,
+ "stage1": {
+  "poses": 3000000,
+  "lowest_weight_over_T_binary64": 1.0004428213165437
+ },
+ "stage2": {
+  "starts_from_stage_1": 400,
+  "starts_from_seed_file": 1500,
+  "lowest_start_weight_over_T_binary64": 1.0000030915837432,
+  "poses": 12921900,
+  "lowest_weight_over_T_binary64": 1.000001785720742
+ },
+ "stage3_exact_poses": 60,
+ "stage3_poses_below_T": 0,
+ "stage3_lowest": {
+  "x_units": 1374407362,
+  "y_units": 1331905272,
+  "u_numerator_over_2_40": 440603217521,
+  "angle_degrees": 43.674548347,
+  "inside_board": true,
+  "weight_over_T": "1.000001786844",
+  "weight_minus_T_units_of_1_over_G": "631.235",
+  "below_T": false,
+  "binary64_weight_over_T": "1.000001785721"
+ },
+ "stage3_first_ten": [
+  {
+   "x_units": 1374407362,
+   "y_units": 1331905272,
+   "u_numerator_over_2_40": 440603217521,
+   "angle_degrees": 43.674548347,
+   "inside_board": true,
+   "weight_over_T": "1.000001786844",
+   "weight_minus_T_units_of_1_over_G": "631.235",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001785721"
+  },
+  {
+   "x_units": 1374407381,
+   "y_units": 1331905268,
+   "u_numerator_over_2_40": 440603603484,
+   "angle_degrees": 43.674583006,
+   "inside_board": true,
+   "weight_over_T": "1.000001787365",
+   "weight_minus_T_units_of_1_over_G": "631.419",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001786663"
+  },
+  {
+   "x_units": 1374407390,
+   "y_units": 1331905266,
+   "u_numerator_over_2_40": 440603782026,
+   "angle_degrees": 43.674599039,
+   "inside_board": true,
+   "weight_over_T": "1.000001787726",
+   "weight_minus_T_units_of_1_over_G": "631.547",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001787117"
+  },
+  {
+   "x_units": 1374407415,
+   "y_units": 1331905261,
+   "u_numerator_over_2_40": 440604296420,
+   "angle_degrees": 43.674645232,
+   "inside_board": true,
+   "weight_over_T": "1.000001788561",
+   "weight_minus_T_units_of_1_over_G": "631.842",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001788420"
+  },
+  {
+   "x_units": 1374407419,
+   "y_units": 1331905260,
+   "u_numerator_over_2_40": 440604365946,
+   "angle_degrees": 43.674651475,
+   "inside_board": true,
+   "weight_over_T": "1.000001789041",
+   "weight_minus_T_units_of_1_over_G": "632.011",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001788596"
+  },
+  {
+   "x_units": 1374407438,
+   "y_units": 1331905256,
+   "u_numerator_over_2_40": 440604759337,
+   "angle_degrees": 43.674686802,
+   "inside_board": true,
+   "weight_over_T": "1.000001790204",
+   "weight_minus_T_units_of_1_over_G": "632.422",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001789596"
+  },
+  {
+   "x_units": 1374407441,
+   "y_units": 1331905256,
+   "u_numerator_over_2_40": 440604815540,
+   "angle_degrees": 43.674691849,
+   "inside_board": true,
+   "weight_over_T": "1.000001790451",
+   "weight_minus_T_units_of_1_over_G": "632.510",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001789739"
+  },
+  {
+   "x_units": 1374407437,
+   "y_units": 1331905256,
+   "u_numerator_over_2_40": 440604740951,
+   "angle_degrees": 43.674685151,
+   "inside_board": true,
+   "weight_over_T": "1.000001790718",
+   "weight_minus_T_units_of_1_over_G": "632.604",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001789550"
+  },
+  {
+   "x_units": 1374407459,
+   "y_units": 1331905252,
+   "u_numerator_over_2_40": 440605178144,
+   "angle_degrees": 43.674724411,
+   "inside_board": true,
+   "weight_over_T": "1.000001790841",
+   "weight_minus_T_units_of_1_over_G": "632.647",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001790660"
+  },
+  {
+   "x_units": 1374407448,
+   "y_units": 1331905254,
+   "u_numerator_over_2_40": 440604963076,
+   "angle_degrees": 43.674705098,
+   "inside_board": true,
+   "weight_over_T": "1.000001790909",
+   "weight_minus_T_units_of_1_over_G": "632.671",
+   "below_T": false,
+   "binary64_weight_over_T": "1.000001790113"
+  }
+ ],
+ "wall_s": 402.6
+}

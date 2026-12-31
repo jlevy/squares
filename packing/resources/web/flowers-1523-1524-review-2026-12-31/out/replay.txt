@@ -1,0 +1,33 @@
+check 2 threads 53: rc 0 wall 6.35 cpu 11.36  PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51
+check 1 thread 53: rc 0 wall 11.64 cpu 11.63  PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51
+check_native 2 threads 53: rc 0 wall 6.15 cpu 11.92  PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51
+check_trap_clang 2 threads 53: rc 0 wall 7.98 cpu 14.84  PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51
+check_trap_gcc_O1 2 threads 53: rc 0 wall 17.16 cpu 31.53  PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51
+check_trap_gcc_O3 2 threads 53: rc 0 wall 30.57 cpu 53.08  PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1967325 depth 57
+maxsum 1 thread 53: rc 0 wall 12.0 cpu 11.99  MAXSUM n 53 regions 250002 boxes 1267739 depth 51 probe calls 1843377 largest corner sum 1630164049743369114 over 2^62 0.353485 negative minima 0 smallest excess over the target 431108561 target 940735464000000000
+cross 32 parts, 2 at a time 53: pass True roots 67318 of ['67318'] nodes 7076576 depth 38 margin ['8'] wall 112.8 cpu 206.99
+cross_trap 32 parts, 2 at a time 53: pass True roots 67318 of ['67318'] nodes 7076576 depth 38 margin ['8'] wall 114.92 cpu 213.73
+check 2 threads 54: rc 0 wall 4.17 cpu 8.15  PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44
+check 1 thread 54: rc 0 wall 8.12 cpu 8.11  PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44
+check_native 2 threads 54: rc 0 wall 3.55 cpu 6.89  PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44
+check_trap_clang 2 threads 54: rc 0 wall 5.35 cpu 10.27  PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44
+check_trap_gcc_O1 2 threads 54: rc 0 wall 12.05 cpu 23.55  PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44
+check_trap_gcc_O3 2 threads 54: rc 0 wall 17.4 cpu 33.43  PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 1317615 depth 54
+maxsum 1 thread 54: rc 0 wall 8.13 cpu 8.13  MAXSUM n 54 regions 227997 boxes 798503 depth 44 probe calls 1168348 largest corner sum 574400859943869442 over 2^62 0.124553 negative minima 0 smallest excess over the target 596729629 target 335641603000000000
+cross 32 parts, 2 at a time 54: pass True roots 60232 of ['60232'] nodes 2862650 depth 33 margin ['2'] wall 41.85 cpu 83.59
+cross_trap 32 parts, 2 at a time 54: pass True roots 60232 of ['60232'] nodes 2862650 depth 33 margin ['2'] wall 44.56 cpu 88.18
+check 2 threads 54b: rc 0 wall 5.79 cpu 11.07  PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55
+check 1 thread 54b: rc 0 wall 10.85 cpu 10.84  PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55
+check_native 2 threads 54b: rc 0 wall 5.01 cpu 9.68  PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55
+check_trap_clang 2 threads 54b: rc 0 wall 9.81 cpu 17.85  PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55
+check_trap_gcc_O1 2 threads 54b: rc 0 wall 18.79 cpu 33.86  PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55
+check_trap_gcc_O3 2 threads 54b: rc 0 wall 24.85 cpu 47.92  PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 2586954 depth 58
+maxsum 1 thread 54b: rc 0 wall 10.49 cpu 10.48  MAXSUM n 54 regions 227997 boxes 1954911 depth 55 probe calls 2516366 largest corner sum 604561953281911776 over 2^62 0.131093 negative minima 0 smallest excess over the target 5487004 target 353268275000000000
+cross 32 parts, 2 at a time 54b: pass True roots 60232 of ['60232'] nodes 2858100 depth 41 margin ['18'] wall 43.98 cpu 87.75
+cross_trap 32 parts, 2 at a time 54b: pass True roots 60232 of ['60232'] nodes 2858100 depth 41 margin ['18'] wall 47.21 cpu 93.35
+baseline: check on de Winter's witness, 2 threads 53: rc 0 wall 4.26 cpu 7.91  PASS n 53 side 7675994260/1000000000 margin 10 regions 250182 boxes 1176784 depth 36
+baseline: check_trap_clang on de Winter's witness, 2 threads 53: rc 0 wall 5.53 cpu 10.11  PASS n 53 side 7675994260/1000000000 margin 10 regions 250182 boxes 1176784 depth 36
+baseline: check_trap_gcc_O3 on de Winter's witness, 2 threads 53: rc 0 wall 19.04 cpu 34.04  PASS n 53 side 7675994260/1000000000 margin 10 regions 250182 boxes 1768643 depth 39
+baseline: check on de Winter's witness, 2 threads 54: rc 0 wall 3.55 cpu 6.55  PASS n 54 side 7738561320/1000000000 margin 10 regions 228933 boxes 774528 depth 33
+baseline: check_trap_clang on de Winter's witness, 2 threads 54: rc 0 wall 4.52 cpu 8.43  PASS n 54 side 7738561320/1000000000 margin 10 regions 228933 boxes 774528 depth 33
+baseline: check_trap_gcc_O3 on de Winter's witness, 2 threads 54: rc 0 wall 15.49 cpu 28.27  PASS n 54 side 7738561320/1000000000 margin 10 regions 228933 boxes 1198924 depth 33

@@ -1,0 +1,115 @@
+53 weight_up_to_margin_zero (row 0, column 0, +1): audit {'format': 'well formed', 'C': 49858979592, 'nT': 49858979592, 'margin': 0}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+53 weight_up_to_margin_negative (row 0, column 0, +14): audit {'format': 'well formed', 'C': 49858979600, 'nT': 49858979592, 'margin': -8}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+53 knot_moved_one_unit: audit {'format': ['symmetry'], 'C': 49858979584, 'nT': 49858979592, 'margin': 8}; check rc -6 'assertion at check.cpp:254: K[j]+K[nk-j]==N&&(!j||K[j]>K[j-1])'; cross rc -6 after 2 parts 'assertion at cross.cpp:94: K[j]+K[nk-j]==N'
+53 height_moved_mirrored_0.001 (height 15 at 1000000000): audit {'format': 'well formed', 'C': 49858979584, 'nT': 49858979592, 'margin': 8}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 15'
+53 height_moved_mirrored_1e-6 (height 15 at 1000000000): audit {'format': 'well formed', 'C': 49858979584, 'nT': 49858979592, 'margin': 8}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 5'
+53 height_moved_mirrored_1_unit (height 15 at 1000000000): audit {'format': 'well formed', 'C': 49858979584, 'nT': 49858979592, 'margin': 8}; check rc -6 'assertion at check.cpp:277: st>=16'; cross rc -6 after 2 parts 'assertion at cross.cpp:109: st>=16'
+53 side_header_plus_1: audit {'format': ['odd side', 'symmetry', 'knots do not span the side'], 'C': 49858979584, 'nT': 49858979592, 'margin': 8}; check rc -6 'assertion at check.cpp:251: tiles>1&&tiles<=400&&N>4*G&&N<=12*G&&N%2==0&&T>0&&T<=2*G&&nh>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:91: tiles>1&&tiles<=400&&N>4*G&&N<=20*G&&N%2==0&&T>0&&T<=2*G&&nh>0&'
+53 side_header_plus_2: audit {'format': ['symmetry', 'knots do not span the side'], 'C': 49858979584, 'nT': 49858979592, 'margin': 8}; check rc -6 'assertion at check.cpp:253: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N&&(!i||Y[i]>Y[i-1])'; cross rc -6 after 2 parts 'assertion at cross.cpp:93: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N'
+53 side_raised_one_claim_unit (+10000): audit {'format': 'well formed', 'C': 49859120916, 'nT': 49858979592, 'margin': -141324}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+53 side_raised_2_units (+2): audit {'format': 'well formed', 'C': 49858979728, 'nT': 49858979592, 'margin': -136}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+53 heaviest_line_3pct_lighter (row 15): audit {'format': 'well formed', 'C': 49570671248, 'nT': 49858979592, 'margin': 288308344}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17'
+53 inner_segment_emptied (row 110 at height 3000000000, column 18): audit {'format': 'well formed', 'C': 49083095240, 'nT': 49858979592, 'margin': 775884352}; check rc 1 'UNDECIDED region 284'; cross rc 1 after 2 parts 'UNDECIDED 0 96 0 0.5 2.50933 2.98023e-08 nodes 36'
+53 threshold_up_0.1pct: audit {'format': 'well formed', 'C': 49858979584, 'nT': 49908838547, 'margin': 49858963}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17'
+53 one_square_fewer: audit {'format': 'well formed', 'C': 49858979584, 'nT': 48918244128, 'margin': -940735456}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+53 threshold_minus_1: audit {'format': 'well formed', 'C': 49858979584, 'nT': 49858979539, 'margin': -45}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+53 one_weight_minus_1: audit {'format': ['negative density'], 'C': 49858979584, 'nT': 49858979592, 'margin': 8}; check rc 2 'cannot read the witness'; cross rc 2 after 2 parts ''
+  sharp 53: T + 0: PASS (rc 0, cpu 12.31)
+  sharp 53: T + 940735: not passed (rc 1, cpu 0.02)
+  sharp 53: T + 470367: not passed (rc 1, cpu 0.01)
+  sharp 53: T + 235183: not passed (rc 1, cpu 0.02)
+  sharp 53: T + 117591: not passed (rc 1, cpu 4.07)
+  sharp 53: T + 58795: not passed (rc 1, cpu 4.24)
+  sharp 53: T + 29397: not passed (rc 1, cpu 7.02)
+  sharp 53: T + 14698: not passed (rc 1, cpu 6.86)
+  sharp 53: T + 7349: not passed (rc 1, cpu 7.48)
+  sharp 53: T + 3674: not passed (rc 1, cpu 10.19)
+  sharp 53: T + 1837: not passed (rc 1, cpu 10.81)
+  sharp 53: T + 918: PASS (rc 0, cpu 11.03)
+  sharp 53: T + 1377: PASS (rc 0, cpu 11.87)
+  sharp 53: T + 1607: not passed (rc 1, cpu 9.93)
+  sharp 53: T + 1492: not passed (rc 1, cpu 9.63)
+  sharp 53: T + 1434: PASS (rc 0, cpu 14.49)
+  sharp 53: T + 1463: PASS (rc 0, cpu 12.17)
+  sharp 53: T + 1477: PASS (rc 0, cpu 11.07)
+  sharp 53: T + 1484: PASS (rc 0, cpu 10.95)
+  sharp 53: T + 1488: PASS (rc 0, cpu 11.51)
+  sharp 53: T + 1490: PASS (rc 0, cpu 11.43)
+  sharp 53: T + 1491: not passed (rc 1, cpu 9.1)
+  sharp 53: cross.cpp at T + 1490: all 32 parts PASS (cpu 194.9)
+53: 16 of 16 controls refused by both programs; passed by either: []
+54 weight_up_to_margin_negative (row 0, column 0, +1): audit {'format': 'well formed', 'C': 18124646568, 'nT': 18124646562, 'margin': -6}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54 knot_moved_one_unit: audit {'format': ['symmetry'], 'C': 18124646560, 'nT': 18124646562, 'margin': 2}; check rc -6 'assertion at check.cpp:254: K[j]+K[nk-j]==N&&(!j||K[j]>K[j-1])'; cross rc -6 after 2 parts 'assertion at cross.cpp:94: K[j]+K[nk-j]==N'
+54 height_moved_mirrored_0.001 (height 18 at 1000000000): audit {'format': 'well formed', 'C': 18124646560, 'nT': 18124646562, 'margin': 2}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 15'
+54 height_moved_mirrored_1e-6 (height 18 at 1000000000): audit {'format': 'well formed', 'C': 18124646560, 'nT': 18124646562, 'margin': 2}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 5'
+54 height_moved_mirrored_1_unit (height 18 at 1000000000): audit {'format': 'well formed', 'C': 18124646560, 'nT': 18124646562, 'margin': 2}; check rc -6 'assertion at check.cpp:277: st>=16'; cross rc -6 after 2 parts 'assertion at cross.cpp:109: st>=16'
+54 side_header_plus_1: audit {'format': ['odd side', 'symmetry', 'knots do not span the side'], 'C': 18124646560, 'nT': 18124646562, 'margin': 2}; check rc -6 'assertion at check.cpp:251: tiles>1&&tiles<=400&&N>4*G&&N<=12*G&&N%2==0&&T>0&&T<=2*G&&nh>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:91: tiles>1&&tiles<=400&&N>4*G&&N<=20*G&&N%2==0&&T>0&&T<=2*G&&nh>0&'
+54 side_header_plus_2: audit {'format': ['symmetry', 'knots do not span the side'], 'C': 18124646560, 'nT': 18124646562, 'margin': 2}; check rc -6 'assertion at check.cpp:253: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N&&(!i||Y[i]>Y[i-1])'; cross rc -6 after 2 parts 'assertion at cross.cpp:93: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N'
+54 side_raised_one_claim_unit (+10): audit {'format': 'well formed', 'C': 18124646696, 'nT': 18124646562, 'margin': -134}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54 side_raised_2_units (+2): audit {'format': 'well formed', 'C': 18124646644, 'nT': 18124646562, 'margin': -82}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54 heaviest_line_3pct_lighter (row 18): audit {'format': 'well formed', 'C': 18041865588, 'nT': 18124646562, 'margin': 82780974}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17'
+54 inner_segment_emptied (row 110 at height 3000000000, column 18): audit {'format': 'well formed', 'C': 17943878168, 'nT': 18124646562, 'margin': 180768394}; check rc 1 'UNDECIDED region 275'; cross rc 1 after 2 parts 'UNDECIDED 0 96 0 0.5 2.62505 2.98023e-08 nodes 36'
+54 threshold_up_0.1pct: audit {'format': 'well formed', 'C': 18124646560, 'nT': 18142771176, 'margin': 18124616}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17'
+54 one_square_fewer: audit {'format': 'well formed', 'C': 18124646560, 'nT': 17789004959, 'margin': -335641601}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54 threshold_minus_1: audit {'format': 'well formed', 'C': 18124646560, 'nT': 18124646508, 'margin': -52}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54 one_weight_minus_1: audit {'format': ['negative density'], 'C': 18124646560, 'nT': 18124646562, 'margin': 2}; check rc 2 'cannot read the witness'; cross rc 2 after 2 parts ''
+  sharp 54: T + 0: PASS (rc 0, cpu 7.86)
+  sharp 54: T + 335641: not passed (rc 1, cpu 0.02)
+  sharp 54: T + 167820: not passed (rc 1, cpu 3.8)
+  sharp 54: T + 83910: not passed (rc 1, cpu 6.21)
+  sharp 54: T + 41955: not passed (rc 1, cpu 40.67)
+  sharp 54: T + 20977: not passed (rc 1, cpu 49.89)
+  sharp 54: T + 10488: not passed (rc 1, cpu 17.67)
+  sharp 54: T + 5244: not passed (rc 1, cpu 10.42)
+  sharp 54: T + 2622: not passed (rc 1, cpu 7.02)
+  sharp 54: T + 1311: not passed (rc 1, cpu 6.86)
+  sharp 54: T + 655: not passed (rc 1, cpu 6.72)
+  sharp 54: T + 327: PASS (rc 0, cpu 8.31)
+  sharp 54: T + 491: not passed (rc 1, cpu 6.8)
+  sharp 54: T + 409: not passed (rc 1, cpu 7.08)
+  sharp 54: T + 368: not passed (rc 1, cpu 6.92)
+  sharp 54: T + 347: PASS (rc 0, cpu 8.62)
+  sharp 54: T + 357: PASS (rc 0, cpu 7.79)
+  sharp 54: T + 362: PASS (rc 0, cpu 8.5)
+  sharp 54: T + 365: PASS (rc 0, cpu 8.67)
+  sharp 54: T + 366: not passed (rc 1, cpu 6.57)
+  sharp 54: cross.cpp at T + 365: all 32 parts PASS (cpu 84.65)
+54: 15 of 15 controls refused by both programs; passed by either: []
+54b weight_up_to_margin_negative (row 0, column 1, +33): audit {'format': 'well formed', 'C': 19076486856, 'nT': 19076486850, 'margin': -6}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54b knot_moved_one_unit: audit {'format': ['symmetry'], 'C': 19076486832, 'nT': 19076486850, 'margin': 18}; check rc -6 'assertion at check.cpp:254: K[j]+K[nk-j]==N&&(!j||K[j]>K[j-1])'; cross rc -6 after 2 parts 'assertion at cross.cpp:94: K[j]+K[nk-j]==N'
+54b height_moved_mirrored_0.001 (height 18 at 1000000000): audit {'format': 'well formed', 'C': 19076486832, 'nT': 19076486850, 'margin': 18}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 15'
+54b height_moved_mirrored_1e-6 (height 18 at 1000000000): audit {'format': 'well formed', 'C': 19076486832, 'nT': 19076486850, 'margin': 18}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 5'
+54b height_moved_mirrored_1_unit (height 18 at 1000000000): audit {'format': 'well formed', 'C': 19076486832, 'nT': 19076486850, 'margin': 18}; check rc -6 'assertion at check.cpp:277: st>=16'; cross rc -6 after 2 parts 'assertion at cross.cpp:109: st>=16'
+54b side_header_plus_1: audit {'format': ['odd side', 'symmetry', 'knots do not span the side'], 'C': 19076486832, 'nT': 19076486850, 'margin': 18}; check rc -6 'assertion at check.cpp:251: tiles>1&&tiles<=400&&N>4*G&&N<=12*G&&N%2==0&&T>0&&T<=2*G&&nh>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:91: tiles>1&&tiles<=400&&N>4*G&&N<=20*G&&N%2==0&&T>0&&T<=2*G&&nh>0&'
+54b side_header_plus_2: audit {'format': ['symmetry', 'knots do not span the side'], 'C': 19076486832, 'nT': 19076486850, 'margin': 18}; check rc -6 'assertion at check.cpp:253: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N&&(!i||Y[i]>Y[i-1])'; cross rc -6 after 2 parts 'assertion at cross.cpp:93: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N'
+54b side_raised_one_claim_unit (+10): audit {'format': 'well formed', 'C': 19076486968, 'nT': 19076486850, 'margin': -118}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54b side_raised_2_units (+2): audit {'format': 'well formed', 'C': 19076486916, 'nT': 19076486850, 'margin': -66}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54b heaviest_line_3pct_lighter (row 18): audit {'format': 'well formed', 'C': 18989358852, 'nT': 19076486850, 'margin': 87127998}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17'
+54b inner_segment_emptied (row 110 at height 3000000000, column 18): audit {'format': 'well formed', 'C': 18886225016, 'nT': 19076486850, 'margin': 190261834}; check rc 1 'UNDECIDED region 275'; cross rc 1 after 2 parts 'UNDECIDED 0 96 0 0.5 2.62505 2.98023e-08 nodes 36'
+54b threshold_up_0.1pct: audit {'format': 'well formed', 'C': 19076486832, 'nT': 19095563322, 'margin': 19076490}; check rc 1 'UNDECIDED region 0'; cross rc 1 after 2 parts 'UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17'
+54b one_square_fewer: audit {'format': 'well formed', 'C': 19076486832, 'nT': 18723218575, 'margin': -353268257}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54b threshold_minus_1: audit {'format': 'well formed', 'C': 19076486832, 'nT': 19076486796, 'margin': -36}; check rc -6 'assertion at check.cpp:260: cost>0&&margin>0'; cross rc -6 after 2 parts 'assertion at cross.cpp:100: cost>0&&margin>0'
+54b one_weight_minus_1: audit {'format': ['negative density'], 'C': 19076486832, 'nT': 19076486850, 'margin': 18}; check rc 2 'cannot read the witness'; cross rc 2 after 2 parts ''
+  sharp 54b: T + 0: PASS (rc 0, cpu 11.7)
+  sharp 54b: T + 353268: not passed (rc 1, cpu 0.02)
+  sharp 54b: T + 176634: not passed (rc 1, cpu 3.68)
+  sharp 54b: T + 88317: not passed (rc 1, cpu 8.67)
+  sharp 54b: T + 44158: not passed (rc 1, cpu 44.51)
+  sharp 54b: T + 22079: not passed (rc 1, cpu 40.15)
+  sharp 54b: T + 11039: not passed (rc 1, cpu 16.39)
+  sharp 54b: T + 5519: not passed (rc 1, cpu 24.35)
+  sharp 54b: T + 2759: not passed (rc 1, cpu 6.7)
+  sharp 54b: T + 1379: not passed (rc 1, cpu 9.65)
+  sharp 54b: T + 689: not passed (rc 1, cpu 8.52)
+  sharp 54b: T + 344: PASS (rc 0, cpu 11.7)
+  sharp 54b: T + 516: PASS (rc 0, cpu 13.8)
+  sharp 54b: T + 602: not passed (rc 1, cpu 8.13)
+  sharp 54b: T + 559: PASS (rc 0, cpu 14.2)
+  sharp 54b: T + 580: PASS (rc 0, cpu 13.39)
+  sharp 54b: T + 591: not passed (rc 1, cpu 8.17)
+  sharp 54b: T + 585: PASS (rc 0, cpu 12.42)
+  sharp 54b: T + 588: not passed (rc 1, cpu 8.4)
+  sharp 54b: T + 586: PASS (rc 0, cpu 12.91)
+  sharp 54b: T + 587: PASS (rc 0, cpu 16.66)
+  sharp 54b: cross.cpp at T + 587: all 32 parts PASS (cpu 90.56)
+54b: 15 of 15 controls refused by both programs; passed by either: []

@@ -1,0 +1,1858 @@
+{
+ "53": {
+  "original": {
+   "format": "well formed",
+   "C": 49858979584,
+   "nT": 49858979592,
+   "margin": 8
+  },
+  "controls": [
+   {
+    "control": "weight_up_to_margin_zero (row 0, column 0, +1)",
+    "audit": {
+     "format": "well formed",
+     "C": 49858979592,
+     "nT": 49858979592,
+     "margin": 0
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "weight_up_to_margin_negative (row 0, column 0, +14)",
+    "audit": {
+     "format": "well formed",
+     "C": 49858979600,
+     "nT": 49858979592,
+     "margin": -8
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.01,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "knot_moved_one_unit",
+    "audit": {
+     "format": [
+      "symmetry"
+     ],
+     "C": 49858979584,
+     "nT": 49858979592,
+     "margin": 8
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:254: K[j]+K[nk-j]==N&&(!j||K[j]>K[j-1])",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:94: K[j]+K[nk-j]==N",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "height_moved_mirrored_0.001 (height 15 at 1000000000)",
+    "audit": {
+     "format": "well formed",
+     "C": 49858979584,
+     "nT": 49858979592,
+     "margin": 8
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 1,
+     "wall_s": 0.03,
+     "cpu_s": 0.03
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 15",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "height_moved_mirrored_1e-6 (height 15 at 1000000000)",
+    "audit": {
+     "format": "well formed",
+     "C": 49858979584,
+     "nT": 49858979592,
+     "margin": 8
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 2,
+     "wall_s": 0.18,
+     "cpu_s": 0.18
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 5",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "height_moved_mirrored_1_unit (height 15 at 1000000000)",
+    "audit": {
+     "format": "well formed",
+     "C": 49858979584,
+     "nT": 49858979592,
+     "margin": 8
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:277: st>=16",
+     "undecided_lines": 0,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:109: st>=16",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_header_plus_1",
+    "audit": {
+     "format": [
+      "odd side",
+      "symmetry",
+      "knots do not span the side"
+     ],
+     "C": 49858979584,
+     "nT": 49858979592,
+     "margin": 8
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:251: tiles>1&&tiles<=400&&N>4*G&&N<=12*G&&N%2==0&&T>0&&T<=2*G&&nh>0&&nh<=1024&&nk>0&&nk<=64*MW",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:91: tiles>1&&tiles<=400&&N>4*G&&N<=20*G&&N%2==0&&T>0&&T<=2*G&&nh>0&&nh<2000&&nk>0&&nk<2000",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_header_plus_2",
+    "audit": {
+     "format": [
+      "symmetry",
+      "knots do not span the side"
+     ],
+     "C": 49858979584,
+     "nT": 49858979592,
+     "margin": 8
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:253: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N&&(!i||Y[i]>Y[i-1])",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:93: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_raised_one_claim_unit (+10000)",
+    "audit": {
+     "format": "well formed",
+     "C": 49859120916,
+     "nT": 49858979592,
+     "margin": -141324
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_raised_2_units (+2)",
+    "audit": {
+     "format": "well formed",
+     "C": 49858979728,
+     "nT": 49858979592,
+     "margin": -136
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "heaviest_line_3pct_lighter (row 15)",
+    "audit": {
+     "format": "well formed",
+     "C": 49570671248,
+     "nT": 49858979592,
+     "margin": 288308344
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "inner_segment_emptied (row 110 at height 3000000000, column 18)",
+    "audit": {
+     "format": "well formed",
+     "C": 49083095240,
+     "nT": 49858979592,
+     "margin": 775884352
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 284",
+     "undecided_lines": 2,
+     "wall_s": 0.02,
+     "cpu_s": 0.02
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 96 0 0.5 2.50933 2.98023e-08 nodes 36",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "threshold_up_0.1pct",
+    "audit": {
+     "format": "well formed",
+     "C": 49858979584,
+     "nT": 49908838547,
+     "margin": 49858963
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "one_square_fewer",
+    "audit": {
+     "format": "well formed",
+     "C": 49858979584,
+     "nT": 48918244128,
+     "margin": -940735456
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "threshold_minus_1",
+    "audit": {
+     "format": "well formed",
+     "C": 49858979584,
+     "nT": 49858979539,
+     "margin": -45
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.01,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "one_weight_minus_1",
+    "audit": {
+     "format": [
+      "negative density"
+     ],
+     "C": 49858979584,
+     "nT": 49858979592,
+     "margin": 8
+    },
+    "check": {
+     "rc": 2,
+     "passes": false,
+     "refused": true,
+     "says": "cannot read the witness",
+     "undecided_lines": 0,
+     "wall_s": 0.01,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": 2,
+     "passes": false,
+     "refused": true,
+     "says": "",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   }
+  ],
+  "sharpness": {
+   "T": 940735464,
+   "largest_d_that_passes": 1490,
+   "least_d_that_does_not": 1491,
+   "relative": "1.584e-06",
+   "margin_at_T_plus_d": 78978,
+   "cross_at_T_plus_d": {
+    "rc": 0,
+    "passes": true,
+    "refused": false,
+    "says": "all 32 parts PASS",
+    "parts_run": 32,
+    "wall_s": 121.22,
+    "cpu_s": 194.9
+   },
+   "runs": 22,
+   "trail": [
+    {
+     "d": 0,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51",
+     "cpu_s": 12.31
+    },
+    {
+     "d": 940735,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 0",
+     "cpu_s": 0.02
+    },
+    {
+     "d": 470367,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 0",
+     "cpu_s": 0.01
+    },
+    {
+     "d": 235183,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 0",
+     "cpu_s": 0.02
+    },
+    {
+     "d": 117591,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249980",
+     "cpu_s": 4.07
+    },
+    {
+     "d": 58795,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249980",
+     "cpu_s": 4.24
+    },
+    {
+     "d": 29397,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249993",
+     "cpu_s": 7.02
+    },
+    {
+     "d": 14698,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249993",
+     "cpu_s": 6.86
+    },
+    {
+     "d": 7349,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249995",
+     "cpu_s": 7.48
+    },
+    {
+     "d": 3674,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249998",
+     "cpu_s": 10.19
+    },
+    {
+     "d": 1837,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249998",
+     "cpu_s": 10.81
+    },
+    {
+     "d": 918,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7676120000/1000000000 margin 48662 regions 250002 boxes 1270300 depth 54",
+     "cpu_s": 11.03
+    },
+    {
+     "d": 1377,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7676120000/1000000000 margin 72989 regions 250002 boxes 1272657 depth 62",
+     "cpu_s": 11.87
+    },
+    {
+     "d": 1607,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249998",
+     "cpu_s": 9.93
+    },
+    {
+     "d": 1492,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249998",
+     "cpu_s": 9.63
+    },
+    {
+     "d": 1434,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7676120000/1000000000 margin 76010 regions 250002 boxes 1273163 depth 63",
+     "cpu_s": 14.49
+    },
+    {
+     "d": 1463,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7676120000/1000000000 margin 77547 regions 250002 boxes 1273473 depth 65",
+     "cpu_s": 12.17
+    },
+    {
+     "d": 1477,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7676120000/1000000000 margin 78289 regions 250002 boxes 1273661 depth 66",
+     "cpu_s": 11.07
+    },
+    {
+     "d": 1484,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7676120000/1000000000 margin 78660 regions 250002 boxes 1273773 depth 66",
+     "cpu_s": 10.95
+    },
+    {
+     "d": 1488,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7676120000/1000000000 margin 78872 regions 250002 boxes 1273825 depth 66",
+     "cpu_s": 11.51
+    },
+    {
+     "d": 1490,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7676120000/1000000000 margin 78978 regions 250002 boxes 1273843 depth 66",
+     "cpu_s": 11.43
+    },
+    {
+     "d": 1491,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 249998",
+     "cpu_s": 9.1
+    }
+   ]
+  },
+  "refused_by_both": 16,
+  "passed_by_either": []
+ },
+ "54": {
+  "original": {
+   "format": "well formed",
+   "C": 18124646560,
+   "nT": 18124646562,
+   "margin": 2
+  },
+  "controls": [
+   {
+    "control": "weight_up_to_margin_negative (row 0, column 0, +1)",
+    "audit": {
+     "format": "well formed",
+     "C": 18124646568,
+     "nT": 18124646562,
+     "margin": -6
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "knot_moved_one_unit",
+    "audit": {
+     "format": [
+      "symmetry"
+     ],
+     "C": 18124646560,
+     "nT": 18124646562,
+     "margin": 2
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:254: K[j]+K[nk-j]==N&&(!j||K[j]>K[j-1])",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:94: K[j]+K[nk-j]==N",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "height_moved_mirrored_0.001 (height 18 at 1000000000)",
+    "audit": {
+     "format": "well formed",
+     "C": 18124646560,
+     "nT": 18124646562,
+     "margin": 2
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 1,
+     "wall_s": 0.02,
+     "cpu_s": 0.02
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 15",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "height_moved_mirrored_1e-6 (height 18 at 1000000000)",
+    "audit": {
+     "format": "well formed",
+     "C": 18124646560,
+     "nT": 18124646562,
+     "margin": 2
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 1,
+     "wall_s": 0.18,
+     "cpu_s": 0.18
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 5",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "height_moved_mirrored_1_unit (height 18 at 1000000000)",
+    "audit": {
+     "format": "well formed",
+     "C": 18124646560,
+     "nT": 18124646562,
+     "margin": 2
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:277: st>=16",
+     "undecided_lines": 0,
+     "wall_s": 0.01,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:109: st>=16",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_header_plus_1",
+    "audit": {
+     "format": [
+      "odd side",
+      "symmetry",
+      "knots do not span the side"
+     ],
+     "C": 18124646560,
+     "nT": 18124646562,
+     "margin": 2
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:251: tiles>1&&tiles<=400&&N>4*G&&N<=12*G&&N%2==0&&T>0&&T<=2*G&&nh>0&&nh<=1024&&nk>0&&nk<=64*MW",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:91: tiles>1&&tiles<=400&&N>4*G&&N<=20*G&&N%2==0&&T>0&&T<=2*G&&nh>0&&nh<2000&&nk>0&&nk<2000",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_header_plus_2",
+    "audit": {
+     "format": [
+      "symmetry",
+      "knots do not span the side"
+     ],
+     "C": 18124646560,
+     "nT": 18124646562,
+     "margin": 2
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:253: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N&&(!i||Y[i]>Y[i-1])",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:93: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_raised_one_claim_unit (+10)",
+    "audit": {
+     "format": "well formed",
+     "C": 18124646696,
+     "nT": 18124646562,
+     "margin": -134
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_raised_2_units (+2)",
+    "audit": {
+     "format": "well formed",
+     "C": 18124646644,
+     "nT": 18124646562,
+     "margin": -82
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "heaviest_line_3pct_lighter (row 18)",
+    "audit": {
+     "format": "well formed",
+     "C": 18041865588,
+     "nT": 18124646562,
+     "margin": 82780974
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "inner_segment_emptied (row 110 at height 3000000000, column 18)",
+    "audit": {
+     "format": "well formed",
+     "C": 17943878168,
+     "nT": 18124646562,
+     "margin": 180768394
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 275",
+     "undecided_lines": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 96 0 0.5 2.62505 2.98023e-08 nodes 36",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "threshold_up_0.1pct",
+    "audit": {
+     "format": "well formed",
+     "C": 18124646560,
+     "nT": 18142771176,
+     "margin": 18124616
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "one_square_fewer",
+    "audit": {
+     "format": "well formed",
+     "C": 18124646560,
+     "nT": 17789004959,
+     "margin": -335641601
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "threshold_minus_1",
+    "audit": {
+     "format": "well formed",
+     "C": 18124646560,
+     "nT": 18124646508,
+     "margin": -52
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "one_weight_minus_1",
+    "audit": {
+     "format": [
+      "negative density"
+     ],
+     "C": 18124646560,
+     "nT": 18124646562,
+     "margin": 2
+    },
+    "check": {
+     "rc": 2,
+     "passes": false,
+     "refused": true,
+     "says": "cannot read the witness",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": 2,
+     "passes": false,
+     "refused": true,
+     "says": "",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   }
+  ],
+  "sharpness": {
+   "T": 335641603,
+   "largest_d_that_passes": 365,
+   "least_d_that_does_not": 366,
+   "relative": "1.087e-06",
+   "margin_at_T_plus_d": 19712,
+   "cross_at_T_plus_d": {
+    "rc": 0,
+    "passes": true,
+    "refused": false,
+    "says": "all 32 parts PASS",
+    "parts_run": 32,
+    "wall_s": 47.9,
+    "cpu_s": 84.65
+   },
+   "runs": 20,
+   "trail": [
+    {
+     "d": 0,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44",
+     "cpu_s": 7.86
+    },
+    {
+     "d": 335641,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 0",
+     "cpu_s": 0.02
+    },
+    {
+     "d": 167820,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227977",
+     "cpu_s": 3.8
+    },
+    {
+     "d": 83910,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227986",
+     "cpu_s": 6.21
+    },
+    {
+     "d": 41955,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227984",
+     "cpu_s": 40.67
+    },
+    {
+     "d": 20977,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227984",
+     "cpu_s": 49.89
+    },
+    {
+     "d": 10488,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227988",
+     "cpu_s": 17.67
+    },
+    {
+     "d": 5244,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227990",
+     "cpu_s": 10.42
+    },
+    {
+     "d": 2622,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227992",
+     "cpu_s": 7.02
+    },
+    {
+     "d": 1311,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227992",
+     "cpu_s": 6.86
+    },
+    {
+     "d": 655,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227992",
+     "cpu_s": 6.72
+    },
+    {
+     "d": 327,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738851320/1000000000 margin 17660 regions 227997 boxes 799064 depth 53",
+     "cpu_s": 8.31
+    },
+    {
+     "d": 491,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227992",
+     "cpu_s": 6.8
+    },
+    {
+     "d": 409,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227992",
+     "cpu_s": 7.08
+    },
+    {
+     "d": 368,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227992",
+     "cpu_s": 6.92
+    },
+    {
+     "d": 347,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738851320/1000000000 margin 18740 regions 227997 boxes 799118 depth 53",
+     "cpu_s": 8.62
+    },
+    {
+     "d": 357,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738851320/1000000000 margin 19280 regions 227997 boxes 799158 depth 61",
+     "cpu_s": 7.79
+    },
+    {
+     "d": 362,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738851320/1000000000 margin 19550 regions 227997 boxes 799186 depth 64",
+     "cpu_s": 8.5
+    },
+    {
+     "d": 365,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738851320/1000000000 margin 19712 regions 227997 boxes 799230 depth 65",
+     "cpu_s": 8.67
+    },
+    {
+     "d": 366,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227992",
+     "cpu_s": 6.57
+    }
+   ]
+  },
+  "refused_by_both": 15,
+  "passed_by_either": []
+ },
+ "54b": {
+  "original": {
+   "format": "well formed",
+   "C": 19076486832,
+   "nT": 19076486850,
+   "margin": 18
+  },
+  "controls": [
+   {
+    "control": "weight_up_to_margin_negative (row 0, column 1, +33)",
+    "audit": {
+     "format": "well formed",
+     "C": 19076486856,
+     "nT": 19076486850,
+     "margin": -6
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.01,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "knot_moved_one_unit",
+    "audit": {
+     "format": [
+      "symmetry"
+     ],
+     "C": 19076486832,
+     "nT": 19076486850,
+     "margin": 18
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:254: K[j]+K[nk-j]==N&&(!j||K[j]>K[j-1])",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:94: K[j]+K[nk-j]==N",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "height_moved_mirrored_0.001 (height 18 at 1000000000)",
+    "audit": {
+     "format": "well formed",
+     "C": 19076486832,
+     "nT": 19076486850,
+     "margin": 18
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 2,
+     "wall_s": 0.03,
+     "cpu_s": 0.03
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 15",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "height_moved_mirrored_1e-6 (height 18 at 1000000000)",
+    "audit": {
+     "format": "well formed",
+     "C": 19076486832,
+     "nT": 19076486850,
+     "margin": 18
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 1,
+     "wall_s": 0.17,
+     "cpu_s": 0.17
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 5",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "height_moved_mirrored_1_unit (height 18 at 1000000000)",
+    "audit": {
+     "format": "well formed",
+     "C": 19076486832,
+     "nT": 19076486850,
+     "margin": 18
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:277: st>=16",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:109: st>=16",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_header_plus_1",
+    "audit": {
+     "format": [
+      "odd side",
+      "symmetry",
+      "knots do not span the side"
+     ],
+     "C": 19076486832,
+     "nT": 19076486850,
+     "margin": 18
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:251: tiles>1&&tiles<=400&&N>4*G&&N<=12*G&&N%2==0&&T>0&&T<=2*G&&nh>0&&nh<=1024&&nk>0&&nk<=64*MW",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:91: tiles>1&&tiles<=400&&N>4*G&&N<=20*G&&N%2==0&&T>0&&T<=2*G&&nh>0&&nh<2000&&nk>0&&nk<2000",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_header_plus_2",
+    "audit": {
+     "format": [
+      "symmetry",
+      "knots do not span the side"
+     ],
+     "C": 19076486832,
+     "nT": 19076486850,
+     "margin": 18
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:253: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N&&(!i||Y[i]>Y[i-1])",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:93: Y[i]>=0&&Y[i]<=N&&Y[i]+Y[nh-1-i]==N",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_raised_one_claim_unit (+10)",
+    "audit": {
+     "format": "well formed",
+     "C": 19076486968,
+     "nT": 19076486850,
+     "margin": -118
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "side_raised_2_units (+2)",
+    "audit": {
+     "format": "well formed",
+     "C": 19076486916,
+     "nT": 19076486850,
+     "margin": -66
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "heaviest_line_3pct_lighter (row 18)",
+    "audit": {
+     "format": "well formed",
+     "C": 18989358852,
+     "nT": 19076486850,
+     "margin": 87127998
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "inner_segment_emptied (row 110 at height 3000000000, column 18)",
+    "audit": {
+     "format": "well formed",
+     "C": 18886225016,
+     "nT": 19076486850,
+     "margin": 190261834
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 275",
+     "undecided_lines": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 96 0 0.5 2.62505 2.98023e-08 nodes 36",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "threshold_up_0.1pct",
+    "audit": {
+     "format": "well formed",
+     "C": 19076486832,
+     "nT": 19095563322,
+     "margin": 19076490
+    },
+    "check": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED region 0",
+     "undecided_lines": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "cross": {
+     "rc": 1,
+     "passes": false,
+     "refused": true,
+     "says": "UNDECIDED 0 0 0 0.5 0.5 2.98023e-08 nodes 17",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.02
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "one_square_fewer",
+    "audit": {
+     "format": "well formed",
+     "C": 19076486832,
+     "nT": 18723218575,
+     "margin": -353268257
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "threshold_minus_1",
+    "audit": {
+     "format": "well formed",
+     "C": 19076486832,
+     "nT": 19076486796,
+     "margin": -36
+    },
+    "check": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at check.cpp:260: cost>0&&margin>0",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": -6,
+     "passes": false,
+     "refused": true,
+     "says": "assertion at cross.cpp:100: cost>0&&margin>0",
+     "parts_run": 2,
+     "wall_s": 0.01,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   },
+   {
+    "control": "one_weight_minus_1",
+    "audit": {
+     "format": [
+      "negative density"
+     ],
+     "C": 19076486832,
+     "nT": 19076486850,
+     "margin": 18
+    },
+    "check": {
+     "rc": 2,
+     "passes": false,
+     "refused": true,
+     "says": "cannot read the witness",
+     "undecided_lines": 0,
+     "wall_s": 0.0,
+     "cpu_s": 0.0
+    },
+    "cross": {
+     "rc": 2,
+     "passes": false,
+     "refused": true,
+     "says": "",
+     "parts_run": 2,
+     "wall_s": 0.0,
+     "cpu_s": 0.01
+    },
+    "refused_by_both": true
+   }
+  ],
+  "sharpness": {
+   "T": 353268275,
+   "largest_d_that_passes": 587,
+   "least_d_that_does_not": 588,
+   "relative": "1.662e-06",
+   "margin_at_T_plus_d": 31716,
+   "cross_at_T_plus_d": {
+    "rc": 0,
+    "passes": true,
+    "refused": false,
+    "says": "all 32 parts PASS",
+    "parts_run": 32,
+    "wall_s": 50.74,
+    "cpu_s": 90.56
+   },
+   "runs": 21,
+   "trail": [
+    {
+     "d": 0,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55",
+     "cpu_s": 11.7
+    },
+    {
+     "d": 353268,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 0",
+     "cpu_s": 0.02
+    },
+    {
+     "d": 176634,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227977",
+     "cpu_s": 3.68
+    },
+    {
+     "d": 88317,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227986",
+     "cpu_s": 8.67
+    },
+    {
+     "d": 44158,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227984",
+     "cpu_s": 44.51
+    },
+    {
+     "d": 22079,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227984",
+     "cpu_s": 40.15
+    },
+    {
+     "d": 11039,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227987",
+     "cpu_s": 16.39
+    },
+    {
+     "d": 5519,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227988",
+     "cpu_s": 24.35
+    },
+    {
+     "d": 2759,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227988",
+     "cpu_s": 6.7
+    },
+    {
+     "d": 1379,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227988",
+     "cpu_s": 9.65
+    },
+    {
+     "d": 689,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227988",
+     "cpu_s": 8.52
+    },
+    {
+     "d": 344,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738861320/1000000000 margin 18594 regions 227997 boxes 2209601 depth 58",
+     "cpu_s": 11.7
+    },
+    {
+     "d": 516,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738861320/1000000000 margin 27882 regions 227997 boxes 2350671 depth 61",
+     "cpu_s": 13.8
+    },
+    {
+     "d": 602,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227988",
+     "cpu_s": 8.13
+    },
+    {
+     "d": 559,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738861320/1000000000 margin 30204 regions 227997 boxes 2391014 depth 64",
+     "cpu_s": 14.2
+    },
+    {
+     "d": 580,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738861320/1000000000 margin 31338 regions 227997 boxes 2412496 depth 65",
+     "cpu_s": 13.39
+    },
+    {
+     "d": 591,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227988",
+     "cpu_s": 8.17
+    },
+    {
+     "d": 585,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738861320/1000000000 margin 31608 regions 227997 boxes 2418270 depth 65",
+     "cpu_s": 12.42
+    },
+    {
+     "d": 588,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 227988",
+     "cpu_s": 8.4
+    },
+    {
+     "d": 586,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738861320/1000000000 margin 31662 regions 227997 boxes 2419500 depth 65",
+     "cpu_s": 12.91
+    },
+    {
+     "d": 587,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738861320/1000000000 margin 31716 regions 227997 boxes 2420560 depth 65",
+     "cpu_s": 16.66
+    }
+   ]
+  },
+  "refused_by_both": 15,
+  "passed_by_either": []
+ },
+ "cpu_s_children": 1078.2
+}
