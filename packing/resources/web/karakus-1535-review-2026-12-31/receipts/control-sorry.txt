@@ -1,0 +1,7 @@
+PROGRAMS/r1535_control_sorry.lean:15:8: warning: declaration uses `sorry`
+'r1535_control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+PROGRAMS/r1535_control_sorry.lean:19:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'r1535_control' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ info: 'r1535_control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,82 @@
+Replaying AboveInt
+Replaying AboveInt.CoarseAboveInteger
+Replaying AboveInt.RigidityAboveInteger
+[1/2905] AboveInt (1.86s)
+Replaying AboveInt.SignedTileBound
+[2/2905] AboveInt.CoarseAboveInteger (1.98s)
+Replaying AboveInt.SlitEnergy
+[3/2905] AboveInt.RigidityAboveInteger (2.23s)
+Replaying AboveInt.SlitStability
+[4/2905] AboveInt.SlitEnergy (2.22s)
+Replaying AboveInt.SqrtAboveInteger
+[5/2905] AboveInt.SignedTileBound (2.51s)
+Replaying CenteredMaximal.Basic
+[6/2905] AboveInt.SlitStability (2.78s)
+Replaying CenteredMaximal.Recursive.Assembly
+[7/2905] CenteredMaximal.Basic (1.70s)
+Replaying CenteredMaximal.Recursive.Grid
+[8/2905] AboveInt.SqrtAboveInteger (2.00s)
+Replaying CenteredMaximal.Recursive.Lift
+[9/2905] CenteredMaximal.Recursive.Assembly (1.90s)
+Replaying CenteredMaximal.Recursive.Local
+[10/2905] CenteredMaximal.Recursive.Lift (1.73s)
+Replaying CenteredMaximal.Recursive.Periodic
+[11/2905] CenteredMaximal.Recursive.Grid (2.07s)
+Replaying CenteredMaximal.Statement
+[12/2905] CenteredMaximal.Recursive.Local (1.90s)
+Replaying Sqpack.Conjectures
+[13/2905] CenteredMaximal.Recursive.Periodic (1.92s)
+Replaying Sqpack.ConjecturesProofs
+[14/2905] CenteredMaximal.Statement (1.81s)
+Replaying Sqpack.ExactPack
+[15/2905] Sqpack.Conjectures (3.27s)
+Replaying Sqpack.FangGlue
+[16/2905] Sqpack.ConjecturesProofs (3.34s)
+Replaying Sqpack.RyuBand
+[17/2905] Sqpack.ExactPack (3.27s)
+Replaying Sqpack.RyuBound
+[18/2905] Sqpack.FangGlue (2.96s)
+Replaying Sqpack.RyuEnds
+[19/2905] Sqpack.RyuBand (3.19s)
+Replaying Sqpack.RyuFill
+[20/2905] Sqpack.RyuBound (3.19s)
+Replaying Sqpack.RyuLayers
+[21/2905] Sqpack.RyuEnds (3.05s)
+Replaying Sqpack.RyuStair
+[22/2905] Sqpack.RyuFill (3.31s)
+Replaying Sqpack.RyuStairBound
+[23/2905] Sqpack.RyuLayers (3.74s)
+Replaying Sqpack.RyuStairCount
+[24/2905] Sqpack.RyuStair (3.32s)
+Replaying Sqpack.RyuStairEnd
+[25/2905] Sqpack.RyuStairBound (3.40s)
+Replaying Sqpack.Spec
+[26/2905] Sqpack.RyuStairCount (3.28s)
+Replaying SquarePacking
+FAILED SquarePacking (1.84s)
+Lean exited with status 1
+<stdin>:4:0: error: failed to read file '.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/LocalProperty.olean.private'
+
+[27/2905] SquarePacking (1.84s)
+[28/2905] Sqpack.RyuStairEnd (3.93s)
+[29/2905] Sqpack.Spec (3.14s)
+## Lean kernel replay
+
+**Failed** in 26.2 s with 3 workers.
+
+| Discovered | Passed | Failed | Not run |
+| ---: | ---: | ---: | ---: |
+| 2905 | 28 | 1 | 2876 |
+
+**Failed modules**
+
+- `SquarePacking`
+
+| Slowest successful modules | Seconds |
+| --- | ---: |
+| `Sqpack.RyuStairEnd` | 3.93 |
+| `Sqpack.RyuLayers` | 3.74 |
+| `Sqpack.RyuStairBound` | 3.40 |
+| `Sqpack.ConjecturesProofs` | 3.34 |
+| `Sqpack.RyuStair` | 3.32 |
+

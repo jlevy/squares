@@ -1,0 +1,21 @@
+== pass 1
+2026-12-31T17:04:23Z
+3472.209 wall_s 8463.741 user_s 1026.689 sys_s
+build_exit=1
+2026-12-31T18:02:16Z
+== pass 2
+2026-12-31T18:03:49Z
+r1535_build.sh: line 13: 23122 Killed                  $OFF lake build "$@" > "$W/logs/build.log" 2>&1
+88.926 wall_s 10.452 user_s 6.486 sys_s
+build_exit=137
+2026-12-31T18:05:18Z
+== pass 3
+2026-12-31T18:10:13Z
+72.628 wall_s 78.102 user_s 4.299 sys_s
+build_exit=0
+2026-12-31T18:11:25Z
+== pass 4
+2026-12-31T18:12:07Z
+14.328 wall_s 18.974 user_s 5.217 sys_s
+build_exit=0
+2026-12-31T18:12:21Z

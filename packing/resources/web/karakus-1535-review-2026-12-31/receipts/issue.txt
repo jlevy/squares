@@ -1,0 +1,11 @@
+issue: jlevy/squares 1535
+title: Sharp asymptotics for square covering and the Karabash–Soifer conjecture (Q-008)
+author: Hakkush-07
+created_at: 2026-12-31T15:59:03Z
+updated_at: 2026-12-31T16:55:39Z (the intake label)
+comments when read: 0
+read: 2026-12-31, by gh api repos/jlevy/squares/issues/1535
+body_characters: 4172
+body_utf8_bytes: 4191
+body_sha256: 08219da781148832d249fc88127698dbc66efe761b5a6d53e219372f4d6a09fe
+body retained: no

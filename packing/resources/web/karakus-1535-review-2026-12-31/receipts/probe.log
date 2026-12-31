@@ -1,0 +1,44 @@
+== steps source, axioms, statements, instances, control, replay (one run, after the build)
+3.897 wall_s 1.115 user_s 1.335 sys_s
+source_imports_exit=0
+4.166 wall_s 0.912 user_s 1.858 sys_s
+source_axioms_exit=1
+2.011 wall_s 0.852 user_s 1.161 sys_s
+source_signatures_exit=1
+3.630 wall_s 1.927 user_s 1.149 sys_s
+axioms_exit=0
+5.077 wall_s 4.028 user_s 0.930 sys_s
+all_axioms_exit=0
+2.755 wall_s 1.961 user_s 0.912 sys_s
+statements_exit=0
+6.082 wall_s 5.418 user_s 0.913 sys_s
+instances_exit=0
+2.670 wall_s 1.856 user_s 0.825 sys_s
+control_sorry_exit=1 (expected 1)
+control_guard_same_exit=0 (expected 0)
+control_guard_mutant_exit=1 (expected 1)
+module_A_exit=0 (expected 0, with a sorry warning)
+module_B_exit=1 (expected 1)
+module_C_exit=0 (expected 0)
+27.293 wall_s 44.843 user_s 30.481 sys_s
+source_replay_exit=1
+== step two
+10.624 wall_s 8.778 user_s 2.118 sys_s
+two_Axioms.A_exit=1
+10.304 wall_s 8.506 user_s 2.263 sys_s
+two_Axioms.B_exit=1
+30.920 wall_s 37.343 user_s 1.762 sys_s
+two_Signatures.A_exit=1
+313.743 wall_s 317.012 user_s 2.112 sys_s
+two_Signatures.B_exit=1
+== step replay-all, started 2026-12-31T18:28:06Z
+1919.908 wall_s 3254.125 user_s 2295.008 sys_s
+replay_all_exit=1
+programs/r1535_probe.sh: line 66: syntax error near unexpected token `expected'
+programs/r1535_probe.sh: line 66: `      echo "control_guard_same_exit=$? (expected 0)"'
+== step replay-again, REPLAY_AGAIN="SquarePacking.Finite.Goebel.FixedFraction SquarePacking.Finite.FineGrid.Certificate"
+32.908 wall_s 25.305 user_s 6.398 sys_s
+replay_again_exit=1
+== r1535_replay.py on SquarePacking.Finite.FineGrid.Certificate alone, one worker, after the Mathlib files of set-aside.txt were deleted
+{"summary": true, "modules": 1, "replayed": 1, "failed": [], "jobs": 1, "wall_seconds": 39.5, "check_program_sha256": "1cffb68bffce687b0d3f203a12d18d8c3a113cfc3c55a53717493512e8c977f8"}
+40.689 wall_s 37.738 user_s 2.925 sys_s

@@ -1,0 +1,111 @@
+✔ [17282/17654] Built SquarePacking.Finite.FineGrid.Windows (2.7s)
+✔ [23919/24061] Built SquarePacking.Finite.Envelope (1.9s)
+⚠ [24029/24061] Replayed Sqpack.RyuBand
+warning: vendor/evand/Sqpack/RyuBand.lean:355:82: This simp argument is unused:
+  neg_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [V, Real.cos_zero, Real.sin_zero, mul_one, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [24035/24061] Replayed Sqpack.RyuStairCount
+warning: vendor/evand/Sqpack/RyuStairCount.lean:88:0: automatically included section variable(s) unused in theorem `UnitSquarePacking.Ryu.EndP.gb_lt_m`:
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/evand/Sqpack/RyuStairCount.lean:107:22: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/evand/Sqpack/RyuStairCount.lean:140:0: automatically included section variable(s) unused in theorem `UnitSquarePacking.Ryu.EndP.p_le`:
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/evand/Sqpack/RyuStairCount.lean:163:25: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/evand/Sqpack/RyuStairCount.lean:174:0: automatically included section variable(s) unused in theorem `UnitSquarePacking.Ryu.EndP.J_le_J1`:
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: vendor/evand/Sqpack/RyuStairCount.lean:324:31: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/evand/Sqpack/RyuStairCount.lean:342:15: Unused tactic linter: `push_cast` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: vendor/evand/Sqpack/RyuStairCount.lean:415:24: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+    ← Finset.sum_mul, sum_range_cast]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [24037/24061] Replayed Sqpack.RyuStairEnd
+warning: vendor/evand/Sqpack/RyuStairEnd.lean:89:40: Variable name `hX0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/evand/Sqpack/RyuStairEnd.lean:102:19: Variable name `hP0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hP0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/evand/Sqpack/RyuStairEnd.lean:135:44: Variable name `hε0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: vendor/evand/Sqpack/RyuStairEnd.lean:160:77: Variable name `hΔ0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΔ0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [24043/24061] Replayed Sqpack.RyuLayers
+warning: vendor/evand/Sqpack/RyuLayers.lean:391:21: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: vendor/evand/Sqpack/RyuLayers.lean:392:34: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+⚠ [24045/24061] Replayed Sqpack.RyuStairBound
+warning: vendor/evand/Sqpack/RyuStairBound.lean:318:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: vendor/evand/Sqpack/RyuStairBound.lean:338:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [24053/24061] Built SquarePacking.Finite.HalfIntegers (1.7s)
+✔ [24055/24061] Built SquarePacking.Finite.Patches (1.6s)
+✔ [24057/24061] Built SquarePacking.Finite (1.3s)
+✔ [24059/24061] Built SquarePacking (1.9s)
+Build completed successfully (24061 jobs).

@@ -1,0 +1,5 @@
+OUT/two/Signatures.A.lean:6873:2: error(lean.unknownIdentifier): Unknown identifier `eventually_lt_deficiency_ratio`
+OUT/two/Signatures.A.lean:6879:2: error(lean.unknownIdentifier): Unknown identifier `deficiency_liminf_onePlane`
+OUT/two/Signatures.A.lean:7101:2: error(lean.unknownIdentifier): Unknown identifier `minimumWaste_three_upper`
+OUT/two/Signatures.A.lean:7105:2: error(lean.unknownIdentifier): Unknown identifier `cStar_three_eleven_eighths`
+OUT/two/Signatures.A.lean:7109:2: error(lean.unknownIdentifier): Unknown identifier `cStar_three_seven_fifths`

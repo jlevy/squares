@@ -1,0 +1,302 @@
+[
+{
+"file": "SquarePacking/SquareCovering/Basic.lean",
+"line": 29,
+"text": "def Covers (tile : ι → UnitSquare) (U : Set Point) : Prop :="
+},
+{
+"file": "SquarePacking/SquareCovering/Basic.lean",
+"line": 30,
+"text": "∀ p ∈ U, ∃ i, p ∈ (tile i).closedTile"
+},
+{
+"file": "SquarePacking/SquareCovering/Basic.lean",
+"line": 33,
+"text": "def UsesAtMost (tile : ι → UnitSquare) (b : ℕ∞) : Prop :="
+},
+{
+"file": "SquarePacking/SquareCovering/Basic.lean",
+"line": 34,
+"text": "(range fun i => orientation (tile i).angle).encard ≤ b"
+},
+{
+"file": "SquarePacking/SquareCovering/Basic.lean",
+"line": 112,
+"text": "def CanCover (b : ℕ∞) (n : ℕ) (L : ℝ) : Prop :="
+},
+{
+"file": "SquarePacking/SquareCovering/Basic.lean",
+"line": 113,
+"text": "∃ tile : Fin n → UnitSquare, Covers tile (rect L L) ∧ UsesAtMost tile b"
+},
+{
+"file": "SquarePacking/SquareCovering/Basic.lean",
+"line": 152,
+"text": "def number (b : ℕ∞) (L : ℝ) : ℕ := sInf {n | CanCover b n L}"
+},
+{
+"file": "SquarePacking/SquareCovering/Basic.lean",
+"line": 155,
+"text": "def excess (b : ℕ∞) (L : ℝ) : ℝ := number b L - L ^ 2"
+},
+{
+"file": "SquarePacking/SquareCovering/Basic.lean",
+"line": 160,
+"text": "theorem number_attained (hb : 1 ≤ b) (L : ℝ) : CanCover b (number b L) L"
+},
+{
+"file": "SquarePacking/SquareCovering/Enlargement.lean",
+"line": 25,
+"text": "def side (b : ℕ∞) (n : ℕ) : ℝ :="
+},
+{
+"file": "SquarePacking/SquareCovering/Enlargement.lean",
+"line": 26,
+"text": "sSup (insert 0 {L : ℝ | 0 < L ∧ CanCover b n L})"
+},
+{
+"file": "SquarePacking/SquareCovering/Enlargement.lean",
+"line": 85,
+"text": "def enlargement (b : ℕ∞) (k : ℕ) : ℕ :="
+},
+{
+"file": "SquarePacking/SquareCovering/Enlargement.lean",
+"line": 86,
+"text": "sInf ((fun ε : ℝ => number b (k + ε)) '' Ioi 0)"
+},
+{
+"file": "SquarePacking/SquareCovering/Strict.lean",
+"line": 25,
+"text": "def extra (b : ℕ∞) (k : ℕ) : ℝ := (enlargement b k : ℝ) - (k : ℝ) ^ 2"
+},
+{
+"file": "SquarePacking/SquareCovering/Strict.lean",
+"line": 69,
+"text": "theorem extra_sqrt_lower :"
+},
+{
+"file": "SquarePacking/SquareCovering/Order.lean",
+"line": 23,
+"text": "theorem extra_lower :"
+},
+{
+"file": "SquarePacking/SquareCovering/Order.lean",
+"line": 36,
+"text": "theorem extra_theta {b : ℕ∞} (hb : 3 ≤ b) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Order.lean",
+"line": 48,
+"text": "theorem extra_not_sqrt {b : ℕ∞} (hb : 1 ≤ b) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Order.lean",
+"line": 49,
+"text": "¬ extra b =O[atTop] (fun k : ℕ => √(k : ℝ))"
+},
+{
+"file": "SquarePacking/SquareCovering/Order.lean",
+"line": 76,
+"text": "theorem half_integer {b : ℕ∞} (hb : 3 ≤ b) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Construction/UpperBound.lean",
+"line": 69,
+"text": "theorem three_orientation_upper (hL : 1 ≤ L) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Construction/UpperBound.lean",
+"line": 72,
+"text": "(614400 * max (√L) (L ^ (3 / 5 : ℝ) * δ ^ (2 / 5 : ℝ)))"
+},
+{
+"file": "SquarePacking/SquareCovering/Construction/UpperBound.lean",
+"line": 86,
+"text": "theorem excess_three_fifths_upper {b : ℕ∞} (hb : 3 ≤ b) (hL : 1 ≤ L) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Construction/UpperBound.lean",
+"line": 87,
+"text": "excess b L ≤ 614400 * L ^ (3 / 5 : ℝ)"
+},
+{
+"file": "SquarePacking/SquareCovering/Profile/Envelope.lean",
+"line": 19,
+"text": "def envelope (L δ : ℝ) : ℝ :="
+},
+{
+"file": "SquarePacking/SquareCovering/Profile/Envelope.lean",
+"line": 23,
+"text": "def profile (L : ℝ) := envelope L (⌈L⌉₊ - L)"
+},
+{
+"file": "SquarePacking/SquareCovering/Profile/Envelope.lean",
+"line": 115,
+"text": "theorem profile_upper {L : ℝ} (hl : 10 ^ 80 ≤ L) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Profile/Order.lean",
+"line": 78,
+"text": "theorem profile_lower :"
+},
+{
+"file": "SquarePacking/SquareCovering/Profile/Order.lean",
+"line": 110,
+"text": "theorem profile_theta : excess ⊤ =Θ[atTop] profile"
+},
+{
+"file": "SquarePacking/SquareCovering/Profile/Order.lean",
+"line": 113,
+"text": "apply IsBigO.of_bound 3000000000000"
+},
+{
+"file": "SquarePacking/SquareCovering/Sharp/Minimum.lean",
+"line": 17,
+"text": "def coefficient : ℝ := 20 / (3 : ℝ) ^ (3 / 5 : ℝ)"
+},
+{
+"file": "SquarePacking/SquareCovering/Sharp/Upper.lean",
+"line": 21,
+"text": "theorem sharp_upper {L : ℝ} (hl : 1 ≤ L) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Sharp/Upper.lean",
+"line": 23,
+"text": "10 ^ 13 * L ^ (11 / 20 : ℝ)"
+},
+{
+"file": "SquarePacking/SquareCovering/Sharp/Limits.lean",
+"line": 27,
+"text": "theorem sharp_lower {ε : ℝ} (pe : 0 < ε) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Sharp/Limits.lean",
+"line": 44,
+"text": "theorem sharp_relative {α : Type*} {l : Filter α} {L : α → ℝ}"
+},
+{
+"file": "SquarePacking/SquareCovering/Sharp/Limits.lean",
+"line": 66,
+"text": "theorem sharp_additive :"
+},
+{
+"file": "SquarePacking/SquareCovering/Comparison.lean",
+"line": 22,
+"text": "theorem excess_le_waste {δ : ℝ} (hd : 0 < δ) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Comparison.lean",
+"line": 32,
+"text": "theorem waste_le_excess {δ : ℝ} (hd : 0 < δ) :"
+},
+{
+"file": "SquarePacking/SquareCovering/SharpComparison.lean",
+"line": 32,
+"text": "theorem fraction_comparison {r : ℕ → ℝ} {c : ℝ} (hc : c ∈ Ioo (0 : ℝ) 1)"
+},
+{
+"file": "SquarePacking/SquareCovering/SharpComparison.lean",
+"line": 48,
+"text": "theorem half_integer_asymptotics :"
+},
+{
+"file": "SquarePacking/SquareCovering/SharpComparison.lean",
+"line": 92,
+"text": "theorem relative_comparison {r : ℕ → ℝ} (hr : ∀ᶠ k in atTop, r k ∈ Ioo (0 : ℝ) 1)"
+},
+{
+"file": "SquarePacking/SquareCovering/SharpComparison.lean",
+"line": 147,
+"text": "theorem inverse_square_contrast :"
+},
+{
+"file": "SquarePacking/SquareCovering/Sharp/Enlargement.lean",
+"line": 19,
+"text": "theorem extra_limit :"
+},
+{
+"file": "SquarePacking/SquareCovering/GridThresholds.lean",
+"line": 50,
+"text": "theorem grid_thresholds :"
+},
+{
+"file": "SquarePacking/SquareCovering/GridThresholds.lean",
+"line": 61,
+"text": "theorem extra_equivalent_area {m : ℕ → ℕ} (pos : ∀ᶠ k in atTop, 1 ≤ m k)"
+},
+{
+"file": "SquarePacking/SquareCovering/Inverse/Additive.lean",
+"line": 89,
+"text": "theorem side_additive :"
+},
+{
+"file": "SquarePacking/SquareCovering/Inverse/Deletions.lean",
+"line": 48,
+"text": "theorem deletion_bounds :"
+},
+{
+"file": "SquarePacking/SquareCovering/Inverse/Deletions.lean",
+"line": 54,
+"text": "refine ⟨1 / D, by positivity, 2 * 10 ^ 27, by norm_num, ?_⟩"
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 27,
+"text": "def rect (a b : ℝ) : Set Point := Icc 0 a ×ˢ Icc 0 b"
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 29,
+"text": "structure UnitSquare where"
+},
+{
+"file": "SquarePacking/WastedSpace/UniformWaste.lean",
+"line": 21,
+"text": "def integerDistance (x : ℝ) : ℝ := |x - round x|"
+},
+{
+"file": "SquarePacking/SquareCovering/Sharp/Fractions.lean",
+"line": 59,
+"text": "theorem moving_fraction_excess_limit {r : ℕ → ℝ} {c : ℝ}"
+},
+{
+"file": "SquarePacking/SquareCovering/Sharp/Upper.lean",
+"line": 20,
+"text": "constant on the remainder is deliberately coarse to include the finite range. -/"
+},
+{
+"file": "SquarePacking/SquareCovering/SharpComparison.lean",
+"line": 118,
+"text": "theorem inverse_square_waste {k : ℕ} (hk : 3 ≤ k) :"
+},
+{
+"file": "SquarePacking/SquareCovering/Inverse/Deletions.lean",
+"line": 25,
+"text": "theorem deleted_area {k m : ℕ} (hk : 10 ^ 80 + 1 ≤ (k : ℝ))"
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 64,
+"text": "def closedTile (q : UnitSquare) : Set Point :="
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 255,
+"text": "def minimumWaste (x : ℝ) : ℝ := x * x - packingNumber x x"
+},
+{
+"file": "SquarePacking/Geometry/LocalOrientation.lean",
+"line": 26,
+"text": "def orientation (θ : ℝ) : Real.Angle := ↑(4 * θ)"
+},
+{
+"file": "SquarePacking/Deficiency/Basic.lean",
+"line": 77,
+"text": "def minimumSide (n : ℕ) : ℝ := sInf (feasibleSides n)"
+},
+{
+"file": "SquarePacking/WastedSpace/FourAngles/Trial.lean",
+"line": 19,
+"text": "def sideCoefficient : ℝ := 10 / 3 * (3 : ℝ) ^ (2 / 5 : ℝ)"
+}
+]

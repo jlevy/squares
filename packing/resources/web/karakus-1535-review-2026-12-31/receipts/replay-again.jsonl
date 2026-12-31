@@ -1,0 +1,3 @@
+{"module": "SquarePacking.Finite.Goebel.FixedFraction", "ok": true, "seconds": 1.96}
+{"module": "SquarePacking.Finite.FineGrid.Certificate", "ok": false, "seconds": 28.76, "exit": -9, "output": ""}
+{"summary": true, "modules": 2, "replayed": 1, "failed": ["SquarePacking.Finite.FineGrid.Certificate"], "jobs": 1, "wall_seconds": 30.7, "check_program_sha256": "1cffb68bffce687b0d3f203a12d18d8c3a113cfc3c55a53717493512e8c977f8"}

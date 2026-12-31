@@ -1,0 +1,35 @@
+{
+ "anchors_checked": 60,
+ "anchors_missing": [],
+ "K_fifth_power": "20^5 / 27 = 3200000/27",
+ "K_enclosure": [
+  "10.345637159435",
+  "10.345637159436"
+ ],
+ "half_integer_coefficient_enclosure": [
+  "7.840526816831",
+  "7.840526816832"
+ ],
+ "identity_K_times_half_pow_two_fifths": "K^5 (1/2)^2 == (10 (2/3)^(3/5))^5: True",
+ "identity_K_is_twice_sideCoefficient": "(K/2)^5 == 10^5/27: True",
+ "sideCoefficient_enclosure": [
+  "5.172818579717",
+  "5.172818579718"
+ ],
+ "grid_bound": "C(L) <= ceil(L)^2 - L^2 < 2L + 1 <= 3L for L >= 1",
+ "614400_L^(3/5)_below_3L_only_for_L_above": "1.898125E+13",
+ "10^13_L^(11/20)_below_3L_only_for_L_above": "6.739372E+27",
+ "wang_dong_li_constant_16sqrt2_plus_38": "60.627416997970",
+ "614400_x^(3/5)_below_WDL_x^(5/8)_only_for_log10_x_above": "160.231286",
+ "10^13_x^(11/20)_below_WDL_x^(5/8)_only_for_log10_x_above": "149.564412",
+ "profile_theta_upper": {
+  "constant": "3000000000000",
+  "from_side": "10^80"
+ },
+ "sharp_upper_split_at_side": "10^140",
+ "deletion_bounds": {
+  "upper_constant": "2 * 10^27",
+  "from_k": "10^80 + 1"
+ },
+ "exponent_check_k^(3/5)_over_sqrt_k": "1/10"
+}

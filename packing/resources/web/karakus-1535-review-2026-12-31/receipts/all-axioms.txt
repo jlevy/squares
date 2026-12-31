@@ -1,0 +1,5 @@
+modules imported, Mathlib and the toolchain included: 5987
+project modules with a constant: 1294
+constants: 13744, of which theorems: 10414
+in SquarePacking.SquareCovering modules: 3542, of which theorems: 2743
+axioms used by any of them: [Quot.sound, Classical.choice, propext]
