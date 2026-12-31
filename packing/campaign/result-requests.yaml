@@ -68263,7 +68263,11 @@ issues:
     the same-author pre-stage-4 supersession rule folds the first into the second is
     stage 1's, in think-9h4f, and not decided here. No state changes: the triage stays
     pending, the beads are the same, no reply is recorded, and the replay of this
-    certificate beside the body's is think-pri7's (lane-r1523).
+    certificate beside the body's is think-pri7's (lane-r1523). That review reached main
+    in #1527 (64f0ae412e, 03:25:10Z on 31 December) while this entry was in review: it
+    names the comment's certificate 54b.txt and retains its digest, and what it found is
+    in docs/project/reviews/review-2026-12-31-flowers-1523-1524-lower-bounds-53-54.md,
+    not restated or acted on here.
 - number: 1526
   title: 's(57) >= 2027/256: registration request'
   author: Manishearth
