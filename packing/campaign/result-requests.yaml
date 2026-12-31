@@ -68137,9 +68137,12 @@ issues:
     src/check.cpp and exact weight audit pass it, credits de Winter for the method, and
     discloses that AI agents (Claude and Codex) carried out the weight search and the
     replay at his direction. Main holds s(54) ≥ 193464033/25000000 = 7.73856132 (T-534,
-    de Winter, #1454, V3/C3), which the claim would raise by 0.00029. Triage is pending:
-    nothing is retained or registered, and the certificate was not downloaded.
-  read_through: '2026-12-31T00:46:00Z'
+    de Winter, #1454, V3/C3), which the claim would raise by 0.00029. His comment of 31
+    December, 50 minutes later, raises it to s(54) ≥ 193471533/25000000 = 7.73886132, by
+    a second 54.txt in the gist jareth89-gif/ec7f67cfa3b8e268b2f6d08d5124b8b4 at revision
+    ab0351d229e594fdf90f30379d0af7d0cd022766, 0.0003 above T-534. Triage is pending:
+    nothing is retained or registered, and neither certificate was downloaded.
+  read_through: '2026-12-31T01:34:37Z'
   results:
   - key: n54-lower-bound-weighted-lines
     claim: >-
@@ -68158,6 +68161,28 @@ issues:
       193464033/25000000 = 7.73856132 (T-534, V3/C3), by 0.00029, and is below the best
       packing's side, 7 − √2/2 + √(1 + √2) = 7.84666719284348. The stage 4 review is
       think-pri7's; the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-9h4f
+  - key: n54-lower-bound-weighted-lines-revision-2
+    claim: >-
+      s(54) ≥ 193471533/25000000 = 7.73886132, a lower bound only, the reporter's "small
+      improvement to this request": a second 54.txt (side 7738861320/1000000000), of
+      total rounded weight 19,076,486,832, eighteen below 54 times the threshold
+      353,268,275. Joost de Winter's unmodified src/check.cpp reports PASS, margin 18,
+      regions 227997, boxes 1954911, depth 55, with the verify.audit weight audit; a
+      damaged copy was refused. cross.cpp was not run. It is 1/100000 above the body's
+      7.73885132.
+    source: https://github.com/jlevy/squares/issues/1524#issuecomment-8240735412
+    not_registered: >-
+      Triage is pending (think-9h4f): the certificate is pinned by the comment, a
+      revision of a third gist, and not yet retained or downloaded. The claim is as
+      stated and not checked here. It exceeds the body's 193471283/25000000 by
+      250/25000000 = 0.00001 and the largest lower bound on main at 54,
+      193464033/25000000 = 7.73856132 (T-534, V3/C3), by 7500/25000000 = 0.0003, and is
+      below the best packing's side, 7 − √2/2 + √(1 + √2) = 7.84666719284348. The
+      comment withdraws nothing, so the body's key keeps its claim; which of the two is
+      registered is stage 1's and the owner's. The stage 4 review is think-pri7's; the
+      class, the rung and the credit are the owner's.
     queued: true
     bead: think-9h4f
   beads:
@@ -68210,3 +68235,173 @@ issues:
     re-solved weights after de Winter's method and published certificate, with the AI
     agents disclosed. The stage 4 review and replay are think-pri7's (lane-r1523), run
     separately; this lane reviewed nothing.
+
+    The comment of 01:34:37Z on 31 December, read by lane-rec1231b (think-vgyv) at 02:57Z
+    as stated and not checked, when it was the issue's only comment and unedited. Fifty
+    minutes after the body, the reporter raises his own bound at the same count: "Small
+    improvement to this request. s(54) >= 193471533/25000000 = 7.73886132 (above the
+    7.73885132 in the issue text, and 0.0003 above the listed 7.73856132). Lower bound
+    only." The certificate, in his words: "Certificate (`54.txt`, side
+    7738861320/1000000000): https://gist.github.com/jareth89-gif/ec7f67cfa3b8e268b2f6d08d5124b8b4
+    at revision ab0351d229e594fdf90f30379d0af7d0cd022766. Total rounded weight
+    19,076,486,832, eighteen below 54 times the threshold 353,268,275." That is a third
+    gist, neither the body's nor #1523's; `git ls-remote` showed the revision as its head
+    at 03:00Z on 31 December, and nothing was cloned, downloaded, built or run. The rest
+    of the comment: "Checked with de Winter's unmodified `src/check.cpp`: PASS, margin
+    18, regions 227997, boxes 1954911, depth 55, plus the `verify.audit` weight audit. A
+    damaged copy was refused. Same method, limits and credit as above: no independent
+    checker of our own, `cross.cpp` not run, not formalised, no outside check yet. AI
+    assisted (Claude and Codex) at my direction." Its arithmetic agrees with itself and
+    with main: 7738861320/1000000000 = 193471533/25000000, 54 × 353,268,275 − 18 =
+    19,076,486,832, 193471533/25000000 − 193471283/25000000 = 1/100000, and
+    193471533/25000000 − 193464033/25000000 = 3/10000 above T-534. It is keyed as a
+    result of its own, n54-lower-bound-weighted-lines-revision-2, with the comment as its
+    source, and the body's key keeps its claim, as #1226's revision 2 was keyed: the
+    record keys each claim where its author made it. The comment withdraws nothing. In
+    report order, 193471283/25000000 at 00:46:00Z and then 193471533/25000000 at
+    01:34:37Z, each above the one before, from one author before any stage 4: whether
+    the same-author pre-stage-4 supersession rule folds the first into the second is
+    stage 1's, in think-9h4f, and not decided here. No state changes: the triage stays
+    pending, the beads are the same, no reply is recorded, and the replay of this
+    certificate beside the body's is think-pri7's (lane-r1523). That review reached main
+    in #1527 (64f0ae412e, 03:25:10Z on 31 December) while this entry was in review: it
+    names the comment's certificate 54b.txt and retains its digest, and what it found is
+    in docs/project/reviews/review-2026-12-31-flowers-1523-1524-lower-bounds-53-54.md,
+    not restated or acted on here.
+- number: 1526
+  title: 's(57) >= 2027/256: registration request'
+  author: Manishearth
+  opened: '2026-12-31'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Manish Goregaokar (GitHub Manishearth) reports s(57) ≥ 2027/256 = 7.91796875, a lower
+    bound, by a certificate he calls a 991-segment 14-ray chiral directional-selector
+    measure, with a Rust verifier and a Lean 4 abstract soundness reduction, in
+    Manishearth/agentic-math at commit 28c6d3c7f0f28f16fb181078a300288c382da24d (stated
+    Apache-2.0). He credits Joost de Winter's #1485, building on #1454, for the 14-ray
+    directional-selector framework, and discloses that agents (mostly Gemini models and
+    some Claude Opus) did the LP search, the verifier and the Lean formalization. Main
+    holds s(57) > 3957/500 = 7.914 (T-438, Karakuş, #1333, V3/C3) in both lower lanes,
+    which the claim would raise by 127/32000 = 0.00396875. Triage is pending: nothing is
+    retained or registered, and the repository was not cloned or downloaded.
+  read_through: '2026-12-31T02:17:19Z'
+  results:
+  - key: n57-lower-bound-14-ray-selector-measure
+    claim: >-
+      s(57) ≥ 2027/256 = 7.91796875 for unrestricted unit-square packings with independent
+      rotations and disjoint interiors: squares/lower/n57/witness.json (stated SHA-256
+      6f9862483d0e5cf11093898376039d4f41f186eb01339c0859153b32ea0ae9dd), a 991-segment
+      14-ray chiral directional-selector measure, 676 zero-shift line-measure segments
+      and 315 segments with non-zero 14-ray shifts, with threshold θ = 1 and exact
+      D_4-symmetrized total mass 244,791,572,345/4,294,967,296 ≈ 56.994979350129 < 57,
+      margin 21,563,527/4,294,967,296. The issue says its Rust program selector-verify
+      checks the structure and the total mass in exact rationals and covers
+      [R(t), L/2]² × (0, 1] by an adaptive branch-and-bound in i128 fixed point at scale
+      2^40, reporting 726,223 verified boxes, 0 pruned, depth 33 and 0 uncovered boxes in
+      about 43 seconds, with 12 of 12 tests passing; and that Lean 4 proves the abstract
+      counting reduction Squares.Lower.selectorMeasure_no_packing_lt with no sorry and no
+      native_decide. The concrete 14-ray formulas and the coverage check run in Rust and
+      not in Lean's kernel, and the repository holds no second coverage checker.
+    source: body
+    not_registered: >-
+      Triage is pending (think-5d6y): the source is pinned by the issue, a commit of
+      Manishearth/agentic-math, and not yet retained, cloned or downloaded. The claim is
+      as stated and not checked here. It exceeds the largest lower bound on main at 57,
+      3957/500 = 7.914 (T-438, V3/C3), by 127/32000 = 0.00396875, and is below the upper
+      bound, the grid's 8. The stage 4 review is think-00o7's; the class, the rung and
+      the credit are the owner's.
+    queued: true
+    bead: think-5d6y
+  beads:
+  - think-5d6y
+  - think-00o7
+  answer_bead: think-5d6y
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 31 December 2026 from the issue body (think-5d6y, lane-rec1231b,
+    think-vgyv under think-pinx); the issue, opened at 02:17:19Z, had no comment when
+    read at 02:57Z, and carried the intake label, added from the jlevy account at
+    02:55:23Z. This lane added no label and posted nothing: the acknowledgement is owed.
+    The reporter is new to the record: no entry of this file, no credit, no source key
+    and no watched repository names Manishearth, Goregaokar or agentic-math before this
+    issue.
+
+    The source, as stated and not checked. The repository is
+    https://github.com/Manishearth/agentic-math, pinned by the issue at commit
+    28c6d3c7f0f28f16fb181078a300288c382da24d, "(Apache-2.0)". The files it names, all
+    under squares/ at that commit: lower/n57/witness.json, with the SHA-256 the claim
+    quotes; lower/n57/PROOF.md, "Proof & math-to-code audit map"; lower/n57/SHA256SUMS;
+    rust/selector-verify/, the Rust verifier; lean/Squares/Lower/Selector.lean, the
+    "Lean 4 abstract soundness reduction"; and lean/Squares/Verify.lean, which it says
+    reports only the axioms propext, Classical.choice and Quot.sound. It states Lean 4
+    v4.37.0 with mathlib4 at b19a33db3379b26e9dd8e640ee93c4f0548fca0a, and two runs of
+    the repository's own continuous integration, 52883028253 "(passing on `03263ff`;
+    only `PROOF.md` changed since)" for the checksums, the Rust tests and the verifier,
+    and 52865144713 "(passing on `9fb8002`; `squares/lean/` unchanged since)" for the
+    Lean build, so neither run is of the pinned commit, by the issue's own account.
+    `git ls-remote` showed the repository's head at 03:00Z on 31 December as
+    f63d0413e87a7ee6a2fdeb72b6c923cfaf3ccc43, which is not the pin: what the later
+    commits change is unread, and which revision the packet pins is stage 1's. Nothing
+    was cloned, downloaded, built or run, and the licence is the issue's statement, not
+    read from the repository. The commands given: "sha256sum -c
+    squares/lower/n57/SHA256SUMS", then in squares/rust/selector-verify "cargo test
+    --release" and "cargo run --release -- verify ../../lower/n57/witness.json"; and in
+    squares/lean "lake exe cache get", "lake build Squares Squares.Verify", "lake env
+    lean Squares/Verify.lean" and "lake env leanchecker Squares.Verify".
+
+    The issue's own statements, quoted with their Markdown links reduced to the link
+    text. Its limits: "What the checkers share. Same repository and author.
+    `selector-verify` is the sole checker in the repository for the concrete 3D coverage
+    step; `Selector.lean` covers only the abstract counting reduction." and "Not done.
+    The concrete 14-ray evaluation formulas, curvature inequalities, Step 6 chart
+    partition, and `726,223`-box 3D coverage check run in Rust (`selector-verify`), not
+    inside Lean's kernel. No second independent coverage checker is included in the
+    repository." Its credit line: "Credit name. Manish Goregaokar." Its lineage
+    statement: "Lineage and credit. Uses the 14-ray directional-selector framework
+    introduced by Joost de Winter in #1485 (building on #1454). Prior `n = 57` lower
+    bound $\frac{3957}{500} = 7.914$ is by Hakan Karakuş (#1333). Witness, Rust
+    verifier, and Lean abstract soundness formalization are by Manish Goregaokar with AI
+    assistance." Its disclosure: "AI assistance. Developed by Manish Goregaokar using
+    agents (mostly Gemini models + some Claude Opus) for LP search, verifier
+    implementation, and Lean formalization. All formal Lean theorems are checked by the
+    Lean 4 kernel and `leanchecker`, and the computational certificate is checked by
+    `selector-verify` with exact integer/rational arithmetic and release overflow checks
+    enabled." Before the form, the reporter writes: "I was playing around with agents
+    and managed to eke out a few results. This is the most concrete one. Apologies if
+    I'm missing any necessary parts; I have a physics background but this type of math
+    is not my main deal, and I have mostly used Lean in other contexts (though this one
+    doesn't really hinge on Lean)." and "The linked repo has some other goodies that
+    I'll get around to cleaning up and reporting." Those other results are not yet
+    reported: the issue names none, this entry keys none, and the repository was not
+    read for them. Stage 1's list of every claim the release makes is owed in
+    think-5d6y.
+
+    Against main at c6da1605b0, as facts. The largest lower bound main holds at 57 is
+    T-438's s(57) > 3957/500 = 7.914, strict (Hakan Karakuş, #1333 Claim B,
+    Hakkush-07/square-packing, V3/C3, S3), the reported lower bound of the case record
+    by E-karakus-1333-lower-report and its verified lower bound by
+    E-karakus-1333-lower-replay, as the issue says of main at 5c6f443709; the case
+    record, the register and the evidence at 57 are unchanged from that commit to
+    c6da1605b0. The claimed side is larger by 127/32000 = 0.00396875, as the issue says.
+    The upper bound at 57 is the grid's 8, reported and verified, which the claim leaves
+    unchanged, so it contradicts nothing on main. The issue's arithmetic agrees with
+    itself: 2027/256 − 3957/500 = 127/32000, 676 + 315 = 991, 4,294,967,296 = 2^32, and
+    57 − 244,791,572,345/4,294,967,296 = 21,563,527/4,294,967,296 ≈ 0.005020649871. No
+    other open entry of this file states a bound at 57. Of the two issues the lineage statement
+    names, #1485 is Joost de Winter's s(58) = 8, whose entry describes a table of
+    weights on directional selectors with a shift of 14 numbers on each piece of each
+    line (T-576, reported, V0/C0), and #1454 is his eight raised lower bounds (T-534).
+    The verifier here is the reporter's own Rust program, not de Winter's, so no audit
+    this record holds is of it.
+
+    Open for the owner in think-5d6y, not decided: whether the bound is registered
+    before the review returns; the evidence class and the rung; the credit, Goregaokar
+    for the witness, the verifier and the formalization after de Winter's framework,
+    with the AI agents disclosed; and whether Manishearth/agentic-math joins the watched
+    repositories before a packet or a register source names it, since the watch list is
+    derived from those and the reporter says more is to come from it. The stage 4 review
+    and replay are think-00o7's (lane-r1526), run separately; this lane reviewed
+    nothing.

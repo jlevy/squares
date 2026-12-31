@@ -6353,3 +6353,27 @@ repositories:
       of the commits carries a report from outside the project that the record lacks.
       Nothing to import. Read by `git log --first-parent`, `git rev-list --count`,
       `git diff --shortstat` and `--stat` from 5c6f443709 to b21fdd4157.
+  # The records lane of 31 December 2026 (b) (lane-rec1231b): the read of main through
+  # #1527.
+  - url: https://github.com/jlevy/squares
+    read_through: 64f0ae412e3fe64f59f26a0ed4515674d12bdcfd
+    read_on: '2026-12-31'
+    note: >-
+      Main through #1527: the five commits past the b21fdd4157 read (three by Claude, two
+      by Joshua Levy), whose first-parent history is two merges. #1525 (c6da1605b0,
+      01:30:08Z on 31 December 2026) enters #1523 and #1524 in
+      packing/campaign/result-requests.yaml at triage pending, adds one watch read of main
+      to packing/campaign/intake-watch.yaml, and adds its release record,
+      packing/release-records/no-public-change/2026-12-31-lane-rec1231a-issues-1523-1524.yaml:
+      3 files, 216 lines added and 1 removed. #1527 (64f0ae412e, 03:25:10Z) adds this
+      project's stage 4 review of #1523 and #1524,
+      docs/project/reviews/review-2026-12-31-flowers-1523-1524-lower-bounds-53-54.md, and
+      its packet packing/resources/web/flowers-1523-1524-review-2026-12-31/, which holds
+      the review's programs and receipts and the digests of the three certificates,
+      53.txt, 54.txt and 54b.txt, the last being the 54.txt of the comment of 01:34:37Z
+      on #1524: 37 files, 6,647 lines added and none removed. Together: 40 files, 6,863
+      lines added and 1 removed. results.yaml, the case records and the evidence are
+      unchanged, and none of the commits carries a report from outside the project that
+      the record lacks. Nothing to import. Read by `git log --first-parent`,
+      `git rev-list --count`, `git diff --shortstat` and `--stat` from b21fdd4157 to
+      64f0ae412e and across each merge.
