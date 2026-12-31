@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 382
+version: 383
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -207,7 +207,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T02:55:30.377Z
+updated_at: 2026-12-31T02:56:41.744Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -433,3 +433,13 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   running review lane think-pri7 as a third certificate. The comment's read into result-requests.yaml waits
   for the review so one records pass carries both.
 - PR 1519 still held as draft, clean.
+
+## 31 Dec ~03:05Z
+
+- Sweep 02:52Z: new issue 1526 (Manishearth, credit name given as Manish Goregaokar, new reporter):
+  s(57) >= 2027/256 = 7.91796875 against T-438's 7.914 (Karakus); 991-segment 14-ray chiral
+  directional-selector certificate with shifts, own Rust verifier, Lean abstract soundness reduction;
+  Manishearth/agentic-math at 28c6d3c (Apache-2.0); agent-assisted, says more results to come.
+- Label intake added. Launched: records lane think-vgyv (lane-rec1231b: enter 1526, read the 1524 comment,
+  watch read) and stage 4 review think-00o7 (lane-r1526, budget 8 CPU-h, branch claude/review-1526-r1526).
+- Running: think-pri7 (review of 1523/1524, three certificates). PR 1519 still held as draft.
