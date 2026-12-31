@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 386
+version: 388
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -205,10 +205,11 @@ child_order_hints:
   - is-01mb50c8y5cwqncxdxxqqprct7
   - is-01mb50c9j9hh3j1z5b7kmy7nym
   - is-01mb50qca5ezzmh7vdbe0dd1zz
+  - is-01mb580kpep4h3rza79etrmwr1
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T03:48:59.840Z
+updated_at: 2026-12-31T05:08:57.275Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -470,3 +471,20 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   Manishearth/agentic-math head f63d0413 is already past the pin 28c6d3c; by the issue's own account
   neither of its CI runs is of the pinned commit. Watching that repository sooner: owner's question.
   think-vgyv closed. Review think-00o7 still running.
+
+## 31 Dec ~05:10Z
+
+- PR 1529 merged (review, lane-r1526, head 8d1986ef, 15 success / 44 skipped, packing-required success,
+  clean, 82 files): review-2026-12-31-goregaokar-1526-s57-selector.md + packet
+  goregaokar-1526-review-2026-12-31. Replay with the reporter's Rust verifier (2,741 lines, read in full,
+  no defect in what it decides): VERIFIED, 726,223 boxes, depth 33, all figures equal; mass
+  244791572345/2^32 exact by own program; Lean builds (5,326 jobs, standard axioms) but takes coverage as a
+  hypothesis and is not instantiated with the witness; 22 of 22 damaged copies refused; clean-room
+  evaluator found least claim 1.0000257 (slack 2.6e-5) and agrees with the verifier's box bounds.
+  Independence: none for coverage; no retained checker reads the witness; the method is de Winter's of
+  issue 1485 (T-576/577/578 at V0/C0, unreviewed, think-x5cg). Minor: PROOF.md:87 "jointly concave" false
+  as written, harmless; reader accepts unknown fields; witness committed with CRLF. 2.4 CPU-h.
+  think-00o7 closed.
+- Source head (f63d0413) claims s(42) >= 6.90 against T-438's 6.875 and holds upper-bound Lean files incl.
+  N536 "new verified packing": none reported, none read. Owner questions in the review (7).
+- Launched records lane (lane-rec1231c) for review notes on 1523/1524/1526.
