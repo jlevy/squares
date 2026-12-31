@@ -1,0 +1,24 @@
+{
+ "verify_py_sha256": "1d7928a565c08d4c9ba13d0624400229839825ec256f0a4d01919bcd99cd9331",
+ "53": {
+  "cost": 49858979584,
+  "threshold": 940735464,
+  "n_times_threshold": 49858979592,
+  "margin": 8,
+  "damaged_copy": "FAILED: table of 53"
+ },
+ "54": {
+  "cost": 18124646560,
+  "threshold": 335641603,
+  "n_times_threshold": 18124646562,
+  "margin": 2,
+  "damaged_copy": "FAILED: table of 54"
+ },
+ "54b": {
+  "cost": 19076486832,
+  "threshold": 353268275,
+  "n_times_threshold": 19076486850,
+  "margin": 18,
+  "damaged_copy": "FAILED: table of 54"
+ }
+}
