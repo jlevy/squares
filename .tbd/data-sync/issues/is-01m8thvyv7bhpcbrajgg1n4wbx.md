@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 375
+version: 376
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -203,7 +203,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T00:55:30.970Z
+updated_at: 2026-12-31T00:56:16.001Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -402,3 +402,14 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   certificates and the programs that check them". Author's statement, not checked; bears on think-edg3
   (title still names 23780a2). think-9dn0 closed.
 - PR 1519 still held as draft, clean, awaiting the owner on the control rule.
+
+## 31 Dec ~01:05Z
+
+- Sweeps 23:52Z: nothing. 00:52Z: two new issues from a reporter new to this pass (jareth89-gif, credit name
+  given as Anthony Flowers): 1523 s(53) >= 7.67612 (above T-534's 7.67599426 by 0.00012574) and 1524
+  s(54) >= 7.73885132; weighted-line certificates in pinned gists, checked by the reporter with de Winter's
+  check.cpp; margins 8 and 2 units; AI assistance disclosed.
+- Label intake added to both by the coordinator. Launched: records lane think-9vo1 (lane-rec1231a, branch
+  claude/intake-records-1231a) and stage 4 review think-pri7 (lane-r1523, branch
+  claude/review-1523-1524-r1523). Acknowledgements owed on GitHub, not posted (owner's answer pending).
+- PR 1519 still held as draft, clean.
