@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 379
+version: 380
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -205,7 +205,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T01:30:14.090Z
+updated_at: 2026-12-31T01:55:23.514Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -423,3 +423,11 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   (54), review bead think-pri7 listed. Main at both counts: T-534 (de Winter, V3/C3), 7.67599426 and
   7.73856132; claims are 0.00012574 and 0.00029 above. Reporter new to the record. think-9vo1 closed.
 - Review lane think-pri7 still running.
+
+## 31 Dec ~02:00Z
+
+- Sweep 01:52Z: comment on issue 1524 (jareth89-gif 01:34Z): a stronger certificate, s(54) >= 193471533/25000000
+  = 7.73886132, gist ec7f67cf... at revision ab0351d2, margin 18, boxes 1954911, depth 55. Passed to the
+  running review lane think-pri7 as a third certificate. The comment's read into result-requests.yaml waits
+  for the review so one records pass carries both.
+- PR 1519 still held as draft, clean.
