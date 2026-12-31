@@ -6401,3 +6401,52 @@ repositories:
       carries a report from outside the project that the record lacks. Nothing to import.
       Read by `git log --first-parent`, `git rev-list --count`, `git diff --shortstat`
       and `--name-only` from 64f0ae412e to 4585e6c43a and across each merge.
+  # The records lane of 31 December 2026 (d) (lane-rec1231d, think-mimo): the reads of
+  # main through #1530 and of Mira-Cult/math through three commits that release its
+  # ordinal-analysis edition and document its capability interface.
+  - url: https://github.com/jlevy/squares
+    read_through: 59aed1da8cac0a777ef87cd4a4d43ed74429b137
+    read_on: '2026-12-31'
+    note: >-
+      Main through #1530: the three commits past the 4585e6c43a read (two by Claude, one
+      by Joshua Levy), whose first-parent history is one merge. #1530 (59aed1da8c,
+      05:39:33Z on 31 December 2026) records the returned stage 4 reviews of #1523, #1524
+      and #1526 in those issues' entries in packing/campaign/result-requests.yaml (380
+      lines added and 30 removed), adds one watch read of main to
+      packing/campaign/intake-watch.yaml (24 lines), and adds its release record,
+      packing/release-records/no-public-change/2026-12-31-lane-rec1231c-reviews-1523-1524-1526.yaml
+      (25 lines): 3 files, 429 lines added and 30 removed. results.yaml, the case
+      records, the evidence and verifiers.yaml are unchanged, and none of the commits
+      carries a report from outside the project that the record lacks. Nothing to import.
+      Read by `git log --first-parent`, `git rev-list --count`, `git diff --shortstat`,
+      `--numstat` and `--name-status` from 4585e6c43a to 59aed1da8c.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 3a5ec8aa2e81ff48cafa8c60e90cd323bf030711
+    read_on: '2026-12-31'
+    bead: think-x05n
+    note: >-
+      Three commits past the b2b8e04 read, which is the parent of the first, all by
+      mira-aegis on 31 December 2026: 9cdc5fa (09:21:59Z, "Release finite-order arithmetic
+      ordinal-analysis edition and 214-capability interface"), 758959d (09:34:14Z, "Treat
+      optimal reading as cross-cutting evidence rather than an analysis profile") and the
+      head 3a5ec8a (09:43:49Z, "Document every ordinal-analysis capability with exact Lean
+      declarations"). By `git diff --shortstat` they change 89 files, 31,652 lines added
+      and 19 removed, 82 of them new: 54 under lean/ (36 in ordinal-analysis, 16 in
+      ordinal-analysis-adapters, 8 lines added to finite-order-collapsing/verify.sh and
+      2 to lean/ORDINAL-ANALYSIS.md) and 35 under
+      notes/logic/arithmetic-clock-calibration/ (25 in ordinal-analysis-edition, 8 in
+      operational-ordinal-analysis, and two README files). The first commit carries 86 of
+      the files and 27,399 of the added lines; the second rewrites GRANULAR_MATRIX.md and
+      its generator, 2 files; the head adds CAPABILITY_GUIDE.md,
+      CAPABILITY_EXPLANATIONS.tsv and generate-capability-guide.py and changes four
+      files beside them, 7 files and 4,220 lines added. That is ordinal analysis and
+      proof theory, with nothing for this record: no changed path matches geometry,
+      packing or square, and the diff's text mentions no square packing. Nothing under
+      notes/geometry/ changes: its tree is cbd0229 at both commits, and that of
+      notes/geometry/unit-square-packing-18/ is e312d2e, the source of T-383 and of the
+      seven-tilt layout whose import think-x05n owns, open and unclaimed. No bound
+      changes. Read from a blobless clone made without a checkout, by `git ls-remote`,
+      `git log`, `git show --shortstat` and `--name-status` of each commit, `git diff
+      --shortstat`, `--name-status` and `--name-only` from b2b8e04 to 3a5ec8a, a search
+      of that diff's text, and `git rev-parse` of the trees. Not imported, nothing
+      retained, nothing run.
