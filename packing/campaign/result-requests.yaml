@@ -68051,7 +68051,12 @@ issues:
     agents (Claude and Codex) carried out the weight search and the replay at his
     direction. Main holds s(53) ≥ 383799713/50000000 = 7.67599426 (T-534, de Winter,
     #1454, V3/C3), which the claim would raise by 0.00012574. Triage is pending: nothing
-    is retained or registered, and the certificate was not downloaded.
+    is retained or registered. The stage 4 review merged in pull request 1527 fetched the
+    certificate at the pinned revision, recomputed its count in exact integers and
+    replayed it with both of de Winter's checkers, check.cpp with the stated counts and
+    cross.cpp in all 32 parts; coverage is decided by those two programs and by nothing
+    else, and its packet keeps the file's digest and not the file, no licence being
+    stated.
   read_through: '2026-12-31T00:33:08Z'
   results:
   - key: n53-lower-bound-weighted-lines
@@ -68066,11 +68071,15 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-wce7): the certificate is pinned by the issue, a gist
-      revision, and not yet retained or downloaded. The claim is as stated and not
-      checked here. It exceeds the largest lower bound on main at 53,
-      383799713/50000000 = 7.67599426 (T-534, V3/C3), by 0.00012574, and is below the
-      best packing's side, 13/2 + √7/2 = 7.82287565553229. The stage 4 review is
-      think-pri7's; the class, the rung and the credit are the owner's.
+      revision, and not retained. It exceeds the largest lower bound on main at 53,
+      383799713/50000000 = 7.67599426 (T-534, V3/C3), by 0.00012574, and is below the best
+      packing's side, 13/2 + √7/2 = 7.82287565553229. The stage 4 review (think-pri7, pull
+      request 1527) verified the file's identity, its count and the upright squares in
+      exact arithmetic and replayed the coverage with de Winter's check.cpp, the program
+      the reporter used, and his cross.cpp, which the reporter did not run; no method
+      independent of de Winter's estimates decided the coverage. No licence is stated, so
+      the review's packet keeps the certificate's digest and not the file. The class, the
+      rung and the credit are the owner's.
     queued: true
     bead: think-wce7
   beads:
@@ -68120,7 +68129,98 @@ issues:
     the review returns; the evidence class and the rung; and the credit, Flowers for the
     re-solved weights after de Winter's method and published certificate, with the AI
     agents disclosed. The stage 4 review and replay are think-pri7's (lane-r1523), run
-    separately; this lane reviewed nothing.
+    separately; this lane reviewed nothing. The review returned on 31 December 2026 and
+    is recorded in the last four paragraphs of these notes.
+
+    The stage 4 review is on main, recorded here on 31 December 2026 (think-sdd3,
+    lane-rec1231c):
+    docs/project/reviews/review-2026-12-31-flowers-1523-1524-lower-bounds-53-54.md
+    (lane-r1523, think-pri7, closed; programs, digests and receipts in
+    packing/resources/web/flowers-1523-1524-review-2026-12-31/), merged in pull request
+    1527 (64f0ae412e, 03:25:10Z on 31 December), made at main c6da1605b0 as one review of
+    this issue, of #1524 and of the comment on #1524, for about 2.5 CPU-hours. Its
+    verdict, as it states it: "All three certificates are the pinned files, and every
+    figure the issues and the comment state about them was obtained again here." "The
+    second checker, which the reporter did not run, also passes all three." "That every
+    unit square holds weight at least T is decided by de Winter's two programs and by
+    nothing else." "No finding is blocking or major." It assigns no evidence class,
+    proposes no rung and decides no question of credit, supersession, retention or
+    licence.
+
+    For 53.txt, in the review's four classes (proved, verified here, replayed, stated and
+    not checked). Verified there, by its own program in exact integers: the file is the
+    one the issue pins, the only commit and the head of its gist, 48,724 bytes, 154 lines,
+    SHA-256 f1a0e929be749a65ee0b9130b80b0e459f8a5540ba85b8bb79930a696933815e; it is well
+    formed; its rounded total is 49,858,979,584, 8 below 53 × 940,735,464; its side is
+    exactly 191903/25000, above T-534's value by 6287/50000000; every upright unit square
+    in the board has weight at least T, the infimum 1.000244 T over 90,525 cells; and no
+    64-bit sum of check.cpp can overflow on it, the exact largest window weight being
+    0.788 of 2^62. Proved, in de Winter's PROOF.md, Section 1, read there: a non-negative
+    weight of total C < nT, of which every closed unit square in the board has at least T,
+    gives s(n) ≥ L. Replayed there: check.cpp, taken from main with the digest
+    verifiers.yaml records for V-de-winter-1454-line-checkers and built by the issue's
+    command, prints the stated line, PASS, margin 8, regions 250002, boxes 1267739, depth
+    51, the same from four builds, two of them with integer traps, of which none fired; de
+    Winter's audit accepts the file at cost 49,858,979,584; the copy with one density set
+    to −1 is refused, exit 2, by both checkers; and cross.cpp passes all 32 parts, 67,318
+    of 67,318 roots, 7,076,576 nodes, depth 38, margin 8. That every unit square at every
+    position and angle has at least T is replayed, by the program the reporter used and by
+    the one he did not, and "Not decided by a method independent of de Winter's
+    estimates". Stated and not checked: the estimates both checkers share (PROOF.md,
+    Section 3), read there and not derived again, the review relying for them on the
+    review of 27 December; the reporter's own run with Clang on Windows; and how the
+    weights were found.
+
+    Its findings and limits, in its own terms. The margin of 8 is "no weakness": T is the
+    least threshold with nT > C, the count rounds against the claim, and "Nothing that
+    decides `PASS` is floating-point." The room that matters is in the coverage: with the
+    weights kept, check.cpp passes with the threshold raised to T + 1,490, 1.58e-6 of T,
+    and no further, cross.cpp passing there too, where de Winter's own certificate at 53
+    passes to T + 30,857. A search of 15.9 million poses that uses no estimate of de
+    Winter's found no square below T, the lowest exact weight 1.0000051255 T: "A search
+    that finds nothing proves nothing." All 16 damaged copies of 53.txt were refused by
+    both programs, 46 over the three files, most of them at the counting assertion and
+    five kinds with the count still satisfied, so by the coverage. The certificate is de
+    Winter's measure re-fitted: the 302 heights and 153 knots of his certificate at 53,
+    and 99.9956% of the mass on segments his also weights, so the issue's "re-solved
+    weights at a larger side" is "an accurate description". On independence, what the
+    review says it has: the checker was pinned by digest on main six days before the
+    certificate was committed, so it "could not have been fitted to the certificates"; it
+    has had one adversarial reading, the review of 27 December; and a second
+    implementation agrees. What it says it does not have: independence from the producer,
+    since "the weights were searched until this program passed"; protection against a
+    search that finds the checker's weak point; a second method, both programs taking
+    their bounds from PROOF.md, Section 3; and a human reading. Findings: F1, minor, no
+    licence on the certificates, so the packet keeps their digests and how they were
+    fetched and not the files; F2, minor, the reporter ran one of the two checkers; F3,
+    note, the certificates are tuned to within about 1e-6 of check.cpp's own limit, "the
+    reason the checker's soundness carries the whole claim"; F4, note, GCC 13.3 at -O3
+    with the signed-overflow trap gives other box counts for check.cpp, from a wrong value
+    at lines 196 to 197 that can add boxes and cannot pass one, read there as a
+    code-generation fault, the other trapping builds giving the plain counts; F5, note,
+    the "exact max" window column of the review of 27 December is an upper bound, its
+    conclusion unaffected; F6 and F7, notes on what the controls exercise. Not checked:
+    coverage by a second method; tests/probe.cpp on these files; other machines; the gists
+    after 01:55Z on 31 December. Five questions go to the reporter: the licence of the
+    three files, whether the comment's certificate at 54 replaces the body's, a run of
+    cross.cpp, how the heights and knots were moved, and whether further raises are
+    expected.
+
+    What this changes here: nothing in the register and nothing in this entry's state.
+    Triage stays as it was, the result stays queued on think-wce7, no file is retained, no
+    evidence entry is written and no reply is recorded. The review's seven questions go to
+    the owner with those of think-wce7, none decided: registration and the rung, T-534
+    having been registered at V3/C3 on a replay of the same two programs, with one
+    difference in each direction, that here the certificate's producer is not the
+    checkers' author and that here the certificate was tuned against the checker by a
+    third party; which claim at 54 is recorded, which is #1524's; supersession of T-534 at
+    53 and 54, and how de Winter is shown as the earlier holder; whether the credit to de
+    Winter is for the method alone or also names his certificates as the starting point of
+    these; the credit name and the wording of the AI disclosure; retention and licence,
+    with whether a bound may be registered on digests of files the project does not keep;
+    and whether further small raises are each reviewed and registered as they come, or
+    gathered. The issue stays open and read_through does not move: at 05:14Z on 31
+    December the issue has no comment.
 - number: 1524
   title: 's(54) >= 7.73885132: registration request'
   author: jareth89-gif
@@ -68141,7 +68241,13 @@ issues:
     December, 50 minutes later, raises it to s(54) ≥ 193471533/25000000 = 7.73886132, by
     a second 54.txt in the gist jareth89-gif/ec7f67cfa3b8e268b2f6d08d5124b8b4 at revision
     ab0351d229e594fdf90f30379d0af7d0cd022766, 0.0003 above T-534. Triage is pending:
-    nothing is retained or registered, and neither certificate was downloaded.
+    nothing is retained or registered. The stage 4 review merged in pull request 1527
+    fetched both certificates at their pinned revisions, recomputed their counts in exact
+    integers and replayed each with both of de Winter's checkers, check.cpp with the
+    stated counts and cross.cpp in all 32 parts; coverage is decided by those two programs
+    and by nothing else, the review takes the comment's bound as the claim that stands at
+    54, and its packet keeps the files' digests and not the files, no licence being
+    stated.
   read_through: '2026-12-31T01:34:37Z'
   results:
   - key: n54-lower-bound-weighted-lines
@@ -68156,11 +68262,16 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-9h4f): the certificate is pinned by the issue, a gist
-      revision, and not yet retained or downloaded. The claim is as stated and not
-      checked here. It exceeds the largest lower bound on main at 54,
+      revision, and not retained. It exceeds the largest lower bound on main at 54,
       193464033/25000000 = 7.73856132 (T-534, V3/C3), by 0.00029, and is below the best
-      packing's side, 7 − √2/2 + √(1 + √2) = 7.84666719284348. The stage 4 review is
-      think-pri7's; the class, the rung and the credit are the owner's.
+      packing's side, 7 − √2/2 + √(1 + √2) = 7.84666719284348. The stage 4 review
+      (think-pri7, pull request 1527) verified the file's identity, its count and the
+      upright squares in exact arithmetic and replayed the coverage with de Winter's
+      check.cpp, the program the reporter used, and his cross.cpp, which the reporter did
+      not run; no method independent of de Winter's estimates decided the coverage. The
+      review finds that this bound is implied by the comment's, the key below. No licence
+      is stated, so the review's packet keeps the certificate's digest and not the file.
+      The class, the rung and the credit are the owner's.
     queued: true
     bead: think-9h4f
   - key: n54-lower-bound-weighted-lines-revision-2
@@ -68174,15 +68285,19 @@ issues:
       7.73885132.
     source: https://github.com/jlevy/squares/issues/1524#issuecomment-8240735412
     not_registered: >-
-      Triage is pending (think-9h4f): the certificate is pinned by the comment, a
-      revision of a third gist, and not yet retained or downloaded. The claim is as
-      stated and not checked here. It exceeds the body's 193471283/25000000 by
-      250/25000000 = 0.00001 and the largest lower bound on main at 54,
-      193464033/25000000 = 7.73856132 (T-534, V3/C3), by 7500/25000000 = 0.0003, and is
-      below the best packing's side, 7 − √2/2 + √(1 + √2) = 7.84666719284348. The
-      comment withdraws nothing, so the body's key keeps its claim; which of the two is
-      registered is stage 1's and the owner's. The stage 4 review is think-pri7's; the
-      class, the rung and the credit are the owner's.
+      Triage is pending (think-9h4f): the certificate is pinned by the comment, a revision
+      of a third gist, and not retained. It exceeds the body's 193471283/25000000 by
+      250/25000000 = 0.00001 and the largest lower bound on main at 54, 193464033/25000000
+      = 7.73856132 (T-534, V3/C3), by 7500/25000000 = 0.0003, and is below the best
+      packing's side, 7 − √2/2 + √(1 + √2) = 7.84666719284348. The comment withdraws
+      nothing, so the body's key keeps its claim; which of the two is registered is stage
+      1's and the owner's. The stage 4 review (think-pri7, pull request 1527), which names
+      this certificate 54b.txt, verified its identity, its count and the upright squares
+      in exact arithmetic and replayed the coverage with de Winter's check.cpp and
+      cross.cpp, to the same standard as the body's; in its words, "At 54 the comment's
+      bound is the claim that stands." No method independent of de Winter's estimates
+      decided the coverage, and the packet keeps the certificate's digest and not the
+      file. The class, the rung and the credit are the owner's.
     queued: true
     bead: think-9h4f
   beads:
@@ -68234,7 +68349,8 @@ issues:
     the review returns; the evidence class and the rung; and the credit, Flowers for the
     re-solved weights after de Winter's method and published certificate, with the AI
     agents disclosed. The stage 4 review and replay are think-pri7's (lane-r1523), run
-    separately; this lane reviewed nothing.
+    separately; this lane reviewed nothing. The review returned on 31 December 2026 and
+    is recorded in the last four paragraphs of these notes.
 
     The comment of 01:34:37Z on 31 December, read by lane-rec1231b (think-vgyv) at 02:57Z
     as stated and not checked, when it was the issue's only comment and unedited. Fifty
@@ -68267,7 +68383,110 @@ issues:
     in #1527 (64f0ae412e, 03:25:10Z on 31 December) while this entry was in review: it
     names the comment's certificate 54b.txt and retains its digest, and what it found is
     in docs/project/reviews/review-2026-12-31-flowers-1523-1524-lower-bounds-53-54.md,
-    not restated or acted on here.
+    and is recorded in the paragraphs below.
+
+    The stage 4 review is on main, recorded here on 31 December 2026 (think-sdd3,
+    lane-rec1231c):
+    docs/project/reviews/review-2026-12-31-flowers-1523-1524-lower-bounds-53-54.md
+    (lane-r1523, think-pri7, closed; programs, digests and receipts in
+    packing/resources/web/flowers-1523-1524-review-2026-12-31/), merged in pull request
+    1527 (64f0ae412e, 03:25:10Z on 31 December), made at main c6da1605b0 as one review of
+    #1523, of this issue's body and of its comment, for about 2.5 CPU-hours. It names the
+    body's certificate 54.txt and the comment's 54b.txt. Its verdict, as it states it:
+    "All three certificates are the pinned files, and every figure the issues and the
+    comment state about them was obtained again here." "The second checker, which the
+    reporter did not run, also passes all three." "That every unit square holds weight at
+    least T is decided by de Winter's two programs and by nothing else." "At 54 the
+    comment's bound is the claim that stands.": s(54) ≥ 193471533/25000000 "is the
+    reporter's own later and stronger report and implies the issue body's 7.73885132. Both
+    certificates were reviewed in full and both hold up to the same standard." "No finding
+    is blocking or major." It assigns no evidence class, proposes no rung and decides no
+    question of credit, supersession, retention or licence.
+
+    For both certificates, in the review's four classes (proved, verified here, replayed,
+    stated and not checked). Verified there, by its own program in exact integers: each
+    file is the one pinned, the only commit and the head of its gist, 54.txt 45,496 bytes,
+    151 lines, SHA-256 e87939cdcd16929f38492f8511ce347024d35a09432a48f1cd431c470ef5613b,
+    and 54b.txt 44,586 bytes, 151 lines, SHA-256
+    96638ce0204d7bfbce11bcc223c392109bd75206c36d02ef59688b5a33afe15b; each is well formed;
+    the rounded totals are 18,124,646,560, 2 below 54 × 335,641,603, and 19,076,486,832,
+    18 below 54 × 353,268,275; the sides are exactly 193471283/25000000 and
+    193471533/25000000, above T-534's value by 29/100000 and 3/10000; every upright unit
+    square has weight at least T, the infima 1.000600 T and 1.000595 T over 86,320 cells
+    each; and no 64-bit sum of check.cpp can overflow on either, the exact largest window
+    weights being 0.281 and 0.295 of 2^62. Proved, in de Winter's PROOF.md, Section 1,
+    read there: a non-negative weight of total C < nT, of which every closed unit square
+    in the board has at least T, gives s(n) ≥ L. Replayed there: check.cpp, taken from
+    main with the digest verifiers.yaml records for V-de-winter-1454-line-checkers and
+    built by the issue's command, prints the stated lines, PASS, margin 2, regions 227997,
+    boxes 798503, depth 44 for 54.txt and PASS, margin 18, regions 227997, boxes 1954911,
+    depth 55 for 54b.txt, the same from four builds, two of them with integer traps, of
+    which none fired; de Winter's audit accepts both, at costs 18,124,646,560 and
+    19,076,486,832; each copy with one density set to −1 is refused, exit 2, by both
+    checkers; and cross.cpp passes all 32 parts of each, 60,232 of 60,232 roots, with
+    2,862,650 nodes to depth 33 and 2,858,100 nodes to depth 41. That every unit square at
+    every position and angle has at least T is replayed, by the program the reporter used
+    and by the one he did not, and "Not decided by a method independent of de Winter's
+    estimates". Stated and not checked: the estimates both checkers share (PROOF.md,
+    Section 3), read there and not derived again, the review relying for them on the
+    review of 27 December; the reporter's own run with Clang on Windows; and how the
+    weights were found.
+
+    Its findings and limits, in its own terms. The margins of 2 and 18 "are no weakness":
+    in each file T is the least threshold with nT > C, the count rounds against the claim,
+    and "Nothing that decides `PASS` is floating-point." The room that matters is in the
+    coverage: with the weights kept, check.cpp passes with the threshold raised to T + 365
+    for 54.txt and T + 587 for 54b.txt, 1.09e-6 and 1.66e-6 of T, and no further,
+    cross.cpp passing there too, where de Winter's own certificate at 54 passes to T +
+    440,720. A search of 15.9 million poses for each file that uses no estimate of de
+    Winter's found no square below T, the lowest exact weights 1.0000118323 T and
+    1.0000017868 T; for 54b.txt the checker proves T + 587 and the search found a square
+    at T + 631.2, so the two nearly meet. "A search that finds nothing proves nothing."
+    All 15 damaged copies of each file were refused by both programs, 46 over the three
+    files, most at the counting assertion and five kinds with the count still satisfied,
+    so by the coverage. The certificates are de Winter's measure re-fitted: the 296
+    heights and 155 knots of his certificate at 54, and 99.9980% and 99.9976% of the mass
+    on segments his also weights; 54b.txt stands to 54.txt as a further step of the same
+    kind, the side 10,000 units of 1/10^9 larger and 0.0016% of the mass moved. On
+    independence, what the review says it has: the checker was pinned by digest on main
+    six days before the certificates were committed, so it "could not have been fitted to
+    the certificates"; it has had one adversarial reading, the review of 27 December; and
+    a second implementation agrees. What it says it does not have: independence from the
+    producer, since "the weights were searched until this program passed"; protection
+    against a search that finds the checker's weak point; a second method, both programs
+    taking their bounds from PROOF.md, Section 3; and a human reading. Findings: F1,
+    minor, no licence on the certificates, so the packet keeps their digests and how they
+    were fetched and not the files; F2, minor, the reporter ran one of the two checkers;
+    F3, note, the certificates are tuned to within about 1e-6 of check.cpp's own limit,
+    "the reason the checker's soundness carries the whole claim"; F4, note, GCC 13.3 at
+    -O3 with the signed-overflow trap gives other box counts for check.cpp, from a wrong
+    value at lines 196 to 197 that can add boxes and cannot pass one, read there as a
+    code-generation fault, the other trapping builds giving the plain counts; F5, note,
+    the "exact max" window column of the review of 27 December is an upper bound, its
+    conclusion unaffected; F6 and F7, notes on what the controls exercise. Not checked:
+    coverage by a second method; tests/probe.cpp on these files; other machines; the gists
+    after 01:55Z on 31 December. Five questions go to the reporter: the licence of the
+    three files, whether the comment's certificate replaces the body's or both are to be
+    recorded, a run of cross.cpp, how the heights and knots were moved, and whether
+    further raises are expected.
+
+    What this changes here: nothing in the register and nothing in this entry's state.
+    Triage stays as it was, both results stay queued on think-9h4f under their two keys,
+    no file is retained, no evidence entry is written and no reply is recorded. The
+    review's seven questions go to the owner with those of think-9h4f, none decided:
+    registration and the rung, T-534 having been registered at V3/C3 on a replay of the
+    same two programs, with one difference in each direction, that here the certificates'
+    producer is not the checkers' author and that here the certificates were tuned against
+    the checker by a third party; which claim at 54 is recorded, the comment's alone or
+    the body's too, as history or as a superseded value; supersession of T-534 at 53 and
+    54, and how de Winter is shown as the earlier holder; whether the credit to de Winter
+    is for the method alone or also names his certificates as the starting point of these;
+    the credit name and the wording of the AI disclosure; retention and licence, with
+    whether a bound may be registered on digests of files the project does not keep; and
+    whether further small raises, two certificates at 54 having arrived within the hour
+    and 0.00001 apart, are each reviewed and registered as they come, or gathered. The
+    issue stays open and read_through does not move: at 05:14Z on 31 December the issue
+    has its one comment and nothing later.
 - number: 1526
   title: 's(57) >= 2027/256: registration request'
   author: Manishearth
@@ -68285,7 +68504,12 @@ issues:
     some Claude Opus) did the LP search, the verifier and the Lean formalization. Main
     holds s(57) > 3957/500 = 7.914 (T-438, Karakuş, #1333, V3/C3) in both lower lanes,
     which the claim would raise by 127/32000 = 0.00396875. Triage is pending: nothing is
-    retained or registered, and the repository was not cloned or downloaded.
+    retained or registered. The stage 4 review merged in pull request 1529 read the source
+    at the pin, replayed the complete run with the reporter's own verifier, with his
+    counts, and recomputed the mass exactly; coverage rests on that one program, which no
+    retained or reviewed checker can stand in for, the method is de Winter's of issue
+    1485, whose results are reported and unreviewed at V0/C0, and the Lean theorem takes
+    coverage as a hypothesis.
   read_through: '2026-12-31T02:17:19Z'
   results:
   - key: n57-lower-bound-14-ray-selector-measure
@@ -68307,11 +68531,17 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-5d6y): the source is pinned by the issue, a commit of
-      Manishearth/agentic-math, and not yet retained, cloned or downloaded. The claim is
-      as stated and not checked here. It exceeds the largest lower bound on main at 57,
-      3957/500 = 7.914 (T-438, V3/C3), by 127/32000 = 0.00396875, and is below the upper
-      bound, the grid's 8. The stage 4 review is think-00o7's; the class, the rung and
-      the credit are the owner's.
+      Manishearth/agentic-math, and not retained. It exceeds the largest lower bound on
+      main at 57, 3957/500 = 7.914 (T-438, V3/C3), by 127/32000 = 0.00396875, and is below
+      the upper bound, the grid's 8. The stage 4 review (think-00o7, pull request 1529)
+      replayed the complete run with the reporter's own Rust verifier, 726,223 boxes and
+      none uncovered, read that program in full with no defect found in what it decides,
+      and verified the table and its mass in exact arithmetic. Coverage is decided by that
+      one program: no retained or reviewed checker can read the witness, the method is de
+      Winter's of issue 1485, which the record has at V0/C0 and unreviewed, and the Lean
+      theorem takes coverage as a hypothesis and is not instantiated with this table. The
+      review's packet keeps digests and none of the source's files. The class, the rung
+      and the credit are the owner's.
     queued: true
     bead: think-5d6y
   beads:
@@ -68404,4 +68634,124 @@ issues:
     repositories before a packet or a register source names it, since the watch list is
     derived from those and the reporter says more is to come from it. The stage 4 review
     and replay are think-00o7's (lane-r1526), run separately; this lane reviewed
-    nothing.
+    nothing. The review returned on 31 December 2026 and is recorded in the last six
+    paragraphs of these notes.
+
+    The stage 4 review is on main, recorded here on 31 December 2026 (think-sdd3,
+    lane-rec1231c): docs/project/reviews/review-2026-12-31-goregaokar-1526-s57-selector.md
+    (lane-r1526, think-00o7, closed; programs, digests and receipts in
+    packing/resources/web/goregaokar-1526-review-2026-12-31/), merged in pull request 1529
+    (4585e6c43a, 05:08:51Z on 31 December), made at main c6da1605b0 and merged with main
+    at d9aa435ddd, on the source at Manishearth/agentic-math, commit
+    28c6d3c7f0f28f16fb181078a300288c382da24d, tree
+    9e385ebb1a3b038aca7ad200fcac77d9f68847d8, 88 files, Apache-2.0 as read from its
+    LICENSE, for about 2.4 CPU-hours. Its verdict, as it states it: "The computation the
+    claim rests on reproduces here in full, and the program that does it was read line by
+    line with no defect found in what it decides." "What the claim then rests on is the
+    soundness of one Rust program of 2,741 lines, which is the reporter's own and which
+    nothing on `main` can stand in for." "Nothing found blocks the claim. What remains is
+    that coverage is decided by one program by one author, read once." It assigns no
+    evidence class, proposes no rung and decides no question of credit, order or novelty.
+
+    By evidential status, in the review's four classes (verified here, replayed here,
+    verified by reading, not checked). Replayed there, with the reporter's own verifier
+    and with no other: selector-verify, built from the pinned source against its locked
+    dependencies and run unmodified with no network and an empty environment, certified
+    726,223 boxes with none uncovered and none discarded, to depth 33, exit 0, "VERDICT:
+    VERIFIED — s(57) >= 2027/256", every count of its eight slabs equal to the issue's and
+    the source's, in 309 CPU-seconds (F1); sha256sum -c of SHA256SUMS, 9 of 9; the
+    source's 12 tests; and 23 altered copies of the witness, of which the 22 that should
+    be refused were refused, the sharpest a single weight lowered by 7128/2^26 so that the
+    tightest tile found claims 0.99999 (F8). The claim itself, s(57) ≥ 2027/256, has the
+    status "replayed here, given the verifier". Verified there, by the lane's own programs
+    in exact rationals: the witness is the stated file, by its SHA-256; 991 rows, 676 with
+    no shift and 315 with one; the mass with all eight images is 244791572345/2^32, below
+    57 by 21563527/2^32 (F3); 2027/256 − 3957/500 = 127/32000, with both lower lanes at 57
+    on T-438; and an evaluator written there from the definition, sharing no code with the
+    verifier, found no tile claiming less than 1 among 1,000,000 random tiles, descents
+    from the 400 lowest and a closer search around the places where the verifier finds the
+    table tightest, the least 1.0000257 at a tilt of 2.4e-7 beside the point (3/2, 15/4),
+    and on 465 boxes the verifier printed with its lower bound, the claim at 18,600 tiles
+    inside them is never below the bound (F7, "the strongest evidence this review adds").
+    That is, in its words, "a search for a counterexample that found none, not a proof of
+    coverage." The Lean theorem Squares.Lower.selectorMeasure_no_packing_lt was built
+    there, Lean 4.37.0 with Mathlib at the pin, 5,326 jobs, on the axioms propext,
+    Classical.choice and Quot.sound only, with leanchecker on the selector module exiting
+    0. Verified by reading: the argument in seven steps from the table to the claim, read
+    in full and found to hold; the verifier's six Rust files, for rounding, the 17
+    interval formulas, the curvature constants, the small-tilt charts, the partition and
+    the selection of pieces, with no floating point in a decision, no unsafe, and overflow
+    aborting the run (F5). Not checked: the stated wall time of about 43 seconds, 170 s
+    there on two threads (F15); the two CI runs the issue links, neither opened; and which
+    model wrote which part (F14).
+
+    Its limits, as it states them. F4, "the main fact about the evidence": "Coverage rests
+    on one program, and no retained or reviewed checker can read the witness". De Winter's
+    verify.cpp reads an integer side between 2 and 16 and one partition shared by all
+    heights, and main has not built or read it in any case; of Karakuş's checkers audited
+    for #1333, lines.cpp has no shifts, selectors.cpp takes an integer side and one number
+    per shifted row, and 93/verify.cpp asserts its one board and three ray parameters.
+    What the review adds without the reporter's code is the mass, the evaluator's searches
+    and F7, and "None of these is a second proof of coverage." F2: the verifier is the
+    reporter's own code, sharing no text with de Winter's or Karakuş's, and its
+    mathematics is de Winter's s58_proof of issue 1485 "step for step and constant for
+    constant", so "A defect in the method itself would therefore be common to this program
+    and to de Winter's; a defect of implementation would not." The record has that method
+    only as reported: T-576 (s(58) = 8, issue 1485) and T-577 and T-578 (issue 1486) are
+    at V0/C0, "neither the argument nor `verify.cpp` audited or run on `main`", their
+    review on think-x5cg. The counting argument is one main has reviewed, for #1333; the
+    claim test for fourteen rays "is one `main` has recorded and not reviewed." F9: the
+    Lean theorem "is general and is not applied to this table". It proves the deduction
+    from a mass bound and a coverage hypothesis, `hbound`, for any pieces; the file does
+    not mention 57, 2027/256 or the witness, nothing instantiates it with the table, and
+    the eighteen-direction reduction and the box bounds are not in Lean, so the link
+    between what the Rust program bounds and the theorem's claimed weight is by reading.
+    The verifier is not formally verified, no copy of it was mutated, it was built once
+    with one compiler on one machine, and the one reading is by a reviewer whose system
+    family overlaps the reporter's assistance (F14, the issue naming Gemini models and
+    Claude Opus, ATTRIBUTIONS.md Gemini only).
+
+    Its other findings, none blocking. F6, minor: PROOF.md says the box bound is "jointly
+    concave", which is false as written and harmless; it is concave in position for each
+    tilt and in tilt for each position, which is what the eight-corner test needs and what
+    de Winter's Lemma 3 states, and the code is right. F10, minor: witness.json is
+    committed with CRLF line ends against the repository's own .gitattributes, and the
+    stated digest is of the committed bytes. F11, minor: the reader accepts fields it does
+    not know and does not compare the schema name; a copy with two extra fields is
+    accepted with the original's result, and nothing unsound follows. F12, minor: three
+    safeguards are debug assertions omitted from the release build, each satisfied on
+    every call by reading, and a library setting of max_uncovered_report = 0, not
+    reachable from the command line, would turn a failing run into a pass. F13, for
+    information: the source's history names a second, interval-arithmetic checker (commit
+    8dc5f51, removed from the text in 234eda7) that is not published and is not counted.
+    F16, for information: the table has little room, at most 2.6e-5 in the claim against a
+    mass margin of 0.0050 in 57, and none for a larger side. Five questions go to the
+    reporter, on F6, F13, F10, on F11 with F12, and on F14.
+
+    The source past the pin. The repository's head when the review cloned it was
+    f63d0413e87a, two commits past 28c6d3c, which change no file this claim uses. By the
+    review's account, as facts and not read for it: those two commits add a second Rust
+    crate, mark-cover, and, by a commit message, a "verified n=42 certificate (s(42) >=
+    6.90)", where T-438 has s(42) > 6.875 on main; and the repository at the pin also
+    carries fifteen Lean files of upper bounds, among them N536.lean, which
+    ATTRIBUTIONS.md describes as a "new verified packing" of side 23.65659870130244613,
+    with formalizations for 54, 178 and twelve other counts, a second lower-bound module
+    MarkCover.lean, and a folder on graph theory. None of these is reported to this
+    project: the issue claims the bound at 57 alone and says of the rest "I'll get around
+    to cleaning up and reporting", this entry keys none of them, and nothing of them is
+    read, checked or registered here.
+
+    What this changes here: nothing in the register and nothing in this entry's state.
+    Triage stays as it was, the result stays queued on think-5d6y, T-438 stays the lower
+    bound at 57 in both lanes, nothing of the source is retained, no evidence entry is
+    written, no program is registered in verifiers.yaml and no reply is recorded. The
+    review's seven questions go to the owner with those of think-5d6y, none decided:
+    registration and the rung, on one verifier, the reporter's, with no second method and
+    one reading; whether shifted selectors with fourteen rays need a method-level second
+    review before anything registers at V3, and whether this reading counts toward T-576,
+    T-577 and T-578 or theirs comes first; supersession at 57 and how Karakuş is shown,
+    T-438 also covering 42, 74 and 93; the credit name and the AI disclosure, stated in
+    two wordings; whether the source is retained and Manishearth/agentic-math watched;
+    what is done about the unreported results of the repository; and whether the reporter
+    is sent the review and its five questions. The issue stays open and read_through does
+    not move: at 05:14Z on 31 December the issue has no comment.
