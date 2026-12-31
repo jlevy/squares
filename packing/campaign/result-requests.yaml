@@ -65176,7 +65176,7 @@ issues:
     Claude Opus 5.6 disclosed as doing the work. Main held 7.98035 <= s(58) <= 8 (T-441).
     Retained in de-winter-s58-s93-s217-selectors-2026-12-28 and registered at V0/C0 under
     owner decision A3 as T-576; nothing here has audited or run it.
-  read_through: '2026-12-30T02:27:18Z'
+  read_through: '2026-12-31T12:32:54Z'
   results:
   - key: n58-exact-value-selector-table
     claim: >-
@@ -65289,6 +65289,93 @@ issues:
     did what the new Step 5 justifies. It states T-576 at V0/C0, recorded and current, says neither
     the argument nor verify.cpp has been audited or run here, and names think-x5cg for the review
     and replay, which will read Step 5 in its new form. It asks nothing, and the issue stays closed.
+
+    The author's comment of 31 December 2026 (12:32:54Z, not edited,
+    issuecomment-8254077579), read that day at 13:00Z (think-xo60, lane-rec1231e, under
+    think-pinx); read_through moves to it. It reports a second program for the table
+    behind s(58) = 8, as stated and not checked here: "A second program now accepts the
+    table behind s(58) = 8. It is the Rust program that Manish Goregaokar wrote for his
+    bound on 57 squares (#1526)." "The proof uses a table of 843 rows. Every tilted unit
+    square in the 8 × 8 box has to claim at least 0.998015276 of the weight in that
+    table. My program verify.cpp checked this for every position and angle. Goregaokar's
+    program has its own code, divides the positions and angles into its own boxes, and
+    does not read my list of boxes." "Result for 58 squares: 1,112,426 boxes checked,
+    none left uncovered." Its two controls, "with the same program": "Goregaokar's own
+    table for 57 squares passes, with the same 726,223 boxes that he reported." and "The
+    table for 58 squares with the threshold raised to 1.001 is rejected, as it should
+    be." The program is not Goregaokar's as published: "His program needed two small
+    changes before it could check this table: a different unit of length, and a tighter
+    starting line for squares that are almost straight and next to a wall. Both changes
+    are explained in the folder, together with the logs and a script that repeats the
+    runs", the folder being s58_proof/second_check of JoostdeWinter/square-packing, linked
+    at tree/main. Its limit, in its words: "Both programs use the method of PROOF.md.
+    This check is about the table and the code. It does not test the argument in
+    PROOF.md." Its credit and AI statements, in full: "Credit for the Rust program goes
+    to Manish Goregaokar. GPT-6.3 Astra (OpenAI) adapted it to the table for 58 squares,
+    under my direction. Claude Opus 5.6 (Anthropic) checked the changes and did the
+    runs." It asks nothing and reports no new bound.
+
+    The folder, read as text from a blobless clone made without a checkout and not run:
+    commit e7e96c629d8cb00b464ecf2eef4ef53c67607e1c (12:28:25Z on 31 December 2026,
+    "Check the table for 58 squares with the program of Manish Goregaokar", by Joost de
+    Winter, with a Co-Authored-By trailer naming Claude Opus 5.6), the head when read
+    and one commit past cd3585e, adds the eleven files of s58_proof/second_check/ and
+    changes s58_proof/README.md and SHA256SUMS: 13 files, 675 lines added and 1 removed.
+    verify.cpp, data58.txt, tree58.bin and PROOF.md keep their Git blobs, so the table
+    and the first program are those of the pin c1e86ec. The folder's README says the
+    runs were of 31 December 2026 on a Linux cloud machine with 2 threads, and its three
+    logs print what the comment reports: run58.log 1,112,426 verified boxes, none
+    pruned, none uncovered, in 433 s, "VERDICT: VERIFIED — s(58) >= 8/1
+    (8.000000000000) holds with 0 uncovered boxes.", after an exact mass check of 843
+    segments, 742 with non-zero shifts, threshold 249503819/250000000 and total mass
+    2427513391/41943040 ≈ 57.876429343224 against 7235610751/125000000 = 57.884886008;
+    run57.log 726,223 boxes and none uncovered in 207 s on Goregaokar's witness; and
+    control58.log, the threshold set to 1001/1000, 406,185 boxes verified and 64
+    uncovered, "VERDICT: REJECTED". replay.sh takes a checkout of Manishearth/agentic-math
+    at 28c6d3c7f0f28f16fb181078a300288c382da24d, converts data58.txt to the verifier's
+    JSON with convert.cjs, copies selector-verify's src, Cargo.toml and Cargo.lock,
+    rewrites the unit in src/fixed.rs from 2⁻⁴⁰ to 1/(5 · 2⁴⁰) ("The positions in the
+    table for 58 are multiples of 1/20, which is not a whole number of such units"),
+    applies tight-wall.patch, and runs the three cases. The patch adds 48 lines to
+    src/verify.rs, a function verify_step6_wall used only when the environment variable
+    SELECTOR_N58_TIGHT_WALL is set, as replay.sh sets it for the two runs on 58 and not
+    for the run on 57: for slopes up to 1/128 it divides the 155 pairs of starting boxes
+    that touch a wall into 8 ranges of slope, with the starting line 1/2 + (1/2 −
+    65b/256)t in the first and the chord of R(t) in the others, where the README says
+    "Both lines stay below R(t), so every possible position remains covered." So the
+    run on 57 tests the change of unit alone, and no control here runs the new wall
+    code on a table other than 58's. The folder's README states the limit as the
+    comment does: "Two programs by different authors now accept the same table. They
+    share the method, so this check says nothing about an error in the argument of
+    PROOF.md itself." and credits "GPT-6.3 Astra (OpenAI) made the conversion, the two
+    changes and the script, under the direction of Joost de Winter. Claude Opus 5.6
+    (Anthropic) checked the changes and did the runs in the table."
+
+    How it stands against what main has reviewed. The stage 4 review of #1526,
+    docs/project/reviews/review-2026-12-31-goregaokar-1526-s57-selector.md (think-00o7,
+    pull request 1529), read selector-verify in full at the same commit, 28c6d3c, and
+    replayed it there on the table for 57 with 726,223 boxes and none uncovered, with no
+    defect found in what it decides. The program of this comment is a modified copy of
+    that one: the change of unit and the 48 lines for squares beside a wall come from de
+    Winter's folder, credited as quoted above, and no review on main has read them, so that review
+    does not cover the run on 58. The same review's F2 says the Rust program follows de
+    Winter's s58_proof "step for step and constant for constant", so "A defect in the
+    method itself would therefore be common to this program and to de Winter's; a defect
+    of implementation would not", which is the limit the comment states for itself; and
+    its F4 said no retained or reviewed checker could read Goregaokar's witness, de
+    Winter's verify.cpp taking an integer side. #1526's entry records that review. Not
+    checked here: the three runs, the conversion of the table, that the patched program
+    still bounds every position, and who did which part. Nothing is retained: the folder
+    is past the packet de-winter-s58-s93-s217-selectors-2026-12-28, which pins c1e86ec,
+    and the watch read of e7e96c6 leaves it with think-x5cg, the open validation bead of
+    T-576, which decides whether a second program that shares the method counts toward
+    the confirmation it owns.
+
+    What this changes here: nothing in the register and nothing in this entry's state.
+    T-576 stays reported at V0/C0, recorded and current, its validation stays
+    think-x5cg's, no evidence entry is written, no program is registered in
+    verifiers.yaml, and the issue stays closed. A follow-up is owed on the closed issue
+    for a comment read into the record after the last reply; this lane posted nothing.
 - number: 1486
   title: Exact values s(93) = 10 and s(217) = 15
   author: JoostdeWinter
@@ -68755,3 +68842,137 @@ issues:
     what is done about the unreported results of the repository; and whether the reporter
     is sent the review and its five questions. The issue stays open and read_through does
     not move: at 05:14Z on 31 December the issue has no comment.
+- number: 1532
+  title: 's(530) ≤ 23.5194646774 — rational packing certificate and registration request'
+  author: Yamakawa2236
+  opened: '2026-12-31'
+  state: closed
+  closed: '2026-12-31'
+  kind: result-report
+  triage: done
+  summary: >-
+    Keita Yamakawa (山川恵太, GitHub Yamakawa2236) reports s(530) ≤
+    117597323387/5000000000 = 23.5194646774 by a rational packing with two exact checkers
+    of his own, in Yamakawa2236/square-packing-530 at commit
+    72aada777d710f82a2f7b3f836929cc84a37e2b1, with OpenAI Codex disclosed as doing the
+    search, the witness, the verification code and the report under his direction. Ten
+    minutes later he withdrew the request, having learned of T-581 (#1488), and closed
+    the issue. Main held a smaller side at 530 before the issue was filed, T-581's
+    23.518345773449 (V3/C3), so the claim is not recorded as a result: nothing is
+    retained, checked, registered or queued.
+  read_through: '2026-12-31T12:42:01Z'
+  results:
+  - key: n530-upper-bound-rational-packing
+    claim: >-
+      s(530) ≤ 117597323387/5000000000 = 23.5194646774 for unit squares, by a packing
+      whose CSV (packing-530.csv) gives integer-scaled centres and rational half-angle
+      tangents in a box centred at the origin; the issue says verify.py checks unit edge
+      lengths, 2,120 vertices against the box and all 140,185 pairs by oriented
+      half-plane tests, and verify_support.py checks 530 squares against the box and
+      all 140,185 pairs with centre projections and support widths, both in exact
+      integer arithmetic and both passing, each in under a second on CPython 3.12.16.
+      It claims no optimality, lower bound, formal verification or third-party review.
+    source: body
+    not_registered: >-
+      Withdrawn by the reporter in his comment of 12:42:01Z on 31 December 2026
+      (issuecomment-8254273958), ten minutes after the issue: "I therefore withdraw this
+      registration request." The claim was above the record when filed: main has held
+      s(530) ≤ 23.518345773449 since 29 December (T-581, goodpjw2008's Union Register
+      v324 of 28 December, #1488, V3/C3), below the claimed side by at least
+      0.001118903951, and by the owner's rule of 14 October 2026 a report weaker than an
+      earlier one is not recorded as a result (campaign/result-import.md, Several
+      Reports at One Count). Stated and not checked: the source was not cloned,
+      retained, built or run.
+    queued: false
+  beads:
+  - think-jwgj
+  answer_bead: think-jwgj
+  replies: []
+  close_when: >-
+    Closed by its reporter on withdrawing the request; a final comment saying that
+    nothing is registered and why records the disposition on GitHub.
+  notes: >-
+    Entered on 31 December 2026 from the issue body and its one comment (think-xo60,
+    lane-rec1231e, under think-pinx; answer bead think-jwgj), both read with `gh api` at
+    13:00Z. The issue was opened at 12:32:10Z by Yamakawa2236 (user id 56103388,
+    author association NONE), who commented at 12:42:01Z (issuecomment-8254273958, not
+    edited) and closed the issue at that moment, as not planned; the intake label was
+    added from the jlevy account at 12:55:49Z. read_through is the comment's time. This
+    lane added no label, posted nothing and closed nothing. The reporter is new to the
+    record: no entry of this file, no credit, no source key and no watched repository
+    names Yamakawa or square-packing-530 before this issue.
+
+    The withdrawal, in full: "After submitting this request, I became aware of the
+    earlier result T-581, reported in #1488, which establishes a stronger upper bound of
+    23.518345773449 for n = 530." "I therefore withdraw this registration request. The
+    independently generated construction and verification code will remain publicly
+    available for reference and reproducibility." "Thank you for maintaining this
+    valuable project."
+
+    The issue, as stated and not checked. Its credit line: "Credit name" "Keita Yamakawa
+    (山川恵太)". Its claim: "Please consider this packing for the n = 530 entry in the
+    Finite Frontier. It establishes $s(530) \le 117597323387/5000000000 =
+    23.5194646774$. The case page listed 23.52533881512718, credited to Sergio Fernández
+    Rubio (GeiserX), when checked." and "The Kaggle per-puzzle leaderboard (version 114)
+    showed 23.516087886262 for this count, without the coordinates in the leaderboard.
+    My result improves the cited public packing but does not beat that smaller score."
+    The source is https://github.com/Yamakawa2236/square-packing-530 at commit
+    72aada777d710f82a2f7b3f836929cc84a37e2b1, which the issue pins, with packing-530.csv
+    and packing-530.svg; "The README gives the complete convention." The two commands,
+    `python3 verify.py` and `python3 verify_support.py`, "run in the repository root
+    using the Python standard library", and "Both rejected a duplicate-square test and
+    an out-of-box test." Of the checkers: "The same AI-assisted project produced both
+    scripts. They share the input, rational rotation parametrization and separating-axis
+    theorem. They have separate parsers and geometry implementations." Not done: "No
+    claim of optimality, lower bound, formal proof-assistant verification, or
+    independent third-party review. I would welcome an independent replay and a check
+    against any earlier public submissions." Its lineage statement: "The starting
+    question was inspired by David Ellsworth's n = 626 construction. The search used no
+    prior record coordinates as seeds. A row-based dynamic program replaced 207 of 529
+    grid squares with a band of 208 tilted squares. Sequential linear programming then
+    adjusted the packing. Please retain the existing credits for earlier results." Its
+    disclosure: "I directed this project and set the research objective and search
+    constraints. OpenAI Codex designed and ran the search, generated the witness, wrote
+    and ran the verification code, and prepared this report under my direction." The
+    quotations reduce the issue's Markdown links to their text. The repository was not
+    cloned, and nothing of it was fetched, retained, built or run: the side, the
+    packing, the two checkers and their results are the issue's statements.
+
+    Against main at 487425353e, as facts. The one upper bound the register holds at 530
+    is T-581's s(530) ≤ 23.518345773449, a 12-place ceiling of an exact rational side
+    (the 17 public Kaggle packings of goodpjw2008's Union Register, version 324 of 28
+    December 2026, pointed to by Joost de Winter in #1488; registered and landed on 29
+    December, V3/C3, S2, both maintained exact routes accepting the packing, receipts in
+    packing/resources/web/kaggle-1488-review-2026-12-29/, whose per_n.csv row credits the
+    layout at 530 to JoeGun and later improvers). The claimed side, exact as the issue
+    writes it, is 23.5194646774, which is above that ceiling by 0.001118903951, so above
+    the standing side by at least that. It is below the 23.52533881512718 the issue
+    quotes from the case page, which agrees with the standing upper side at 530 in the
+    retained table of 24 December,
+    packing/resources/web/de-winter-1434-review-2026-12-24/out/standing-amended-325-1000.csv
+    (7351668379727243/312500000000000), five days before T-581 landed; what the site
+    showed when the reporter looked was not checked. The lower bound main holds at 530
+    is s(530) > 23.141 (T-592, V0/C0), so the claim contradicts nothing. The Kaggle
+    leaderboard figure the issue quotes, 23.516087886262 with no coordinates, is the
+    issue's statement, not read here, and is no part of the claim.
+
+    The disposition. Stage 1's table gives no register action for a claim the record
+    already betters that asks for no work, and the owner's rule of 14 October 2026 for
+    several reports at one count is: "If a stronger result is reported first, then the
+    other one should not be recorded since it's weaker after that, unless there's some
+    key reason it should be recorded." T-581 reached main two days before this issue,
+    the reporter names no such reason and withdrew the request, and this lane found
+    none; #582 and #589 are the precedents, a later weaker certificate not imported and
+    an issue its author closed. So the result is not registered and not queued, no
+    packet, evidence entry, source key or watched repository is added, and no question
+    of credit arises: nothing of the reporter's enters the register, and T-581's
+    attribution is unchanged. No comparison of this packing with T-581's or with any
+    earlier public packing was made. Triage is done on that disposition alone: the
+    source's other contents, if any, are unread, and the issue claims 530 only.
+
+    Owed on GitHub (stage 7, and Close an Answered Issue, step 1): one final comment on
+    the closed issue, since GitHub closed it before any reply of this project, rendered
+    with `check_requests --draft 1532` from main once the pull request that carries this
+    entry has merged and the deploy is verified, and then recorded under `replies` as
+    `final`. No close is owed: the reporter closed the issue himself. think-jwgj owns
+    the comment and closes only after the pull request that records it has merged.
