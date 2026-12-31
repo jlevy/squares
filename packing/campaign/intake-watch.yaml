@@ -6728,3 +6728,68 @@ repositories:
       rev-list --count`, `git diff --shortstat`, `--name-status` and `--name-only` from
       4eae415 to 4d50c47, a search of that diff's text, and `git rev-parse` of the trees.
       Not imported, nothing retained, nothing run.
+  # The records lane of 31 December 2026 that entered issue 1535 (lane-rec1231f,
+  # think-42jd, under think-pinx): the reads of main through #1534, of
+  # Hakkush-07/square-packing at 098ae00 again now that an issue reports it, and of
+  # Mira-Cult/math through 49 more commits of logic.
+  - url: https://github.com/jlevy/squares
+    read_through: 6fe7ad0a5d2c33efe122e60e9a2cbf83bae9a3a9
+    read_on: '2026-12-31'
+    note: >-
+      Main through #1534: the three commits past the c30efe20d4 read (two by Claude, one by
+      Joshua Levy), whose first-parent history is one merge. #1534 (6fe7ad0a5d, 14:23:25Z on
+      31 December 2026) adds watch reads of main, of Hakkush-07/square-packing through
+      098ae00 and of Mira-Cult/math, one paragraph to the notes of #1505's entry in the
+      requests record, and its release record: 3 files, 177 lines added and none removed,
+      all under packing/campaign/ and packing/release-records/. results.yaml, the case
+      records, the evidence and every packet are unchanged, and none of the commits carries
+      a report from outside the project that the record lacks. Nothing to import. Read by
+      `git log --first-parent`, `git rev-list --count`, `git diff --shortstat` and `--stat`
+      from c30efe20d4 to 6fe7ad0a5d.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 098ae007992d0569d616e00ca7e20a57f3987fcb
+    read_on: '2026-12-31'
+    bead: think-wctf
+    note: >-
+      The same head as the read above, which said that the covering claims have no issue and
+      that think-wctf holds them "for the owner to decide between a packet at 098ae00 with a
+      review, and a read only". Both are overtaken, and nothing else in that read is.
+      jlevy/squares#1535 (15:59:03Z on 31 December 2026, by Hakkush-07) has since reported
+      the commit, pins it, and asks for review and registration under Q-008 and G-021; its
+      entry in result-requests.yaml maps five results at triage pending, none registered,
+      and no packet retains anything of the commit, so think-wctf, now the import of #1535,
+      owns it until a packet pins the commit, when both reads go. The earlier read is kept
+      as written: it is the record of what the commit changes, its claim table, and why no
+      pin of #1117, #1144, #1491 to #1494 or #1505 moves. The head was still 098ae00 by `git
+      ls-remote` at 17:00Z, so no commit is past it. Read again here, from a blobless clone
+      made without a checkout: the statements of the theorems in the five Lean files the
+      issue links and in Construction/UpperBound.lean, by `git show` and `git grep`. Nothing
+      retained, nothing built, nothing run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: b2572ba68eeeca9c861177087ba8a2f853612f75
+    read_on: '2026-12-31'
+    bead: think-x05n
+    note: >-
+      Forty-nine commits past the 4d50c47 read, which is the parent of the first, all by
+      mira-aegis on 31 December 2026 and none a merge, from 1ffe3f5 (13:54:40Z, "Register
+      actual PRA proof semantics and literal controlled-reflection capabilities") to the
+      head b2572ba (16:54:10Z, "Prove exact ordinal equality for every genuine pure
+      aggregate ordered sum and the finite-order union"). By `git diff --shortstat` they
+      change 548 files, 68,448 lines added and 1,125 removed, 489 of them new: 542 under
+      lean/ (198 in ordinal-analysis-adapters, 128 in parameter-free-readers, 79 in l2-logic
+      and others) and 6 under notes/logic/arithmetic-clock-calibration/. That is proof
+      theory and ordinal analysis, with nothing for this record: no changed path is under
+      notes/geometry/, and the four whose names match "pack" or "cover" are
+      NativeReaderPackage.lean, ExactReaderPackage.lean, PackedWordAlgebra.lean and
+      RNCoverage.lean, on packed word codes and reader packages. The diff's text holds
+      "square", "unit square", "covering" and "tiling" nowhere, "packing" in three lines
+      ("Literal packing used by the extended arithmetic source ABI" and two on "unpacking" a
+      code), and "geometr" only in the file name LazyPRAGeometryProtocol.lean. The trees of
+      notes/geometry/ (cbd0229) and of notes/geometry/unit-square-packing-18/ (e312d2e) are
+      as at the reads above, so the source of T-383 and of the seven-tilt layout whose
+      import think-x05n owns is unchanged. No bound changes. One read: the repository pushes
+      several times an hour, and a later head is left to the next sweep. Read from a
+      blobless clone made without a checkout, by `git ls-remote`, `git log`, `git rev-list
+      --count`, `git diff --shortstat`, `--name-status` and `--name-only` from 4d50c47 to
+      b2572ba, a search of that diff's text, and `git rev-parse` of the trees. Not imported,
+      nothing retained, nothing run.
