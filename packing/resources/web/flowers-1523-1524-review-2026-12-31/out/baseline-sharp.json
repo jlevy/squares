@@ -1,0 +1,358 @@
+{
+ "53": {
+  "original": {
+   "format": "well formed",
+   "C": 52988488072,
+   "nT": 52988488082,
+   "margin": 10
+  },
+  "sharpness": {
+   "T": 999782794,
+   "largest_d_that_passes": 30857,
+   "least_d_that_does_not": 30858,
+   "relative": "3.086e-05",
+   "margin_at_T_plus_d": 1635431,
+   "cross_at_T_plus_d": {
+    "rc": 0,
+    "passes": true,
+    "refused": false,
+    "says": "all 32 parts PASS",
+    "parts_run": 32,
+    "wall_s": 78.84,
+    "cpu_s": 130.01
+   },
+   "runs": 22,
+   "trail": [
+    {
+     "d": 0,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 10 regions 250182 boxes 1176784 depth 36",
+     "cpu_s": 7.56
+    },
+    {
+     "d": 999782,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 1",
+     "cpu_s": 0.02
+    },
+    {
+     "d": 499891,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 0",
+     "cpu_s": 0.01
+    },
+    {
+     "d": 249945,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 250054",
+     "cpu_s": 2.8
+    },
+    {
+     "d": 124972,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 250108",
+     "cpu_s": 2.9
+    },
+    {
+     "d": 62486,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 250160",
+     "cpu_s": 3.1
+    },
+    {
+     "d": 31243,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 250160",
+     "cpu_s": 2.95
+    },
+    {
+     "d": 15621,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 827923 regions 250182 boxes 1198133 depth 41",
+     "cpu_s": 9.77
+    },
+    {
+     "d": 23432,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1241906 regions 250182 boxes 1209327 depth 45",
+     "cpu_s": 8.44
+    },
+    {
+     "d": 27337,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1448871 regions 250182 boxes 1214522 depth 49",
+     "cpu_s": 8.07
+    },
+    {
+     "d": 29290,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1552380 regions 250182 boxes 1218465 depth 55",
+     "cpu_s": 8.52
+    },
+    {
+     "d": 30266,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1604108 regions 250182 boxes 1227520 depth 56",
+     "cpu_s": 7.77
+    },
+    {
+     "d": 30754,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1629972 regions 250182 boxes 1238429 depth 61",
+     "cpu_s": 8.75
+    },
+    {
+     "d": 30998,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 250160",
+     "cpu_s": 3.29
+    },
+    {
+     "d": 30876,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 250160",
+     "cpu_s": 4.2
+    },
+    {
+     "d": 30815,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1633205 regions 250182 boxes 1240951 depth 64",
+     "cpu_s": 7.84
+    },
+    {
+     "d": 30845,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1634795 regions 250182 boxes 1242766 depth 65",
+     "cpu_s": 9.47
+    },
+    {
+     "d": 30860,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 250160",
+     "cpu_s": 3.92
+    },
+    {
+     "d": 30852,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1635166 regions 250182 boxes 1243316 depth 65",
+     "cpu_s": 7.88
+    },
+    {
+     "d": 30856,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1635378 regions 250182 boxes 1243710 depth 65",
+     "cpu_s": 7.73
+    },
+    {
+     "d": 30858,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 250160",
+     "cpu_s": 3.27
+    },
+    {
+     "d": 30857,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 53 side 7675994260/1000000000 margin 1635431 regions 250182 boxes 1243776 depth 65",
+     "cpu_s": 9.24
+    }
+   ]
+  }
+ },
+ "54": {
+  "original": {
+   "format": "well formed",
+   "C": 53968373540,
+   "nT": 53968373550,
+   "margin": 10
+  },
+  "sharpness": {
+   "T": 999414325,
+   "largest_d_that_passes": 440720,
+   "least_d_that_does_not": 440721,
+   "relative": "4.410e-04",
+   "margin_at_T_plus_d": 23798890,
+   "cross_at_T_plus_d": {
+    "rc": 0,
+    "passes": true,
+    "refused": false,
+    "says": "all 32 parts PASS",
+    "parts_run": 32,
+    "wall_s": 51.03,
+    "cpu_s": 89.0
+   },
+   "runs": 21,
+   "trail": [
+    {
+     "d": 0,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738561320/1000000000 margin 10 regions 228933 boxes 774528 depth 33",
+     "cpu_s": 6.43
+    },
+    {
+     "d": 999414,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 0",
+     "cpu_s": 0.02
+    },
+    {
+     "d": 499707,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228920",
+     "cpu_s": 4.32
+    },
+    {
+     "d": 249853,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738561320/1000000000 margin 13492072 regions 228933 boxes 868710 depth 33",
+     "cpu_s": 6.83
+    },
+    {
+     "d": 374780,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738561320/1000000000 margin 20238130 regions 228933 boxes 946482 depth 36",
+     "cpu_s": 6.26
+    },
+    {
+     "d": 437243,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738561320/1000000000 margin 23611132 regions 228933 boxes 1001357 depth 56",
+     "cpu_s": 8.8
+    },
+    {
+     "d": 468475,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228920",
+     "cpu_s": 6.21
+    },
+    {
+     "d": 452859,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 5.38
+    },
+    {
+     "d": 445051,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 4.98
+    },
+    {
+     "d": 441147,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 5.14
+    },
+    {
+     "d": 439195,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738561320/1000000000 margin 23716540 regions 228933 boxes 1006517 depth 56",
+     "cpu_s": 9.1
+    },
+    {
+     "d": 440171,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738561320/1000000000 margin 23769244 regions 228933 boxes 1010021 depth 57",
+     "cpu_s": 7.49
+    },
+    {
+     "d": 440659,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738561320/1000000000 margin 23795596 regions 228933 boxes 1012030 depth 63",
+     "cpu_s": 7.39
+    },
+    {
+     "d": 440903,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 6.02
+    },
+    {
+     "d": 440781,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 5.45
+    },
+    {
+     "d": 440720,
+     "rc": 0,
+     "passes": true,
+     "says": "PASS n 54 side 7738561320/1000000000 margin 23798890 regions 228933 boxes 1012480 depth 66",
+     "cpu_s": 9.14
+    },
+    {
+     "d": 440750,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 6.02
+    },
+    {
+     "d": 440735,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 5.21
+    },
+    {
+     "d": 440727,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 6.11
+    },
+    {
+     "d": 440723,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 5.25
+    },
+    {
+     "d": 440721,
+     "rc": 1,
+     "passes": false,
+     "says": "UNDECIDED region 228926",
+     "cpu_s": 5.43
+    }
+   ]
+  }
+ },
+ "cpu_s_children": 473.5
+}

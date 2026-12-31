@@ -1,0 +1,584 @@
+{
+ "machine": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "python": "3.14.7",
+ "compilers": [
+  "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+  "Ubuntu clang version 18.1.3 (1ubuntu1)"
+ ],
+ "sources": {
+  "src/check.cpp": {
+   "sha256": "f9c5616eae49684253907c788ee85fe378a1a568112408bfefb4c5a2055ec274",
+   "equals_SHA256SUMS": true,
+   "in_verifier_registry_entry": true
+  },
+  "src/cross.cpp": {
+   "sha256": "379fee15eb2b96ec4fed730b528b75b5624c3867a11ffe90a0f8634a2927e08d",
+   "equals_SHA256SUMS": true,
+   "in_verifier_registry_entry": false
+  }
+ },
+ "registry_entry_digests": [
+  "f9c5616eae49684253907c788ee85fe378a1a568112408bfefb4c5a2055ec274"
+ ],
+ "certificates": {
+  "53": {
+   "sha256": "f1a0e929be749a65ee0b9130b80b0e459f8a5540ba85b8bb79930a696933815e",
+   "bytes": 48724
+  },
+  "54": {
+   "sha256": "e87939cdcd16929f38492f8511ce347024d35a09432a48f1cd431c470ef5613b",
+   "bytes": 45496
+  },
+  "54b": {
+   "sha256": "96638ce0204d7bfbce11bcc223c392109bd75206c36d02ef59688b5a33afe15b",
+   "bytes": 44586
+  }
+ },
+ "builds": {
+  "check": {
+   "command": "g++ -O3 -std=c++17 -pthread -o check packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp",
+   "rc": 0,
+   "warning_lines": 8,
+   "wall_s": 2.0,
+   "cpu_s": 2.0,
+   "binary_sha256": "ca6fcf0724cf3476a21bad7f9bc5bac2d4071d795cae0615af641926a2aba702"
+  },
+  "check_native": {
+   "command": "g++ -O3 -std=c++17 -pthread -Wno-psabi -march=native -o check_native packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp",
+   "rc": 0,
+   "warning_lines": 0,
+   "wall_s": 2.0,
+   "cpu_s": 2.0,
+   "binary_sha256": "ef001a523c092c7d20f7cddd75714d0d5237ec27d1cbcfb7dfca63ef675fe7cc"
+  },
+  "check_trap_clang": {
+   "command": "clang++ -O3 -std=c++17 -pthread -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error -o check_trap_clang packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp",
+   "rc": 0,
+   "warning_lines": 154,
+   "wall_s": 1.9,
+   "cpu_s": 1.9,
+   "binary_sha256": "849b7f0036d8ca0fc0e85585c329367e2d1fa0ab6a081ee4b34588e66754db85"
+  },
+  "check_trap_gcc_O1": {
+   "command": "g++ -O1 -std=c++17 -pthread -Wno-psabi -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error -o check_trap_gcc_O1 packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp",
+   "rc": 0,
+   "warning_lines": 0,
+   "wall_s": 1.3,
+   "cpu_s": 1.3,
+   "binary_sha256": "324a62cc76774e7fd39e4f7f5b2ecff6410e7f12c6eee2ac91118fc6c9b73cdd"
+  },
+  "check_trap_gcc_O3": {
+   "command": "g++ -O3 -std=c++17 -pthread -Wno-psabi -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error -o check_trap_gcc_O3 packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp",
+   "rc": 0,
+   "warning_lines": 0,
+   "wall_s": 2.2,
+   "cpu_s": 2.2,
+   "binary_sha256": "a620289b9469e58397cca095f5bfbbe34d52e22a3b82216a8a62d5f0b2ac4bf4"
+  },
+  "cross": {
+   "command": "g++ -O3 -std=c++17 -pthread -Wno-psabi -o cross packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/cross.cpp",
+   "rc": 0,
+   "warning_lines": 0,
+   "wall_s": 1.3,
+   "cpu_s": 1.3,
+   "binary_sha256": "e10a4962b1c207cfa39d5c4aa237a041ce822097e2794f03c7836275ec2797e1"
+  },
+  "cross_trap": {
+   "command": "g++ -O3 -std=c++17 -pthread -Wno-psabi -fsanitize=signed-integer-overflow,shift -fsanitize-undefined-trap-on-error -o cross_trap packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/cross.cpp",
+   "rc": 0,
+   "warning_lines": 0,
+   "wall_s": 1.5,
+   "cpu_s": 1.5,
+   "binary_sha256": "ff3e7450af815a787e7ec6bedc7686530e0fda7b8c38667226a648b093843314"
+  },
+  "maxsum": {
+   "command": "g++ -O3 -std=c++17 -pthread -Wno-psabi -DCHECK_CPP=\"packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp\" -o maxsum r1523_maxsum.cpp",
+   "rc": 0,
+   "warning_lines": 0,
+   "wall_s": 2.2,
+   "cpu_s": 2.2,
+   "binary_sha256": "eaa9931d55fe9a1a0a5ee56fa0fc84ecf02c1a7d162c42819d57231da3632b4a"
+  },
+  "seeds": {
+   "command": "g++ -O3 -std=c++17 -pthread -Wno-psabi -DCHECK_CPP=\"packing/resources/web/de-winter-eight-lower-bounds-2026-12-25/source/lower_bounds_dec22_lines/src/check.cpp\" -o seeds r1523_seeds.cpp",
+   "rc": 0,
+   "warning_lines": 0,
+   "wall_s": 2.2,
+   "cpu_s": 2.2,
+   "binary_sha256": "d7fad447db1d46b0d51135c01ec89fa1ff59024d6ea36c6ea90e72a8ab837dce"
+  }
+ },
+ "runs": [
+  {
+   "run": "check 2 threads",
+   "n": "53",
+   "rc": 0,
+   "stdout": [
+    "PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 6.35,
+   "cpu_s": 11.36,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check 1 thread",
+   "n": "53",
+   "rc": 0,
+   "stdout": [
+    "PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 11.64,
+   "cpu_s": 11.63,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_native 2 threads",
+   "n": "53",
+   "rc": 0,
+   "stdout": [
+    "PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 6.15,
+   "cpu_s": 11.92,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_trap_clang 2 threads",
+   "n": "53",
+   "rc": 0,
+   "stdout": [
+    "PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 7.98,
+   "cpu_s": 14.84,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_trap_gcc_O1 2 threads",
+   "n": "53",
+   "rc": 0,
+   "stdout": [
+    "PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 17.16,
+   "cpu_s": 31.53,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_trap_gcc_O3 2 threads",
+   "n": "53",
+   "rc": 0,
+   "stdout": [
+    "PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1967325 depth 57"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 30.57,
+   "cpu_s": 53.08,
+   "equals_stated_line": false
+  },
+  {
+   "run": "maxsum 1 thread",
+   "n": "53",
+   "rc": 0,
+   "stdout": [
+    "MAXSUM n 53 regions 250002 boxes 1267739 depth 51 probe calls 1843377 largest corner sum 1630164049743369114 over 2^62 0.353485 negative minima 0 smallest excess over the target 431108561 target 940735464000000000"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 12.0,
+   "cpu_s": 11.99
+  },
+  {
+   "run": "seeds 1 thread",
+   "n": "53",
+   "rc": 0,
+   "poses_written": 1500,
+   "wall_s": 11.78,
+   "cpu_s": 11.77
+  },
+  {
+   "run": "cross 32 parts, 2 at a time",
+   "n": "53",
+   "all_parts_pass": true,
+   "rcs": [
+    0
+   ],
+   "roots_done": 67318,
+   "roots_total": [
+    "67318"
+   ],
+   "nodes": 7076576,
+   "depth": 38,
+   "margins": [
+    "8"
+   ],
+   "first_part_line": "PASS n 53 side 7676120000/1000000000 part 0/32 margin 8 roots 2104 of 67318 nodes 695790 depth 32 CPU 15.1531",
+   "wall_s": 112.8,
+   "cpu_s": 206.99
+  },
+  {
+   "run": "cross_trap 32 parts, 2 at a time",
+   "n": "53",
+   "all_parts_pass": true,
+   "rcs": [
+    0
+   ],
+   "roots_done": 67318,
+   "roots_total": [
+    "67318"
+   ],
+   "nodes": 7076576,
+   "depth": 38,
+   "margins": [
+    "8"
+   ],
+   "first_part_line": "PASS n 53 side 7676120000/1000000000 part 0/32 margin 8 roots 2104 of 67318 nodes 695790 depth 32 CPU 16.2623",
+   "wall_s": 114.92,
+   "cpu_s": 213.73
+  },
+  {
+   "run": "check 2 threads",
+   "n": "54",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 4.17,
+   "cpu_s": 8.15,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check 1 thread",
+   "n": "54",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 8.12,
+   "cpu_s": 8.11,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_native 2 threads",
+   "n": "54",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 3.55,
+   "cpu_s": 6.89,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_trap_clang 2 threads",
+   "n": "54",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 5.35,
+   "cpu_s": 10.27,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_trap_gcc_O1 2 threads",
+   "n": "54",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 12.05,
+   "cpu_s": 23.55,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_trap_gcc_O3 2 threads",
+   "n": "54",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 1317615 depth 54"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 17.4,
+   "cpu_s": 33.43,
+   "equals_stated_line": false
+  },
+  {
+   "run": "maxsum 1 thread",
+   "n": "54",
+   "rc": 0,
+   "stdout": [
+    "MAXSUM n 54 regions 227997 boxes 798503 depth 44 probe calls 1168348 largest corner sum 574400859943869442 over 2^62 0.124553 negative minima 0 smallest excess over the target 596729629 target 335641603000000000"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 8.13,
+   "cpu_s": 8.13
+  },
+  {
+   "run": "seeds 1 thread",
+   "n": "54",
+   "rc": 0,
+   "poses_written": 1500,
+   "wall_s": 8.87,
+   "cpu_s": 8.86
+  },
+  {
+   "run": "cross 32 parts, 2 at a time",
+   "n": "54",
+   "all_parts_pass": true,
+   "rcs": [
+    0
+   ],
+   "roots_done": 60232,
+   "roots_total": [
+    "60232"
+   ],
+   "nodes": 2862650,
+   "depth": 33,
+   "margins": [
+    "2"
+   ],
+   "first_part_line": "PASS n 54 side 7738851320/1000000000 part 0/32 margin 2 roots 1883 of 60232 nodes 105775 depth 30 CPU 2.94681",
+   "wall_s": 41.85,
+   "cpu_s": 83.59
+  },
+  {
+   "run": "cross_trap 32 parts, 2 at a time",
+   "n": "54",
+   "all_parts_pass": true,
+   "rcs": [
+    0
+   ],
+   "roots_done": 60232,
+   "roots_total": [
+    "60232"
+   ],
+   "nodes": 2862650,
+   "depth": 33,
+   "margins": [
+    "2"
+   ],
+   "first_part_line": "PASS n 54 side 7738851320/1000000000 part 0/32 margin 2 roots 1883 of 60232 nodes 105775 depth 30 CPU 3.06358",
+   "wall_s": 44.56,
+   "cpu_s": 88.18
+  },
+  {
+   "run": "check 2 threads",
+   "n": "54b",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 5.79,
+   "cpu_s": 11.07,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check 1 thread",
+   "n": "54b",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 10.85,
+   "cpu_s": 10.84,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_native 2 threads",
+   "n": "54b",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 5.01,
+   "cpu_s": 9.68,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_trap_clang 2 threads",
+   "n": "54b",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 9.81,
+   "cpu_s": 17.85,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_trap_gcc_O1 2 threads",
+   "n": "54b",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 18.79,
+   "cpu_s": 33.86,
+   "equals_stated_line": true
+  },
+  {
+   "run": "check_trap_gcc_O3 2 threads",
+   "n": "54b",
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 2586954 depth 58"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 24.85,
+   "cpu_s": 47.92,
+   "equals_stated_line": false
+  },
+  {
+   "run": "maxsum 1 thread",
+   "n": "54b",
+   "rc": 0,
+   "stdout": [
+    "MAXSUM n 54 regions 227997 boxes 1954911 depth 55 probe calls 2516366 largest corner sum 604561953281911776 over 2^62 0.131093 negative minima 0 smallest excess over the target 5487004 target 353268275000000000"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 10.49,
+   "cpu_s": 10.48
+  },
+  {
+   "run": "seeds 1 thread",
+   "n": "54b",
+   "rc": 0,
+   "poses_written": 1500,
+   "wall_s": 11.39,
+   "cpu_s": 11.37
+  },
+  {
+   "run": "cross 32 parts, 2 at a time",
+   "n": "54b",
+   "all_parts_pass": true,
+   "rcs": [
+    0
+   ],
+   "roots_done": 60232,
+   "roots_total": [
+    "60232"
+   ],
+   "nodes": 2858100,
+   "depth": 41,
+   "margins": [
+    "18"
+   ],
+   "first_part_line": "PASS n 54 side 7738861320/1000000000 part 0/32 margin 18 roots 1883 of 60232 nodes 106791 depth 41 CPU 2.73012",
+   "wall_s": 43.98,
+   "cpu_s": 87.75
+  },
+  {
+   "run": "cross_trap 32 parts, 2 at a time",
+   "n": "54b",
+   "all_parts_pass": true,
+   "rcs": [
+    0
+   ],
+   "roots_done": 60232,
+   "roots_total": [
+    "60232"
+   ],
+   "nodes": 2858100,
+   "depth": 41,
+   "margins": [
+    "18"
+   ],
+   "first_part_line": "PASS n 54 side 7738861320/1000000000 part 0/32 margin 18 roots 1883 of 60232 nodes 106791 depth 41 CPU 2.90092",
+   "wall_s": 47.21,
+   "cpu_s": 93.35
+  },
+  {
+   "run": "baseline: check on de Winter's witness, 2 threads",
+   "n": 53,
+   "rc": 0,
+   "stdout": [
+    "PASS n 53 side 7675994260/1000000000 margin 10 regions 250182 boxes 1176784 depth 36"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 4.26,
+   "cpu_s": 7.91,
+   "equals_line_of_the_review_of_issue_1454": true
+  },
+  {
+   "run": "baseline: check_trap_clang on de Winter's witness, 2 threads",
+   "n": 53,
+   "rc": 0,
+   "stdout": [
+    "PASS n 53 side 7675994260/1000000000 margin 10 regions 250182 boxes 1176784 depth 36"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 5.53,
+   "cpu_s": 10.11,
+   "equals_line_of_the_review_of_issue_1454": true
+  },
+  {
+   "run": "baseline: check_trap_gcc_O3 on de Winter's witness, 2 threads",
+   "n": 53,
+   "rc": 0,
+   "stdout": [
+    "PASS n 53 side 7675994260/1000000000 margin 10 regions 250182 boxes 1768643 depth 39"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 19.04,
+   "cpu_s": 34.04,
+   "equals_line_of_the_review_of_issue_1454": false
+  },
+  {
+   "run": "baseline: check on de Winter's witness, 2 threads",
+   "n": 54,
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738561320/1000000000 margin 10 regions 228933 boxes 774528 depth 33"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 3.55,
+   "cpu_s": 6.55,
+   "equals_line_of_the_review_of_issue_1454": true
+  },
+  {
+   "run": "baseline: check_trap_clang on de Winter's witness, 2 threads",
+   "n": 54,
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738561320/1000000000 margin 10 regions 228933 boxes 774528 depth 33"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 4.52,
+   "cpu_s": 8.43,
+   "equals_line_of_the_review_of_issue_1454": true
+  },
+  {
+   "run": "baseline: check_trap_gcc_O3 on de Winter's witness, 2 threads",
+   "n": 54,
+   "rc": 0,
+   "stdout": [
+    "PASS n 54 side 7738561320/1000000000 margin 10 regions 228933 boxes 1198924 depth 33"
+   ],
+   "stderr_lines": 0,
+   "wall_s": 15.49,
+   "cpu_s": 28.27,
+   "equals_line_of_the_review_of_issue_1454": false
+  }
+ ],
+ "stated_lines": {
+  "53": "PASS n 53 side 7676120000/1000000000 margin 8 regions 250002 boxes 1267739 depth 51",
+  "54": "PASS n 54 side 7738851320/1000000000 margin 2 regions 227997 boxes 798503 depth 44",
+  "54b": "PASS n 54 side 7738861320/1000000000 margin 18 regions 227997 boxes 1954911 depth 55"
+ },
+ "cpu_s_total_children": 1304.1
+}

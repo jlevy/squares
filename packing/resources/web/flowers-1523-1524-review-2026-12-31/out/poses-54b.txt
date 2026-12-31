@@ -1,0 +1,1 @@
+n 54: stage 1 3000000 poses, lowest 1.000442821 T; stage 2 12921900 poses from 400 + 1500 starts, lowest 1.000001786 T; stage 3 60 exact poses, 0 below T, lowest 1.000001786844 T (631.235 units of 1/G above T) at x 1374407362 y 1331905272 angle 43.674548347 deg; wall 402.6 s

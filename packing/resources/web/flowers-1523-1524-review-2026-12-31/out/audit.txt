@@ -1,0 +1,3 @@
+53: audit returns cost 49858979584, T 940735464; n T - cost = 8; damaged copy: FAILED: table of 53
+54: audit returns cost 18124646560, T 335641603; n T - cost = 2; damaged copy: FAILED: table of 54
+54b: audit returns cost 19076486832, T 353268275; n T - cost = 18; damaged copy: FAILED: table of 54
