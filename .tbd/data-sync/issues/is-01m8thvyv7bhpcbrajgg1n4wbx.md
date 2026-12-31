@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 407
+version: 408
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -220,7 +220,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T19:05:44.959Z
+updated_at: 2026-12-31T19:38:02.694Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -589,3 +589,16 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   (lane-r1537, branch claude/review-1537-r1537, one core, budget 8 CPU-h; asked for an independent
   coverage check, which the 1526 review lacked).
 - Review lane think-w0kt (issue 1535, Lean track) still running. PR 1519 still held as draft.
+
+## 31 Dec ~19:50Z
+
+- Disk filled (1.4 GiB free): removed 19 scratch worktrees of earlier lanes after checking each was clean
+  and its head an ancestor of origin/main; 43 GiB free. Kept wt-x386 (PR 1519, unmerged).
+- PR 1538 merged (records, lane-rec1231g, head b473cf20, 16 success / 43 skipped, packing-required success,
+  clean, three files): issue 1537 at triage pending, key n55-lower-bound-14-ray-selector-measure, import
+  bead think-5ggg (unclaimed), review bead think-w2m8. Main at 55: both lower lanes s(55) > 7.78390224
+  strict (T-440, V3/C3); upper 7.945771; the issue's figures agree. The issue's own limits: the Rust
+  verifier is the sole coverage checker (580,766 boxes); Lean covers only the abstract reduction; AI
+  assistance (Gemini, some Claude) disclosed. Reads of main and Mira-Cult/math through 54eba0a.
+  think-9ub9 closed.
+- Running: think-w0kt (1535 Lean track), think-w2m8 (1537 review). PR 1519 still held as draft.
