@@ -6470,3 +6470,100 @@ repositories:
       `git log`, `git diff --shortstat`, `--name-status` and `--name-only` from 3a5ec8a
       to 1c9581c, a search of that diff's text, and `git rev-parse` of the trees. Not
       imported, nothing retained, nothing run.
+  # The records lane of 31 December 2026 (e) (lane-rec1231e, think-xo60): the reads of
+  # main through #1531, of JoostdeWinter/square-packing through a second check of the
+  # table for 58 squares, and of Mira-Cult/math through 22 commits of ordinal analysis.
+  - url: https://github.com/jlevy/squares
+    read_through: 487425353ed9e6e9b0dd890eeedf3a15e5b8e4f5
+    read_on: '2026-12-31'
+    note: >-
+      Main through #1531: the three commits past the 59aed1da8c read (two by Claude, one
+      by Joshua Levy), whose first-parent history is one merge. #1531 (487425353e,
+      10:29:55Z on 31 December 2026) adds four watch reads to
+      packing/campaign/intake-watch.yaml, one of main through #1530 and three of
+      Mira-Cult/math through 1c9581c: 1 file, 69 lines added and none removed.
+      results.yaml, the requests record, the case records and the evidence are unchanged,
+      and none of the commits carries a report from outside the project that the record
+      lacks. Nothing to import. Read by `git log --first-parent`, `git rev-list --count`,
+      `git diff --shortstat` and `--numstat` from 59aed1da8c to 487425353e.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: e7e96c629d8cb00b464ecf2eef4ef53c67607e1c
+    read_on: '2026-12-31'
+    bead: think-x5cg
+    note: >-
+      One commit past the cd3585e read, which is its parent: the head e7e96c6 (12:28:25Z
+      on 31 December 2026, "Check the table for 58 squares with the program of Manish
+      Goregaokar", by Joost de Winter, with a Co-Authored-By trailer naming Claude Opus
+      5.6), 13 files, 675 lines added and 1 removed. It adds s58_proof/second_check/,
+      eleven files: README.md; replay.sh; convert.cjs, which turns data58.txt into the
+      JSON that Goregaokar's verifier reads; chart-preflight.cjs and probes.cjs, the
+      second of which the README says "calculates the claim of a single square in exact
+      fractions"; tight-wall.patch; the logs run58.log, run57.log and control58.log;
+      LICENSE-Goregaokar-Apache-2.0.txt, whose SHA-256 c71d239d…0ab4 is that of the
+      LICENSE the review of #1526 read; and a .gitignore. It adds a section "A second
+      program" and one table row to s58_proof/README.md, and in s58_proof/SHA256SUMS
+      twelve lines, for the eleven files and .gitattributes, and a new README line. The folder reports that the Rust
+      program selector-verify of Manishearth/agentic-math at 28c6d3c, Goregaokar's
+      verifier for s(57) ≥ 2027/256 (#1526), accepts the 843-row table behind s(58) = 8
+      once two changes are made to a copy of it: the unit of length goes from 2⁻⁴⁰ to
+      1/(5 · 2⁴⁰), since the table's positions are multiples of 1/20, and for slopes up
+      to 1/128 the 155 pairs of starting boxes beside a wall are divided into 8 ranges
+      of slope with a tighter starting line (48 lines added to src/verify.rs, used only
+      when SELECTOR_N58_TIGHT_WALL is set, which replay.sh sets for the runs on 58 and
+      not for the run on 57). The logs print 1,112,426 verified boxes and none uncovered
+      for 58 in 433 s on 2 threads, with the exact mass 2427513391/41943040 against 58 ×
+      249503819/250000000; 726,223 boxes and none uncovered for Goregaokar's own table
+      for 57, the count he reports; and, with the threshold set to 1001/1000, 64
+      uncovered boxes and "VERDICT: REJECTED". The README says of it: "Two programs by
+      different authors now accept the same table. They share the method, so this check
+      says nothing about an error in the argument of PROOF.md itself." It credits the
+      Rust program to Manish Goregaokar, and says "GPT-6.3 Astra (OpenAI) made the
+      conversion, the two changes and the script, under the direction of Joost de
+      Winter. Claude Opus 5.6 (Anthropic) checked the changes and did the runs in the
+      table." verify.cpp, data58.txt, tree58.bin and PROOF.md keep their Git blobs
+      (4784a079…, fa39a316…, d1def6e2… and 97359c51…), so the table, the first program
+      and the proof text are as at cd3585e, and data58.txt has the SHA-256 2d57a0ef…37c9
+      that replay.sh checks. No bound changes: the commit states no new value, and
+      T-576 (s(58) = 8, #1485, reported, V0/C0) is as it was. It is new material for the
+      validation of T-576, which think-x5cg owns, the bead #1485's entry names for it:
+      the author's comment of 12:32:54Z on #1485 reports the same check and is read into
+      that entry in result-requests.yaml as stated, not checked, with the note that the
+      review of #1526 on main read the unmodified verifier at 28c6d3c and not this
+      copy. No packet retains the commit; the packet
+      de-winter-s58-s93-s217-selectors-2026-12-28 pins c1e86ec. Read from a blobless
+      clone made without a checkout, by `git ls-remote`, `git log`, `git diff
+      --shortstat`, `--numstat` and `--name-status` from cd3585e to e7e96c6, `git
+      ls-tree`, `git rev-parse` of the four blobs, and `git show` of the folder's
+      README, replay.sh, tight-wall.patch and three logs and of the diff of
+      s58_proof/README.md and SHA256SUMS, two of them piped to `sha256sum`; nothing
+      retained, nothing built, nothing run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 217779ac38d402f58111507545f07f82fc36da6c
+    read_on: '2026-12-31'
+    bead: think-x05n
+    note: >-
+      Twenty-two commits past the 1c9581c read, which is the parent of the first, all
+      by mira-aegis on 31 December 2026 and none a merge, from 289bb91 (10:11:20Z,
+      "Verify exact marker addresses and publish native chart capability instances") to
+      the head 217779a (12:58:29Z, "Complete effective Veblen notation operations and
+      register literal Goodstein descent profile"). By `git diff --shortstat` they
+      change 473 files, 61,357 lines added and 1,066 removed, 408 of them new: 459 under
+      lean/, most in ordinal-analysis-examples, ordinal-analysis, parameter-free-readers,
+      ordinal-analysis-mathlib and the adapters under ordinal-analysis-adapters (Goodstein,
+      Peano arithmetic, Veblen, Buchholz, Laver charts), and 14 under
+      notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/. The commit
+      messages name ordinal notations, classical Cantor normal form and Veblen adapters,
+      Γ₀ and Buchholz cut interfaces, a checker for Hilbert-style proofs in Peano
+      arithmetic, Goodstein descent and Hardy bounds, and a research edition of 262
+      pages. That is ordinal analysis and proof theory, with nothing for this record: no
+      changed path matches geometry, packing or square, and the diff's text does not
+      contain "packing"; its seven lines with "square" are a finite square box of pair
+      codes, a lemma squareBound on natural numbers and a proof/program "square
+      diagonal". Nothing under notes/geometry/ changes: its tree is cbd0229 at both
+      commits, and that of notes/geometry/unit-square-packing-18/ is e312d2e, the source
+      of T-383 and of the seven-tilt layout whose import think-x05n owns, open and
+      unclaimed. No bound changes. Read from a blobless clone made without a checkout,
+      by `git ls-remote`, `git log`, `git rev-list --count`, `git diff --shortstat`,
+      `--name-status` and `--name-only` from 1c9581c to 217779a, a search of that diff's
+      text, and `git rev-parse` of the trees. Not imported, nothing retained, nothing
+      run.
