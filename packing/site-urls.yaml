@@ -34762,7 +34762,7 @@ urls:
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-10'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-30'
   status: live
   identity:
     kind: formalization
@@ -34794,8 +34794,55 @@ urls:
     evidence:
     - E-karakus-1144-lean-report
     - E-karakus-1144-lean-source-audit
+    - E-karakus-1144-lean-replay
     artifacts:
     - docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+    - packing/resources/web/karakus-1144-replay-2026-12-30/README.md
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/build.log
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/axioms-source.log
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/axioms-probe.log
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/replay.log
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/source-files.sha256
+    - packing/resources/web/karakus-strip-measure-lean-2026-11-29/README.md
+    - packing/resources/web/karakus-strip-measure-lean-2026-11-29/acquisition/sources.json
+    - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure.lean
+  amendments:
+  - date: '2026-12-30'
+    reason: Cite the build and kernel replay made here on 30 December 2026 (E-karakus-1144-lean-replay),
+      with its receipts and the retained Lean source at the pin among the artifacts; kind, scope and
+      attribution are unchanged.
+    previous:
+      kind: formalization
+      scope:
+        n_values:
+        - 3
+        - 8
+        - 15
+        - 24
+        - 35
+        - 48
+        - 63
+        - 80
+        - 99
+        - 120
+        - 143
+        - 168
+        - 195
+        - 224
+        - 255
+        - 288
+        - 323
+      established: null
+      attribution:
+        source_keys:
+        - '[Karakuş strip measure Lean 2026-11-29]'
+        published: '2026-11-29'
+      builds_on: null
+      evidence:
+      - E-karakus-1144-lean-report
+      - E-karakus-1144-lean-source-audit
+      artifacts:
+      - docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
 - path: result/t-387.html
   canonical: result/t-387.html
   kind: result

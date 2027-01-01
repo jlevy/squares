@@ -1,0 +1,37 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 4 exit for T-386 on 30 December 2026 (lane-x386, think-ga8d): cites the Lean
+  build and kernel replay made here of Hakan Karakuş's formalization at 07ca7183
+  (jlevy/squares#1144) as E-karakus-1144-lean-replay, registers its two verifier
+  entries, retains the Lean source at the pin, and moves T-386 from V0/C1 to V3/C3 as
+  devtools.check_results derives it; the source-coverage and requests entries say so,
+  and the case records' citation of the replay is deferred to think-9fop. A rung
+  on the result page of T-386 moves, which the site publishes: the site deploys
+  continuously from main and takes no disposition here (think-wdqo), and this record
+  answers only for the four papers. No count is added to the register, no case's bound,
+  verified lane, house or drawing changes, T-083 and T-084 are unchanged, and no n = 11
+  bound or citation changes. Measured at 7bbd4749a9, the head of the records and the
+  data pin, against origin/main bf351be2e1: devtools.compare_paper_renders rendered
+  each paper into empty site directories, the math passes in /usr/bin/google-chrome
+  (SQPACK_CHROMIUM), twice from this tree and once with main's copies swapped in of
+  all 18 files the branch changes that main holds, the three paths above among them.
+  All four papers are byte-identical across the three renders, the explainer's 55
+  files and 43 for each of the others. No PDF is printed, and every paper keeps its
+  version: v0.4.36, v0.1.11, v0.1.4 and v0.2.7.

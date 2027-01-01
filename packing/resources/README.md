@@ -2302,8 +2302,13 @@ review.
   formalization of the strip-measure lower bound (`T-083`) and $s(k^2 - 1) = k$
   (`T-084`), [jlevy/squares#1144](https://github.com/jlevy/squares/issues/1144)
   (`Hakkush-07/square-packing@07ca7183`, Apache-2.0 for Lean source, CC BY 4.0 for
-  manuscripts), supporting [T-386](../frontier/RESULTS.md) (`formalization`, `V0/C1`,
-  `S3`).
+  manuscripts), supporting [T-386](../frontier/RESULTS.md) (`formalization`, `V3/C3`,
+  `S3`). The source at the pin is retained in
+  [`web/karakus-strip-measure-lean-2026-11-29/`](web/karakus-strip-measure-lean-2026-11-29/README.md):
+  20 files there, and 100 files unchanged since the issue 1117 pin by their named copies
+  in `web/karakus-asymptotic-lean-2026-11-29/`. The build and kernel replay made here on
+  30 December 2026, with its programs, receipts and controls, is in
+  [`web/karakus-1144-replay-2026-12-30/`](web/karakus-1144-replay-2026-12-30/README.md).
 
 - **[Daniel n209 exact side 2026-12-11]** records Evan Daniel’s exact degree-8 algebraic
   side ($p(x)$ irreducible of degree 8, Galois group $S_8$) and exact $C_4$ quarter-turn

@@ -73289,8 +73289,8 @@ evidence:
       (T-084 for every k >= 2), with 6 #guard_msgs axiom assertions restricting to
       [propext, Classical.choice, Quot.sound]. README discloses ChatGPT assisted in the
       mathematical argument and Codex assisted with the Lean formalization. No build log
-      is committed at 07ca7183 (CI verifies via GitHub Actions) and Lean 4.36.0 has not
-      yet been run locally here (~1-2 min incremental build expected).
+      is committed at 07ca7183 (CI verifies via GitHub Actions), so this entry stays the
+      source's report; the build here of 30 December 2026 is E-karakus-1144-lean-replay.
     source_reviewed: '2026-12-10'
   - id: E-karakus-1144-lean-source-audit
     claim: derived-structure
@@ -73321,8 +73321,9 @@ evidence:
         SquarePacking/StripMeasure.lean, StripMeasure/{Profile,CapArea,TileMass,Sections,Measure,Rectangle,SmallBox}.lean,
         verification/Axioms.lean.
       assumptions:
-      - Local Lean 4.36.0 build (lake build and verification/Axioms.lean) has not yet run
-        on this host.
+      - The audit ran no Lean. The build here (lake build, verification/Axioms.lean and
+        verification/replay.sh) followed on 30 December 2026 and is
+        E-karakus-1144-lean-replay.
       audit_record: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
     limitations: >-
       Scoped strictly to the Stage 4 source audit of 7 December 2026 on
@@ -73331,9 +73332,104 @@ evidence:
       fc4f59e5 unchanged), zero escape tokens across all 103 .lean files, line-by-line
       mathematical re-derivation of all 1,046 new Lean lines (purely algebraic
       Proposition 5.1, strip measure, rectangle_bound, minimumSide_lower,
-      minimumSide_sq_sub_one), and 6 #guard_msgs axiom assertions. Does NOT execute Lean
-      4.36.0 locally yet.
+      minimumSide_sq_sub_one), and 6 #guard_msgs axiom assertions. It executed no Lean;
+      the build here of 30 December 2026 is E-karakus-1144-lean-replay.
     source_reviewed: '2026-12-10'
+  - id: E-karakus-1144-lean-replay
+    claim: exact-value
+    scope:
+      n_values: [3, 8, 15, 24, 35, 48, 63, 80, 99, 120, 143, 168, 195, 224, 255, 288, 323]
+    assurance: verified
+    method: proof-assistant-checked
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Karakuş strip measure Lean 2026-11-29]'
+    certificate: packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure.lean
+    build_receipt: packing/resources/web/karakus-1144-replay-2026-12-30/receipts/build.log
+    axioms_receipt: packing/resources/web/karakus-1144-replay-2026-12-30/receipts/axioms-probe.log
+    replay: >-
+      As packing/resources/web/karakus-1144-replay-2026-12-30/README.md records. Export
+      Hakkush-07/square-packing at 07ca71838f80616c9dafb20c8385cfc28ef3f78a by git archive
+      into an empty directory outside the repository; the 123 files have the digests of
+      receipts/source-files.sha256, which is byte for byte the manifest of the retained
+      source, packing/resources/web/karakus-strip-measure-lean-2026-11-29/acquisition/upstream-subtree.sha256.
+      Run programs/r1144_setup.sh once with the network (elan, the pinned
+      leanprover/lean4:v4.36.0, the nine packages at the manifest's revisions, Mathlib's
+      prebuilt cache), then programs/r1144_build.sh, which runs every Lean command offline
+      in an empty environment: lake build, lake env lean verification/Axioms.lean, lake
+      env lean programs/r1144_axioms.lean, and lake env bash verification/replay.sh; then
+      programs/r1144_instances.lean and the two controls, programs/r1144_control_sorry.lean
+      and the replay routine on a module that does not exist, each of which must exit 1.
+    replay_status: passed
+    verifiers:
+      - V-karakus-strip-measure-lean
+      - V-karakus-1144-replay-probes
+    independence_record: packing/resources/web/karakus-1144-replay-2026-12-30/README.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          project modules of the Lean library at the pin (SquarePacking.lean and the 101
+          modules under SquarePacking/), each built from source by lake build and each
+          replayed by verification/replay.sh
+        checked: 102
+        of: 102
+    proof:
+      source: packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure.lean
+      theorem: >-
+        SquarePacking.StripMeasure.minimumSide_sq_sub_one : for every natural k with 2 <=
+        k, minimumSide (k ^ 2 - 1) = k, that is s(k^2 - 1) = k; this entry's scope is its
+        instances k = 2 to 18. The same build checks minimumSide_lower (for every
+        nonsquare natural N >= 8, 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) <= minimumSide N
+        and sqrt(N) is strictly below it), rectangle_bound and rectangle_bound_symmetric.
+      scope: >-
+        minimumSide n is the infimum of the x >= 0 for which a Packing (Fin n) x x exists:
+        unit squares, each a centre and an angle, whose closed tiles lie in [0, x] x [0, x]
+        and whose open tiles are pairwise disjoint; boundary contact allowed.
+      pinpoints: >-
+        SquarePacking/StripMeasure.lean (minimumSide_lower at line 18,
+        minimumSide_sq_sub_one at line 70) and SquarePacking/StripMeasure/Rectangle.lean in
+        the retained source; the definitions in SquarePacking/Geometry/Basic.lean and
+        SquarePacking/Deficiency/Basic.lean, retained in
+        packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/; the
+        statements, the definitions and the axioms as Lean printed them in
+        receipts/axioms-probe.log of the replay packet, with receipts/build.log,
+        receipts/axioms-source.log, receipts/replay.log, receipts/instances.log and
+        receipts/run.log.
+      assumptions:
+        - >-
+          Lean 4.36.0's kernel and elaborator (commit 611c117b) are sound, and Mathlib
+          fc4f59e5 and the eight other packages are as Mathlib's public cache serves
+          their compiled files: they were not rebuilt from source here.
+        - >-
+          minimumSide and Packing state this register's s(n), on the reading of the stage 4
+          reviews of issues 1117 and 1144; this run did not re-derive it, and no human
+          formalization review is retained.
+      audit_record: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+    limitations: >-
+      Reproduced with the producer's code: this repository built Hakan Karakuş's own Lean
+      development at the pin and ran his own axiom check and kernel replay script, so it
+      shows that the proof builds and replays here, not that a second implementation
+      agrees. All 102 project modules were built from source (lake build exit 0, 6,136
+      jobs, no warning or error line) and all 102 were replayed by
+      LeanChecker.replayFromImports (exit 0); verification/Axioms.lean passed its 11
+      guards, and #print axioms gave [propext, Classical.choice, Quot.sound] for
+      rectangle_bound, rectangle_bound_symmetric, minimumSide_lower,
+      minimumSide_sq_sub_one, stripMeasure_univ and Tile.one_lt_measure; the scan of the
+      103 .lean files found no sorry, axiom, native_decide or other escape token. Mathlib
+      and the other eight packages came prebuilt from Mathlib's public cache at the
+      manifest's revisions and were not rebuilt; the elan and Lean downloads were not
+      checked against a published digest. One run on one machine, about 11 CPU-minutes;
+      no second kernel or external proof checker ran. The two controls are narrow: a
+      false statement proved by sorry is refused by the source's guard form (exit 1,
+      sorryAx reported), and the replay routine refuses a module that does not exist
+      (exit 1); no statement mutated so that the kernel itself refuses it was run, and
+      Lean is not installed in the gate, so no test re-runs either control. The source
+      discloses ChatGPT and Codex assistance; the stage 4 review that read the proof is
+      an AI review, not a human oversight record.
+    source_reviewed: '2026-12-30'
   - id: E-de-winter-1042-t180-conditional-report
     claim: lower-bound
     scope:

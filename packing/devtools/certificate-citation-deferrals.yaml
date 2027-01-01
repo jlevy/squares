@@ -121,3 +121,18 @@ deferrals:
       and printed sides, 11/22 first-order local minima, and n = 206's explicit neighbourhood
       box H7, a local-minimality claim on no bound. No case record has a block for local
       minimality yet; case-record citation waits on think-8xy2 alongside T-261.
+  - evidence: E-karakus-1144-lean-replay
+    results:
+    - T-386
+    bead: think-9fop
+    blocked_on: think-9fop
+    recorded: '2026-12-30'
+    reason: >-
+      The build and kernel replay here of Karakuş's Lean formalization of T-083 and T-084, a
+      second certificate at the 17 counts k^2 - 1 for k = 2..18, whose case records already hold
+      their verified bounds on E-karakus-strip-lower, E-karakus-strip-measure-interval and
+      E-basic-grid-upper. Listing it in those records' evidence, as n-017 and n-072 list the
+      replays of T-537 and T-536, needs a rule in devtools.generate_frontier_case (golden case
+      99) and a refresh of the curated print credits of the proved cases, which the stage 4
+      exit of T-386 (think-ga8d), a records change, did not make. think-9fop decides whether
+      the case records cite a formalization's replay or the rule excuses it, and does it.

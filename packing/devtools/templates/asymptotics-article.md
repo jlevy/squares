@@ -256,10 +256,9 @@ each) can promote [Daniel’s above-integer proof](#A-031)
 [Li’s three-phase library](#A-051)
 ([`#1506`](https://github.com/jlevy/squares/issues/1506)), selective closures of
 [Karakuş’s explicit `Q-005` upper bound](#A-048) (104 modules) and
-[order-sharp `Q-015` threshold](#A-032) (228 modules), and Karakuş’s Lean formalization
-[T-386](result/t-386.html) (and independently compile the Lean companion to
-already-verified [T-395](result/t-395.html)); larger local Lean builds remain pending
-for Karakuş’s full sharp-constant libraries ([`A-047`](#A-047) and
+[order-sharp `Q-015` threshold](#A-032) (228 modules), and independently compile the
+Lean companion to already-verified [T-395](result/t-395.html); larger local Lean builds
+remain pending for Karakuş’s full sharp-constant libraries ([`A-047`](#A-047) and
 [`A-049`](#A-049)/[`A-050`](#A-050)). Although
 [T-424](result/t-424.html)–[T-427](result/t-427.html),
 [T-382](result/t-382.html)/[T-459](result/t-459.html), and [T-437](result/t-437.html),

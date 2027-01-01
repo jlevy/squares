@@ -44485,6 +44485,22 @@ issues:
     and the evidence entry that would cite the packet's receipts and the re-derivation
     of the rungs are the import's (think-8n5b) under result-import.md, stage 4. The
     comment was read after the last reply (11 December), so the issue owes a follow-up.
+    Stage 4 exit of 30 December 2026 (lane-x386, think-ga8d), in a later change the same
+    day: the replay is now cited as E-karakus-1144-lean-replay (proof-assistant-checked,
+    replayed here, reproduced with the producer's code, 102 of 102 project modules),
+    with its programs registered as V-karakus-strip-measure-lean and
+    V-karakus-1144-replay-probes, and devtools.check_results derives V3/C3 for T-386, up
+    from V0/C1; the entry's claim, composition, next_rung and notes are rewritten
+    together, its unfinished confirmation is removed and the replay's two controls are
+    named. The review of 7 December had no blocking defect open: its one major finding,
+    F1, was the missing build. The Lean source at 07ca7183 is retained in
+    packing/resources/web/karakus-strip-measure-lean-2026-11-29/, 20 files there and 100
+    unchanged files by their named copies in the issue 1117 packet, and its SHA-256
+    listing of the 123 files is byte for byte the replay's (e119addf...2f32). De Winter's
+    run is not cited as evidence and changes no rung and no credit. T-083 and T-084 are
+    unchanged. No reply is recorded by this change: the follow-up that states the moved
+    rungs is owed after the merge and is rendered by check_requests --draft 1144 from
+    main.
 - number: 1163
   title: "n = 146 and n = 293 — exact sides, minimal polynomials and Galois groups for Evan Daniel's
     layouts"

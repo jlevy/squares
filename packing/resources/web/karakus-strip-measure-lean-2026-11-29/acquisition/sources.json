@@ -1,0 +1,765 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-30T15:48Z",
+  "git_scope": "Full clone of Hakkush-07/square-packing made without a checkout, then checked out at the issue 1144 pin 07ca71838f80616c9dafb20c8385cfc28ef3f78a (2026-11-29T17:50:58Z, 'add s(k^2-1)=k paper and formalization'), one commit after the issue 1117 pin 258736fca644fadeb8b562fccb0b3fea76d844e6. The manifest covers all 123 tracked files at the pin, 103 of them Lean. Retained here are the 20 files that define the build or that the commit added or changed: the eight new StripMeasure modules, SquarePacking.lean, verification/Axioms.lean, verification/replay.sh, lakefile.toml, lean-toolchain, lake-manifest.json, both licence files, README.md, CITATION.cff, papers/citations.bib and .github/workflows/verify.yml. The 100 other files unchanged since 258736fc, 93 of them Lean modules, are pinned by digest and name the byte-identical copy the packet karakus-asymptotic-lean-2026-11-29 retains; the manuscript papers/strip-measure.pdf and the two README animations are pinned by digest only. Nothing in this acquisition ran upstream code.",
+  "sources": [
+    {
+      "id": "karakus-strip-measure-lean",
+      "source_url": "https://github.com/Hakkush-07/square-packing",
+      "source_ref": "07ca71838f80616c9dafb20c8385cfc28ef3f78a",
+      "source_commit": "07ca71838f80616c9dafb20c8385cfc28ef3f78a",
+      "committed_utc": "2026-11-29T17:50:58Z",
+      "git_tree": "29b6fd57bb88abc606ed2e78b2d53a1f446f96b0",
+      "archived_path": "packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing",
+      "subtree_manifest": "packing/resources/web/karakus-strip-measure-lean-2026-11-29/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        ".github",
+        ".gitignore",
+        "CITATION.cff",
+        "LICENSE",
+        "LICENSE-CC-BY-4.0",
+        "README.md",
+        "SquarePacking.lean",
+        "SquarePacking",
+        "docs",
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain",
+        "papers",
+        "verification"
+      ],
+      "subtree_file_count": 123,
+      "subtree_total_bytes": 4689032,
+      "retained_file_count": 20,
+      "retained_total_bytes": 92036,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": ".gitignore",
+          "bytes": 117,
+          "sha256": "d1a92963ac4e068420c853711432fc0e02004ce1b8d1b528b7653898f595496c",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/.gitignore"
+        },
+        {
+          "path": "SquarePacking/Deficiency.lean",
+          "bytes": 1527,
+          "sha256": "439d3a826f32e7d5110eee67ad96eb2ac2afcd8fc49c498daf09c4a8b3670cf1",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Deficiency.lean"
+        },
+        {
+          "path": "SquarePacking/Deficiency/Basic.lean",
+          "bytes": 10016,
+          "sha256": "bc76bf23a5c285b88eac66d10c91e25b1bf8bdbc4fb4faa9718f6c407d96907b",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Deficiency/Basic.lean"
+        },
+        {
+          "path": "SquarePacking/Deficiency/ChordCounting.lean",
+          "bytes": 11421,
+          "sha256": "f6eb69207c2109bc4d7a16ed7b2b0514d92ec8772e346f56d35c91111b034cda",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Deficiency/ChordCounting.lean"
+        },
+        {
+          "path": "SquarePacking/Deficiency/ChordGeometry.lean",
+          "bytes": 10085,
+          "sha256": "24f31a489f8c226e01b4f8f15f3c3290b0e8eaa69010c403149b8a0715d55031",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Deficiency/ChordGeometry.lean"
+        },
+        {
+          "path": "SquarePacking/Deficiency/Compression.lean",
+          "bytes": 7119,
+          "sha256": "9ddbff51f899d1466c13936b202717e1806a22c33dd960b0b6e160da35525afa",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Deficiency/Compression.lean"
+        },
+        {
+          "path": "SquarePacking/Deficiency/CompressionNecessity.lean",
+          "bytes": 7799,
+          "sha256": "a4c83fa31eec483704f1a61afaf3865760a789d5ac47fd00102c35f2db0afa73",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Deficiency/CompressionNecessity.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/AngularCutoff.lean",
+          "bytes": 7676,
+          "sha256": "7a4ecdf83b848edb89ef46f18c7678576f64fdbf47dffce5b6b401bc03033545",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/AngularCutoff.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/Averaging.lean",
+          "bytes": 10931,
+          "sha256": "aefac2cf31a54452e96a7a50cf42e0862e79dd93b9209f13b8f9fd3a324c8771",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/Averaging.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/DetectorConcentration.lean",
+          "bytes": 16538,
+          "sha256": "0ae5a78b3b0906246d0e4e1f06e5e6f0cedc8ef47ac69cc6fe51bcce353b7a23",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/DetectorConcentration.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/DetectorMeasure.lean",
+          "bytes": 8126,
+          "sha256": "df9376e3ca4613ec52332434066dcca199106271d7028a349d021f27291fd6ff",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/DetectorMeasure.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/DetectorMoments.lean",
+          "bytes": 7158,
+          "sha256": "1d6bbc21b877a1c198c5450010d70d0c6d247acb9da219c2eb2d4287cd8bb00b",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/DetectorMoments.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/DetectorSmoothing.lean",
+          "bytes": 15766,
+          "sha256": "6af9db81fb251a61ae85a2a71783dbafc2c9ae3dee1b9509215bbf9dc1e53c40",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/DetectorSmoothing.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/Fejer.lean",
+          "bytes": 7587,
+          "sha256": "a173b7506615a433b148813c987a9130554313f00fb88df991f43ae37b01403a",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/Fejer.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/IncomingMode.lean",
+          "bytes": 5325,
+          "sha256": "566f9277f5866d57b20fc5a0005d01b3a6354d14c266739ba9d7f0c65e74f43d",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/IncomingMode.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/IntegerDetector.lean",
+          "bytes": 5534,
+          "sha256": "14d8c903562a5dfb4c9d5682ac00eaeabf49df4263dc6dc1b8f1504831be7c00",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/IntegerDetector.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/IntegerRigidity.lean",
+          "bytes": 557,
+          "sha256": "a8887d20d87eb8915582085e634e4c6a141befc7ce869ae13ebb55e7c2f856d2",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/IntegerRigidity.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/IntegerUpperBound.lean",
+          "bytes": 1105,
+          "sha256": "f250dee8ad3a408ee93cdf3f8a8975bc7b4dfb3a4e9301b2719ec268f21fdb6b",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/IntegerUpperBound.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/MixedConvolution.lean",
+          "bytes": 7837,
+          "sha256": "05871054cf73ed4950a8c18b76e3b4c6cc509e902dddbb9bbe501176eda89ca2",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/MixedConvolution.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/MixedDerivative.lean",
+          "bytes": 5556,
+          "sha256": "d228ec5362cec5b41f3c084e2c07d8fe6ea692e420f24ad6605302de7b9a4ba6",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/MixedDerivative.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/MixedDerivativeBounds.lean",
+          "bytes": 14436,
+          "sha256": "5fecd2df12e2f9581fa4ce7be5df93fe3d8b4fc73ad5f83abffe4fb0f8d7c3b2",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/MixedDerivativeBounds.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/MollifiedPhases.lean",
+          "bytes": 6160,
+          "sha256": "eb8b3403c10748aa8af65583ab5544320c44835e09321bc3c8edf0379f2f5d8d",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/MollifiedPhases.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/PackingBackground.lean",
+          "bytes": 8794,
+          "sha256": "3ba3588971d35dde1ade9cb9384405a30fcc31a09869b9fb2413cf0f6f8c2d68",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/PackingBackground.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/PackingModeEstimate.lean",
+          "bytes": 6838,
+          "sha256": "c473273a7eb7e589b57ef51f0c3ebc78231dd5ffacf77cef6a565cd3b85ffbad",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/PackingModeEstimate.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/PackingMoments.lean",
+          "bytes": 13233,
+          "sha256": "bd9003e6c277375a4b681608c798a927a2d577b2be6f9cdba8c5043ff91effa1",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/PackingMoments.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/PhaseTranslation.lean",
+          "bytes": 13736,
+          "sha256": "c7dbe9dfd4784c8e9812e41cd8daf92c2f61fb67b5686917a0d20adcdbbb4f43",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/PhaseTranslation.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/RealDetectorLower.lean",
+          "bytes": 1819,
+          "sha256": "d6cabfb414e485f359428b273a984fced083e75025a456bacbcd1d70f33874ef",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/RealDetectorLower.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/RealModeVariation.lean",
+          "bytes": 10681,
+          "sha256": "5f6b292ce8e2c7919d4b83d131329506441d2d52b7e85d41f97e69039f4920e2",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/RealModeVariation.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/RealPackingBackground.lean",
+          "bytes": 4123,
+          "sha256": "5b137b2003f953cb9049ca4d5c09773c50143e1ca78ba392dd1961b3cbfa65f7",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/RealPackingBackground.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/RealPackingMoments.lean",
+          "bytes": 4151,
+          "sha256": "b99d2742232cc4eb63933f7853dfa8031c5801872d320d3324fd1f34566fc5a8",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/RealPackingMoments.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/RealRectangle.lean",
+          "bytes": 15699,
+          "sha256": "e5bb25d95c18621c03e12618974b38decd86743ed834365e9b147ee935b542ee",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/RealRectangle.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/RealRigidity.lean",
+          "bytes": 1839,
+          "sha256": "5211bfa518c433b64c2bcd06fa4046502314a849f08daa6800053d31f64267ad",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/RealRigidity.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/Rectangle.lean",
+          "bytes": 12523,
+          "sha256": "2706a7512ccb300b079e234a09b636598a195067e0dc494394bfed5f37653d0e",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/Rectangle.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/RescaledModeCost.lean",
+          "bytes": 9019,
+          "sha256": "fe07bcc28d8ac4dce2347d414e55a2f5cf5cd00dcdf8836520d44597375d5fad",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/RescaledModeCost.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/RigidityParameters.lean",
+          "bytes": 7449,
+          "sha256": "2fc2e201c88c7ed45bb9f158827abb8f07138fab0c15b228912dee5429d47605",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/RigidityParameters.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/RotatedFrequency.lean",
+          "bytes": 8985,
+          "sha256": "139077ac3602b660d5b20dbddfb818e286bb193c419b8c15bb6aa364c7a54a27",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/RotatedFrequency.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/SmoothedMode.lean",
+          "bytes": 16977,
+          "sha256": "593f2c99bb18ffc2780606a0b94f7fe20623e14f0c3f900272e2907a029787db",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/SmoothedMode.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/SmoothedModeCost.lean",
+          "bytes": 9521,
+          "sha256": "9faf09f7852608ce3042108f0221b406092de8652227680efa38b14fa5f02f16",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/SmoothedModeCost.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/TileFourier.lean",
+          "bytes": 10918,
+          "sha256": "a7e93b2abff0207937cbff325cd5d796eeefe664fc57ba15900be15f8b9e2fab",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/TileFourier.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/TileModeEstimate.lean",
+          "bytes": 7324,
+          "sha256": "5ac7138b3a3a2df00356b5cbb40d64d2fb6408f94dcab0dd3cabe709e7181086",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/TileModeEstimate.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/UpperBound.lean",
+          "bytes": 11324,
+          "sha256": "7fe591f9831b4a38963363b6f7b8f496793f773dd656523c134b30c4b52e36aa",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/UpperBound.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/WeightedConvolution.lean",
+          "bytes": 8461,
+          "sha256": "f694dc18bdccf6dbb22148ee73019b469ee63c3f428507af14fc555f19cb9f70",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/WeightedConvolution.lean"
+        },
+        {
+          "path": "SquarePacking/Fourier/WeightedMode.lean",
+          "bytes": 10491,
+          "sha256": "974be29097ed7721859f11726c5e6b7217894c8f36e37d75ae783970c8be842a",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Fourier/WeightedMode.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/AngularEnergy.lean",
+          "bytes": 9288,
+          "sha256": "478dd83d49713f805ede09c4bb53bedc9a9f310fccdfbfd31408a19af52a5279",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/AngularEnergy.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/Basic.lean",
+          "bytes": 10995,
+          "sha256": "e5168b8d23f1f15dcf407b0c542394c2c2cc8b2148871de655c8bfe5d1ab83fb",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/Basic.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/ContactChain.lean",
+          "bytes": 12554,
+          "sha256": "dea03c5be4675179325eeb54319018175f71bebd53387e0567682c935993ca8d",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/ContactChain.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/EdgeContact.lean",
+          "bytes": 9124,
+          "sha256": "f1903b55baa16779a179d0ff164ba27389de6a90287cc299e30b9195e0f24d8b",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/EdgeContact.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/ExteriorGrid.lean",
+          "bytes": 7986,
+          "sha256": "866843d9fe1f7ef089a7490d7cc3980aba7b5a41ea74b47cd3d9e54878d235ee",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/ExteriorGrid.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/GapPersistence.lean",
+          "bytes": 12629,
+          "sha256": "dc3f7dd5dd0b7a09757855cc0be10b3957119e32e2f69d67d2d4bb9e74507337",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/GapPersistence.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/LocalOrientation.lean",
+          "bytes": 8800,
+          "sha256": "aeb5d2f8edfa4fb6fd2fb0eed8905d66b2c76ca0c37ca5f02a8d77da8d5d4636",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/LocalOrientation.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/LocalWaste.lean",
+          "bytes": 10955,
+          "sha256": "6e76eca0f5d17f55050e035f30d45594c3518b82df20e07d68b55b6764dd8408",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/LocalWaste.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/OrientationAverage.lean",
+          "bytes": 17754,
+          "sha256": "5ae422acb0f192eafa8422a912d66915bf535777e8aafd372598b0c76f244ece",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/OrientationAverage.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/OrientationEnergy.lean",
+          "bytes": 15040,
+          "sha256": "cff714205982ae046f04a38c39baa026c0c550c5e26715813f4aefaf643fb091",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/OrientationEnergy.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/OrientationGradient.lean",
+          "bytes": 12385,
+          "sha256": "2a5f64a0e542f5de1fc53ac766c0ea3cef18aa3fefe6e8b7930b7b8b853a7743",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/OrientationGradient.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/OrientationStability.lean",
+          "bytes": 9266,
+          "sha256": "4c22c7a8aab80c3cdc469dbd8d229f310a35278b86ecd4ab320a4919de424fd7",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/OrientationStability.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/PackingLimits.lean",
+          "bytes": 11459,
+          "sha256": "3419243b7f84bc2cbd11b909038c7e3a7b32d19a13418f53cafc251a6c57d9fa",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/PackingLimits.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/PlaneCompletion.lean",
+          "bytes": 2158,
+          "sha256": "d4545def61ab3d2ae721fb3884b55b79b483f8ca4c904ee0ade4b96634c153d3",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/PlaneCompletion.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/RealExteriorGrid.lean",
+          "bytes": 9104,
+          "sha256": "da218d5a0190c5092154ef209ee376cb97ab5677127b8457a18160cc43ddc374",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/RealExteriorGrid.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/RegularizedSlope.lean",
+          "bytes": 5792,
+          "sha256": "08530a3b056e933eeb6ca8a5f2a73ba2753769ef2b29e698514fbc859674a56b",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/RegularizedSlope.lean"
+        },
+        {
+          "path": "SquarePacking/Geometry/SignedSlope.lean",
+          "bytes": 7950,
+          "sha256": "c666a95415a1018a68106b24cf961c4140db47060bcfe91c4879ab5b929b704b",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Geometry/SignedSlope.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/Basic.lean",
+          "bytes": 13951,
+          "sha256": "9e249aaa5a519d00b5236804e6f88bfb713892013ffb457780e443cd3d539bd4",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/Basic.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/BoundaryFlow.lean",
+          "bytes": 5416,
+          "sha256": "7f1e874c9f3f360d8eebc157a7f7d0c54dad75804d44b500159b9dc44a644a87",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/BoundaryFlow.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/CostControlledFlow.lean",
+          "bytes": 12975,
+          "sha256": "9935f19d988e2545729f8f36d54965b93bc6be622f36824bd2a09a0bbb8771ab",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/CostControlledFlow.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/EdgeAvoidance.lean",
+          "bytes": 14845,
+          "sha256": "3e941798ed6d5ac8b87546d56ecb01737944ec1f0f36b7370357a24bc56415d2",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/EdgeAvoidance.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/FlowDerivativeBounds.lean",
+          "bytes": 7434,
+          "sha256": "5935442e919b9dfc080a49ca36faca864ff1a33cf1ac54dfa858282fbebae3a9",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/FlowDerivativeBounds.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/FlowJacobian.lean",
+          "bytes": 7333,
+          "sha256": "c5ab3c47486b4aee8b433c3bb4976102f025862a537f3ac1a2e2e21342ad67cd",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/FlowJacobian.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/FlowRescaling.lean",
+          "bytes": 2735,
+          "sha256": "1e6751182af2eac0e5303617bf91c035af11792a7923bd15f5cd2cefeb9a240b",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/FlowRescaling.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/FlowTransport.lean",
+          "bytes": 11705,
+          "sha256": "eb24b7a0552476991ccbb2b613c0345793b842539daab206a072748ed54f0006",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/FlowTransport.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/GridPhase.lean",
+          "bytes": 1869,
+          "sha256": "aebe59b62b51a3c85995fba1623a0cae674c1e3e6e85912a42e1c5a299aca2aa",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/GridPhase.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/JointFlow.lean",
+          "bytes": 7847,
+          "sha256": "2526dbe51eb7d8dafe71671635020a46587ce93dec58a0aa53a5dd8e781750ae",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/JointFlow.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/PackingPhase.lean",
+          "bytes": 8475,
+          "sha256": "813d54b747f860c6feda1f3b78b999200913e0069009703e9bf3f106405c83af",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/PackingPhase.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/PackingTransport.lean",
+          "bytes": 5678,
+          "sha256": "bb2b8e1b869d3d792961c7db193f89fcb64f92097b233cc53ffdb7aa105ea193",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/PackingTransport.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/PhaseControl.lean",
+          "bytes": 15106,
+          "sha256": "dc3567b86863680af97ee39e283d8f953acf37b840c65a5f9f78dcd28add2f2c",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/PhaseControl.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/PhaseIntegral.lean",
+          "bytes": 7601,
+          "sha256": "9ce378f9fa6e695f3c1841dc9c4daab3e22a52db1f995a4dfe9b698b14c692e7",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/PhaseIntegral.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/PhaseTrace.lean",
+          "bytes": 7254,
+          "sha256": "43a3db6c8babc9dcc47451dcdd4ad71e2a9ef546e0604d719a14ef3c9aca72a2",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/PhaseTrace.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/PredictedLift.lean",
+          "bytes": 12433,
+          "sha256": "1452752fff6cde3416cb9e0960f3cb17059079a1565e8754de3f9c9c2260feaa",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/PredictedLift.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/RealIncomingEnergy.lean",
+          "bytes": 12418,
+          "sha256": "0e015810d4dee76284077ec5cdde6e6121fcff9770203ce3be880cf512eb0e30",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/RealIncomingEnergy.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/RealIncomingPhase.lean",
+          "bytes": 5926,
+          "sha256": "ea7d58ffc6576bd226e63b3dcdcb5955cf334f103834d59a758e4d9d5611a5e1",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/RealIncomingPhase.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/RealPrediction.lean",
+          "bytes": 10100,
+          "sha256": "9cf49007f4d61dbe8bcda6fdeee692cdd108a9182a93fc7b8e674afeea0d527c",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/RealPrediction.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/RescaledFields.lean",
+          "bytes": 20230,
+          "sha256": "d8a49fab95c4acdbf454e8dbc028c7b4d4cb9923243a7e2b5a3adbe13503ad63",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/RescaledFields.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/SectionDefect.lean",
+          "bytes": 6866,
+          "sha256": "b4dfb54d2717feef6e1511d6badbb26ea9f59ddc238f782ab921094d18b32779",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/SectionDefect.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/SectionGeometry.lean",
+          "bytes": 6879,
+          "sha256": "98a784336c7fefe7d2b7476b8dcfa40c3d941830698cb34b2bf6e1df7e89099c",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/SectionGeometry.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/SimultaneousPrediction.lean",
+          "bytes": 8355,
+          "sha256": "a6f751a9ad7fcd9b717599d550f1cdef682c6793c02b62449d9a632b7e88910a",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/SimultaneousPrediction.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/SmoothPrediction.lean",
+          "bytes": 4706,
+          "sha256": "6d6f92066b5a022cb6eb4b621b30c5dc2556717356388ef25c91af358b54c8a4",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/SmoothPrediction.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/TileCrossing.lean",
+          "bytes": 4620,
+          "sha256": "c88e8cae54ebf8639f2839d8bcfbc2368b4249ceac03befe8b39e9543e0a963a",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/TileCrossing.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/TransportFields.lean",
+          "bytes": 6930,
+          "sha256": "fde380de38934c2d648aaa17ed9e1fd72601c5775d95ce44d0b4540f2654c43b",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/TransportFields.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/TransverseFlow.lean",
+          "bytes": 7562,
+          "sha256": "66a4f06075b0c90540e2b1d35768cd15e3ff0109ed04c4827a5ea4023409bedb",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/TransverseFlow.lean"
+        },
+        {
+          "path": "SquarePacking/Transport/WeightedPrediction.lean",
+          "bytes": 17429,
+          "sha256": "76de29f6c67bacb7ddb3e5f9008df00d369a609131df1533e194dfddad4ea5b0",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Transport/WeightedPrediction.lean"
+        },
+        {
+          "path": "SquarePacking/WastedSpace.lean",
+          "bytes": 2207,
+          "sha256": "15c71223101d4f2a21057ad096ed65d18340a626454646e446fc675c4dee96bb",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/WastedSpace.lean"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/BoundaryCost.lean",
+          "bytes": 11502,
+          "sha256": "5445e121a838cd77cdcae59f3324dfefd50600df61f9f21ce5129c10d2ee91a7",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/WastedSpace/BoundaryCost.lean"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/HalfInteger.lean",
+          "bytes": 7145,
+          "sha256": "c8fcded88a3a8b436536806b58f9d359bc32dee5abe12fd6aa18f104d992d164",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/WastedSpace/HalfInteger.lean"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/RealSides.lean",
+          "bytes": 3162,
+          "sha256": "dc89d6edc3a10ec223944f0bc2ae19461697f258a043212a626ee43c3cf7919e",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/WastedSpace/RealSides.lean"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/Seam.lean",
+          "bytes": 6875,
+          "sha256": "9a6b5b3633a2543afd20881f8f22bb21fb5ed996736c1fe2383bb07255f5dfac",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/WastedSpace/Seam.lean"
+        },
+        {
+          "path": "SquarePacking/WastedSpace/UniformWaste.lean",
+          "bytes": 10106,
+          "sha256": "2e623d169abdbc2ebe5f5ca64d2c47203ff8cd6607f88960a882d11545b5db7b",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/WastedSpace/UniformWaste.lean"
+        },
+        {
+          "path": "docs/assets/four-copy-seam.png",
+          "bytes": 142070,
+          "sha256": "d36986a54b475140fbd80806cbda7e9c502e170d145cf4fa0bebd884b798f777",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/docs/assets/four-copy-seam.png"
+        },
+        {
+          "path": "docs/assets/packing-sweep.gif",
+          "bytes": 2009062,
+          "sha256": "74243a96ca73bb14eb51d027a67b41ec9fcbc6437076e97a786cf00d14f25cee",
+          "reason": "Decorative README animated GIFs (packing-sweep.gif is 2,009,062 bytes, above 1 MiB), unchanged from 258736fc and pinned by SHA-256 there too, to keep bulk binary media out of Git (OR-18)"
+        },
+        {
+          "path": "docs/assets/shrinking-square.gif",
+          "bytes": 321169,
+          "sha256": "edf17346a3d4b387a6e2d86115b645d0dada3dc84a346de97ffe7f8f47b49ad4",
+          "reason": "Decorative README animated GIFs (packing-sweep.gif is 2,009,062 bytes, above 1 MiB), unchanged from 258736fc and pinned by SHA-256 there too, to keep bulk binary media out of Git (OR-18)"
+        },
+        {
+          "path": "docs/wasted-space.md",
+          "bytes": 6762,
+          "sha256": "206ade21eb11832e3442a2af2d3fd19344a32aff39acc4dd03dc7ea245a178f0",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/docs/wasted-space.md"
+        },
+        {
+          "path": "papers/strip-measure.pdf",
+          "bytes": 349007,
+          "sha256": "466260aa500bdc0c366a9333616e1778b9162287c349b06b0e6bf5e62a827b6c",
+          "reason": "The author's manuscript of the strip-measure paper as this commit adds it (CC BY 4.0), no part of the Lean build; pinned by SHA-256. The paper's arXiv preprint 2609.37410v1 is archived at packing/resources/papers/karakus-2026-counterexample-nagamochi-scoring-lemma.pdf, and the two files were not compared"
+        },
+        {
+          "path": "papers/the-cost-of-half-a-unit-in-square-packing.pdf",
+          "bytes": 501331,
+          "sha256": "118ab6aacb82671fb486a7593f23f47c5c94c28bff247ff3cbc02db6bda5f131",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/papers/the-cost-of-half-a-unit-in-square-packing.pdf"
+        },
+        {
+          "path": "papers/the-cost-of-half-a-unit-in-square-packing.tex",
+          "bytes": 72545,
+          "sha256": "c8e2cbc59ae9475dbb8ce0e8e739c43c7c994511a67f484f3baebb743482eaec",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/papers/the-cost-of-half-a-unit-in-square-packing.tex"
+        },
+        {
+          "path": "papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf",
+          "bytes": 346157,
+          "sha256": "3933b7bcefc0d68c814ed9ac0f75bde6432009401dfb44a1ffafca2a9ee29d21",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf"
+        },
+        {
+          "path": "papers/the-cost-of-shrinking-a-perfectly-tiled-square.tex",
+          "bytes": 17698,
+          "sha256": "8abca099e8c16e720ceaad335c475e6f35e902fee3eae13ea3e87fc7d9beb9be",
+          "reason": "Unchanged from 258736fca644fadeb8b562fccb0b3fea76d844e6, the pin of issue 1117 one commit earlier; the packet karakus-asymptotic-lean-2026-11-29 retains the same bytes",
+          "identical_to": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/papers/the-cost-of-shrinking-a-perfectly-tiled-square.tex"
+        }
+      ],
+      "license": "Apache-2.0 for the Lean source, verification scripts and build configuration (LICENSE); Creative Commons Attribution 4.0 International (CC BY 4.0) for the manuscripts, README.md, the proof overview and original figures and animations (LICENSE-CC-BY-4.0), by Hakan Karaku\u015f (README.md). README.md states: 'ChatGPT assisted in developing the mathematical argument. Codex assisted with the Lean formalization.'",
+      "claims": [
+        "SquarePacking/StripMeasure.lean states theorem SquarePacking.StripMeasure.rectangle_bound: for a packing of n unit squares in a rectangle a' x b' with a' < a, b' < b, 2 <= a and 3 <= b, n < a(b - 1) + (ceil(a) - 1) (Karaku\u015f 2026, Theorem 1.1), and rectangle_bound_symmetric.",
+        "SquarePacking/StripMeasure.lean states theorem SquarePacking.StripMeasure.minimumSide_lower: for every nonsquare natural N >= 8, t = 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) satisfies t <= minimumSide N and sqrt(N) < t (Corollary 6.2).",
+        "SquarePacking/StripMeasure.lean states theorem SquarePacking.StripMeasure.minimumSide_sq_sub_one: minimumSide (k^2 - 1) = k for every natural k >= 2 (Corollary 1.2).",
+        "verification/Axioms.lean asserts by #guard_msgs that eleven public theorems, six of them in StripMeasure, depend only on [propext, Classical.choice, Quot.sound]; verification/replay.sh runs Lean's replayFromImports on every project module in a fresh process. Build pins: leanprover/lean4:v4.36.0 and Mathlib v4.36.0 (fc4f59e5)."
+      ]
+    }
+  ]
+}

@@ -2070,7 +2070,7 @@ fixed_deficit_families:
     theorem_range: All k >= 2
     small_k_status: Complete (k = 2 is T-237; all k >= 3 via T-084)
     standing: verified
-    proof_route: "Karakuş strip measure (T-084, V3/C3); Lean formalization T-386 (V0/C1, #1144)."
+    proof_route: "Karakuş strip measure (T-084, V3/C3); Lean formalization T-386 (V3/C3, #1144, reproduced with the producer's code here on 30 December 2026)."
     result_ids: [T-084, T-237]
     alternate_result_ids: [T-386]
     review_artifacts: [docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md]

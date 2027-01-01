@@ -59816,35 +59816,41 @@ results:
     landed: '2026-12-11'
     headline: "Karakuş reports a Lean 4.36.0 proof of s(k² − 1) = k (T-084, k ≥ 2) and T-083"
     claim: |-
-      Hakan Karakuş reports a Lean 4.36.0 / Mathlib formalization of `T-084` (`SquarePacking.StripMeasure.minimumSide_sq_sub_one`, proving `s(k^2 - 1) = k` for every integer `k >= 2`, covering `T-237`'s `s(3) = 2` and `T-084`'s `s(8) = 3, s(15) = 4, s(24) = 5, s(35) = 6, s(48) = 7, s(63) = 8, s(80) = 9, s(99) = 10, s(120) = 11, s(143) = 12, s(168) = 13, s(195) = 14, s(224) = 15, s(255) = 16, s(288) = 17, and s(323) = 18`) together with `T-083` (`minimumSide_lower`, proving `s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) > sqrt(N)` for every nonsquare `N >= 8`), via `rectangle_bound` (29 November 2026, issue 1144).
+      Hakan Karakuş formalizes `T-084` in Lean 4.36.0 with Mathlib (`SquarePacking.StripMeasure.minimumSide_sq_sub_one`, proving `s(k^2 - 1) = k` for every integer `k >= 2`, covering `T-237`'s `s(3) = 2` and `T-084`'s `s(8) = 3, s(15) = 4, s(24) = 5, s(35) = 6, s(48) = 7, s(63) = 8, s(80) = 9, s(99) = 10, s(120) = 11, s(143) = 12, s(168) = 13, s(195) = 14, s(224) = 15, s(255) = 16, s(288) = 17, and s(323) = 18`) together with `T-083` (`minimumSide_lower`, proving `s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) > sqrt(N)` for every nonsquare `N >= 8`), via `rectangle_bound` (29 November 2026, issue 1144).
 
       The formalization adds 8 `StripMeasure` modules (1,046 new Lean lines, Apache-2.0 licence for Lean code and CC BY 4.0 for manuscripts) over the same `Geometry/Basic.lean` packing definitions already bridged to Mathlib's topological interior in the issue 1117 review, proving Proposition 5.1 purely algebraically (with no branch-and-bound) and guarding all six main theorems in `verification/Axioms.lean` against `[propext, Classical.choice, Quot.sound]` only.
 
-      The blind Stage 4 review of 7 December 2026 audited all 1,046 new Lean lines line by line and scanned all 103 `.lean` files, finding zero defects and zero kernel escapes. The formalization stands at `V0/C1` pending a ~1–2 minute local Lean 4.36.0 build and retained axiom receipt.
+      The blind Stage 4 review of 7 December 2026 audited all 1,046 new Lean lines line by line and scanned all 103 `.lean` files, finding zero defects and zero kernel escapes.
+
+      On 30 December 2026 the proof was reproduced with the producer's code here: all 102 project modules built from source at the pin under Lean 4.36.0 (`lake build`, 6,136 jobs, no warning), `verification/Axioms.lean` passed its 11 guards, `verification/replay.sh` re-checked all 102 modules in Lean's kernel, and `#print axioms` gave `[propext, Classical.choice, Quot.sound]` for `minimumSide_sq_sub_one`, `minimumSide_lower` and `rectangle_bound`. Mathlib came prebuilt from its public cache at the revision the source pins and was not rebuilt; it was one run on one machine, and no second proof checker ran.
 
       Hakan Karakuş, [Hakkush-07/square-packing](https://github.com/Hakkush-07/square-packing/tree/07ca71838f80616c9dafb20c8385cfc28ef3f78a), 29 November 2026.
     scope:
       n_values: [3, 8, 15, 24, 35, 48, 63, 80, 99, 120, 143, 168, 195, 224, 255, 288, 323]
-    verification: V0
-    confirmation: C1
+    verification: V3
+    confirmation: C3
     significance:
       score: 3
       rationale: >-
         S3, a machine audit and end-to-end formalization: mechanizes every step of T-083
         and T-084 from the geometric packing definition through the strip measure,
         purely algebraic Proposition 5.1, and both corollaries theorem-wide (all nonsquare
-        N >= 8 and all k >= 2), supplying a second independent machine method beside
-        devtools.check_karakus_strip_measure once built locally. Matches the S3 rating of
-        the Stage 4 review of 7 December 2026.
-      scored: '2026-12-10'
-      by: status-2026-12-10 records pass, confirming docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+        N >= 8 and all k >= 2), supplying a second machine method beside
+        devtools.check_karakus_strip_measure, built and replayed here on 30 December 2026.
+        Matches the S3 rating of the Stage 4 review of 7 December 2026.
+      scored: '2026-12-30'
+      by: stage 4 exit of 30 December 2026 (lane-x386, think-ga8d), keeping the S3 of docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md and of the records pass of 10 December
     novelty: previously-published
     attribution:
       source_keys:
       - '[Karakuş strip measure Lean 2026-11-29]'
       published: '2026-11-29'
     composition: |-
-      One reported formalization (`E-karakus-1144-lean-report`, `reported_method: proof-assistant-checked`), carrying the blind Stage 4 source audit of 7 December 2026 as its `external_review` (`informally-verified`) and setting `V0/C1`. `E-karakus-1144-lean-source-audit` (`claim: derived-structure`) records the line-by-line audit of all 1,046 new Lean lines and the 103-file escape scan. Neither runs Lean 4.36.0 locally, so rungs remain `V0/C1`. `T-083`'s and `T-084`'s interval-check evidence is not cited here.
+      Three entries, and the replay sets the rung. `E-karakus-1144-lean-replay` (`proof-assistant-checked`, `replayed-here`, reproduced with the producer's code, full coverage: 102 of 102 project modules built from source and replayed here) decides the claim at every count in scope, both halves of each equality, through `minimumSide_sq_sub_one`, and sets `V3/C3`.
+
+      `E-karakus-1144-lean-report` is the source's report, carrying the blind Stage 4 source audit of 7 December 2026 as its `external_review` (`informally-verified`), and `E-karakus-1144-lean-source-audit` (`claim: derived-structure`) records that line-by-line audit of all 1,046 new Lean lines and the 103-file escape scan. Neither runs Lean; they supply the reading that the Lean statements say what `T-083` and `T-084` say, which the replay does not make.
+
+      The trust boundary is Lean 4.36.0's kernel and elaborator, the three standard axioms, and Mathlib as its public cache serves it at the pinned revision, not rebuilt here. `T-083`'s and `T-084`'s interval-check evidence is not cited here, and this entry's replay is not cited on them.
     reviews:
     - path: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
       kind: adversarial
@@ -59865,27 +59871,38 @@ results:
     evidence:
     - E-karakus-1144-lean-report
     - E-karakus-1144-lean-source-audit
+    - E-karakus-1144-lean-replay
     artifacts:
     - docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+    - packing/resources/web/karakus-1144-replay-2026-12-30/README.md
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/build.log
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/axioms-source.log
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/axioms-probe.log
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/replay.log
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/source-files.sha256
+    - packing/resources/web/karakus-strip-measure-lean-2026-11-29/README.md
+    - packing/resources/web/karakus-strip-measure-lean-2026-11-29/acquisition/sources.json
+    - packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure.lean
+    controls:
+    - packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_control_sorry.lean
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/control-sorry.log
+    - packing/resources/web/karakus-1144-replay-2026-12-30/receipts/control-replay-missing.log
     next_rung: |-
-      V3 and C3 require a local Lean 4.36.0 build (`lake build`, `verification/Axioms.lean`, and `verification/replay.sh`, reproduced with the producer's code, ~1–2 minutes incremental with Mathlib cache or ~10 minutes fresh), retaining build and axiom receipts.
+      `V4` and `C4` require a second accepted adversarial review by a distinct reviewer and a retained human oversight record that checks the trust boundary, the meaning of the Lean statements against `T-083` and `T-084`, and the review's findings; the review of 7 December 2026 is the first.
 
-      V4 and C4 additionally require a second accepted adversarial review and a retained human oversight record; V5/C5 require independent human formalization reviews.
-    unfinished_confirmations:
-    - what: >-
-        local Lean 4.36.0 build (lake build, verification/Axioms.lean, replay.sh) on the
-        8 new StripMeasure modules with retained build and axiom receipts
-      rung: C3
-      link: https://github.com/jlevy/squares/issues/1144
-      estimated_cost:
-        cpu_hours: 0.1
-        cpu_hours_high: 0.2
-        basis: Stage 4 review estimate (~1-2 min incremental with Mathlib cache, ~9-10 min full fresh build)
-        priced: '2026-12-07'
+      `V5` and `C5` require human experts' formalization reviews of the statements, definitions, axioms and build, and `C5` an `open_review` record as well.
+
+      Recorded beside the rung and reaching none: a build of Mathlib from source rather than from its public cache, a second proof checker over the built modules, and a control in which Lean's kernel itself refuses a mutated statement.
     notes: |-
-      Registered on 10 December 2026 for jlevy/squares#1144. Scoped to the 17 exact values `s(k^2 - 1) = k` for `k = 2..18` (`T-237` and `T-084`) with `proves_kind: optimality`; the same Lean library also proves `minimumSide_lower` (`T-083`) for every nonsquare integer `N >= 8`.
+      Registered on 10 December 2026 for jlevy/squares#1144 at `V0/C1`, the local Lean build then not yet run. Scoped to the 17 exact values `s(k^2 - 1) = k` for `k = 2..18` (`T-237` and `T-084`) with `proves_kind: optimality`; the same Lean library also proves `minimumSide_lower` (`T-083`) for every nonsquare integer `N >= 8`.
 
       Licensed Apache-2.0 for Lean source, scripts, and build config, and CC BY 4.0 for manuscripts, README, and figures. The source README discloses that ChatGPT assisted in developing the mathematical argument and Codex assisted with the Lean formalization.
+
+      Stage 4 exit, 30 December 2026 (think-ga8d). The local build that the review of 7 December left open ran on 30 December (think-ty1k; programs and receipts in `packing/resources/web/karakus-1144-replay-2026-12-30/`, about 11 CPU-minutes) and is cited as `E-karakus-1144-lean-replay`; `devtools.check_results` derives `V3/C3` from it, up from `V0/C1`. The review left no blocking defect: its one major finding, F1, was the missing build and replay, and F2 and F3 are notes.
+
+      The Lean source at the pin is retained in `packing/resources/web/karakus-strip-measure-lean-2026-11-29/`, 20 files there and 100 unchanged files by their named copies in the issue 1117 packet, and its listing of the 123 files is byte for byte the listing of the tree the replay built. The controls named are the replay's two: a false statement proved by `sorry`, which the source's guard form refuses, and the replay routine on a module that does not exist; no test re-runs them, since Lean is not installed in the gate.
+
+      A third party's run of the same commit, reported by Joost de Winter on the issue on 30 December 2026 with its logs retained as data in the replay packet's `third-party/`, agrees with the run here on the commit, the 6,136 jobs, the 102 modules and the axioms; it is not cited as evidence and carries no rung and no credit. `T-083` and `T-084` keep their own evidence and rungs. No case record cites the replay: the 17 counts already hold their verified bounds on other evidence, and their adoption of it waits by a recorded deferral (think-9fop).
 
   - id: T-387
     kind: lower-bound

@@ -15483,7 +15483,7 @@ sources:
   title: Hakan Karakuş’s Lean 4.36.0 formalization of T-083 and T-084 via StripMeasure
   role: source-repository
   url: https://github.com/Hakkush-07/square-packing/tree/07ca71838f80616c9dafb20c8385cfc28ef3f78a
-  local: ../docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+  local: resources/web/karakus-strip-measure-lean-2026-11-29/
   source_key: '[Karakuş strip measure Lean 2026-11-29]'
   scope:
     n_values:
@@ -15504,22 +15504,32 @@ sources:
     - 255
     - 288
     - 323
-  reviewed: '2026-12-10'
+  reviewed: '2026-12-30'
   source_date: '2026-11-29'
   disposition: current-report
   replay_disposition: case-specific
   represented_by:
   - frontier/results.yaml
   - docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+  - resources/web/karakus-strip-measure-lean-2026-11-29/README.md
+  - resources/web/karakus-1144-replay-2026-12-30/README.md
   evidence:
   - E-karakus-1144-lean-report
   - E-karakus-1144-lean-source-audit
+  - E-karakus-1144-lean-replay
   notes: >-
-    T-386 (formalization, proves_kind optimality, V0/C1, S3, issue #1144) registers Hakan
+    T-386 (formalization, proves_kind optimality, V3/C3, S3, issue #1144) registers Hakan
     Karakuş’s Apache-2.0 Lean 4.36.0 / Mathlib formalization of minimumSide_sq_sub_one
     (T-084 + k = 2) and minimumSide_lower (T-083 for all nonsquare N >= 8). Stage 4
     audited all 1,046 new Lean lines across 8 StripMeasure modules and 103 .lean files
-    with zero defects and zero kernel escapes; awaits local Lean 4.36.0 build.
+    with zero defects and zero kernel escapes. Reproduced with the producer's code here
+    on 30 December 2026 (E-karakus-1144-lean-replay): all 102 project modules built from
+    source at 07ca7183 and replayed in Lean's kernel on the three standard axioms, with
+    Mathlib from its public cache; receipts in
+    resources/web/karakus-1144-replay-2026-12-30/. The source at the pin is retained in
+    resources/web/karakus-strip-measure-lean-2026-11-29/ (20 files there, 100 unchanged
+    files by their named copies in the issue 1117 packet, three pinned by digest), and
+    its listing of the 123 files is the listing of the tree the replay built.
 - id: evand-1194-n209-exact-2026-12-11
   title: Evan Daniel’s exact degree-8 algebraic side and four-fold symmetric realization for T-347 (n = 209)
   role: first-party-release

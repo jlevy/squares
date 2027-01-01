@@ -7038,9 +7038,11 @@ sources:
       N >= 8), and minimumSide_sq_sub_one (T-084 for every k >= 2), with purely algebraic
       Proposition 5.1 and 6 #guard_msgs axiom assertions. README.md states: "ChatGPT
       assisted in developing the mathematical argument. Codex assisted with the Lean
-      formalization." No committed build log at 07ca7183; awaits ~1-2 min local Lean
-      4.36.0 build. Blind Stage 4 review in
-      docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md.
+      formalization." No build log is committed at 07ca7183. Blind Stage 4 review in
+      docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md; built and
+      replayed here on 30 December 2026, with receipts in
+      packing/resources/web/karakus-1144-replay-2026-12-30/ and the source retained in
+      packing/resources/web/karakus-strip-measure-lean-2026-11-29/.
   - key: '[Daniel n209 exact side 2026-12-11]'
     authors:
     - Daniel

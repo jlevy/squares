@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **464** programs: **102** external and **362** first-party; **334** decide claims and **130** check premises.
-- **1023** of **1478** evidence entries name the programs that verified them: 531 independently re-implemented, 388 reproduced with the producer’s code, 70 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
+- **466** programs: **103** external and **363** first-party; **335** decide claims and **131** check premises.
+- **1024** of **1479** evidence entries name the programs that verified them: 531 independently re-implemented, 389 reproduced with the producer’s code, 70 re-implemented, sharing the producer’s components, 34 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -338,6 +338,8 @@ second implementation agrees.
 | [`V-karakus-asymptotic-lean`](#v-karakus-asymptotic-lean) | Hakkush-07/square-packing Lean 4 development (SquarePacking) | Hakan Karakuş | external | decides | 0 | 0 |
 | [`V-karakus-1117-review-bridge`](#v-karakus-1117-review-bridge) | Bridge.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-karakus-1117-review-manuscript-checks`](#v-karakus-1117-review-manuscript-checks) | r1117_manuscript_checks.py | Squares Project (Levy) | first-party | premises | 0 | 0 |
+| [`V-karakus-strip-measure-lean`](#v-karakus-strip-measure-lean) | Hakkush-07/square-packing Lean 4 development (SquarePacking) with its StripMeasure modules | Hakan Karakuş | external | decides | 1 | 1 |
+| [`V-karakus-1144-replay-probes`](#v-karakus-1144-replay-probes) | r1144_build.sh with r1144_setup.sh | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-evand-1135-review-check`](#v-evand-1135-review-check) | cleanroom_verify.py | Squares Project (Levy) | first-party | decides | 1 | 8 |
 | [`V-r1127-n264-review-check`](#v-r1127-n264-review-check) | clean_verify_n264.py with compare_records.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-zeng-1133-review-witness-exact`](#v-zeng-1133-review-witness-exact) | r1133_witness_exact.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
@@ -6389,6 +6391,34 @@ Standard-library check of elementary manuscript steps for issue #1117: exact rat
 - Note: Written and run on 2 December 2026 by the blind stage 4 review of issue #1117 (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
 
 No evidence entry names it yet.
+
+### `V-karakus-strip-measure-lean`
+
+**Hakkush-07/square-packing Lean 4 development (SquarePacking) with its StripMeasure modules, built by lake at leanprover/lean4:v4.36.0 with verification/Axioms.lean and verification/replay.sh** · Hakan Karakuş · external · decides · Lean 4, Shell · proof-assistant-checked
+
+Kernel-checks SquarePacking.StripMeasure.minimumSide_sq_sub_one (s(k^2 - 1) = k for every natural k >= 2), minimumSide_lower (s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) > sqrt(N) for every nonsquare N >= 8), rectangle_bound and rectangle_bound_symmetric across 102 project modules against Mathlib v4.36.0 (fc4f59e5); verification/Axioms.lean guards the three standard axioms on eleven theorems, six of them in StripMeasure, and verification/replay.sh runs replayFromImports on every module.
+
+- Source: [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Profile.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Profile.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/CapArea.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/CapArea.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/TileMass.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/TileMass.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Sections.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Sections.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Measure.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Measure.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Rectangle.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/Rectangle.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/SmallBox.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking/StripMeasure/SmallBox.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/SquarePacking.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/verification/Axioms.lean`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/verification/Axioms.lean), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/verification/replay.sh`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/verification/replay.sh), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/lakefile.toml`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/lakefile.toml), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/lean-toolchain`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/lean-toolchain), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/lake-manifest.json`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/square-packing/lake-manifest.json), [`packing/resources/web/karakus-strip-measure-lean-2026-11-29/acquisition/sources.json`](../../packing/resources/web/karakus-strip-measure-lean-2026-11-29/acquisition/sources.json)
+- Versions run: SHA-256 `4c91c675fc7a…`, revision `07ca71838f80` (built and replayed here on 30 December 2026 (think-ty1k, Lean 4.36.0 commit 611c117b, Mathlib fc4f59e5 from its public cache; 102 modules, lake build exit 0 with no warning, Axioms.lean exit 0, replay.sh exit 0 over 102 modules; receipts in web/karakus-1144-replay-2026-12-30/receipts/). The digest is of SquarePacking/StripMeasure.lean, which states the theorems of record); SHA-256 `e119addfd95e…` (the SHA-256 listing of all 123 files at the pin; the replay's listing of the tree it built, web/karakus-1144-replay-2026-12-30/receipts/source-files.sha256, is the same bytes; of `upstream-subtree.sha256`)
+- Note: Apache-2.0. The same development as V-karakus-asymptotic-lean, one commit later. The 20 files that define the build or that the commit added or changed are retained byte for byte in web/karakus-strip-measure-lean-2026-11-29/square-packing/; the other 93 Lean modules are unchanged from 258736fc, and acquisition/sources.json names for each its byte-identical copy in web/karakus-asymptotic-lean-2026-11-29/square-packing/. The replay's scan of all 103 .lean files found none of its 19 escape tokens outside four doc comments.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karakus-1144-lean-replay` | replayed here | reproduced with the producer’s code | full, 102 of 102: project modules of the Lean library at the pin (SquarePacking.lean and the 101 modules under SquarePacking/), each built from source by lake build and each replayed by verification/replay.sh | T-386 |
+
+### `V-karakus-1144-replay-probes`
+
+**r1144_build.sh with r1144_setup.sh, r1144_axioms.lean, r1144_instances.lean and r1144_control_sorry.lean** · Squares Project (Levy) · first-party · checks premises · Shell, Lean 4 · proof-assistant-checked
+
+The replay lane's driver and probes for issue 1144: fetches the pinned toolchain, the packages and Mathlib's cache once, runs the source's build, axiom check and kernel replay offline in an empty environment, prints the axioms and the statements of the StripMeasure theorems of record and the packing definitions, derives minimumSide 3 = 2, minimumSide 8 = 3 and minimumSide 323 = 18 from minimumSide_sq_sub_one, and runs one control, a false statement proved by sorry that the source's guard form refuses.
+
+- Source: [`packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_build.sh`](../../packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_build.sh), [`packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_setup.sh`](../../packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_setup.sh), [`packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_axioms.lean`](../../packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_axioms.lean), [`packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_instances.lean`](../../packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_instances.lean), [`packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_control_sorry.lean`](../../packing/resources/web/karakus-1144-replay-2026-12-30/programs/r1144_control_sorry.lean)
+- Versions run: this repository's commits, which Git holds
+- Note: Written and run on 30 December 2026 by the replay lane of issue 1144 (think-ty1k, packing/resources/web/karakus-1144-replay-2026-12-30/README.md). It states no theorem of its own beyond the three instances and decides nothing: proof checking is Lean's kernel on V-karakus-strip-measure-lean.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karakus-1144-lean-replay` | replayed here | reproduced with the producer’s code | full, 102 of 102: project modules of the Lean library at the pin (SquarePacking.lean and the 101 modules under SquarePacking/), each built from source by lake build and each replayed by verification/replay.sh | T-386 |
 
 ### `V-evand-1135-review-check`
 
