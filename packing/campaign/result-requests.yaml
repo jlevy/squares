@@ -70983,12 +70983,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 6688/1024 = 209/32 exceeds the lower bound main holds at 37
-      in both lower lanes, 32501586173/5000000000 = 6.5003172346, strict (T-440,
-      #1325, V3/C3), by 154663827/5000000000 = 0.0309327654, and is below the verified
-      upper bound, 6.59861960924437. No other open entry of this file states a bound
-      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
-      the class, the rung and the credit are the owner's.
+      retained. As stated, 6688/1024 = 209/32 exceeds the lower bound in both lower
+      lanes of main's case record at 37, 32501586173/5000000000 = 6.5003172346, strict
+      (T-440, V3/C3), by 154663827/5000000000 = 0.0309327654, and is below the
+      verified upper bound, 6.59861960924437. No other open entry of this file states
+      a bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n39-lower-bound-6840-over-1024
@@ -71000,12 +71000,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 6840/1024 = 855/128 exceeds the lower bound main holds at
-      39 in both lower lanes, 41649136787/6250000000 = 6.66386188592, strict (T-440,
-      #1325, V3/C3), by 12363761/781250000 = 0.01582561408, and is below the verified
-      upper bound, 6.81072208306865. No other open entry of this file states a bound
-      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
-      the class, the rung and the credit are the owner's.
+      retained. As stated, 6840/1024 = 855/128 exceeds the lower bound in both lower
+      lanes of main's case record at 39, 41649136787/6250000000 = 6.66386188592,
+      strict (T-440, V3/C3), by 12363761/781250000 = 0.01582561408, and is below the
+      verified upper bound, 6.81072208306865. No other open entry of this file states
+      a bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n50-lower-bound-7656-over-1024
@@ -71017,13 +71017,13 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 7656/1024 = 957/128 exceeds the lower bound main holds at
-      50 in both lower lanes, 92969943931/12500000000 = 7.43759551448, strict (T-440,
-      #1325, V3/C3), by 487087319/12500000000 = 0.03896698552, and is below the
-      verified upper bound, 7.57142857142858. One other open report states a bound at
-      50: #1513's s(50) > 7.45, reported on 30 December 2026, queued on think-ss8o and
-      not registered, which this claim exceeds by 17/640 = 0.0265625; how report order
-      treats the two is the owner's. The stage 4 review is think-0b7m's, run
+      retained. As stated, 7656/1024 = 957/128 exceeds the lower bound in both lower
+      lanes of main's case record at 50, 92969943931/12500000000 = 7.43759551448,
+      strict (T-440, V3/C3), by 487087319/12500000000 = 0.03896698552, and is below
+      the verified upper bound, 7.57142857142858. One other open report states a bound
+      at 50: #1513's s(50) > 7.45, reported on 30 December 2026, queued on think-ss8o
+      and not registered, which this claim exceeds by 17/640 = 0.0265625; how report
+      order treats the two is the owner's. The stage 4 review is think-0b7m's, run
       separately. Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
@@ -71036,12 +71036,13 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 7740/1024 = 1935/256 exceeds the lower bound main holds at
-      51 in both lower lanes, 188216004477/25000000000 = 7.52864017908, strict (T-440,
-      #1325, V3/C3), by 748839273/25000000000 = 0.02995357092, and is below the
-      verified upper bound, (16 + 5√2)/3 = 7.6903559372884918. No other open entry of
-      this file states a bound at this count. The stage 4 review is think-0b7m's, run
-      separately. Registration, the class, the rung and the credit are the owner's.
+      retained. As stated, 7740/1024 = 1935/256 exceeds the lower bound in both lower
+      lanes of main's case record at 51, 188216004477/25000000000 = 7.52864017908,
+      strict (T-440, V3/C3), by 748839273/25000000000 = 0.02995357092, and is below
+      the verified upper bound, (16 + 5√2)/3 = 7.6903559372884918. No other open entry
+      of this file states a bound at this count. The stage 4 review is think-0b7m's,
+      run separately. Registration, the class, the rung and the credit are the
+      owner's.
     queued: true
     bead: think-ac54
   - key: n65-lower-bound-8648-over-1024
@@ -71053,12 +71054,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 8648/1024 = 1081/128 exceeds the lower bound main holds at
-      65 in both lower lanes, 842350067/100000000 = 8.42350067, strict (T-440, #1325,
-      V3/C3), by 2181183/100000000 = 0.02181183, and is below the verified upper
-      bound, 5 + (5/2)√2 = 8.53553390593273. No other open entry of this file states a
-      bound at this count. The stage 4 review is think-0b7m's, run separately.
-      Registration, the class, the rung and the credit are the owner's.
+      retained. As stated, 8648/1024 = 1081/128 exceeds the lower bound in both lower
+      lanes of main's case record at 65, 842350067/100000000 = 8.42350067, strict
+      (T-440, V3/C3), by 2181183/100000000 = 0.02181183, and is below the verified
+      upper bound, 5 + (5/2)√2 = 8.53553390593273. No other open entry of this file
+      states a bound at this count. The stage 4 review is think-0b7m's, run
+      separately. Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n66-lower-bound-8712-over-1024
@@ -71070,8 +71071,8 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 8712/1024 = 1089/128 exceeds the lower bound main holds at
-      66 in both lower lanes, 26521431/3125000 = 8.48685792, strict (T-440, #1325,
+      retained. As stated, 8712/1024 = 1089/128 exceeds the lower bound in both lower
+      lanes of main's case record at 66, 26521431/3125000 = 8.48685792, strict (T-440,
       V3/C3), by 1047729/50000000 = 0.02095458, and is below the verified upper bound,
       3 + 4√2 = 8.65685424949238. No other open entry of this file states a bound at
       this count. The stage 4 review is think-0b7m's, run separately. Registration,
@@ -71087,12 +71088,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 8780/1024 = 2195/256 exceeds the lower bound main holds at
-      67 in both lower lanes, 213672509/25000000 = 8.54690036, strict (T-440, #1325,
-      V3/C3), by 2731839/100000000 = 0.02731839, and is below the verified upper
-      bound, 8 + (1/2)√2 = 8.70710678118654. No other open entry of this file states a
-      bound at this count. The stage 4 review is think-0b7m's, run separately.
-      Registration, the class, the rung and the credit are the owner's.
+      retained. As stated, 8780/1024 = 2195/256 exceeds the lower bound in both lower
+      lanes of main's case record at 67, 213672509/25000000 = 8.54690036, strict
+      (T-440, V3/C3), by 2731839/100000000 = 0.02731839, and is below the verified
+      upper bound, 8 + (1/2)√2 = 8.70710678118654. No other open entry of this file
+      states a bound at this count. The stage 4 review is think-0b7m's, run
+      separately. Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n68-lower-bound-8836-over-1024
@@ -71104,12 +71105,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 8836/1024 = 2209/256 exceeds the lower bound main holds at
-      68 in both lower lanes, 430410809/50000000 = 8.60821618, strict (T-440, #1325,
-      V3/C3), by 2069007/100000000 = 0.02069007, and is below the verified upper
-      bound, 8.79879523721828. No other open entry of this file states a bound at this
-      count. The stage 4 review is think-0b7m's, run separately. Registration, the
-      class, the rung and the credit are the owner's.
+      retained. As stated, 8836/1024 = 2209/256 exceeds the lower bound in both lower
+      lanes of main's case record at 68, 430410809/50000000 = 8.60821618, strict
+      (T-440, V3/C3), by 2069007/100000000 = 0.02069007, and is below the verified
+      upper bound, 8.79879523721828. No other open entry of this file states a bound
+      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
+      the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n69-lower-bound-8904-over-1024
@@ -71121,12 +71122,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 8904/1024 = 1113/128 exceeds the lower bound main holds at
-      69 in both lower lanes, 173274349/20000000 = 8.66371745, strict (T-440, #1325,
-      V3/C3), by 631901/20000000 = 0.03159505, and is below the verified upper bound,
-      8.82719465572974. No other open entry of this file states a bound at this count.
-      The stage 4 review is think-0b7m's, run separately. Registration, the class, the
-      rung and the credit are the owner's.
+      retained. As stated, 8904/1024 = 1113/128 exceeds the lower bound in both lower
+      lanes of main's case record at 69, 173274349/20000000 = 8.66371745, strict
+      (T-440, V3/C3), by 631901/20000000 = 0.03159505, and is below the verified upper
+      bound, 8.82719465572974. No other open entry of this file states a bound at this
+      count. The stage 4 review is think-0b7m's, run separately. Registration, the
+      class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n70-lower-bound-8960-over-1024
@@ -71138,12 +71139,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 8960/1024 = 35/4 exceeds the lower bound main holds at 70
-      in both lower lanes, 218010349/25000000 = 8.72041396, strict (T-440, #1325,
-      V3/C3), by 739651/25000000 = 0.02958604, and is below the verified upper bound,
-      8.880960371555579595. No other open entry of this file states a bound at this
-      count. The stage 4 review is think-0b7m's, run separately. Registration, the
-      class, the rung and the credit are the owner's.
+      retained. As stated, 8960/1024 = 35/4 exceeds the lower bound in both lower
+      lanes of main's case record at 70, 218010349/25000000 = 8.72041396, strict
+      (T-440, V3/C3), by 739651/25000000 = 0.02958604, and is below the verified upper
+      bound, 8.880960371555579595. No other open entry of this file states a bound at
+      this count. The stage 4 review is think-0b7m's, run separately. Registration,
+      the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n82-lower-bound-9632-over-1024
@@ -71155,12 +71156,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 9632/1024 = 301/32 exceeds the lower bound main holds at 82
-      in both lower lanes, 469377247/50000000 = 9.38754494, strict (T-440, #1325,
-      V3/C3), by 935253/50000000 = 0.01870506, and is below the verified upper bound,
-      6 + (5/2)√2 = 9.53553390593273. No other open entry of this file states a bound
-      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
-      the class, the rung and the credit are the owner's.
+      retained. As stated, 9632/1024 = 301/32 exceeds the lower bound in both lower
+      lanes of main's case record at 82, 469377247/50000000 = 9.38754494, strict
+      (T-440, V3/C3), by 935253/50000000 = 0.01870506, and is below the verified upper
+      bound, 6 + (5/2)√2 = 9.53553390593273. No other open entry of this file states a
+      bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n83-lower-bound-9700-over-1024
@@ -71172,12 +71173,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 9700/1024 = 2425/256 exceeds the lower bound main holds at
-      83 in both lower lanes, 236016419/25000000 = 9.44065676, strict (T-440, #1325,
-      V3/C3), by 3199949/100000000 = 0.03199949, and is below the verified upper
-      bound, 9.63475764863109. No other open entry of this file states a bound at this
-      count. The stage 4 review is think-0b7m's, run separately. Registration, the
-      class, the rung and the credit are the owner's.
+      retained. As stated, 9700/1024 = 2425/256 exceeds the lower bound in both lower
+      lanes of main's case record at 83, 236016419/25000000 = 9.44065676, strict
+      (T-440, V3/C3), by 3199949/100000000 = 0.03199949, and is below the verified
+      upper bound, 9.63475764863109. No other open entry of this file states a bound
+      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
+      the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n84-lower-bound-9752-over-1024
@@ -71189,12 +71190,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 9752/1024 = 1219/128 exceeds the lower bound main holds at
-      84 in both lower lanes, 118704391/12500000 = 9.49635128, strict (T-440, #1325,
-      V3/C3), by 1354311/50000000 = 0.02708622, and is below the verified upper bound,
-      9.69793479901492131. No other open entry of this file states a bound at this
-      count. The stage 4 review is think-0b7m's, run separately. Registration, the
-      class, the rung and the credit are the owner's.
+      retained. As stated, 9752/1024 = 1219/128 exceeds the lower bound in both lower
+      lanes of main's case record at 84, 118704391/12500000 = 9.49635128, strict
+      (T-440, V3/C3), by 1354311/50000000 = 0.02708622, and is below the verified
+      upper bound, 9.69793479901492131. No other open entry of this file states a
+      bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n85-lower-bound-9808-over-1024
@@ -71206,8 +71207,8 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 9808/1024 = 613/64 exceeds the lower bound main holds at 85
-      in both lower lanes, 59673547/6250000 = 9.54776752, strict (T-440, #1325,
+      retained. As stated, 9808/1024 = 613/64 exceeds the lower bound in both lower
+      lanes of main's case record at 85, 59673547/6250000 = 9.54776752, strict (T-440,
       V3/C3), by 758937/25000000 = 0.03035748, and is below the verified upper bound,
       (11/2) + 3√2 = 9.74264068711928. No other open entry of this file states a bound
       at this count. The stage 4 review is think-0b7m's, run separately. Registration,
@@ -71223,12 +71224,12 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 9864/1024 = 1233/128 exceeds the lower bound main holds at
-      86 in both lower lanes, 960269059/100000000 = 9.60269059, strict (T-440, #1325,
-      V3/C3), by 3012191/100000000 = 0.03012191, and is below the verified upper
-      bound, 9.82053540749674221. No other open entry of this file states a bound at
-      this count. The stage 4 review is think-0b7m's, run separately. Registration,
-      the class, the rung and the credit are the owner's.
+      retained. As stated, 9864/1024 = 1233/128 exceeds the lower bound in both lower
+      lanes of main's case record at 86, 960269059/100000000 = 9.60269059, strict
+      (T-440, V3/C3), by 3012191/100000000 = 0.03012191, and is below the verified
+      upper bound, 9.82053540749674221. No other open entry of this file states a
+      bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   beads:
