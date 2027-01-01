@@ -49561,7 +49561,7 @@ issues:
     23 December, and that only the latest version at each count be recorded. His comment
     of 28 December asks the owner whether a date is planned for the joint upload and
     lists the open points as the owner's to decide.
-  read_through: '2026-12-30T02:26:54Z'
+  read_through: '2027-01-01T22:18:05Z'
   results:
   - key: n343-upper
     claim: >-
@@ -50334,6 +50334,56 @@ issues:
     and 999, so an item stating it would read as a reply owed.
     think-4m7l tracks that reading of check_requests, and the items record the position once it
     is fixed.
+
+    The author's comment of 1 January 2027 (22:18:05Z, issuecomment-8292281080), read on
+    1 January 2027 (lane-rec0101e, think-sgy7 under think-pinx); read_through moves to
+    it. It reads in full: "@jlevy The page for n = 1000 still shows 31.996998725105 as
+    the best known side and 32 as the verified upper bound. T-596 holds a verified
+    packing with side 31.996790888867. Could the pages for n = 325–1024 show the
+    registered upper bounds, or link to their entries, until the new data file is
+    published? The same applies to other registered counts, for example n = 544
+    (T-556)." It reports no result, states no new side and carries no attachment: it is
+    a request about the published site, addressed to the owner. This entry is
+    think-8f45's, which another session holds in progress, so this lane records the read
+    and changes no state: no result, side, rung, ask, bead, block or reply changes, and
+    whether the request is recorded as an ask of this issue, with a bead of its own, is
+    left to think-8f45 and the owner.
+
+    The comment's facts, as far as they can be checked. From the repository at
+    f2d21db0b5: T-596 (this issue, V3/C3) registers s(1000) ≤ 31.996790888867, as the
+    comment says, and T-556 (#1318, V3/C3) registers s(544) ≤ 23.794129545300. 544 and
+    1000 are beyond the 324 case records, so no case record holds either count. By the
+    docstring of packing/devtools/render_n1024_cases.py the pages cases/325.html to
+    cases/1024.html are rendered from the partition's witness manifest, and a search of
+    that module finds neither results.yaml nor a register id in it; it was not read
+    further. packing/storage/published-partitions.yaml still pins
+    corpus/n-325-1024/witnesses/v1 (tree c1f5c787…), the partition this entry's notes of
+    26 to 29 December name. The batched publish that would replace it is think-31o1's,
+    open, claimed by no one and last updated on 29 December 2026, so the data file does
+    lag the register at these counts, and the adoption of T-596 and T-556 into the
+    partition is owed there. Not in the repository, and read once from the network at
+    23:04Z on 1 January 2027, as data: the deployed page squaremath.org/cases/1000.html
+    shows "Best known packing" 31.996998725105293, "Found by Cats and boxes 😼 2026",
+    "Claim-only report (no public coordinates)", and "Verified upper bound 32", "Exact
+    integer grid (two-route verified)", which is what the comment says, its figure being
+    that one cut to 12 places; the page for 544 shows 23.79570472205076 (avazaku,
+    2026-12-01) as best known and as verified, which is above T-556's side by
+    0.001575176751; neither page names T-596 or T-556 or links to any register entry;
+    and the manifest.json served at that partition's address gives at 1000 the integer
+    grid of side 32 with the claim-only note of 31.996998725105293, and at 544 avazaku's
+    118978523610253783/5000000000000000. That manifest was not held to the pinned tree
+    digest, and a fetch says what the site served at that minute and nothing about any
+    other page: of the 700 counts only these two were looked at. At 1000 the figure the
+    page shows as best known is larger than T-596's by 0.000207836238, and the bound it
+    shows as verified, 32, by 0.003209111133.
+
+    Open for the owner, not decided here: whether the pages for 325 to 1024 show
+    registered upper bounds, link to their register entries, or stay as they are until
+    think-31o1's publish runs, and when that publish runs, which the author asked on 25
+    and 28 December as well. No code, page or site data changes in this change. A
+    follow-up is owed after the pull request that carries this read merges, since the
+    comment was read on a later day than the last reply, of 30 December; think-8f45
+    carries it, and the issue keeps its block (owner-decision) and its label.
 - number: 1279
   title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
   author: JoostdeWinter
@@ -70710,3 +70760,606 @@ issues:
     and are not revised in this change. The later slices the review names are not started by
     this lane. The issue stays open and read_through does not move: at 17:04Z on 1 January
     2027 the issue has no comment.
+- number: 1549
+  title: 's(188) = 14, so s(k² − 8) = k for every k ≥ 14'
+  author: JoostdeWinter
+  opened: '2027-01-01'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports s(188) = 14, the case k = 14 of s(k² − 8) = k: the 14 × 14
+    grid with eight cells left empty above, and below a table of weights on directional
+    selectors, by the argument and the program of his s(58) = 8 (#1485), s(93) = 10 and
+    s(217) = 15 (#1486), under which every tilted unit square in the 14 × 14 board
+    claims at least 0.998579572, so 188 squares would claim at least 187.732959 against
+    a total weight below 187.732904. With ten other reports he states s(k² − 8) = k for
+    every k ≥ 14. In folder s188_proof of JoostdeWinter/square-packing at
+    1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa. Claude Opus 5.6 is disclosed as doing the
+    work, and the issue says there is no Lean proof and that no person has reviewed the
+    argument. Main holds s(188) > 13.9523 (T-457, V3/C3) in both lower lanes and the
+    grid's 14 above; T-550 (#1461, V0/C0) covers 188, and its source states 13.96228
+    there. Triage is pending: nothing is retained or registered, and everything here is
+    stated and not checked.
+  read_through: '2027-01-01T22:24:40Z'
+  results:
+  - key: n188-exact-value-selector-table
+    claim: >-
+      s(188) = 14, the case k = 14 of s(k² − 8) = k: the 14 × 14 grid with eight cells
+      left empty holds 188 unit squares, which gives the upper bound; below, 188 unit
+      squares do not fit in a square with a side below 14, by a table of weights on
+      directional selectors (data188.txt, 8,995 rows by the folder's README) of total
+      weight below 187.732904, under which two unit squares that are apart never claim
+      the same selector and every tilted unit square in the 14 × 14 board claims at
+      least 0.998579572, so 188 squares would claim at least 187.732959. The argument
+      and the program are stated to be those of s(58) = 8, s(93) = 10 and s(217) = 15
+      in the same repository. The check uses whole numbers, tests 17,058,870 boxes
+      (tree188.bin), takes about 10 minutes on one processor core, and is stated to
+      have passed with g++ and with clang.
+    source: body
+    not_registered: >-
+      Triage is pending (think-60an): the source is pinned by the issue and not
+      retained, and nothing of it was built or run. As stated, it exceeds the largest
+      lower bound in main's case record at 188, 139523/10000 = 13.9523 (T-457, V3/C3,
+      both lower lanes), by 477/10000 = 0.0477, and the 13.96228 that the source of
+      T-550 (V0/C0) states there by 0.03772, and it equals the upper bound, the grid's
+      14, reported and verified, so it would settle the case. The program it names is
+      s58_proof/verify.cpp, unchanged from the copy the packet
+      de-winter-s58-s93-s217-selectors-2026-12-28 retains, whose results T-576, T-577
+      and T-578 stand at V0/C0 with their validation on think-x5cg. The stage 4 review
+      is think-fsvg's, run separately. Registration, the class, the rung and the
+      credit are the owner's.
+    queued: true
+    bead: think-60an
+  - key: k2-minus-8-family-k-14-and-above
+    claim: >-
+      s(k² − 8) = k for every k ≥ 14, from this issue's case k = 14 together with,
+      each taken as a premise, 217 (same repository, #1486), 248 (Poojan Vachharajani,
+      #1444), 281 and 316 (Hakan Karakuş, #1447), 353, 392 and 433 (Hakan Karakuş,
+      #1424), 476 (#1416), 521 (Tessera, #1405) and all k ≥ 24 (asa.jp, #1399).
+    source: body
+    not_registered: >-
+      Triage is pending (think-60an). A consequence the issue draws from the case k =
+      14 and from ten other cases, which main holds as follows: k = 15, 217, T-578
+      (reported, V0/C0); k = 16, 248, T-531 (reported, V0/C0); k = 17 and 18, 281 and
+      316, T-547 (reported, V0/C0); k = 19 to 21, 353, 392 and 433, T-546 (reported,
+      V0/C0); k = 22, 476, T-541 (V3/C2); k = 23, 521, T-542 (V3/C2), with T-545, a
+      formalization, at V0/C0; and every k ≥ 24, T-540 (V3/C2). So six of the ten
+      counts below k = 24 rest on reports at V0/C0, and the case k = 14 is this
+      issue's, not registered. Whether the statement follows is not decided here, and
+      whether it is an entry of its own or a sentence on existing entries is the
+      owner's.
+    queued: true
+    bead: think-60an
+  beads:
+  - think-60an
+  - think-fsvg
+  answer_bead: think-60an
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 1 January 2027 from the issue body (think-60an, lane-rec0101e,
+    think-sgy7 under think-pinx); the issue, opened at 22:24:40Z, had no comment when
+    read at 23:00Z, and carried the intake label, added from the jlevy account at
+    22:55:41Z. This lane added no label and posted nothing: the acknowledgement is owed.
+    The pin is the commit the issue names, 1b8f600 (22:23:55Z on 1 January 2027,
+    23:23:55 at +01:00, "Add a proof that s(188) = 14 and raised lower bounds for 15
+    counts", by Joost de Winter, with no co-author trailer), the head by `git ls-remote`
+    at 23:04Z, one commit past e7e96c6 and the only commit that touches s188_proof/; it
+    is also the source of #1550. Read from a blobless clone made without a checkout, by
+    `git log`, `git ls-tree`, `git diff --name-status` and `git show` of
+    s188_proof/README.md, s188_proof/search/README.md, s188_proof/SHA256SUMS,
+    s188_proof/tests/packings_from_squaremath.py and the diff of the root README.md;
+    nothing built or run, and no file of the proof read against its claim.
+
+    The source, as stated and not checked, its Markdown links reduced to their text.
+    s188_proof/ holds ten files: README.md, data188.txt (516,033 bytes), tree188.bin
+    (8,518,502 bytes), SHA256SUMS, LICENSE (MIT, "Copyright (c) 2026 Joost de Winter";
+    the issue itself states no licence), .gitattributes,
+    tests/packings_from_squaremath.py, and under search/ a README.md, find_weights.cpp
+    and find_tree.cpp. It holds no proof text and no checking program of its own: "The
+    argument and the program are those of s58_proof. Start with PROOF.md in that folder,
+    and read 14 and 188 where it says 8 and 58. Only the table of weights and the list
+    of boxes are new." Its table row: 8,995 rows, total weight M = 187.732904, least
+    claim θ = 0.998579572, n θ = 187.732959, "M is rounded up and n θ is rounded down",
+    earlier lower bound "13.96228 (issue 1461)". The commands it gives: "g++ -O3
+    -march=native -std=c++17 ../s58_proof/verify.cpp -o verify -lpthread" and "./verify
+    data188.txt tree188.bin 2", the last line of whose output it gives as "PROVED: 188
+    unit squares do not fit in a square of side below 14"; two runs on "Linux cloud
+    machine" with 2 threads, g++ 13 in 317 s and clang in 302 s, each 17,058,870 boxes
+    and 0 failed. As facts read from the clone: s58_proof/verify.cpp and
+    s58_proof/PROOF.md at the pin are the Git blobs 4784a079… and 97359c51…, the same as
+    at c1e86ec, the commit the packet de-winter-s58-s93-s217-selectors-2026-12-28 pins,
+    and that verify.cpp has the SHA-256 e35ae52f…ba18 of the packet's retained copy; so
+    the program named for 188 is byte for byte the one main retains for T-576, T-577 and
+    T-578, which nothing on main has audited (think-x5cg). The commit does not touch
+    s58_proof/ or s93_s217_proof/.
+
+    What the folder states that the issue does not. Three tests "with separate code for
+    what a square claims": packings.py of s58_proof on the best known packings of 177,
+    178 and 180 to 183 squares from SquareMath, read by
+    tests/packings_from_squaremath.py from this repository's
+    packing/atlas/known-best/regularized files ("For 183 squares the sum is 183.930");
+    random_tiles.py, 60 squares and 40 steps each, least claim found 1.000176; and
+    boxes.cpp, in which "The check fails for each of 40 tables with one row left out,
+    and for a threshold that is 0.0005 larger". The search: find_weights.cpp "needs a
+    processor with AVX-512", and "The start was the table for 217 squares, with one unit
+    of the board taken out." And one statement about another count: "For k = 13 the
+    number of squares is 161. Whether 161 unit squares fit in a square with a side below
+    13 is still open.", which agrees with main, where 161 is open at 12.9434 < s(161) ≤
+    13. The root README calls the folder "a candidate computer-assisted proof that
+    s(188) = 14"; the issue writes "Proof, table and checking program".
+
+    The issue's own statements, quoted. Its limits: "There is no Lean proof, and no
+    person has reviewed the argument yet." Its disclosure, credit and lineage: "The work
+    was done by Claude Opus 5.6. Directional selectors were developed further by Hakan
+    Karakuş (#1333) and Poojan Vachharajani (#1444), and the README credits them." The
+    folder's README: "Not done. There is no Lean proof, and no person has reviewed the
+    argument yet." and "Credit. Joost de Winter. Claude Opus 5.6 (Anthropic) did the
+    work. The sources of the ideas are listed at the end of PROOF.md: weights on
+    directional selectors by Joost de Winter, Hakan Karakuş and Poojan Vachharajani. The
+    packings in the test come from SquareMath." The root README adds "Claude Opus 5.6
+    (Anthropic) did the work under the direction of Joost de Winter." The issue names
+    two results and this entry keys two. Stage 1's list of every claim the release makes
+    is owed in think-60an.
+
+    Against main at f2d21db0b5, as facts read from the case record, the register and
+    this file, not from the issue. At 188 both lower lanes of the case record hold
+    s(188) > 139523/10000 = 13.9523, strict (T-457, Joost de Winter, #1351, V3/C3, S3),
+    the reported lane by E-de-winter-1351-lower-report and the verified lane by
+    E-de-winter-1351-lower-replay; the upper bound is the 14 × 14 grid's 14, reported
+    (Kingbird, E-kingbird-grid-completeness) and verified (E-basic-grid-upper); the case
+    is open. The issue's "earlier lower bound", 13.96228 of #1461, is not a lane of the
+    case record: T-550 (#1461, reported, V0/C0, validation on think-rgn5) lists 188 in
+    its scope and its claim text gives no figure there, and the one place main records
+    13.96228 at 188 is the receipt of the review of #1513
+    (packing/resources/web/de-winter-1513-review-2026-12-30/out/register.json:
+    "registered_best 13.9622800000" from "T-550 (bounds.csv, d195a287)"). Earlier
+    entries at 188 are below both: T-380 (13.86450228), T-393 (13.86560228) and T-584's
+    B(188) = √193 = 13.8924 (V0/C0). The claim is 477/10000 = 0.0477 above the case
+    lanes and 0.03772 above 13.96228, equals the upper bound, and contradicts nothing on
+    main. The issue's arithmetic agrees with itself: 14² − 8 = 188, 188 × 0.998579572 =
+    187.732959536, and 187.732959 − 187.732904 = 0.000055. No other open entry of this
+    file states a bound at 188; the closed ones are #1185, #1221, #1224 and #1351.
+
+    The cases the family statement rests on, as main holds them; whether the statement
+    follows from them is not decided here. k = 15, n = 217: T-578 (de Winter, #1486,
+    reported, V0/C0, validation on think-x5cg), the reported lower lane of the case
+    record at 15 and the verified lane at 374/25 = 14.96, status open. k = 16, n = 248:
+    T-531 (Poojan Vachharajani, #1444, a Lean proof, reported, V0/C0, think-3xb4),
+    reported lane 16, verified lane 31929/2000 = 15.9645, open. k = 17 and 18, n = 281
+    and 316: T-547 (Hakan Karakuş, #1447, reported, V0/C0, think-qpaz), reported lanes
+    17 and 18, verified lanes 278171/16384 = 16.97821044921875 and 147411/8192 =
+    17.9945068359375, open. k = 19, 20 and 21, n = 353, 392 and 433: T-546 (Hakan
+    Karakuş, #1424, reported, V0/C0, think-6vw5), beyond the case records. k = 22, n =
+    476: T-541 (de Winter, #1416, V3/C2, think-5gtf). k = 23, n = 521: T-542 (Tessera,
+    #1405, V3/C2, think-quz9), and T-545 (Vachharajani, #1444, a Lean formalization,
+    V0/C0, think-6r7x). Every k ≥ 24: T-540 (asa.jp, #1399, Lean 4, V3/C2, think-bqrb),
+    whose scope lists 568 to 1016. The issue gives 476 as "(#1416)" with no name; it is
+    de Winter's own. So of the cases the statement names beside k = 14, those at k = 15
+    to 21 are reports at V0/C0 and those at k = 22, 23 and k ≥ 24 are at V3/C2; none is
+    at C3, and the five case records the family reaches, 188, 217, 248, 281 and 316, all
+    have status open, with reported_status proved at the four that hold a report.
+    #1447's entry records the statement for every k ≥ 16 and #1486's for every k ≥ 15,
+    each as its issue states it.
+
+    Open for the owner in think-60an, not decided: whether s(188) = 14 is registered at
+    V0/C0 before the review returns, as T-576 to T-578 were under decision A3; the
+    evidence class and the rung; whether the family for k ≥ 14 is an entry of its own, a
+    change of scope or a sentence on existing entries; and the credit, de Winter with
+    Claude Opus 5.6 disclosed as doing the work, after Karakuş and Vachharajani for the
+    selectors. The stage 4 review is think-fsvg's (lane-r1549), started at the same time
+    and run separately; this lane reviewed nothing.
+- number: 1550
+  title: Raised lower bounds for 15 counts between 37 and 86
+  author: JoostdeWinter
+  opened: '2027-01-01'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Joost de Winter reports 15 raised lower bounds, each an exact fraction with
+    denominator 1024, at n = 37, 39, 50, 51, 65 to 70 and 82 to 86, from s(37) ≥
+    6688/1024 = 6.53125 to s(86) ≥ 9864/1024 = 9.6328125, by tables of weights on
+    directional selectors on boards whose side is not a whole number, the argument of
+    his s(58) = 8 (#1485), with a checking program that is the one of s58_proof with
+    three changes. In folder lower_bounds_jan01 of JoostdeWinter/square-packing at
+    1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa. Claude Opus 5.6 is disclosed as doing the
+    work, and the issue says there is no Lean proof and that no person has reviewed the
+    argument or the changed program. Main holds T-440's strict bound (#1325, V3/C3) in
+    both lower lanes at all 15 counts; each claim exceeds it, by 0.01582561408 at 39 to
+    0.03896698552 at 50, and is below the verified upper bound. #1513's s(50) > 7.45,
+    queued, is the one other open report at any of the counts, and is below this issue's
+    7.4765625. Triage is pending: nothing is retained or registered, and everything here
+    is stated and not checked.
+  read_through: '2027-01-01T22:24:58Z'
+  results:
+  - key: n37-lower-bound-6688-over-1024
+    claim: >-
+      s(37) ≥ 6688/1024 = 6.53125: 37 unit squares do not fit in a square with a side
+      below 6.53125, by a table of weights on directional selectors (tables/37.dat,
+      774 rows by the folder's README, with tables/37.tree) on a board of that side,
+      decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 6688/1024 = 209/32 exceeds the lower bound in both lower
+      lanes of main's case record at 37, 32501586173/5000000000 = 6.5003172346, strict
+      (T-440, V3/C3), by 154663827/5000000000 = 0.0309327654, and is below the
+      verified upper bound, 6.59861960924437. No other open entry of this file states
+      a bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n39-lower-bound-6840-over-1024
+    claim: >-
+      s(39) ≥ 6840/1024 = 6.6796875: 39 unit squares do not fit in a square with a
+      side below 6.6796875, by a table of weights on directional selectors
+      (tables/39.dat, 781 rows by the folder's README, with tables/39.tree) on a board
+      of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 6840/1024 = 855/128 exceeds the lower bound in both lower
+      lanes of main's case record at 39, 41649136787/6250000000 = 6.66386188592,
+      strict (T-440, V3/C3), by 12363761/781250000 = 0.01582561408, and is below the
+      verified upper bound, 6.81072208306865. No other open entry of this file states
+      a bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n50-lower-bound-7656-over-1024
+    claim: >-
+      s(50) ≥ 7656/1024 = 7.4765625: 50 unit squares do not fit in a square with a
+      side below 7.4765625, by a table of weights on directional selectors
+      (tables/50.dat, 1,323 rows by the folder's README, with tables/50.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 7656/1024 = 957/128 exceeds the lower bound in both lower
+      lanes of main's case record at 50, 92969943931/12500000000 = 7.43759551448,
+      strict (T-440, V3/C3), by 487087319/12500000000 = 0.03896698552, and is below
+      the verified upper bound, 7.57142857142858. One other open report states a bound
+      at 50: #1513's s(50) > 7.45, reported on 30 December 2026, queued on think-ss8o
+      and not registered, which this claim exceeds by 17/640 = 0.0265625; how report
+      order treats the two is the owner's. The stage 4 review is think-0b7m's, run
+      separately. Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n51-lower-bound-7740-over-1024
+    claim: >-
+      s(51) ≥ 7740/1024 = 7.55859375: 51 unit squares do not fit in a square with a
+      side below 7.55859375, by a table of weights on directional selectors
+      (tables/51.dat, 1,995 rows by the folder's README, with tables/51.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 7740/1024 = 1935/256 exceeds the lower bound in both lower
+      lanes of main's case record at 51, 188216004477/25000000000 = 7.52864017908,
+      strict (T-440, V3/C3), by 748839273/25000000000 = 0.02995357092, and is below
+      the verified upper bound, (16 + 5√2)/3 = 7.6903559372884918. No other open entry
+      of this file states a bound at this count. The stage 4 review is think-0b7m's,
+      run separately. Registration, the class, the rung and the credit are the
+      owner's.
+    queued: true
+    bead: think-ac54
+  - key: n65-lower-bound-8648-over-1024
+    claim: >-
+      s(65) ≥ 8648/1024 = 8.4453125: 65 unit squares do not fit in a square with a
+      side below 8.4453125, by a table of weights on directional selectors
+      (tables/65.dat, 1,188 rows by the folder's README, with tables/65.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 8648/1024 = 1081/128 exceeds the lower bound in both lower
+      lanes of main's case record at 65, 842350067/100000000 = 8.42350067, strict
+      (T-440, V3/C3), by 2181183/100000000 = 0.02181183, and is below the verified
+      upper bound, 5 + (5/2)√2 = 8.53553390593273. No other open entry of this file
+      states a bound at this count. The stage 4 review is think-0b7m's, run
+      separately. Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n66-lower-bound-8712-over-1024
+    claim: >-
+      s(66) ≥ 8712/1024 = 8.5078125: 66 unit squares do not fit in a square with a
+      side below 8.5078125, by a table of weights on directional selectors
+      (tables/66.dat, 1,477 rows by the folder's README, with tables/66.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 8712/1024 = 1089/128 exceeds the lower bound in both lower
+      lanes of main's case record at 66, 26521431/3125000 = 8.48685792, strict (T-440,
+      V3/C3), by 1047729/50000000 = 0.02095458, and is below the verified upper bound,
+      3 + 4√2 = 8.65685424949238. No other open entry of this file states a bound at
+      this count. The stage 4 review is think-0b7m's, run separately. Registration,
+      the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n67-lower-bound-8780-over-1024
+    claim: >-
+      s(67) ≥ 8780/1024 = 8.57421875: 67 unit squares do not fit in a square with a
+      side below 8.57421875, by a table of weights on directional selectors
+      (tables/67.dat, 1,516 rows by the folder's README, with tables/67.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 8780/1024 = 2195/256 exceeds the lower bound in both lower
+      lanes of main's case record at 67, 213672509/25000000 = 8.54690036, strict
+      (T-440, V3/C3), by 2731839/100000000 = 0.02731839, and is below the verified
+      upper bound, 8 + (1/2)√2 = 8.70710678118654. No other open entry of this file
+      states a bound at this count. The stage 4 review is think-0b7m's, run
+      separately. Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n68-lower-bound-8836-over-1024
+    claim: >-
+      s(68) ≥ 8836/1024 = 8.62890625: 68 unit squares do not fit in a square with a
+      side below 8.62890625, by a table of weights on directional selectors
+      (tables/68.dat, 1,562 rows by the folder's README, with tables/68.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 8836/1024 = 2209/256 exceeds the lower bound in both lower
+      lanes of main's case record at 68, 430410809/50000000 = 8.60821618, strict
+      (T-440, V3/C3), by 2069007/100000000 = 0.02069007, and is below the verified
+      upper bound, 8.79879523721828. No other open entry of this file states a bound
+      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
+      the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n69-lower-bound-8904-over-1024
+    claim: >-
+      s(69) ≥ 8904/1024 = 8.6953125: 69 unit squares do not fit in a square with a
+      side below 8.6953125, by a table of weights on directional selectors
+      (tables/69.dat, 2,282 rows by the folder's README, with tables/69.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 8904/1024 = 1113/128 exceeds the lower bound in both lower
+      lanes of main's case record at 69, 173274349/20000000 = 8.66371745, strict
+      (T-440, V3/C3), by 631901/20000000 = 0.03159505, and is below the verified upper
+      bound, 8.82719465572974. No other open entry of this file states a bound at this
+      count. The stage 4 review is think-0b7m's, run separately. Registration, the
+      class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n70-lower-bound-8960-over-1024
+    claim: >-
+      s(70) ≥ 8960/1024 = 8.75: 70 unit squares do not fit in a square with a side
+      below 8.75, by a table of weights on directional selectors (tables/70.dat, 1,988
+      rows by the folder's README, with tables/70.tree) on a board of that side,
+      decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 8960/1024 = 35/4 exceeds the lower bound in both lower
+      lanes of main's case record at 70, 218010349/25000000 = 8.72041396, strict
+      (T-440, V3/C3), by 739651/25000000 = 0.02958604, and is below the verified upper
+      bound, 8.880960371555579595. No other open entry of this file states a bound at
+      this count. The stage 4 review is think-0b7m's, run separately. Registration,
+      the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n82-lower-bound-9632-over-1024
+    claim: >-
+      s(82) ≥ 9632/1024 = 9.40625: 82 unit squares do not fit in a square with a side
+      below 9.40625, by a table of weights on directional selectors (tables/82.dat,
+      1,789 rows by the folder's README, with tables/82.tree) on a board of that side,
+      decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 9632/1024 = 301/32 exceeds the lower bound in both lower
+      lanes of main's case record at 82, 469377247/50000000 = 9.38754494, strict
+      (T-440, V3/C3), by 935253/50000000 = 0.01870506, and is below the verified upper
+      bound, 6 + (5/2)√2 = 9.53553390593273. No other open entry of this file states a
+      bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n83-lower-bound-9700-over-1024
+    claim: >-
+      s(83) ≥ 9700/1024 = 9.47265625: 83 unit squares do not fit in a square with a
+      side below 9.47265625, by a table of weights on directional selectors
+      (tables/83.dat, 2,130 rows by the folder's README, with tables/83.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 9700/1024 = 2425/256 exceeds the lower bound in both lower
+      lanes of main's case record at 83, 236016419/25000000 = 9.44065676, strict
+      (T-440, V3/C3), by 3199949/100000000 = 0.03199949, and is below the verified
+      upper bound, 9.63475764863109. No other open entry of this file states a bound
+      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
+      the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n84-lower-bound-9752-over-1024
+    claim: >-
+      s(84) ≥ 9752/1024 = 9.5234375: 84 unit squares do not fit in a square with a
+      side below 9.5234375, by a table of weights on directional selectors
+      (tables/84.dat, 1,379 rows by the folder's README, with tables/84.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 9752/1024 = 1219/128 exceeds the lower bound in both lower
+      lanes of main's case record at 84, 118704391/12500000 = 9.49635128, strict
+      (T-440, V3/C3), by 1354311/50000000 = 0.02708622, and is below the verified
+      upper bound, 9.69793479901492131. No other open entry of this file states a
+      bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n85-lower-bound-9808-over-1024
+    claim: >-
+      s(85) ≥ 9808/1024 = 9.578125: 85 unit squares do not fit in a square with a side
+      below 9.578125, by a table of weights on directional selectors (tables/85.dat,
+      2,620 rows by the folder's README, with tables/85.tree) on a board of that side,
+      decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 9808/1024 = 613/64 exceeds the lower bound in both lower
+      lanes of main's case record at 85, 59673547/6250000 = 9.54776752, strict (T-440,
+      V3/C3), by 758937/25000000 = 0.03035748, and is below the verified upper bound,
+      (11/2) + 3√2 = 9.74264068711928. No other open entry of this file states a bound
+      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
+      the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  - key: n86-lower-bound-9864-over-1024
+    claim: >-
+      s(86) ≥ 9864/1024 = 9.6328125: 86 unit squares do not fit in a square with a
+      side below 9.6328125, by a table of weights on directional selectors
+      (tables/86.dat, 2,919 rows by the folder's README, with tables/86.tree) on a
+      board of that side, decided by lower_bounds_jan01/verify.cpp in whole numbers.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ac54): the source is pinned by the issue and not
+      retained. As stated, 9864/1024 = 1233/128 exceeds the lower bound in both lower
+      lanes of main's case record at 86, 960269059/100000000 = 9.60269059, strict
+      (T-440, V3/C3), by 3012191/100000000 = 0.03012191, and is below the verified
+      upper bound, 9.82053540749674221. No other open entry of this file states a
+      bound at this count. The stage 4 review is think-0b7m's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ac54
+  beads:
+  - think-ac54
+  - think-0b7m
+  answer_bead: think-ac54
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 1 January 2027 from the issue body (think-ac54, lane-rec0101e,
+    think-sgy7 under think-pinx); the issue, opened at 22:24:58Z, had no comment when
+    read at 23:00Z, and carried the intake label, added from the jlevy account at
+    22:55:42Z. This lane added no label and posted nothing: the acknowledgement is owed.
+    The pin is the commit the issue names, 1b8f600 (22:23:55Z on 1 January 2027, "Add a
+    proof that s(188) = 14 and raised lower bounds for 15 counts", by Joost de Winter,
+    with no co-author trailer), the head by `git ls-remote` at 23:04Z and the only
+    commit that touches lower_bounds_jan01/; it is also the source of #1549. Read from a
+    blobless clone made without a checkout, by `git log`, `git ls-tree`, `git diff
+    --name-status` and `--numstat`, and `git show` of lower_bounds_jan01/README.md and
+    the diff of the root README.md; nothing built or run, no table read, and the changed
+    program not read beyond the count of its changed lines.
+
+    The source, as stated and not checked, its Markdown links reduced to their text and
+    its list of three changes run together. lower_bounds_jan01/ holds 37 files:
+    README.md, verify.cpp (371 lines), SHA256SUMS, LICENSE (MIT, "Copyright (c) 2026
+    Joost de Winter"; the issue itself states no licence), .gitattributes,
+    tests/boxes.cpp, tests/random_tiles.py, and under tables/ a .dat and a .tree for
+    each of the 15 counts. "The argument is that of s58_proof, with the side of the
+    board in place of 8. Each table puts weight on selectors. Two squares that are apart
+    never claim the same selector, and every tilted unit square in the board claims at
+    least θ. The total weight is below n θ, so n squares do not fit." The README gives
+    no total weight and no θ for any table, only the rows: 774 at 37, 781 at 39, 1,323
+    at 50, 1,995 at 51, 1,188 at 65, 1,477 at 66, 1,516 at 67, 1,562 at 68, 2,282 at 69,
+    1,988 at 70, 1,789 at 82, 2,130 at 83, 1,379 at 84, 2,620 at 85 and 2,919 at 86.
+    "verify.cpp is the program of s58_proof with three changes: The side of the board is
+    a fraction with denominator 1024. In s58_proof it is a whole number. The boxes at
+    the start follow the lines of the table more closely, because these lines lie closer
+    together. The ranges of slopes are shorter. The unit of the sums is 2⁻⁵⁰ in place of
+    2⁻⁵², so that heavier tables fit." The commands it gives: "g++ -O3 -march=native
+    -std=c++17 verify.cpp -o verify -lpthread" and "./verify tables/$n.dat
+    tables/$n.tree 2" for each count; "Each line that starts with `PROVED` states one
+    bound. On 2 cores of a Linux cloud machine one check takes 4 to 20 seconds, and all
+    15 take about 3 minutes. No box failed." It gives no count of boxes. Its tests:
+    random_tiles.py, "All 15 tables pass, 37 with 250 squares and the others with 25
+    squares each", and boxes.cpp, 300,000 random positions, "run for 37 and 86". It says
+    of the bounds: "They do not determine s(n) for any of these n."
+
+    The changed program against the one main holds, as facts read from the clone. The
+    packet de-winter-s58-s93-s217-selectors-2026-12-28 retains s58_proof/verify.cpp at
+    c1e86ec, 360 lines, SHA-256 e35ae52f…ba18, which is unchanged at the pin.
+    lower_bounds_jan01/verify.cpp (SHA-256 1ade434e…1b03) differs from it by 37 lines
+    added and 26 removed, by `git diff --numstat` of the two blobs; its tests/boxes.cpp
+    differs from s58_proof's by 24 added and 158 removed, and tests/random_tiles.py by
+    11 and 11. So the program behind these 15 bounds is not the program main retains,
+    nothing on main has read either, and which lines changed was not read here: that is
+    the review's and stage 1's.
+
+    The issue's own statements, quoted. Its limits: "There is no Lean proof, and no
+    person has reviewed the argument or the changed program yet." Its disclosure, credit
+    and lineage: "The work was done by Claude Opus 5.6. Manish Goregaokar used tables of
+    this kind for sides that are not whole numbers, for 55 and 57 squares (#1526,
+    #1537)." The folder's README: "Not done. There is no Lean proof, and no person has
+    reviewed the argument or the changed program yet." and "Credit. Joost de Winter.
+    Claude Opus 5.6 (Anthropic) did the work. The sources of the ideas are listed at the
+    end of PROOF.md: weights on directional selectors by Joost de Winter, Hakan Karakuş
+    and Poojan Vachharajani. Manish Goregaokar used tables of this kind for sides that
+    are not whole numbers, for 55 and 57 squares (issue 1526, issue 1537)." The root
+    README adds "Claude Opus 5.6 (Anthropic) did the work under the direction of Joost
+    de Winter." The issue names 15 bounds and this entry keys 15, one for each count, so
+    that each count carries what main holds there; #1454's eight lower bounds are one
+    key and #1421's upper bounds one key for each count. Stage 1's list of every claim
+    the release makes is owed in think-ac54.
+
+    Against main at f2d21db0b5, as facts read from the 15 case records, the register and
+    this file, not from the issue. At every one of the 15 counts both lower lanes hold
+    T-440's strict bound (Joost de Winter, #1325, V3/C3), the reported lane by
+    E-de-winter-1325-lower-report and the verified lane by
+    E-de-winter-1325-lower-replay, and every case is open. By count, the lower bound
+    main holds, the claim, the gain and the verified upper bound: 37:
+    32501586173/5000000000 = 6.5003172346, claim 6688/1024 = 6.53125, gain 0.0309327654,
+    verified upper bound 6.59861960924437; 39: 41649136787/6250000000 = 6.66386188592,
+    claim 6840/1024 = 6.6796875, gain 0.01582561408, verified upper bound
+    6.81072208306865; 50: 92969943931/12500000000 = 7.43759551448, claim 7656/1024 =
+    7.4765625, gain 0.03896698552, verified upper bound 7.57142857142858; 51:
+    188216004477/25000000000 = 7.52864017908, claim 7740/1024 = 7.55859375, gain
+    0.02995357092, verified upper bound (16 + 5√2)/3 = 7.6903559372884918; 65:
+    842350067/100000000 = 8.42350067, claim 8648/1024 = 8.4453125, gain 0.02181183,
+    verified upper bound 5 + (5/2)√2 = 8.53553390593273; 66: 26521431/3125000 =
+    8.48685792, claim 8712/1024 = 8.5078125, gain 0.02095458, verified upper bound 3 +
+    4√2 = 8.65685424949238; 67: 213672509/25000000 = 8.54690036, claim 8780/1024 =
+    8.57421875, gain 0.02731839, verified upper bound 8 + (1/2)√2 = 8.70710678118654;
+    68: 430410809/50000000 = 8.60821618, claim 8836/1024 = 8.62890625, gain 0.02069007,
+    verified upper bound 8.79879523721828; 69: 173274349/20000000 = 8.66371745, claim
+    8904/1024 = 8.6953125, gain 0.03159505, verified upper bound 8.82719465572974; 70:
+    218010349/25000000 = 8.72041396, claim 8960/1024 = 8.75, gain 0.02958604, verified
+    upper bound 8.880960371555579595; 82: 469377247/50000000 = 9.38754494, claim
+    9632/1024 = 9.40625, gain 0.01870506, verified upper bound 6 + (5/2)√2 =
+    9.53553390593273; 83: 236016419/25000000 = 9.44065676, claim 9700/1024 = 9.47265625,
+    gain 0.03199949, verified upper bound 9.63475764863109; 84: 118704391/12500000 =
+    9.49635128, claim 9752/1024 = 9.5234375, gain 0.02708622, verified upper bound
+    9.69793479901492131; 85: 59673547/6250000 = 9.54776752, claim 9808/1024 = 9.578125,
+    gain 0.03035748, verified upper bound (11/2) + 3√2 = 9.74264068711928; 86:
+    960269059/100000000 = 9.60269059, claim 9864/1024 = 9.6328125, gain 0.03012191,
+    verified upper bound 9.82053540749674221. The issue's fractions and decimals agree
+    with each other at all 15 counts, and its "lower bound listed on 1 January 2027" at
+    65, 8.4235007, is main's 842350067/100000000 rounded to seven places; the README's
+    columns "Lower bound so far", "Gain" and "Best known packing" agree with main's
+    lanes at the places they print. Each claim is weak (≥) where main's bound is strict,
+    each is larger than main's, by 0.01582561408 at 39 to 0.03896698552 at 50, and each
+    is below the verified upper bound, so none contradicts anything on main and none
+    settles a case.
+
+    Other reports at the same counts, for the owner's rule of 14 October 2026 (Several
+    Reports at One Count), read and not applied. Every open entry of this file was
+    searched for a bound at each of the 15 counts: the one found is #1513's s(50) > 7.45
+    (de Winter, 30 December 2026, from an area table, queued on think-ss8o, not
+    registered), earlier than this issue and smaller than its 7.4765625 by 17/640 =
+    0.0265625, by the same author. The register's entries at V0/C0 that cover these
+    counts are below main's lanes: T-584's B(n) (Karakuş, #1494) is 6.2361 at 37, 6.6332
+    at 39, 7.1623 at 50 and at most 9.4772 at the others, and T-204's 3011/400 at 51 and
+    T-208's 3811/400 at 86 are older mixed rectangle-measure reports. Goregaokar's #1526
+    and #1537 are at 57 and 55, and Flowers' #1523 and #1524 at 53 and 54, none of them
+    among the 15. So no stronger or equal report at any of the counts is on main or in
+    the queue.
+
+    Open for the owner in think-ac54, not decided: whether the 15 bounds are registered
+    at V0/C0 before the review returns; the evidence class and the rung; whether they
+    are one entry whose scope covers the 15 counts; how #1513's bound at 50 stands
+    beside this one; and the credit, de Winter with Claude Opus 5.6 disclosed as doing
+    the work, after Karakuş and Vachharajani for the selectors and with Goregaokar named
+    for tables on sides that are not whole numbers. The stage 4 review is think-0b7m's
+    (lane-r1550), started at the same time and run separately; this lane reviewed
+    nothing.

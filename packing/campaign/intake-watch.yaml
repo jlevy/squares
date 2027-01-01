@@ -7207,3 +7207,112 @@ repositories:
       --shortstat`, `--name-status` and `--name-only` from 32838eb to a0fc8e9, a search of
       that diff's text, and `git rev-parse` of the trees. Not imported, nothing retained,
       nothing run.
+  # The fifth records lane of 1 January 2027 (lane-rec0101e, think-sgy7, under think-pinx),
+  # which entered issues 1549 and 1550 at triage pending and read a comment on issue 1278:
+  # the reads of main through #1548, of JoostdeWinter/square-packing at 1b8f600, the source
+  # of both issues, and of Mira-Cult/math through 41 more commits of logic.
+  - url: https://github.com/jlevy/squares
+    read_through: f2d21db0b5274c99e165eee0c20b329db6be999a
+    read_on: '2027-01-01'
+    note: >-
+      Main through #1548: the three commits past the 88cb3069ed read (two by Claude,
+      one by Joshua Levy), whose first-parent history is one merge. #1548 (f2d21db0b5,
+      17:32:07Z on 1 January 2027) records on the entries of #1543, #1544 and #1545 in
+      the requests record what the first slices of their stage 4 reviews returned,
+      adds watch reads of main through #1547 and of Mira-Cult/math through a0fc8e9,
+      and its release record: 3 files, 617 lines added and 110 removed
+      (packing/campaign/result-requests.yaml 534 and 110,
+      packing/campaign/intake-watch.yaml 56 and none, and
+      packing/release-records/no-public-change/2027-01-01-lane-rec0101d-reviews-1543-1544-1545.yaml
+      27 and none). results.yaml, the frontier files, the case records, the evidence
+      and verifiers.yaml are unchanged, and none of the commits carries a report from
+      outside the project that the record lacks. Nothing to import. Read by `git log
+      --first-parent`, `git rev-list --count`, `git diff --shortstat` and `--numstat`
+      from 88cb3069ed to f2d21db0b5.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa
+    read_on: '2027-01-01'
+    bead: think-60an
+    note: >-
+      One commit past the e7e96c6 read, which is its parent: the head 1b8f600
+      (22:23:55Z on 1 January 2027, 23:23:55 at +01:00, "Add a proof that s(188) = 14
+      and raised lower bounds for 15 counts", by Joost de Winter, with no co-author
+      trailer), 48 files, 35,996 lines added and 1 removed, 16 of the files binary to
+      `git diff`. It adds two folders and changes the root README.md by six lines
+      added and one removed. s188_proof/, ten files: README.md, data188.txt,
+      tree188.bin, SHA256SUMS, LICENSE (MIT), .gitattributes,
+      tests/packings_from_squaremath.py and search/ with a README.md, find_weights.cpp
+      and find_tree.cpp; it reports s(188) = 14 by a directional-selector table of
+      8,995 rows and states s(k² − 8) = k for every k ≥ 14, which is what
+      jlevy/squares#1549 reports. lower_bounds_jan01/, 37 files: README.md,
+      verify.cpp, SHA256SUMS, LICENSE (MIT), .gitattributes, tests/boxes.cpp,
+      tests/random_tiles.py and 15 pairs tables/n.dat and tables/n.tree; it reports 15
+      lower bounds with denominator 1024 at 37, 39, 50, 51, 65 to 70 and 82 to 86,
+      which is what jlevy/squares#1550 reports. Both issues pin this commit, and both
+      are entered in result-requests.yaml at triage pending, as stated and not
+      checked: think-60an owns the import of #1549 and think-ac54 that of #1550, and
+      this read stands until a packet pins the commit. The shared checking program:
+      s58_proof/verify.cpp and s58_proof/PROOF.md are untouched by the commit, their
+      Git blobs 4784a079… and 97359c51… as at c1e86ec, the pin of the packet
+      de-winter-s58-s93-s217-selectors-2026-12-28, and that verify.cpp has the SHA-256
+      e35ae52f…ba18 of the packet's retained copy; s188_proof/ has no program of its
+      own and names that one, so the program for 188 is the one main retains for
+      T-576, T-577 and T-578 (V0/C0, validation on think-x5cg).
+      lower_bounds_jan01/verify.cpp is a changed copy, 371 lines against 360, 37 lines
+      added and 26 removed by `git diff --numstat` of the two blobs, SHA-256
+      1ade434e…1b03; its README lists three changes, the side a fraction with
+      denominator 1024, starting boxes that follow the table's lines more closely with
+      shorter ranges of slopes, and the unit of the sums 2⁻⁵⁰ in place of 2⁻⁵². No
+      packet holds it and nothing on main has read either program. What the commit
+      states that neither issue reports: the tests of both folders (for 188, the best
+      known packings of 177, 178 and 180 to 183 squares read from this repository's
+      regularized files, 60 random squares with least claim 1.000176, and 40 tables
+      with one row left out and a threshold 0.0005 larger all failing; for the 15
+      tables, random squares on all 15 and 300,000 random positions for 37 and 86);
+      the rows of each of the 15 tables, with no total weight and no threshold for
+      any; that the table for 188 was started from the table for 217 "with one unit of
+      the board taken out" and that find_weights.cpp needs AVX-512; that "Whether 161
+      unit squares fit in a square with a side below 13 is still open", which agrees
+      with main; and the root README's words "candidate computer-assisted proof" for
+      the folder of 188. It states no bound beyond those of the two issues.
+      s58_proof/, s93_s217_proof/ and every other folder are unchanged. Read from a
+      blobless clone made without a checkout, by `git ls-remote` at 23:04Z, `git log`,
+      `git rev-list --count`, `git diff --shortstat`, `--numstat` and `--name-status`
+      from e7e96c6 to 1b8f600, `git ls-tree`, `git rev-parse` of the blobs, and `git
+      show` of the two folders' README.md, s188_proof/search/README.md,
+      s188_proof/SHA256SUMS, s188_proof/tests/packings_from_squaremath.py and the diff
+      of the root README.md. Nothing retained, nothing built, nothing run, no
+      statement checked.
+  - url: https://github.com/Mira-Cult/math
+    read_through: a167c8d4d3c7389778f48c5c9a386b590f3d267e
+    read_on: '2027-01-01'
+    bead: think-x05n
+    note: >-
+      41 commits past the a0fc8e9 read, which is the parent of the first, all by
+      mira-aegis on 1 January 2027 and none a merge, from 4e612f8 (17:06:51Z, "Verify
+      cut-free identity proofs, K1 ingress and numerical source inversion") to the
+      head a167c8d (21:44:40Z, "Reuse canonical PRA arithmetic definitions and repair
+      algebraic bridge import order"). By `git diff --shortstat` they change 724
+      files, 69,970 lines added and 1,677 removed, 660 of them new and 64 modified:
+      722 under lean/ (666 in ordinal-analysis-adapters, 25 in lean-to-pra, 7 in
+      pra-logic and others) and two under notes/logic/; none is a PDF. That is proof
+      theory and ordinal analysis, with nothing for this record: no changed path is
+      under notes/geometry/, and the seven whose names match "pack", "cover",
+      "square", "tiling" or "geometr" are OpenProgressPackedEnv.lean,
+      FunctionalPackedTable.lean, InitialPackContext.lean, InitialPackLaw.lean,
+      MarkerCoverage.lean, MarkerCoverageStep.lean and SelectedCoverageLaw.lean, on
+      packed environments and tables of codes and on the coverage of markers. The
+      changed lines of the diff hold "unit square", "squares", "tiling" and
+      "rectangle" nowhere; "packing" in 3, the packing of identity terms and a
+      namespace ReflectionPackingAcceptance; "covering" in 1, a compiled image
+      covering a family of proofs; "square" in 9, the squares of numbers (squareMono,
+      squareLinearPower); and "geometr" in 2, links to a file
+      LazyPRAGeometryProtocol.lean. The trees of notes/geometry/ (cbd0229) and of
+      notes/geometry/unit-square-packing-18/ (e312d2e) are as at the reads above, so
+      the source of T-383 and of the seven-tilt layout whose import think-x05n owns is
+      unchanged. No bound changes. One read: the repository pushes several times an
+      hour, and a later head is left to the next sweep. Read from a blobless clone
+      made without a checkout, by `git ls-remote` at 23:05Z, `git log`, `git rev-list
+      --count`, `git diff --shortstat`, `--name-status` and `--name-only` from a0fc8e9
+      to a167c8d, a count of matching lines of that diff, and `git rev-parse` of the
+      trees. Not imported, nothing retained, nothing run.
