@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 421
+version: 423
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -224,10 +224,11 @@ child_order_hints:
   - is-01mb8s25dw217jeexsdhrwzbks
   - is-01mb8s265w8w1wrbg5dv874w3c
   - is-01mb8s27140fztcz6m6asjtc1p
+  - is-01mb9318v9a6y1wwe7g2a8twa4
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-01T15:06:13.320Z
+updated_at: 2027-01-01T16:58:52.648Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -691,3 +692,23 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   No licence statement in the issues (repo: Apache-2.0 and CC BY 4.0). Reads of main and Mira-Cult/math
   through 32838eb. think-eo6m closed.
 - Running: think-vciu (Lean track for 1543 to 1545). PR 1519 still held as draft.
+
+## 1 Jan ~17:10Z
+
+- PR 1547 merged (reviews, lane-r1543, head d78465ad, 15 success / 44 skipped, packing-required success,
+  clean, 68 new files: three review-2027-01-01-karakus-15{43,44,45}-*-lean.md + packet
+  karakus-1543-1545-review-2027-01-01). First slice, Lean track; registers nothing. One build at da42491
+  (24,155 jobs, 2,952 modules, no OOM), replay 2,951 of 2,952 (root module cannot load), 3,250 guards and
+  1,109 examples pass under three import lists, 83 of 83 named theorems and 11,042 constants on the three
+  standard axioms, controls as expected. 4.6 CPU-h.
+  1543: strict_rectangle_sum is Q-009 as the record asks it ("for large a, b"), NOT Nagamochi's Theorem 1
+  (a, b >= 2); no value for the threshold or constants; E-001 and T-007 unmoved.
+  1544: minimumSide_pow_sub_eventually as claimed; "answers Daniel's cube question" has no source theorem
+  (derived in the packet, r1544_cubesGridOptimal); manuscript Cor. 15 is conditional while Lean is not;
+  cube theorems predate the pin; Daniel's list does have two entries.
+  1545: tendsto_interior is the Basic-Slivkova conjecture as published; the O(n) display has no source
+  theorem (derived in the packet); F2: published Theorem 3 gives a smaller finite upper bound than Lean's
+  floor(2n^2/sqrt 3) for every n >= 3, and the Lean lower bound is below n^2 until n = 21.
+  Definitions read by one AI reviewer; manuscripts' proofs unread. 6 + 8 + 7 owner questions.
+  think-vciu closed.
+- Next: records pass with review notes on 1543 to 1545 and the watch reads. PR 1519 still held as draft.
