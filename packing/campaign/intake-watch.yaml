@@ -6900,3 +6900,55 @@ repositories:
       rev-list --count`, `git diff --shortstat`, `--name-status` and `--name-only` from
       54eba0a to 4e4a365, a search of that diff's text, and `git rev-parse` of the trees.
       Not imported, nothing retained, nothing run.
+  # The second records lane of 1 January 2027 (lane-rec0101b): the reads of main through
+  # #1541 and of Mira-Cult/math through 42 more commits of logic.
+  - url: https://github.com/jlevy/squares
+    read_through: 6627318fdf9635733a8c102efb24f30c3ecc53cb
+    read_on: '2027-01-01'
+    note: >-
+      Main through #1541: the three commits past the 37d7fedf77 read (two by Claude, one by
+      Joshua Levy), whose first-parent history is one merge. #1541 (6627318fdf, 03:14:56Z
+      on 1 January 2027) records on the entries of #1535 and #1537 in the requests record
+      what the first slice of the stage 4 review of #1535 and the stage 4 review of #1537
+      returned, rewording the summaries and not-registered reasons the reviews made untrue,
+      and adds watch reads of main through #1540 and of Mira-Cult/math through 4e4a365 and
+      its release record: 3 files, 420 lines added and 57 removed, 333 and 57 of them in
+      result-requests.yaml, 61 added in intake-watch.yaml and 26 in the release record.
+      results.yaml, the case records, the evidence and verifiers.yaml are unchanged, and
+      none of the commits carries a report from outside the project that the record lacks.
+      Nothing to import. Read by `git log --first-parent`, `git rev-list --count`, `git diff
+      --shortstat`, `--numstat` and `--name-only` from 37d7fedf77 to 6627318fdf and across
+      the merge.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 70bcd2dc96885a74572b64d08305b371e46b9554
+    read_on: '2027-01-01'
+    bead: think-x05n
+    note: >-
+      42 commits past the 4e4a365 read, which is the parent of the first, all by mira-aegis
+      and none a merge, from 6c26654 (02:51:06Z on 1 January 2027, "Verify literal
+      primitive-recursive open aggregate traversal receipt order") to the head 70bcd2d
+      (08:26:27Z, "Prove unconditional computability of exact uniform collapsing compiler
+      and certified output"). By `git diff --shortstat` they change 518 files, 52,698 lines
+      added and 3,098 removed, 440 of them new: 454 under lean/ (189 in
+      ordinal-analysis-adapters, 76 in graded-clocks, 51 in
+      parameter-free-readers-physical and others) and 64 under
+      notes/logic/arithmetic-clock-calibration/, six of those PDFs. That is proof theory
+      and ordinal analysis, with nothing for this record: no changed path is under
+      notes/geometry/, and the only one whose name matches "pack", "cover", "square",
+      "tiling" or "geometr" is Legacy/SquarePair.lean, on the injectivity of a pairing
+      function. The diff's text, the PDFs apart, holds "unit square", "squares", "covering"
+      and "tiling" nowhere; "packing" in one line, naming the Cantor packing of pairs;
+      "pack" otherwise in packed codes, pack and unpack maps and packages; "cover" in 55
+      lines, on what a statement or a coverage table covers and on recovery; "square" in 118
+      lines, the pairing squarePair, the code squareProgram, a modular identity negSquare,
+      one lemma F.square and omega squared; and "geometr" only in the module names
+      StockD4RootCutGeometry and StockSponsorPRADelayedCutGeometry, in two changed lines of
+      a build file. The trees of notes/geometry/ (cbd0229) and of
+      notes/geometry/unit-square-packing-18/ (e312d2e) are as at the reads above, so the
+      source of T-383 and of the seven-tilt layout whose import think-x05n owns is
+      unchanged. No bound changes. One read: the repository pushes several times an hour,
+      and a later head is left to the next sweep. Read from a blobless clone made without a
+      checkout, by `git ls-remote` at 09:58Z, `git log`, `git rev-list --count`, `git diff
+      --shortstat`, `--name-status` and `--name-only` from 4e4a365 to 70bcd2d, a search of
+      that diff's text, and `git rev-parse` of the trees. Not imported, nothing retained,
+      nothing run.
