@@ -6952,3 +6952,201 @@ repositories:
       --shortstat`, `--name-status` and `--name-only` from 4e4a365 to 70bcd2d, a search of
       that diff's text, and `git rev-parse` of the trees. Not imported, nothing retained,
       nothing run.
+  # The third records lane of 1 January 2027 (lane-rec0101c, think-eo6m, under
+  # think-pinx), which entered issues 1543, 1544 and 1545: the reads of main through
+  # #1542, of Hakkush-07/square-packing at da42491, once for each issue's import bead,
+  # and of Mira-Cult/math through 28 more commits of logic.
+  - url: https://github.com/jlevy/squares
+    read_through: 0ba22730e7e3d6f067318d9d8ce8bdea1ebbedea
+    read_on: '2027-01-01'
+    note: >-
+      Main through #1542: the two commits past the 6627318fdf read (one by Claude, one by
+      Joshua Levy), whose first-parent history is one merge. #1542 (0ba22730e7, 10:24:35Z on
+      1 January 2027) adds watch reads of main through #1541 and of Mira-Cult/math through
+      70bcd2d: 1 file, packing/campaign/intake-watch.yaml, 52 lines added and none removed.
+      The requests record, results.yaml, the case records, the evidence and every packet are
+      unchanged, and neither commit carries a report from outside the project that the
+      record lacks. Nothing to import. Read by `git log --first-parent`, `git rev-list
+      --count`, `git diff --shortstat` and `--numstat` from 6627318fdf to 0ba22730e7.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: da42491d5415c590f08bab2ddeb1d154b51b87f9
+    read_on: '2027-01-01'
+    bead: think-m0zu
+    note: >-
+      One commit past the 098ae00 read, which is its parent: the head da42491 (13:00:45Z on
+      1 January 2027, "rectangle waste and new findings", by Hakkush-07, no co-author
+      trailer), 104 files, 8,374 lines added and 417 removed; 49 files are new and 55
+      changed, none renamed or removed. Three issues on jlevy/squares pin it, all by
+      Hakkush-07 and all opened within the hour after it: #1543 (13:27:17Z), #1544
+      (13:41:25Z) and #1545 (13:47:05Z). Each has an entry in result-requests.yaml at triage
+      pending and an import bead, and this read and the two below name the three: think-m0zu
+      (#1543) here, think-ftt6 (#1544) and think-mz19 (#1545).
+
+      What is new. Lean, 47 files: SquarePacking/WastedSpace/TwoSided.lean (207 lines),
+      SquarePacking/Deficiency/StrictRectangle.lean (81), SquarePacking/Geometry/Sqpack.lean
+      (45), and SquarePacking/Deficiency/Rectangle.lean (140) with 43 files under
+      SquarePacking/Deficiency/Rectangle/ (4,783). A working manuscript in LaTeX and PDF,
+      papers/sharp-grid-deficiency-in-rectangles, headed "AI-assisted manuscript", whose
+      provenance note says "AI assistance was used in developing and revising this
+      manuscript and its Lean formalization". Eight documents under docs/ change (331 lines
+      added, 29 removed), with papers/README.md and papers/citations.bib;
+      verification/Signatures.lean gains 569 lines and loses 9, Axioms.lean 624 and 4,
+      Imports.lean 37 and none.
+
+      What it claims, as stated and not checked, in two subjects. Two-sided rectangle waste
+      (TwoSided.lean, docs/wasted-space.md; no manuscript): for ν(a, b) the largest count
+      that fits in some rectangle of width x < a and height y < b and Δ(t) = t + 1 − ⌈t⌉, ab
+      − ν(a, b) ≥ c min{T, T^(3/8)} with T = max{bΔ(a), aΔ(b)} for all real a, b > 0
+      (two_sided_rectangle_waste, from the one-direction strict_width_waste); ν(a, b) < ab −
+      K(Δ(a) + Δ(b)) for every fixed K > 0 and all a, b beyond a bound depending on K
+      (strict_rectangle_arbitrary_multiple), of which K = 1 is the sum bound of this
+      record's Q-009 (strict_rectangle_sum, whose comment says "SquareMath Q-009"); at
+      positive integer sides ab − ν(a, b) ≥ c max(a, b)^(3/8)
+      (strict_rectangle_integer_waste); and for T ≤ 1/2 the loss is exactly bΔ(a) + aΔ(b) −
+      Δ(a)Δ(b) (strict_rectangle_small_defect). #1543 reports the first three and not the
+      last two; the documents add that both scales of the uniform bound are sharp and that
+      k² − ν(k, k) = D(k) = c*(k) + 1 (strictRectPackingNumber_integer_square), which no
+      issue reports. The proof "gives no numerical cutoff for the strict inequality and
+      leaves its full range a,b≥2 undecided".
+
+      Rectangle deficiency (the manuscript, docs/grid-deficiency.md, Rectangle.lean and its
+      directory): for an integer a × b grid, D_x(a, b) the fewest deletions that let the
+      width fall below a at height at most b, and under Evan Daniel's rectangle convention
+      D_rect(a, b) = min{D_x(a, b), D_x(b, a)} = c_rect*(a, b) + 1 (gridOptimalRect_iff in
+      Rectangle/Daniel.lean joins it to GridOptimalRect of the vendored
+      evand/Sqpack/Conjectures.lean). Theorem "Uniform rectangle deficiency": with m =
+      min(a, b) and κ = 32/18^(3/8) = 10.824872479…, D_rect(a, b) and c_rect*(a, b) are (κ +
+      o(1)) m^(3/8) as m → ∞, one threshold on m serving every aspect ratio. Theorem
+      "Shortening the width": for every c < κ and all large k, D_x(n, k) > c k^(3/8) for
+      every n ≥ 1, and D_x(n, k) ≤ κ k^(3/8) + O(k^(7/20)) for n ≥ p(k) ~ (18^(−1/8)/√2)
+      k^(5/8). Corollaries: on a square, shortening one side costs d(k) ~ κ k^(3/8) and
+      d(k)/D(k) and c_rect*(k, k)/c*(k) tend to 1/2; for fixed η > 0, a ≥ (1 + η)b and large
+      b, only the longer side can shorten at the first successful count; sup over a ≥ k of
+      |c_rect*(a, k) − c_rect*(k, k)| is o(k^(3/8)); and for each fixed b, c_rect*(a, b) is
+      eventually constant in a (rectangleDeficiency_stabilizes, cStarRect_stabilizes). By
+      the source's own account of what Lean holds: the sharp lower bound for every width is
+      in Lean (Rectangle/Directional.lean); the matching upper limit takes "hypothesis
+      HosonoBand", one band of Hiroaki Hosono's construction at wand125/square-packing
+      b4ed315, as an input Lean does not prove; the two ratios also take the ordinary square
+      upper estimate as a hypothesis; and the order is in Lean without either, c m^(3/8) ≤
+      c_rect*(a, b) and rectangleDeficiency a b ≤ 18000 m^(3/8) for m ≥ 10000^8
+      (rectangle_three_eighths_bounds and the two _theta theorems), with the fixed-height
+      statement needing "no cited estimate". Of all this #1544 reports one sentence, the
+      fixed-height statement; the sharp constant κ, the half ratio, the order and the rest
+      have no issue. They bear on the first half of Q-026, which main holds open and on
+      which it has only c*(a, b) ≥ 6 at integers a, b ≥ 14 from T-427, and on A-049 and
+      A-050, whose constant 64/18^(3/8) is 2κ. think-ftt6 holds them with #1544 until stage
+      1 says whether they are an import of their own.
+
+      What #1544 and #1545 report besides is not new in this commit. The cube statements of
+      #1544 are in SquarePacking/HypercubePacking.lean (last changed at f87a048),
+      HypercubePacking/OneDeletion.lean (04a7ec6) and the hypercube manuscript (fb09846);
+      the piercing statements of #1545 are in SquarePacking/Piercing/Planar.lean (f87a048)
+      and the piercing manuscript (570d273). da42491 changes no file under
+      SquarePacking/HypercubePacking/ or SquarePacking/Piercing/; under
+      SquarePacking/CubePacking/ it changes one, Asymptotics/Staircase.lean, which drops two
+      private lemmas for the new packs_iff of Geometry/Sqpack.lean. The reads of 74e4523,
+      04a7ec6, 79e7a2e, f87a048 and c2dc512 above described that material and imported none
+      of it.
+
+      Whether a file that main's pinned rows rest on changed. No pin moves: the pins are
+      commits, 258736fc for #1117, 07ca7183 for #1144, a0a6adb for #1309, 67b915f for #1491
+      to #1494 and fb09846 for #1505, and #1535's is 098ae00. No file under
+      SquarePacking/WastedSpace/SharpWaste/, SquarePacking/Finite/ or results/ changes, so
+      the 34 SharpWaste files the 098ae00 read described are as they were there.
+      Deficiency/SharpLimit.lean, Deficiency/Asymptotics.lean and Deficiency.lean do not
+      change, and the source's own signature checks of Deficiency.cStar_three_eighths
+      (A-014), halfInteger_three_fifths (A-013), uniform_row_waste (A-047),
+      minimumWaste_three_fifths_upper (A-045, A-048), SharpLimit.grid_liminf (A-049) and
+      SharpLimit.grid_limit (A-050) are still in verification/Signatures.lean; the nine
+      lines it loses are in five checks of internal lemmas (WallPotential.global_bounds,
+      WallJump.w16, WallPrice.physical, a Board existence statement and Limits.samples),
+      each reworded or replaced in the same place, and Axioms.lean drops the checks of
+      WallSequence.mass_bound and WallSequence.Limits.count. What does change is the proof
+      below A-049 and A-050 at the head: 38 files under SquarePacking/Deficiency/ that
+      existed at 098ae00 (509 lines added, 326 removed), among them WallSequence.lean and 21
+      files under WallSequence/, the five under StripCover/, OrderedCover.lean, Wall.lean
+      and the WallPrice, WallJump and WallPotential modules. Wall.lean gains
+      Tests.critical_le_mul, a one-wall form of the wall inequality; WallSequence.lean's
+      obstruction now carries that each board is square-compressed and its last step is
+      rewritten through f.passages and f.mesh; and the boards gain a height, so that the new
+      rectangle proof can use the same sequence. So a build or review made at da42491 would
+      not be a build or review of the tree at fb09846 that think-6eev and think-is5b own for
+      #1505; those stay at their pin. Two further changed files sit under rows of main.
+      SquarePacking/WastedSpace/BelowInteger.lean (42 added, 21 removed) replaces the height
+      bound m ≤ C max(1, E)^(8/3) by m ≤ C E max(1, E)^(5/3), adds
+      minimumRectWaste_below_integer_real (c b^(3/8) ≤ W(a, b) for k − 1/2 ≤ a < k and every
+      real b ≥ 1) and derives the earlier integer-height theorem from it: that is the
+      statement A-033 lists as pending review (think-s786), and no reviewed row rests on it.
+      SquarePacking/StripMeasure/Rectangle.lean (2 added, 9 removed) imports the new
+      StrictRectangle and replaces an inline axis swap by Packing.swapAxes in the proof of
+      the two-direction bound; rectangle_bound, which T-083 and G-001 rest on at 07ca7183,
+      keeps its statement.
+
+      Read from a blobless clone made without a checkout, by `git ls-remote` at 14:00Z, `git
+      log`, `git show --stat`, `git diff --shortstat`, `--numstat` and `--name-status` from
+      098ae00 to da42491, `git log` of the paths the issues cite, the abstract, theorems,
+      corollaries, formal-proof paragraph and bibliography of the new manuscript, the added
+      lines of the documents, the diffs of the verification files, of WallSequence.lean,
+      Wall.lean, BelowInteger.lean, StripMeasure/Rectangle.lean and Staircase.lean, and the
+      statements of the Lean theorems named above; nothing retained, nothing built, nothing
+      run.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: da42491d5415c590f08bab2ddeb1d154b51b87f9
+    read_on: '2027-01-01'
+    bead: think-ftt6
+    note: >-
+      The same head as the read above, named again so that the import bead of #1544 is on
+      record against the commit: think-ftt6 owns what jlevy/squares#1544 reports at da42491,
+      the cube statements s_d(k^d − c) = k for large k and c_d*(k) ≥ 1 + ⌊a_d c_2*(k)⌋,
+      whose files predate the commit, and the fixed-height statement for c_rect*(a, b), and
+      with it the rest of the commit's rectangle-deficiency material that no issue reports,
+      the manuscript Sharp grid deficiency in rectangles and the 44 Lean files of
+      SquarePacking/Deficiency/Rectangle, until a packet pins the commit or stage 1 gives
+      that material a bead of its own. The read above says what the commit changes. Nothing
+      retained, nothing built, nothing run.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: da42491d5415c590f08bab2ddeb1d154b51b87f9
+    read_on: '2027-01-01'
+    bead: think-mz19
+    note: >-
+      The same head as the two reads above, named again so that the import bead of #1545 is
+      on record against the commit: think-mz19 owns what jlevy/squares#1545 reports at
+      da42491, the piercing density π(U_n) = (2/√3) n² + O(n) and the finite bounds on τ(L)
+      and τ°(L), until a packet pins the commit. da42491 changes no file under
+      SquarePacking/Piercing/, and the files the issue cites last changed at f87a048 and
+      570d273; the reads of f87a048 and c2dc512 above described the piercing material and
+      imported none of it, and G-022 and Q-027 on main name the f87a048 proof as
+      unregistered. Nothing retained, nothing built, nothing run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 32838eb56f6fcc29e63fb66467d61ead0fb07a99
+    read_on: '2027-01-01'
+    bead: think-x05n
+    note: >-
+      28 commits past the 70bcd2d read, which is the parent of the first, all by mira-aegis
+      on 1 January 2027 and none a merge, from 2ac21f5 (11:34:38Z, "Add typed capability
+      refutations and exact width-four restriction benchmark") to the head 32838eb
+      (14:00:52Z, "Prove exact obstructions to naive level-preserving board compilation and
+      row merging"). By `git diff --shortstat` they change 463 files, 56,852 lines added and
+      131 removed, 428 of them new, all under lean/ (274 in ordinal-analysis-adapters, 36 in
+      graded-clock-arithmetic, 21 in graded-clock-aca-proof, 20 in graded-clocks and
+      others); none is under notes/ and none is a PDF. That is proof theory and ordinal
+      analysis, with nothing for this record: no changed path is under notes/geometry/, and
+      the only one whose name matches "pack", "cover", "square", "tiling" or "geometr" is
+      StockEditCoverage.lean, on which edits a table covers. The diff's text holds
+      "packing", "square", "unit square" and "tiling" nowhere; "pack" in 743 lines, on
+      packed codes, pack and unpack maps and packages; "cover" in 103 lines, on what a
+      statement or a coverage table covers and on recovery, "covering" in two of them, a
+      heading on recovering the fields of a state and an induction "covering nonstandard
+      lengths"; "geometr" in 24 lines, a structure Cone.Geometry on the prefix order of a proof
+      search, its lemmas, and the file name LazyPRAGeometryProtocol.lean; and "board" in 650
+      lines, the board of a cut-elimination checker (boardWordPR, "Fixed-cut closed-opening
+      board (Π¹₁-CA₀)"), which is not a grid of squares. The trees of notes/geometry/
+      (cbd0229) and of notes/geometry/unit-square-packing-18/ (e312d2e) are as at the reads
+      above, so the source of T-383 and of the seven-tilt layout whose import think-x05n
+      owns is unchanged. No bound changes. One read: the repository pushes several times an
+      hour, and a later head is left to the next sweep. Read from a blobless clone made
+      without a checkout, by `git ls-remote` at 14:02Z, `git log`, `git rev-list --count`,
+      `git diff --shortstat`, `--name-status` and `--name-only` from 70bcd2d to 32838eb, a
+      search of that diff's text, and `git rev-parse` of the trees. Not imported, nothing
+      retained, nothing run.

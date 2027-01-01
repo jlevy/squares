@@ -69654,3 +69654,633 @@ issues:
     watched; the credit name and the AI disclosure, stated in two wordings; and whether
     the reporter is sent the review and its questions. The issue stays open and
     read_through does not move: at 02:47Z on 1 January 2027 the issue has no comment.
+- number: 1543
+  title: 'Two-sided rectangle waste without Nagamochi’s Lemma 1 (Q-009)'
+  author: Hakkush-07
+  opened: '2027-01-01'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Hakan Karakuş (GitHub Hakkush-07) reports, with Lean proofs at Hakkush-07/square-packing
+    da42491d5415c590f08bab2ddeb1d154b51b87f9, that he has "resolved Q-009 affirmatively":
+    for ν(a, b) the largest number of unit squares that fit, with arbitrary rotations, in
+    some rectangle of width x < a and height y < b, and Δ(t) = t + 1 − ⌈t⌉, every fixed K >
+    0 has ν(a, b) < ab − K(Δ(a) + Δ(b)) for all sufficiently large real a and b, with no
+    restriction on the aspect ratio, K = 1 being Q-009; and for an absolute c > 0 and all
+    real a, b > 0, ab − ν(a, b) ≥ c min{T, T^(3/8)} with T = max{bΔ(a), aΔ(b)}. He asks for
+    review and registration under Q-009, credits himself, and discloses ChatGPT and Codex.
+    Main holds Q-009 as an open question attributed to his own paper of 2026, with the
+    one-sided max(Δ(a), Δ(b)) bound for a, b ≥ 3 (G-001, T-083) and ν ≤ ab − 7 at integers
+    a, b ≥ 14 (G-024, T-427); Nagamochi's Lemma 1 is recorded as false in E-001. Triage is
+    pending: nothing is retained, registered, built or run, and every claim is as the issue
+    states it and not checked.
+  read_through: '2027-01-01T13:27:17Z'
+  results:
+  - key: rectangle-two-sided-sum-bound
+    claim: >-
+      Q-009 itself: ν(a, b) < ab − Δ(a) − Δ(b) for all sufficiently large real a and b, "no
+      restriction on the aspect ratio", where "Both inequalities are strict" in the
+      definition of ν and Δ(k) = 1 at integers. The issue gives
+      SquarePacking/WastedSpace/TwoSided.lean#L202, "Q-009 itself", the proof outline
+      docs/wasted-space.md at its section on two-sided rectangle waste, and no manuscript.
+      It says: "The proof gives no numerical cutoff. It leaves open whether K=1 works for
+      every a,b≥2." Read at the pin, line 202 is strict_rectangle_sum: there is a real B
+      such that strictRectPackingNumber a b < a·b − leftFract a − leftFract b for all real
+      a, b ≥ B, with leftFract a = a + 1 − ⌈a⌉ and strictRectPackingNumber defined in
+      SquarePacking/Deficiency/StrictRectangle.lean, a file new in this commit that the
+      issue does not link.
+    source: body
+    not_registered: >-
+      Triage is pending (think-m0zu): the source is pinned by the issue, a commit of
+      Hakkush-07/square-packing, and not retained; the claim is stated and not checked. The
+      first slice of the stage 4 review (think-vciu, lane-r1543) was started at the same
+      time and has not returned. Main holds this as an open question and not as a result:
+      Q-009 asks whether ν(a, b) < ab − Δ(a) − Δ(b) holds for large a, b, and says "the
+      general two-sided sum bound for real (a, b) remains open". What main holds short of
+      it: ν(a, b) < ab − max(Δ(a), Δ(b)) for a, b ≥ 3 (G-001, T-083, the strip measure), ν ≤
+      ab − 7 for integers a, b ≥ 14 (G-024, T-427), and Nagamochi's Theorem 1 at full
+      strength (T-007), which states the sum bound for all real a, b ≥ 2, as unproved since
+      his Lemma 1 is false (E-001, T-085). The claim is the sum bound for large sides only
+      and does not restore T-007. No finite case of the register is in it, so by the
+      record's practice for asymptotic theorems it would be an A-row, a general theorem or a
+      revision of Q-009 and not a register entry (think-kqi1). The class, the rung and the
+      credit are the owner's.
+    queued: true
+    bead: think-m0zu
+  - key: rectangle-two-sided-arbitrary-multiple
+    claim: >-
+      "In fact, for every fixed K>0, all sufficiently large real a,b satisfy" ν(a, b) < ab −
+      K(Δ(a) + Δ(b)); "Taking K=1 gives Q-009." The issue derives it from the uniform bound:
+      with m = min(a, b) ≥ 1 and s = max(Δ(a), Δ(b)), T ≥ ms and 0 < s ≤ 1 give min{T,
+      T^(3/8)} ≥ m^(3/8) s ≥ (1/2) m^(3/8) (Δ(a) + Δ(b)). It gives
+      SquarePacking/WastedSpace/TwoSided.lean#L158, "arbitrary multiple". Read at the pin,
+      line 158 is strict_rectangle_arbitrary_multiple: for every K > 0 there is a real B
+      such that strictRectPackingNumber a b < a·b − K(leftFract a + leftFract b) for all
+      real a, b ≥ B.
+    source: body
+    not_registered: >-
+      Triage is pending (think-m0zu): pinned by the issue and not retained; stated and not
+      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main
+      holds no bound of this form: every rectangle bound on main subtracts a constant,
+      max(Δ(a), Δ(b)) ≤ 1 in G-001 and 7 in G-024, and Q-009 asks only for the multiple K =
+      1. On the integer diagonal, where k² − ν(k, k) = c*(k) + 1 by the source's strict
+      count identity, growth without bound is what A-014 holds (c*(k) ≥ c k^(3/8), #1117,
+      review-audited); off the diagonal and at real sides main has nothing. No finite case
+      of the register is in it (think-kqi1). The class, the rung and the credit are the
+      owner's.
+    queued: true
+    bead: think-m0zu
+  - key: rectangle-two-sided-uniform-waste
+    claim: >-
+      "For some absolute constant c>0 and all real a,b>0", ab − ν(a, b) ≥ c min{T, T^(3/8)}
+      with T = max{bΔ(a), aΔ(b)}. The issue's argument: require only x < a with y ≤ b and
+      put t = bΔ(a); for Δ(a) < 1/2 "the closed rectangle estimate gives a lower bound
+      proportional to" min(t, t^(3/5)); otherwise the width is enlarged to max(x, ⌈a⌉ −
+      1/2), which "stays strictly below ⌈a⌉ even when a is an integer, so the chord estimate
+      gives a loss of at least a constant times b^(3/8) for b≥1"; "If b<1, no square fits";
+      then the axes are exchanged and the larger bound taken. It gives
+      SquarePacking/WastedSpace/TwoSided.lean#L107, "uniform bound". Read at the pin, line
+      107 is two_sided_rectangle_waste, the displayed statement for all real a, b > 0, from
+      strict_width_waste (line 65), the one-direction bound for a packing of n tiles in
+      width x < a and height y ≤ b, which the issue describes and does not link.
+    source: body
+    not_registered: >-
+      Triage is pending (think-m0zu): pinned by the issue and not retained; stated and not
+      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main
+      holds no lower bound on ab − ν(a, b) that grows with the sides away from the integer
+      diagonal. The two estimates the argument names are on main for squares and as pending
+      rows, and not in this form: the closed-rectangle estimate of order min(t, t^(3/5)) is
+      the source's uniformWaste_three_fifths, of which main holds the half-integer square
+      case (A-013, #1117, halfInteger_three_fifths), and the chord estimate below an integer
+      is the statement A-033 lists as pending review (W(k − δ) ≥ c k^(3/8) uniformly over 0
+      < δ ≤ 1/2, "plus rectangle counterparts", think-s786), whose file
+      SquarePacking/WastedSpace/BelowInteger.lean this commit changes: the watch read of
+      da42491 says how. The issue does not claim the bound is sharp; the source's
+      docs/wasted-space.md says both scales are, which no issue reports. No finite case of
+      the register is in it (think-kqi1). The class, the rung and the credit are the
+      owner's.
+    queued: true
+    bead: think-m0zu
+  beads:
+  - think-m0zu
+  - think-vciu
+  answer_bead: think-m0zu
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 1 January 2027 from the issue body (think-m0zu, lane-rec0101c,
+    think-eo6m under think-pinx); the issue, opened at 13:27:17Z, had no comment when read
+    at 14:04Z, and carried the intake label, added from the jlevy account at 13:55:44Z,
+    which is its updated_at. This lane added no label and posted nothing: the
+    acknowledgement is owed. Nothing here decides a triage, a class, a rung or a credit. It
+    is one of three issues the same reporter opened within twenty minutes at the same pin,
+    with #1544 and #1545.
+
+    The import bead is think-m0zu, opened by this lane, unclaimed. The stage 4 review's
+    first slice is think-vciu (lane-r1543, started at 13:55Z on 1 January 2027): one build
+    at the pin for all three issues, the axioms, and the definitions and statements read
+    against Q-009, Q-026 and Q-027. It had not returned when this entry was written, and
+    nothing of it is recorded here.
+
+    The source, as stated and not checked. The issue asks: "Please pin revision `da42491`",
+    which is da42491d5415c590f08bab2ddeb1d154b51b87f9, the repository's head by `git
+    ls-remote` at 14:00Z: "rectangle waste and new findings", 13:00:45Z on 1 January 2027,
+    one commit past the 098ae00 that #1535 pins. It links, all at that commit:
+    docs/wasted-space.md at its section on two-sided rectangle waste, "Proof outline";
+    SquarePacking/WastedSpace/TwoSided.lean at lines 107, 158 and 202;
+    verification/Signatures.lean at lines 158 to 187, "Theorem signatures";
+    verification/Axioms.lean at lines 5802 to 5830, "axiom checks"; and the producer's CI
+    run 53142014397, "CI run", which was not read here. Read at the pin, the signature lines
+    are six examples, of strict_width_waste, two_sided_rectangle_waste,
+    strict_rectangle_integer_waste, strict_rectangle_small_defect,
+    strict_rectangle_arbitrary_multiple and strict_rectangle_sum, and the axiom lines print
+    the axioms of the same six; what they print was not compared with anything here. The
+    commands it gives are a clone, "git switch --detach
+    da42491d5415c590f08bab2ddeb1d154b51b87f9", "lake exe cache get" and "lake build
+    SquarePacking.WastedSpace.TwoSided"; none was run. Its definitions: "Here ν(a,b) is the
+    largest number of unit squares that fit, with arbitrary rotations, in some rectangle of
+    width x<a and height y<b. Both inequalities are strict. Write Δ(t)=t+1−⌈t⌉, so Δ(k)=1 at
+    integers." It names no theorem of the Lean. Nothing was retained, built or run: the Lean
+    names in the keys were read here from the linked files at the pin, from a blobless clone
+    made without a checkout, by `git show` and `git grep` of the statements only.
+
+    The issue's own statements, quoted with their Markdown links reduced to the link text.
+    Its credit and disclosure, which is its last paragraph: "Please credit Hakan Karakuş. I
+    used ChatGPT and Codex in developing the argument and formalizing it in Lean.
+    Independent review is welcome." Its lineage, which is its first: "In my earlier paper, I
+    gave a counterexample to Nagamochi’s scoring lemma and proved a weaker rectangle packing
+    bound, leaving the full two-sided inequality open. I’ve now resolved Q-009
+    affirmatively." The earlier paper is linked as arXiv:2609.37410, which main retains
+    (karakus-2026-counterexample-nagamochi-scoring-lemma) and whose section 7 is what Q-009
+    is attributed to. Its limits: "The proof gives no numerical cutoff. It leaves open
+    whether K=1 works for every a,b≥2." Its request: "I’d like to submit this for review and
+    registration under Q-009." The issue has no licence statement and names no manuscript;
+    the repository's root holds LICENSE (Apache-2.0) and LICENSE-CC-BY-4.0 at the pin.
+
+    What the same file states that the issue does not report, as stated and not checked:
+    strict_rectangle_integer_waste, at positive integer sides ab − ν(a, b) ≥ c max(a,
+    b)^(3/8); and strict_rectangle_small_defect, for T ≤ 1/2 the loss is exactly bΔ(a) +
+    aΔ(b) − Δ(a)Δ(b), the strictly fitting grid being optimal. The watch read of da42491
+    (intake-watch.yaml, this lane) says what else the commit holds. Whether either is an
+    import of its own is stage 1's.
+
+    What main holds. Q-009 (open-questions.yaml, open_question, actor W, attributed to Hakan
+    Karakuş 2026 §7): whether ν(a, b) < ab − Δ(a) − Δ(b) holds for large a, b despite Lemma
+    1 being false; its current state says the strip measure "recovers the one-sided
+    max(Delta(a), Delta(b)) bound cleanly", that T-427 proves ν(a, b) ≤ ab − 7 for all
+    integers a, b ≥ 14, and that "the general two-sided sum bound for real (a, b) remains
+    open". G-001 (verified, T-083): the strip-measure bound, with ν(a, b) < ab − max(Δ(a),
+    Δ(b)) for a, b ≥ 3 in its scope. G-024 (verified, T-427, #1309). E-001: Nagamochi (2005)
+    Lemma 1 is false for every a > 3, b > 2 (T-085, D-516), and Theorem 1 at full strength
+    (T-007) is "unproved rather than disproved", at V0/C1. None of these changes in this
+    entry's change: if the claim stands, Q-009's status and current state are out of date,
+    and revising them follows the review. Q-009's statement says "large a, b" and fixes no
+    threshold, and the paper's own question was whether the two boundary corrections can be
+    combined in one measure, which the issue's proof does not do: whether the claim answers
+    Q-009 as the record words it is the review's and then the owner's.
+- number: 1544
+  title: 'Split Q-026 and record the fixed-deletion proof for cubes'
+  author: Hakkush-07
+  opened: '2027-01-01'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Hakan Karakuş (GitHub Hakkush-07) asks two things of one question, Q-026, with Lean
+    proofs pinned at Hakkush-07/square-packing da42491d5415c590f08bab2ddeb1d154b51b87f9. A
+    request about the record's structure: split Q-026 into two entries, as in §8 of Evan
+    Daniel's problem list, and have the cube entry link his proof "as an external Lean
+    formalization". And results: for every fixed pair of integers d ≥ 2 and c ≥ 0 there is
+    K(d, c) with s_d(k^d − c) = k for every integer k ≥ K(d, c), s_d(n) the least side of a
+    cube containing n unit d-cubes, which at d = 3 he says answers Daniel's cube question;
+    the transfer c_d*(k) ≥ 1 + ⌊a_d c_2*(k)⌋ for k ≥ 2, hence c_d*(k) = Ω_d(k^(3/8)); and,
+    for rectangles, that for each fixed positive integer b the sequence a ↦ c_rect*(a, b)
+    eventually becomes constant. He says the rectangle monotonicity conjecture "remains
+    open". He credits himself and discloses ChatGPT and Codex. Main holds Q-026 as one open
+    conjecture with both halves, whose current state already names his transfer inequality
+    and s_d(k^d − 1) = k as unreviewed external commits and says cubes are outside this
+    record's verification scope. Triage is pending: nothing is retained, registered, built
+    or run, every claim is as the issue states it and not checked, and the split is not
+    decided here.
+  read_through: '2027-01-01T13:41:25Z'
+  results:
+  - key: hypercube-fixed-deletion-eventual
+    claim: >-
+      "For every fixed pair of integers d≥2 and c≥0, there is a threshold K(d,c) such that"
+      s_d(k^d − c) = k "for every integer k≥K(d,c)", where "s_d(n) is the minimum side of a
+      cube containing n unit d-cubes with arbitrary orientations and pairwise disjoint
+      interiors." "The case d=3 answers Daniel’s cube question. His open-cube formulation is
+      equivalent because taking closures preserves disjoint interiors. For c=1, the result
+      holds for every integer side at least two." "The fixed-deletion theorem uses no
+      external orientation certificates." The issue gives the manuscript From square packing
+      to hypercube packing (papers/from-square-packing-to-hypercube-packing.pdf), "Theorem 2
+      and Corollary 15"; SquarePacking/HypercubePacking.lean#L180-L189, "fixed-deletion
+      theorem"; SquarePacking/HypercubePacking/OneDeletion.lean#L100 for c = 1; and
+      vendor/evand/Sqpack/Conjectures.lean#L222-L233 for Daniel's question. Read at the pin,
+      lines 180 to 189 are minimumSide_pow_sub_eventually: for d ≥ 2 and every natural j,
+      minimumSide d (k^d − j) = k for all sufficiently large k; OneDeletion.lean line 100 is
+      minimumSide_pow_sub_one, minimumSide d (k^d − 1) = k for d ≥ 2 and k ≥ 2; and the
+      vendored lines are Daniel's CubePacks and CubesGridOptimal, whose comment reads, its
+      code marks dropped, "for each c, s₃(k³ − c) = k for all large k. Even c = 1 seems not
+      to be in print." No Lean statement that joins minimumSide 3 to CubesGridOptimal was
+      looked for here.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ftt6): the source is pinned by the issue, a commit of
+      Hakkush-07/square-packing, and not retained; the claim is stated and not checked, and
+      the first slice of the stage 4 review (think-vciu, lane-r1543) was started at the same
+      time and has not returned. It is not a result about unit squares in a square: it is
+      the second half of Q-026, which asks whether s_3(k^3 − c) = k holds for large k and
+      which main holds open. Q-026's current state already records, as "unreviewed external
+      commits by Karakuş", "pure-Lean proofs of s_d(k^d - 1) = k" and c_d*(k) >= 1 +
+      floor(a_d c_2*(k)) at 79e7a2e and "a computer-assisted proof of s_3(k^3 - 7) = k for k
+      >= 5" at a0a6adb, and says "For cubes and hypercubes (outside this 2D repository's
+      verification scope)". The files are not new in the pinned commit:
+      HypercubePacking.lean last changed at f87a048 (12 December 2026) and OneDeletion.lean
+      at 04a7ec6 (10 December), and the watch reads of those commits described them for the
+      owner and imported nothing. The issue itself asks that the entry "link the following
+      proof as an external Lean formalization" and not that the project verify it. At d = 2
+      the statement is the planar one main holds through A-014. Whether it is registered,
+      linked or left, and in which record, is the owner's, with the class, the rung and the
+      credit.
+    queued: true
+    bead: think-ftt6
+  - key: hypercube-deficiency-transfer
+    claim: >-
+      "Q-026 already mentions the key transfer inequality. Let c_d*(k) be the largest number
+      of deletions that still force side k. For a positive constant a_d depending only on
+      d", c_d*(k) ≥ 1 + ⌊a_d c_2*(k)⌋ for k ≥ 2. "Combining this with the planar lower bound
+      gives c_d*(k)=Ω_d(k^{3/8}). Eventually c_d*(k)≥c for any fixed c. This settles the
+      fixed-deletion question while leaving the sharp growth rate open for d≥3." The issue
+      gives SquarePacking/HypercubePacking.lean#L133-L136, "Transfer inequality", and
+      #L170-L176, "growth bound", and SquarePacking/Deficiency.lean#L23 for the planar lower
+      bound. Read at the pin, lines 133 to 136 are cStar_transfer (for d ≥ 2 there is a > 0
+      with 1 + ⌊a · cStar 2 k⌋ ≤ cStar d k for every k ≥ 2), lines 170 to 176 are
+      cStar_three_eighths in HypercubePacking (c k^(3/8) ≤ cStar d k for all sufficiently
+      large k), and Deficiency.lean line 23 is Deficiency.cStar_three_eighths, the planar
+      bound.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ftt6): pinned by the issue and not retained; stated and not
+      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main
+      names the inequality and does not hold it: Q-026's current state lists c_d*(k) ≥ 1 +
+      floor(a_d c_2*(k)) among the "unreviewed external commits by Karakuş" (79e7a2e), and
+      the watch reads of 74e4523 and 04a7ec6 recorded it as outside the record's scope. The
+      planar input is on main: Deficiency.cStar_three_eighths is A-014's lean_ref (c*(k) ≥ c
+      k^(3/8), #1117, review-audited at 258736fc, a different pin), and Deficiency.lean last
+      changed at that commit. The issue presents this claim as the step that gives the
+      first, and says the sharp growth rate for d ≥ 3 is open. It is not a result about unit
+      squares in a square. Whether it is registered, linked or left is the owner's, with the
+      class, the rung and the credit.
+    queued: true
+    bead: think-ftt6
+  - key: rectangle-deficiency-eventually-constant
+    claim: >-
+      "Under Daniel’s rectangle convention, one side may stay fixed while the other shrinks.
+      I’ve proved that for each fixed positive integer b, the sequence a ↦ c_rect*(a,b)
+      eventually becomes constant. Whether it is nondecreasing from the start remains open."
+      The issue gives SquarePacking/Deficiency/Rectangle/Daniel.lean#L14-L22 for the
+      convention and SquarePacking/Deficiency/Rectangle.lean#L117-L138, "eventually becomes
+      constant". Read at the pin, the first is gridOptimalRect_iff (for positive a and b,
+      Daniel's GridOptimalRect a b c holds if and only if c ≤ cStarRect a b), and the second
+      is rectangleDeficiency_stabilizes (for b > 0 there is d, the least value of
+      horizontalDeficiency w b over positive widths w, with rectangleDeficiency a b = d for
+      all sufficiently large a) and cStarRect_stabilizes (cStarRect a b is eventually
+      constant in a). Both files are new in the pinned commit.
+    source: body
+    not_registered: >-
+      Triage is pending (think-ftt6): pinned by the issue and not retained; stated and not
+      checked, the first slice of the stage 4 review (think-vciu) not yet returned. It is a
+      statement about the first half of Q-026, whether the rectangle deficiency c*(a, b) is
+      nondecreasing in a and in b separately, and does not claim it: the issue says "The
+      rectangle monotonicity conjecture remains open." Main holds no eventual or limiting
+      statement for c*(a, b); Q-026's current state gives c*(a, b) ≥ 6 for integers a, b ≥
+      14 "under the strict-both-sides definition" from T-427 (G-024), and notes that
+      Daniel's GridOptimalRect "also excludes boxes with one side equal and the other
+      strictly smaller, a case T-427 as registered does not cover". The claim is under
+      Daniel's convention, the one that note names. The same commit states much more on this
+      quantity that the issue does not report, a sharp constant among it: the notes and the
+      watch read of da42491 say what. No finite case of the register is in it (think-kqi1).
+      The class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-ftt6
+  asks:
+  - what: >-
+      Split Q-026 into two entries, rectangle deficiency monotonicity and the cube question,
+      "as in §8 of Evan Daniel’s problem list".
+    state: queued
+    source: body
+    bead: think-ftt6
+    note: >-
+      A request about the record's structure and not a result: "Could we split Q-026 into
+      two entries, as in §8 of Evan Daniel’s problem list? I’ve proved the cube statement
+      for every fixed dimension d≥2. The rectangle monotonicity conjecture remains open."
+      Q-026 is one entry of open-questions.yaml with both questions in its statement. Not
+      decided here: the split is the owner's, and think-ftt6 holds it with the results.
+  - what: >-
+      Have the cube entry link the proof, the manuscript From square packing to hypercube
+      packing and the Lean files at da42491, "as an external Lean formalization".
+    state: queued
+    source: body
+    bead: think-ftt6
+    note: >-
+      A request about how the record treats a result outside its scope, and not a request to
+      verify it: "Since higher-dimensional packing is outside the project’s usual
+      verification scope, could the cube entry link the following proof as an external Lean
+      formalization?" It depends on the split. Not decided here: whether an open question
+      links an unreviewed external proof, and in what words, is the owner's.
+  beads:
+  - think-ftt6
+  - think-vciu
+  answer_bead: think-ftt6
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 1 January 2027 from the issue body (think-ftt6, lane-rec0101c,
+    think-eo6m under think-pinx); the issue, opened at 13:41:25Z, had no comment when read
+    at 14:04Z, and carried the intake label, added from the jlevy account at 13:55:45Z,
+    which is its updated_at. This lane added no label and posted nothing: the
+    acknowledgement is owed. Nothing here decides a triage, a class, a rung or a credit, and
+    nothing here splits Q-026. It is one of three issues the same reporter opened within
+    twenty minutes at the same pin, with #1543 and #1545.
+
+    Which part is which. The issue is partly a request about the record's structure and
+    partly a report of results, and this entry keeps them apart. The structure is under
+    asks: the split of Q-026, and the link from a cube entry to an external Lean
+    formalization. The results are the three keys: two on cubes in dimension d ≥ 2, which
+    the issue reports as proved and as the reason for the split, and one on rectangles,
+    which it reports as proved while saying the conjecture Q-026 states "remains open". The
+    kind is result-report because the issue reports results new to the record and carries
+    the intake label; the asks would stand without them.
+
+    The import bead is think-ftt6, opened by this lane, unclaimed. The stage 4 review's
+    first slice is think-vciu (lane-r1543, started at 13:55Z on 1 January 2027): one build
+    at the pin for all three issues, the axioms, and the definitions and statements read
+    against Q-009, Q-026 and Q-027. It had not returned when this entry was written, and
+    nothing of it is recorded here.
+
+    The source, as stated and not checked. The issue gives "revision `da42491`", which is
+    da42491d5415c590f08bab2ddeb1d154b51b87f9, the repository's head by `git ls-remote` at
+    14:00Z. It links, all at that commit: the manuscript named in the first key;
+    SquarePacking/HypercubePacking.lean at lines 133 to 136, 170 to 176 and 180 to 189;
+    SquarePacking/HypercubePacking/OneDeletion.lean at line 100;
+    SquarePacking/Deficiency.lean at line 23; vendor/evand/Sqpack/Conjectures.lean at lines
+    222 to 233; SquarePacking/Deficiency/Rectangle/Daniel.lean at lines 14 to 22 and
+    SquarePacking/Deficiency/Rectangle.lean at lines 117 to 138;
+    verification/Signatures.lean at lines 7625 to 7642, "Theorem statements";
+    verification/Axioms.lean at lines 5468 to 5481, "axiom checks"; and the producer's CI
+    run 53142014397, which was not read here. Outside the repository it links Q-026 on
+    squaremath.org and §8 of Evan Daniel's problem list at evand.github.io. Read at the pin,
+    the signature lines are five examples, of minimumSide_pow_sub_one,
+    minimumWaste_transfer, cStar_transfer, cStar_three_eighths and
+    minimumSide_pow_sub_eventually, and the axiom lines print the axioms of
+    cStar_three_eighths, cStar_growth_transfer and minimumSide_pow_sub_eventually; the
+    linked lines hold no signature and no axiom check of the rectangle theorems. The
+    manuscript's LaTeX at the pin has the theorems "One missing hypercube" and
+    "Wasted-volume transfer" and the corollaries "A transfer with a deletion offset",
+    "Finite exact values" and "Transfer of growth", the last stating s_d(k^d − j) = k for
+    large k "If c*_2(k)→∞"; the numbers 2 and 15 the issue cites were not matched to the PDF
+    here. The commands it gives are a clone, "git switch --detach
+    da42491d5415c590f08bab2ddeb1d154b51b87f9", "lake exe cache get" and "lake build
+    SquarePacking.HypercubePacking"; none was run. It names no theorem of the Lean. Nothing
+    was retained, built or run: the Lean names in the keys were read here from the linked
+    files at the pin, from a blobless clone made without a checkout, by `git show` and `git
+    grep` of the statements only.
+
+    How old the cited material is, by `git log` of each path at the pin. The cube files
+    predate the pinned commit: SquarePacking/HypercubePacking.lean last changed at f87a048
+    (21:05:34Z on 12 December 2026), OneDeletion.lean at 04a7ec6 (10 December), the
+    manuscript at fb09846 (29 December), Deficiency.lean at 258736f (29 November) and the
+    vendored Conjectures.lean at 2e57a73 (11 December). The watch reads of 74e4523, 04a7ec6,
+    79e7a2e and f87a048 described them, each saying that hypercubes are outside the record's
+    scope and importing nothing, and Q-026's current state was written from them. So the
+    cube claims are an issue about material the record has already read and set aside, now
+    with a request; only the rectangle claim is new in da42491, where
+    SquarePacking/Deficiency/Rectangle.lean and the 43 files under
+    SquarePacking/Deficiency/Rectangle/ are added.
+
+    The issue's own statements, quoted with their Markdown links reduced to the link text.
+    Its credit and disclosure, which is its last paragraph: "Please credit Hakan Karakuş. I
+    used ChatGPT and Codex in developing the arguments and formalizing them in Lean.
+    Independent review is welcome." Its limits: "The rectangle monotonicity conjecture
+    remains open."; "This settles the fixed-deletion question while leaving the sharp growth
+    rate open for d≥3."; "Whether it is nondecreasing from the start remains open." Its
+    statement of scope: "Since higher-dimensional packing is outside the project’s usual
+    verification scope". The issue has no licence statement; the repository's root holds
+    LICENSE (Apache-2.0) and LICENSE-CC-BY-4.0 at the pin, and the hypercube manuscript's
+    own provenance note was not read for this entry.
+
+    What the same commit states on rectangle deficiency that the issue does not report, as
+    stated and not checked: a new working manuscript, Sharp grid deficiency in rectangles
+    (papers/sharp-grid-deficiency-in-rectangles, "AI-assisted manuscript"), and 44 Lean
+    files. Its Theorem "Uniform rectangle deficiency": with m = min(a, b) and κ =
+    32/18^(3/8) = 10.824872479…, the first successful deletion count and c_rect*(a, b) are
+    both (κ + o(1)) m^(3/8) as m → ∞, uniformly in the aspect ratio; its corollaries:
+    shortening one side of a k × k grid costs asymptotically half of shortening both,
+    c_rect*(k, k)/c*(k) → 1/2; for a ≥ (1 + η)b and large b only the longer side can shorten
+    at the first successful count; and the fixed-height statement the issue reports. By the
+    source's own account the sharp lower bound is in Lean, the matching upper limit takes
+    one band of Hosono's construction as a hypothesis (HosonoBand), the two ratios take the
+    ordinary square upper estimate as a hypothesis as well, and the order Θ(m^(3/8)) is in
+    Lean without those inputs (rectangleDeficiency_three_eighths_theta,
+    cStarRect_three_eighths_theta, with an upper constant 18000 for m ≥ 10000^8). think-ftt6
+    holds these with the issue's rectangle claim; whether any is an import of its own is
+    stage 1's, and the watch read of da42491 (intake-watch.yaml, this lane) records them.
+
+    What main holds. Q-026 (open-questions.yaml, open_conjecture, actor adjacent, attributed
+    to Evan Daniel, problems.html §8, 2026), titled "Rectangle deficiency monotonicity c*(a,
+    b) and higher-dimensional cubes s_3(k^3 - c) = k": whether the rectangle deficiency
+    c*(a, b) is nondecreasing in a and in b separately, and whether s_3(k^3 − c) = k holds
+    for large k. Its current state is quoted in the keys; it ends "general
+    higher-dimensional deficits and sharp exponents remain open". Its related rows are G-009
+    (Arslanov, Mustafin and Shangitbayev), G-024 and T-427. A-014 is the planar c*(k) ≥ c
+    k^(3/8) the transfer uses, and A-049 and A-050 (#1505, review-audited) are the planar
+    constant 64/18^(3/8), twice the κ of the unreported manuscript. None of these changes in
+    this entry's change: if the cube claim stands, the second half of Q-026 is answered for
+    every fixed c and not only named, and how the record says so, split or not, follows the
+    owner's decision.
+- number: 1545
+  title: 'Sharp piercing density for unit squares (Bašić–Slivková conjecture, Q-027)'
+  author: Hakkush-07
+  opened: '2027-01-01'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Hakan Karakuş (GitHub Hakkush-07) reports, with a manuscript and Lean proofs pinned at
+    Hakkush-07/square-packing da42491d5415c590f08bab2ddeb1d154b51b87f9, that he has "proved
+    the Bašić–Slivková conjecture on piercing unit squares, the first question in Q-027":
+    for U_n the family of all open unit squares contained in an n × n square, with arbitrary
+    orientations, and π(U_n) the minimum number of points meeting every member, π(U_n) =
+    (2/√3) n² + O(n); and for every real L ≥ 1, (2/√3) max(L − √2, 0)² ≤ τ(L) ≤ τ°(L) ≤
+    ⌊2L²/√3⌋, with boundary hits allowed in τ and interior hits required in τ°. He asks that
+    the result be tracked separately from Wegner's conjecture, notes that G-022 already
+    mentions an earlier version, submits the proof for review, credits himself, and
+    discloses ChatGPT and Codex. Main holds Q-027 as one open conjecture with both
+    questions, and names his Lean proof of ρ_2 = 2/√3 at f87a048 in G-022 and Q-027 as
+    unregistered and unreviewed. Triage is pending: nothing is retained, registered, built
+    or run, every claim is as the issue states it and not checked, and how Q-027 is divided
+    is not decided here.
+  read_through: '2027-01-01T13:47:05Z'
+  results:
+  - key: piercing-density-unit-squares
+    claim: >-
+      "If U_n is the family of all open unit squares contained in an n×n square, with
+      arbitrary orientations, then" π(U_n) = (2/√3) n² + O(n). "Here π(U_n) is the minimum
+      number of points meeting every member of U_n. Only interior hits count. Allowing
+      boundary hits gives the same leading constant." The issue calls this the
+      Bašić–Slivková conjecture and "the first question in Q-027". Its account of the proof:
+      "The main step is the lower bound. I reduce to periodic point sets, triangulate the
+      points and average over translations and rotations of a unit square. The two empty
+      circumdisks adjacent to a long Delaunay edge constrain the shapes of the neighboring
+      triangles. This gives the lower bound matching the triangular lattice construction."
+      It gives the manuscript On the optimal piercing density of unit squares
+      (papers/on-the-optimal-piercing-density-of-unit-squares.pdf), the proof outline
+      docs/piercing-density.md at its section on the plane,
+      SquarePacking/Piercing/Planar.lean#L31-L42, "density and finite bounds", and #L51-L55,
+      "limit in the original open-square convention". Read at the pin, line 31 is
+      density_eq, density 2 = 2/√3, and lines 51 to 55 are tendsto_interior: interiorNumber
+      2 n / n² tends to 2/√3 over the natural numbers. The O(n) error is not a statement of
+      those lines; it would follow from the finite bounds of the next key at L = n.
+    source: body
+    not_registered: >-
+      Triage is pending (think-mz19): the source is pinned by the issue, a commit of
+      Hakkush-07/square-packing, and not retained; the claim is stated and not checked, and
+      the first slice of the stage 4 review (think-vciu, lane-r1543) was started at the same
+      time and has not returned. It is not a result about packing unit squares in a square:
+      it is the first question of Q-027, whether π(U_n) ~ (2/√3) n², which main holds as an
+      open conjecture attributed to Bašić and Slivková (2018). Main already names this proof
+      and does not hold it: G-022's note says "Karakuş's f87a048 also reports a Lean proof
+      of rho_2 = 2/sqrt(3) (unregistered)", and Q-027's current state says "Karakuş's
+      unregistered Lean commit f87a048 (noted in G-022) reports rho_2 = 2/sqrt(3)
+      (unreviewed here". That is the "earlier version" the issue refers to:
+      SquarePacking/Piercing/Planar.lean last changed at f87a048 (12 December 2026) and the
+      manuscript at 570d273 (21 December), and the pinned commit changes no file under
+      SquarePacking/Piercing/. The watch read of f87a048 described the piercing material for
+      the owner and imported nothing. G-022's own statement is the upper estimate π(U_n) ≲
+      (2/√3) n² with π(U_n) = n² for n ≤ 7, from Bašić and Slivková (T-087, V3/C1). Whether
+      a piercing result is registered, and as an A-row, a general theorem, a revision of
+      G-022 and Q-027 or nothing, is the owner's, with the class, the rung and the credit.
+    queued: true
+    bead: think-mz19
+  - key: piercing-finite-bounds
+    claim: >-
+      "Write τ(L) and τ°(L) for the minimum counts with boundary hits allowed and with
+      interior hits required, respectively. For every real L≥1", (2/√3) max(L − √2, 0)² ≤
+      τ(L) ≤ τ°(L) ≤ ⌊2L²/√3⌋. The issue gives SquarePacking/Piercing/Planar.lean#L31-L42
+      with the density. Read at the pin, line 39 is finite_bounds: for real L ≥ 1, 2/√3 ·
+      max(L − √2, 0)² ≤ closedNumber 2 L, closedNumber 2 L ≤ interiorNumber 2 L and
+      interiorNumber 2 L ≤ ⌊(2/√3) L²⌋; it is the manuscript's theorem "Finite squares",
+      which adds "In particular, both piercing numbers are (2/√3)L² + O(L)."
+    source: body
+    not_registered: >-
+      Triage is pending (think-mz19): pinned by the issue and not retained; stated and not
+      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main
+      holds no two-sided bound on a piercing number at a general side: G-022 gives π(U_n) =
+      n² for n ≤ 7 and the upper estimate, and T-087 is the one register entry that rests on
+      piercing, Bašić and Slivková's lower bounds for s(37) and s(61) (#774). The claimed
+      bounds are for every real L ≥ 1 and so include small sides, where they can be set
+      against G-022's exact values: that comparison is stage 1's and was not made here. No
+      finite case of the register is claimed by the issue. Whether it is registered, and
+      where, is the owner's, with the class, the rung and the credit.
+    queued: true
+    bead: think-mz19
+  asks:
+  - what: >-
+      Track the piercing density of unit squares separately from Wegner's conjecture for
+      axis-parallel squares of arbitrary sizes, which Q-027 holds with it in one entry.
+    state: queued
+    source: body
+    bead: think-mz19
+    note: >-
+      A request about the record's structure and not a result: "Could we track this result
+      separately from Wegner’s conjecture for axis-parallel squares of arbitrary sizes?
+      G-022 already mentions an earlier version of the piercing result." Q-027 is one entry
+      of open-questions.yaml whose statement holds both questions, and G-023 holds the state
+      of Wegner's conjecture. Not decided here: how Q-027 is divided is the owner's, and
+      think-mz19 holds the request with the results.
+  beads:
+  - think-mz19
+  - think-vciu
+  answer_bead: think-mz19
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 1 January 2027 from the issue body (think-mz19, lane-rec0101c,
+    think-eo6m under think-pinx); the issue, opened at 13:47:05Z, had no comment when read
+    at 14:04Z, and carried the intake label, added from the jlevy account at 13:55:46Z,
+    which is its updated_at. This lane added no label and posted nothing: the
+    acknowledgement is owed. Nothing here decides a triage, a class, a rung or a credit, and
+    nothing here divides Q-027. It is one of three issues the same reporter opened within
+    twenty minutes at the same pin, with #1543 and #1544.
+
+    Which part is which. The two keys are results the issue reports as proved. The request
+    to track the result apart from Wegner's conjecture is about the record's structure and
+    is under asks. "I’d like to submit the proof below for review" is the request the review
+    lane answers.
+
+    The import bead is think-mz19, opened by this lane, unclaimed. The stage 4 review's
+    first slice is think-vciu (lane-r1543, started at 13:55Z on 1 January 2027): one build
+    at the pin for all three issues, the axioms, and the definitions and statements read
+    against Q-009, Q-026 and Q-027. It had not returned when this entry was written, and
+    nothing of it is recorded here.
+
+    The source, as stated and not checked. The issue asks: "Please pin revision `da42491`",
+    which is da42491d5415c590f08bab2ddeb1d154b51b87f9, the repository's head by `git
+    ls-remote` at 14:00Z. It links, all at that commit: the manuscript named in the first
+    key; docs/piercing-density.md at its section on piercing unit squares in the plane,
+    "proof outline"; SquarePacking/Piercing/Planar.lean at lines 31 to 42 and 51 to 55;
+    verification/Signatures.lean at lines 7848 to 7852, "Theorem statements";
+    verification/Axioms.lean at lines 8152 to 8160, "axiom checks"; and the producer's CI
+    run 53142014397, which was not read here. Read at the pin, the signature lines are two
+    examples, of density_eq and tendsto_interior, and the axiom lines print the axioms of
+    the same two; the linked lines hold no signature and no axiom check of finite_bounds.
+    The commands it gives are a clone, "git switch --detach
+    da42491d5415c590f08bab2ddeb1d154b51b87f9", "lake exe cache get" and "lake build
+    SquarePacking.Piercing.Planar"; none was run. It names no theorem of the Lean. Nothing
+    was retained, built or run: the Lean names in the keys were read here from the linked
+    files at the pin, from a blobless clone made without a checkout, by `git show` and `git
+    grep` of the statements only.
+
+    How old the cited material is, by `git log` of each path at the pin:
+    SquarePacking/Piercing/Planar.lean last changed at f87a048 (21:05:34Z on 12 December
+    2026), the manuscript at 570d273 (21 December) and docs/piercing-density.md at fb09846
+    (29 December); da42491 changes none of them and no file under SquarePacking/Piercing/.
+    So this is an issue about material the record has already read and named, now pinned at
+    a later commit and submitted for review. Whether the statements of Planar.lean's imports
+    changed between f87a048 and the pin was not read here.
+
+    The issue's own statements, quoted with their Markdown links reduced to the link text.
+    Its credit and disclosure, which is its last paragraph: "Please credit Hakan Karakuş. I
+    used ChatGPT and Codex in developing the arguments and formalizing them in Lean.
+    Independent review is welcome." Its lineage: "G-022 already mentions an earlier version
+    of the piercing result." It has no statement of what is not done, no limits section and
+    no licence statement; the repository's root holds LICENSE (Apache-2.0) and
+    LICENSE-CC-BY-4.0 at the pin. The conjecture it names is not quoted in it: it gives no
+    citation for Bašić and Slivková beyond Q-027's link, and whether the Lean density and
+    the issue's π(U_n) are the quantity their paper of 2018 conjectures about, as published,
+    is the stage 4 review's; main retains that paper
+    (basic-slivkova-2018-optimal-piercing-square).
+
+    What the same source states that the issue does not report, as stated and not checked:
+    in Planar.lean, triangular_of_eq (every periodic minimizer for closed hits is the unit
+    triangular lattice up to isometry), strict_cost_of_interior and product_lower_numeric (a
+    lower bound for the closed piercing number in dimension d ≥ 2 from the planar density);
+    and in docs/piercing-density.md a table of further rows the source itself marks "Draft":
+    bounds on ρ_3, single lattices in space, higher dimensions. The watch read of c2dc512
+    recorded the fractional bound 52/3 ≤ τ*_3(3) ≤ 18, which Q-027's current state names.
+    Whether any is an import of its own is stage 1's.
+
+    What main holds. Q-027 (open-questions.yaml, open_conjecture, actor adjacent, attributed
+    to Bojan Bašić and Anna Slivková (2018), Gerd Wegner (1965), and Marco Caoduro and
+    András Sebő (2022)), titled "Piercing asymptotic density and Wegner's conjecture for
+    arbitrary-size axis-parallel squares": whether π(U_n) ~ (2/√3) n², and whether Wegner's
+    τ ≤ 2ν − 1 holds for arbitrary-size axis-parallel squares. G-022 (general-theorems.yaml,
+    adjacent, T-087): "Piercing unit squares and rotated-square hitting/coloring bounds",
+    with the note quoted in the first key. G-023: Wegner's conjecture refuted for
+    rectangles, open for arbitrary-size squares. None of these changes in this entry's
+    change: if the claim stands, the first question of Q-027 is answered, G-022's upper
+    estimate is an equality to leading order, and the words "unregistered" and "unreviewed
+    here" in both are out of date once a review returns; revising them follows the review
+    and the owner's decision on the split.
