@@ -1,0 +1,3 @@
+REFUSED: this checker reads only tables whose side, coordinate, weight and shift denominators are powers of two
+time: real 0.008 user 0.004 sys 0.003
+exit: 2

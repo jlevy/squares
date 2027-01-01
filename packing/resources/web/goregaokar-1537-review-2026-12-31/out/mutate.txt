@@ -1,0 +1,31 @@
+slab-0 | row 45 weight lowered by 198092/67108864; a tile with slope in (0, 1/128] claims less than 1 (the search's least tile there) | 0.9998999970814272
+slab-1 | row 24 weight lowered by 281764/67108864; a tile with slope in (1/128, 1/64] claims less than 1 (the least of 4,000 random tiles there) | 0.9998999973759055
+slab-2 | row 37 weight lowered by 276362/67108864; a tile with slope in (1/64, 1/32] claims less than 1 (the search's least tile there) | 0.9998999981551009
+slab-3 | row 37 weight lowered by 137840/67108864; a tile with slope in (1/32, 1/16] claims less than 1 (the search's least tile there) | 0.999899997348471
+slab-4 | row 45 weight lowered by 603945/67108864; a tile with slope in (1/16, 1/8] claims less than 1 (the least of 4,000 random tiles there) | 0.999899998067838
+slab-5 | row 278 weight lowered by 1869336/67108864; a tile with slope in (1/8, 1/4] claims less than 1 (the least of 4,000 random tiles there) | 0.9998999986160494
+slab-6 | row 283 weight lowered by 105826/67108864; a tile with slope in (1/4, 1/2] claims less than 1 (the search's least tile there) | 0.9998999978364977
+slab-7 | row 45 weight lowered by 154564/67108864; a tile with slope in (1/2, 1] claims less than 1 (the search's least tile there) | 0.9998999986000372
+row-removed | row 283 removed | 0.9503148432071853
+shift-altered | row 702 f_pos[1] changed by 32/128 | 0.9978557522070918
+end-shortened | row 283 a_num moved inward by 1/256 | 0.9993082280802141
+interval-moved | row 402 a_num and b_num both changed by 4/256; the mass is the original's | 0.9991910113798331
+height-moved | row 402 h_num changed by -1/256; the mass is the original's | 0.999421850422579
+side-raised-256 | side 1995/256, rows unchanged | 0.9941444445042436
+side-raised-128 | side 998/128, rows unchanged | 0.9880346240350726
+threshold-raised | threshold 1001/1000; 55 * 1001/1000 is above the mass, and a known tile claims less than 1001/1000 | 1.0002326315683845
+threshold-sharp | threshold 2001/2000 = 1.0005, above the least claim of r1537_scan.py, 1.000232632 | 1.0002326315683845
+threshold-probe | threshold 10001/10000 = 1.0001, below every claim found by r1537_scan.py: a probe, not a control | 
+threshold-probe-20000 | threshold 20001/20000 = 1.00005, below every claim found by r1537_scan.py: a probe, not a control | 
+threshold-probe-100007 | threshold 100007/100000 = 1.00007, below every claim found by r1537_scan.py: a probe, not a control | 
+chirality | f_pos and f_neg exchanged in every row | 0.8944005863640212
+mass-above | row 0 weight raised by 138971/67108864: eight times the mass is 55 + 19/2147483648 | 
+mass-equal | row 9 weight raised by 750428/67108864 and row 2 by 5/67108864: eight times the mass is exactly 55 | 
+malformed-negative-weight | row 0 weight_num -1 | 
+malformed-empty-interval | row 0 a_num = b_num | 
+malformed-fractional-height | row 0 h_num not an integer | 
+malformed-missing-field | row 0 without f_neg | 
+malformed-zero-denominator | side_den 0 | 
+rows-reversed | the rows in reverse order; the table is the original, and a checker should accept it | 
+unknown-field | one extra field at the top and one in row 0; otherwise the original (strictness probe) | 
+tightest | row 404 weight lowered by 13468/67108864; the least tile found by r1537_tight.py claims less than 1 | 0.9999899977578453

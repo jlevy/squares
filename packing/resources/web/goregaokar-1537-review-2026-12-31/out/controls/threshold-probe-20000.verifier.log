@@ -1,0 +1,41 @@
+=== Directional-Selector Square-Packing Lower-Bound Verifier ===
+Witness file : /tmp/claude-0/s/759257056719/scratchpad/r1537/mut/threshold-probe-20000.json
+Target claim : s(55) >= 997/128 (7.789062500000)
+Max B&B depth: 48
+Fixed-point  : exact i128, SCALE = 2^40 = 1099511627776
+
+  [PASS] Slab 0 (Step 6): (0, 1/128]          | roots:   94864 | verified:    108434 | pruned:      0 | max_depth: 19 | uncovered:  0 | 19.208s
+  [PASS] Slab 1a (Regular): (1/128, 1/64]     | roots:     100 | verified:     92029 | pruned:      0 | max_depth: 33 | uncovered:  0 | 43.796s
+  [PASS] Slab 1b (Regular): (1/64, 1/32]      | roots:     100 | verified:     74620 | pruned:      0 | max_depth: 40 | uncovered:  0 | 32.889s
+  [PASS] Slab 1c (Regular): (1/32, 1/16]      | roots:     100 | verified:     71542 | pruned:      0 | max_depth: 38 | uncovered:  0 | 30.830s
+  [PASS] Slab 1d (Regular): (1/16, 1/8]       | roots:     100 | verified:     52955 | pruned:      0 | max_depth: 33 | uncovered:  0 | 25.424s
+  [PASS] Slab 2  (Regular): (1/8, 1/4]        | roots:     100 | verified:     37534 | pruned:      0 | max_depth: 29 | uncovered:  0 | 21.856s
+  [PASS] Slab 3  (Regular): (1/4, 1/2]        | roots:     100 | verified:     59206 | pruned:      0 | max_depth: 29 | uncovered:  0 | 34.257s
+  [PASS] Slab 4  (Regular): (1/2, 1]          | roots:     100 | verified:     90364 | pruned:      0 | max_depth: 31 | uncovered:  0 | 52.867s
+[1/2] Exact BigRational Mass Check: PASS
+  Segments        : 828 total (385 with non-zero 14-ray shifts)
+  Threshold       : 20001/20000 (1.000050000000)
+  Exact total mass: 118104096225/2147483648 (54.996505484451)
+  Target n*theta  : 220011/4000 (55.002750000000)
+  Exact margin    : 1676249379/268435456000 (0.006244515549)
+
+[2/2] Exact 3D Adaptive 8-Corner Concave B&B Verification:
+  [PASS] Slab 0 (Step 6): (0, 1/128]          | roots:   94864 | verified:    108434 | pruned:      0 | max_depth: 19 | uncovered:  0 | 19.208s
+  [PASS] Slab 1a (Regular): (1/128, 1/64]     | roots:     100 | verified:     92029 | pruned:      0 | max_depth: 33 | uncovered:  0 | 43.796s
+  [PASS] Slab 1b (Regular): (1/64, 1/32]      | roots:     100 | verified:     74620 | pruned:      0 | max_depth: 40 | uncovered:  0 | 32.889s
+  [PASS] Slab 1c (Regular): (1/32, 1/16]      | roots:     100 | verified:     71542 | pruned:      0 | max_depth: 38 | uncovered:  0 | 30.830s
+  [PASS] Slab 1d (Regular): (1/16, 1/8]       | roots:     100 | verified:     52955 | pruned:      0 | max_depth: 33 | uncovered:  0 | 25.424s
+  [PASS] Slab 2  (Regular): (1/8, 1/4]        | roots:     100 | verified:     37534 | pruned:      0 | max_depth: 29 | uncovered:  0 | 21.856s
+  [PASS] Slab 3  (Regular): (1/4, 1/2]        | roots:     100 | verified:     59206 | pruned:      0 | max_depth: 29 | uncovered:  0 | 34.257s
+  [PASS] Slab 4  (Regular): (1/2, 1]          | roots:     100 | verified:     90364 | pruned:      0 | max_depth: 31 | uncovered:  0 | 52.867s
+
+Summary:
+  Total verified boxes : 586684
+  Total pruned boxes   : 0
+  Global max B&B depth : 40
+  Total uncovered boxes: 0
+  Wall-clock runtime   : 261.129s
+
+VERDICT: VERIFIED — s(55) >= 997/128 (7.789062500000) holds with 0 uncovered boxes.
+time: real 261.135 user 260.983 sys 0.020
+exit: 0

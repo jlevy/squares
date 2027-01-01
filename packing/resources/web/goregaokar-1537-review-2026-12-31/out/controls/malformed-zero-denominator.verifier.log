@@ -1,0 +1,9 @@
+=== Directional-Selector Square-Packing Lower-Bound Verifier ===
+Witness file : /tmp/claude-0/s/759257056719/scratchpad/r1537/mut/malformed-zero-denominator.json
+Target claim : s(55) >= 997/0 (inf)
+Max B&B depth: 48
+Fixed-point  : exact i128, SCALE = 2^40 = 1099511627776
+
+VERIFICATION FAILED: invalid witness: side_num and side_den must be > 0
+time: real 0.005 user 0.000 sys 0.005
+exit: 1

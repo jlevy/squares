@@ -1,0 +1,6 @@
+r1537_cover: n = 55, side = 7.7890625, threshold (rounded up) = 1, rows = 828
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 55/1; n * threshold = 55 * 1/1; M IS NOT BELOW IT
+VERDICT: REFUSED: the mass is not below n times the threshold
+time: real 0.008 user 0.000 sys 0.007
+exit: 1

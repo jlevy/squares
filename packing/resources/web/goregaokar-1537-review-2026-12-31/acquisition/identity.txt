@@ -1,0 +1,192 @@
+head of origin when cloned: 918627f148fcee87247c8dd9df1894ff61e7906b
+pin: 67ac3f55697211c403ba742934e9b0cd943397a3
+pin date and subject: 2026-12-31T11:27:30+00:00 Merge branch 'squares-n55' into main (s(55) >= 997/128 strict world record)
+tree: 80e69a5226f017b6aec39996910947b5ada0e2c9
+commits to the pin: 52  files: 112
+commits after the pin at origin: 23
+paths changed after the pin at origin, by top folder:
+        1 .github
+        1 README.md
+       15 graphs
+        8 squares
+files of the claim changed after the pin:
+  squares/lower/n55/SHA256SUMS
+  squares/lower/n57/PROOF.md
+  squares/lower/n57/SHA256SUMS
+  squares/rust/selector-verify/src/fixed.rs
+  squares/rust/selector-verify/src/geometry.rs
+  squares/rust/selector-verify/src/lib.rs
+  squares/rust/selector-verify/src/verify.rs
+(end of list)
+tree squares/lower/n55: at the pin e0bf96c2002382167f92b4878a27810f979f296c, at the pin of issue 1526 28c6d3c7f0f28f16fb181078a300288c382da24d:squares/lower/n55
+absent
+tree squares/lower/n57: at the pin 213d5c73706b56b9167894d7740581dbf81908e0, at the pin of issue 1526 213d5c73706b56b9167894d7740581dbf81908e0
+tree squares/rust/selector-verify: at the pin 77ecd7fc5c125e317952ce10832a0b6c01b1e2c0, at the pin of issue 1526 77ecd7fc5c125e317952ce10832a0b6c01b1e2c0
+tree squares/lean: at the pin e4b8e0cba84048a691f76026a24fc2bbb054aca5, at the pin of issue 1526 24d033549f8dbdbfe9e75765c16e898e014a10c3
+tree squares/lean/Squares/Lower: at the pin c99f8ee832fa6356f99f317b650744548befeee0, at the pin of issue 1526 c99f8ee832fa6356f99f317b650744548befeee0
+blob LICENSE: at the pin 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64, at the pin of issue 1526 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64
+blob squares/lower/n57/PROOF.md: at the pin 085c473b46bdc9e6186ce02e712cd4bc46bbcf99, at the pin of issue 1526 085c473b46bdc9e6186ce02e712cd4bc46bbcf99
+blob squares/lean/Squares/Lower/Selector.lean: at the pin 2df460c14b60831b054433d5dfdbc45d3b3f1506, at the pin of issue 1526 2df460c14b60831b054433d5dfdbc45d3b3f1506
+blob squares/lean/Squares/Geometry.lean: at the pin fd7d70cc25c098d5d4a84d72510e8f5bd4470b7e, at the pin of issue 1526 fd7d70cc25c098d5d4a84d72510e8f5bd4470b7e
+blob squares/lean/lakefile.toml: at the pin 4fe0585e602e765ca01e21738c81b9f35319838c, at the pin of issue 1526 4fe0585e602e765ca01e21738c81b9f35319838c
+blob squares/lean/lake-manifest.json: at the pin 884b593ec7eb68f88b699239beea3056cf6ee228, at the pin of issue 1526 884b593ec7eb68f88b699239beea3056cf6ee228
+blob squares/lean/lean-toolchain: at the pin 27eb7cb9b55fe3ff08f63f01d77c471703db8820, at the pin of issue 1526 27eb7cb9b55fe3ff08f63f01d77c471703db8820
+changed between the pin of issue 1526 and this pin:
+ 39 files changed, 46570 insertions(+), 13 deletions(-)
+  M	.github/workflows/graphs-lean-verify.yml
+  M	.github/workflows/squares-lean-verify.yml
+  M	.github/workflows/squares-verify.yml
+  M	ATTRIBUTIONS.md
+  M	README.md
+  M	graphs/README.md
+  M	graphs/lean/Graphs.lean
+  A	graphs/lean/Graphs/Conway99/Case2G4C4.lean
+  A	graphs/lean/Graphs/Conway99/P2Turan17.lean
+  A	graphs/lean/Graphs/Conway99/P2Turan18.lean
+  M	graphs/lean/Graphs/Verify.lean
+  M	graphs/lean/README.md
+  M	squares/README.md
+  M	squares/lean/README.md
+  M	squares/lean/Squares.lean
+  A	squares/lean/Squares/Cases/N42.lean
+  M	squares/lean/Squares/Verify.lean
+  M	squares/lower/README.md
+  A	squares/lower/n42/PROOF.md
+  A	squares/lower/n42/README.md
+  A	squares/lower/n42/SHA256SUMS
+  A	squares/lower/n42/cert_n42_6.90.json
+  A	squares/lower/n42/lean_export.json
+  A	squares/lower/n55/README.md
+  A	squares/lower/n55/SHA256SUMS
+  A	squares/lower/n55/witness.json
+  M	squares/rust/README.md
+  A	squares/rust/mark-cover/Cargo.lock
+  A	squares/rust/mark-cover/Cargo.toml
+  A	squares/rust/mark-cover/src/cert.rs
+  A	squares/rust/mark-cover/src/export_lean.rs
+  A	squares/rust/mark-cover/src/geom.rs
+  A	squares/rust/mark-cover/src/lib.rs
+  A	squares/rust/mark-cover/src/main.rs
+  A	squares/rust/mark-cover/src/marks.rs
+  A	squares/rust/mark-cover/src/part1.rs
+  A	squares/rust/mark-cover/src/poly.rs
+  A	squares/rust/mark-cover/src/solver.rs
+  A	squares/rust/mark-cover/src/verify.rs
+changed under squares/lean since 620d747 (the commit of the stated Lean CI run):
+(end of list)
+files, bytes:
+  5448  ATTRIBUTIONS.md
+  11357  LICENSE
+  54959  squares/lean/Squares/Lower/Selector.lean
+  5073  squares/lower/n55/README.md
+  960  squares/lower/n55/SHA256SUMS
+  258195  squares/lower/n55/witness.json
+  23534  squares/lower/n57/PROOF.md
+  5259  squares/rust/selector-verify/Cargo.lock
+  428  squares/rust/selector-verify/Cargo.toml
+  6063  squares/rust/selector-verify/src/fixed.rs
+  12166  squares/rust/selector-verify/src/geometry.rs
+  15346  squares/rust/selector-verify/src/lib.rs
+  9066  squares/rust/selector-verify/src/main.rs
+  48783  squares/rust/selector-verify/src/verify.rs
+  6174  squares/rust/selector-verify/src/witness.rs
+sha256:
+  95ba555ddbb4105ee0c9e02d5a22062a6e1e7f9900ab09e8b8f20d3b8b098b4a  squares/lower/n55/README.md
+  76a2c1804ee4a0f509c97ff99f3b5f390bebf93fdab04681d3c1747155ad9166  squares/lower/n55/SHA256SUMS
+  54d2149e6f228fc4c19ad3e6766e5508f6c29499049e31e7d0f2ea97957fe0b8  squares/lower/n55/witness.json
+  3649b5daa012c213509fa6019240687b588e9a619e93ca7366784332ea21c47d  squares/lower/n57/PROOF.md
+  1f07c760f763b97ac1214cad7d24293a8e2579d4132210ec890216c2f16fba07  squares/rust/selector-verify/Cargo.lock
+  4b841e61f0c2436a6998cd42c0c56191dbbb7567ffb03a5cebb422fdbce26451  squares/rust/selector-verify/Cargo.toml
+  d282058814a0322793ccc4e8cda4367ea92ed94dde783d9efa6427c6913c15ee  squares/rust/selector-verify/src/fixed.rs
+  a5dac91db7893e971c5ae6a955bcb5ff552b6ad0d86db846b224242276161365  squares/rust/selector-verify/src/geometry.rs
+  4cb04a5498c4cad99a68d54d66bc634b2624a090a8c25952545a369c4d938b53  squares/rust/selector-verify/src/lib.rs
+  249f707a7704d0de89b379b91b804bdb89130734928b95930dc5ea9b69c447d2  squares/rust/selector-verify/src/main.rs
+  b4d9ea3cebb1c7605f6851016216f4b8766a757f2795ca217b9dc8d10bc4a85f  squares/rust/selector-verify/src/verify.rs
+  cee7e684ffc23795bf992503e80d93da81dd9f1fb88a433bb26c88af0934513f  squares/rust/selector-verify/src/witness.rs
+  5288b869846674bbd24dc99b2e4af72df20e6afe42ab83fa23059abd00475425  squares/lean/Squares/Geometry.lean
+  a3669b5b165132c480d62b3387bbabe9f8b95da0e07f9956c85b550d267b3f6b  squares/lean/Squares/Lower/Selector.lean
+  c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE
+  f898a1ba6c11a9bedc09d91b8a7f1408f706914806e32f64485d16dced185ae1  ATTRIBUTIONS.md
+the source's SHA256SUMS, from the repository's root:
+  squares/lower/n55/witness.json: OK
+  squares/rust/selector-verify/Cargo.toml: OK
+  squares/rust/selector-verify/Cargo.lock: OK
+  squares/rust/selector-verify/src/fixed.rs: OK
+  squares/rust/selector-verify/src/geometry.rs: OK
+  squares/rust/selector-verify/src/lib.rs: OK
+  squares/rust/selector-verify/src/main.rs: OK
+  squares/rust/selector-verify/src/verify.rs: OK
+  squares/rust/selector-verify/src/witness.rs: OK
+witness: CR bytes 0, LF bytes 19885; blob 2d5784ce9242c5082554627c8516bebb03578cde; working file hashes to blob 2d5784ce9242c5082554627c8516bebb03578cde
+licence stated in the crate: 6:license = "Apache-2.0"
+licence file, first line with a name: 1:                                 Apache License
+git status --short:
+   M squares/lower/n57/witness.json
+   M squares/upper/witnesses/n536.json
+(end of list)
+authors: Manish Goregaokar;
+other material at the pin, by folder (files):
+        1 .gitattributes
+        3 .github/workflows
+        1 .gitignore
+        1 ATTRIBUTIONS.md
+        1 LICENSE
+        1 README.md
+        1 graphs
+       35 graphs/lean
+        1 squares
+       30 squares/lean
+       13 squares/lower
+       21 squares/rust
+        3 squares/upper
+Lean files at the pin:
+  squares/lean/Squares.lean
+  squares/lean/Squares/Cases/N101.lean
+  squares/lean/Squares/Cases/N122.lean
+  squares/lean/Squares/Cases/N124.lean
+  squares/lean/Squares/Cases/N145.lean
+  squares/lean/Squares/Cases/N148.lean
+  squares/lean/Squares/Cases/N173.lean
+  squares/lean/Squares/Cases/N178.lean
+  squares/lean/Squares/Cases/N197.lean
+  squares/lean/Squares/Cases/N200.lean
+  squares/lean/Squares/Cases/N226.lean
+  squares/lean/Squares/Cases/N290.lean
+  squares/lean/Squares/Cases/N291.lean
+  squares/lean/Squares/Cases/N294.lean
+  squares/lean/Squares/Cases/N42.lean
+  squares/lean/Squares/Cases/N536.lean
+  squares/lean/Squares/Cases/N54.lean
+  squares/lean/Squares/Cases/UpperAll.lean
+  squares/lean/Squares/Geometry.lean
+  squares/lean/Squares/Lower/MarkCover.lean
+  squares/lean/Squares/Lower/Selector.lean
+  squares/lean/Squares/Upper/Interval.lean
+  squares/lean/Squares/Upper/QAlpha.lean
+  squares/lean/Squares/Upper/Sqrt2.lean
+  squares/lean/Squares/Upper/Sweep.lean
+  squares/lean/Squares/Verify.lean
+commits after the pin:
+  918627f 2026-12-31T23:31:03+00:00 Merge graphs-g8915-k2-mate: D4 K2-mate exclusion and D3/D4 vertex identities
+  8a0115e 2026-12-31T23:29:22+00:00 Formalize g8[915] D3/D4 vertex identities and D4 K2-mate exclusion
+  3ebbfd2 2026-12-31T21:38:56+00:00 Merge selector-verify-fast: 14-15x faster exact i128 selector verifier
+  41e0d5d 2026-12-31T21:38:00+00:00 Optimize selector-verify (~15x speedup, 100% exact integer arithmetic)
+  32395a6 2026-12-31T21:27:39+00:00 Merge graphs-q3-profile: unconditional Q3 outer profile & Rayleigh bound
+  8a2cbcc 2026-12-31T21:25:45+00:00 Formalize unconditional Conway-99 Q3 outer-profile and pure-Z Rayleigh bound
+  d278b14 2026-12-31T20:39:51+00:00 Merge graphs-l23-minus-e: unconditional L2(3)-e=0 & g8[915] 11->3 orbits
+  e67d557 2026-12-31T20:36:32+00:00 Formalize Conway-99 L2(3)-e impossibility and g8[915] unique P-edge collapse
+  66e0939 2026-12-31T19:06:56+00:00 Merge graphs-g8915-profile1: zero-FP g8[915] Prof1 128 P-graph classification
+  fbbda3d 2026-12-31T19:03:53+00:00 Formalize zero-FP Conway-99 g8[915] Profile 1 128 P-graph classification and e(W0,W0) <= 2
+  ff01906 2026-12-31T17:44:42+00:00 Merge graphs-g8915-profile: unique g8[915] outer profile under #L2(3)=0
+  8b7b342 2026-12-31T17:42:40+00:00 Formalize Conway-99 g8[915] = L2(3) - v unique outer-vertex profile [40, 6, 32, 13]
+  e5c9e6a 2026-12-31T15:22:00+00:00 Merge branch 'graphs-l23-g144' (L23G144.lean: zero-sym G144 11×L2(3) impossible)
+  cf9d74d 2026-12-31T15:19:08+00:00 graphs/conway99: formalize unconditional G_144 (Aut U AntiAut) 11 x L2(3) partition impossibility
+  cf87062 2026-12-31T14:57:19+00:00 Merge branch 'graphs-p2-turan-20' (P2Turan20.lean: 6/1,044 Turan, ex(7)=3, Δ<=3)
+  04486e1 2026-12-31T14:56:55+00:00 ci(graphs): match wrapped multiline #print axioms reports
+  b77e1fd 2026-12-31T14:54:09+00:00 graphs/conway99: formalize p=2 K_{1,4} counting exclusion and 6-survivor Turan classification (F_min^(20))
+  80e4da1 2026-12-31T14:04:18+00:00 Merge branch 'graphs-l23-antiaut' (L23AntiAut.lean: pure-AntiAut k×L2(3) impossible for k>=7)
+  fea6a01 2026-12-31T13:37:19+00:00 graphs/conway99: formalize zero-symmetry pure-AntiAut k x L2(3) impossibility (k >= 7)
+  207fb6a 2026-12-31T12:33:55+00:00 Merge branch 'graphs-p2-turan-19' (P2Turan19.lean: K1,5=>K1,6 & 7/1,044 Turan)
+  035dc1f 2026-12-31T12:22:37+00:00 graphs/conway99: formalize p=2 K_{1,5} => K_{1,6} and 7-survivor Turan classification (F_min^(19))
+  64e145e 2026-12-31T11:41:30+00:00 Merge graphs-class3b-gauge: Conway99 C99G 1 gauged Class-3B soundness theorem
+  e217140 2026-12-31T11:41:29+00:00 graphs/conway99: formalize C99G 1 Class-3B holonomy and Aut(H, H_w, A_TI) gauge soundness

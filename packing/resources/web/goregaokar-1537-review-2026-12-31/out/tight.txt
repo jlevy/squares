@@ -1,0 +1,4 @@
+boxes read: 8
+exact claims below the threshold of the table: 0
+  exact claim 1.000074663362 at x 2.683669281 y 3.522517586 t 1 | middle of the box 1.000100000, the checker's bound for it 1.000100000
+  exact claim 1.000100000020 at x 2.683669250 y 3.522569741 t 0.99940985 | middle of the box 1.000100000, the checker's bound for it 1.000100000

@@ -1,0 +1,8 @@
+r1537_cover: n = 55, side = 7.7890625, threshold (rounded up) = 1, rows = 828
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 118003152081/2147483648; n * threshold = 55 * 1/1; M is below it
+  UNCOVERED depth 90 bound 0.999999999989: t [0.0078125, 0.0078125000145519153] x lo (1.4979248046802241, 1.4979248046763587) hi (1.4979248046875, 1.4979248046836347) y lo (2.503037897637114, 2.5030378976427721) hi (2.5030378976516659, 2.5030378976573245)
+  [FAIL] range 1  [1/128, 1/64] fans | roots 24199 | certified 27433 | outside the wall 9 | evaluations 43945 | depth 90 | uncovered 1 | 3.2 s
+VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first)
+time: real 3.199 user 3.188 sys 0.008
+exit: 1
