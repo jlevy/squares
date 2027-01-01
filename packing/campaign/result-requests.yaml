@@ -69725,7 +69725,7 @@ issues:
       holds no bound of this form: every rectangle bound on main subtracts a constant,
       max(Δ(a), Δ(b)) ≤ 1 in G-001 and 7 in G-024, and Q-009 asks only for the multiple K =
       1. On the integer diagonal, where k² − ν(k, k) = c*(k) + 1 by the source's strict
-      count identity, growth without bound is what A-014 holds (c*(k) ≥ c k^(3/8), #1117,
+      count identity, growth without bound is A-014 on main (c*(k) ≥ c k^(3/8), #1117,
       review-audited); off the diagonal and at real sides main has nothing. No finite case
       of the register is in it (think-kqi1). The class, the rung and the credit are the
       owner's.
@@ -69749,14 +69749,14 @@ issues:
       Triage is pending (think-m0zu): pinned by the issue and not retained; stated and not
       checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main
       holds no lower bound on ab − ν(a, b) that grows with the sides away from the integer
-      diagonal. The two estimates the argument names are on main for squares and as pending
-      rows, and not in this form: the closed-rectangle estimate of order min(t, t^(3/5)) is
-      the source's uniformWaste_three_fifths, of which main holds the half-integer square
-      case (A-013, #1117, halfInteger_three_fifths), and the chord estimate below an integer
-      is the statement A-033 lists as pending review (W(k − δ) ≥ c k^(3/8) uniformly over 0
-      < δ ≤ 1/2, "plus rectangle counterparts", think-s786), whose file
+      diagonal. The two estimates the argument names are on main for squares or in a row not
+      yet reviewed, and not in this form: the closed-rectangle estimate of order min(t,
+      t^(3/5)) is the source's uniformWaste_three_fifths, whose half-integer square case is
+      A-013 on main (#1117, halfInteger_three_fifths); the chord estimate below an integer
+      is the statement of A-033, a row not yet reviewed (W(k − δ) ≥ c k^(3/8) uniformly over
+      0 < δ ≤ 1/2, "plus rectangle counterparts", think-s786), whose file
       SquarePacking/WastedSpace/BelowInteger.lean this commit changes: the watch read of
-      da42491 says how. For squares main holds that lower bound from another source, A-051
+      da42491 says how. For squares that lower bound is on main from another source, A-051
       (#1506, Xingchen Li's three-phase law, review-audited), whose G(k, δ) is at least
       k^(3/8); the argument needs it for a rectangle of real height, for which main has no
       row. The issue does not claim the bound is sharp; the source's docs/wasted-space.md
@@ -70178,9 +70178,9 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-mz19): pinned by the issue and not retained; stated and not
-      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main
-      holds no two-sided bound on a piercing number at a general side: G-022 gives π(U_n) =
-      n² for n ≤ 7 and the upper estimate, and T-087 is the one register entry that rests on
+      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main has
+      no two-sided bound on a piercing number at a general side: G-022 gives π(U_n) = n² for
+      n ≤ 7 and the upper estimate, and T-087 is the one register entry that rests on
       piercing, Bašić and Slivková's lower bounds for s(37) and s(61) (#774). The claimed
       bounds are for every real L ≥ 1 and so include small sides, where they can be set
       against G-022's exact values: that comparison is stage 1's and was not made here. No
