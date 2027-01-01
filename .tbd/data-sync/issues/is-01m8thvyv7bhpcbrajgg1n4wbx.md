@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 427
+version: 428
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -231,7 +231,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-01T22:55:54.777Z
+updated_at: 2027-01-01T22:57:19.514Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -723,3 +723,16 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   only, checked by the lane by parsing and by me on the diff; asks untouched, no split decided); reads of
   main through 88cb3069 and Mira-Cult/math through a0fc8e9. think-9au4 closed.
 - No lane running. PR 1519 still held as draft.
+
+## 1 Jan ~23:10Z
+
+- Sweeps 17:52Z to 21:52Z: nothing new. Sweep 22:52Z: two new issues by de Winter, both pinning
+  JoostdeWinter/square-packing 1b8f600: 1549 (s(188) = 14 by a selector table; says s(k^2 - 8) = k then
+  holds for every k >= 14) and 1550 (15 lower bounds with denominator 1024 for n = 37, 39, 50, 51,
+  65 to 70, 82 to 86, selector tables on non-integer boards); both "done by Claude Opus 5.6", no Lean,
+  no human review. Plus a comment on issue 1278 (22:18Z): asks that pages for n = 325 to 1024 show the
+  registered upper bounds (n = 1000 page vs T-596; n = 544, T-556) until the data file is published.
+  Label intake added to 1549 and 1550.
+- Launched: records lane think-sgy7 (lane-rec0101e), review lanes think-fsvg (lane-r1549, one core) and
+  think-0b7m (lane-r1550, two cores), 8 CPU-h each.
+- PR 1519 still held as draft.
