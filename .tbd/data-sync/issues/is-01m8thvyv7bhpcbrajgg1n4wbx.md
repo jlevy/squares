@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 409
+version: 411
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -217,10 +217,11 @@ child_order_hints:
   - is-01mb6qavk8z1vtb5jcz23aad8x
   - is-01mb6qawazzzw4n08vgyxgaxr8
   - is-01mb6qwvr0psdfjjbrsnasnd5y
+  - is-01mb7j1dtrfp58p7z2nt61gbzx
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-31T19:50:14.107Z
+updated_at: 2027-01-01T02:42:37.527Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -622,3 +623,20 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   F6 2008 note unread. Definitions read by one AI reviewer. 4.7 CPU-h. 8 owner questions.
   think-w0kt closed.
 - Running: think-w2m8 (1537 review). PR 1519 still held as draft.
+
+## 1 Jan ~02:10Z
+
+- Sweeps 19:52Z to 01:52Z: no new issue or comment; Mira-Cult/math batched (101 commits past its read).
+- PR 1540 merged (review, lane-r1537, head 99296d00, 15 success / 44 skipped, packing-required success,
+  clean, 102 new files: review-2026-12-31-goregaokar-1537-s55-selector.md + packet
+  goregaokar-1537-review-2026-12-31). Registers nothing. Witness digest as stated; verifier, PROOF.md and
+  Selector.lean byte-identical to the 1526 pin. Reporter's verifier: VERIFIED, 580,766 boxes, slab counts
+  as stated. Mass exact: M = 118104096225/2^31. New: a second checker written by the lane
+  (programs/r1537_cover.cpp, outward-rounded binary64, no shared code) decides coverage over the whole
+  domain: 880,907 boxes, 0 uncovered, same counts under g++ and clang. 31 controls: 27 non-certificates
+  refused by both; 4 valid tables accepted (one reader-strictness difference). Least claim in
+  [1.00007, 1.0000747]. Limits: second checker has one author, unread, not clean-room, same method's
+  mathematics. Source head moved past the pin with a rewritten verifier (41e0d5d, not read). Source also
+  holds unreported s(42) >= 6.9, s(536) upper, 14 Lean upper-bound files. 6.3 CPU-h. 9 owner questions.
+  think-w2m8 closed.
+- PR 1519 still held as draft.
