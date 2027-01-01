@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 420
+version: 421
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -227,7 +227,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-01T14:04:37.796Z
+updated_at: 2027-01-01T15:06:13.320Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -676,3 +676,18 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   reads of main and Mira-Cult) and review lane think-vciu (lane-r1543, branch claude/review-1543-r1543:
   one Lean build at da42491, first-slice reviews of all three, budget 14 CPU-h).
 - PR 1519 still held as draft.
+
+## 1 Jan ~15:25Z
+
+- PR 1546 merged (records, lane-rec0101c, head 4d706b76, 16 success / 43 skipped, packing-required success,
+  clean, three files): issues 1543 (3 keys, think-m0zu), 1544 (3 keys + 2 asks, think-ftt6), 1545 (2 keys
+  + 1 ask, think-mz19) at triage pending; review bead think-vciu listed. Main: Q-009 open (G-001/T-083,
+  G-024/T-427 short of it; Nagamochi Lemma 1 false, E-001); Q-026 one conjecture with both halves, cubes
+  "outside this 2D repository's verification scope"; Q-027/G-022 name the earlier unregistered Lean proof.
+  Commit da42491 (104 files): cube and piercing files are NOT new in it; new is rectangle work, incl. an
+  unreported manuscript "Sharp grid deficiency in rectangles" (c_rect* ~ (32/18^(3/8)) m^(3/8); upper
+  limit takes Hosono's band as a hypothesis). 38 files under Deficiency/ changed (proof below
+  A-049/A-050; pins unmoved); Signatures.lean loses 9 lines, Axioms.lean drops two checks.
+  No licence statement in the issues (repo: Apache-2.0 and CC BY 4.0). Reads of main and Mira-Cult/math
+  through 32838eb. think-eo6m closed.
+- Running: think-vciu (Lean track for 1543 to 1545). PR 1519 still held as draft.
