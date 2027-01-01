@@ -1,0 +1,43 @@
+{
+ "A1": [
+  "SquarePacking.WastedSpace",
+  "SquarePacking.WastedSpace.BelowInteger",
+  "SquarePacking.WastedSpace.BelowInteger.Deletions",
+  "SquarePacking.WastedSpace.TwoSided",
+  "SquarePacking.WastedSpace.Transition",
+  "SquarePacking.WastedSpace.Row",
+  "SquarePacking.Deficiency",
+  "SquarePacking.Deficiency.Asymptotics",
+  "SquarePacking.Deficiency.Rectangle",
+  "SquarePacking.Deficiency.Rectangle.Daniel",
+  "SquarePacking.Deficiency.Rectangle.Estimates",
+  "SquarePacking.Deficiency.Rectangle.Ratio",
+  "SquarePacking.Deficiency.Rectangle.Uniform",
+  "SquarePacking.Deficiency.Coefficients",
+  "SquarePacking.Deficiency.Effective.Bound",
+  "SquarePacking.Deficiency.SharpLimit",
+  "SquarePacking.Deficiency.Steps.Envelope",
+  "SquarePacking.Deficiency.Thresholds"
+ ],
+ "A2": [
+  "SquarePacking.AddingSquares",
+  "SquarePacking.Orientations",
+  "SquarePacking.Covering",
+  "SquarePacking.StripMeasure",
+  "SquarePacking.HardyLittlewood",
+  "SquarePacking.Fourier.IntegerUpperBound",
+  "SquarePacking.Fourier.RealDetectorLower",
+  "SquarePacking.Finite",
+  "SquarePacking.SquareCovering",
+  "SquarePacking.CubePacking",
+  "SquarePacking.CubePacking.Finite",
+  "SquarePacking.HypercubePacking",
+  "SquarePacking.HypercubePacking.CommonBall",
+  "SquarePacking.HypercubePacking.DimensionLimit",
+  "SquarePacking.HypercubePacking.Seven",
+  "SquarePacking.Piercing"
+ ],
+ "B": [
+  "SquarePacking.CubePacking.Asymptotics"
+ ]
+}

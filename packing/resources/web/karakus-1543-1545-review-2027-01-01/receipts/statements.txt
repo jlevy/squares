@@ -1,0 +1,406 @@
+WastedSpace.two_sided_rectangle_waste : ∃ c > 0,
+  ∀ {a b : ℝ},
+    0 < a →
+      0 < b →
+        have T := max (b * WastedSpace.leftFract a) (a * WastedSpace.leftFract b);
+        c * min T (T ^ (3 / 8)) ≤ a * b - ↑(strictRectPackingNumber a b)
+@WastedSpace.strict_rectangle_arbitrary_multiple : ∀ {K : ℝ},
+  0 < K →
+    ∃ B,
+      ∀ {a b : ℝ},
+        B ≤ a → B ≤ b → ↑(strictRectPackingNumber a b) < a * b - K * (WastedSpace.leftFract a + WastedSpace.leftFract b)
+WastedSpace.strict_rectangle_sum : ∃ B,
+  ∀ {a b : ℝ},
+    B ≤ a → B ≤ b → ↑(strictRectPackingNumber a b) < a * b - WastedSpace.leftFract a - WastedSpace.leftFract b
+WastedSpace.strict_width_waste : ∃ c > 0,
+  ∀ {a b x y : ℝ} {n : ℕ},
+    0 < a →
+      0 < b →
+        x < a →
+          y ≤ b →
+            ∀ (a_5 : Packing (Fin n) x y),
+              have t := b * WastedSpace.leftFract a;
+              c * min t (t ^ (3 / 8)) ≤ a * b - ↑n
+WastedSpace.strict_rectangle_integer_waste : ∃ c > 0,
+  ∀ {a b : ℕ}, 0 < a → 0 < b → c * max ↑a ↑b ^ (3 / 8) ≤ ↑a * ↑b - ↑(strictRectPackingNumber ↑a ↑b)
+@WastedSpace.strict_rectangle_small_defect : ∀ {a b : ℝ},
+  0 < a →
+    0 < b →
+      max (b * WastedSpace.leftFract a) (a * WastedSpace.leftFract b) ≤ 1 / 2 →
+        a * b - ↑(strictRectPackingNumber a b) =
+          b * WastedSpace.leftFract a + a * WastedSpace.leftFract b - WastedSpace.leftFract a * WastedSpace.leftFract b
+WastedSpace.leftFract_natCast : ∀ (k : ℕ), WastedSpace.leftFract ↑k = 1
+@WastedSpace.leftFract_pos : ∀ {a : ℝ}, 0 < a → 0 < WastedSpace.leftFract a
+WastedSpace.leftFract_le_one : ∀ (a : ℝ), WastedSpace.leftFract a ≤ 1
+@strictRectPackingNumber_attained : ∀ {a b : ℝ}, 0 < a → 0 < b → FitsStrictRectangle a b (strictRectPackingNumber a b)
+@packingNumber_le_strictRect : ∀ {a b x y : ℝ},
+  0 ≤ x → x < a → 0 ≤ y → y < b → packingNumber x y ≤ strictRectPackingNumber a b
+@strictRectPackingNumber_lt_area : ∀ {a b : ℝ}, 0 < a → 0 < b → ↑(strictRectPackingNumber a b) < a * b
+@strictRectPackingNumber_eq_grid : ∀ {a b : ℝ} {m n : ℕ},
+  ↑m < a → ↑n < b → a * b ≤ ↑m * ↑n + 1 → strictRectPackingNumber a b = m * n
+@strictRectPackingNumber_integer_square : ∀ {k : ℕ}, 0 < k → strictRectPackingNumber ↑k ↑k = strictPackingNumber k
+WastedSpace.minimumRectWaste_below_integer_real : ∃ c > 0,
+  ∀ {k : ℕ} {a b : ℝ}, 0 < a → 1 ≤ b → ↑k - 1 / 2 ≤ a → a < ↑k → c * b ^ (3 / 8) ≤ minimumRectWaste a b
+@uniformWaste_of_rigidity : ∀ {A : ℝ},
+  RealRectangleRigidity A →
+    ∃ c > 0,
+      (∀ (a b : ℝ),
+          0 < a →
+            0 < b →
+              c * min (rectangleBoundaryDefect a b) (rectangleBoundaryDefect a b ^ (3 / 5)) ≤ minimumRectWaste a b) ∧
+        ∀ (x : ℝ), 0 < x → c * min (x * integerDistance x) ((x * integerDistance x) ^ (3 / 5)) ≤ minimumWaste x
+@nonempty_packing_iff : ∀ {n : ℕ} {a b : ℝ}, 0 ≤ a → 0 ≤ b → (Nonempty (Packing (Fin n) a b) ↔ n ≤ packingNumber a b)
+packingNumber_attained : ∀ (a b : ℝ), Nonempty (Packing (Fin (packingNumber a b)) a b)
+@HypercubePacking.minimumSide_pow_sub_eventually : ∀ {d : ℕ},
+  2 ≤ d → ∀ (j : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, HypercubePacking.minimumSide d (k ^ d - j) = ↑k
+@HypercubePacking.minimumSide_pow_sub_one : ∀ {d k : ℕ}, 2 ≤ d → 2 ≤ k → HypercubePacking.minimumSide d (k ^ d - 1) = ↑k
+@HypercubePacking.cStar_transfer : ∀ {d : ℕ},
+  2 ≤ d → ∃ a > 0, ∀ (k : ℕ), 2 ≤ k → 1 + ⌊a * ↑(HypercubePacking.cStar 2 k)⌋₊ ≤ HypercubePacking.cStar d k
+@HypercubePacking.cStar_three_eighths : ∀ {d : ℕ},
+  2 ≤ d → ∃ c > 0, ∀ᶠ (k : ℕ) in Filter.atTop, c * ↑k ^ (3 / 8) ≤ ↑(HypercubePacking.cStar d k)
+@HypercubePacking.cStar_growth_transfer : ∀ {d : ℕ},
+  2 ≤ d →
+    ∀ {g : ℕ → ℝ},
+      (∃ b > 0, ∀ᶠ (k : ℕ) in Filter.atTop, b * g k ≤ ↑(HypercubePacking.cStar 2 k)) →
+        ∃ c > 0, ∀ᶠ (k : ℕ) in Filter.atTop, c * g k ≤ ↑(HypercubePacking.cStar d k)
+@HypercubePacking.minimumWaste_transfer : ∀ {d : ℕ},
+  2 ≤ d → ∃ C > 0, ∀ (x : ℝ), 1 ≤ x → C * HypercubePacking.minimumWaste 2 x ≤ HypercubePacking.minimumWaste d x
+@HypercubePacking.deficiency_transfer : ∀ {d : ℕ},
+  2 ≤ d →
+    ∃ C > 0,
+      (∀ (x : ℝ), 1 ≤ x → C * HypercubePacking.minimumWaste 2 x ≤ HypercubePacking.minimumWaste d x) ∧
+        ∀ (k : ℕ), 2 ≤ k → C * ↑(HypercubePacking.packingDeficiency 2 k) ≤ ↑(HypercubePacking.packingDeficiency d k)
+@HypercubePacking.le_cStar_iff : ∀ {d : ℕ} [NeZero d] {k c : ℕ},
+  0 < k → c ≤ k ^ d → (c ≤ HypercubePacking.cStar d k ↔ HypercubePacking.minimumSide d (k ^ d - c) = ↑k)
+@HypercubePacking.minimumSide_pow : ∀ {d : ℕ} [NeZero d] (k : ℕ), HypercubePacking.minimumSide d (k ^ d) = ↑k
+@HypercubePacking.minimumSide_eq_integer_iff : ∀ {d : ℕ} [NeZero d] {n k : ℕ},
+  0 < k → n ≤ k ^ d → (HypercubePacking.minimumSide d n = ↑k ↔ HypercubePacking.strictPackingNumber d k < n)
+@HypercubePacking.minimumSide_lt_iff : ∀ {d : ℕ} [NeZero d] {n : ℕ} {x : ℝ},
+  HypercubePacking.minimumSide d n < x ↔ ∃ y ∈ HypercubePacking.feasibleSides d n, y < x
+@HypercubePacking.packingDeficiency_eq_cStar_add_one : ∀ {d : ℕ} [NeZero d] {k : ℕ},
+  0 < k → HypercubePacking.packingDeficiency d k = HypercubePacking.cStar d k + 1
+@HypercubePacking.nonempty_packing_two_iff : ∀ {ι : Type u_1} {x : ℝ},
+  Nonempty (HypercubePacking.Packing 2 ι x) ↔ Nonempty (Packing ι x x)
+HypercubePacking.minimumSide_two : ∀ (n : ℕ), HypercubePacking.minimumSide 2 n = minimumSide n
+@HypercubePacking.cStar_two : ∀ {k : ℕ}, 0 < k → HypercubePacking.cStar 2 k = cStar k
+HypercubePacking.minimumWaste_two : ∀ (x : ℝ), 0 ≤ x → HypercubePacking.minimumWaste 2 x = minimumWaste x
+@HypercubePacking.UnitCube.mem_closedTile : ∀ {d : ℕ} {q : HypercubePacking.UnitCube d} {p : HypercubePacking.Point d},
+  p ∈ q.closedTile ↔ ∀ (j : Fin d), |q.coord p j| ≤ 1 / 2
+@HypercubePacking.UnitCube.mem_openTile : ∀ {d : ℕ} {q : HypercubePacking.UnitCube d} {p : HypercubePacking.Point d},
+  p ∈ q.openTile ↔ ∀ (j : Fin d), |q.coord p j| < 1 / 2
+@HypercubePacking.UnitCube.interior_closedTile : ∀ {d : ℕ} (q : HypercubePacking.UnitCube d),
+  interior q.closedTile = q.openTile
+Deficiency.cStar_three_eighths : ∃ c > 0, ∀ᶠ (k : ℕ) in Filter.atTop, c * ↑k ^ (3 / 8) ≤ ↑(cStar k)
+@gridOptimalRect_iff : ∀ {a b c : ℕ},
+  0 < a → 0 < b → (UnitSquarePacking.Conjectures.GridOptimalRect a b c ↔ c ≤ cStarRect a b)
+@packsRect_iff : ∀ {n : ℕ} {x y : ℝ}, UnitSquarePacking.Conjectures.PacksRect n x y ↔ Nonempty (Packing (Fin n) x y)
+@le_cStarRect_iff : ∀ {a b c : ℕ},
+  0 < a →
+    0 < b → (c ≤ cStarRect a b ↔ ∀ {x y : ℝ} (a_1 : Packing (Fin (a * b - c)) x y), x ≤ ↑a → y ≤ ↑b → x = ↑a ∧ y = ↑b)
+@rectangleDeficiency_le_iff : ∀ {a b c : ℕ},
+  0 < a →
+    0 < b →
+      (rectangleDeficiency a b ≤ c ↔
+        ∃ x y, 0 < x ∧ 0 < y ∧ x ≤ ↑a ∧ y ≤ ↑b ∧ (x < ↑a ∨ y < ↑b) ∧ Nonempty (Packing (Fin (a * b - c)) x y))
+@Deficiency.rectangleDeficiency_stabilizes : ∀ {b : ℕ},
+  0 < b →
+    ∃ d,
+      IsLeast {n | ∃ w, 0 < w ∧ horizontalDeficiency w b = n} d ∧
+        ∀ᶠ (a : ℕ) in Filter.atTop,
+          rectangleDeficiency a b = d ∧ horizontalDeficiency a b = d ∧ d < horizontalDeficiency b a
+@Deficiency.cStarRect_stabilizes : ∀ {b : ℕ}, 0 < b → ∃ c, ∀ᶠ (a : ℕ) in Filter.atTop, cStarRect a b = c
+Deficiency.cStarRect_three_eighths_theta : (fun p => ↑(cStarRect p.1 p.2)) =Θ[Filter.atTop] fun p =>
+  ↑(min p.1 p.2) ^ (3 / 8)
+Piercing.Planar.density_eq : Piercing.density 2 = 2 / √3
+@Piercing.Planar.finite_bounds : ∀ {L : ℝ},
+  1 ≤ L →
+    2 / √3 * max (L - √2) 0 ^ 2 ≤ ↑(Piercing.closedNumber 2 L) ∧
+      Piercing.closedNumber 2 L ≤ Piercing.interiorNumber 2 L ∧ Piercing.interiorNumber 2 L ≤ ⌊2 / √3 * L ^ 2⌋₊
+Piercing.Planar.tendsto_interior : Filter.Tendsto (fun n => ↑(Piercing.interiorNumber 2 ↑n) / ↑n ^ 2) Filter.atTop
+  (nhds (2 / √3))
+@Piercing.Planar.periodic_triangulation : ∀ {P : Piercing.PeriodicCover 2} {r : ℝ},
+  4 < r → P.GridCell r → ∃ M, M.FiniteEuler
+@Piercing.Planar.product_lower_numeric : ∀ {d : ℕ} {L : ℝ},
+  2 ≤ d → 1 < L → ↑(⌈L⌉₊ - 1) ^ (d - 2) * (2 / √3) * max (L - √2) 0 ^ 2 ≤ ↑(Piercing.closedNumber d L)
+@Piercing.Planar.triangular_of_eq : ∀ {P : Piercing.PeriodicCover 2},
+  P.cost = 2 / √3 → Piercing.Planar.IsTriangular (Piercing.Planar.marked P)
+@Piercing.Planar.strict_cost_of_interior : ∀ {P : Piercing.PeriodicCover 2},
+  (∀ (q : HypercubePacking.UnitCube 2), ∃ p ∈ Piercing.Planar.marked P, p ∈ q.openTile) → 2 / √3 < P.cost
+Piercing.Planar.density_upper : Piercing.density 2 ≤ 2 / √3
+Piercing.density_bounds : ∀ (d : ℕ) {L : ℝ},
+  1 ≤ L →
+    Piercing.density d * max (L - √↑d) 0 ^ d ≤ ↑(Piercing.closedNumber d L) ∧
+      Piercing.closedNumber d L ≤ Piercing.interiorNumber d L ∧
+        Piercing.interiorNumber d L ≤ ⌊Piercing.density d * L ^ d⌋₊
+Piercing.tendsto_closed_density : ∀ (d : ℕ),
+  Filter.Tendsto (fun L => ↑(Piercing.closedNumber d L) / L ^ d) Filter.atTop (nhds (Piercing.density d))
+Piercing.tendsto_interior_density : ∀ (d : ℕ),
+  Filter.Tendsto (fun L => ↑(Piercing.interiorNumber d L) / L ^ d) Filter.atTop (nhds (Piercing.density d))
+Piercing.closedNumber_attained : ∀ (d : ℕ) (L : ℝ), ∃ S, Piercing.IsUnavoidable L S ∧ S.card = Piercing.closedNumber d L
+Piercing.interiorNumber_attained : ∀ (d : ℕ) (L : ℝ),
+  ∃ S, Piercing.IsInteriorUnavoidable L S ∧ S.card = Piercing.interiorNumber d L
+Piercing.closedNumber_le_interiorNumber : ∀ (d : ℕ) (L : ℝ), Piercing.closedNumber d L ≤ Piercing.interiorNumber d L
+@Piercing.interiorNumber_le_closedNumber : ∀ {x L : ℝ} (d : ℕ),
+  0 ≤ x → x < L → Piercing.interiorNumber d x ≤ Piercing.closedNumber d L
+@Piercing.density_le_periodic : ∀ {d : ℕ} (P : Piercing.PeriodicCover d), Piercing.density d ≤ P.cost
+@Piercing.packing_le_interiorNumber : ∀ {d : ℕ} {L : ℝ} {ι : Type u_1} [inst : Fintype ι]
+  (P : HypercubePacking.Packing d ι L), Fintype.card ι ≤ Piercing.interiorNumber d L
+WastedSpace.two_sided_rectangle_waste : ∃ c > (0 : ℝ),
+  ∀ {a b : ℝ},
+    (0 : ℝ) < a →
+      (0 : ℝ) < b →
+        have T := max (b * WastedSpace.leftFract a) (a * WastedSpace.leftFract b);
+        c * min T (T ^ (3 / 8 : ℝ)) ≤ a * b - (↑(strictRectPackingNumber a b) : ℝ)
+@WastedSpace.strict_rectangle_arbitrary_multiple : ∀ {K : ℝ},
+  (0 : ℝ) < K →
+    ∃ B,
+      ∀ {a b : ℝ},
+        B ≤ a →
+          B ≤ b → (↑(strictRectPackingNumber a b) : ℝ) < a * b - K * (WastedSpace.leftFract a + WastedSpace.leftFract b)
+WastedSpace.strict_rectangle_sum : ∃ B,
+  ∀ {a b : ℝ},
+    B ≤ a → B ≤ b → (↑(strictRectPackingNumber a b) : ℝ) < a * b - WastedSpace.leftFract a - WastedSpace.leftFract b
+WastedSpace.strict_width_waste : ∃ c > (0 : ℝ),
+  ∀ {a b x y : ℝ} {n : ℕ},
+    (0 : ℝ) < a →
+      (0 : ℝ) < b →
+        x < a →
+          y ≤ b →
+            ∀ (a_5 : Packing (Fin n) x y),
+              have t := b * WastedSpace.leftFract a;
+              c * min t (t ^ (3 / 8 : ℝ)) ≤ a * b - (↑n : ℝ)
+WastedSpace.strict_rectangle_integer_waste : ∃ c > (0 : ℝ),
+  ∀ {a b : ℕ},
+    (0 : ℕ) < a →
+      (0 : ℕ) < b →
+        c * max (↑a : ℝ) (↑b : ℝ) ^ (3 / 8 : ℝ) ≤
+          (↑a : ℝ) * (↑b : ℝ) - (↑(strictRectPackingNumber (↑a : ℝ) (↑b : ℝ)) : ℝ)
+@WastedSpace.strict_rectangle_small_defect : ∀ {a b : ℝ},
+  (0 : ℝ) < a →
+    (0 : ℝ) < b →
+      max (b * WastedSpace.leftFract a) (a * WastedSpace.leftFract b) ≤ (1 / 2 : ℝ) →
+        a * b - (↑(strictRectPackingNumber a b) : ℝ) =
+          b * WastedSpace.leftFract a + a * WastedSpace.leftFract b - WastedSpace.leftFract a * WastedSpace.leftFract b
+@HypercubePacking.minimumSide_pow_sub_eventually : ∀ {d : ℕ},
+  (2 : ℕ) ≤ d → ∀ (j : ℕ), ∀ᶠ (k : ℕ) in Filter.atTop, HypercubePacking.minimumSide d (k ^ d - j) = (↑k : ℝ)
+@HypercubePacking.minimumSide_pow_sub_one : ∀ {d k : ℕ},
+  (2 : ℕ) ≤ d → (2 : ℕ) ≤ k → HypercubePacking.minimumSide d (k ^ d - (1 : ℕ)) = (↑k : ℝ)
+@HypercubePacking.cStar_transfer : ∀ {d : ℕ},
+  (2 : ℕ) ≤ d →
+    ∃ a > (0 : ℝ),
+      ∀ (k : ℕ), (2 : ℕ) ≤ k → (1 : ℕ) + ⌊a * (↑(HypercubePacking.cStar (2 : ℕ) k) : ℝ)⌋₊ ≤ HypercubePacking.cStar d k
+@HypercubePacking.cStar_three_eighths : ∀ {d : ℕ},
+  (2 : ℕ) ≤ d →
+    ∃ c > (0 : ℝ), ∀ᶠ (k : ℕ) in Filter.atTop, c * (↑k : ℝ) ^ (3 / 8 : ℝ) ≤ (↑(HypercubePacking.cStar d k) : ℝ)
+@HypercubePacking.minimumWaste_transfer : ∀ {d : ℕ},
+  (2 : ℕ) ≤ d →
+    ∃ C > (0 : ℝ),
+      ∀ (x : ℝ), (1 : ℝ) ≤ x → C * HypercubePacking.minimumWaste (2 : ℕ) x ≤ HypercubePacking.minimumWaste d x
+@HypercubePacking.le_cStar_iff : ∀ {d : ℕ} [NeZero d] {k c : ℕ},
+  (0 : ℕ) < k → c ≤ k ^ d → (c ≤ HypercubePacking.cStar d k ↔ HypercubePacking.minimumSide d (k ^ d - c) = (↑k : ℝ))
+Deficiency.cStar_three_eighths : ∃ c > (0 : ℝ),
+  ∀ᶠ (k : ℕ) in Filter.atTop, c * (↑k : ℝ) ^ (3 / 8 : ℝ) ≤ (↑(cStar k) : ℝ)
+@Deficiency.rectangleDeficiency_stabilizes : ∀ {b : ℕ},
+  (0 : ℕ) < b →
+    ∃ d,
+      IsLeast {n | ∃ w, (0 : ℕ) < w ∧ horizontalDeficiency w b = n} d ∧
+        ∀ᶠ (a : ℕ) in Filter.atTop,
+          rectangleDeficiency a b = d ∧ horizontalDeficiency a b = d ∧ d < horizontalDeficiency b a
+@Deficiency.cStarRect_stabilizes : ∀ {b : ℕ}, (0 : ℕ) < b → ∃ c, ∀ᶠ (a : ℕ) in Filter.atTop, cStarRect a b = c
+@gridOptimalRect_iff : ∀ {a b c : ℕ},
+  (0 : ℕ) < a → (0 : ℕ) < b → (UnitSquarePacking.Conjectures.GridOptimalRect a b c ↔ c ≤ cStarRect a b)
+Piercing.Planar.density_eq : Piercing.density (2 : ℕ) = (2 : ℝ) / √(3 : ℝ)
+@Piercing.Planar.finite_bounds : ∀ {L : ℝ},
+  (1 : ℝ) ≤ L →
+    (2 : ℝ) / √(3 : ℝ) * max (L - √(2 : ℝ)) (0 : ℝ) ^ (2 : ℕ) ≤ (↑(Piercing.closedNumber (2 : ℕ) L) : ℝ) ∧
+      Piercing.closedNumber (2 : ℕ) L ≤ Piercing.interiorNumber (2 : ℕ) L ∧
+        Piercing.interiorNumber (2 : ℕ) L ≤ ⌊(2 : ℝ) / √(3 : ℝ) * L ^ (2 : ℕ)⌋₊
+Piercing.Planar.tendsto_interior : Filter.Tendsto
+  (fun n => (↑(Piercing.interiorNumber (2 : ℕ) (↑n : ℝ)) : ℝ) / (↑n : ℝ) ^ (2 : ℕ)) Filter.atTop
+  (nhds ((2 : ℝ) / √(3 : ℝ)))
+Piercing.density_bounds : ∀ (d : ℕ) {L : ℝ},
+  (1 : ℝ) ≤ L →
+    Piercing.density d * max (L - √(↑d : ℝ)) (0 : ℝ) ^ d ≤ (↑(Piercing.closedNumber d L) : ℝ) ∧
+      Piercing.closedNumber d L ≤ Piercing.interiorNumber d L ∧
+        Piercing.interiorNumber d L ≤ ⌊Piercing.density d * L ^ d⌋₊
+def SquarePacking.WastedSpace.leftFract : ℝ → ℝ :=
+fun a => a + (1 : ℝ) - ↑⌈a⌉₊
+def SquarePacking.FitsStrictRectangle : ℝ → ℝ → ℕ → Prop :=
+fun a b n => ∃ x y, (0 : ℝ) ≤ x ∧ x < a ∧ (0 : ℝ) ≤ y ∧ y < b ∧ Nonempty (Packing (Fin n) x y)
+def SquarePacking.strictRectPackingNumber : ℝ → ℝ → ℕ :=
+fun a b => Nat.findGreatest (FitsStrictRectangle a b) (packingNumber a b)
+def SquarePacking.packingNumber : ℝ → ℝ → ℕ :=
+fun a b => Nat.findGreatest (fun n => Nonempty (Packing (Fin n) a b)) ⌊a * b⌋₊
+structure SquarePacking.Packing.{u_1} (ι : Type u_1) (a b : ℝ) : Type u_1
+number of parameters: 3
+fields:
+  SquarePacking.Packing.tile : ι → UnitSquare
+  SquarePacking.Packing.contained : ∀ (i : ι), (self.tile i).closedTile ⊆ rect a b
+  SquarePacking.Packing.disjoint : Pairwise fun i j => Disjoint (self.tile i).openTile (self.tile j).openTile
+constructor:
+  SquarePacking.Packing.mk.{u_1} {ι : Type u_1} {a b : ℝ} (tile : ι → UnitSquare)
+    (contained : ∀ (i : ι), (tile i).closedTile ⊆ rect a b)
+    (disjoint : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) : Packing ι a b
+structure SquarePacking.UnitSquare : Type
+number of parameters: 0
+fields:
+  SquarePacking.UnitSquare.center : Point
+  SquarePacking.UnitSquare.angle : ℝ
+constructor:
+  SquarePacking.UnitSquare.mk (center : Point) (angle : ℝ) : UnitSquare
+def SquarePacking.UnitSquare.coord : UnitSquare → Point → Point :=
+fun q p =>
+  ((p.1 - q.center.1) * Real.cos q.angle + (p.2 - q.center.2) * Real.sin q.angle,
+    -(p.1 - q.center.1) * Real.sin q.angle + (p.2 - q.center.2) * Real.cos q.angle)
+def SquarePacking.UnitSquare.closedTile : UnitSquare → Set Point :=
+fun q => q.coord ⁻¹' Set.Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ) ×ˢ Set.Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ)
+def SquarePacking.UnitSquare.openTile : UnitSquare → Set Point :=
+fun q => q.coord ⁻¹' Set.Ioo (-(1 / 2 : ℝ)) (1 / 2 : ℝ) ×ˢ Set.Ioo (-(1 / 2 : ℝ)) (1 / 2 : ℝ)
+def SquarePacking.rect : ℝ → ℝ → Set Point :=
+fun a b => Set.Icc (0 : ℝ) a ×ˢ Set.Icc (0 : ℝ) b
+def SquarePacking.minimumRectWaste : ℝ → ℝ → ℝ :=
+fun a b => a * b - ↑(packingNumber a b)
+def SquarePacking.integerDistance : ℝ → ℝ :=
+fun x => |x - ↑(round x)|
+def SquarePacking.rectangleBoundaryDefect : ℝ → ℝ → ℝ :=
+fun a b => max (a * integerDistance b) (b * integerDistance a)
+@[reducible] def SquarePacking.HypercubePacking.Point : ℕ → Type :=
+fun d => Fin d → ℝ
+@[reducible] def SquarePacking.HypercubePacking.Euclidean : ℕ → Type :=
+fun d => EuclideanSpace ℝ (Fin d)
+def SquarePacking.HypercubePacking.container : (d : ℕ) → ℝ → Set (HypercubePacking.Point d) :=
+fun d x => Set.Icc (0 : HypercubePacking.Point d) fun x_1 => x
+structure SquarePacking.HypercubePacking.UnitCube (d : ℕ) : Type
+number of parameters: 1
+fields:
+  SquarePacking.HypercubePacking.UnitCube.center : HypercubePacking.Point d
+  SquarePacking.HypercubePacking.UnitCube.orientation : HypercubePacking.Euclidean d ≃ₗᵢ[ℝ] HypercubePacking.Euclidean d
+constructor:
+  SquarePacking.HypercubePacking.UnitCube.mk {d : ℕ} (center : HypercubePacking.Point d)
+    (orientation : HypercubePacking.Euclidean d ≃ₗᵢ[ℝ] HypercubePacking.Euclidean d) : HypercubePacking.UnitCube d
+def SquarePacking.HypercubePacking.UnitCube.frame : {d : ℕ} →
+  HypercubePacking.UnitCube d → HypercubePacking.Point d ≃L[ℝ] HypercubePacking.Point d :=
+fun {d} q =>
+  have e := PiLp.continuousLinearEquiv (2 : ENNReal) ℝ fun x => ℝ;
+  (e.symm.trans ↑q.orientation.symm).trans e
+def SquarePacking.HypercubePacking.UnitCube.coord : {d : ℕ} →
+  HypercubePacking.UnitCube d → HypercubePacking.Point d → HypercubePacking.Point d :=
+fun {d} q p => q.frame (p - q.center)
+def SquarePacking.HypercubePacking.UnitCube.closedTile : {d : ℕ} →
+  HypercubePacking.UnitCube d → Set (HypercubePacking.Point d) :=
+fun {d} q => q.coord ⁻¹' Set.Icc (fun x => -(1 / 2 : ℝ)) fun x => (1 / 2 : ℝ)
+def SquarePacking.HypercubePacking.UnitCube.openTile : {d : ℕ} →
+  HypercubePacking.UnitCube d → Set (HypercubePacking.Point d) :=
+fun {d} q => q.coord ⁻¹' Set.univ.pi fun x => Set.Ioo (-(1 / 2 : ℝ)) (1 / 2 : ℝ)
+structure SquarePacking.HypercubePacking.Packing.{u_1} (d : ℕ) (ι : Type u_1) (x : ℝ) : Type u_1
+number of parameters: 3
+fields:
+  SquarePacking.HypercubePacking.Packing.tile : ι → HypercubePacking.UnitCube d
+  SquarePacking.HypercubePacking.Packing.contained : ∀ (i : ι),
+      (self.tile i).closedTile ⊆ HypercubePacking.container d x
+  SquarePacking.HypercubePacking.Packing.disjoint : Pairwise fun i j =>
+      Disjoint (self.tile i).openTile (self.tile j).openTile
+constructor:
+  SquarePacking.HypercubePacking.Packing.mk.{u_1} {d : ℕ} {ι : Type u_1} {x : ℝ}
+    (tile : ι → HypercubePacking.UnitCube d)
+    (contained : ∀ (i : ι), (tile i).closedTile ⊆ HypercubePacking.container d x)
+    (disjoint : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) : HypercubePacking.Packing d ι x
+def SquarePacking.HypercubePacking.feasibleSides : ℕ → ℕ → Set ℝ :=
+fun d n => {x | (0 : ℝ) ≤ x ∧ Nonempty (HypercubePacking.Packing d (Fin n) x)}
+def SquarePacking.HypercubePacking.minimumSide : ℕ → ℕ → ℝ :=
+fun d n => sInf (HypercubePacking.feasibleSides d n)
+def SquarePacking.HypercubePacking.packingNumber : ℕ → ℝ → ℕ :=
+fun d x => Nat.findGreatest (fun n => Nonempty (HypercubePacking.Packing d (Fin n) x)) ⌊x ^ d⌋₊
+def SquarePacking.HypercubePacking.minimumWaste : ℕ → ℝ → ℝ :=
+fun d x => x ^ d - ↑(HypercubePacking.packingNumber d x)
+def SquarePacking.HypercubePacking.strictPackingNumber : ℕ → ℕ → ℕ :=
+fun d k => Nat.findGreatest (fun n => HypercubePacking.minimumSide d n < ↑k) (k ^ d)
+def SquarePacking.HypercubePacking.packingDeficiency : ℕ → ℕ → ℕ :=
+fun d k => k ^ d - HypercubePacking.strictPackingNumber d k
+def SquarePacking.HypercubePacking.cStar : ℕ → ℕ → ℕ :=
+fun d k => HypercubePacking.packingDeficiency d k - (1 : ℕ)
+def SquarePacking.feasibleSides : ℕ → Set ℝ :=
+fun n => {x | (0 : ℝ) ≤ x ∧ Nonempty (Packing (Fin n) x x)}
+def SquarePacking.minimumSide : ℕ → ℝ :=
+fun n => sInf (feasibleSides n)
+def SquarePacking.strictPackingNumber : ℕ → ℕ :=
+fun k => Nat.findGreatest (fun n => minimumSide n < ↑k) (k ^ (2 : ℕ))
+def SquarePacking.packingDeficiency : ℕ → ℕ :=
+fun k => k ^ (2 : ℕ) - strictPackingNumber k
+def SquarePacking.cStar : ℕ → ℕ :=
+fun k => Nat.findGreatest (fun c => minimumSide (k ^ (2 : ℕ) - c) = ↑k) (k ^ (2 : ℕ))
+def SquarePacking.Packing.StrictlyCompressed.{u_1} : {ι : Type u_1} → {a b : ℝ} → Packing ι a b → Prop :=
+fun {ι} {a b} P => ∃ x, (0 : ℝ) < x ∧ x < a ∧ ∀ (i : ι), (P.tile i).closedTile ⊆ rect x b
+def SquarePacking.compressedPackingNumber : ℕ → ℕ → ℕ :=
+fun a b => Nat.findGreatest (fun n => ∃ P, P.StrictlyCompressed) (a * b)
+def SquarePacking.horizontalDeficiency : ℕ → ℕ → ℕ :=
+fun a b => a * b - compressedPackingNumber a b
+def SquarePacking.rectangleDeficiency : ℕ → ℕ → ℕ :=
+fun a b => min (horizontalDeficiency a b) (horizontalDeficiency b a)
+def SquarePacking.cStarRect : ℕ → ℕ → ℕ :=
+fun a b => rectangleDeficiency a b - (1 : ℕ)
+def UnitSquarePacking.Conjectures.PacksRect : ℕ → ℝ → ℝ → Prop :=
+fun n a b =>
+  ∃ c θ,
+    (∀ (i : Fin n), UnitSquarePacking.unitSq (c i) (θ i) ⊆ Set.Icc (0 : ℝ) a ×ˢ Set.Icc (0 : ℝ) b) ∧
+      Pairwise fun i j =>
+        Disjoint (interior (UnitSquarePacking.unitSq (c i) (θ i))) (interior (UnitSquarePacking.unitSq (c j) (θ j)))
+def UnitSquarePacking.Conjectures.GridOptimalRect : ℕ → ℕ → ℕ → Prop :=
+fun a b c =>
+  ∀ (a' b' : ℝ), UnitSquarePacking.Conjectures.PacksRect (a * b - c) a' b' → a' ≤ ↑a → b' ≤ ↑b → a' = ↑a ∧ b' = ↑b
+def UnitSquarePacking.Conjectures.RectMonotone : Prop :=
+∀ (a b c : ℕ),
+  (1 : ℕ) ≤ a →
+    (1 : ℕ) ≤ b →
+      UnitSquarePacking.Conjectures.GridOptimalRect a b c →
+        UnitSquarePacking.Conjectures.GridOptimalRect (a + (1 : ℕ)) b c
+def UnitSquarePacking.Conjectures.CubePacks : ℕ → ℝ → Prop :=
+fun n s =>
+  ∃ e,
+    (Pairwise fun i j =>
+        Disjoint
+          (⇑(e i) '' {p | ∀ (t : Fin (3 : ℕ)), (0 : (fun x => ℝ) t) < p.ofLp t ∧ p.ofLp t < (1 : (fun x => ℝ) t)})
+          (⇑(e j) '' {p | ∀ (t : Fin (3 : ℕ)), (0 : (fun x => ℝ) t) < p.ofLp t ∧ p.ofLp t < (1 : (fun x => ℝ) t)})) ∧
+      ∀ (i : Fin n),
+        ⇑(e i) '' {p | ∀ (t : Fin (3 : ℕ)), (0 : (fun x => ℝ) t) < p.ofLp t ∧ p.ofLp t < (1 : (fun x => ℝ) t)} ⊆
+          {p | ∀ (t : Fin (3 : ℕ)), (0 : (fun x => ℝ) t) < p.ofLp t ∧ p.ofLp t < s}
+def UnitSquarePacking.Conjectures.CubesGridOptimal : Prop :=
+∀ (c : ℕ), ∃ K, ∀ k ≥ K, ∀ (s : ℝ), UnitSquarePacking.Conjectures.CubePacks (k ^ (3 : ℕ) - c) s → ↑k ≤ s
+def SquarePacking.Piercing.IsUnavoidable : {d : ℕ} → ℝ → Finset (HypercubePacking.Point d) → Prop :=
+fun {d} L S =>
+  ∀ (q : HypercubePacking.UnitCube d), q.closedTile ⊆ HypercubePacking.container d L → ∃ p ∈ S, p ∈ q.closedTile
+def SquarePacking.Piercing.IsInteriorUnavoidable : {d : ℕ} → ℝ → Finset (HypercubePacking.Point d) → Prop :=
+fun {d} L S =>
+  ∀ (q : HypercubePacking.UnitCube d), q.closedTile ⊆ HypercubePacking.container d L → ∃ p ∈ S, p ∈ q.openTile
+def SquarePacking.Piercing.closedNumber : ℕ → ℝ → ℕ :=
+fun d L => sInf {n | ∃ S, Piercing.IsUnavoidable L S ∧ S.card = n}
+def SquarePacking.Piercing.interiorNumber : ℕ → ℝ → ℕ :=
+fun d L => sInf {n | ∃ S, Piercing.IsInteriorUnavoidable L S ∧ S.card = n}
+def SquarePacking.Piercing.ratios : ℕ → Set ℝ :=
+fun d => (fun L => ↑(Piercing.closedNumber d L) / L ^ d) '' Set.Ici (1 : ℝ)
+def SquarePacking.Piercing.density : ℕ → ℝ :=
+fun d => sSup (Piercing.ratios d)
+structure SquarePacking.Piercing.PeriodicCover (d : ℕ) : Type
+number of parameters: 1
+fields:
+  SquarePacking.Piercing.PeriodicCover.periods : AddSubgroup (HypercubePacking.Point d)
+  SquarePacking.Piercing.PeriodicCover.countable : Countable ↥self.periods
+  SquarePacking.Piercing.PeriodicCover.cell : Set (HypercubePacking.Point d)
+  SquarePacking.Piercing.PeriodicCover.fundamental : MeasureTheory.IsAddFundamentalDomain (↥self.periods) self.cell
+      MeasureTheory.volume
+  SquarePacking.Piercing.PeriodicCover.positive : (0 : ENNReal) < MeasureTheory.volume self.cell
+  SquarePacking.Piercing.PeriodicCover.finite : MeasureTheory.volume self.cell < ⊤
+  SquarePacking.Piercing.PeriodicCover.marks : Finset (HypercubePacking.Point d)
+  SquarePacking.Piercing.PeriodicCover.hit : ∀ (q : HypercubePacking.UnitCube d),
+      ∃ p ∈ self.marks, ∃ v, p + ↑v ∈ q.closedTile
+constructor:
+  SquarePacking.Piercing.PeriodicCover.mk {d : ℕ} (periods : AddSubgroup (HypercubePacking.Point d))
+    (countable : Countable ↥periods) (cell : Set (HypercubePacking.Point d))
+    (fundamental : MeasureTheory.IsAddFundamentalDomain (↥periods) cell MeasureTheory.volume)
+    (positive : (0 : ENNReal) < MeasureTheory.volume cell) (finite : MeasureTheory.volume cell < ⊤)
+    (marks : Finset (HypercubePacking.Point d))
+    (hit : ∀ (q : HypercubePacking.UnitCube d), ∃ p ∈ marks, ∃ v, p + ↑v ∈ q.closedTile) : Piercing.PeriodicCover d
+def SquarePacking.Piercing.PeriodicCover.cost : {d : ℕ} → Piercing.PeriodicCover d → ℝ :=
+fun {d} P => ↑P.marks.card / (MeasureTheory.volume P.cell).toReal
+def SquarePacking.Piercing.PeriodicCover.GridCell : {d : ℕ} → Piercing.PeriodicCover d → ℝ → Prop :=
+fun {d} P r => P.periods = (Piercing.gridPeriods d r).range ∧ P.cell = Piercing.cellBox d r ∧ ∀ p ∈ P.marks, p ∈ P.cell

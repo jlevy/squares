@@ -1,0 +1,6 @@
+'SquarePacking.WastedSpace.strict_rectangle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+OUT/control-guard-mutant.lean:4:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'SquarePacking.WastedSpace.strict_rectangle_sum' depends on axioms:
+-     [propext, Classical.choice]
++ info: 'SquarePacking.WastedSpace.strict_rectangle_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

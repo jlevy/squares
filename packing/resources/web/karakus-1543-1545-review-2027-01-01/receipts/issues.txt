@@ -1,0 +1,37 @@
+repository: jlevy/squares
+read: 2027-01-01, by gh api repos/jlevy/squares/issues/NUMBER, once each
+author of all three: Hakkush-07
+bodies retained: no
+
+issue: 1543
+title: Two-sided rectangle waste without Nagamochi’s Lemma 1 (Q-009)
+state: open
+created_at: 2027-01-01T13:27:17Z
+updated_at: 2027-01-01T13:55:44Z
+labels when read: intake
+comments when read: 0
+body_characters: 3319
+body_utf8_bytes: 3326
+body_sha256: d66d8dd394d2f56ee03412678a789ba38a88d5319f4ae082e86b7ac375de1006
+
+issue: 1544
+title: Split Q-026 and record the fixed-deletion proof for cubes
+state: open
+created_at: 2027-01-01T13:41:25Z
+updated_at: 2027-01-01T13:55:45Z
+labels when read: intake
+comments when read: 0
+body_characters: 4135
+body_utf8_bytes: 4149
+body_sha256: bd5f17e4bf6f3f02fd1c9f901c0fdd7b4d4545f5efa4bb918136067a63fdb35e
+
+issue: 1545
+title: Sharp piercing density for unit squares (Bašić–Slivková conjecture, Q-027)
+state: open
+created_at: 2027-01-01T13:47:05Z
+updated_at: 2027-01-01T13:55:46Z
+labels when read: intake
+comments when read: 0
+body_characters: 3019
+body_utf8_bytes: 3031
+body_sha256: ee36191b23d7e96c01d96fd8c447837e7e239f67b79ead059d72911981c31853

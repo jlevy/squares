@@ -1,0 +1,311 @@
+{
+ "pin": "da42491d5415c590f08bab2ddeb1d154b51b87f9",
+ "escape_tokens": [
+  "sorry",
+  "admit",
+  "axiom",
+  "native_decide",
+  "unsafe",
+  "implemented_by",
+  "extern",
+  "opaque",
+  "partial",
+  "csimp",
+  "ofReduceBool",
+  "reduceBool",
+  "trustCompiler",
+  "skipKernelTC",
+  "run_cmd",
+  "run_elab",
+  "run_meta",
+  "#eval",
+  "elab",
+  "elab_rules",
+  "macro",
+  "macro_rules",
+  "syntax",
+  "notation",
+  "infixl",
+  "infixr",
+  "infix",
+  "prefix",
+  "postfix",
+  "initialize",
+  "builtin_initialize",
+  "declare_syntax_cat",
+  "+native",
+  "unseal",
+  "irreducible_def",
+  "simproc",
+  "register_option",
+  "attribute [-"
+ ],
+ "scopes": {
+  "whole_tree": {
+   "files": 2972,
+   "lines": 360793,
+   "escape": {
+    "run_cmd": 1,
+    "elab": 1,
+    "macro": 2,
+    "notation": 12,
+    "infixr": 2,
+    "infix": 1
+   },
+   "info": {
+    "instance": 55,
+    "private": 2900,
+    "local notation": 12,
+    "scoped notation": 0,
+    "set_option": 114,
+    "decide": 1553,
+    "bv_decide": 0,
+    "norm_num": 4018,
+    "import all": 14,
+    "@[expose]": 2889,
+    "noncomputable": 2857
+   },
+   "set_option": {
+    "linter.concreteInstances false": 53,
+    "maxHeartbeats 1000000": 3,
+    "maxHeartbeats 1100000": 2,
+    "maxHeartbeats 1200000": 2,
+    "maxHeartbeats 1500000": 3,
+    "maxHeartbeats 1600000": 3,
+    "maxHeartbeats 1800000": 1,
+    "maxHeartbeats 2000000": 1,
+    "maxHeartbeats 2500000": 9,
+    "maxHeartbeats 3000000": 2,
+    "maxHeartbeats 3200000": 1,
+    "maxHeartbeats 4000000": 3,
+    "maxHeartbeats 600000": 4,
+    "maxHeartbeats 6000000": 3,
+    "maxHeartbeats 800000": 6,
+    "maxHeartbeats 900000": 1,
+    "maxHeartbeats 9000000": 1,
+    "maxRecDepth 10000": 3,
+    "maxRecDepth 100000": 1,
+    "maxRecDepth 12000": 3,
+    "maxRecDepth 16000": 2,
+    "maxRecDepth 8000": 7
+   },
+   "module_header": 2945,
+   "escape_total": 19
+  },
+  "twosided": {
+   "files": 94,
+   "lines": 17437,
+   "escape": {},
+   "info": {
+    "instance": 6,
+    "private": 154,
+    "local notation": 0,
+    "scoped notation": 0,
+    "set_option": 0,
+    "decide": 5,
+    "bv_decide": 0,
+    "norm_num": 220,
+    "import all": 0,
+    "@[expose]": 94,
+    "noncomputable": 94
+   },
+   "set_option": {},
+   "module_header": 94,
+   "escape_total": 0
+  },
+  "hypercube": {
+   "files": 728,
+   "lines": 86923,
+   "escape": {
+    "macro": 1,
+    "notation": 6,
+    "infixr": 2,
+    "infix": 1
+   },
+   "info": {
+    "instance": 14,
+    "private": 577,
+    "local notation": 6,
+    "scoped notation": 0,
+    "set_option": 3,
+    "decide": 118,
+    "bv_decide": 0,
+    "norm_num": 853,
+    "import all": 0,
+    "@[expose]": 724,
+    "noncomputable": 719
+   },
+   "set_option": {
+    "maxHeartbeats 1200000": 1,
+    "maxHeartbeats 1600000": 1,
+    "maxHeartbeats 600000": 1
+   },
+   "module_header": 728,
+   "escape_total": 10
+  },
+  "piercing_planar": {
+   "files": 109,
+   "lines": 11679,
+   "escape": {},
+   "info": {
+    "instance": 0,
+    "private": 226,
+    "local notation": 0,
+    "scoped notation": 0,
+    "set_option": 0,
+    "decide": 18,
+    "bv_decide": 0,
+    "norm_num": 188,
+    "import all": 0,
+    "@[expose]": 106,
+    "noncomputable": 97
+   },
+   "set_option": {},
+   "module_header": 109,
+   "escape_total": 0
+  },
+  "rectangle": {
+   "files": 159,
+   "lines": 25911,
+   "escape": {},
+   "info": {
+    "instance": 7,
+    "private": 198,
+    "local notation": 0,
+    "scoped notation": 0,
+    "set_option": 1,
+    "decide": 51,
+    "bv_decide": 0,
+    "norm_num": 296,
+    "import all": 0,
+    "@[expose]": 158,
+    "noncomputable": 157
+   },
+   "set_option": {
+    "maxHeartbeats 800000": 1
+   },
+   "module_header": 159,
+   "escape_total": 0
+  },
+  "daniel": {
+   "files": 31,
+   "lines": 5357,
+   "escape": {},
+   "info": {
+    "instance": 1,
+    "private": 59,
+    "local notation": 0,
+    "scoped notation": 0,
+    "set_option": 0,
+    "decide": 2,
+    "bv_decide": 0,
+    "norm_num": 79,
+    "import all": 0,
+    "@[expose]": 29,
+    "noncomputable": 31
+   },
+   "set_option": {},
+   "module_header": 31,
+   "escape_total": 0
+  },
+  "covering": {
+   "files": 1297,
+   "lines": 152380,
+   "escape": {},
+   "info": {
+    "instance": 17,
+    "private": 873,
+    "local notation": 0,
+    "scoped notation": 0,
+    "set_option": 3,
+    "decide": 429,
+    "bv_decide": 0,
+    "norm_num": 1798,
+    "import all": 14,
+    "@[expose]": 1292,
+    "noncomputable": 1293
+   },
+   "set_option": {
+    "maxHeartbeats 1200000": 1,
+    "maxHeartbeats 1600000": 1,
+    "maxHeartbeats 600000": 1
+   },
+   "module_header": 1297,
+   "escape_total": 0
+  }
+ },
+ "whole_tree_hits_with_comments_and_strings_kept": {
+  "sorry": 1,
+  "axiom": 1,
+  "native_decide": 0
+ },
+ "closure_escape_hits": {
+  "twosided": [],
+  "hypercube": [
+   {
+    "token": "notation",
+    "file": "SquarePacking/CubePacking/Dichotomy/Expressions.lean",
+    "line": 90,
+    "text": "local notation \"\" => Polynomial.var Variable.a"
+   },
+   {
+    "token": "notation",
+    "file": "SquarePacking/CubePacking/Dichotomy/Expressions.lean",
+    "line": 91,
+    "text": "local notation \"\" => Polynomial.var Variable.b"
+   },
+   {
+    "token": "notation",
+    "file": "SquarePacking/CubePacking/Dichotomy/Expressions.lean",
+    "line": 92,
+    "text": "local notation \"\" => Polynomial.var Variable.c"
+   },
+   {
+    "token": "notation",
+    "file": "SquarePacking/CubePacking/Dichotomy/Expressions.lean",
+    "line": 93,
+    "text": "local notation \"\" => Polynomial.var Variable.scale"
+   },
+   {
+    "token": "notation",
+    "file": "SquarePacking/CubePacking/Dichotomy/Expressions.lean",
+    "line": 94,
+    "text": "local notation \"\" => Polynomial.var Variable.capacity"
+   },
+   {
+    "token": "notation",
+    "file": "SquarePacking/CubePacking/Dichotomy/Expressions.lean",
+    "line": 95,
+    "text": "local notation \"\" => Polynomial.var Variable.radius"
+   },
+   {
+    "token": "infix",
+    "file": "SquarePacking/CubePacking/Dichotomy/Expressions.lean",
+    "line": 96,
+    "text": "local infix:50 \"\" => Test.le"
+   },
+   {
+    "token": "infixr",
+    "file": "SquarePacking/CubePacking/Dichotomy/Expressions.lean",
+    "line": 97,
+    "text": "local infixr:35 \"\" => Test.both"
+   },
+   {
+    "token": "infixr",
+    "file": "SquarePacking/CubePacking/Dichotomy/Expressions.lean",
+    "line": 98,
+    "text": "local infixr:32 \"\" => Test.either"
+   },
+   {
+    "token": "macro",
+    "file": "SquarePacking/CubePacking/Dichotomy/Tests.lean",
+    "line": 17,
+    "text": "local macro \"\" h:term \"\" n:num \"\" pos:term : tactic =>"
+   }
+  ],
+  "piercing_planar": [],
+  "rectangle": [],
+  "daniel": [],
+  "covering": []
+ }
+}

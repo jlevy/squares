@@ -1,0 +1,542 @@
+[
+{
+"file": "SquarePacking/WastedSpace/TwoSided.lean",
+"line": 26,
+"text": "def leftFract (a : ℝ) : ℝ := a + 1 - ⌈a⌉₊"
+},
+{
+"file": "SquarePacking/WastedSpace/TwoSided.lean",
+"line": 65,
+"text": "theorem strict_width_waste :"
+},
+{
+"file": "SquarePacking/WastedSpace/TwoSided.lean",
+"line": 107,
+"text": "theorem two_sided_rectangle_waste :"
+},
+{
+"file": "SquarePacking/WastedSpace/TwoSided.lean",
+"line": 123,
+"text": "theorem strict_rectangle_integer_waste :"
+},
+{
+"file": "SquarePacking/WastedSpace/TwoSided.lean",
+"line": 137,
+"text": "theorem strict_rectangle_small_defect"
+},
+{
+"file": "SquarePacking/WastedSpace/TwoSided.lean",
+"line": 158,
+"text": "theorem strict_rectangle_arbitrary_multiple {K : ℝ} (hK : 0 < K) :"
+},
+{
+"file": "SquarePacking/WastedSpace/TwoSided.lean",
+"line": 165,
+"text": "refine ⟨max 1 B, ?_⟩"
+},
+{
+"file": "SquarePacking/WastedSpace/TwoSided.lean",
+"line": 202,
+"text": "theorem strict_rectangle_sum :"
+},
+{
+"file": "SquarePacking/Deficiency/StrictRectangle.lean",
+"line": 28,
+"text": "def FitsStrictRectangle (a b : ℝ) (n : ℕ) : Prop :="
+},
+{
+"file": "SquarePacking/Deficiency/StrictRectangle.lean",
+"line": 29,
+"text": "∃ x y : ℝ, 0 ≤ x ∧ x < a ∧ 0 ≤ y ∧ y < b ∧ Nonempty (Packing (Fin n) x y)"
+},
+{
+"file": "SquarePacking/Deficiency/StrictRectangle.lean",
+"line": 32,
+"text": "def strictRectPackingNumber (a b : ℝ) : ℕ := by"
+},
+{
+"file": "SquarePacking/Deficiency/StrictRectangle.lean",
+"line": 34,
+"text": "exact Nat.findGreatest (FitsStrictRectangle a b) (packingNumber a b)"
+},
+{
+"file": "SquarePacking/Deficiency/StrictRectangle.lean",
+"line": 38,
+"text": "theorem strictRectPackingNumber_attained"
+},
+{
+"file": "SquarePacking/Deficiency/StrictRectangle.lean",
+"line": 62,
+"text": "theorem strictRectPackingNumber_eq_grid"
+},
+{
+"file": "SquarePacking/Deficiency/StrictRectangle.lean",
+"line": 70,
+"text": "theorem strictRectPackingNumber_integer_square"
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 27,
+"text": "def rect (a b : ℝ) : Set Point := Icc 0 a ×ˢ Icc 0 b"
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 29,
+"text": "structure UnitSquare where"
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 64,
+"text": "def closedTile (q : UnitSquare) : Set Point :="
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 67,
+"text": "def openTile (q : UnitSquare) : Set Point :="
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 163,
+"text": "structure Packing (ι : Type*) (a b : ℝ) where"
+},
+{
+"file": "SquarePacking/Geometry/Basic.lean",
+"line": 236,
+"text": "def packingNumber (a b : ℝ) : ℕ := by"
+},
+{
+"file": "SquarePacking/Geometry/Sqpack.lean",
+"line": 26,
+"text": "theorem packsRect_iff {n : ℕ} {x y : ℝ} :"
+},
+{
+"file": "SquarePacking/WastedSpace/UniformWaste.lean",
+"line": 59,
+"text": "def minimumRectWaste (a b : ℝ) : ℝ := a * b - packingNumber a b"
+},
+{
+"file": "SquarePacking/WastedSpace/BelowInteger.lean",
+"line": 24,
+"text": "private theorem near_integer_height_bound :"
+},
+{
+"file": "SquarePacking/WastedSpace/BelowInteger.lean",
+"line": 107,
+"text": "theorem minimumRectWaste_below_integer_real :"
+},
+{
+"file": "SquarePacking/WastedSpace/BelowInteger.lean",
+"line": 135,
+"text": "theorem minimumRectWaste_below_integer_three_eighths :"
+},
+{
+"file": "SquarePacking/WastedSpace/BoundaryCost.lean",
+"line": 155,
+"text": "theorem uniformWaste_of_rigidity"
+},
+{
+"file": "SquarePacking/Fourier/RealRigidity.lean",
+"line": 13,
+"text": "theorem exists_realRectangleRigidity"
+},
+{
+"file": "verification/Signatures.lean",
+"line": 180,
+"text": "example {K : ℝ} (hK : 0 < K) :"
+},
+{
+"file": "verification/Signatures.lean",
+"line": 185,
+"text": "example : ∃ B : ℝ, ∀ {a b : ℝ}, B ≤ a → B ≤ b →"
+},
+{
+"file": "SquarePacking/HypercubePacking.lean",
+"line": 39,
+"text": "theorem cStar_three_transfer (cover : CubePacking.Dichotomy.Covered)"
+},
+{
+"file": "SquarePacking/HypercubePacking.lean",
+"line": 110,
+"text": "theorem minimumWaste_transfer {d : ℕ} (hd : 2 ≤ d) :"
+},
+{
+"file": "SquarePacking/HypercubePacking.lean",
+"line": 133,
+"text": "theorem cStar_transfer {d : ℕ} (hd : 2 ≤ d) :"
+},
+{
+"file": "SquarePacking/HypercubePacking.lean",
+"line": 170,
+"text": "theorem cStar_three_eighths {d : ℕ} (hd : 2 ≤ d) :"
+},
+{
+"file": "SquarePacking/HypercubePacking.lean",
+"line": 180,
+"text": "theorem minimumSide_pow_sub_eventually {d : ℕ} (hd : 2 ≤ d) (j : ℕ) :"
+},
+{
+"file": "SquarePacking/HypercubePacking/OneDeletion.lean",
+"line": 100,
+"text": "theorem minimumSide_pow_sub_one {d k : ℕ} (hd : 2 ≤ d) (hk : 2 ≤ k) :"
+},
+{
+"file": "SquarePacking/HypercubePacking/Basic.lean",
+"line": 25,
+"text": "def container (d : ℕ) (x : ℝ) : Set (Point d) := Icc 0 (fun _ => x)"
+},
+{
+"file": "SquarePacking/HypercubePacking/Basic.lean",
+"line": 31,
+"text": "structure UnitCube (d : ℕ) where"
+},
+{
+"file": "SquarePacking/HypercubePacking/Basic.lean",
+"line": 33,
+"text": "orientation : Euclidean d ≃ₗᵢ[ℝ] Euclidean d"
+},
+{
+"file": "SquarePacking/HypercubePacking/Basic.lean",
+"line": 44,
+"text": "def coord (q : UnitCube d) (p : Point d) : Point d := q.frame (p - q.center)"
+},
+{
+"file": "SquarePacking/HypercubePacking/Basic.lean",
+"line": 46,
+"text": "def closedTile (q : UnitCube d) : Set (Point d) :="
+},
+{
+"file": "SquarePacking/HypercubePacking/Basic.lean",
+"line": 49,
+"text": "def openTile (q : UnitCube d) : Set (Point d) :="
+},
+{
+"file": "SquarePacking/HypercubePacking/Basic.lean",
+"line": 74,
+"text": "theorem interior_closedTile"
+},
+{
+"file": "SquarePacking/HypercubePacking/Basic.lean",
+"line": 97,
+"text": "structure Packing (d : ℕ) (ι : Type*) (x : ℝ) where"
+},
+{
+"file": "SquarePacking/HypercubePacking/Deficiency.lean",
+"line": 16,
+"text": "def feasibleSides (d n : ℕ) : Set ℝ := {x | 0 ≤ x ∧ Nonempty (Packing d (Fin n) x)}"
+},
+{
+"file": "SquarePacking/HypercubePacking/Deficiency.lean",
+"line": 18,
+"text": "def minimumSide (d n : ℕ) : ℝ := sInf (feasibleSides d n)"
+},
+{
+"file": "SquarePacking/HypercubePacking/Deficiency.lean",
+"line": 28,
+"text": "def strictPackingNumber (d k : ℕ) : ℕ := by"
+},
+{
+"file": "SquarePacking/HypercubePacking/Deficiency.lean",
+"line": 33,
+"text": "def packingDeficiency (d k : ℕ) : ℕ := k ^ d - strictPackingNumber d k"
+},
+{
+"file": "SquarePacking/HypercubePacking/Deficiency.lean",
+"line": 36,
+"text": "def cStar (d k : ℕ) : ℕ := packingDeficiency d k - 1"
+},
+{
+"file": "SquarePacking/HypercubePacking/Deficiency.lean",
+"line": 70,
+"text": "theorem minimumSide_lt_iff"
+},
+{
+"file": "SquarePacking/HypercubePacking/Deficiency.lean",
+"line": 114,
+"text": "theorem le_cStar_iff {k c : ℕ} (hk : 0 < k) (hc : c ≤ k ^ d) :"
+},
+{
+"file": "SquarePacking/HypercubePacking/Plane.lean",
+"line": 34,
+"text": "private theorem exists_squareCube (q : UnitCube 2) :"
+},
+{
+"file": "SquarePacking/HypercubePacking/Plane.lean",
+"line": 104,
+"text": "theorem nonempty_packing_two_iff"
+},
+{
+"file": "SquarePacking/HypercubePacking/Plane.lean",
+"line": 125,
+"text": "theorem minimumSide_two (n : ℕ) : minimumSide 2 n = SquarePacking.minimumSide n"
+},
+{
+"file": "SquarePacking/HypercubePacking/Plane.lean",
+"line": 146,
+"text": "theorem cStar_two {k : ℕ} (hk : 0 < k) : cStar 2 k = SquarePacking.cStar k"
+},
+{
+"file": "SquarePacking/Deficiency.lean",
+"line": 23,
+"text": "theorem cStar_three_eighths :"
+},
+{
+"file": "SquarePacking/Deficiency/Rectangle.lean",
+"line": 117,
+"text": "theorem rectangleDeficiency_stabilizes {b : ℕ} (hb : 0 < b) :"
+},
+{
+"file": "SquarePacking/Deficiency/Rectangle.lean",
+"line": 133,
+"text": "theorem cStarRect_stabilizes {b : ℕ} (hb : 0 < b) :"
+},
+{
+"file": "SquarePacking/Deficiency/Rectangle/Daniel.lean",
+"line": 14,
+"text": "theorem gridOptimalRect_iff {a b c : ℕ} (ha : 0 < a) (hb : 0 < b) :"
+},
+{
+"file": "SquarePacking/Deficiency/Rectangle/Basic.lean",
+"line": 20,
+"text": "def rectangleDeficiency (a b : ℕ) : ℕ :="
+},
+{
+"file": "SquarePacking/Deficiency/Rectangle/Basic.lean",
+"line": 24,
+"text": "def cStarRect (a b : ℕ) : ℕ := rectangleDeficiency a b - 1"
+},
+{
+"file": "SquarePacking/Deficiency/Rectangle/Basic.lean",
+"line": 120,
+"text": "theorem le_cStarRect_iff (ha : 0 < a) (hb : 0 < b) :"
+},
+{
+"file": "SquarePacking/Deficiency/Compression.lean",
+"line": 36,
+"text": "def compressedPackingNumber (a b : ℕ) : ℕ := by"
+},
+{
+"file": "SquarePacking/Deficiency/Compression.lean",
+"line": 41,
+"text": "def horizontalDeficiency (a b : ℕ) : ℕ := a * b - compressedPackingNumber a b"
+},
+{
+"file": "vendor/evand/Sqpack/Conjectures.lean",
+"line": 214,
+"text": "def GridOptimalRect (a b c : ℕ) : Prop :="
+},
+{
+"file": "vendor/evand/Sqpack/Conjectures.lean",
+"line": 219,
+"text": "def RectMonotone : Prop :="
+},
+{
+"file": "vendor/evand/Sqpack/Conjectures.lean",
+"line": 222,
+"text": "/-- `n` open unit cubes, placed by isometries of `ℝ³`, pack disjointly in the open cube `(0, s)³`"
+},
+{
+"file": "vendor/evand/Sqpack/Conjectures.lean",
+"line": 224,
+"text": "def CubePacks (n : ℕ) (s : ℝ) : Prop :="
+},
+{
+"file": "vendor/evand/Sqpack/Conjectures.lean",
+"line": 230,
+"text": "/-- **Cubes** (question; stated here): for each `c`, `s₃(k³ − c) = k` for all large `k`.  Even"
+},
+{
+"file": "vendor/evand/Sqpack/Conjectures.lean",
+"line": 232,
+"text": "def CubesGridOptimal : Prop :="
+},
+{
+"file": "vendor/evand/Sqpack/Conjectures.lean",
+"line": 233,
+"text": "∀ c : ℕ, ∃ K : ℕ, ∀ k ≥ K, ∀ s : ℝ, CubePacks (k ^ 3 - c) s → (k : ℝ) ≤ s"
+},
+{
+"file": "verification/Imports.lean",
+"line": 273,
+"text": "(`HypercubePacking, [`CubePacking.SixFace, `CubePacking.Finite, `CubePacking.TwentyTwo])]"
+},
+{
+"file": "verification/Signatures.lean",
+"line": 7626,
+"text": "minimumSide_pow_sub_one hd hk"
+},
+{
+"file": "verification/Signatures.lean",
+"line": 7640,
+"text": "example {d : ℕ} (hd : 2 ≤ d) (j : ℕ) :"
+},
+{
+"file": "SquarePacking/Piercing/Planar.lean",
+"line": 24,
+"text": "theorem periodic_triangulation"
+},
+{
+"file": "SquarePacking/Piercing/Planar.lean",
+"line": 31,
+"text": "theorem density_eq : density 2 = 2 / √3 := by"
+},
+{
+"file": "SquarePacking/Piercing/Planar.lean",
+"line": 39,
+"text": "theorem finite_bounds {L : ℝ} (hL : 1 ≤ L) :"
+},
+{
+"file": "SquarePacking/Piercing/Planar.lean",
+"line": 52,
+"text": "theorem tendsto_interior :"
+},
+{
+"file": "SquarePacking/Piercing/Planar.lean",
+"line": 59,
+"text": "theorem triangular_of_eq"
+},
+{
+"file": "SquarePacking/Piercing/Planar.lean",
+"line": 73,
+"text": "theorem strict_cost_of_interior"
+},
+{
+"file": "SquarePacking/Piercing/Numbers.lean",
+"line": 22,
+"text": "def IsUnavoidable (L : ℝ) (S : Finset (Point d)) : Prop :="
+},
+{
+"file": "SquarePacking/Piercing/Numbers.lean",
+"line": 26,
+"text": "def IsInteriorUnavoidable (L : ℝ) (S : Finset (Point d)) : Prop :="
+},
+{
+"file": "SquarePacking/Piercing/Numbers.lean",
+"line": 27,
+"text": "∀ q : UnitCube d, q.closedTile ⊆ container d L → ∃ p ∈ S, p ∈ q.openTile"
+},
+{
+"file": "SquarePacking/Piercing/Numbers.lean",
+"line": 35,
+"text": "def closedNumber (d : ℕ) (L : ℝ) : ℕ :="
+},
+{
+"file": "SquarePacking/Piercing/Numbers.lean",
+"line": 39,
+"text": "def interiorNumber (d : ℕ) (L : ℝ) : ℕ :="
+},
+{
+"file": "SquarePacking/Piercing/Numbers.lean",
+"line": 42,
+"text": "theorem closedNumber_attained"
+},
+{
+"file": "SquarePacking/Piercing/Numbers.lean",
+"line": 48,
+"text": "theorem interiorNumber_attained"
+},
+{
+"file": "SquarePacking/Piercing/Compactness.lean",
+"line": 84,
+"text": "theorem exists_interior_cover (d : ℕ) (L : ℝ) :"
+},
+{
+"file": "SquarePacking/Piercing/Density/Bounds.lean",
+"line": 21,
+"text": "def ratios (d : ℕ) : Set ℝ :="
+},
+{
+"file": "SquarePacking/Piercing/Density/Bounds.lean",
+"line": 25,
+"text": "def density (d : ℕ) : ℝ := sSup (ratios d)"
+},
+{
+"file": "SquarePacking/Piercing/Density/Bounds.lean",
+"line": 72,
+"text": "theorem ratio_le_density"
+},
+{
+"file": "SquarePacking/Piercing/Density/Bounds.lean",
+"line": 107,
+"text": "theorem density_bounds (d : ℕ) {L : ℝ} (h : 1 ≤ L) :"
+},
+{
+"file": "SquarePacking/Piercing/Density/Limits.lean",
+"line": 38,
+"text": "theorem tendsto_closed_density (d : ℕ) :"
+},
+{
+"file": "SquarePacking/Piercing/Density/Limits.lean",
+"line": 42,
+"text": "theorem tendsto_interior_density (d : ℕ) :"
+},
+{
+"file": "SquarePacking/Piercing/Density.lean",
+"line": 22,
+"text": "structure PeriodicCover (d : ℕ) where"
+},
+{
+"file": "SquarePacking/Piercing/Density.lean",
+"line": 36,
+"text": "def PeriodicCover.cost"
+},
+{
+"file": "SquarePacking/Piercing/Planar/Lattice.lean",
+"line": 96,
+"text": "theorem density_upper : density 2 ≤ 2 / Real.sqrt 3 :="
+},
+{
+"file": "SquarePacking/Piercing/Planar/Periodic/Equality/Lifts.lean",
+"line": 24,
+"text": "def IsTriangular (S : Set (Point 2)) : Prop :="
+},
+{
+"file": "verification/Signatures.lean",
+"line": 7848,
+"text": "example : density 2 = 2 / √3 := density_eq"
+},
+{
+"file": "verification/Signatures.lean",
+"line": 7851,
+"text": "Tendsto (fun n : ℕ => (interiorNumber 2 n : ℝ) / (n : ℝ) ^ 2) atTop (𝓝 (2 / √3))"
+},
+{
+"file": "papers/on-the-optimal-piercing-density-of-unit-squares.tex",
+"line": 48,
+"text": "\\begin{theorem}[Finite squares]"
+},
+{
+"file": "papers/from-square-packing-to-hypercube-packing.tex",
+"line": 554,
+"text": "\\section*{Formalization}"
+},
+{
+"file": "lakefile.toml",
+"line": 19,
+"text": "rev = \"v4.36.0\""
+},
+{
+"file": "lean-toolchain",
+"line": 1,
+"text": "leanprover/lean4:v4.36.0"
+},
+{
+"file": "verification/Axioms.lean",
+"line": 8075,
+"text": "#print axioms SquarePacking.Piercing.Planar.finite_bounds"
+},
+{
+"file": "verification/Axioms.lean",
+"line": 8155,
+"text": "#print axioms SquarePacking.Piercing.Planar.density_eq"
+},
+{
+"file": "verification/Axioms.lean",
+"line": 8160,
+"text": "#print axioms SquarePacking.Piercing.Planar.tendsto_interior"
+},
+{
+"file": "verification/Signatures.lean",
+"line": 7819,
+"text": "finite_bounds hl"
+}
+]
