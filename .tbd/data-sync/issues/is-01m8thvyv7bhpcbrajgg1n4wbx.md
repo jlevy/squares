@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 413
+version: 414
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -222,7 +222,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-01T09:55:19.099Z
+updated_at: 2027-01-01T10:24:45.604Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -651,4 +651,12 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
 - Sweep false positive to fix or ask about: think-5ggg reads as "waits on think-9ub9, closed" because its
   description names the records lane's bead. 115 rows newly "stalled" only because the seven-day limit
   passed on 1 Jan.
+- No lane running. PR 1519 still held as draft.
+
+## 1 Jan ~10:30Z
+
+- Sweeps 03:52Z to 09:52Z: no new issue or comment.
+- PR 1542 merged (watch file only, lane-rec0101b, head 458cead1, 15 success / 44 skipped, packing-required
+  success, clean): reads of main through 6627318f and Mira-Cult/math through 70bcd2dc (42 commits, logic
+  only). think-4ys9 closed. Sweep then shows 0 items without an owner.
 - No lane running. PR 1519 still held as draft.
