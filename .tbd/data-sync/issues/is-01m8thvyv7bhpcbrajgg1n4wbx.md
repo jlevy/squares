@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 416
+version: 417
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -224,7 +224,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-01T13:55:54.019Z
+updated_at: 2027-01-01T13:56:52.171Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -662,3 +662,14 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   success, clean): reads of main through 6627318f and Mira-Cult/math through 70bcd2dc (42 commits, logic
   only). think-4ys9 closed. Sweep then shows 0 items without an owner.
 - No lane running. PR 1519 still held as draft.
+
+## 1 Jan ~14:10Z
+
+- Sweeps 10:52Z to 12:52Z: nothing new. Sweep 13:52Z: three new issues by Karakus, all pinning
+  Hakkush-07/square-packing da42491 ("rectangle waste and new findings"): 1543 (two-sided rectangle waste,
+  Q-009), 1544 (split Q-026; fixed-deletion for cubes s_d(k^d - c) = k), 1545 (piercing density
+  (2/sqrt 3) n^2 + O(n), Basic-Slivkova conjecture, Q-027). Label intake added to all three.
+- Launched: records lane think-eo6m (lane-rec0101c: three entries, import beads, watch read of da42491,
+  reads of main and Mira-Cult) and review lane think-vciu (lane-r1543, branch claude/review-1543-r1543:
+  one Lean build at da42491, first-slice reviews of all three, budget 14 CPU-h).
+- PR 1519 still held as draft.
