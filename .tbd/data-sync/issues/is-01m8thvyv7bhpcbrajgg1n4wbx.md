@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 423
+version: 424
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -228,7 +228,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-01T16:58:52.648Z
+updated_at: 2027-01-01T17:32:17.319Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -712,3 +712,11 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   Definitions read by one AI reviewer; manuscripts' proofs unread. 6 + 8 + 7 owner questions.
   think-vciu closed.
 - Next: records pass with review notes on 1543 to 1545 and the watch reads. PR 1519 still held as draft.
+
+## 1 Jan ~17:50Z
+
+- PR 1548 merged (records, lane-rec0101d, head fc3b631b, 16 success / 43 skipped, packing-required success,
+  clean, three files): review notes on the entries of 1543, 1544, 1545 (summary, notes, not_registered
+  only, checked by the lane by parsing and by me on the diff; asks untouched, no split decided); reads of
+  main through 88cb3069 and Mira-Cult/math through a0fc8e9. think-9au4 closed.
+- No lane running. PR 1519 still held as draft.
