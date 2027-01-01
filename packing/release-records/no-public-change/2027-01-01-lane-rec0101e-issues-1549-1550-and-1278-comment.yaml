@@ -15,7 +15,7 @@ reason: >-
   JoostdeWinter/square-packing at 1b8f600 and of Mira-Cult/math through a167c8d, which
   reach no paper. No register entry, evidence entry, general theorem, open question, rung,
   ask, case record, house, drawing, verified lane, reply or n = 11 bound changes, and no
-  paper's methods, citations or layout change. Measured at 1423629d73, the head of the
+  paper's methods, citations or layout change. Measured at 5a0e1fcb5a, the head of the
   records, against origin/main f2d21db0b5: devtools.compare_paper_renders rendered each
   paper into empty site directories, the math passes in /usr/bin/google-chrome
   (SQPACK_CHROMIUM), twice from this tree and once with main's copies of the two changed
