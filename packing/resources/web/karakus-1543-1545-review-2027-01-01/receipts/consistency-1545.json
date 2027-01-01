@@ -1,0 +1,148 @@
+{
+ "sides_checked": 100000,
+ "contradictions": [],
+ "sides_where_the_published_upper_bound_is_smaller_than_lean_upper": 99998,
+ "first_side_where_lean_lower_exceeds_n_squared": 21,
+ "rows_to_20": [
+  {
+   "n": 1,
+   "square": 1,
+   "lean_lower": 0,
+   "lean_upper": 1,
+   "bs_upper": 1
+  },
+  {
+   "n": 2,
+   "square": 4,
+   "lean_lower": 1,
+   "lean_upper": 4,
+   "bs_upper": 4
+  },
+  {
+   "n": 3,
+   "square": 9,
+   "lean_lower": 3,
+   "lean_upper": 10,
+   "bs_upper": 9
+  },
+  {
+   "n": 4,
+   "square": 16,
+   "lean_lower": 8,
+   "lean_upper": 18,
+   "bs_upper": 16
+  },
+  {
+   "n": 5,
+   "square": 25,
+   "lean_lower": 15,
+   "lean_upper": 28,
+   "bs_upper": 25
+  },
+  {
+   "n": 6,
+   "square": 36,
+   "lean_lower": 25,
+   "lean_upper": 41,
+   "bs_upper": 36
+  },
+  {
+   "n": 7,
+   "square": 49,
+   "lean_lower": 37,
+   "lean_upper": 56,
+   "bs_upper": 49
+  },
+  {
+   "n": 8,
+   "square": 64,
+   "lean_lower": 51,
+   "lean_upper": 73,
+   "bs_upper": 72
+  },
+  {
+   "n": 9,
+   "square": 81,
+   "lean_lower": 67,
+   "lean_upper": 93,
+   "bs_upper": 90
+  },
+  {
+   "n": 10,
+   "square": 100,
+   "lean_lower": 86,
+   "lean_upper": 115,
+   "bs_upper": 110
+  },
+  {
+   "n": 11,
+   "square": 121,
+   "lean_lower": 107,
+   "lean_upper": 139,
+   "bs_upper": 132
+  },
+  {
+   "n": 12,
+   "square": 144,
+   "lean_lower": 130,
+   "lean_upper": 166,
+   "bs_upper": 156
+  },
+  {
+   "n": 13,
+   "square": 169,
+   "lean_lower": 155,
+   "lean_upper": 195,
+   "bs_upper": 182
+  },
+  {
+   "n": 14,
+   "square": 196,
+   "lean_lower": 183,
+   "lean_upper": 226,
+   "bs_upper": 224
+  },
+  {
+   "n": 15,
+   "square": 225,
+   "lean_lower": 214,
+   "lean_upper": 259,
+   "bs_upper": 255
+  },
+  {
+   "n": 16,
+   "square": 256,
+   "lean_lower": 246,
+   "lean_upper": 295,
+   "bs_upper": 288
+  },
+  {
+   "n": 17,
+   "square": 289,
+   "lean_lower": 281,
+   "lean_upper": 333,
+   "bs_upper": 323
+  },
+  {
+   "n": 18,
+   "square": 324,
+   "lean_lower": 318,
+   "lean_upper": 374,
+   "bs_upper": 360
+  },
+  {
+   "n": 19,
+   "square": 361,
+   "lean_lower": 358,
+   "lean_upper": 416,
+   "bs_upper": 399
+  },
+  {
+   "n": 20,
+   "square": 400,
+   "lean_lower": 399,
+   "lean_upper": 461,
+   "bs_upper": 440
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "files_changed": 104,
+ "by_status": {
+  "M": 55,
+  "A": 49
+ },
+ "lean_files_changed": 92,
+ "lean_files_under_SquarePacking": 89,
+ "other_files": [
+  "docs/cubic-asymptotics.md",
+  "docs/grid-deficiency.md",
+  "docs/lean.md",
+  "docs/notation.md",
+  "docs/projects.md",
+  "docs/square-packing.md",
+  "docs/verification.md",
+  "docs/wasted-space.md",
+  "papers/README.md",
+  "papers/citations.bib",
+  "papers/sharp-grid-deficiency-in-rectangles.pdf",
+  "papers/sharp-grid-deficiency-in-rectangles.tex"
+ ],
+ "closures": {
+  "twosided": {
+   "modules": 94,
+   "changed": 3,
+   "added": [
+    "SquarePacking.Deficiency.StrictRectangle",
+    "SquarePacking.WastedSpace.TwoSided"
+   ],
+   "modified": [
+    "SquarePacking.WastedSpace.BelowInteger"
+   ]
+  },
+  "hypercube": {
+   "modules": 728,
+   "changed": 1,
+   "added": [],
+   "modified": [
+    "SquarePacking.WastedSpace.BelowInteger"
+   ]
+  },
+  "one_deletion": {
+   "modules": 17,
+   "changed": 0,
+   "added": [],
+   "modified": []
+  },
+  "rectangle": {
+   "modules": 159,
+   "changed": 6,
+   "added": [
+    "SquarePacking.Deficiency.Rectangle",
+    "SquarePacking.Deficiency.Rectangle.Basic",
+    "SquarePacking.Deficiency.Rectangle.Padding",
+    "SquarePacking.Deficiency.StrictRectangle",
+    "SquarePacking.WastedSpace.TwoSided"
+   ],
+   "modified": [
+    "SquarePacking.WastedSpace.BelowInteger"
+   ]
+  },
+  "daniel": {
+   "modules": 31,
+   "changed": 4,
+   "added": [
+    "SquarePacking.Deficiency.Rectangle.Basic",
+    "SquarePacking.Deficiency.Rectangle.Daniel",
+    "SquarePacking.Deficiency.StrictRectangle",
+    "SquarePacking.Geometry.Sqpack"
+   ],
+   "modified": []
+  },
+  "piercing_planar": {
+   "modules": 109,
+   "changed": 0,
+   "added": [],
+   "modified": []
+  },
+  "planar_deficiency": {
+   "modules": 89,
+   "changed": 0,
+   "added": [],
+   "modified": []
+  },
+  "covering": {
+   "modules": 1297,
+   "changed": 1,
+   "added": [],
+   "modified": [
+    "SquarePacking.WastedSpace.BelowInteger"
+   ]
+  },
+  "whole": {
+   "modules": 2952,
+   "changed": 89,
+   "added": [
+    "SquarePacking.Deficiency.Rectangle",
+    "SquarePacking.Deficiency.Rectangle.Allowances",
+    "SquarePacking.Deficiency.Rectangle.Anchor",
+    "SquarePacking.Deficiency.Rectangle.ArcGain",
+    "SquarePacking.Deficiency.Rectangle.Band",
+    "SquarePacking.Deficiency.Rectangle.Basic",
+    "SquarePacking.Deficiency.Rectangle.BlockCut",
+    "SquarePacking.Deficiency.Rectangle.Blocks",
+    "SquarePacking.Deficiency.Rectangle.Boards",
+    "SquarePacking.Deficiency.Rectangle.Capture",
+    "SquarePacking.Deficiency.Rectangle.Charges",
+    "SquarePacking.Deficiency.Rectangle.ColumnMass",
+    "SquarePacking.Deficiency.Rectangle.Daniel",
+    "SquarePacking.Deficiency.Rectangle.Diagonal",
+    "SquarePacking.Deficiency.Rectangle.Directional",
+    "SquarePacking.Deficiency.Rectangle.Estimates",
+    "SquarePacking.Deficiency.Rectangle.Extension",
+    "SquarePacking.Deficiency.Rectangle.FieldProjection",
+    "SquarePacking.Deficiency.Rectangle.Fields",
+    "SquarePacking.Deficiency.Rectangle.Lower",
+    "SquarePacking.Deficiency.Rectangle.Moments",
+    "SquarePacking.Deficiency.Rectangle.Neighbors",
+    "SquarePacking.Deficiency.Rectangle.Optimization",
+    "SquarePacking.Deficiency.Rectangle.Padding",
+    "SquarePacking.Deficiency.Rectangle.Passages",
+    "SquarePacking.Deficiency.Rectangle.Primitive",
+    "SquarePacking.Deficiency.Rectangle.Projection",
+    "SquarePacking.Deficiency.Rectangle.Ratio",
+    "SquarePacking.Deficiency.Rectangle.Relative",
+    "SquarePacking.Deficiency.Rectangle.RelativeRead",
+    "SquarePacking.Deficiency.Rectangle.RowBounds",
+    "SquarePacking.Deficiency.Rectangle.RowScale",
+    "SquarePacking.Deficiency.Rectangle.Scales",
+    "SquarePacking.Deficiency.Rectangle.SmallAngles",
+    "SquarePacking.Deficiency.Rectangle.Strips",
+    "SquarePacking.Deficiency.Rectangle.Tall",
+    "SquarePacking.Deficiency.Rectangle.Tilts",
+    "SquarePacking.Deficiency.Rectangle.Trimming",
+    "SquarePacking.Deficiency.Rectangle.Tube",
+    "SquarePacking.Deficiency.Rectangle.TwoWalls",
+    "SquarePacking.Deficiency.Rectangle.Uniform",
+    "SquarePacking.Deficiency.Rectangle.UniformBlocks",
+    "SquarePacking.Deficiency.Rectangle.Upper",
+    "SquarePacking.Deficiency.Rectangle.WeightedPrice",
+    "SquarePacking.Deficiency.StrictRectangle",
+    "SquarePacking.Geometry.Sqpack",
+    "SquarePacking.WastedSpace.TwoSided"
+   ],
+   "modified": [
+    "SquarePacking",
+    "SquarePacking.CubePacking.Asymptotics.Staircase",
+    "SquarePacking.Deficiency.Ordered",
+    "SquarePacking.Deficiency.Ordered.Cover",
+    "SquarePacking.Deficiency.OrderedCover",
+    "SquarePacking.Deficiency.OrderedCover.Limits",
+    "SquarePacking.Deficiency.StripCover.Block",
+    "SquarePacking.Deficiency.StripCover.Cells",
+    "SquarePacking.Deficiency.StripCover.Peak",
+    "SquarePacking.Deficiency.StripCover.Scan",
+    "SquarePacking.Deficiency.StripCover.Witness",
+    "SquarePacking.Deficiency.Wall",
+    "SquarePacking.Deficiency.WallAllocation.Height",
+    "SquarePacking.Deficiency.WallJump",
+    "SquarePacking.Deficiency.WallPotential",
+    "SquarePacking.Deficiency.WallPrice",
+    "SquarePacking.Deficiency.WallPrice.Common",
+    "SquarePacking.Deficiency.WallPrice.Physical",
+    "SquarePacking.Deficiency.WallSequence",
+    "SquarePacking.Deficiency.WallSequence.Board",
+    "SquarePacking.Deficiency.WallSequence.Choose",
+    "SquarePacking.Deficiency.WallSequence.Comparison",
+    "SquarePacking.Deficiency.WallSequence.Cuts",
+    "SquarePacking.Deficiency.WallSequence.Height",
+    "SquarePacking.Deficiency.WallSequence.Intervals",
+    "SquarePacking.Deficiency.WallSequence.Limits",
+    "SquarePacking.Deficiency.WallSequence.Mass",
+    "SquarePacking.Deficiency.WallSequence.Passage",
+    "SquarePacking.Deficiency.WallSequence.Payment",
+    "SquarePacking.Deficiency.WallSequence.Payments",
+    "SquarePacking.Deficiency.WallSequence.Portions",
+    "SquarePacking.Deficiency.WallSequence.Potential",
+    "SquarePacking.Deficiency.WallSequence.Prices",
+    "SquarePacking.Deficiency.WallSequence.Projection",
+    "SquarePacking.Deficiency.WallSequence.Readiness",
+    "SquarePacking.Deficiency.WallSequence.Sample",
+    "SquarePacking.Deficiency.WallSequence.Selection",
+    "SquarePacking.Deficiency.WallSequence.Sides",
+    "SquarePacking.Deficiency.WallSequence.Stable",
+    "SquarePacking.Deficiency.WallSequence.Strips",
+    "SquarePacking.StripMeasure.Rectangle",
+    "SquarePacking.WastedSpace.BelowInteger"
+   ]
+  }
+ }
+}

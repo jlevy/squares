@@ -1,0 +1,20 @@
+modules imported, Mathlib and the toolchain included: 12008
+project modules imported: 883
+project modules with a constant: 880
+constants: 11042, of which theorems: 8081
+  AboveInt.CoarseAboveInteger: 13 constants, 11 theorems
+  AboveInt.SignedTileBound: 129 constants, 115 theorems
+  AboveInt.SlitEnergy: 49 constants, 41 theorems
+  AboveInt.SlitStability: 165 constants, 129 theorems
+  Sqpack.Conjectures: 47 constants, 11 theorems
+  Sqpack.Spec: 24 constants, 18 theorems
+  SquarePacking.CubePacking: 663 constants, 368 theorems
+  SquarePacking.Deficiency: 208 constants, 179 theorems
+  SquarePacking.Finite: 162 constants, 80 theorems
+  SquarePacking.Fourier: 508 constants, 449 theorems
+  SquarePacking.Geometry: 593 constants, 402 theorems
+  SquarePacking.HypercubePacking: 654 constants, 518 theorems
+  SquarePacking.Piercing: 1248 constants, 1019 theorems
+  SquarePacking.Transport: 522 constants, 418 theorems
+  SquarePacking.WastedSpace: 6057 constants, 4323 theorems
+axioms used by any of them: [Quot.sound, Classical.choice, propext]

@@ -1,0 +1,281 @@
+{
+ "Axioms": {
+  "checks": 3250,
+  "passed_under_A1": 1584,
+  "errors_outside_any_check_A1_count": 0,
+  "passed_under_A2": 2548,
+  "errors_outside_any_check_A2_count": 0,
+  "passed_under_B": 1157,
+  "errors_outside_any_check_B_count": 0,
+  "passed_under_at_least_one": 3250,
+  "passed_under_none": [],
+  "by_namespace_checks_and_passed": {
+   "AboveInt.exists_minimumSide_extra_combined": [
+    1,
+    1
+   ],
+   "AboveInt.exists_packingNumber_eq_sq_just_above_int": [
+    1,
+    1
+   ],
+   "SquarePacking.Covering": [
+    74,
+    74
+   ],
+   "SquarePacking.CubePacking": [
+    274,
+    274
+   ],
+   "SquarePacking.Deficiency": [
+    634,
+    634
+   ],
+   "SquarePacking.Diamonds": [
+    4,
+    4
+   ],
+   "SquarePacking.Finite": [
+    143,
+    143
+   ],
+   "SquarePacking.Fourier": [
+    2,
+    2
+   ],
+   "SquarePacking.Goebel": [
+    90,
+    90
+   ],
+   "SquarePacking.HardyLittlewood": [
+    4,
+    4
+   ],
+   "SquarePacking.HypercubePacking": [
+    161,
+    161
+   ],
+   "SquarePacking.Narrow": [
+    13,
+    13
+   ],
+   "SquarePacking.Packing": [
+    3,
+    3
+   ],
+   "SquarePacking.Piercing": [
+    131,
+    131
+   ],
+   "SquarePacking.SquareCovering": [
+    299,
+    299
+   ],
+   "SquarePacking.StripMeasure": [
+    9,
+    9
+   ],
+   "SquarePacking.TiltedRows": [
+    12,
+    12
+   ],
+   "SquarePacking.TransverseFlow": [
+    1,
+    1
+   ],
+   "SquarePacking.Verification": [
+    1,
+    1
+   ],
+   "SquarePacking.WastedSpace": [
+    1377,
+    1377
+   ],
+   "SquarePacking.cStar_isBigO_two_fifths": [
+    1,
+    1
+   ],
+   "SquarePacking.exists_diagonal_energy_bound": [
+    1,
+    1
+   ],
+   "SquarePacking.exists_phase_edge_flux_bound": [
+    1,
+    1
+   ],
+   "SquarePacking.gridOptimalRect_iff": [
+    1,
+    1
+   ],
+   "SquarePacking.horizontalDeficiency_add_le": [
+    1,
+    1
+   ],
+   "SquarePacking.packingDeficiency_real": [
+    1,
+    1
+   ],
+   "SquarePacking.packingNumber_le_strictRect": [
+    1,
+    1
+   ],
+   "SquarePacking.packsRect_iff": [
+    1,
+    1
+   ],
+   "SquarePacking.rectangleDeficiency_le_iff": [
+    1,
+    1
+   ],
+   "SquarePacking.rectangleDeficiency_le_packingDeficiency": [
+    1,
+    1
+   ],
+   "SquarePacking.sq_sub_strictPackingNumber": [
+    1,
+    1
+   ],
+   "SquarePacking.strictRectPackingNumber_attained": [
+    1,
+    1
+   ],
+   "SquarePacking.strictRectPackingNumber_eq_grid": [
+    1,
+    1
+   ],
+   "SquarePacking.strictRectPackingNumber_integer_square": [
+    1,
+    1
+   ],
+   "SquarePacking.strictRectPackingNumber_lt_area": [
+    1,
+    1
+   ],
+   "UnitSquarePacking.Ryu": [
+    1,
+    1
+   ]
+  },
+  "issue_1543_named": {
+   "SquarePacking.WastedSpace.two_sided_rectangle_waste": true,
+   "SquarePacking.WastedSpace.strict_rectangle_arbitrary_multiple": true,
+   "SquarePacking.WastedSpace.strict_rectangle_sum": true,
+   "SquarePacking.WastedSpace.strict_width_waste": true,
+   "SquarePacking.WastedSpace.strict_rectangle_integer_waste": true,
+   "SquarePacking.WastedSpace.strict_rectangle_small_defect": true,
+   "SquarePacking.WastedSpace.leftFract_natCast": "not guarded",
+   "SquarePacking.WastedSpace.leftFract_pos": "not guarded",
+   "SquarePacking.WastedSpace.leftFract_le_one": "not guarded",
+   "SquarePacking.strictRectPackingNumber_attained": true,
+   "SquarePacking.packingNumber_le_strictRect": true,
+   "SquarePacking.strictRectPackingNumber_lt_area": true,
+   "SquarePacking.strictRectPackingNumber_eq_grid": true,
+   "SquarePacking.strictRectPackingNumber_integer_square": true,
+   "SquarePacking.WastedSpace.minimumRectWaste_below_integer_real": true,
+   "SquarePacking.WastedSpace.minimumRectWaste_below_integer_three_eighths": true,
+   "SquarePacking.exists_realRectangleRigidity": "not guarded",
+   "SquarePacking.uniformWaste_of_rigidity": "not guarded",
+   "SquarePacking.packingNumber_attained": "not guarded",
+   "SquarePacking.nonempty_packing_iff": "not guarded",
+   "SquarePacking.packingNumber_mono": "not guarded"
+  },
+  "issue_1544_named": {
+   "SquarePacking.HypercubePacking.minimumSide_pow_sub_eventually": true,
+   "SquarePacking.HypercubePacking.minimumSide_pow_sub_one": true,
+   "SquarePacking.HypercubePacking.cStar_transfer": true,
+   "SquarePacking.HypercubePacking.cStar_three_eighths": true,
+   "SquarePacking.HypercubePacking.cStar_growth_transfer": true,
+   "SquarePacking.HypercubePacking.minimumWaste_transfer": true,
+   "SquarePacking.HypercubePacking.deficiency_transfer": true,
+   "SquarePacking.HypercubePacking.minimumSide_sq_sub_one": true,
+   "SquarePacking.HypercubePacking.minimumSide_cube_sub_one": true,
+   "SquarePacking.HypercubePacking.halfInteger_three_fifths": true,
+   "SquarePacking.HypercubePacking.minimumWaste_below_integer_three_eighths": true,
+   "SquarePacking.HypercubePacking.le_cStar_iff": "not guarded",
+   "SquarePacking.HypercubePacking.minimumSide_pow": "not guarded",
+   "SquarePacking.HypercubePacking.minimumSide_eq_integer_iff": "not guarded",
+   "SquarePacking.HypercubePacking.minimumSide_lt_iff": "not guarded",
+   "SquarePacking.HypercubePacking.minimumSide_mono": "not guarded",
+   "SquarePacking.HypercubePacking.packingNumber_attained": "not guarded",
+   "SquarePacking.HypercubePacking.packingDeficiency_eq_cStar_add_one": "not guarded",
+   "SquarePacking.HypercubePacking.nonempty_packing_two_iff": true,
+   "SquarePacking.HypercubePacking.minimumSide_two": "not guarded",
+   "SquarePacking.HypercubePacking.packingNumber_two": "not guarded",
+   "SquarePacking.HypercubePacking.minimumWaste_two": "not guarded",
+   "SquarePacking.HypercubePacking.cStar_two": true,
+   "SquarePacking.HypercubePacking.UnitCube.interior_closedTile": "not guarded",
+   "SquarePacking.HypercubePacking.UnitCube.volume_closedTile": "not guarded",
+   "SquarePacking.HypercubePacking.Packing.card_le_volume": "not guarded",
+   "SquarePacking.Deficiency.cStar_three_eighths": true,
+   "SquarePacking.gridOptimalRect_iff": true,
+   "SquarePacking.packsRect_iff": true,
+   "SquarePacking.packs_iff": "not guarded",
+   "SquarePacking.le_cStarRect_iff": "not guarded",
+   "SquarePacking.rectangleDeficiency_le_iff": true,
+   "SquarePacking.Deficiency.rectangleDeficiency_stabilizes": true,
+   "SquarePacking.Deficiency.cStarRect_stabilizes": true,
+   "SquarePacking.Deficiency.horizontalDeficiency_three_eighths_lower": true,
+   "SquarePacking.Deficiency.rectangle_three_eighths_bounds": true,
+   "SquarePacking.Deficiency.cStarRect_three_eighths_theta": true,
+   "SquarePacking.Deficiency.tendsto_horizontalDeficiency": "not guarded"
+  },
+  "issue_1545_named": {
+   "SquarePacking.Piercing.Planar.density_eq": true,
+   "SquarePacking.Piercing.Planar.finite_bounds": true,
+   "SquarePacking.Piercing.Planar.tendsto_interior": true,
+   "SquarePacking.Piercing.Planar.periodic_triangulation": true,
+   "SquarePacking.Piercing.Planar.product_lower_numeric": true,
+   "SquarePacking.Piercing.Planar.triangular_of_eq": true,
+   "SquarePacking.Piercing.Planar.strict_cost_of_interior": true,
+   "SquarePacking.Piercing.Planar.density_upper": true,
+   "SquarePacking.Piercing.density_bounds": true,
+   "SquarePacking.Piercing.density_le_closedNumber": "not guarded",
+   "SquarePacking.Piercing.interiorNumber_le_density": "not guarded",
+   "SquarePacking.Piercing.ratio_le_density": "not guarded",
+   "SquarePacking.Piercing.density_le_periodic": "not guarded",
+   "SquarePacking.Piercing.tendsto_closed_density": true,
+   "SquarePacking.Piercing.tendsto_interior_density": true,
+   "SquarePacking.Piercing.closedNumber_attained": true,
+   "SquarePacking.Piercing.interiorNumber_attained": true,
+   "SquarePacking.Piercing.closedNumber_le_interiorNumber": true,
+   "SquarePacking.Piercing.closedNumber_mono": "not guarded",
+   "SquarePacking.Piercing.interiorNumber_mono": "not guarded",
+   "SquarePacking.Piercing.one_le_closedNumber": "not guarded",
+   "SquarePacking.Piercing.packing_le_interiorNumber": true,
+   "SquarePacking.Piercing.grid_le_interiorNumber": true,
+   "SquarePacking.Piercing.interiorNumber_le_closedNumber": true
+  },
+  "new_at_this_pin": 126,
+  "new_at_this_pin_passed": 126,
+  "guards_at_previous_pin": 3126,
+  "guards_dropped_since_previous_pin": [
+   "SquarePacking.Deficiency.WallSequence.Limits.count",
+   "SquarePacking.Deficiency.WallSequence.mass_bound"
+  ]
+ },
+ "Signatures": {
+  "checks": 1109,
+  "passed_under_A1": 579,
+  "errors_outside_any_check_A1_count": 26,
+  "passed_under_A2": 852,
+  "errors_outside_any_check_A2_count": 44,
+  "passed_under_B": 302,
+  "errors_outside_any_check_B_count": 38,
+  "passed_under_at_least_one": 1109,
+  "passed_under_none": [],
+  "issue_1543_lines_158_187": {
+   "examples": 6,
+   "passed": 6
+  },
+  "issue_1544_lines_7625_7642": {
+   "examples": 5,
+   "passed": 5
+  },
+  "issue_1545_lines_7848_7852": {
+   "examples": 2,
+   "passed": 2
+  },
+  "new_at_this_pin": 85,
+  "new_at_this_pin_passed": 85,
+  "examples_at_previous_pin": 1029
+ }
+}

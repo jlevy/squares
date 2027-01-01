@@ -1,0 +1,3 @@
+'r1545_linear_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'r1545_bigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'r1545_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]

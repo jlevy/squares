@@ -1,0 +1,84 @@
+Replaying AboveInt
+Replaying AboveInt.CoarseAboveInteger
+Replaying AboveInt.RigidityAboveInteger
+[1/2952] AboveInt.CoarseAboveInteger (1.93s)
+Replaying AboveInt.SignedTileBound
+[2/2952] AboveInt (1.93s)
+Replaying AboveInt.SlitEnergy
+[3/2952] AboveInt.RigidityAboveInteger (2.62s)
+Replaying AboveInt.SlitStability
+[4/2952] AboveInt.SlitEnergy (2.37s)
+Replaying AboveInt.SqrtAboveInteger
+[5/2952] AboveInt.SignedTileBound (2.75s)
+Replaying CenteredMaximal.Basic
+[6/2952] AboveInt.SlitStability (2.84s)
+Replaying CenteredMaximal.Recursive.Assembly
+[7/2952] CenteredMaximal.Basic (1.89s)
+Replaying CenteredMaximal.Recursive.Grid
+[8/2952] AboveInt.SqrtAboveInteger (2.36s)
+Replaying CenteredMaximal.Recursive.Lift
+[9/2952] CenteredMaximal.Recursive.Assembly (1.99s)
+Replaying CenteredMaximal.Recursive.Local
+[10/2952] CenteredMaximal.Recursive.Lift (2.07s)
+Replaying CenteredMaximal.Recursive.Periodic
+[11/2952] CenteredMaximal.Recursive.Grid (2.19s)
+Replaying CenteredMaximal.Statement
+[12/2952] CenteredMaximal.Recursive.Local (2.22s)
+Replaying Sqpack.Conjectures
+[13/2952] CenteredMaximal.Recursive.Periodic (2.07s)
+Replaying Sqpack.ConjecturesProofs
+[14/2952] CenteredMaximal.Statement (2.14s)
+Replaying Sqpack.ExactPack
+[15/2952] Sqpack.Conjectures (3.23s)
+Replaying Sqpack.FangGlue
+[16/2952] Sqpack.ConjecturesProofs (3.47s)
+Replaying Sqpack.RyuBand
+[17/2952] Sqpack.ExactPack (3.68s)
+Replaying Sqpack.RyuBound
+[18/2952] Sqpack.FangGlue (3.30s)
+Replaying Sqpack.RyuEnds
+[19/2952] Sqpack.RyuBand (3.42s)
+Replaying Sqpack.RyuFill
+[20/2952] Sqpack.RyuBound (3.41s)
+Replaying Sqpack.RyuLayers
+[21/2952] Sqpack.RyuEnds (3.55s)
+Replaying Sqpack.RyuStair
+[22/2952] Sqpack.RyuFill (3.87s)
+Replaying Sqpack.RyuStairBound
+[23/2952] Sqpack.RyuLayers (4.10s)
+Replaying Sqpack.RyuStairCount
+[24/2952] Sqpack.RyuStair (3.42s)
+Replaying Sqpack.RyuStairEnd
+[25/2952] Sqpack.RyuStairBound (4.01s)
+Replaying Sqpack.Spec
+[26/2952] Sqpack.RyuStairCount (3.53s)
+Replaying SquarePacking
+[27/2952] Sqpack.RyuStairEnd (3.89s)
+Replaying SquarePacking.AddingSquares
+FAILED SquarePacking (2.20s)
+Lean exited with status 1
+<stdin>:4:0: error: failed to read file '.lake/build/lib/lean/SquarePacking/WastedSpace/SharpWaste/Gap/TraceRegion.olean.private'
+
+[28/2952] SquarePacking (2.20s)
+[29/2952] Sqpack.Spec (3.28s)
+[30/2952] SquarePacking.AddingSquares (2.01s)
+## Lean kernel replay
+
+**Failed** in 29.1 s with 3 workers.
+
+| Discovered | Passed | Failed | Not run |
+| ---: | ---: | ---: | ---: |
+| 2952 | 29 | 1 | 2922 |
+
+**Failed modules**
+
+- `SquarePacking`
+
+| Slowest successful modules | Seconds |
+| --- | ---: |
+| `Sqpack.RyuLayers` | 4.10 |
+| `Sqpack.RyuStairBound` | 4.01 |
+| `Sqpack.RyuStairEnd` | 3.89 |
+| `Sqpack.RyuFill` | 3.87 |
+| `Sqpack.ExactPack` | 3.68 |
+

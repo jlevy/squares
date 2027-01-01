@@ -1,0 +1,18 @@
+PROGRAMS/modctl/R1543Ctl/A.lean:12:8: warning: declaration uses `sorry`
+module_A_exit=0 (expected 0, with a sorry warning)
+module_A_wrote=A.ilean
+module_A_wrote=A.ir
+module_A_wrote=A.ir.sig
+module_A_wrote=A.olean
+module_A_wrote=A.olean.private
+module_A_wrote=A.olean.server
+'R1543Ctl.worse' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+PROGRAMS/modctl/R1543Ctl/B.lean:9:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:
+
+- info: 'R1543Ctl.worse' depends on axioms:
+-     [propext, Classical.choice, Quot.sound]
++ info: 'R1543Ctl.worse' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+module_B_exit=1 (expected 1)
+'R1543Ctl.worse' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'R1543Ctl.bad' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+module_C_exit=0 (expected 0)

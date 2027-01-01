@@ -1,0 +1,84 @@
+== run 1, 14:52Z, after the build: steps axioms statements instances control. statements exited 1: this review's file named three definitions in the wrong namespace. Its outputs were replaced by run 6.
+7.081 wall_s 3.385 user_s 1.870 sys_s
+axioms_exit=0
+9.360 wall_s 7.245 user_s 1.593 sys_s
+all_axioms_exit=0
+5.002 wall_s 3.618 user_s 1.515 sys_s
+statements_exit=1
+4.766 wall_s 3.898 user_s 1.278 sys_s
+instances_1543_exit=0
+6.113 wall_s 5.271 user_s 1.731 sys_s
+instances_1544_exit=0
+5.349 wall_s 4.866 user_s 1.039 sys_s
+instances_1545_exit=0
+3.230 wall_s 2.242 user_s 0.979 sys_s
+control_sorry_exit=1 (expected 1)
+guard_lines=5827-5830
+control_guard_same_exit=0 (expected 0)
+control_guard_mutant_exit=1 (expected 1)
+module_A_exit=0 (expected 0, with a sorry warning)
+module_B_exit=1 (expected 1)
+module_C_exit=0 (expected 0)
+== run 2, 14:53Z: step statements, with the names corrected
+4.733 wall_s 3.498 user_s 1.342 sys_s
+statements_exit=0
+== run 3, 14:53Z to 14:59Z: step source, then the two check files under the two import lists of the review of issue 1535. The larger list (A) did not load; the four outputs were discarded
+1.973 wall_s 1.174 user_s 0.577 sys_s
+source_imports_exit=0
+3.306 wall_s 0.886 user_s 1.436 sys_s
+source_axioms_exit=1
+2.101 wall_s 0.896 user_s 1.214 sys_s
+source_signatures_exit=1
+2.232 wall_s 0.936 user_s 1.300 sys_s
+two_Axioms.A_exit=1
+10.817 wall_s 8.756 user_s 2.189 sys_s
+two_Axioms.B_exit=1
+2.306 wall_s 1.014 user_s 1.294 sys_s
+two_Signatures.A_exit=1
+297.565 wall_s 300.729 user_s 2.600 sys_s
+two_Signatures.B_exit=1
+== run 4, 15:01Z to 15:11Z: step split, the two check files under three import lists. These outputs are receipts/split/
+11.036 wall_s 8.906 user_s 2.486 sys_s
+split_Axioms.A1_exit=1
+9.395 wall_s 7.867 user_s 1.811 sys_s
+split_Axioms.A2_exit=1
+9.515 wall_s 7.808 user_s 2.109 sys_s
+split_Axioms.B_exit=1
+274.633 wall_s 279.285 user_s 2.070 sys_s
+split_Signatures.A1_exit=1
+51.354 wall_s 56.704 user_s 1.927 sys_s
+split_Signatures.A2_exit=1
+264.227 wall_s 268.014 user_s 2.055 sys_s
+split_Signatures.B_exit=1
+== run 5, 15:11Z to 15:47Z: step replay-some on every module (an empty list), three workers. Exit 1 is the one failure, the root module
+2104.305 wall_s 3679.551 user_s 2438.217 sys_s
+replay_replay-all_exit=1
+== run 6, 15:48Z to 15:49Z, the final run: steps source axioms statements instances control replay. Every receipt of these steps is from this run
+2.483 wall_s 1.346 user_s 0.697 sys_s
+source_imports_exit=0
+4.255 wall_s 1.074 user_s 1.535 sys_s
+source_axioms_exit=1
+3.255 wall_s 1.323 user_s 1.934 sys_s
+source_signatures_exit=1
+6.415 wall_s 4.033 user_s 1.923 sys_s
+axioms_exit=0
+10.720 wall_s 8.701 user_s 1.958 sys_s
+all_axioms_exit=0
+11.322 wall_s 5.235 user_s 2.025 sys_s
+statements_exit=0
+5.382 wall_s 4.306 user_s 1.546 sys_s
+instances_1543_exit=0
+5.666 wall_s 4.844 user_s 1.516 sys_s
+instances_1544_exit=0
+4.542 wall_s 4.188 user_s 0.945 sys_s
+instances_1545_exit=0
+2.781 wall_s 1.888 user_s 0.908 sys_s
+control_sorry_exit=1 (expected 1)
+guard_lines=5827-5830
+control_guard_same_exit=0 (expected 0)
+control_guard_mutant_exit=1 (expected 1)
+module_A_exit=0 (expected 0, with a sorry warning)
+module_B_exit=1 (expected 1)
+module_C_exit=0 (expected 0)
+30.243 wall_s 51.415 user_s 33.531 sys_s
+source_replay_exit=1
