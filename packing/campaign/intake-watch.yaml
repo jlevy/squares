@@ -7077,7 +7077,8 @@ repositories:
       bound m ≤ C max(1, E)^(8/3) by m ≤ C E max(1, E)^(5/3), adds
       minimumRectWaste_below_integer_real (c b^(3/8) ≤ W(a, b) for k − 1/2 ≤ a < k and every
       real b ≥ 1) and derives the earlier integer-height theorem from it: that is the
-      statement A-033 lists as pending review (think-s786), and no reviewed row rests on it.
+      statement A-033 lists as pending review (think-s786), and no reviewed row rests on it,
+      the square case being on main from another source, A-051 (#1506).
       SquarePacking/StripMeasure/Rectangle.lean (2 added, 9 removed) imports the new
       StrictRectangle and replaces an inline axis swap by Packing.swapAxes in the proof of
       the two-direction bound; rectangle_bound, which T-083 and G-001 rest on at 07ca7183,
@@ -7138,15 +7139,15 @@ repositories:
       packed codes, pack and unpack maps and packages; "cover" in 103 lines, on what a
       statement or a coverage table covers and on recovery, "covering" in two of them, a
       heading on recovering the fields of a state and an induction "covering nonstandard
-      lengths"; "geometr" in 24 lines, a structure Cone.Geometry on the prefix order of a proof
-      search, its lemmas, and the file name LazyPRAGeometryProtocol.lean; and "board" in 650
-      lines, the board of a cut-elimination checker (boardWordPR, "Fixed-cut closed-opening
-      board (Π¹₁-CA₀)"), which is not a grid of squares. The trees of notes/geometry/
-      (cbd0229) and of notes/geometry/unit-square-packing-18/ (e312d2e) are as at the reads
-      above, so the source of T-383 and of the seven-tilt layout whose import think-x05n
-      owns is unchanged. No bound changes. One read: the repository pushes several times an
-      hour, and a later head is left to the next sweep. Read from a blobless clone made
-      without a checkout, by `git ls-remote` at 14:02Z, `git log`, `git rev-list --count`,
-      `git diff --shortstat`, `--name-status` and `--name-only` from 70bcd2d to 32838eb, a
-      search of that diff's text, and `git rev-parse` of the trees. Not imported, nothing
-      retained, nothing run.
+      lengths"; "geometr" in 24 lines, a structure Cone.Geometry on the prefix order of a
+      proof search, its lemmas, and the file name LazyPRAGeometryProtocol.lean; and "board"
+      in 650 lines, the board of a cut-elimination checker (boardWordPR, "Fixed-cut
+      closed-opening board (Π¹₁-CA₀)"), which is not a grid of squares. The trees of
+      notes/geometry/ (cbd0229) and of notes/geometry/unit-square-packing-18/ (e312d2e) are
+      as at the reads above, so the source of T-383 and of the seven-tilt layout whose
+      import think-x05n owns is unchanged. No bound changes. One read: the repository pushes
+      several times an hour, and a later head is left to the next sweep. Read from a
+      blobless clone made without a checkout, by `git ls-remote` at 14:02Z, `git log`, `git
+      rev-list --count`, `git diff --shortstat`, `--name-status` and `--name-only` from
+      70bcd2d to 32838eb, a search of that diff's text, and `git rev-parse` of the trees.
+      Not imported, nothing retained, nothing run.

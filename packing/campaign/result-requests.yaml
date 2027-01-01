@@ -69756,10 +69756,12 @@ issues:
       is the statement A-033 lists as pending review (W(k − δ) ≥ c k^(3/8) uniformly over 0
       < δ ≤ 1/2, "plus rectangle counterparts", think-s786), whose file
       SquarePacking/WastedSpace/BelowInteger.lean this commit changes: the watch read of
-      da42491 says how. The issue does not claim the bound is sharp; the source's
-      docs/wasted-space.md says both scales are, which no issue reports. No finite case of
-      the register is in it (think-kqi1). The class, the rung and the credit are the
-      owner's.
+      da42491 says how. For squares main holds that lower bound from another source, A-051
+      (#1506, Xingchen Li's three-phase law, review-audited), whose G(k, δ) is at least
+      k^(3/8); the argument needs it for a rectangle of real height, for which main has no
+      row. The issue does not claim the bound is sharp; the source's docs/wasted-space.md
+      says both scales are, which no issue reports. No finite case of the register is in it
+      (think-kqi1). The class, the rung and the credit are the owner's.
     queued: true
     bead: think-m0zu
   beads:
