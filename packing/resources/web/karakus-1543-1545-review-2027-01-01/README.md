@@ -128,9 +128,7 @@ nothing held in a memory file system.
 
 **The first run under two lists is not a receipt.** It is recorded in
 `receipts/probe.log` with its four exit codes, and its outputs were discarded: under the
-larger list both files stopped at line 1. The summed seconds of the replay are each
-module’s wall time with three workers on three cores, so they are a little above the CPU
-the run was charged.
+larger list both files stopped at line 1.
 
 ## Cost
 
@@ -172,6 +170,9 @@ not sum to the whole:
 | the planar `Deficiency` | 89 | 89 | 200 |
 | `SquareCovering` | 1,297 | 1,297 | 2,738 |
 | the whole library | 2,952 | 2,951 | 6,307 |
+
+The seconds are each module’s wall time, with three workers on three cores, so their sum
+is a little above the CPU the run was charged.
 
 This repository’s own validation is not counted.
 The budget for the lane was 14 CPU-hours for the three issues, and the cap is 40 per
