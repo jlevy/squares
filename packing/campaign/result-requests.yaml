@@ -69009,8 +69009,11 @@ issues:
     ChatGPT and Codex. Main holds G-021 (C(x) ≤ (16√2 + 38) x^{5/8}, Wang, Dong and Li 2016,
     "no valid O(x^{3/5}) proof for covering waste C(x) is on record"), Q-008 as open in both
     halves, and the packing side in A-047 (#1491, review-audited). Triage is pending:
-    nothing is retained, registered, built or run, and every claim is as stated and not
-    checked.
+    nothing is retained or registered. The first slice of the stage 4 review, merged in pull
+    request 1539, built the library at the pin, replayed it in Lean's kernel, found every
+    theorem it asked about on the three standard axioms and read the Lean statements of the
+    five claims against the issue; it did not read the manuscripts' proofs, and its reading
+    of the definitions and statements is by one AI reviewer.
   read_through: '2026-12-31T15:59:03Z'
   results:
   - key: covering-three-fifths-upper-three-orientations
@@ -69029,13 +69032,16 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-wctf): the source is pinned by the issue, a commit of
-      Hakkush-07/square-packing, and not retained. Stated and not checked: the Lean
-      statements named were read at the pin and nothing was built or run. Main holds no
-      O(x^{3/5}) bound for covering: G-021 gives Wang, Dong and Li's (16√2 + 38) x^{5/8} as
-      the best valid bound and Q-008 asks this question. No finite case of the register is
-      in it, so by the record's practice for asymptotic theorems it would be an A-row or a
-      revision of G-021 and Q-008 and not a register entry (think-kqi1). The class, the rung
-      and the credit are the owner's.
+      Hakkush-07/square-packing, and not retained. The first slice of the stage 4 review
+      (think-w0kt, pull request 1539) built the library at the pin and replayed it in Lean's
+      kernel, and read excess_three_fifths_upper and three_orientation_upper as stronger
+      than the claim, C^(3)(L) ≤ 614400 L^{3/5} for every real L ≥ 1: proved in Lean and
+      replayed there on the three standard axioms, the statement read by one AI reviewer,
+      the manuscripts' proofs not read. Main holds no O(x^{3/5}) bound for covering: G-021
+      gives Wang, Dong and Li's (16√2 + 38) x^{5/8} as the best valid bound and Q-008 asks
+      this question. No finite case of the register is in it, so by the record's practice
+      for asymptotic theorems it would be an A-row or a revision of G-021 and Q-008 and not
+      a register entry (think-kqi1). The class, the rung and the credit are the owner's.
     queued: true
     bead: think-wctf
   - key: covering-order-three-ranges
@@ -69050,14 +69056,19 @@ issues:
       ≤ L^{−3/7} and L^{3/5} Δ^{2/5} for L^{−3/7} ≤ Δ < 1.
     source: body
     not_registered: >-
-      Triage is pending (think-wctf): pinned by the issue and not retained. Stated and not
-      checked. Main holds no lower bound and no order for C(x): G-021 is an upper bound
-      only, and Q-008's current state records one fact below it, C(x) ≥ 1 − d at x = k +
-      k^{−2}. A-051 (#1506) is the three-phase law with the same exponents for
-      packing waste below an integer, a different function. No finite case of the register
-      is in it, so by the record's practice for asymptotic theorems it would be an A-row or
-      a revision of G-021 and Q-008 and not a register entry (think-kqi1). The class, the
-      rung and the credit are the owner's.
+      Triage is pending (think-wctf): pinned by the issue and not retained. The first slice
+      of the stage 4 review (think-w0kt, pull request 1539) built the library at the pin and
+      replayed it in Lean's kernel, and read profile_theta with profile_lower and
+      profile_upper as the same as the claim, the upper half for unrestricted covers and
+      from L ≥ 10^80: proved in Lean and replayed there on the three standard axioms, the
+      statement read by one AI reviewer, the manuscripts' proofs not read. Main holds no
+      lower bound and no order for C(x): G-021 is an upper bound only, and Q-008's current
+      state records one fact below it, C(x) ≥ 1 − d at x = k + k^{−2}. A-051 (#1506) is the
+      three-phase law with the same exponents for packing waste below an integer, a
+      different function. No finite case of the register is in it, so by the record's
+      practice for asymptotic theorems it would be an A-row or a revision of G-021 and Q-008
+      and not a register entry (think-kqi1). The class, the rung and the credit are the
+      owner's.
     queued: true
     bead: think-wctf
   - key: covering-sharp-leading-excess
@@ -69072,12 +69083,16 @@ issues:
       sharp_lower.
     source: body
     not_registered: >-
-      Triage is pending (think-wctf): pinned by the issue and not retained. Stated and not
-      checked. Main holds no leading constant for C(x). The coefficient 20/3^{3/5} =
-      10.345637… is twice A-047's A = 10/3^{3/5}. No finite case of the register is in it,
-      so by the record's practice for asymptotic theorems it would be an A-row or a revision
-      of G-021 and Q-008 and not a register entry (think-kqi1). The class, the rung and the
-      credit are the owner's.
+      Triage is pending (think-wctf): pinned by the issue and not retained. The first slice
+      of the stage 4 review (think-w0kt, pull request 1539) built the library at the pin and
+      replayed it in Lean's kernel, and read sharp_additive, sharp_relative, sharp_upper and
+      sharp_lower as the same as the claim, with an explicit upper bound for every L ≥ 1:
+      proved in Lean and replayed there on the three standard axioms, the statement read by
+      one AI reviewer, the manuscripts' proofs not read. Main holds no leading constant for
+      C(x). The coefficient 20/3^{3/5} = 10.345637… is twice A-047's A = 10/3^{3/5}. No
+      finite case of the register is in it, so by the record's practice for asymptotic
+      theorems it would be an A-row or a revision of G-021 and Q-008 and not a register
+      entry (think-kqi1). The class, the rung and the credit are the owner's.
     queued: true
     bead: think-wctf
   - key: covering-packing-comparison-away-from-integers
@@ -69093,17 +69108,23 @@ issues:
       for the packing side.
     source: body
     not_registered: >-
-      Triage is pending (think-wctf): pinned by the issue and not retained. Stated and not
-      checked. The packing half is on main and is not new: W(k + r) ~ 2A(1 − r)^{2/5}
-      k^{3/5} for fixed 0 < r < 1 is A-047's fixed-fraction limit (#1491, review-audited at
-      67b915f, its local Lean build owed on think-hxer), so W(k + 1/2) ~ 10(2/3)^{3/5}
-      k^{3/5} follows from A-047, and what the issue adds is the covering half and the
-      equivalence. Q-008 holds the comparison as open and records that it fails pointwise at
-      x = k + k^{−2}, which the source also states. The Lean proof of the comparison rests
-      on the packing theorems behind A-047, at this commit and not at A-047's pin. No finite
-      case of the register is in it, so by the record's practice for asymptotic theorems it
-      would be an A-row or a revision of G-021 and Q-008 and not a register entry
-      (think-kqi1). The class, the rung and the credit are the owner's.
+      Triage is pending (think-wctf): pinned by the issue and not retained. The first slice
+      of the stage 4 review (think-w0kt, pull request 1539) built the library at the pin and
+      replayed it in Lean's kernel, and read half_integer_asymptotics as the issue's
+      half-integer display word for word; the uniform C ~ W is in Lean only along sequences,
+      its finding F1, and the uniform form follows and is derived in the review's packet:
+      proved in Lean and replayed there on the three standard axioms, the statement read by
+      one AI reviewer, the manuscripts' proofs not read. The packing half is on main and is
+      not new: W(k + r) ~ 2A(1 − r)^{2/5} k^{3/5} for fixed 0 < r < 1 is A-047's
+      fixed-fraction limit (#1491, review-audited at 67b915f, its local Lean build owed on
+      think-hxer), so W(k + 1/2) ~ 10(2/3)^{3/5} k^{3/5} follows from A-047, and what the
+      issue adds is the covering half and the equivalence. Q-008 holds the comparison as
+      open and records that it fails pointwise at x = k + k^{−2}, which the source also
+      states. The Lean proof of the comparison rests on the packing theorems behind A-047,
+      at this commit and not at A-047's pin. No finite case of the register is in it, so by
+      the record's practice for asymptotic theorems it would be an A-row or a revision of
+      G-021 and Q-008 and not a register entry (think-kqi1). The class, the rung and the
+      credit are the owner's.
     queued: true
     bead: think-wctf
   - key: karabash-soifer-strict-enlargement
@@ -69122,18 +69143,23 @@ issues:
       k^{3/5}).
     source: body
     not_registered: >-
-      Triage is pending (think-wctf): pinned by the issue and not retained. Stated and not
-      checked. The record holds no statement of the conjecture: Karabash and Soifer's
-      covering papers are on main only as references in the retained Chung and Graham and
-      Wang, Dong and Li papers, and no frontier record names them. So whether the Lean extra
-      and the issue's Π(k) are the quantity Problem 5 and Conjecture 14 are about, as
-      published, is the stage 4 review's (think-w0kt), and the linked paper was not fetched
-      here. The packing equivalent is on main: s(k² + 1) − k ~ A k^{−2/5} with A =
-      10/3^{3/5} is a consequence A-047 lists, and s(k² + 1)² − k² ~ 2A k^{3/5} is that
-      statement times s(k² + 1) + k ~ 2k. No finite case of the register is in it, so by the
-      record's practice for asymptotic theorems it would be an A-row or a revision of G-021
-      and Q-008 and not a register entry (think-kqi1). The class, the rung and the credit
-      are the owner's.
+      Triage is pending (think-wctf): pinned by the issue and not retained. The first slice
+      of the stage 4 review (think-w0kt, pull request 1539) built the library at the pin and
+      replayed it in Lean's kernel, and read grid_thresholds, extra_limit, extra_not_sqrt
+      and extra_sqrt_lower as the same as the claim, comparing them with the conjecture as
+      Soifer's article of 2010 prints it, P(n) = n² + Θ(n^{1/2}), and not with the note of
+      2008 that the article cites: proved in Lean and replayed there on the three standard
+      axioms, the statement read by one AI reviewer, the manuscripts' proofs not read. The
+      record holds no statement of the conjecture: Karabash and Soifer's covering papers are
+      on main only as references in the retained Chung and Graham and Wang, Dong and Li
+      papers, and no frontier record names them. So whether the Lean extra and the issue's
+      Π(k) are the quantity Problem 5 and Conjecture 14 are about, as published, is the
+      stage 4 review's (think-w0kt), and the linked paper was not fetched here. The packing
+      equivalent is on main: s(k² + 1) − k ~ A k^{−2/5} with A = 10/3^{3/5} is a consequence
+      A-047 lists, and s(k² + 1)² − k² ~ 2A k^{3/5} is that statement times s(k² + 1) + k ~
+      2k. No finite case of the register is in it, so by the record's practice for
+      asymptotic theorems it would be an A-row or a revision of G-021 and Q-008 and not a
+      register entry (think-kqi1). The class, the rung and the credit are the owner's.
     queued: true
     bead: think-wctf
   beads:
@@ -69158,7 +69184,8 @@ issues:
     the claim table the watch read made from the two manuscripts. The stage 4 review's first
     slice is think-w0kt (lane-r1535, started at 16:55Z): the Lean build and axiom audit at
     the pin, and the covering definitions and exported statements against Q-008, G-021 and
-    the conjecture as published.
+    the conjecture as published. The slice returned on 31 December 2026 and is recorded in
+    the last five paragraphs of these notes.
 
     The source, as stated and not checked. The issue asks: "Please pin revision `098ae00`",
     which is 098ae007992d0569d616e00ca7e20a57f3987fcb, the repository's head by `git
@@ -69219,6 +69246,122 @@ issues:
     the packing law the comparison and the equivalent s(k² + 1)² − k² rest on. None of the
     three changes in this entry's change: if the claims stand, G-021's statement and Q-008's
     status are out of date, and revising them follows the review.
+
+    The first slice of the stage 4 review is on main, recorded here on 1 January 2027
+    (think-nipw, lane-rec0101a):
+    docs/project/reviews/review-2026-12-31-karakus-1535-square-covering-lean.md (lane-r1535,
+    think-w0kt, closed; programs and receipts in
+    packing/resources/web/karakus-1535-review-2026-12-31/), merged in pull request 1539
+    (2df43bf2a5, 19:50:09Z on 31 December 2026), made at main 07d252f638 on the source at
+    098ae007992d0569d616e00ca7e20a57f3987fcb, tree 60248bff8d3f8aa395fcf993c2c2b5e453e3078e,
+    3,603 files, for about 4.7 CPU-hours. It is the Lean track and not the whole review, and
+    it is not blind: the issue, the watch read and the source's guides were read before the
+    Lean files. Its summary, as it states it: "The library at `098ae00` builds here, each of
+    the five claims of the issue is a Lean theorem that rests on `propext`,
+    `Classical.choice` and `Quot.sound` alone, and the definitions say what the issue says."
+    "I found no error in a statement." "It is not a human oversight record, and it decides
+    no class, rung, credit or registration."
+
+    What was built and replayed there. `lake build` of the default target, with Lean 4.36.0
+    and Mathlib at fc4f59e577, offline on three cores: 2,905 modules, the last pass ending
+    "Build completed successfully (24061 jobs)", exit 0, in four passes because one module
+    outside the covering closure, Finite/FineGrid/Certificate.lean, was killed for memory in
+    the first; all 335 covering modules were built in the first pass. The source's import
+    check passes ("Checked 2877 project modules.") and asserts that Order, Profile.Order,
+    Comparison and Inverse.Deletions do not import the Sharp directory, which is the issue's
+    "The order bounds alone suffice for the disproof." The source's Axioms.lean and
+    Signatures.lean fail as written there, exit 1, on a limit of that container, where a
+    file that imports the whole library maps about 66,000 files against 65,530 allowed; run
+    twice each with the first line narrowed and nothing else changed, 3,126 of 3,126 guards
+    and 1,029 of 1,029 examples pass, the 299 covering guards and the 105 covering examples
+    in the first run. The source's replay.sh stops at the root module for the same reason;
+    the same check run on every module replays 2,904 of 2,905, each in some run, all 1,297
+    of the covering closure among them, the one left being the root file, which is 29
+    imports and a comment. The axiom result: the 82 theorems the review asked about, those
+    of the issue's five linked files among them, each rest on propext, Classical.choice and
+    Quot.sound; a sweep of all 13,744 constants of the covering closure, 10,414 of them
+    theorems, in 1,294 modules, gives the same three as the union; a text scan of the
+    closure's 1,297 files finds none of 38 escape tokens, no sorry, admit, axiom,
+    native_decide or unsafe among them; and four controls show the guard can fail, a false
+    N(1) = 2 closed by sorry being refused directly and across an import. No file of the
+    source is retained in the packet, though its licences, Apache-2.0 for the Lean and CC BY
+    4.0 for the manuscripts, allow it: retention is stage 2's.
+
+    The five claims against their Lean statements, read there with numeral and coercion
+    types shown, with 15 definitions read and 32 examples compiled that restate a definition
+    or a claim in elementary terms; each is, in the review's table, proved in Lean, replayed
+    there, statement read. covering-three-fifths-upper-three-orientations:
+    excess_three_fifths_upper and three_orientation_upper are stronger than the claim,
+    C^(3)(L) ≤ 614400 L^{3/5} for every real L ≥ 1 and every budget b ≥ 3, with no
+    "sufficiently large"; the three orientations are three per cover, chosen afresh for each
+    side, and not three fixed directions. covering-order-three-ranges: profile_theta, with
+    profile_lower, profile_upper and Profile.first, middle and last, is the same as the
+    claim, with the transitions the issue names; the lower half holds for every budget b ≥ 1
+    and every L ≥ 1, the upper half for unrestricted covers only, from L ≥ 10^80 with the
+    constant 3 × 10^12. covering-sharp-leading-excess: sharp_additive, sharp_relative,
+    sharp_upper and sharp_lower are the same as the claim, with C(L) ≤ K L^{3/5} Δ^{2/5} +
+    10^13 L^{11/20} for every L ≥ 1, K = 20/3^{3/5}, for unrestricted covers only.
+    covering-packing-comparison-away-from-integers: half_integer_asymptotics is the issue's
+    display word for word, and excess_le_waste with waste_le_excess are a uniform two-sided
+    comparison for each δ > 0, which the review reads as answering Q-008's second half in
+    exactly that form; the asymptotic equivalence is in Lean only along sequences k + r_k
+    (fraction_comparison, relative_comparison), so "the uniform form differs in shape and
+    follows" (F1). karabash-soifer-strict-enlargement: grid_thresholds, extra_limit,
+    extra_not_sqrt and extra_sqrt_lower are the same as the claim, and the disproof holds
+    for every orientation budget b ≥ 1, from Order.lean, whose closure has no Sharp and no
+    WastedSpace module. On the conjecture, which this entry left to the review: it fetched
+    the cited file once (Alexander Soifer, Mathematics Competitions 23(1), 2010, pp. 27–38,
+    SHA-256 9bc3813f50d17f410565292498d2fb57e4669a06a2d1a72239c13c3b51357aa9, not retained,
+    no open licence stated), which prints Problem 5, "Find the smallest number P(n) of unit
+    squares that can cover a square of side length n + ε", and Conjecture 14, P(n) = n² +
+    Θ(n^{1/2}). extra_not_sqrt negates the upper half of that and extra_sqrt_lower proves
+    the lower, so the conjecture fails because the true order, k^{3/5}, is larger. The
+    article does not quantify ε; whether P(n) is the quantity Lean measures the review
+    answers "On the natural reading, yes, and on the others the disproof still holds."
+
+    Its findings F1 to F6, of which it says "None is an error in a theorem." F1: the issue's
+    uniform C ~ W is not a Lean statement; it follows from relative_comparison and
+    excess_three_fifths_upper, and the review derived it in Lean on the same three axioms
+    (r1535_uniform_comparison in the packet). F2: the second manuscript's statement that the
+    set of subsequential limits of C(L)/L^{3/5} is exactly [0, K] has no Lean theorem; it
+    follows from sharp_additive and moving_fraction_excess_limit by a step that "was not
+    machine-checked". F3: the explicit constants say nothing below astronomical sides,
+    614400 L^{3/5} being below the grid's 3L only for L > 1.898 × 10^13 and 10^13 L^{11/20}
+    only for L > 6.74 × 10^27, and the two bounds being smaller than G-021's 60.627 x^{5/8}
+    only beyond x = 10^160.2 and 10^149.6; they are true statements, and "a row should not
+    present them as practical bounds". F4: the manuscripts are not what Lean checks, so the
+    Lean development is a separate proof of the same theorems, "and reading it is not a
+    review of the manuscripts". F5: the producer's CI run 52968689716 could not be read, one
+    request being refused and no other route tried; stated, not checked. F6: the original
+    source of the conjecture, Karabash and Soifer's note in Geombinatorics XVIII(1), 2008,
+    13–17, is not on record, and the review compared Lean with Soifer's article and with
+    nothing earlier. What the slice did not do, as it says: read the proofs of the two
+    manuscripts, 1,115 and 2,154 lines of TeX read for their theorem statements only; run
+    verification/external/square-covering/ or any other of the source's Python or C++
+    checks; read the statements of the library outside the covering closure; obtain the 2008
+    note; or have a second reading of the definitions, its own being by one AI reviewer: "a
+    human or a second model should read the same 15 definitions and the five statements
+    cold", and the 1,297 modules of the covering closure "were checked by Lean and by nobody
+    else". Five questions go to the author: a theorem with the shape of the issue's uniform
+    sentence, a Lean statement of the limit set, the 2008 note, whether the CI run was at
+    098ae00 exactly, and smaller constants.
+
+    What this changes here: nothing in the register, in G-021, in Q-008 or in the A-rows,
+    and nothing in this entry's state. Triage stays as it was, the five results stay queued
+    on think-wctf, nothing of the source is retained, no evidence entry is written and no
+    reply is recorded: the review registers nothing. Its eight questions go to the owner
+    with those of think-wctf, none decided: whether a covering result is registered, and as
+    what, A-rows, a revision of G-021, a new general theorem or nothing in the register; how
+    Q-008 and G-021 are revised, the Lean answering both halves of Q-008 as asked and giving
+    a smaller exponent than G-021; what rung a replayed Lean proof earns here, and whether a
+    second reading of the definitions is owed first; whether the manuscripts need their own
+    review; whether and how the disproof of the Karabash–Soifer conjecture is recorded, the
+    record holding no statement of it; credit and disclosure; whether the pins of A-047 to
+    A-050 move, the files of the packing definitions being byte-identical at 67b915f,
+    fb09846, 6628225 and 098ae00 and 34 SharpWaste files changing before 098ae00; and
+    whether the source is retained and who answers the author. The later slices the review
+    names are not started by this lane. The issue stays open and read_through does not move:
+    at 02:47Z on 1 January 2027 the issue has no comment.
 - number: 1537
   title: 's(55) >= 997/128: registration request'
   author: Manishearth
@@ -69237,8 +69380,13 @@ issues:
     some Claude Opus) did the LP search, the verifier and the Lean formalization. Main
     holds s(55) > 48649389/6250000 = 7.78390224 (T-440, de Winter, #1325, V3/C3) in both
     lower lanes, which the claim would raise by 258013/50000000 = 0.00516026. Triage is
-    pending: nothing is retained or registered, and everything here is the issue's
-    statement, not checked.
+    pending: nothing is retained or registered. The stage 4 review merged in pull
+    request 1540 replayed the complete run with the reporter's own verifier, with his
+    counts, recomputed the mass exactly, and decided coverage a second time with a
+    checker written for the review that shares no code with the reporter's; that second
+    program has one author and no other reader, both follow one method, de Winter's of
+    issue 1485, whose results are reported and unreviewed at V0/C0, and the Lean theorem
+    takes coverage as a hypothesis.
   read_through: '2026-12-31T18:21:44Z'
   results:
   - key: n55-lower-bound-14-ray-selector-measure
@@ -69267,13 +69415,19 @@ issues:
       Manishearth/agentic-math, and not retained. As stated, it exceeds the largest
       lower bound on main at 55, 48649389/6250000 = 7.78390224 (T-440, V3/C3), by
       258013/50000000 = 0.00516026, and is below the upper bound, 7.94577100750392
-      verified. Nothing of it was checked here: no file was cloned, downloaded, built
-      or run. The stage 4 review is think-w2m8's (lane-r1537), started at the same
-      time and not returned. The method is de Winter's of issue 1485, which the record
-      has at V0/C0 and unreviewed; the review of #1526 found that coverage there rests
-      on the reporter's one Rust program, which no retained or reviewed checker can
-      stand in for, and whether the same holds of this table at this pin is that
-      review's to say. The class, the rung and the credit are the owner's.
+      verified. The stage 4 review (think-w2m8, pull request 1540) replayed the complete
+      run with the reporter's own Rust verifier, 580,766 boxes and none uncovered, a
+      program whose files are those the review of #1526 read in full, verified the table
+      and its mass in exact arithmetic, and decided coverage a second time with
+      r1537_cover, a C++ program written for the review that shares no code with the
+      reporter's, 880,907 boxes and none uncovered. That second program was written by
+      the reviewer after reading the reporter's, has had no other reader and shares the
+      method's mathematics, so it is independent and not clean-room; the method is de
+      Winter's of issue 1485, which the record has at V0/C0 and unreviewed, and the Lean
+      theorem takes coverage as a hypothesis and is not instantiated with this table.
+      The source's head has since rewritten the verifier, which the review neither read
+      nor ran. The review's packet keeps digests and none of the source's files. The
+      class, the rung and the credit are the owner's.
     queued: true
     bead: think-5ggg
   beads:
@@ -69377,4 +69531,126 @@ issues:
     Manishearth/agentic-math joins the watched repositories before a packet or a
     register source names it. It is not a watched repository, and this lane added no
     watch entry for it. The stage 4 review is think-w2m8's (lane-r1537), run separately;
-    this lane reviewed nothing.
+    this lane reviewed nothing. The review returned on 1 January 2027 and is recorded in
+    the last six paragraphs of these notes.
+
+    The stage 4 review is on main, recorded here on 1 January 2027 (think-nipw,
+    lane-rec0101a):
+    docs/project/reviews/review-2026-12-31-goregaokar-1537-s55-selector.md (lane-r1537,
+    think-w2m8, closed; programs, digests and receipts in
+    packing/resources/web/goregaokar-1537-review-2026-12-31/), merged in pull request
+    1540 (37d7fedf77, 02:42:26Z on 1 January 2027), made at main 07d252f638 and merged
+    with main at 2df43bf2a5, on the source at Manishearth/agentic-math, commit
+    67ac3f55697211c403ba742934e9b0cd943397a3, tree
+    80e69a5226f017b6aec39996910947b5ada0e2c9, 112 files, Apache-2.0 as read from its
+    LICENSE and the crate's Cargo.toml, for about 6.3 CPU-hours. Its verdict, as it
+    states it: "The computation the claim rests on reproduces here in full, with the
+    program the review of #1526 read line by line." "Coverage was also decided here by a
+    second program that shares no code with the reporter's, which the review of #1526
+    did not have." "That second decision has one author and no reader." "Nothing found
+    blocks the claim. What remains is that both decisions of coverage follow one method,
+    whose only readers on `main` are this reviewer's two reviews." It assigns no
+    evidence class, proposes no rung and decides no question of credit, order or
+    novelty.
+
+    The replay and the exact mass. Replayed there, with the reporter's own verifier:
+    selector-verify, built from the pinned source against its locked dependencies and
+    run unmodified with no network and an empty environment, on one thread, certified
+    580,766 boxes with none uncovered and none discarded, to depth 40, exit 0, "VERDICT:
+    VERIFIED — s(55) >= 997/128", every count of its eight slabs equal to the issue's
+    and the source's, in 250 CPU-seconds (F1); sha256sum -c of SHA256SUMS, 9 of 9 at the
+    pin; and the source's 12 tests. The verifier was not read a second time: its tree,
+    77ecd7fc5c125e317952ce10832a0b6c01b1e2c0, the proof text lower/n57/PROOF.md and the
+    Lean files Selector.lean and Geometry.lean are the objects of the #1526 pin,
+    28c6d3c, so the audit by reading of that review applies to the program that was run,
+    its findings F6, F11 and F12 standing unchanged; the 39 files that differ between
+    the two pins are the folder for 55, material for a claim about 42 squares that the
+    issue does not make, CI configuration and notes (F2). That is what the paragraph on
+    the source above left unread. Verified there, by the lane's own programs (F3): the
+    witness is the stated file, by its SHA-256, 258,195 bytes; 828 rows, 443 with no
+    shift and 385 with one; the mass with all eight images is 118104096225/2^31 =
+    54.99650548…, below 55 by 7504415/2^31, on which three programs agree, the lane's in
+    Python rationals, the lane's in C++ integers and the reporter's; and 997/128 −
+    48649389/6250000 = 258013/50000000. The claim is ≥ and not strict, which is what the
+    argument gives. The Lean theorem was not rebuilt: its files are byte-identical to
+    those built for the review of #1526, it is general and is not instantiated with this
+    table, and Squares/Verify.lean, which the issue cites for the axioms and which
+    gained three lines for a claim about 42 since that pin, was built in neither review
+    (F12). Not checked: the stated 695 seconds on 4 threads, 256 s there on one (F11);
+    the two CI runs, not opened; and which model wrote which part (F13).
+
+    The second coverage checker, "the main fact this review adds" (F4). r1537_cover is
+    1,054 lines of C++17 written for the review, in binary64 arithmetic with every
+    operation rounded outward and the mass in integers of 128 bits. It decides the whole
+    of what the reporter's verifier decides, the mass and the coverage of [R(t), L/2]² ×
+    (0, 1], "so this is a complete second decision and not a sample". It certified
+    880,907 boxes with none uncovered, to depth 56, in 396 CPU-seconds, exit 0, and gave
+    the same counts built with g++ 13.3.0 and with clang++ 18.1.3. Not shared with the
+    reporter's program, by the review's account: any code, the parser, the arithmetic,
+    the partition, the curvature bounds, the search. Its limits, as the review states
+    them (F5, "major for how much weight F4 can bear, and not a defect of the claim"):
+    it was written in one session by the reviewer, who had read the reporter's proof
+    text and verifier first, "so it is an independent implementation and not a
+    clean-room one"; nobody else has read it or its derivation; it shares the
+    mathematics, the reduction of a claim to 18 directions (Step 4, which is in no proof
+    assistant), the corner principle for a sum of concave bounds and the clamp at the
+    vertical axis, and "An error in that mathematics would be common to both programs",
+    as would an error in the reading that links what the programs bound to the Lean
+    definition; it rests on the compiler and the processor honouring directed rounding,
+    on one machine; and its author's system family overlaps part of the assistance the
+    reporter discloses (F13). What tests it, none of it "a proof that its bounds are
+    sound": on 1,800 boxes its bound never exceeds the claim an exact evaluator finds
+    inside, and it refuses every table of the controls that is not a certificate.
+
+    The controls. 31 altered copies of the witness went through both checkers, the
+    reporter's unmodified. Of the 27 that are not certificates both refuse all 27 (F7),
+    the sharpest with one weight lowered by 13468/2^26 so that the tightest tile found
+    claims 0.99999. Of the four that are, both accept three, and they differ on the copy
+    with unknown fields, which the reporter's reader accepts and r1537_cover refuses for
+    a number that is not an integer, a difference of the readers and not of the table
+    (F8). On each of the 19 controls with a recorded deficient tile, r1537_cover
+    restricted to the root boxes that hold the tile refuses the altered table and, for
+    the 15 whose rows differ, certifies the original. Both checkers accept the table
+    with the threshold raised to 1.00007 and refuse it at 1.0001, and the evaluator
+    finds a tile that claims 1.0000747, at 45° beside (2.68367, 3.52252), so coverage
+    holds with between 7.0e-5 and 7.5e-5 to spare, against a mass margin of 0.0035 in 55
+    (F6). A search of 600,000 random tiles found none claiming less than 1: as for
+    #1526, a search and not a proof.
+
+    The source past the pin (F9). The head was ff019061527d when the review first cloned
+    it, 13 commits past the pin, and 918627f148fc when it cloned again on 1 January
+    2027, 23 past it. Commit 41e0d5dd of 21:38:00Z on 31 December 2026, three hours
+    after the issue, "Optimize selector-verify (~15x speedup, 100% exact integer
+    arithmetic)", rewrites the verifier, 2,053 lines added and 718 removed in verify.rs,
+    geometry.rs, fixed.rs and lib.rs, and parts of PROOF.md. By its message it changes
+    what is proved along the way, and it states 457,150 boxes for this table in place of
+    580,766; at the head squares/lower/n55/SHA256SUMS lists the new digests for the four
+    files, while the folder's README.md still shows the earlier program's output. The
+    review read none of that beyond the commit message and the list of changed files,
+    and neither built nor ran the later program: "The issue pins the earlier program,
+    which is what was replayed", and the audit of the review of #1526 does not cover the
+    later one. F10, minor: the source's notes call the reporter's own verifier
+    "Independent". F14: the repository holds results that no issue here reports, at the
+    pin a claim s(42) ≥ 69/10 with a crate mark-cover and Cases/N42.lean,
+    Cases/N536.lean and fourteen Lean files of upper bounds; the review checked none,
+    and this entry keys none and reads, checks and registers nothing of them. Five
+    questions go to the reporter, the first of them which verifier stands behind the
+    claim, the one at the pin or the rewritten one.
+
+    What this changes here: nothing in the register and nothing in this entry's state.
+    Triage stays as it was, the result stays queued on think-5ggg, T-440 stays the lower
+    bound at 55 in both lanes, nothing of the source is retained, no evidence entry is
+    written, no program is registered in verifiers.yaml, r1537_cover included, and no
+    reply is recorded: the review registers nothing. Its nine questions go to the owner
+    with those of think-5ggg, none decided: registration and the rung; whether
+    r1537_cover is registered in verifiers.yaml, and whether an adversarial reading of
+    it by another family or a human comes first; whether it is run on the witness of
+    #1526, whose review had no second decision of coverage; whether shifted selectors
+    with fourteen rays need a method-level review before anything registers at V3,
+    T-576, T-577 and T-578 waiting on think-x5cg; supersession at 55 and how de Winter
+    is shown, whom the issue credits for the method and for the bound it passes; the
+    unreported results of the repository; which revision a packet would retain, the head
+    now differing from the pin in the verifier itself, and whether the repository is
+    watched; the credit name and the AI disclosure, stated in two wordings; and whether
+    the reporter is sent the review and its questions. The issue stays open and
+    read_through does not move: at 02:47Z on 1 January 2027 the issue has no comment.

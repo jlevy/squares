@@ -6839,3 +6839,64 @@ repositories:
       --shortstat`, `--name-status` and `--name-only` from b2572ba to 54eba0a, a search of
       that diff's text, and `git rev-parse` of the trees. Not imported, nothing retained,
       nothing run.
+  # The records lane of 1 January 2027 that recorded the returned reviews of #1535 and
+  # #1537 (lane-rec0101a): the reads of main through #1540
+  # and of Mira-Cult/math through 109 more commits of logic.
+  - url: https://github.com/jlevy/squares
+    read_through: 37d7fedf77e841251c08e5b4f94f6828a8567708
+    read_on: '2027-01-01'
+    note: >-
+      Main through #1540: the seven commits past the 07d252f638 read (four by Claude, three
+      by Joshua Levy), whose first-parent history is three merges. #1538 (034e0d9f3f,
+      19:37:57Z on 31 December 2026) adds the entry of #1537 to the requests record at
+      triage pending, watch reads of main through #1536 and of Mira-Cult/math through
+      54eba0a, and its release record: 3 files, 230 lines added and none removed. #1539
+      (2df43bf2a5, 19:50:09Z) adds the first slice of this project's stage 4 review of
+      #1535, docs/project/reviews/review-2026-12-31-karakus-1535-square-covering-lean.md,
+      and its packet packing/resources/web/karakus-1535-review-2026-12-31/, which keeps the
+      review's programs and receipts and no file of the source: 62 files, 4,538 lines added
+      and none removed, six of the files compressed receipts that `git diff` counts as
+      binary. #1540 (37d7fedf77, 02:42:26Z on 1 January 2027) adds this project's stage 4
+      review of #1537,
+      docs/project/reviews/review-2026-12-31-goregaokar-1537-s55-selector.md, and its packet
+      packing/resources/web/goregaokar-1537-review-2026-12-31/, which keeps the review's
+      programs, among them the second coverage checker written for it, its receipts and the
+      digests of the witness and the source, and none of the source's files: 102 files,
+      9,185 lines added and none removed. Together: 167 files, 13,953 lines added and none
+      removed. results.yaml, the case records, the evidence and verifiers.yaml are
+      unchanged, and none of the commits carries a report from outside the project that the
+      record lacks. Nothing to import. Read by `git log --first-parent`, `git rev-list
+      --count`, `git diff --shortstat`, `--numstat` and `--name-only` from 07d252f638 to
+      37d7fedf77 and across each merge.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 4e4a365844414baeb35a907d3da2a19101440951
+    read_on: '2027-01-01'
+    bead: think-x05n
+    note: >-
+      109 commits past the 54eba0a read, which is the parent of the first, all by mira-aegis
+      and none a merge, from 49f5380 (19:05:22Z on 31 December 2026, "Certify the recursive
+      full-grade intrinsic chart block order and its capability dictionaries") to the head
+      4e4a365 (02:43:26Z on 1 January 2027, "Update edition with exact cofinal collapse
+      upper and completed reader source proofs"). By `git diff --shortstat` they change
+      1,598 files, 165,162 lines added and 1,456 removed, 1,521 of them new: 1,574 under
+      lean/ (1,033 in ordinal-analysis-adapters, 284 in parameter-free-readers, 92 in
+      pra-l2-bridge-mathlib-436 and others) and 24 under
+      notes/logic/arithmetic-clock-calibration/, nine of those PDFs. That is proof theory
+      and ordinal analysis, with nothing for this record: no changed path is under
+      notes/geometry/, none has "square", "tiling" or "geometr" in its name, and the 49
+      whose names match "pack" or "cover" are Lean files on packed codes, generated
+      packages and numeric covers of ordinal orbits (GeneratedPackage.lean,
+      RawCoverSemantics.lean, ExplicitNumericCover.lean and the like) and one
+      COVERAGE_ASSESSMENT.md. The diff's text, the PDFs apart, holds "unit square",
+      "tiling", "squares" and "geometr" nowhere; "packing" in 12 changed lines, all on the
+      packing and unpacking of codes, witnesses and packages; "covering" in 5, a budget
+      covering signatures and the covering child of a search; and "square" in 12, the
+      finite n by n square of a pairing, a naturality square and omega squared. The trees of
+      notes/geometry/ (cbd0229) and of notes/geometry/unit-square-packing-18/ (e312d2e) are
+      as at the reads above, so the source of T-383 and of the seven-tilt layout whose
+      import think-x05n owns is unchanged. No bound changes. One read: the repository pushes
+      several times an hour, and a later head is left to the next sweep. Read from a
+      blobless clone made without a checkout, by `git ls-remote` at 02:46Z, `git log`, `git
+      rev-list --count`, `git diff --shortstat`, `--name-status` and `--name-only` from
+      54eba0a to 4e4a365, a search of that diff's text, and `git rev-parse` of the trees.
+      Not imported, nothing retained, nothing run.
