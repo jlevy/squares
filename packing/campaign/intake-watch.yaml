@@ -7151,3 +7151,59 @@ repositories:
       rev-list --count`, `git diff --shortstat`, `--name-status` and `--name-only` from
       70bcd2d to 32838eb, a search of that diff's text, and `git rev-parse` of the trees.
       Not imported, nothing retained, nothing run.
+  # The fourth records lane of 1 January 2027 (lane-rec0101d, think-9au4, under
+  # think-pinx), which recorded the returned first slices of the reviews of issues 1543,
+  # 1544 and 1545: the reads of main through #1547 and of Mira-Cult/math through 30 more
+  # commits of logic.
+  - url: https://github.com/jlevy/squares
+    read_through: 88cb3069ede55b2b634cf6883bd075b4778dffeb
+    read_on: '2027-01-01'
+    note: >-
+      Main through #1547: the nine commits past the 0ba22730e7 read (seven by Claude, two by
+      Joshua Levy), whose first-parent history is two merges. #1546 (90f469ffc3, 15:06:00Z
+      on 1 January 2027) adds the entries of #1543, #1544 and #1545 to the requests record
+      at triage pending, watch reads of main through #1542, of Hakkush-07/square-packing at
+      da42491 and of Mira-Cult/math through 32838eb, and its release record: 3 files, 859
+      lines added and none removed. #1547 (88cb3069ed, 16:58:41Z) adds the first slice of
+      this project's stage 4 reviews of those three issues,
+      docs/project/reviews/review-2027-01-01-karakus-1543-rectangle-waste-lean.md,
+      review-2027-01-01-karakus-1544-cube-fixed-deletion-lean.md and
+      review-2027-01-01-karakus-1545-piercing-density-lean.md, and their shared packet
+      packing/resources/web/karakus-1543-1545-review-2027-01-01/, which keeps the reviews'
+      programs and receipts and no file of the source: 68 files, 6,435 lines added and none
+      removed, ten of the files compressed receipts that `git diff` counts as binary.
+      Together: 71 files, 7,294 lines added and none removed. results.yaml, the frontier
+      files, the case records, the evidence and verifiers.yaml are unchanged, and none of
+      the commits carries a report from outside the project that the record lacks: the three
+      issues are entered, and the reviews register nothing. Nothing to import. Read by `git
+      log --first-parent`, `git rev-list --count`, `git diff --shortstat`, `--numstat` and
+      `--name-only` from 0ba22730e7 to 88cb3069ed and across each merge.
+  - url: https://github.com/Mira-Cult/math
+    read_through: a0fc8e93a13b1790e3794cb9151c3331b2a2dbf9
+    read_on: '2027-01-01'
+    bead: think-x05n
+    note: >-
+      30 commits past the 32838eb read, which is the parent of the first, all by mira-aegis
+      on 1 January 2027 and none a merge, from 3ea7652 (14:06:41Z, "Refute natural-valued
+      strict descent for an actual accepted two-coordinate tuple order") to the head a0fc8e9
+      (16:55:07Z, "Verify recursive PA receipt-proof compiler for all admitted formula
+      constructors"). By `git diff --shortstat` they change 530 files, 62,501 lines added
+      and 433 removed, 492 of them new, all under lean/ (409 in ordinal-analysis-adapters,
+      23 in lean-to-pra, 22 in pra-logic, 16 in ordinal-analysis and others); none is under
+      notes/ and none is a PDF. That is proof theory and ordinal analysis, with nothing for
+      this record: no changed path is under notes/geometry/, and the only two whose names
+      match "pack", "cover", "square", "tiling" or "geometr" are OpenProgressPackedEnv.lean
+      and DirectPackLaws.lean, on packed environments and pack laws of codes. The changed
+      lines of the diff hold "unit square", "squares", "tiling" and "rectangle" nowhere;
+      "packing" in 23, all on the packing of codes and words (a CodeEncoding named packing,
+      "the original KB packing"); "covering" in 2, a child set covering a lower cone and an
+      index covering capability identifiers; "square" in 4, all omegaSquared; and "geometr"
+      in 4, rows of a table of derivations. The trees of notes/geometry/ (cbd0229) and of
+      notes/geometry/unit-square-packing-18/ (e312d2e) are as at the reads above, so the
+      source of T-383 and of the seven-tilt layout whose import think-x05n owns is
+      unchanged. No bound changes. One read: the repository pushes several times an hour,
+      and a later head is left to the next sweep. Read from a blobless clone made without a
+      checkout, by `git ls-remote` at 17:05Z, `git log`, `git rev-list --count`, `git diff
+      --shortstat`, `--name-status` and `--name-only` from 32838eb to a0fc8e9, a search of
+      that diff's text, and `git rev-parse` of the trees. Not imported, nothing retained,
+      nothing run.

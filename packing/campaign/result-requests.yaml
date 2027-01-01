@@ -69673,8 +69673,12 @@ issues:
     Main holds Q-009 as an open question attributed to his own paper of 2026, with the
     one-sided max(Δ(a), Δ(b)) bound for a, b ≥ 3 (G-001, T-083) and ν ≤ ab − 7 at integers
     a, b ≥ 14 (G-024, T-427); Nagamochi's Lemma 1 is recorded as false in E-001. Triage is
-    pending: nothing is retained, registered, built or run, and every claim is as the issue
-    states it and not checked.
+    pending: nothing is retained or registered. The first slice of the stage 4 review,
+    merged in pull request 1547, built the library at the pin, replayed it in Lean's kernel,
+    found every theorem it asked about on the three standard axioms and read the Lean
+    statements of the three displayed claims against the issue and against Nagamochi's
+    Theorem 1 as published; it did not read the proof, and its reading of the definitions
+    and statements is by one AI reviewer.
   read_through: '2027-01-01T13:27:17Z'
   results:
   - key: rectangle-two-sided-sum-bound
@@ -69693,19 +69697,23 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-m0zu): the source is pinned by the issue, a commit of
-      Hakkush-07/square-packing, and not retained; the claim is stated and not checked. The
-      first slice of the stage 4 review (think-vciu, lane-r1543) was started at the same
-      time and has not returned. Main holds this as an open question and not as a result:
-      Q-009 asks whether ν(a, b) < ab − Δ(a) − Δ(b) holds for large a, b, and says "the
-      general two-sided sum bound for real (a, b) remains open". What main holds short of
-      it: ν(a, b) < ab − max(Δ(a), Δ(b)) for a, b ≥ 3 (G-001, T-083, the strip measure), ν ≤
-      ab − 7 for integers a, b ≥ 14 (G-024, T-427), and Nagamochi's Theorem 1 at full
-      strength (T-007), which states the sum bound for all real a, b ≥ 2, as unproved since
-      his Lemma 1 is false (E-001, T-085). The claim is the sum bound for large sides only
-      and does not restore T-007. No finite case of the register is in it, so by the
-      record's practice for asymptotic theorems it would be an A-row, a general theorem or a
-      revision of Q-009 and not a register entry (think-kqi1). The class, the rung and the
-      credit are the owner's.
+      Hakkush-07/square-packing, and not retained. The first slice of the stage 4 review
+      (think-vciu, pull request 1547) built the library at the pin and replayed it in Lean's
+      kernel, and read strict_rectangle_sum as the same as the claim and as Q-009 as the
+      record asks it, for sides beyond a threshold B that no theorem names, and not as
+      Nagamochi's Theorem 1, which is for all real a, b ≥ 2: proved in Lean and replayed
+      there on the three standard axioms, the statement read by one AI reviewer, the proof
+      not read. Main holds this as an open question and not as a result: Q-009 asks whether
+      ν(a, b) < ab − Δ(a) − Δ(b) holds for large a, b, and says "the general two-sided sum
+      bound for real (a, b) remains open". What main holds short of it: ν(a, b) < ab −
+      max(Δ(a), Δ(b)) for a, b ≥ 3 (G-001, T-083, the strip measure), ν ≤ ab − 7 for
+      integers a, b ≥ 14 (G-024, T-427), and Nagamochi's Theorem 1 at full strength (T-007),
+      which states the sum bound for all real a, b ≥ 2, as unproved since his Lemma 1 is
+      false (E-001, T-085). The claim is the sum bound for large sides only and does not
+      restore T-007. No finite case of the register is in it, so by the record's practice
+      for asymptotic theorems it would be an A-row, a general theorem or a revision of Q-009
+      and not a register entry (think-kqi1). The class, the rung and the credit are the
+      owner's.
     queued: true
     bead: think-m0zu
   - key: rectangle-two-sided-arbitrary-multiple
@@ -69720,15 +69728,20 @@ issues:
       real a, b ≥ B.
     source: body
     not_registered: >-
-      Triage is pending (think-m0zu): pinned by the issue and not retained; stated and not
-      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main
-      holds no bound of this form: every rectangle bound on main subtracts a constant,
-      max(Δ(a), Δ(b)) ≤ 1 in G-001 and 7 in G-024, and Q-009 asks only for the multiple K =
-      1. On the integer diagonal, where k² − ν(k, k) = c*(k) + 1 by the source's strict
-      count identity, growth without bound is A-014 on main (c*(k) ≥ c k^(3/8), #1117,
-      review-audited); off the diagonal and at real sides main has nothing. No finite case
-      of the register is in it (think-kqi1). The class, the rung and the credit are the
-      owner's.
+      Triage is pending (think-m0zu): pinned by the issue and not retained. The first slice
+      of the stage 4 review (think-vciu, pull request 1547) built the library at the pin and
+      replayed it in Lean's kernel, and read strict_rectangle_arbitrary_multiple as the same
+      as the claim, the threshold B chosen after K and depending on nothing else; the
+      issue's chain from the uniform bound to any multiple is inside that proof and is no
+      theorem of its own, its finding F2, and the review derived the middle step in its
+      packet: proved in Lean and replayed there on the three standard axioms, the statement
+      read by one AI reviewer, the proof not read. Main holds no bound of this form: every
+      rectangle bound on main subtracts a constant, max(Δ(a), Δ(b)) ≤ 1 in G-001 and 7 in
+      G-024, and Q-009 asks only for the multiple K = 1. On the integer diagonal, where k² −
+      ν(k, k) = c*(k) + 1 by the source's strict count identity, growth without bound is
+      A-014 on main (c*(k) ≥ c k^(3/8), #1117, review-audited); off the diagonal and at real
+      sides main has nothing. No finite case of the register is in it (think-kqi1). The
+      class, the rung and the credit are the owner's.
     queued: true
     bead: think-m0zu
   - key: rectangle-two-sided-uniform-waste
@@ -69746,15 +69759,19 @@ issues:
       width x < a and height y ≤ b, which the issue describes and does not link.
     source: body
     not_registered: >-
-      Triage is pending (think-m0zu): pinned by the issue and not retained; stated and not
-      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main
-      holds no lower bound on ab − ν(a, b) that grows with the sides away from the integer
-      diagonal. The two estimates the argument names are on main for squares or in a row not
-      yet reviewed, and not in this form: the closed-rectangle estimate of order min(t,
-      t^(3/5)) is the source's uniformWaste_three_fifths, whose half-integer square case is
-      A-013 on main (#1117, halfInteger_three_fifths); the chord estimate below an integer
-      is the statement of A-033, a row not yet reviewed (W(k − δ) ≥ c k^(3/8) uniformly over
-      0 < δ ≤ 1/2, "plus rectangle counterparts", think-s786), whose file
+      Triage is pending (think-m0zu): pinned by the issue and not retained. The first slice
+      of the stage 4 review (think-vciu, pull request 1547) built the library at the pin and
+      replayed it in Lean's kernel, and read two_sided_rectangle_waste as the same as the
+      claim, with one c > 0 for all real a, b > 0 and no value given for c: proved in Lean
+      and replayed there on the three standard axioms, the statement read by one AI
+      reviewer, the proof not read. Main holds no lower bound on ab − ν(a, b) that grows
+      with the sides away from the integer diagonal. The two estimates the argument names
+      are on main for squares or in a row not yet reviewed, and not in this form: the
+      closed-rectangle estimate of order min(t, t^(3/5)) is the source's
+      uniformWaste_three_fifths, whose half-integer square case is A-013 on main (#1117,
+      halfInteger_three_fifths); the chord estimate below an integer is the statement of
+      A-033, a row not yet reviewed (W(k − δ) ≥ c k^(3/8) uniformly over 0 < δ ≤ 1/2, "plus
+      rectangle counterparts", think-s786), whose file
       SquarePacking/WastedSpace/BelowInteger.lean this commit changes: the watch read of
       da42491 says how. For squares that lower bound is on main from another source, A-051
       (#1506, Xingchen Li's three-phase law, review-audited), whose G(k, δ) is at least
@@ -69782,8 +69799,8 @@ issues:
     The import bead is think-m0zu, opened by this lane, unclaimed. The stage 4 review's
     first slice is think-vciu (lane-r1543, started at 13:55Z on 1 January 2027): one build
     at the pin for all three issues, the axioms, and the definitions and statements read
-    against Q-009, Q-026 and Q-027. It had not returned when this entry was written, and
-    nothing of it is recorded here.
+    against Q-009, Q-026 and Q-027. It had not returned when this entry was written; it
+    returned later that day and is recorded in the last five paragraphs of these notes.
 
     The source, as stated and not checked. The issue asks: "Please pin revision `da42491`",
     which is da42491d5415c590f08bab2ddeb1d154b51b87f9, the repository's head by `git
@@ -69841,6 +69858,120 @@ issues:
     threshold, and the paper's own question was whether the two boundary corrections can be
     combined in one measure, which the issue's proof does not do: whether the claim answers
     Q-009 as the record words it is the review's and then the owner's.
+
+    The first slice of the stage 4 review is on main, recorded here on 1 January 2027
+    (think-9au4, lane-rec0101d):
+    docs/project/reviews/review-2027-01-01-karakus-1543-rectangle-waste-lean.md (lane-r1543,
+    think-vciu, closed; programs and receipts in
+    packing/resources/web/karakus-1543-1545-review-2027-01-01/, a packet it shares with the
+    reviews of #1544 and #1545, which pin the same commit and were made on the same build),
+    merged in pull request 1547 (88cb3069ed, 16:58:41Z on 1 January 2027), made at main
+    90f469ffc3 on the source at da42491d5415c590f08bab2ddeb1d154b51b87f9, tree
+    bb03302ab44094c6366b092cb546f0e87aed8420, 3,652 files, for about 4.6 CPU-hours over the
+    three reviews, of which it counts about 1.5 as this issue's share. It is the Lean track
+    and not the whole review, and it is not blind: the issue, the record on main and the
+    source's own guide were read before the Lean files. Its summary, as it states it: "The
+    library at `da42491` builds here, each of the three displayed claims of the issue is a
+    Lean theorem that rests on `propext`, `Classical.choice` and `Quot.sound` alone, and
+    $\nu$ and $\Delta$ are Nagamochi’s." "I found no error in a statement." "This is not a
+    human oversight record, and it decides no class, rung, credit or registration."
+
+    What was built and replayed there, once for the three issues. `lake build` of the
+    default target, with Lean 4.36.0 and Mathlib at fc4f59e577, offline on three cores:
+    2,952 modules in one pass, ending "Build completed successfully (24155 jobs)", exit 0,
+    nothing killed for memory, which is more than the issue's `lake build
+    SquarePacking.WastedSpace.TwoSided`. The source's import check passes ("Checked 2924
+    project modules."). The source's Axioms.lean and Signatures.lean fail as written there,
+    exit 1, on a limit of that container, where a file that imports the whole library maps
+    more files than the 65,530 a process is allowed; run three times each with the first
+    line narrowed and nothing else changed, 3,250 of 3,250 guards and 1,109 of 1,109
+    examples pass, the six guards and the six examples the issue links among them, and all
+    126 guards and 85 examples that are new at this pin. The source's replay.sh stops at the
+    root module for the same reason, with 29 modules passed and 2,922 not run; the same
+    check run on every module replays 2,951 of 2,952, all 94 of the import closure of
+    TwoSided.lean among them, the one left being the root file, which only imports the
+    others. The axiom result: the 83 theorems the review asked about over the three issues,
+    21 of them for this one, each rest on propext, Classical.choice and Quot.sound; a sweep
+    of all 11,042 constants, 8,081 of them theorems, in 880 modules of the closures of the
+    three issues gives the same three as the union; a text scan of the 94 files of this
+    closure finds none of 38 escape tokens, no sorry, admit, axiom, native_decide or unsafe
+    among them, and no set_option; and four controls show the guard can fail, a false ν(1,
+    1) = 1 closed by sorry being refused directly and across an import. Of the 94 modules
+    three differ from 098ae00, the commit the review of #1535 built: TwoSided.lean and
+    Deficiency/StrictRectangle.lean are added, and WastedSpace/BelowInteger.lean, which is
+    also in the covering closure that review read, is modified, a private lemma sharpened
+    and one public theorem added, the public theorem it had keeping its statement (F4). No
+    file of the source is retained in the packet: retention is stage 2's.
+
+    The claims against their Lean statements, read there with numeral and coercion types
+    shown, with every definition under the three theorems printed and 13 examples and 5
+    theorems compiled that restate a definition or a claim in elementary terms or try it at
+    a degenerate case; each of the three is, in the review's table, proved in Lean, replayed
+    there, statement read. The definitions: strictRectPackingNumber a b is the largest n
+    that packs in some x × y rectangle with 0 ≤ x < a and 0 ≤ y < b, both strict as the
+    issue says, and is the ν of Nagamochi's paper of 2005 as the archive here has it;
+    leftFract is a + 1 − ⌈a⌉ with the natural-number ceiling, the issue's Δ for a ≥ 0 (F3:
+    the two part for negative a, on which no statement depends).
+    rectangle-two-sided-arbitrary-multiple: strict_rectangle_arbitrary_multiple is the same
+    as the claim, K fixed first and B chosen after it, both sides at least B and otherwise
+    independent, so that no aspect ratio enters; no single B serves every K, which compiles
+    as an example. rectangle-two-sided-sum-bound: strict_rectangle_sum is that theorem at K
+    = 1 and the same as the claim, and "it is the question as the record asks it; it is not
+    Nagamochi’s Theorem 1, which is for all $a, b \ge 2$"; a threshold is needed, the
+    inequality being false at a = b = 1, and it is not named, B coming from a limit.
+    rectangle-two-sided-uniform-waste: two_sided_rectangle_waste is the same as the claim,
+    with one c > 0 chosen before a and b, for all real a, b > 0, and c given no value;
+    strict_width_waste is the issue's one-sided form. The issue's statement of its limits,
+    "The proof gives no numerical cutoff. It leaves open whether K=1 works for every
+    a,b≥2.", the review confirms by reading: B and c are bound by ∃ and no theorem names a
+    value. The two statements of the same file that the issue does not display,
+    strict_rectangle_integer_waste and strict_rectangle_small_defect, are among the six
+    theorems of TwoSided.lean whose guards pass; the review prints them and does not count
+    them among the claims.
+
+    Its findings F1 to F4, of which it says "None is an error in a Lean statement." F1: the
+    theorem is Q-009 as the record asks it, for large sides, and it is not Nagamochi's
+    Theorem 1. strict_rectangle_sum holds for a, b ≥ B with B bound by ∃; Theorem 1 claims
+    the inequality for all real a, b ≥ 2, and between 2 and the unnamed B nothing is proved,
+    so "A register row that cites it should carry the range “sufficiently large” and should
+    not be read as restoring T-007." By the review's reading of the record, E-001's
+    "unproved rather than disproved" stays true, T-007 is not moved, a theorem with an
+    unnamed threshold giving no value at any given N, G-001 keeps its explicit range, and
+    Q-009's "the general two-sided sum bound for real (a, b) remains open" is answered for
+    large sides and stands for 2 ≤ a, b < B. The Lean proof does not combine two strip
+    measures, which is what the paper of 2026 asked; it goes through the waste bound. F2:
+    the issue's chain from the uniform bound to any multiple is not a named theorem; the
+    steps are inside the proof of strict_rectangle_arbitrary_multiple and are not exported,
+    and the review stated the result and derived it in Lean from two_sided_rectangle_waste
+    (r1543_multiple_explicit in the packet): there is c > 0 with ab − ν(a, b) ≥ c min(a,
+    b)^(3/8) (Δ(a) + Δ(b)) for all a, b ≥ 1, the form from which a cutoff B(K) would follow
+    once c has a value. That theorem is the review's own, derived in Lean there on the three
+    axioms, and not a theorem of the source. F3 and F4 are the ceiling and the modified
+    BelowInteger.lean, above. What the slice did not do, as it says: read the proof, 94
+    modules and 17,437 lines of Lean under the three theorems, "Lean checked it; nobody here
+    read it"; run any of the source's Python or C++ checks; have a second reading of the
+    definitions, its own being by one AI reviewer; read the producer's CI run 53142014397,
+    which that session's network does not serve; compare the arXiv paper the issue cites
+    with the copy of Karakuş's paper of 2026 archived here; or review A-033, whose file the
+    commit changes. Four questions go to the author: exporting the middle step of F2 as a
+    theorem, a value for c and with it a B for K = 1, whether the CI run was at da42491
+    exactly, and whether the question in the last section of the arXiv paper is the one the
+    review quotes.
+
+    What this changes here: nothing in the register, in Q-009, in E-001, G-001 or G-024 or
+    in the A-rows, and nothing in this entry's state. Triage stays as it was, the three
+    results stay queued on think-m0zu, nothing of the source is retained, no evidence entry
+    is written and no reply is recorded: the review registers nothing. Its six questions go
+    to the owner with those of think-m0zu, none decided: whether Q-009 closes, or is revised
+    to the part that is left, the range from 2 to B and Nagamochi's Theorem 1 at full
+    strength; what is registered, the sum inequality, the arbitrary multiple, the uniform
+    bound or all three, and under which row, no constant and no threshold having a value;
+    what rung a replayed Lean proof earns here, and whether a second reading of the
+    definitions is owed first; whether E-001 and T-007 change wording, neither changing
+    status by this result; credit and disclosure; and whether the source is retained and who
+    answers the author. The later slices the review names are not started by this lane. The
+    issue stays open and read_through does not move: at 17:04Z on 1 January 2027 the issue
+    has no comment.
 - number: 1544
   title: 'Split Q-026 and record the fixed-deletion proof for cubes'
   author: Hakkush-07
@@ -69862,9 +69993,14 @@ issues:
     open". He credits himself and discloses ChatGPT and Codex. Main holds Q-026 as one open
     conjecture with both halves, whose current state already names his transfer inequality
     and s_d(k^d − 1) = k as unreviewed external commits and says cubes are outside this
-    record's verification scope. Triage is pending: nothing is retained, registered, built
-    or run, every claim is as the issue states it and not checked, and the split is not
-    decided here.
+    record's verification scope. Triage is pending: nothing is retained or registered, and
+    the split is not decided here. The first slice of the stage 4 review, merged in pull
+    request 1547, built the library at the pin, replayed it in Lean's kernel, found every
+    theorem it asked about on the three standard axioms and read the Lean statements of the
+    claims against the issue and against Daniel's question as his vendored file states it;
+    that d = 3 answers that question is no theorem of the source, and the review derived it
+    in its packet; it did not read the manuscript's proofs, and its reading of the
+    definitions and statements is by one AI reviewer.
   read_through: '2027-01-01T13:41:25Z'
   results:
   - key: hypercube-fixed-deletion-eventual
@@ -69890,22 +70026,29 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ftt6): the source is pinned by the issue, a commit of
-      Hakkush-07/square-packing, and not retained; the claim is stated and not checked, and
-      the first slice of the stage 4 review (think-vciu, lane-r1543) was started at the same
-      time and has not returned. It is not a result about unit squares in a square: it is
-      the second half of Q-026, which asks whether s_3(k^3 − c) = k holds for large k and
-      which main holds open. Q-026's current state already records, as "unreviewed external
-      commits by Karakuş", "pure-Lean proofs of s_d(k^d - 1) = k" and c_d*(k) >= 1 +
-      floor(a_d c_2*(k)) at 79e7a2e and "a computer-assisted proof of s_3(k^3 - 7) = k for k
-      >= 5" at a0a6adb, and says "For cubes and hypercubes (outside this 2D repository's
-      verification scope)". The files are not new in the pinned commit:
-      HypercubePacking.lean last changed at f87a048 (12 December 2026) and OneDeletion.lean
-      at 04a7ec6 (10 December), and the watch reads of those commits described them for the
-      owner and imported nothing. The issue itself asks that the entry "link the following
-      proof as an external Lean formalization" and not that the project verify it. At d = 2
-      the statement is the planar one main holds through A-014. Whether it is registered,
-      linked or left, and in which record, is the owner's, with the class, the rung and the
-      credit.
+      Hakkush-07/square-packing, and not retained. The first slice of the stage 4 review
+      (think-vciu, pull request 1547) built the library at the pin and replayed it in Lean's
+      kernel, and read minimumSide_pow_sub_eventually and minimumSide_pow_sub_one as the
+      same as the claim, the threshold depending on d and c alone: proved in Lean and
+      replayed there on the three standard axioms, the statement read by one AI reviewer,
+      the manuscript's proofs not read. That d = 3 answers Daniel's question as he states it
+      is no theorem of the source, the review's finding F1: it derived his CubesGridOptimal
+      from the source's theorem in its packet, on the same three axioms, and a record that
+      says the question is answered rests on that derivation for the last step. The
+      manuscript's Corollary 15 is conditional on c_2*(k) → ∞ and the Lean theorem is not,
+      its finding F2. It is not a result about unit squares in a square: it is the second
+      half of Q-026, which asks whether s_3(k^3 − c) = k holds for large k and which main
+      holds open. Q-026's current state already records, as "unreviewed external commits by
+      Karakuş", "pure-Lean proofs of s_d(k^d - 1) = k" and c_d*(k) >= 1 + floor(a_d c_2*(k))
+      at 79e7a2e and "a computer-assisted proof of s_3(k^3 - 7) = k for k >= 5" at a0a6adb,
+      and says "For cubes and hypercubes (outside this 2D repository's verification scope)".
+      The files are not new in the pinned commit: HypercubePacking.lean last changed at
+      f87a048 (12 December 2026) and OneDeletion.lean at 04a7ec6 (10 December), and the
+      watch reads of those commits described them for the owner and imported nothing. The
+      issue itself asks that the entry "link the following proof as an external Lean
+      formalization" and not that the project verify it. At d = 2 the statement is the
+      planar one main holds through A-014. Whether it is registered, linked or left, and in
+      which record, is the owner's, with the class, the rung and the credit.
     queued: true
     bead: think-ftt6
   - key: hypercube-deficiency-transfer
@@ -69924,17 +70067,22 @@ issues:
       bound.
     source: body
     not_registered: >-
-      Triage is pending (think-ftt6): pinned by the issue and not retained; stated and not
-      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main
-      names the inequality and does not hold it: Q-026's current state lists c_d*(k) ≥ 1 +
-      floor(a_d c_2*(k)) among the "unreviewed external commits by Karakuş" (79e7a2e), and
-      the watch reads of 74e4523 and 04a7ec6 recorded it as outside the record's scope. The
-      planar input is on main: Deficiency.cStar_three_eighths is A-014's lean_ref (c*(k) ≥ c
-      k^(3/8), #1117, review-audited at 258736fc, a different pin), and Deficiency.lean last
-      changed at that commit. The issue presents this claim as the step that gives the
-      first, and says the sharp growth rate for d ≥ 3 is open. It is not a result about unit
-      squares in a square. Whether it is registered, linked or left is the owner's, with the
-      class, the rung and the credit.
+      Triage is pending (think-ftt6): pinned by the issue and not retained. The first slice
+      of the stage 4 review (think-vciu, pull request 1547) built the library at the pin and
+      replayed it in Lean's kernel, and read cStar_transfer and cStar_three_eighths as the
+      same as the claim, a_d chosen after d and before k and given no value, and the growth
+      stated as c k^(3/8) ≤ c_d*(k) for all sufficiently large k with c depending on d:
+      proved in Lean and replayed there on the three standard axioms, the statement read by
+      one AI reviewer, the manuscript's proofs not read. Main names the inequality and does
+      not hold it: Q-026's current state lists c_d*(k) ≥ 1 + floor(a_d c_2*(k)) among the
+      "unreviewed external commits by Karakuş" (79e7a2e), and the watch reads of 74e4523 and
+      04a7ec6 recorded it as outside the record's scope. The planar input is on main:
+      Deficiency.cStar_three_eighths is A-014's lean_ref (c*(k) ≥ c k^(3/8), #1117,
+      review-audited at 258736fc, a different pin), and Deficiency.lean last changed at that
+      commit. The issue presents this claim as the step that gives the first, and says the
+      sharp growth rate for d ≥ 3 is open. It is not a result about unit squares in a
+      square. Whether it is registered, linked or left is the owner's, with the class, the
+      rung and the credit.
     queued: true
     bead: think-ftt6
   - key: rectangle-deficiency-eventually-constant
@@ -69952,19 +70100,25 @@ issues:
       constant in a). Both files are new in the pinned commit.
     source: body
     not_registered: >-
-      Triage is pending (think-ftt6): pinned by the issue and not retained; stated and not
-      checked, the first slice of the stage 4 review (think-vciu) not yet returned. It is a
-      statement about the first half of Q-026, whether the rectangle deficiency c*(a, b) is
-      nondecreasing in a and in b separately, and does not claim it: the issue says "The
-      rectangle monotonicity conjecture remains open." Main holds no eventual or limiting
-      statement for c*(a, b); Q-026's current state gives c*(a, b) ≥ 6 for integers a, b ≥
-      14 "under the strict-both-sides definition" from T-427 (G-024), and notes that
-      Daniel's GridOptimalRect "also excludes boxes with one side equal and the other
-      strictly smaller, a case T-427 as registered does not cover". The claim is under
-      Daniel's convention, the one that note names. The same commit states much more on this
-      quantity that the issue does not report, a sharp constant among it: the notes and the
-      watch read of da42491 say what. No finite case of the register is in it (think-kqi1).
-      The class, the rung and the credit are the owner's.
+      Triage is pending (think-ftt6): pinned by the issue and not retained. The first slice
+      of the stage 4 review (think-vciu, pull request 1547) built the library at the pin and
+      replayed it in Lean's kernel, and read cStarRect_stabilizes,
+      rectangleDeficiency_stabilizes and gridOptimalRect_iff as the same as the claim, under
+      Daniel's convention by the last of them: proved in Lean and replayed there on the
+      three standard axioms, the statement read by one AI reviewer, the rectangle manuscript
+      added at the pin not read. It found no theorem of the source that states or proves
+      Daniel's RectMonotone, as the issue says. It is a statement about the first half of
+      Q-026, whether the rectangle deficiency c*(a, b) is nondecreasing in a and in b
+      separately, and does not claim it: the issue says "The rectangle monotonicity
+      conjecture remains open." Main holds no eventual or limiting statement for c*(a, b);
+      Q-026's current state gives c*(a, b) ≥ 6 for integers a, b ≥ 14 "under the
+      strict-both-sides definition" from T-427 (G-024), and notes that Daniel's
+      GridOptimalRect "also excludes boxes with one side equal and the other strictly
+      smaller, a case T-427 as registered does not cover". The claim is under Daniel's
+      convention, the one that note names. The same commit states much more on this quantity
+      that the issue does not report, a sharp constant among it: the notes and the watch
+      read of da42491 say what. No finite case of the register is in it (think-kqi1). The
+      class, the rung and the credit are the owner's.
     queued: true
     bead: think-ftt6
   asks:
@@ -70019,8 +70173,8 @@ issues:
     The import bead is think-ftt6, opened by this lane, unclaimed. The stage 4 review's
     first slice is think-vciu (lane-r1543, started at 13:55Z on 1 January 2027): one build
     at the pin for all three issues, the axioms, and the definitions and statements read
-    against Q-009, Q-026 and Q-027. It had not returned when this entry was written, and
-    nothing of it is recorded here.
+    against Q-009, Q-026 and Q-027. It had not returned when this entry was written; it
+    returned later that day and is recorded in the last five paragraphs of these notes.
 
     The source, as stated and not checked. The issue gives "revision `da42491`", which is
     da42491d5415c590f08bab2ddeb1d154b51b87f9, the repository's head by `git ls-remote` at
@@ -70102,6 +70256,138 @@ issues:
     this entry's change: if the cube claim stands, the second half of Q-026 is answered for
     every fixed c and not only named, and how the record says so, split or not, follows the
     owner's decision.
+
+    The first slice of the stage 4 review is on main, recorded here on 1 January 2027
+    (think-9au4, lane-rec0101d):
+    docs/project/reviews/review-2027-01-01-karakus-1544-cube-fixed-deletion-lean.md
+    (lane-r1543, think-vciu, closed; programs and receipts in
+    packing/resources/web/karakus-1543-1545-review-2027-01-01/, a packet it shares with the
+    reviews of #1543 and #1545, which pin the same commit and were made on the same build),
+    merged in pull request 1547 (88cb3069ed, 16:58:41Z on 1 January 2027), made at main
+    90f469ffc3 on the source at da42491d5415c590f08bab2ddeb1d154b51b87f9, tree
+    bb03302ab44094c6366b092cb546f0e87aed8420, 3,652 files, for about 4.6 CPU-hours over the
+    three reviews, of which it counts about 1.5 as this issue's share. It is the Lean track
+    and not the whole review, and it is not blind: the issue, the record on main and the
+    source's manuscript were read for their statements before the Lean files. Its summary,
+    as it states it: "The library at `da42491` builds here, each mathematical claim of the
+    issue but one is a Lean theorem that rests on `propext`, `Classical.choice` and
+    `Quot.sound` alone, and the one that is not, that $d = 3$ answers Daniel’s question as
+    he wrote it, I derived in Lean from your theorem." "I found no error in a statement."
+    "This is not a human oversight record, and it decides no class, rung, credit or
+    registration, and not the split of Q-026."
+
+    The build, the source's checks, the kernel replay and the axiom checks are those
+    recorded in the notes of #1543, made once for the three issues: 2,952 modules built
+    offline in one pass, exit 0, 3,250 of 3,250 guards and 1,109 of 1,109 examples passing
+    under three import lists, 2,951 of 2,952 modules replayed, the one left being the root
+    file, which only imports the others, and 83 of 83 theorems on propext, Classical.choice
+    and Quot.sound, 38 of them for this issue. What bears on this issue: the three guards
+    and the five examples the issue links are among those that pass, and so are the source's
+    guards of gridOptimalRect_iff, cStarRect_stabilizes and rectangleDeficiency_stabilizes,
+    the rectangle theorems for which this entry found no signature and no axiom check in the
+    linked lines. The replay covers all 728 modules of the import closure of
+    HypercubePacking.lean, all 159 of Deficiency/Rectangle.lean and all 31 of
+    Deficiency/Rectangle/Daniel.lean. The source's import check asserts that
+    HypercubePacking does not import CubePacking.SixFace, CubePacking.Finite or
+    CubePacking.TwentyTwo. The text scan finds 10 of 38 escape tokens in the 728 files of
+    the hypercube closure, all local notation in two files of the cubic dichotomy, and none
+    in the rectangle closures: no sorry, admit, axiom, native_decide or unsafe. The cube
+    theorems were in the tree at 098ae00 word for word (F3): the 34 HypercubePacking modules
+    of the closure are unchanged since then, when the review of #1535 built and replayed
+    them without reading their statements, and one module of the 728,
+    WastedSpace/BelowInteger.lean, is modified with its exported statements kept. The
+    rectangle theorems are new at the pin. No file of the source is retained in the packet,
+    and the manuscript's PDF is not kept.
+
+    The claims against their Lean statements, read there with numeral and coercion types
+    shown, with every definition under the theorems printed and 13 examples and 6 theorems
+    compiled; each claim named here is, in the review's table, proved in Lean, replayed
+    there, statement read, but the answer to Daniel's question, which is in the next
+    paragraph. hypercube-fixed-deletion-eventual: minimumSide_pow_sub_eventually is the same
+    as the claim, d and j fixed first and "eventually in k" after both, so that the
+    threshold is the issue's K(d, c) and is not named; the conclusion is an equality in the
+    reals; k^d − j is the truncated subtraction of the naturals, and the statement is false
+    where no cube is left and in dimension one, each a compiled example, so that d ≥ 2 is
+    needed and is assumed; at d = 2 it is the planar statement, by the source's
+    minimumSide_two. minimumSide_pow_sub_one is the same as the claim for c = 1, for all d,
+    k ≥ 2 with no "eventually", and is the manuscript's Theorem 1. The model: UnitCube d is
+    a centre and a linear isometry of Euclidean d-space, so orientations range over O(d),
+    which adds no tile, a cube being its own mirror image (F4); closed tiles lie in the
+    closed box [0, x]^d and open tiles are pairwise disjoint; minimumSide d n is a real
+    infimum. "The fixed-deletion theorem uses no external orientation certificates" the
+    review confirms by reading and by the checks: the statement has no certificate
+    hypothesis, though 29 CubePacking modules are under the root file, which also exports
+    theorems that do take one. hypercube-deficiency-transfer: cStar_transfer is the same as
+    the claim, a chosen after d and before k and given no value, cStar 2 k being the planar
+    c*(k) by the source's cStar_two; cStar_three_eighths states Ω_d(k^(3/8)) as: for some c
+    > 0, c k^(3/8) ≤ c_d*(k) for all sufficiently large k; minimumWaste_transfer is the
+    manuscript's Theorem 2; no upper bound on c_d* is claimed or stated.
+    rectangle-deficiency-eventually-constant: cStarRect_stabilizes and
+    rectangleDeficiency_stabilizes are the same as the claim, the constant being the least
+    horizontal deficiency over all widths at height b, and gridOptimalRect_iff ties the
+    source's threshold to the GridOptimalRect of Daniel's vendored file, so the statements
+    are about his c*(a, b). That monotonicity remains open the review confirms by a search:
+    no theorem of the source states or proves Daniel's RectMonotone, which it shows in its
+    packet (r1544_rectMonotone_iff) to be cStarRect a b ≤ cStarRect (a + 1) b for all a, b ≥
+    1; stabilisation for large a neither proves nor refutes it.
+
+    Its findings F1 to F4, of which it says "None is an error in a Lean statement." F1: the
+    answer to Daniel's cube question has no theorem in the source. The issue says d = 3
+    "answers Daniel’s cube question" and argues the equivalence of the two formulations in
+    one sentence of prose; a search of the tree finds CubesGridOptimal and CubePacks only in
+    Daniel's vendored file. His proposition is about open unit cubes, placed by isometries
+    of Euclidean 3-space that need not be linear, in the open cube (0, s)^3, and asserts k ≤
+    s whenever k³ − c of them pack in side s, for all k ≥ K(c); the source's model is a
+    centre with a linear isometry and closed containment. "The Lean theorem of the source is
+    not Daniel’s proposition; it implies it, and that implication is now checked." The
+    review derived it in its packet, four theorems in 81 lines on the three axioms, through
+    Mathlib's Mazur–Ulam theorem and the closure of an open tile, ending in
+    r1544_cubesGridOptimal : CubesGridOptimal, in the direction the answer needs and not the
+    converse; so this claim is derived in Lean by the review, not a theorem of the source,
+    and read by nobody else: "Until the source carries such a theorem, a record that says
+    the question is answered rests on this packet’s derivation for the last step." It
+    fetched Daniel's problem list once (40,271 bytes, SHA-256
+    05d37c4a94b76fd8c2075d124f39c77b1290d0f8204f03111f8ee54ae725bafb, not retained), whose
+    section 8 has the rectangle conjecture and the cube question as two entries, as the
+    issue says. F2: the manuscript's Corollary 15 is conditional and the Lean theorem is
+    not. By the manuscript's shared counter the "Theorem 2 and Corollary 15" the issue
+    cites, which this entry did not match to the PDF, are "Wasted-volume transfer" and
+    "Transfer of growth"; the corollary begins "If $c_2^*(k) \to \infty$", and the
+    manuscript does not prove that hypothesis. Lean does, in Deficiency.cStar_three_eighths,
+    which is why 566 WastedSpace modules are under the fixed-deletion theorem: "A reader of
+    the manuscript alone has a conditional statement; the unconditional one is Lean’s." F3
+    and F4 are above. On the record, as the review reads it: at da42491 the three results
+    Q-026's current state lists at 79e7a2e are minimumSide_pow_sub_one,
+    minimumWaste_transfer and cStar_transfer, built, replayed and read there; the row does
+    not mention the fixed-deletion theorem, which was in the same file at 79e7a2e already;
+    and at d = 2 that theorem is a consequence of A-014 alone. What the slice did not do, as
+    it says: read the manuscript's proofs, 588 lines of LaTeX; run any of the source's
+    Python or C++ checks, or `lake exe checkTwoFace` or `checkSixFace`, which the
+    fixed-deletion theorem does not need; read the certificate-dependent results, which the
+    issue does not claim, those the record lists at 79e7a2e and a0a6adb among them; read the
+    rectangle manuscript added at the pin, or the statements of the rectangle library beyond
+    the two the issue links; have a second reading of the definitions and of the 81-line
+    bridge, its own being by one AI reviewer; or read the producer's CI run 53142014397.
+    Four questions go to the author: a theorem in the source that proves CubesGridOptimal,
+    whether Corollary 15 should cite the planar theorem that discharges its hypothesis, a
+    value for a_d or for K(3, c) at small c, and whether the CI run was at da42491 exactly.
+
+    What this changes here: nothing in the register, in Q-026 or in the A-rows, and nothing
+    in this entry's state. Triage stays as it was, the three results and the two asks stay
+    queued on think-ftt6, nothing of the source is retained, no evidence entry is written
+    and no reply is recorded: the review registers nothing. Its eight questions go to the
+    owner with those of think-ftt6, none decided: whether Q-026 is split, which this lane
+    does not decide either; whether the cube question is recorded as answered, and on what,
+    the last step being the review's derivation and not a theorem of the source, or the
+    author is asked to add the theorem first; whether a higher-dimensional result is
+    registered here or linked, and whether the planar case at d = 2 bears on any planar row;
+    what rung a replayed Lean proof earns here, and whether a second reading of the
+    definitions is owed first; whether rectangle stabilisation is recorded, the monotonicity
+    half of Q-026 staying open either way; whether the manuscript needs its own review,
+    given F2; credit and disclosure; and whether the source is retained and who answers the
+    author. The later slices the review names are not started by this lane. The issue stays
+    open and read_through does not move: at 17:04Z on 1 January 2027 the issue has no
+    comment.
 - number: 1545
   title: 'Sharp piercing density for unit squares (Bašić–Slivková conjecture, Q-027)'
   author: Hakkush-07
@@ -70121,9 +70407,14 @@ issues:
     mentions an earlier version, submits the proof for review, credits himself, and
     discloses ChatGPT and Codex. Main holds Q-027 as one open conjecture with both
     questions, and names his Lean proof of ρ_2 = 2/√3 at f87a048 in G-022 and Q-027 as
-    unregistered and unreviewed. Triage is pending: nothing is retained, registered, built
-    or run, every claim is as the issue states it and not checked, and how Q-027 is divided
-    is not decided here.
+    unregistered and unreviewed. Triage is pending: nothing is retained or registered, and
+    how Q-027 is divided is not decided here. The first slice of the stage 4 review, merged
+    in pull request 1547, built the library at the pin, replayed it in Lean's kernel, found
+    every theorem it asked about on the three standard axioms and read the Lean statements
+    against the issue and against the conjecture as Bašić and Slivková published it; the
+    O(n) display is no theorem of the source, and the review derived it in its packet from
+    the finite bounds; it did not read the manuscript's proofs, and its reading of the
+    definitions and statements is by one AI reviewer.
   read_through: '2027-01-01T13:47:05Z'
   results:
   - key: piercing-density-unit-squares
@@ -70148,22 +70439,29 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-mz19): the source is pinned by the issue, a commit of
-      Hakkush-07/square-packing, and not retained; the claim is stated and not checked, and
-      the first slice of the stage 4 review (think-vciu, lane-r1543) was started at the same
-      time and has not returned. It is not a result about packing unit squares in a square:
-      it is the first question of Q-027, whether π(U_n) ~ (2/√3) n², which main holds as an
-      open conjecture attributed to Bašić and Slivková (2018). Main already names this proof
-      and does not hold it: G-022's note says "Karakuş's f87a048 also reports a Lean proof
-      of rho_2 = 2/sqrt(3) (unregistered)", and Q-027's current state says "Karakuş's
-      unregistered Lean commit f87a048 (noted in G-022) reports rho_2 = 2/sqrt(3)
-      (unreviewed here". That is the "earlier version" the issue refers to:
-      SquarePacking/Piercing/Planar.lean last changed at f87a048 (12 December 2026) and the
-      manuscript at 570d273 (21 December), and the pinned commit changes no file under
-      SquarePacking/Piercing/. The watch read of f87a048 described the piercing material for
-      the owner and imported nothing. G-022's own statement is the upper estimate π(U_n) ≲
-      (2/√3) n² with π(U_n) = n² for n ≤ 7, from Bašić and Slivková (T-087, V3/C1). Whether
-      a piercing result is registered, and as an A-row, a general theorem, a revision of
-      G-022 and Q-027 or nothing, is the owner's, with the class, the rung and the credit.
+      Hakkush-07/square-packing, and not retained. The first slice of the stage 4 review
+      (think-vciu, pull request 1547) built the library at the pin and replayed it in Lean's
+      kernel, and read tendsto_interior as the conjecture as Bašić and Slivková published it
+      in 2018, π(U_n) ~ (2/√3) n² with interior hits, and density_eq with the two density
+      limits as the same leading constant for boundary hits: proved in Lean and replayed
+      there on the three standard axioms, the statement read by one AI reviewer, the
+      manuscript's proofs not read. The display π(U_n) = (2/√3) n² + O(n) is no theorem of
+      the source, the review's finding F1: it follows from finite_bounds, and the review
+      derived it in its packet, on the same three axioms. It is not a result about packing
+      unit squares in a square: it is the first question of Q-027, whether π(U_n) ~ (2/√3)
+      n², which main holds as an open conjecture attributed to Bašić and Slivková (2018).
+      Main already names this proof and does not hold it: G-022's note says "Karakuş's
+      f87a048 also reports a Lean proof of rho_2 = 2/sqrt(3) (unregistered)", and Q-027's
+      current state says "Karakuş's unregistered Lean commit f87a048 (noted in G-022)
+      reports rho_2 = 2/sqrt(3) (unreviewed here". That is the "earlier version" the issue
+      refers to: SquarePacking/Piercing/Planar.lean last changed at f87a048 (12 December
+      2026) and the manuscript at 570d273 (21 December), and the pinned commit changes no
+      file under SquarePacking/Piercing/. The watch read of f87a048 described the piercing
+      material for the owner and imported nothing. G-022's own statement is the upper
+      estimate π(U_n) ≲ (2/√3) n² with π(U_n) = n² for n ≤ 7, from Bašić and Slivková
+      (T-087, V3/C1). Whether a piercing result is registered, and as an A-row, a general
+      theorem, a revision of G-022 and Q-027 or nothing, is the owner's, with the class, the
+      rung and the credit.
     queued: true
     bead: think-mz19
   - key: piercing-finite-bounds
@@ -70177,15 +70475,22 @@ issues:
       which adds "In particular, both piercing numbers are (2/√3)L² + O(L)."
     source: body
     not_registered: >-
-      Triage is pending (think-mz19): pinned by the issue and not retained; stated and not
-      checked, the first slice of the stage 4 review (think-vciu) not yet returned. Main has
-      no two-sided bound on a piercing number at a general side: G-022 gives π(U_n) = n² for
-      n ≤ 7 and the upper estimate, and T-087 is the one register entry that rests on
-      piercing, Bašić and Slivková's lower bounds for s(37) and s(61) (#774). The claimed
-      bounds are for every real L ≥ 1 and so include small sides, where they can be set
-      against G-022's exact values: that comparison is stage 1's and was not made here. No
-      finite case of the register is claimed by the issue. Whether it is registered, and
-      where, is the owner's, with the class, the rung and the credit.
+      Triage is pending (think-mz19): pinned by the issue and not retained. The first slice
+      of the stage 4 review (think-vciu, pull request 1547) built the library at the pin and
+      replayed it in Lean's kernel, and read finite_bounds as the same as the claim, the
+      issue's three inequalities in order: proved in Lean and replayed there on the three
+      standard axioms, the statement read by one AI reviewer, the manuscript's proofs not
+      read. Main has no two-sided bound on a piercing number at a general side: G-022 gives
+      π(U_n) = n² for n ≤ 7 and the upper estimate, and T-087 is the one register entry that
+      rests on piercing, Bašić and Slivková's lower bounds for s(37) and s(61) (#774). The
+      claimed bounds are for every real L ≥ 1 and so include small sides, where they can be
+      set against G-022's exact values; the review made that comparison by a program of its
+      own at integer sides 1 to 100,000, its finding F2: the Lean bounds and the published
+      ones never contradict, Bašić and Slivková's Theorem 3 is the smaller upper bound at
+      every side from 3 on, and for n ≤ 20 the Lean lower bound is below n², so at small
+      sides the finite bounds add nothing to G-022. No finite case of the register is
+      claimed by the issue. Whether it is registered, and where, is the owner's, with the
+      class, the rung and the credit.
     queued: true
     bead: think-mz19
   asks:
@@ -70225,8 +70530,8 @@ issues:
     The import bead is think-mz19, opened by this lane, unclaimed. The stage 4 review's
     first slice is think-vciu (lane-r1543, started at 13:55Z on 1 January 2027): one build
     at the pin for all three issues, the axioms, and the definitions and statements read
-    against Q-009, Q-026 and Q-027. It had not returned when this entry was written, and
-    nothing of it is recorded here.
+    against Q-009, Q-026 and Q-027. It had not returned when this entry was written; it
+    returned later that day and is recorded in the last five paragraphs of these notes.
 
     The source, as stated and not checked. The issue asks: "Please pin revision `da42491`",
     which is da42491d5415c590f08bab2ddeb1d154b51b87f9, the repository's head by `git
@@ -70286,3 +70591,122 @@ issues:
     estimate is an equality to leading order, and the words "unregistered" and "unreviewed
     here" in both are out of date once a review returns; revising them follows the review
     and the owner's decision on the split.
+
+    The first slice of the stage 4 review is on main, recorded here on 1 January 2027
+    (think-9au4, lane-rec0101d):
+    docs/project/reviews/review-2027-01-01-karakus-1545-piercing-density-lean.md
+    (lane-r1543, think-vciu, closed; programs and receipts in
+    packing/resources/web/karakus-1543-1545-review-2027-01-01/, a packet it shares with the
+    reviews of #1543 and #1544, which pin the same commit and were made on the same build),
+    merged in pull request 1547 (88cb3069ed, 16:58:41Z on 1 January 2027), made at main
+    90f469ffc3 on the source at da42491d5415c590f08bab2ddeb1d154b51b87f9, tree
+    bb03302ab44094c6366b092cb546f0e87aed8420, 3,652 files, for about 4.6 CPU-hours over the
+    three reviews, of which it counts about 1.5 as this issue's share. It is the Lean track
+    and not the whole review, and it is not blind: the issue, the record on main, the
+    source's guide and the manuscript's statements were read before the Lean files. Its
+    summary, as it states it: "The library at `da42491` builds here, the conjecture of Bašić
+    and Slivková as they published it is a Lean theorem that rests on `propext`,
+    `Classical.choice` and `Quot.sound` alone, and the piercing numbers are theirs." "I
+    found no error in a statement." "This is not a human oversight record, and it decides no
+    class, rung, credit or registration."
+
+    The build, the source's checks, the kernel replay and the axiom checks are those
+    recorded in the notes of #1543, made once for the three issues: 2,952 modules built
+    offline in one pass, exit 0, 3,250 of 3,250 guards and 1,109 of 1,109 examples passing
+    under three import lists, 2,951 of 2,952 modules replayed, the one left being the root
+    file, which only imports the others, and 83 of 83 theorems on propext, Classical.choice
+    and Quot.sound, 24 of them for this issue. What bears on this issue: the two guards and
+    the two examples the issue links are among those that pass, and so are the source's
+    guard and example for finite_bounds, at Axioms.lean line 8075 and Signatures.lean line
+    7819, which this entry found absent from the linked lines. The replay covers all 109
+    modules of the import closure of Piercing/Planar.lean, 11,679 lines, which holds no
+    WastedSpace, Fourier or Deficiency module. The text scan finds none of 38 escape tokens
+    in those 109 files and no set_option, which agrees with the source's "Lean proves both
+    theorems without external computations": no native_decide and no certificate hypothesis.
+    None of the 109 modules differs from 098ae00, where the review of #1535 built and
+    replayed them without reading their statements, and Planar.lean was added and last
+    changed in f87a048, the commit Q-027 and G-022 name (F4): "What the issue adds is the
+    request, not new Lean." The review does not compare the closure at f87a048 with the pin,
+    so whether the statements of Planar.lean's imports changed between the two, which this
+    entry left unread, stays unread. No file of the source is retained in the packet, and
+    neither PDF is kept.
+
+    The claims against their Lean statements, read there with numeral and coercion types
+    shown, with every definition under the theorems printed and 8 examples and 3 theorems
+    compiled; each claim named here is, in the review's table, proved in Lean, replayed
+    there, statement read, but the O(n) display, which is in the next paragraph.
+    piercing-density-unit-squares: tendsto_interior is τ°(n)/n² → 2/√3 over integer n, with
+    interior hits, and does not go through the name density. The definitions: a unit square
+    is UnitCube 2, a centre and a linear isometry of the plane, every rotated unit square
+    and nothing else; it is in the family when its closed tile lies in [0, L]², the same
+    family under the three readings of containment; a hit is a point in the open tile; the
+    points are any finite set of the plane, those strictly inside the box already sufficing;
+    interiorNumber 2 L and closedNumber 2 L are infima over nonempty sets and are attained;
+    and density 2 is by definition the supremum of τ(L)/L² over real L ≥ 1 and is also the
+    limit of both ratios, by two theorems of the source (F3). On the conjecture, which this
+    entry left to the review: the paper is archived here, and the author's copy the source's
+    guide cites, fetched once, is byte for byte the archived file (227,113 bytes, SHA-256
+    1b1d32e9e88710e27142bf600216bda34d1fa71b8191eaf87c35422908fb63c0). Its abstract defines
+    U_n as "the collection of all open unit squares that can be fitted inside a given $n
+    \times n$ square" and π(U_n) as its piercing number, with points chosen so that no unit
+    square inside contains "none of the chosen points in its interior", and its section 6
+    conjectures π(U_n) ~ (2/√3) n² as n → ∞. The review reads tendsto_interior as that
+    statement for that family, restates it in Mathlib's notation for asymptotic equivalence
+    (r1545_equivalent in the packet, derived from the source's theorem), and says: "What is
+    proved is the conjecture, and more." The more is the linear error term, the real sides,
+    the closed convention and the explicit finite bounds. That boundary hits give the same
+    leading constant is density_eq with tendsto_closed_density and tendsto_interior_density.
+    piercing-finite-bounds: finite_bounds is the issue's display, the three inequalities in
+    order, the lower between reals and the other two between naturals; L ≥ 1 is needed for
+    it to say anything, both numbers being 0 below side one and 1 at L = 1, and for 1 ≤ L ≤
+    √2 the lower bound is 0.
+
+    Its findings F1 to F4, of which it says "None is an error in a Lean statement." F1: the
+    issue's display π(U_n) = (2/√3) n² + O(n) is not a theorem of the source, which exports
+    the limit and the finite bounds; the manuscript has it as "In particular" in its theorem
+    on finite squares. The step between is three lines of algebra, (L − √2)² ≥ L² − 2√2 L,
+    and the review derived it in Lean from finite_bounds, on the three axioms:
+    r1545_linear_error, for every real L ≥ 1, (2/√3) L² − (4√2/√3) L ≤ τ(L) ≤ τ°(L) ≤ (2/√3)
+    L², and r1545_bigO, the display itself. Those two are the review's own theorems and not
+    the source's: "Nothing is lost; a named theorem would let a record cite the display."
+    F2: at integer sides the finite upper bound is not the best known. The review's
+    r1545_consistency.py compares the Lean bounds with the published Theorem 3, π(U_n) ≤
+    n(⌈(2/√3)(n + 1 − 2√2)⌉ + 1), and Corollary 4, π(U_n) = n² for n ≤ 7, at integer sides 1
+    to 100,000 in 80-digit decimals, computed there and not in Lean: no side has the Lean
+    lower bound above the published upper bound or the Lean upper bound below n²; Theorem 3
+    is smaller than ⌊2n²/√3⌋ at 99,998 of the sides, every one from 3 on, 9 against 10 at n
+    = 3 and 440 against 461 at n = 20; and for n ≤ 20 the Lean lower bound is below the
+    trivial n². So "at small sides the finite bounds add nothing to G-022, and a row that
+    quotes them should say that they are the asymptotic statement with its error term, for
+    all real sides", and what is new in the finite bounds is the lower one. By arithmetic on
+    the two theorems, which it marks as not checked in Lean, the error term is of order
+    exactly n and negative, between −3.27 n and −0.11 n. F3 and F4 are above. What the slice
+    did not do, as it says: read the manuscript's proofs, 775 lines of LaTeX; run any of the
+    source's Python or C++ checks; audit triangular_of_eq and strict_cost_of_interior, which
+    the issue does not claim, beyond printing their statements, or read the disk corollary's
+    files; read the 55 modules of Piercing/ outside the closure, the three-dimensional
+    bounds Q-027 mentions at c2dc512 among them; compare the archived author's copy of the
+    paper with the journal's pages; have a second reading of the definitions, its own being
+    by one AI reviewer; or read the producer's CI run 53142014397: "The 109 modules of the
+    closure were checked by Lean and by nobody else." Four questions go to the author:
+    exporting the linear error term as a theorem, whether the coefficient of the linear term
+    is known or bounded better, whether the upper construction reaches Theorem 3 at integer
+    sides, and whether the CI run was at da42491 exactly.
+
+    What this changes here: nothing in the register, in Q-027, in G-022, G-023 or T-087 or
+    in the A-rows, and nothing in this entry's state. Triage stays as it was, the two
+    results and the ask stay queued on think-mz19, nothing of the source is retained, no
+    evidence entry is written and no reply is recorded: the review registers nothing. Its
+    seven questions go to the owner with those of think-mz19, none decided: whether Q-027 is
+    split, which this lane does not decide either; whether its first half closes and how
+    G-022 is revised, its upper estimate becoming an equality of leading terms, and whether
+    it keeps the paper's Theorem 3 beside the new bounds, given F2; whether a piercing
+    result is registered, and as what, a general theorem, a revision of G-022 or nothing in
+    the register; what rung a replayed Lean proof earns here, and whether a second reading
+    of the definitions is owed first; whether the manuscript needs its own review; credit
+    and disclosure; and whether the source is retained and who answers the author. The words
+    "unregistered" and "unreviewed here" in G-022 and Q-027, which this entry said would be
+    out of date once a review returns, are out of date as far as this first slice reaches
+    and are not revised in this change. The later slices the review names are not started by
+    this lane. The issue stays open and read_through does not move: at 17:04Z on 1 January
+    2027 the issue has no comment.
