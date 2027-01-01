@@ -18,7 +18,7 @@ reason: >-
   row, general theorem, open question, rung, case record, house, drawing, verified lane,
   reply or n = 11 bound changes: Q-009, Q-026, Q-027 and G-022 read as they did, Q-026
   and Q-027 are not split, and no paper's methods, citations or layout change. Measured
-  at cbd01bc845, the head of the records, against origin/main 0ba22730e7:
+  at cde102e185, the head of the records, against origin/main 0ba22730e7:
   devtools.compare_paper_renders rendered each paper into empty site directories, the
   math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
   with main's copies of the two changed files swapped in. All four papers are
