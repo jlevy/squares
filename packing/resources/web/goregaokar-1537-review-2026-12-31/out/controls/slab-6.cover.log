@@ -1,0 +1,13 @@
+r1537_cover: n = 55, side = 7.7890625, threshold (rounded up) = 1, rows = 828
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 118098381621/2147483648; n * threshold = 55 * 1/1; M is below it
+  [PASS] range 1  [1/128, 1/64] fans | roots 94864 | certified 118528 | outside the wall 9 | evaluations 236902 | depth 28 | uncovered 0 | 26.7 s
+  [PASS] range 2  [1/64, 1/32]  fans | roots 94864 | certified 133516 | outside the wall 5 | evaluations 326806 | depth 34 | uncovered 0 | 37.8 s
+  [PASS] range 3  [1/32, 1/16]  fans | roots 94864 | certified 175107 | outside the wall 53 | evaluations 576640 | depth 29 | uncovered 0 | 66.8 s
+  [PASS] range 4  [1/16, 1/8]   fans | roots 94864 | certified 158376 | outside the wall 1711 | evaluations 486202 | depth 29 | uncovered 0 | 63.1 s
+  [PASS] range 5  [1/8, 1/4]    grid | roots 64 | certified 31859 | outside the wall 1 | evaluations 190840 | depth 32 | uncovered 0 | 27.3 s
+  UNCOVERED depth 90 bound 0.999999999996: t [0.28895521070808173, 0.2889552116394043] x lo (3.4326106309643763, 3.4326106309643763) hi (3.4326106309890748, 3.4326106309890748) y lo (2.5811281451060495, 2.5811281451060495) hi (2.5811281466867513, 2.5811281466867513)
+  [FAIL] range 6  [1/4, 1/2]    grid | roots 53 | certified 36655 | outside the wall 4 | evaluations 219833 | depth 90 | uncovered 1 | 28.2 s
+VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first)
+time: real 249.610 user 249.506 sys 0.016
+exit: 1

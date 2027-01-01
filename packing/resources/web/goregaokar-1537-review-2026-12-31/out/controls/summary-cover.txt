@@ -1,0 +1,32 @@
+malformed-negative-weight | exit 2 | REFUSED: row out of range (negative weight, empty interval or large number) | first failing range:  | time: real 0.006 user 0.003 sys 0.003
+malformed-empty-interval | exit 2 | REFUSED: row out of range (negative weight, empty interval or large number) | first failing range:  | time: real 0.007 user 0.000 sys 0.006
+malformed-fractional-height | exit 2 | json: only integers are read | first failing range:  | time: real 0.004 user 0.004 sys 0.000
+malformed-missing-field | exit 2 | missing key f_neg | first failing range:  | time: real 0.007 user 0.003 sys 0.003
+malformed-zero-denominator | exit 2 | REFUSED: this checker reads only tables whose side, coordinate, weight and shift denominators are powers of two | first failing range:  | time: real 0.008 user 0.004 sys 0.003
+mass-above | exit 1 | VERDICT: REFUSED: the mass is not below n times the threshold | first failing range:  | time: real 0.009 user 0.004 sys 0.004
+mass-equal | exit 1 | VERDICT: REFUSED: the mass is not below n times the threshold | first failing range:  | time: real 0.008 user 0.000 sys 0.007
+threshold-raised | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 0.056 user 0.044 sys 0.012
+threshold-sharp | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 2  [1/64, 1/32]  fans; | time: real 31.831 user 31.790 sys 0.016
+row-removed | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 6.142 user 6.137 sys 0.004
+chirality | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 0.019 user 0.014 sys 0.005
+shift-altered | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 5  [1/8, 1/4]    grid; | time: real 203.015 user 202.909 sys 0.024
+end-shortened | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 2  [1/64, 1/32]  fans; | time: real 40.834 user 40.813 sys 0.012
+interval-moved | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 24.165 user 24.159 sys 0.004
+height-moved | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 12.685 user 12.678 sys 0.000
+side-raised-256 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 0.057 user 0.056 sys 0.000
+side-raised-128 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 0.063 user 0.054 sys 0.008
+slab-1 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 0.017 user 0.013 sys 0.003
+slab-2 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 0.115 user 0.109 sys 0.004
+slab-3 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 3  [1/32, 1/16]  fans; | time: real 65.164 user 65.127 sys 0.016
+slab-4 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 0.066 user 0.058 sys 0.008
+slab-5 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 1  [1/128, 1/64] fans; | time: real 3.199 user 3.188 sys 0.008
+slab-6 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 6  [1/4, 1/2]    grid; | time: real 249.610 user 249.506 sys 0.016
+slab-7 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 7  [1/2, 1]      grid; | time: real 273.428 user 273.242 sys 0.008
+slab-0 | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 6  [1/4, 1/2]    grid; | time: real 216.555 user 216.480 sys 0.008
+tightest | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 7  [1/2, 1]      grid; | time: real 308.564 user 308.417 sys 0.012
+rows-reversed | exit 0 | VERDICT: HOLDS: the mass is below n times the threshold, and every tile of the domain claims at least the threshold | first failing range:  | time: real 342.671 user 342.473 sys 0.096
+unknown-field | exit 2 | json: only integers are read | first failing range:  | time: real 0.005 user 0.004 sys 0.000
+threshold-probe | exit 1 | VERDICT: NOT PROVED: at least one box could not be certified (stopped at the first range that fails, --first) | first failing range: 7  [1/2, 1]      grid; | time: real 309.787 user 309.720 sys 0.012
+threshold-probe-20000 | exit 0 | VERDICT: HOLDS: the mass is below n times the threshold, and every tile of the domain claims at least the threshold | first failing range:  | time: real 363.935 user 363.842 sys 0.044
+threshold-probe-100007 | exit 0 | VERDICT: HOLDS: the mass is below n times the threshold, and every tile of the domain claims at least the threshold | first failing range:  | time: real 372.826 user 372.705 sys 0.048
+done

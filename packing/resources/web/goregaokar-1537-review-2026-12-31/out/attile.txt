@@ -1,0 +1,20 @@
+slab-0 | tile x 3.499992737 y 0.500017215 t 0.000034432 claim 0.999899997 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+slab-1 | tile x 0.507812591 y 0.528276521 t 0.014896087 claim 0.999899997 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+slab-2 | tile x 0.510156298 y 3.281872782 t 0.020527543 claim 0.999899998 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+slab-3 | tile x 0.523731010 y 3.272547096 t 0.048703596 claim 0.999899997 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+slab-4 | tile x 3.544183070 y 0.561606070 t 0.082403667 claim 0.999899998 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+slab-5 | tile x 2.526416605 y 2.201051257 t 0.218262426 claim 0.999899999 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+slab-6 | tile x 3.434031653 y 2.581757735 t 0.289751807 claim 0.999899998 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+slab-7 | tile x 0.673030469 y 3.478948007 t 0.512607404 claim 0.999899999 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+row-removed | tile x 3.434031653 y 2.581757735 t 0.289751807 claim 0.950314843 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+shift-altered | tile x 3.434031653 y 2.581757735 t 0.289751807 claim 0.997855752 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+end-shortened | tile x 3.434031653 y 2.581757735 t 0.289751807 claim 0.999308228 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+interval-moved | tile x 3.434031653 y 2.581757735 t 0.289751807 claim 0.999191011 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+height-moved | tile x 3.434031653 y 2.581757735 t 0.289751807 claim 0.999421850 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+side-raised-256 | tile x 3.679029235 y 3.546029336 t 0.928364730 claim 0.994144445 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified
+side-raised-128 | tile x 3.679029235 y 3.549935586 t 0.928364730 claim 0.988034624 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified
+threshold-raised | tile x 3.434031653 y 2.581757735 t 0.289751807 claim 1.000232632 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified
+threshold-sharp | tile x 3.434031653 y 2.581757735 t 0.289751807 claim 1.000232632 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified
+chirality | tile x 0.527795437 y 1.488083221 t 0.057323797 claim 0.894400586 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+tightest | tile x 2.683669281 y 3.522517586 t 1.000000000 claim 0.999989998 | damaged: exit 1, VERDICT: NOT PROVED: at least one box could not be certified | original: exit 0, VERDICT: the root boxes tried are covered
+controls not behaving as they should: 0

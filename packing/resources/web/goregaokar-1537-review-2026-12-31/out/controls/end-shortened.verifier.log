@@ -1,0 +1,97 @@
+=== Directional-Selector Square-Packing Lower-Bound Verifier ===
+Witness file : /tmp/claude-0/s/759257056719/scratchpad/r1537/mut/end-shortened.json
+Target claim : s(55) >= 997/128 (7.789062500000)
+Max B&B depth: 48
+Fixed-point  : exact i128, SCALE = 2^40 = 1099511627776
+
+  [FAIL] Slab 0 (Step 6): (0, 1/128]          | roots:   94864 | verified:    109400 | pruned:      0 | max_depth: 48 | uncovered:  8 | 16.692s
+  [PASS] Slab 1a (Regular): (1/128, 1/64]     | roots:     100 | verified:     98817 | pruned:      0 | max_depth: 41 | uncovered:  0 | 41.904s
+  [FAIL] Slab 1b (Regular): (1/64, 1/32]      | roots:     100 | verified:     70839 | pruned:      0 | max_depth: 48 | uncovered:  8 | 28.698s
+  [FAIL] Slab 1c (Regular): (1/32, 1/16]      | roots:     100 | verified:     64848 | pruned:      0 | max_depth: 48 | uncovered:  8 | 28.656s
+  [FAIL] Slab 1d (Regular): (1/16, 1/8]       | roots:     100 | verified:     49826 | pruned:      0 | max_depth: 48 | uncovered:  8 | 21.374s
+  [FAIL] Slab 2  (Regular): (1/8, 1/4]        | roots:     100 | verified:     36589 | pruned:      0 | max_depth: 48 | uncovered:  8 | 18.457s
+  [FAIL] Slab 3  (Regular): (1/4, 1/2]        | roots:     100 | verified:     47133 | pruned:      0 | max_depth: 48 | uncovered:  8 | 24.894s
+  [FAIL] Slab 4  (Regular): (1/2, 1]          | roots:     100 | verified:     77634 | pruned:      0 | max_depth: 48 | uncovered:  8 | 41.986s
+[1/2] Exact BigRational Mass Check: PASS
+  Segments        : 828 total (385 with non-zero 14-ray shifts)
+  Threshold       : 1 (1.000000000000)
+  Exact total mass: 59044107547/1073741824 (54.989110256545)
+  Target n*theta  : 55 (55.000000000000)
+  Exact margin    : 11692773/1073741824 (0.010889743455)
+
+[2/2] Exact 3D Adaptive 8-Corner Concave B&B Verification:
+  [FAIL] Slab 0 (Step 6): (0, 1/128]          | roots:   94864 | verified:    109400 | pruned:      0 | max_depth: 48 | uncovered:  8 | 16.692s
+         UNCOVERED at depth 48: best_lb=0.999999984 < threshold=1.000000000 | t=[0.000000, 0.000000] x=[2.500000+-0.0401t, 2.500000+-0.0401t] y=[2.499815+-0.9842t, 2.499815+-0.9843t]
+         UNCOVERED at depth 48: best_lb=0.999999827 < threshold=1.000000000 | t=[0.000000, 0.000000] x=[2.500000+-0.0401t, 2.500000+-0.0400t] y=[2.499815+-0.9842t, 2.499815+-0.9843t]
+         UNCOVERED at depth 48: best_lb=0.999999918 < threshold=1.000000000 | t=[0.000000, 0.000000] x=[2.500000+-0.0401t, 2.500000+-0.0400t] y=[2.499815+-0.9842t, 2.499815+-0.9843t]
+         UNCOVERED at depth 48: best_lb=0.999999871 < threshold=1.000000000 | t=[0.000000, 0.000000] x=[2.500000+-0.0401t, 2.500000+-0.0401t] y=[2.499817+-0.9843t, 2.499817+-0.9844t]
+         UNCOVERED at depth 48: best_lb=0.999999962 < threshold=1.000000000 | t=[0.000000, 0.000000] x=[2.500000+-0.0401t, 2.500000+-0.0401t] y=[2.499817+-0.9843t, 2.499817+-0.9844t]
+         UNCOVERED at depth 48: best_lb=0.999999938 < threshold=1.000000000 | t=[0.000000, 0.000000] x=[2.500000+-0.0401t, 2.500000+-0.0401t] y=[2.499816+-0.9843t, 2.499817+-0.9843t]
+         UNCOVERED at depth 48: best_lb=0.999999781 < threshold=1.000000000 | t=[0.000000, 0.000000] x=[2.500000+-0.0401t, 2.500000+-0.0401t] y=[2.499816+-0.9843t, 2.499817+-0.9843t]
+         UNCOVERED at depth 48: best_lb=0.999999872 < threshold=1.000000000 | t=[0.000000, 0.000000] x=[2.500000+-0.0401t, 2.500000+-0.0401t] y=[2.499816+-0.9843t, 2.499817+-0.9843t]
+  [PASS] Slab 1a (Regular): (1/128, 1/64]     | roots:     100 | verified:     98817 | pruned:      0 | max_depth: 41 | uncovered:  0 | 41.904s
+  [FAIL] Slab 1b (Regular): (1/64, 1/32]      | roots:     100 | verified:     70839 | pruned:      0 | max_depth: 48 | uncovered:  8 | 28.698s
+         UNCOVERED at depth 48: best_lb=0.999996230 < threshold=1.000000000 | t=[0.019499, 0.019501] x=[2.970632+0.0000t, 2.970636+0.0000t] y=[3.302837+0.0000t, 3.302838+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998896 < threshold=1.000000000 | t=[0.019495, 0.019497] x=[2.970632+0.0000t, 2.970636+0.0000t] y=[3.302838+0.0000t, 3.302840+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999997494 < threshold=1.000000000 | t=[0.019493, 0.019495] x=[2.970632+0.0000t, 2.970636+0.0000t] y=[3.302840+0.0000t, 3.302841+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999993425 < threshold=1.000000000 | t=[0.019495, 0.019497] x=[2.970632+0.0000t, 2.970636+0.0000t] y=[3.302840+0.0000t, 3.302841+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998200 < threshold=1.000000000 | t=[0.019499, 0.019501] x=[2.970629+0.0000t, 2.970632+0.0000t] y=[3.302838+0.0000t, 3.302840+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999996798 < threshold=1.000000000 | t=[0.019497, 0.019499] x=[2.970629+0.0000t, 2.970632+0.0000t] y=[3.302840+0.0000t, 3.302841+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999992731 < threshold=1.000000000 | t=[0.019499, 0.019501] x=[2.970629+0.0000t, 2.970632+0.0000t] y=[3.302840+0.0000t, 3.302841+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999994828 < threshold=1.000000000 | t=[0.019497, 0.019499] x=[2.970632+0.0000t, 2.970636+0.0000t] y=[3.302838+0.0000t, 3.302840+0.0000t]
+  [FAIL] Slab 1c (Regular): (1/32, 1/16]      | roots:     100 | verified:     64848 | pruned:      0 | max_depth: 48 | uncovered:  8 | 28.656s
+         UNCOVERED at depth 48: best_lb=0.999998046 < threshold=1.000000000 | t=[0.038040, 0.038044] x=[2.495208+0.0000t, 2.495210+0.0000t] y=[2.495039+0.0000t, 2.495043+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999997437 < threshold=1.000000000 | t=[0.038044, 0.038048] x=[2.495208+0.0000t, 2.495210+0.0000t] y=[2.495039+0.0000t, 2.495043+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998046 < threshold=1.000000000 | t=[0.038044, 0.038048] x=[2.495210+0.0000t, 2.495212+0.0000t] y=[2.495039+0.0000t, 2.495043+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999752 < threshold=1.000000000 | t=[0.038044, 0.038048] x=[2.495210+0.0000t, 2.495212+0.0000t] y=[2.495043+0.0000t, 2.495046+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998233 < threshold=1.000000000 | t=[0.038048, 0.038052] x=[2.495210+0.0000t, 2.495212+0.0000t] y=[2.495039+0.0000t, 2.495043+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998046 < threshold=1.000000000 | t=[0.038048, 0.038052] x=[2.495212+0.0000t, 2.495213+0.0000t] y=[2.495039+0.0000t, 2.495043+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999994638 < threshold=1.000000000 | t=[0.038048, 0.038052] x=[2.495210+0.0000t, 2.495212+0.0000t] y=[2.495043+0.0000t, 2.495046+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999990976 < threshold=1.000000000 | t=[0.038048, 0.038052] x=[2.495212+0.0000t, 2.495213+0.0000t] y=[2.495043+0.0000t, 2.495046+0.0000t]
+  [FAIL] Slab 1d (Regular): (1/16, 1/8]       | roots:     100 | verified:     49826 | pruned:      0 | max_depth: 48 | uncovered:  8 | 21.374s
+         UNCOVERED at depth 48: best_lb=0.999997632 < threshold=1.000000000 | t=[0.062500, 0.062504] x=[2.506708+0.0000t, 2.506711+0.0000t] y=[2.506775+0.0000t, 2.506778+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999982791 < threshold=1.000000000 | t=[0.062500, 0.062504] x=[2.506711+0.0000t, 2.506714+0.0000t] y=[2.506775+0.0000t, 2.506778+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999967949 < threshold=1.000000000 | t=[0.062500, 0.062504] x=[2.506714+0.0000t, 2.506717+0.0000t] y=[2.506775+0.0000t, 2.506778+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999953107 < threshold=1.000000000 | t=[0.062500, 0.062504] x=[2.506717+0.0000t, 2.506721+0.0000t] y=[2.506775+0.0000t, 2.506778+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999938266 < threshold=1.000000000 | t=[0.062500, 0.062504] x=[2.506721+0.0000t, 2.506724+0.0000t] y=[2.506775+0.0000t, 2.506778+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999923424 < threshold=1.000000000 | t=[0.062500, 0.062504] x=[2.506724+0.0000t, 2.506727+0.0000t] y=[2.506775+0.0000t, 2.506778+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999908582 < threshold=1.000000000 | t=[0.062500, 0.062504] x=[2.506727+0.0000t, 2.506730+0.0000t] y=[2.506775+0.0000t, 2.506778+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999893741 < threshold=1.000000000 | t=[0.062500, 0.062504] x=[2.506730+0.0000t, 2.506733+0.0000t] y=[2.506775+0.0000t, 2.506778+0.0000t]
+  [FAIL] Slab 2  (Regular): (1/8, 1/4]        | roots:     100 | verified:     36589 | pruned:      0 | max_depth: 48 | uncovered:  8 | 18.457s
+         UNCOVERED at depth 48: best_lb=0.999999829 < threshold=1.000000000 | t=[0.125000, 0.125002] x=[2.495636+0.0000t, 2.495643+0.0000t] y=[3.277884+0.0000t, 3.277890+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998901 < threshold=1.000000000 | t=[0.125000, 0.125002] x=[2.495636+0.0000t, 2.495643+0.0000t] y=[3.277890+0.0000t, 3.277896+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999836 < threshold=1.000000000 | t=[0.125000, 0.125002] x=[2.495649+0.0000t, 2.495652+0.0000t] y=[3.277858+0.0000t, 3.277871+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998916 < threshold=1.000000000 | t=[0.125000, 0.125002] x=[2.495652+0.0000t, 2.495655+0.0000t] y=[3.277858+0.0000t, 3.277871+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999844 < threshold=1.000000000 | t=[0.125000, 0.125002] x=[2.495643+0.0000t, 2.495649+0.0000t] y=[3.277871+0.0000t, 3.277877+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998916 < threshold=1.000000000 | t=[0.125000, 0.125002] x=[2.495643+0.0000t, 2.495649+0.0000t] y=[3.277877+0.0000t, 3.277884+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998003 < threshold=1.000000000 | t=[0.125000, 0.125002] x=[2.495649+0.0000t, 2.495655+0.0000t] y=[3.277871+0.0000t, 3.277877+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999997076 < threshold=1.000000000 | t=[0.125000, 0.125002] x=[2.495649+0.0000t, 2.495655+0.0000t] y=[3.277877+0.0000t, 3.277884+0.0000t]
+  [FAIL] Slab 3  (Regular): (1/4, 1/2]        | roots:     100 | verified:     47133 | pruned:      0 | max_depth: 48 | uncovered:  8 | 24.894s
+         UNCOVERED at depth 48: best_lb=0.999999941 < threshold=1.000000000 | t=[0.312492, 0.312500] x=[2.376927+0.0000t, 2.376934+0.0000t] y=[2.404769+0.0000t, 2.404773+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999502 < threshold=1.000000000 | t=[0.312477, 0.312485] x=[2.376940+0.0000t, 2.376946+0.0000t] y=[2.404769+0.0000t, 2.404773+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999958 < threshold=1.000000000 | t=[0.312485, 0.312492] x=[2.376940+0.0000t, 2.376946+0.0000t] y=[2.404763+0.0000t, 2.404766+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999610 < threshold=1.000000000 | t=[0.312492, 0.312500] x=[2.376940+0.0000t, 2.376946+0.0000t] y=[2.404760+0.0000t, 2.404763+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998807 < threshold=1.000000000 | t=[0.312492, 0.312500] x=[2.376940+0.0000t, 2.376946+0.0000t] y=[2.404763+0.0000t, 2.404766+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999722 < threshold=1.000000000 | t=[0.312485, 0.312492] x=[2.376934+0.0000t, 2.376940+0.0000t] y=[2.404769+0.0000t, 2.404773+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999374 < threshold=1.000000000 | t=[0.312492, 0.312500] x=[2.376934+0.0000t, 2.376940+0.0000t] y=[2.404766+0.0000t, 2.404769+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998571 < threshold=1.000000000 | t=[0.312492, 0.312500] x=[2.376934+0.0000t, 2.376940+0.0000t] y=[2.404769+0.0000t, 2.404773+0.0000t]
+  [FAIL] Slab 4  (Regular): (1/2, 1]          | roots:     100 | verified:     77634 | pruned:      0 | max_depth: 48 | uncovered:  8 | 41.986s
+         UNCOVERED at depth 48: best_lb=0.999999832 < threshold=1.000000000 | t=[0.570244, 0.570251] x=[2.376280+0.0000t, 2.376283+0.0000t] y=[2.585619+0.0000t, 2.585632+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999363 < threshold=1.000000000 | t=[0.570236, 0.570244] x=[2.376283+0.0000t, 2.376286+0.0000t] y=[2.585619+0.0000t, 2.585632+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999998225 < threshold=1.000000000 | t=[0.570244, 0.570251] x=[2.376283+0.0000t, 2.376286+0.0000t] y=[2.585619+0.0000t, 2.585632+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999597 < threshold=1.000000000 | t=[0.570305, 0.570312] x=[2.376280+0.0000t, 2.376283+0.0000t] y=[2.585570+0.0000t, 2.585583+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999128 < threshold=1.000000000 | t=[0.570297, 0.570305] x=[2.376283+0.0000t, 2.376286+0.0000t] y=[2.585570+0.0000t, 2.585583+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999997990 < threshold=1.000000000 | t=[0.570305, 0.570312] x=[2.376283+0.0000t, 2.376286+0.0000t] y=[2.585570+0.0000t, 2.585583+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999984 < threshold=1.000000000 | t=[0.570305, 0.570312] x=[2.376271+0.0000t, 2.376274+0.0000t] y=[2.585595+0.0000t, 2.585607+0.0000t]
+         UNCOVERED at depth 48: best_lb=0.999999902 < threshold=1.000000000 | t=[0.570297, 0.570305] x=[2.376264+0.0000t, 2.376267+0.0000t] y=[2.585619+0.0000t, 2.585632+0.0000t]
+
+Summary:
+  Total verified boxes : 555086
+  Total pruned boxes   : 0
+  Global max B&B depth : 48
+  Total uncovered boxes: 56
+  Wall-clock runtime   : 222.666s
+
+VERDICT: REJECTED — 56 uncovered box(es) remain.
+time: real 222.673 user 222.614 sys 0.012
+exit: 1

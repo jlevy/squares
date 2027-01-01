@@ -1,0 +1,34 @@
+   Compiling selector-verify v0.1.0 (/tmp/claude-0/s/759257056719/scratchpad/r1537/src/squares/rust/selector-verify)
+    Finished `release` profile [optimized] target(s) in 20.36s
+     Running unittests src/lib.rs (/tmp/claude-0/s/759257056719/scratchpad/r1537/target/release/build/selector-verify/b9527e44f6354c52/out/selector_verify-b9527e44f6354c52)
+
+running 12 tests
+test tests::test_14_ray_cone_interpolation_and_continuity ... ok
+test tests::test_curvature_and_small_slope_bounds_soundness ... ok
+test tests::test_d4_group_and_chirality ... ok
+test tests::test_div_floor_and_ceil_soundness ... ok
+test tests::test_isqrt_floor_and_ceil_soundness ... ok
+test tests::test_negative_chiral_asymmetry_rejected ... ok
+test tests::test_negative_invalid_side_length_rejected ... ok
+test tests::test_negative_mass_exceeds_n_rejected ... ok
+test tests::test_negative_step6_small_slope_rejected ... ok
+test tests::test_negative_underweight_witness_rejected ... ok
+test tests::test_synthetic_n2_nonzero_shifts_valid_passes ... ok
+test tests::test_synthetic_n2_valid_proof_passes ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running unittests src/main.rs (/tmp/claude-0/s/759257056719/scratchpad/r1537/target/release/build/selector-verify/7c855a90693ffe00/out/selector_verify-7c855a90693ffe00)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests selector_verify
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+time: real 20.914 user 18.889 sys 0.566
+exit: 0

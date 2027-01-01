@@ -1,0 +1,26 @@
+   Compiling crossbeam-utils v0.8.23
+   Compiling autocfg v1.5.2
+   Compiling proc-macro2 v1.0.113
+   Compiling num-traits v0.2.19
+   Compiling quote v1.0.47
+   Compiling crossbeam-epoch v0.9.21
+   Compiling unicode-ident v1.0.27
+   Compiling crossbeam-deque v0.8.8
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling rayon-core v1.13.0
+   Compiling syn v3.0.13
+   Compiling num-integer v0.1.47
+   Compiling serde_json v1.0.158
+   Compiling serde v1.0.230
+   Compiling num-bigint v0.4.8
+   Compiling serde_derive v1.0.230
+   Compiling either v1.19.0
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling rayon v1.12.0
+   Compiling num-rational v0.4.2
+   Compiling selector-verify v0.1.0 (/tmp/claude-0/s/759257056719/scratchpad/r1537/src/squares/rust/selector-verify)
+    Finished `release` profile [optimized] target(s) in 25.86s
+time: real 25.880 user 23.559 sys 1.856
+exit: 0

@@ -1,0 +1,9 @@
+=== Directional-Selector Square-Packing Lower-Bound Verifier ===
+Witness file : /tmp/claude-0/s/759257056719/scratchpad/r1537/mut/malformed-empty-interval.json
+Target claim : s(55) >= 997/128 (7.789062500000)
+Max B&B depth: 48
+Fixed-point  : exact i128, SCALE = 2^40 = 1099511627776
+
+VERIFICATION FAILED: segment 0 has invalid interval [256, 256] (require a < b)
+time: real 0.007 user 0.000 sys 0.006
+exit: 1

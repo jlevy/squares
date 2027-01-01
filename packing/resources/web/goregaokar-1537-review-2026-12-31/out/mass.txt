@@ -1,0 +1,33 @@
+sha256 54d2149e6f228fc4c19ad3e6766e5508f6c29499049e31e7d0f2ea97957fe0b8
+bytes 258195 CR bytes 0 LF bytes 19885
+top-level keys ['coord_denom', 'n', 'schema', 'segments', 'shift_denom', 'side_den', 'side_num', 'threshold_den', 'threshold_num', 'weight_denom']
+row key sets [('a_num', 'b_num', 'f_neg', 'f_pos', 'h_num', 'weight_num')]
+n 55 side 997/128 threshold 1 coord_denom 256 weight_denom 67108864 shift_denom 128
+rows 828 zero-shift 443 non-zero-shift 385
+all a < b True
+all weight > 0 True
+distinct heights 96 min 69/128 max 997/256
+a min 37/128 b max 997/256
+half side 997/256 = 997 / 256
+rows with h > L/2 0
+rows with b > L/2 0
+rows with a < 0 or h < 0 0
+max |shift numerator| 160 over 128
+max weight 34486119/33554432
+row lengths (units 1/256) [10, 27, 54]
+distinct (height, shift) classes 471 overlapping pieces within a class 0
+mass of the rows 118104096225/17179869184 = 6.874563185556326
+mass of zero-shift rows x8 89692784597/2147483648
+mass of non-zero-shift rows x8 7102827907/536870912 = 13.230047946795821
+non-zero-shift rows whose parameter-4 values interpolate, on both sides: 0
+non-zero-shift rows with f_pos == f_neg: 0  with f_pos == -f_neg: 1
+distinct shifts: 385  heights of non-zero-shift rows: 53 from 7/8 to 997/256
+eight times 118104096225/2147483648 = 54.99650548445061
+as a fraction over 2^32: 236208192450
+n * threshold - mass 7504415/2147483648 = 0.003494515549391508
+mass < n * threshold True
+stated mass equal True
+stated margin equal True
+997/128 - 48649389/6250000 = 258013/50000000 equal to 258013/50000000: True
+997/128 = 7.7890625  48649389/6250000 = 7.78390224  side below the verified upper bound 7.945771007503913 : True  room left: 0.156708507503913
+critical coordinates in [1/2, L/2]: 103 least 1/2 greatest 31/8 least gap 5/256 greatest gap 1/8

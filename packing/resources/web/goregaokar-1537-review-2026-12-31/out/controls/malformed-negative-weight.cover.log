@@ -1,0 +1,3 @@
+REFUSED: row out of range (negative weight, empty interval or large number)
+time: real 0.006 user 0.003 sys 0.003
+exit: 2

@@ -1,0 +1,16 @@
+rect 0.01: boxes 150, least (claim - bound) 1.324e-07, greatest 5.526e-02, within 1e-6: 8, bound >= 1: 148
+rect 0.001: boxes 150, least (claim - bound) -6.661e-16, greatest 2.082e-02, within 1e-6: 135, bound >= 1: 149
+rect 1e-05: boxes 150, least (claim - bound) 8.653e-13, greatest 6.249e-07, within 1e-6: 150, bound >= 1: 150
+rect 1e-08: boxes 150, least (claim - bound) 0.000e+00, greatest 4.688e-08, within 1e-6: 150, bound >= 1: 150
+slant from 0: boxes 150, least (claim - bound) 3.109e-11, greatest 9.470e-03, within 1e-6: 56, bound >= 1: 150
+slant, t0 > 0: boxes 150, least (claim - bound) 8.536e-10, greatest 1.130e-02, within 1e-6: 86, bound >= 1: 150
+tiles evaluated exactly, near t = 0: 600
+bounds above a sampled claim: 0
+rect 0.01: boxes 150, least (claim - bound) 2.768e-07, greatest 7.011e-02, within 1e-6: 6, bound >= 1: 148
+rect 0.001: boxes 150, least (claim - bound) -2.220e-16, greatest 5.926e-03, within 1e-6: 132, bound >= 1: 150
+rect 1e-05: boxes 150, least (claim - bound) 1.654e-12, greatest 1.752e-09, within 1e-6: 150, bound >= 1: 150
+rect 1e-08: boxes 150, least (claim - bound) -8.882e-16, greatest 5.094e-08, within 1e-6: 150, bound >= 1: 150
+slant from 0: boxes 150, least (claim - bound) 3.652e-10, greatest 6.271e-03, within 1e-6: 68, bound >= 1: 150
+slant, t0 > 0: boxes 150, least (claim - bound) -6.661e-16, greatest 4.596e-02, within 1e-6: 101, bound >= 1: 150
+tiles evaluated exactly, near t = 0: 600
+bounds above a sampled claim: 0
