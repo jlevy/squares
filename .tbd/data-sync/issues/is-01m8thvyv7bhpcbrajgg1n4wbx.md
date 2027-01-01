@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 430
+version: 431
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -233,7 +233,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-01T23:05:43.835Z
+updated_at: 2027-01-01T23:47:14.308Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -738,3 +738,20 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
 - Launched: records lane think-sgy7 (lane-rec0101e), review lanes think-fsvg (lane-r1549, one core) and
   think-0b7m (lane-r1550, two cores), 8 CPU-h each.
 - PR 1519 still held as draft.
+
+## 2 Jan ~00:05Z
+
+- PR 1551 merged (records, lane-rec0101e, head 8fb30afa, 16 success / 43 skipped, packing-required success,
+  clean, three files; the only removed line is 1278's read_through): 1549 (2 keys, think-60an), 1550
+  (15 keys, think-ac54) at triage pending. Main at 188: lower lanes s(188) > 13.9523 (T-457, V3/C3), upper
+  14 verified; the issue's "13.96228 (#1461)" is not a lane (T-550 V0/C0 gives no figure there). At the 15
+  counts both lower lanes hold T-440's bounds; gains 0.016 to 0.039; every claim below the verified upper
+  bound; only other open report is 1513's s(50) > 7.45, weaker and earlier. Family cases: 217 (T-578),
+  248 (T-531), 281/316 (T-547), 353/392/433 (T-546) all V0/C0; 476, 521, k >= 24 at V3/C2; none at C3.
+  188 uses s58_proof/verify.cpp, byte-identical to main's retained copy; the 15 bounds use a changed copy
+  (371 vs 360 lines), unread by this lane. Licence MIT per folder.
+  1278 comment: entry is think-8f45's (other session); read recorded, no state changed. Verified: T-596
+  and T-556 are registered V3/C3 and the published partition for 325 to 1024 lags them (deployed pages for
+  1000 and 544 show the older figures). Page change is the owner's.
+  think-sgy7 closed.
+- Running: think-fsvg (1549 review), think-0b7m (1550 review). PR 1519 still held as draft.
