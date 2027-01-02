@@ -71666,7 +71666,7 @@ issues:
     `PROVED: 1 unit squares do not fit in a square of side below 8`. The review says
     T-576, T-577 and T-578 rest on that retained program, that the tables registered
     there state thresholds below 1, and that those entries are not put in doubt by it.
-    Those are the entries of #1485 and #1486, which another session holds (think-x5cg):
+    Those are the entries of #1485 and #1486, which are another session's (think-x5cg):
     this lane edited neither and reported the finding to its coordinator. F6: the reader
     now admits sides up to 32 and `U` up to 4096, where the 15 tables use sides below
     9.64 and `U = 1024`; the argument in PROOF.md that no sum overflows was written for
@@ -71719,7 +71719,7 @@ issues:
     verifiers.yaml, beside or in place of r1537_cover, and what must happen to it first.
     (4) Whether the method-level review (think-x5cg) comes before any of the 15
     registers above V0, a question asked under #1526 and #1537 and not answered. (5)
-    Supersession at the 15 counts, where T-440 holds both lower lanes, and #1513 at 50,
+    Supersession at the 15 counts, where both lower lanes are T-440's, and #1513 at 50,
     whose s(50) > 7.45 is earlier and weaker than this claim's 7.4765625, by the same
     author. (6) One entry or fifteen. (7) Retention: the folder is MIT-licensed, the 15
     tables are 1.4 MB and the trees 12.9 MB, and the review's packet retains none of
