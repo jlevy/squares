@@ -71936,7 +71936,15 @@ issues:
       table's 16.8204008783504726 at 266 by 0.0018433880955274. How report order
       (Several Reports at One Count) reads an archive's unnamed counts is the owner's.
       One key for the archive, as the 17 counts of issue 1473 and the 229 of issue 1494
-      are each one key. The stage 4 review is think-ffk2's, run separately.
+      are each one key. On 2 January 2027 the stage 4 review of #1553
+      (docs/project/reviews/review-2027-01-02-fleck-1553-s266-upper-bound.md, its F10)
+      read data/packings/0266.json at the pin (16,016 bytes, SHA-256
+      2b8eee153e7bafa276a763a8b5fee473670e804dda6964e0c2e1cdc721b5ef1e) and, enclosing
+      the sines and cosines with mpmath.iv at 80 digits, showed all 829 pairs within
+      reach disjoint, with a least gap of at least 2.0866e-14, and the layout's extent
+      at most 16.82040087835046978, below the stated side: an interval computation by a
+      program of that lane, not an exact decision and not a maintained route, and of the
+      archive's 266 alone. The stage 4 review is think-ffk2's, run separately.
       Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-8dwh
@@ -72181,8 +72189,17 @@ issues:
     16.823028750756476 (T-119, Evan Daniel, V3/C3), 0.000784484310476 above the claim;
     the register's 16.822244554530638 is not on main; and the archive of issue 1552,
     opened 41 minutes earlier, states a smaller side at 266, 16.8204008783504726,
-    checked numerically. Triage is pending: nothing is retained or registered, and
-    everything here is stated and not checked.
+    checked numerically. Triage is pending: nothing is registered. The stage 4 review
+    merged in pull request 1556 found the packing valid and the bound proved: the two
+    exact routes of main over all 35,245 pairs and a separate exact check of the
+    review's own agree on 266 squares, no overlap and the side
+    841112213322253/50000000000000 = 16.82224426644506, which the claim exceeds by
+    9.4e-13. It measured the arrangement as the register's at 266, read from Kaggle at
+    version 373, moved slightly, and as different from main's witness; decided the
+    register's own 266 rows a valid packing, which main does not have; and found the
+    packing at 266 of #1552's archive free of overlap by an interval computation that is
+    not exact and not a maintained route. It proposes no rung, and how report order
+    reads the three is the owner's.
   read_through: '2027-01-02T02:36:03Z'
   results:
   - key: n266-upper-bound-certificate-in-issue
@@ -72197,10 +72214,10 @@ issues:
       small re-squeeze of an existing arrangement, not a new design".
     source: body
     not_registered: >-
-      Triage is pending (think-71mg): the certificate is in the issue body and not
-      retained, and the checker was not run. As stated, it is below both upper lanes of
-      main's case record at 266,
-      8411514375378237985354391855627/500000000000000000000000000000 =
+      Triage is pending (think-71mg): the certificate is in the issue body, which the
+      packet of the stage 4 review retains as read (source/issue-as-read.json), and
+      nothing is registered. As stated, it is below both upper lanes of main's case
+      record at 266, 8411514375378237985354391855627/500000000000000000000000000000 =
       16.823028750756475970708783711254 (T-119, Evan Daniel, issue 399, V3/C3, source
       date 7 October 2026), by 0.000784484310476, and above the lower lanes' 16.52027976
       (T-440). One other open report reaches this count: the archive of issue 1552,
@@ -72209,8 +72226,34 @@ issues:
       and not exactly, and not named in that issue's text. The register row this claim
       says it refines, 16.822244554530638 in goodpjw2008's Kaggle dataset, is not on
       main. How report order (Several Reports at One Count) reads the three is the
-      owner's. The stage 4 review is think-i3gb's, run separately. Registration, the
-      class, the rung and the credit are the owner's.
+      owner's. The stage 4 review (think-i3gb, pull request 1556) verified the claim in
+      exact rational arithmetic: sqpack.witness.exact_verify and
+      devtools.check_rational_witness_independent.check_squares, the two exact routes
+      main runs for a registered upper bound in this format, each over all 35,245 pairs,
+      and r1553_sat.py, the review lane's own check in Fraction over the 866 pairs
+      within reach, find no overlap and agree on the side 841112213322253/50000000000000
+      = 16.82224426644506 exactly, which the claim exceeds by 9.4e-13, and on the least
+      gap, about 6.2499e-13 between lines 87 and 251; the layout as posted lies in [0,
+      16.822244266446]^2 with the nearest wall 4.4e-13 away; the reporter's script, run
+      unchanged, prints `266 squares, 0 overlaps, side 16.82224426644506 True` and exits
+      0; and twelve altered inputs each behaved as planned on every checker that
+      accepted the original. The exact side is below main's by
+      392242155707985354391855627/500000000000000000000000000000, about 7.8448e-4.
+      Measured there, not decided: the arrangement differs from main's witness
+      W-known-best-n266 and is the register's at 266, read from Kaggle at version 373
+      and recorded by digest only, moved slightly, with the largest displacement 0.0724
+      and the largest turn 5.04°. The register's own 266 rows were decided there a valid
+      packing of side 16.8222445545306375… on both exact routes under the kaggle-csv
+      reading, with a margin of 1.86e-13, and the claimed side is 2.880846e-7 below the
+      register's; that packing is not on main. The register also lists
+      16.822223196328615 at 266 in its L_lb column, the Kaggle per-puzzle leaderboard,
+      2.107e-5 below the claim, with no coordinates in the files read. By an interval
+      computation at 80 digits, which is not an exact decision and not a maintained
+      route, the review also found the packing at 266 of the archive of issue 1552 free
+      of overlap (its F10). The reporter's script checks no count and returns no status
+      (its F2), and the issue states no licence for the certificate (its F9). The review
+      proposes no rung and no credit line. Registration, the class, the rung and the
+      credit are the owner's.
     queued: true
     bead: think-71mg
   beads:
@@ -72241,7 +72284,8 @@ issues:
     overlapping pairs, the side as a float and whether it is at most 16.822244266446. It
     was read and not run: the stage 4 review (think-i3gb, lane-r1553, started at the
     same time) runs it and the maintained routes, and this lane checked nothing about
-    the packing.
+    the packing. The review had not returned when this entry was written; it returned on
+    2 January 2027 and is recorded in the last seven paragraphs of these notes.
 
     The issue's own statements, quoted. Credit: "C. Thomas Fleck and Instinct (Instinct
     is an AI assistant)." Claim: "s(266) <= 16.822244266446. At the time of posting (2
@@ -72300,3 +72344,180 @@ issues:
     row's certificate, not on main; the licence of the certificate; and the credit,
     which the issue asks to go first to the finders it names, with Fleck and an AI
     assistant for the refinement.
+
+    The stage 4 review is on main, recorded here on 2 January 2027 (think-a2yt,
+    lane-rec0102c):
+    docs/project/reviews/review-2027-01-02-fleck-1553-s266-upper-bound.md (lane-r1553,
+    think-i3gb, closed; programs, receipts and digests in
+    packing/resources/web/fleck-1553-review-2027-01-02/), merged in pull request 1556
+    (79ad296200, 04:20:38Z on 2 January 2027), reviewed at main 97e21b52f3 and merged
+    with main at cbac03af9b before its last push, for about 250 CPU-seconds, 0.07
+    CPU-hours, by its own table, which leaves out the two local validation tiers. It is
+    by one AI reviewer and says of itself that it is not a human oversight record; the
+    issue does not say which system Instinct is built on, so whether the reviewer shares
+    a family with the producer is unknown (its F8). Its verdict: "the packing is valid
+    and proves" s(266) ≤ 16.822244266446, with ten findings, "all notes; none blocks the
+    verdict". It changes no campaign, register or release record, proposes no rung and
+    no credit line, and registers nothing. Its subject is the issue body, 15,041 bytes
+    as UTF-8, SHA-256 aa32c19f9053fdfb5a61bf490649c85441162f957dde818a3441e0a57abd13cb,
+    which its packet retains as the REST response read at 02:56Z
+    (source/issue-as-read.json); the certificate has the digest these notes give,
+    53eccb1d…93b1, and the checker is 12 lines, 688 bytes, SHA-256
+    7a48de607c288247b53d7e5d63088cc4a661ee1818b778102af895f9684b2104. The REST interface
+    does not show whether a body was edited, and the review says that an edit in the
+    nineteen minutes before the label of 02:55:45Z cannot be excluded. The issue had no
+    comment when the review read it and has none at this reading (updated_at 02:55:45Z),
+    so read_through stays. No key, claim, triage state, rung, credit, ask, bead or reply
+    changes in this recording, and nothing is registered or retained by it.
+
+    What the review verified, in exact rational arithmetic with no rounding at any step.
+    Three decisions agree. sqpack.witness.exact_verify and
+    devtools.check_rational_witness_independent.check_squares, both in GMP rationals,
+    are the two routes main runs for every registered upper bound in this format, the
+    second "sharing no geometry with the first"; each tested all 35,245 pairs and found
+    no overlap, in both boxes the review decided: the posted rows in [0,
+    16.822244266446]^2, and the least box, every centre moved by the exact least corner
+    coordinate, 1/2000000000000 on both axes. r1553_sat.py, the review lane's own
+    program in Fraction with the standard library only, tests each edge of one square
+    against the corners of the other by cross products where the other routes project
+    onto face normals; it tested the 866 pairs within reach and found no overlap. All
+    three give the side 841112213322253/50000000000000 = 16.82224426644506 exactly,
+    which the claimed side exceeds by 9.4e-13, and the least gap
+    657914460027463644999696327297121/1052679935110232265630628300769000000000000000,
+    about 6.2499e-13, between lines 87 and 251; the two repository routes agree on the
+    least wall clearance, 11/25000000000000 as posted (4.4e-13) and 0 in the least box.
+    The 266 squares are all distinct, 142 upright and 124 turned, 106 of them by more
+    than one degree (8.55° to 32.02°). The conversion to main's reader is one header
+    line, `266 16.822244266446`, since the form is that of Evan Daniel's certificates.
+    Replayed: the reporter's script, read first and then run unchanged under `env -i`
+    with `-I` in a network namespace with no interface, prints `266 squares, 0 overlaps,
+    side 16.82224426644506 True` and exits 0. Controls: twelve altered inputs went to
+    every checker that accepted the original, and each behaved as planned
+    (out/controls.json); line 251 moved towards line 87 by 62e-14 is accepted and by
+    63e-14 refused, and line 122, on the right wall, moved right by 4e-13 is accepted
+    and by 1e-12 refused. What the checkers share, as the review says it: all four read
+    the same bytes, the two repository routes share the reader and the half-angle
+    conversion, and the lane's program was written after the reporter's twelve lines had
+    been seen in the issue body, so it is independent in method and code and not
+    clean-room (the packet's README).
+
+    Against main, as the review reads it at 97e21b52f3. The one upper bound at 266 is
+    16.8230287507564760, exact
+    8411514375378237985354391855627/500000000000000000000000000000 (T-119, V3/C3, Evan
+    Daniel, witness W-known-best-n266, packing/witnesses/known-best/n-266.yaml). The
+    exact side of the posted layout is below it by
+    392242155707985354391855627/500000000000000000000000000000, about 7.8448e-4
+    (0.000784484311415970…); the figure these notes and the key give, 0.000784484310476,
+    is the same gain counted from the claimed side, which is 9.4e-13 above the exact
+    one. Measured, not decided: it is a different arrangement from main's witness.
+    devtools.measure_identity finds no symmetry of the box under which the two packings
+    pair square for square; under the best assignment 125 squares move by more than 0.1,
+    the largest move is 1.13 and the largest turn 32.02°, and the witness has 38 squares
+    turned by more than one degree against the posted packing's 106
+    (out/identity-vs-main.json). "So `main` does not hold the design the issue credits
+    to others, at this count." The review's F6 agrees with these notes on the issue's
+    first comparison figure: 16.823028750756 is main's side cut at twelve places, below
+    the exact side by 4.8e-13; the squaremath.org page itself was not read.
+
+    The register, which the triage lane did not try and the review read. On 2 January
+    2027 at 03:04Z to 03:06Z Kaggle's public dataset API answered without a credential,
+    and the review read the metadata, per_n.csv and submission.csv of
+    goodpjw2008/squares-in-squares-union-register-packings at version 373 (last updated
+    2027-01-01T23:35:43Z, three hours before the issue; CC BY 4.0); the notebook, the
+    earlier versions and the leaderboard were not read. No file of the dataset is
+    retained, and the packet records three digests only: per_n.csv, 424,212 bytes,
+    SHA-256 c65eaad5be7b92aa86afa30858c87c8c4b8b8af1249c4301659ca1edb5011e3e;
+    submission.csv, 26,337,024 bytes,
+    96308ceb82ced58b1e2da14d30d228202a6a2759fd19b100e5b8e55d0c54f0e6; and the header
+    line with the 266 rows of n = 266,
+    7a416b5966927a8e546fa3f612c9247190c75a058a036926abc9000fd2379a20. The row for 266 of
+    per_n.csv has L_ours and L_union 16.822244554530638, which is the issue's second
+    comparison figure digit for digit, L_public_nb 16.822244794784233, origin "Sargis
+    Khachatryan (avazaku)", and a credit column naming sigmaborov, Emanuele Miranda and
+    Sargis Khachatryan with the register's "wider-move hopper", so the issue's credit
+    statement matches the dataset's row (its F4); nothing there checks who had the
+    layout first. Measured: the posted packing is the register's arrangement, moved
+    slightly (its F3). devtools.measure_identity pairs the 266 posted squares with the
+    register's 266 rows one to one, under the identity symmetry and in the same line
+    order, with the largest displacement 0.0724 and the largest turn 5.04°; 95 squares
+    move by more than 1e-3, 35 by more than 1e-2 and none by more than 1e-1
+    (out/identity-vs-register-v373.json). The register's own 266 rows are a valid
+    packing that main does not have: devtools.contraction_margin reads them through the
+    kaggle-csv adapter, and both exact routes accept them as a packing of side
+    16.8222445545306375…, under one reading of Kaggle's angle column, which is the
+    tool's (its F5). Shrunk to first contact that packing has side 16.8222445545304514…,
+    a margin of 1.86e-13; the issue's claimed side is below the register's by
+    2.880846e-7, about 1.5 million times that margin, so the tool reports
+    `within_margin: false` (out/contraction-register-v373.json). A smaller side at 266
+    is listed there and cannot be checked (its F7): the columns L_lb and L_front read
+    16.822223196328615 for the team "Cats and boxes", 2.107e-5 below the claim, which
+    the dataset describes as the per-puzzle leaderboard side, and no coordinates for it
+    are in the files read. "The claim is the smallest side at 266 for which this
+    repository has checked a packing."
+
+    The earlier open report at 266, as the review read it (its F10). #1552's archive at
+    4dac0f862c094fe36a9da6ce227bb060007c2956 lists 266 in data/PROVENANCE.csv as
+    strictly_own with L_bound 16.8204008783504726, credited "Don Yin & Shengyuan Cai
+    (independent discovery)", and data/packings/0266.json (16,016 bytes, SHA-256
+    2b8eee153e7bafa276a763a8b5fee473670e804dda6964e0c2e1cdc721b5ef1e; data under CC BY
+    4.0 by LICENSE-DATA; read from a clone and not retained) has 266 rows of binary64
+    centres and angles in radians. That side is below this issue's claim by
+    0.0018433880955 and below main by 0.0026279. The review's r1553_other266.py reads
+    each number as the rational its decimal names and encloses the sines and cosines
+    with mpmath.iv at 80 digits: all 829 pairs within reach are shown disjoint, with a
+    least gap of at least 2.0866e-14 (rows 70 and 75), the figure the archive's own
+    min_sat_gap_dec column gives, and the layout's extent is at most
+    16.82040087835046978, below the stated side (out/other-report-1552-n266.json). "This
+    is not an exact decision and not one of the maintained routes"; that packing has 95
+    squares turned by more than one degree against 106 here, and the two were not
+    compared square by square. Of that issue beyond its 266 the review says: "nothing
+    else of that archive was read". The review reads the rule (Several Reports at One
+    Count) and does not apply it: "If that count stands as a report, the report-order
+    rule leaves this issue's bound unrecorded. The certificate reviewed here is valid
+    either way." Of the other entries that list 266 it says that #399 is the source of
+    T-119, that #593 lists 266 at 16.8230287507564746 and names Evan Daniel there, and
+    that #1279 does not include 266. No report order is decided there or here.
+
+    The rest of the review's findings and its limits. The reporter's script does not
+    check the count and returns no status (its F2): it prints whatever count it read and
+    exits 0 on any input it can parse, "including one with overlaps or a side above the
+    claim"; with the last line removed it prints `265 squares, 0 overlaps, side
+    16.82224426644506 True` and exits 0, a line that differs from a pass only in the
+    count. The review says that this does not affect this certificate, and that reading
+    the script as accepting only when it exits 0 and prints the 266-square line is the
+    lane's reading, the script itself returning no verdict. The issue states no licence
+    for the certificate (its F9): the only licence it mentions is the register's, CC BY
+    4.0, "whose packing the certificate is derived from", as these notes already say of
+    the issue. Stated and not checked there: the lineage before the register's row, the
+    search by "random slight shifts and leans, followed by a linear-programming
+    re-squeeze", and that the work was done by Instinct at C. Thomas Fleck's request.
+    Not checked there: who first had the layout, and the notebooks and earlier dataset
+    versions behind the register's credit line; the Kaggle leaderboard and any packing
+    behind L_lb; the search; whether the packing is locally optimal or can be squeezed
+    further, which the issue does not claim; the body's edit history; and the
+    squaremath.org page. No test was added to the repository for the altered
+    certificates. For the credit the review proposes no line and lists facts: the
+    account ctfleck has no earlier association with this repository; the register's 266
+    at version 373 was public at 2027-01-01T23:35:43Z and the issue reached this
+    repository at 2027-01-02T02:36:03Z; main credits Evan Daniel at 266 for a different
+    arrangement; and the archive of #1552 credits its smaller 266 to Don Yin and
+    Shengyuan Cai.
+
+    Open for the owner, as the review puts them, none decided there or here. (1) Report
+    order against #1552 (its F10): whether the archive's 266, which its issue does not
+    name, is a report at 266 from 01:54:36Z, in which case this issue's bound is the
+    weaker and later one; and whether the refinement of the register's design is a "key
+    reason" to record it anyway, or it becomes a note. (2) Whether the register's own
+    266 is the predecessor: a valid packing under the repository's reading, public three
+    hours before the issue, CC BY 4.0 and not on main; recording it first would make
+    this report a refinement of it, credited after its finders, and recording only this
+    report would leave the design's credit to a note. (3) Whether option D (think-b0w5)
+    applies against a predecessor that main does not have; measured against the
+    register's rows the report is not within margin. (4) The credit name, a person and
+    an AI assistant together. (5) The licence: whether the presumption for submitted
+    material is enough, given that the certificate derives from a CC BY 4.0 packing by
+    others, or the reporter should be asked. (6) The Kaggle reading: the review read a
+    public dataset that its lane's instructions described as unreachable, and says that
+    the two receipts that name the register can be dropped without changing the verdict
+    if the owner prefers that such data not be read. With them stays what this entry
+    already left open in think-71mg.

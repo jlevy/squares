@@ -7405,3 +7405,26 @@ repositories:
       outside the project that the record lacks. Nothing to import. Read by `git log
       --first-parent`, `git rev-list --count`, `git diff --shortstat` and `--numstat`
       from 97e21b52f3 to 79ad296200.
+  # The third records lane of 2 January 2027 (lane-rec0102c), which recorded the review of
+  # issue 1553 on its entry and the review's interval check of the 266 file on the entry
+  # of issue 1552: the read of main through #1557.
+  - url: https://github.com/jlevy/squares
+    read_through: 8ca00986902330265d9dfab7600e041858102901
+    read_on: '2027-01-02'
+    note: >-
+      Main through #1557: the eight commits past the 79ad296200 read (seven by Claude,
+      one by Joshua Levy), whose first-parent history is one merge. #1557 (8ca0098690,
+      05:01:57Z on 2 January 2027) records the stage 4 review of #1550 on that issue's
+      entry of the requests record, in its summary, its 15 not-registered reasons and
+      its notes; reads the author's comment of 03:37:48Z on #1552 into that entry,
+      moving its read_through; adds the watch read of main through #1556; and adds its
+      release record: 3 files, 587 lines added and 76 removed
+      (packing/campaign/result-requests.yaml 527 and 76,
+      packing/campaign/intake-watch.yaml 34 and none, and
+      packing/release-records/no-public-change/2027-01-02-lane-rec0102b-review-1550-and-1552-comment.yaml
+      26 and none). results.yaml, the frontier files, the case records, the evidence and
+      verifiers.yaml are unchanged, and none of the commits carries a report from
+      outside the project that the record lacks. The review of #1553 that #1556 added is
+      recorded on the entry of #1553 by the same pull request that adds this read.
+      Nothing to import. Read by `git log --first-parent`, `git rev-list --count`, `git
+      diff --shortstat` and `--numstat` from 79ad296200 to 8ca0098690.
