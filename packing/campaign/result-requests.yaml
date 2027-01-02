@@ -71363,3 +71363,489 @@ issues:
     for tables on sides that are not whole numbers. The stage 4 review is think-0b7m's
     (lane-r1550), started at the same time and run separately; this lane reviewed
     nothing.
+- number: 1552
+  title: 'Explicit 12.5 x^(3/5) waste bound, rational two-angle 20 k^(2/3) bound, and 1,000-packing Lean 4 archive: registration request'
+  author: Don-Yin
+  opened: '2027-01-02'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    Don Yin and Shengyuan Cai ("equal contribution"; GitHub Don-Yin and Bert-Shengyuan)
+    report four Lean 4 theorems and an archive of 1,000 packings, at
+    Don-Yin/squares-in-squares 4dac0f862c094fe36a9da6ce227bb060007c2956 (tag v1.0.0):
+    W(x) ≤ 12.5 x^(3/5) for every real x ≥ 0 with s(n) ≤ √n + 6.26 n^(−1/5), and a width
+    obstruction for chained strips at H ≤ 64; a two-orientation bound W_2(k + β) ≤ 20
+    k^(2/3) by one rational tilt, a negative answer to Daniel's few-angles question at m
+    = 2; kernel-checked s(72) < 9, s(308) < 18 and s(K² − K + j) < K for j = 0, 1, 2 and
+    K ≥ 9, 13, 18; and packings for 1 ≤ n ≤ 1000 checked numerically at 60 digits, 328
+    of them their own. AI coding and proof-engineering assistants are disclosed. Main
+    has the exponent 3/5 with constant 1800 (A-048, Karakuş) and 10^6 (A-053, Li), the
+    few-angles answer at m ≥ 2 since 26 December with Karakuş's W_2(L) ≤ 5 L^(2/3),
+    reported five days before this issue, s(72) < 9 and s(308) < 18 at smaller sides,
+    and the families for j = 0 and j = 1; of the six counts the issue names, the
+    archive's side is below main's at 303, 269, 305 and 626 and above it at 295 and 304.
+    Triage is pending: nothing is retained or registered, and everything here is stated
+    and not checked.
+  read_through: '2027-01-02T01:54:36Z'
+  results:
+  - key: waste-three-fifths-explicit-twelve-and-a-half
+    claim: >-
+      W(x) ≤ 12.5 x^(3/5) for every real x ≥ 0, and s(n) ≤ √n + 6.26 n^(−1/5) for all n
+      ≥ 1, in Lean 4 with Mathlib (lean-asymptotic/, by its README the theorems
+      twelve_and_a_half and side_bound of
+      SquarePackingAsymptotic.TwelveAndAHalf.Layer16_TwelveAndAHalf). The issue says the
+      strip recursion "builds on Bui (2025) and McClenagan (2026)", and that `cd
+      lean-asymptotic && ./audit.sh` compiles with `-DwarningAsError=true`, zero `sorry`
+      and the three standard axioms only.
+    source: body
+    not_registered: >-
+      Triage is pending (think-8dwh): the source is pinned by the issue and not
+      retained, and nothing of it was built or run. As stated, it would be the first
+      bound of exponent 3/5 for every real x ≥ 0 with a constant this small on main:
+      Q-005 (open_question) records A-048 (Hakan Karakuş, issue 1492, review-audited,
+      V3/C1), W(L) ≤ W_3(L) ≤ 1800 L^(3/5) for L ≥ 2000^5 in Lean and for every L > 0 by
+      a two-line splice, and A-053 (Xingchen Li, issue 1506, review-audited), W(x) ≤
+      10^6 x^(3/5) for every real x ≥ 1 in manuscript. Neither had a local Lean build
+      when this was read, and Q-005's statement also asks for journal peer review, which
+      the issue does not claim. The stage 4 review is think-ffk2's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-8dwh
+  - key: chained-strip-width-64-obstruction
+    claim: >-
+      A width obstruction: "chained quadrilateral strips flanked above and below by
+      upright columns cannot beat the continuous column bound for H ≤ 64 (single-strip
+      witness at σ = 1/33, gain 455/7442)", in Lean 4 (by the package's README,
+      no_fan_below_64 and strip_wins of TwelveAndAHalf.Layer1_FanObstruction). The
+      issue's limit: "The width-64 obstruction applies to upright-flanked chained
+      strips, not to mixed caps or arbitrary finite-n packings."
+    source: body
+    not_registered: >-
+      Triage is pending (think-8dwh): the source is pinned by the issue and not
+      retained, and nothing of it was built or run. A statement about one family of
+      constructions, not a bound on W or on any s(n). Main's registers of asymptotic
+      bounds, general theorems and open questions were searched for an obstruction on
+      chained or turning strips and state none; A-022 (issue 471) is a construction with
+      chained wall fillers after Bui, not an obstruction. The head of the source, two
+      commits past the pin, changes the file that states it (Layer1_FanObstruction.lean,
+      "Add arbitrary-height fan obstruction"); the issue pins the earlier commit. The
+      stage 4 review is think-ffk2's, run separately. Registration, the class, the rung
+      and the credit are the owner's.
+    queued: true
+    bead: think-8dwh
+  - key: two-orientation-rational-tilt-twenty-two-thirds
+    claim: >-
+      W_2(k + β) ≤ 20 k^(2/3) for all k ≥ 1 and β ∈ [0, 1], with upright squares and one
+      "explicit β-independent rational Pythagorean tilt", as an "independent negative
+      answer to Daniel's `FewAnglesWasteLinearly` at m = 2", in Lean 4 (by the package's
+      README, rational_two_angle_twenty of SquarePackingAsymptotic.RationalTwoAngle and
+      few_angles_do_not_waste_linearly of FewAnglesRefutation). The issue places it
+      "alongside Karakuş's concurrent W_2(L) ≤ 5 L^(2/3)" and says "Karakuş
+      independently proved the tighter 5 L^(2/3) bound".
+    source: body
+    not_registered: >-
+      Triage is pending (think-8dwh): the source is pinned by the issue and not
+      retained, and nothing of it was built or run. Main has recorded the negative
+      answer at m ≥ 2 since 26 December 2026: Q-021 (partially_resolved) gives W_2(k +
+      r) = O(k^(2/3)) by a single-tilt band, and since 30 December cites A-048 (Hakan
+      Karakuş, issue 1492 of 28 December, review-audited, V3/C1), W_2(L) ≤ 5 L^(2/3) for
+      every L ≥ 0, whose earlier form W_2(L) ≤ 36 L^(2/3) for L ≥ 4,000,000^3 (A-045) a
+      watch read of Hakkush-07/square-packing at 6e51f3b took on 23 December. So
+      Karakuş's two-orientation bound reached this repository first, by the watch read
+      ten days and by his issue five days before this issue of 2 January 2027, and its
+      constant, 5, is smaller than this one's 20 wherever both apply. What this claim
+      states that A-048 does not is the tilt: one rational heading that does not depend
+      on β. Whether that is a formalization entry, a sentence on A-048 and Q-021, or
+      nothing is the owner's. The stage 4 review is think-ffk2's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-8dwh
+  - key: n72-below-nine-lean
+    claim: >-
+      s(72) < 9, with side L ≤ 8.9995628636, by a kernel-checked rational-tangent
+      witness in Lean 4 (by the package's README, seventy_two of
+      SquarePackingAsymptotic.SubIntegerFamilies, a witness checked by `decide
+      +kernel`). The issue's lineage: "Our n=72 packing was obtained independently on
+      Dec. 24, 2026 by shrinking J. de Winter's n=90 layout, with E. Bailey posting the
+      first public certificate on Dec. 26 (T-532)".
+    source: body
+    not_registered: >-
+      Triage is pending (think-8dwh): the source is pinned by the issue and not
+      retained, and nothing of it was built or run. Main has s(72) < 9 already, with a
+      smaller side: both upper lanes of the case record at 72 are 8.99956286358001
+      exactly (T-532, Ender Bailey, issue 1467, V3/C3, source date 27 December 2026),
+      1.999e-11 below the side the Lean theorem states, and the archive's own row at 72
+      states 8.9995628635801062, 9.62e-14 above main. So as a bound it is weaker than
+      what main verifies; as stated it is a Lean proof of a statement main verifies by
+      exact arithmetic and not in a proof assistant. The stage 4 review is think-ffk2's,
+      run separately. Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-8dwh
+  - key: n308-below-eighteen-lean
+    claim: >-
+      s(308) < 18, by a kernel-checked rational-tangent witness in Lean 4 (by the
+      package's README, first_board_308 of SquarePackingAsymptotic.SubIntegerFamilies,
+      side 17.9932489569). The issue's lineage: "the 30 witnesses include 16 retained
+      external layouts (including E. Daniel's n=308)".
+    source: body
+    not_registered: >-
+      Triage is pending (think-8dwh): the source is pinned by the issue and not
+      retained, and nothing of it was built or run. Main has s(308) < 18 already, with a
+      smaller side: both upper lanes of the case record at 308 are 17.993248956823999
+      exactly (found by Evan Daniel, improved by Joost de Winter, source date 16
+      December 2026, with exact feasibility evidence), 7.6e-11 below the side the Lean
+      theorem states; the first side below 18 there was Kevin Fang's (T-135, V3/C3,
+      registered 10 October 2026). The archive's data/PROVENANCE.csv marks its row at
+      308 external_baseline, credited "Joost de Winter (public GitHub certificate, Dec.
+      2026)", where the issue names Daniel. So as stated it is a Lean proof of a
+      statement main verifies, on a layout the source says is not its own. The stage 4
+      review is think-ffk2's, run separately. Registration, the class, the rung and the
+      credit are the owner's.
+    queued: true
+    bead: think-8dwh
+  - key: k2-minus-k-plus-j-below-k-families
+    claim: >-
+      s(K² − K + j) < K for j = 0, 1, 2 and every K ≥ 9, 13, 18 respectively, "from 30
+      rational-tangent witnesses quantized directly from the archive", in Lean 4 (by the
+      package's README, delete_K, delete_fewer and delete_two_fewer of
+      SquarePackingAsymptotic.SubIntegerFamilies, from 30 kernel-checked witnesses and
+      "diagonal room gluing"; the README adds that the first "lower[s]
+      Arslanov–Mustafin–Shangitbayev 2021 from K ≥ 12"). The issue's limit: "Only the 30
+      sub-integer witnesses have exact rational Lean 4 certificates".
+    source: body
+    not_registered: >-
+      Triage is pending (think-8dwh): the source is pinned by the issue and not
+      retained, and nothing of it was built or run. What main has, family by family. j =
+      0: s(K² − K) < K at every K ≥ 9, count by count for K = 9, 10 and 11 (72: T-532,
+      V3/C3; 90: verified upper bound 9.9940387665828706; 110: T-460, V3/C3) and by
+      theorem for every K ≥ 12 (T-517, Arslanov, Mustafin and Shangitbayev 2021, V3/C1);
+      Q-013 records all of it. j = 1: K = 13 (157, T-293, V3/C3), K = 14 (183, T-220,
+      V3/C3) and every K ≥ 15 (T-163, Kevin Fang's Theorem 1, V3/C1), with verified
+      upper bounds below K at 157, 183, 211, 241, 273 and 307. j = 2: 308 at K = 18
+      (verified upper bound 17.993248956823999) and, by T-163's Theorem 2, every K ≥ 31;
+      K = 19 to 30 were not looked up count by count, and no entry of main states the
+      family from K = 18. At 73, 74, 91, 92, 111, 112, 133, 134, 158, 184, 212, 242 and
+      274 main's verified upper bound is the grid's K, which agrees with the thresholds
+      13 and 18. So the three statements are on main for j = 0 and j = 1 from results of
+      others at V3/C1 or above, and new as a stated family only for j = 2; a Lean proof
+      of any of the three is not on main. The stage 4 review is think-ffk2's, run
+      separately. Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-8dwh
+  - key: archive-1000-packings-upper-bounds
+    claim: >-
+      An archive of 1,000 packings, one for each n from 1 to 1000,
+      "provenance-attributed" and "checked numerically at 60-digit precision (S =
+      22.0238746187; 328 improvements over our Dec. 16 baseline, including 54 below the
+      Dec. 24 `v106` community snapshot and 18 below the current Square Packing Atlas
+      `index.json` such as n = 303, 295, 269, 304, 626, 305), paired with a
+      Lean-verified exact rational ≤ 12n diagonal-cell verifier". The issue's limits:
+      the archive "uses our standalone 60-digit decimal Python verifier (same
+      diagonal-cell stencil as `SpatialVerifier.lean`, not a Lean or interval-arithmetic
+      proof of the decimal-radian files)", and "the remaining 970 archive layouts are
+      checked numerically at 60-digit precision".
+    source: body
+    not_registered: >-
+      Triage is pending (think-8dwh): the source is pinned by the issue and not
+      retained, and nothing of it was built or run. The sides the source states, read
+      from data/PROVENANCE.csv at the pin (column L_bound, 16 decimal places) and set
+      against main; no packing file was read and nothing was checked. Below main's
+      verified upper bound: 303, 17.8959261582626787 against 17.9017892731530087, by
+      0.00586311489033; 269, 16.8897111374074491 against 16.8897300735956367, by
+      0.0000189361881876; 305, 17.9420113126663736 against 17.94575583874158868, by
+      0.00374452607521508. Above it: 295, 17.6923881564230570 against (17 + 13√2)/2 =
+      17.6923881554251179 (Joost de Winter, issue 1449, 25 December 2026), by 9.98e-10;
+      304, 17.9180054728300036 against 17.9180054728258520 (issue 1443, 24 December
+      2026), by 4.15e-12. At 626, beyond the case records, 25.5110487643174935 against
+      the one row of main, 25.535533905933 (Francisco Couzo's index of 15 October 2026,
+      reported), by 0.0244851416155065. So of the six counts the issue names, main is
+      already at or below the source at two. Over all of n ≤ 324 the table's side is
+      below main's verified upper bound at 13 counts it marks strictly_own (229, 238,
+      239, 264, 266, 269, 270, 271, 272, 298, 303, 305 and 306) and at five it marks
+      external_baseline, each by under 4e-12 (37, 41, 50, 109 and 237); above 324 only
+      626 was compared. Other open reports at these counts: a queued result of issue
+      1488 states s(303) ≤ 17.899304964225, above the table's 303; and issue 1553,
+      opened 41 minutes after this one, reports s(266) ≤ 16.822244266446, above the
+      table's 16.8204008783504726 at 266 by 0.0018433880955274. How report order
+      (Several Reports at One Count) reads an archive's unnamed counts is the owner's.
+      One key for the archive, as the 17 counts of issue 1473 and the 229 of issue 1494
+      are each one key. The stage 4 review is think-ffk2's, run separately.
+      Registration, the class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-8dwh
+  beads:
+  - think-8dwh
+  - think-ffk2
+  answer_bead: think-8dwh
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 2 January 2027 from the issue body (think-8dwh, lane-rec0102a,
+    think-1kag under think-pinx); the issue, opened at 01:54:36Z by Don-Yin, had no
+    comment when read at about 03:00Z, and carried the intake label, added from the
+    jlevy account at 02:55:44Z. This lane added no label and posted nothing: the
+    acknowledgement is owed. The reporters and the repository are new to the record: no
+    entry of this file, no credit, no source key and no watched repository names Don
+    Yin, Shengyuan Cai, Don-Yin or Bert-Shengyuan, and the GitHub repositories named
+    squares-in-squares that main does name are GeiserX's and bleronbaftiu21's. So there
+    is no earlier entry for this one to relate to.
+
+    The pin is the commit the issue names, 4dac0f8 (01:30:18Z on 2 January 2027,
+    "Initial public release v1.0.0: Lean 4 formal proofs, verifier, and 1,000
+    unit-square packings", by Don Yin with a Co-authored-by trailer naming Shengyuan
+    Cai), the repository's first commit and the target of the annotated tag v1.0.0. The
+    issue gives "latest `main`" as d12c1aa (01:46:48Z, "Add mechanism figures to
+    README"); by `git ls-remote` at 03:03Z the head was 00a0cf4 (02:41:44Z, "Add
+    arbitrary-height fan obstruction, lean-asymptotic CI, and updated title metadata"),
+    47 minutes after the issue: 11 files, 137 lines added and 24 removed from the pin,
+    among them TwelveAndAHalf/Layer1_FanObstruction.lean (84 lines changed) and the CI
+    workflow. Read from a clone made without a checkout, by `git ls-remote`, `git log`,
+    `git cat-file`, `git ls-tree`, `git diff --stat`, `git grep` and `git show` of
+    README.md, data/README.md, data/PROVENANCE.csv, LICENSE-CODE, LICENSE-DATA,
+    CITATION.cff, lean-asymptotic/README.md, the two lean-toolchain files and the
+    statements of ten theorems; nothing built or run, no packing file read, and no proof
+    read against its claim. The Zenodo deposit, https://doi.org/10.5281/zenodo.25873520,
+    was not read: one request was answered HTTP 429 and was not repeated. The arXiv
+    identifier is pending by the issue ("submit/8623035").
+
+    The source, as stated and not checked. The tree at the pin holds lean/ (nine modules
+    and an umbrella, "zero-Mathlib", by the README 248 named theorems), lean-asymptotic/
+    (by its README 35 modules, 11,705 lines, "1,050 kernel-checked theorem constants"),
+    verifier/, notebooks/, solver/, atlas/ and data/ (packings/0001.json to 1000.json,
+    packings_1_to_1000.csv of 27,164,445 bytes, PROVENANCE.csv, a salted Merkle manifest
+    with root 0674e92a…73f3). Both toolchain files read leanprover/lean4:v4.37.0-rc1, a
+    release candidate. As facts read from the clone: the Lean sources contain the words
+    `sorry` and `axiom` only in comments and READMEs, `native_decide` nowhere, and
+    `decide +kernel` 101 times; the theorem statements are twelve_and_a_half, "{x : ℝ}
+    (hx : 0 ≤ x) : ∃ n : ℕ, Fits n (box 0 0 x x) ∧ x ^ 2 - 25 / 2 * x ^ (3 / 5 : ℝ) ≤
+    n"; side_bound with 626 / 100 (an earlier module, ExplicitChungGraham, keeps a
+    side_bound with 801 / 100); rational_two_angle_twenty with "((k : ℝ) + β) ^ 2 - 20 *
+    (k : ℝ) ^ (2 / 3 : ℝ) ≤ n" and PacksWithAngles n (k + β) 2;
+    few_angles_do_not_waste_linearly, "¬FewAnglesWasteLinearly", on definitions the
+    source says it copies from Evan Daniel's atlas (Atlas.lean, MIT); seventy_two, Fits
+    72 in the box of side 8.9995628636; first_board_308, side 17.9932489569; and
+    delete_K, delete_fewer and delete_two_fewer, "Below (K ^ 2 - K + j) K" from 9 ≤ K,
+    13 ≤ K and 18 ≤ K, where Below n K is ∃ L < K with Fits n in the box of side L. Fits
+    is defined on open rotated unit squares (OpenSquareGeom). Whether these definitions
+    say what the issue says is the review's, not read here. The CI workflow at the pin
+    builds lean/ only; the README says to "run `lean-asymptotic/audit.sh` separately".
+
+    What the release states that the issue does not: a "Quarter-Turn Symmetry Exclusion"
+    (n mod 4 ∈ {0, 1} for a quarter-turn-invariant family, QuarterTurn.lean); in lean/,
+    "s(5) = 2 + 1/sqrt(2)" and "blocking-point lower bounds"; below_linear; an earlier
+    two-angle constant, 28 k^(2/3) (one_tilt_waste); that delete_K lowers Arslanov,
+    Mustafin and Shangitbayev's K ≥ 12 to K ≥ 9; "54" counts below a "v106" community
+    snapshot, "led by n = 690, 795, 967, 994, 366"; and a census in which "the 24 cases
+    k²−2 (8 ≤ k ≤ 31) await a peer-reviewed or arXiv replacement for Nagamochi's refuted
+    Lemma 1". PROVENANCE.csv has 1,000 rows, 328 strictly_own and 672 external_baseline;
+    its baseline_source column credits 641 rows to "Public community baseline (Dec. 2026
+    merged archive / SquareMath & Kaggle)", 13 to Joost de Winter, 6 to Alessandro
+    Daldossi, 1 to "Joshua Levy (The Squares Project / CC BY 4.0, Dec. 2026)" and the
+    rest to Kaggle and GitHub accounts; 17 strictly_own rows are at n ≤ 324 (72, 110,
+    229, 238, 239, 264, 266, 269, 270, 271, 272, 295, 298, 303, 304, 305 and 306). The
+    README's acknowledgments name this project and Joshua Levy among others. Stage 1's
+    list of every claim the release makes is owed in think-8dwh.
+
+    The issue's own statements, quoted. Credit: "Don Yin (https://github.com/Don-Yin,
+    ORCID 0000-0002-8971-1057) and Shengyuan Cai (https://github.com/Bert-Shengyuan,
+    ORCID 0000-0002-0405-2962), equal contribution." What the checkers share: "The 30
+    sub-integer packings in `SubIntegerLayouts1`–`3` are checked directly by Lean's
+    kernel in exact integer arithmetic. The full 1,000-packing archive uses our
+    standalone 60-digit decimal Python verifier (same diagonal-cell stencil as
+    `SpatialVerifier.lean`, not a Lean or interval-arithmetic proof of the
+    decimal-radian files)." Limits: "Only the 30 sub-integer witnesses have exact
+    rational Lean 4 certificates; the remaining 970 archive layouts are checked
+    numerically at 60-digit precision. The width-64 obstruction applies to
+    upright-flanked chained strips, not to mixed caps or arbitrary finite-n packings."
+    Lineage: "The 12.5 x^(3/5) strip recursion builds on Bui (2025) and McClenagan
+    (2026); the m=2 question is from Daniel's Square Packing Atlas (and Karakuş
+    independently proved the tighter 5 L^(2/3) bound). Our n=72 packing was obtained
+    independently on Dec. 24, 2026 by shrinking J. de Winter's n=90 layout, with E.
+    Bailey posting the first public certificate on Dec. 26 (T-532); the 30 witnesses
+    include 16 retained external layouts (including E. Daniel's n=308), and all 672
+    retained packings in the archive are attributed in `data/PROVENANCE.csv`." AI
+    statement: "Disclosure: We directed the problem framing, proof architecture, and
+    verification design, and used AI coding and proof-engineering assistants during
+    numerical search, Lean 4 formalization, and manuscript drafting; all four formal
+    theorems are checked independently by the Lean 4 kernel with zero sorry and standard
+    axioms only, and all 1,000 packings are checked at 60-digit precision by the
+    repository verifier." It names no assistant. Licence: the issue states none; the
+    repository's files give Apache-2.0 for code and Lean (LICENSE-CODE) and CC BY 4.0
+    for data (LICENSE-DATA, which excepts rows "explicitly attributed to their original
+    public authors"). The issue numbers four claims and this entry keys seven, one for
+    each separable statement, as the entries of issues 1535 and 1549 do: claim 1 is two
+    keys, claim 3 three, and claim 4 one, as an archive is in the entries of issues 1473
+    and 1494.
+
+    Against main at 97e21b52f3, as facts read from the registers, the case records and
+    this file, not from the issue. The waste exponent: Q-005; A-048 (W_3 ≤ 1800 L^(3/5)
+    for L ≥ 2000^5, W_2 ≤ 5 L^(2/3) for L ≥ 0, issue 1492 of 28 December 2026, audited
+    here on 30 December, V3/C1, local Lean build queued), A-045 (its earlier form, read
+    on 23 December from a commit of 22 December) and A-053 (issue 1506, 30 December).
+    The few-angles question: Q-021, "Bounded-orientation waste and unbounded angle
+    diversity", attributed to Evan Daniel, partially_resolved, its m ≥ 2 half answered
+    negatively in the register since 26 December 2026 (commit c548995874) by a
+    single-tilt band "independently verified in exact rational arithmetic at L = 100.5,
+    200.5, 500.5"; OptimaNeedManyAngles stays open. So three dated facts order the
+    two-angle results: Karakuş's 36 L^(2/3), public on 22 December and read here on 23
+    December; his 5 L^(2/3), reported on 28 December; and this issue's 20 k^(2/3),
+    reported on 2 January 2027 from a repository whose first commit is of that day. The
+    issue calls the two "concurrent" and Karakuş's "tighter"; it dates its own 72
+    packing to 24 December and says nothing of when its two-angle proof was made, and
+    nothing public here is earlier than the pin. At 72: T-532 (Bailey, V3/C3), both
+    upper lanes 1799912572716001991838837223701/200000000000000000000000000000 =
+    8.99956286358001; Q-013 records k = 9 as proved false by it. At 308: both upper
+    lanes 17.993248956823999, and T-135, T-141 and the entries of issue 1277 before it.
+    The families and the archive's counts are in the keys' reasons. The archive's
+    "current Square Packing Atlas index.json" is Evan Daniel's file, which this lane did
+    not read: the comparison above is with main's case records and rows, and finds the
+    source's side above main's at two of the six counts the issue names.
+
+    Open for the owner in think-8dwh, not decided: what of the seven is registered and
+    as what, before or after the review returns; whether the Lean proofs of statements
+    main has (72, 308, the families for j = 0 and 1, the two-angle bound) are
+    formalization entries, sentences on existing entries or nothing; how report order
+    treats the archive's counts, named and unnamed, against main, against the queued
+    Kaggle reports and against issue 1553 at 266; whether Don-Yin/squares-in-squares
+    joins the watch list, which this lane did not add; the class, the rung and the
+    credit, Yin and Cai jointly with AI assistance disclosed and unnamed. The stage 4
+    review is think-ffk2's, created and not yet started when this was written; this lane
+    reviewed nothing.
+- number: 1553
+  title: 's(266) <= 16.822244266446: registration request'
+  author: ctfleck
+  opened: '2027-01-02'
+  state: open
+  kind: result-report
+  triage: pending
+  summary: >-
+    C. Thomas Fleck (GitHub ctfleck) reports s(266) ≤ 16.822244266446 by a certificate
+    in the issue body, 266 lines of exact decimals with half-angle tangents, and a
+    Fraction checker of his own, also in the body; the credit asked is "C. Thomas Fleck
+    and Instinct (Instinct is an AI assistant)", and the search, the checking and the
+    write-up are disclosed as the assistant's. He says the arrangement is not his: it is
+    a small re-squeeze of the row at 266 of goodpjw2008's Kaggle register, whose origin
+    that register credits to Sargis Khachatryan (avazaku). Main's upper lanes at 266 are
+    16.823028750756476 (T-119, Evan Daniel, V3/C3), 0.000784484310476 above the claim;
+    the register's 16.822244554530638 is not on main; and the archive of issue 1552,
+    opened 41 minutes earlier, states a smaller side at 266, 16.8204008783504726,
+    checked numerically. Triage is pending: nothing is retained or registered, and
+    everything here is stated and not checked.
+  read_through: '2027-01-02T02:36:03Z'
+  results:
+  - key: n266-upper-bound-certificate-in-issue
+    claim: >-
+      s(266) ≤ 16.822244266446, by a certificate in the issue body: 266 lines of exact
+      decimals `x y t`, one unit square each, (x, y) the centre and t = tan(θ/2), "so
+      cos theta = (1 - t^2)/(1 + t^2) and sin theta = 2t/(1 + t^2) are exact rationals",
+      the side "the exact bounding box of all corners". A Python script in the body
+      (standard library, exact `Fraction` arithmetic) "tests every pair with the
+      separating axis theorem; touching is allowed", and the issue says it "reports 266
+      squares, 0 overlaps, and a side no larger than the claim". The issue calls it "a
+      small re-squeeze of an existing arrangement, not a new design".
+    source: body
+    not_registered: >-
+      Triage is pending (think-71mg): the certificate is in the issue body and not
+      retained, and the checker was not run. As stated, it is below both upper lanes of
+      main's case record at 266,
+      8411514375378237985354391855627/500000000000000000000000000000 =
+      16.823028750756475970708783711254 (T-119, Evan Daniel, issue 399, V3/C3, source
+      date 7 October 2026), by 0.000784484310476, and above the lower lanes' 16.52027976
+      (T-440). One other open report reaches this count: the archive of issue 1552,
+      opened 41 minutes before this issue, whose table states 16.8204008783504726 at
+      266, below this claim by 0.0018433880955274, checked numerically by its authors
+      and not exactly, and not named in that issue's text. The register row this claim
+      says it refines, 16.822244554530638 in goodpjw2008's Kaggle dataset, is not on
+      main. How report order (Several Reports at One Count) reads the three is the
+      owner's. The stage 4 review is think-i3gb's, run separately. Registration, the
+      class, the rung and the credit are the owner's.
+    queued: true
+    bead: think-71mg
+  beads:
+  - think-71mg
+  - think-i3gb
+  answer_bead: think-71mg
+  replies: []
+  close_when: The record registers each result or says why not, and a reply records it on GitHub.
+  notes: >-
+    Entered at triage on 2 January 2027 from the issue body (think-71mg, lane-rec0102a,
+    think-1kag under think-pinx); the issue, opened at 02:36:03Z by ctfleck (user id
+    376553957, author association NONE), had no comment when read at about 03:00Z, and
+    carried the intake label, added from the jlevy account at 02:55:45Z. This lane added
+    no label and posted nothing: the acknowledgement is owed. The reporter is new to the
+    record: no text file of the tree names Fleck or ctfleck. There is no repository and
+    no pin: the source is the issue body itself, 15,041 characters.
+
+    The certificate, as a fact about the text and not about the packing. The body's
+    second fenced block, under "cert266.txt", holds exactly 266 lines, each three
+    decimal numbers separated by single spaces; taken as those 266 lines each ended by a
+    line feed it is 12,325 bytes with SHA-256
+    53eccb1d65628c9838c453c814bb08b829665732230c8855bce3efa1d07293b1. 142 lines have t =
+    0 and 124 a nonzero t; no line repeats. The first is "0.500000000000500
+    2.500000000002500 0" and the last "12.500000000012500 16.322244266445560 0". The
+    checker, the first fenced block (twelve lines, check266.py), reads cert266.txt,
+    builds each square's cosine and sine from t, tests pairs by projections on both
+    squares' axes with strict inequalities, and prints the count, the number of
+    overlapping pairs, the side as a float and whether it is at most 16.822244266446. It
+    was read and not run: the stage 4 review (think-i3gb, lane-r1553, started at the
+    same time) runs it and the maintained routes, and this lane checked nothing about
+    the packing.
+
+    The issue's own statements, quoted. Credit: "C. Thomas Fleck and Instinct (Instinct
+    is an AI assistant)." Claim: "s(266) <= 16.822244266446. At the time of posting (2
+    January 2027 UTC) the SquareMath frontier table lists 16.823028750756, and
+    goodpjw2008's public Union and Register Packings dataset lists 16.822244554530638
+    for n = 266. This is below the register by about 2.9e-07. It is a small re-squeeze
+    of an existing arrangement, not a new design." What the checkers share: "The script
+    below is a standalone version of the checker used while searching, by the same
+    authors. No independent checker has been run." Limits: "No formal proof, no
+    independent review, no claim of optimality." Lineage: "The arrangement is not ours.
+    The register credits its origin at n = 266 to Sargis Khachatryan (avazaku), and its
+    current row also records work by sigmaborov, Emanuele Miranda and the register's own
+    hopper (goodpjw2008, CC BY 4.0):
+    https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings
+    . Please credit the design to them. Our part is only the small improvement: random
+    slight shifts and leans, followed by a linear-programming re-squeeze." AI statement:
+    "Yes. The search, checking and this write-up were done by Instinct, an AI assistant,
+    at C. Thomas Fleck's request." Licence: the issue states none for its certificate or
+    its script; CC BY 4.0 is what it says of the register. It gives no version of the
+    Kaggle dataset.
+
+    Against main at 97e21b52f3, as facts read from the case record, the register and
+    this file, not from the issue. At 266 the reported and the verified upper lanes are
+    both 8411514375378237985354391855627/500000000000000000000000000000 =
+    16.823028750756475970708783711254, found by Evan Daniel (source key "[Daniel new
+    arrangements 2026-10-07]", evidence E-evand-399-new-arrangements-report and
+    E-evand-399-exact-feasibility), registered as T-119 (issue 399, 7 October 2026,
+    V3/C3); both lower lanes are 206503497/12500000 = 16.52027976 (T-440, V3/C3); the
+    case is open. The issue's first comparison figure, 16.823028750756, is main's side
+    cut to twelve places, 4.76e-13 below it, so it agrees with main. Its second,
+    16.822244554530638, is nowhere on main: no case record, register entry, coverage row
+    or retained file of the tree holds a side beginning 16.82224 (a search of its text
+    files); Kaggle is not reachable from this session and was not tried. By the issue's
+    own figures the claim is 144042319/500000000000000 = 2.88e-07 below the register's
+    row, which agrees with its "about 2.9e-07", and
+    392242155237985354391855627/500000000000000000000000000000 = 0.000784484310476 below
+    main.
+
+    Other reports at 266, for the owner's rule of 14 October 2026 (Several Reports at
+    One Count), read and not applied. No other entry of this file names 266 but issue
+    399's, which is T-119. Issue 1552, opened at 01:54:36Z, 41 minutes 27 seconds before
+    this one, does not name 266 in its text, but its archive does: data/PROVENANCE.csv
+    at its pin (a commit of 01:30:18Z) has at 266 L_bound 16.8204008783504726, tier
+    strictly_own, prior_public_L 16.8230287507564924, which is main's side. That is
+    0.0018433880955274 below this claim and 0.0026278724060034 below main, checked by
+    its authors' 60-digit decimal program and by nothing exact. So, as stated: main,
+    then a register row 0.000784 below it that main does not have, then this claim
+    2.88e-07 below that row with an exact certificate, and an earlier-reported archive
+    side 0.00184 below this claim with a numerical check. Whether this claim is
+    recorded, and as a refinement of whose packing, is the owner's.
+
+    Open for the owner in think-71mg, not decided: whether the claim is registered at
+    V0/C0 before the review returns; how report order treats it beside the archive of
+    issue 1552 and beside the Kaggle row; whether a gain of 2.88e-07 over that row is a
+    new result or a restatement under the rule for re-certifications, which needs the
+    row's certificate, not on main; the licence of the certificate; and the credit,
+    which the issue asks to go first to the finders it names, with Fleck and an AI
+    assistant for the refinement.
