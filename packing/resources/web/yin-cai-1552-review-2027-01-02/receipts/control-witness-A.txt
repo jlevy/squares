@@ -1,0 +1,4 @@
+$S/work/tmp.8TqzPqukb0/ctlA.lean:13:45: error: Tactic `decide` proved that the proposition
+  ok 89994628636000 r72 = true
+is false
+1.582 wall_s 1.093 user_s 0.445 sys_s

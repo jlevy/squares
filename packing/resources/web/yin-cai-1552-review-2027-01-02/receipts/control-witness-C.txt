@@ -1,0 +1,4 @@
+$S/work/tmp.8TqzPqukb0/ctlC.lean:13:89: error: Tactic `decide` proved that the proposition
+  ok 89995628636000 ({ x := 4999000000005, y := 5000000000005, p := 0 } :: r72.tail) = true
+is false
+1.529 wall_s 1.051 user_s 0.481 sys_s

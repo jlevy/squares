@@ -1,0 +1,14 @@
+ .../TwelveAndAHalf/Layer1_FanObstruction.lean      | 84 +++++++++++++++++++---
+ 1 file changed, 73 insertions(+), 11 deletions(-)
+0a014ea5390306ba7dd8fbde28687fa3933517579d35b0f4146fe68c842d1f32  SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean
+105.623 wall_s 137.785 user_s 6.194 sys_s
+v101_build_exit=0
+10
+v101_statements_exit=0
+replaying SquarePackingAsymptotic.TwelveAndAHalf.Layer1_FanObstruction
+v101_replay SquarePackingAsymptotic.TwelveAndAHalf.Layer1_FanObstruction exit=0
+replaying SquarePackingAsymptotic.TwelveAndAHalf.Layer16_TwelveAndAHalf
+v101_replay SquarePackingAsymptotic.TwelveAndAHalf.Layer16_TwelveAndAHalf exit=0
+1cde29129126d3fd8eeb6da2e463722ae74c60d937e52ad1828e0a0ffe8ffe0e  SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean
+106.952 wall_s 140.419 user_s 5.729 sys_s
+restore_build_exit=0

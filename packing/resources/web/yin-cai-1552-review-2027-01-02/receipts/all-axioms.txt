@@ -1,0 +1,57 @@
+modules imported, Mathlib and the toolchain included: 5375
+project modules: 35
+constants: 1400, of which theorems: 1050
+  SquarePackingAsymptotic.OpenSquareGeom: 44 constants, 32 theorems
+  SquarePackingAsymptotic.QuarterTurn: 32 constants, 30 theorems
+  SquarePackingAsymptotic.Atlas: 25 constants, 19 theorems
+  SquarePackingAsymptotic.TwoAngleBase: 15 constants, 12 theorems
+  SquarePackingAsymptotic.Corridor: 19 constants, 15 theorems
+  SquarePackingAsymptotic.TwoAngleRate: 6 constants, 6 theorems
+  SquarePackingAsymptotic.FewAnglesRefutation: 8 constants, 8 theorems
+  SquarePackingAsymptotic.RationalTwoAngle: 22 constants, 17 theorems
+  SquarePackingAsymptotic.IntegerCertificate: 90 constants, 47 theorems
+  SquarePackingAsymptotic.SubIntegerLayouts1: 27 constants, 18 theorems
+  SquarePackingAsymptotic.SubIntegerLayouts2: 24 constants, 16 theorems
+  SquarePackingAsymptotic.SubIntegerLayouts3: 39 constants, 26 theorems
+  SquarePackingAsymptotic.SubIntegerFamilies: 70 constants, 66 theorems
+  SquarePackingAsymptotic.MeasureConvexBase: 1 constants, 1 theorems
+  SquarePackingAsymptotic.PolygonStripCapacity: 45 constants, 35 theorems
+  SquarePackingAsymptotic.CurvedStripGluing: 71 constants, 56 theorems
+  SquarePackingAsymptotic.CorridorPacking: 19 constants, 10 theorems
+  SquarePackingAsymptotic.ExplicitChungGraham: 160 constants, 126 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer1_FanObstruction: 44 constants, 40 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer3_Certificates: 240 constants, 139 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer13_Boards: 11 constants, 11 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer14_SmallSides: 13 constants, 10 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer2_FreeStrips: 58 constants, 50 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer4_RoundingLosses: 40 constants, 38 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer5_RateCertificates: 91 constants, 71 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer6_StripRate: 41 constants, 34 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer7_SlopeLaw: 8 constants, 8 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer8_Seams: 57 constants, 44 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer9_NextSeam: 8 constants, 8 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer10_Ceiling: 14 constants, 14 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer11_Climb: 15 constants, 7 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer12_FanEnd: 16 constants, 11 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer15_FanBoard: 14 constants, 13 theorems
+  SquarePackingAsymptotic.TwelveAndAHalf.Layer16_TwelveAndAHalf: 13 constants, 12 theorems
+  SquarePackingAsymptotic: 0 constants, 0 theorems
+axiom, opaque, unsafe or partial constants: 17
+  partial SquarePacking.Records.pairs._unsafe_rec
+  partial SquarePacking.Records.sorted._unsafe_rec
+  partial SquarePacking.Records.scan._unsafe_rec
+  partial SquarePacking.TowerD.seam._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.add1._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.eval._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.mul1._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.pow2._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.mob2._unsafe_rec
+  unsafe SquarePacking.FiniteBridge.Ex.ctorIdx._impl
+  partial SquarePacking.FiniteBridge.Ex.ev1._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.ev2._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.add2._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.cells._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.mul2._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.mob1._unsafe_rec
+  partial SquarePacking.FiniteBridge.Ex.norm._unsafe_rec
+axioms used by any constant: [Quot.sound, Classical.choice, propext]

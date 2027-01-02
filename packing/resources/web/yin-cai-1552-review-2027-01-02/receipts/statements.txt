@@ -1,0 +1,412 @@
+@FiniteBridge.twelve_and_a_half : ∀ {x : ℝ},
+  0 ≤ x → ∃ n, RoomCalculus.Fits n (RoomCalculus.box 0 0 x x) ∧ x ^ 2 - 25 / 2 * x ^ (3 / 5) ≤ ↑n
+@FiniteBridge.side_bound : ∀ {n : ℕ},
+  1 ≤ n → RoomCalculus.Fits n (RoomCalculus.box 0 0 (√↑n + 626 / 100 / ↑n ^ (1 / 5)) (√↑n + 626 / 100 / ↑n ^ (1 / 5)))
+@FiniteBridge.below_linear : ∀ {ε x : ℝ},
+  0 < ε → (25 / 2 / ε) ^ (5 / 2) ≤ x → ∃ n, RoomCalculus.Fits n (RoomCalculus.box 0 0 x x) ∧ x ^ 2 - ε * x ≤ ↑n
+FiniteBridge.bridge : (∀ (L H a c s : ℝ),
+    c ^ 2 + s ^ 2 = 1 →
+      0 < c →
+        0 < s →
+          L * c + s = H →
+            H ≤ L →
+              0 < H →
+                H ≤ 64 →
+                  0 ≤ a →
+                    (∀ (B : ℕ) (t D : ℕ → ℝ) (m N : ℕ → ℕ) (J J' : ℕ) (y y' : ℕ → ℝ) (f f' : ℕ → ℕ),
+                        TowerD.Fan a (s / c) B t D m N →
+                          0 ≤ D 0 →
+                            s / c * t B < 1 →
+                              D B + t B * TowerD.span a (s / c) (t B) (D B) ≤ H →
+                                FiniteBridge.Columns (TowerD.sector a (s / c) 0 0 (D 0) (t 0)) J y f →
+                                  FiniteBridge.Columns (TowerD.sector a (s / c) (D B) (t B) H 0) J' y' f' →
+                                    ↑(∑ j ∈ Finset.range J, f j + ∑ b ∈ Finset.range B, m b * N b +
+                                          ∑ j ∈ Finset.range J', f' j) ≤
+                                      FiniteBridge.ends a (s / c) H) ∧
+                      ∃ n,
+                        RoomCalculus.Fits n (TowerD.trap H (s / c) a) ∧
+                          FiniteBridge.ends a (s / c) H - ↑⌊a + s / c * H⌋₊ ≤ ↑n) ∧
+  (∀ (x : ℝ), 0 ≤ x → ∃ n, RoomCalculus.Fits n (RoomCalculus.box 0 0 x x) ∧ x ^ 2 - 25 / 2 * x ^ (3 / 5) ≤ ↑n) ∧
+    ∀ (n : ℕ),
+      1 ≤ n →
+        RoomCalculus.Fits n (RoomCalculus.box 0 0 (√↑n + 626 / 100 / ↑n ^ (1 / 5)) (√↑n + 626 / 100 / ↑n ^ (1 / 5)))
+@TowerD.explicit_bound : ∀ {x : ℝ},
+  0 ≤ x → ∃ n, RoomCalculus.Fits n (RoomCalculus.box 0 0 x x) ∧ x ^ 2 - 16 * x ^ (3 / 5) ≤ ↑n
+@TowerD.side_bound : ∀ {n : ℕ},
+  1 ≤ n → RoomCalculus.Fits n (RoomCalculus.box 0 0 (√↑n + 801 / 100 / ↑n ^ (1 / 5)) (√↑n + 801 / 100 / ↑n ^ (1 / 5)))
+@FiniteBridge.no_fan_below_64 : ∀ {a L H c s : ℝ},
+  c ^ 2 + s ^ 2 = 1 →
+    0 < c →
+      0 < s →
+        L * c + s = H →
+          H ≤ L →
+            0 < H →
+              H ≤ 64 →
+                0 ≤ a →
+                  (∀ (B : ℕ) (t D : ℕ → ℝ) (m N : ℕ → ℕ) (J J' : ℕ) (y y' : ℕ → ℝ) (f f' : ℕ → ℕ),
+                      TowerD.Fan a (s / c) B t D m N →
+                        0 ≤ D 0 →
+                          s / c * t B < 1 →
+                            D B + t B * TowerD.span a (s / c) (t B) (D B) ≤ H →
+                              FiniteBridge.Columns (TowerD.sector a (s / c) 0 0 (D 0) (t 0)) J y f →
+                                FiniteBridge.Columns (TowerD.sector a (s / c) (D B) (t B) H 0) J' y' f' →
+                                  ↑(∑ j ∈ Finset.range J, f j + ∑ b ∈ Finset.range B, m b * N b +
+                                        ∑ j ∈ Finset.range J', f' j) ≤
+                                    FiniteBridge.ends a (s / c) H) ∧
+                    ∃ n,
+                      RoomCalculus.Fits n (TowerD.trap H (s / c) a) ∧
+                        FiniteBridge.ends a (s / c) H - ↑⌊a + s / c * H⌋₊ ≤ ↑n
+@FiniteBridge.end_le_upright : ∀ {a σ : ℝ} {B : ℕ} {t D : ℕ → ℝ} {m N : ℕ → ℕ},
+  TowerD.Fan a σ B t D m N →
+    1 / 32 ≤ σ →
+      0 ≤ a →
+        ∀ {H : ℝ},
+          0 ≤ D 0 →
+            σ * t B < 1 →
+              D B + t B * TowerD.span a σ (t B) (D B) ≤ H →
+                ∀ {J J' : ℕ} {y y' : ℕ → ℝ} {f f' : ℕ → ℕ},
+                  FiniteBridge.Columns (TowerD.sector a σ 0 0 (D 0) (t 0)) J y f →
+                    FiniteBridge.Columns (TowerD.sector a σ (D B) (t B) H 0) J' y' f' →
+                      ↑(∑ j ∈ Finset.range J, f j + ∑ b ∈ Finset.range B, m b * N b + ∑ j ∈ Finset.range J', f' j) ≤
+                        FiniteBridge.ends a σ H
+@FiniteBridge.fan_le_upright : ∀ {a σ : ℝ} {B : ℕ} {t D : ℕ → ℝ} {m N : ℕ → ℕ},
+  TowerD.Fan a σ B t D m N →
+    1 / 32 ≤ σ →
+      ↑(∑ b ∈ Finset.range B, m b * N b) ≤ FiniteBridge.upright a σ (D B) (t B) - FiniteBridge.upright a σ (D 0) (t 0)
+@FiniteBridge.strip_le_upright : ∀ {a σ D t F : ℝ} {m N : ℕ},
+  1 / 32 ≤ σ →
+    0 ≤ t →
+      σ * t < 1 →
+        0 ≤ F →
+          a + σ * D = (1 - σ * t) * (TowerD.co t * ↑m + TowerD.si t + F) →
+            ↑m * ↑N ≤ FiniteBridge.upright a σ (D + TowerD.rise σ t N) (TowerD.turn σ t) - FiniteBridge.upright a σ D t
+@FiniteBridge.columns_reach : ∀ {a σ H : ℝ},
+  0 < σ → ∃ n, RoomCalculus.Fits n (TowerD.trap H σ a) ∧ FiniteBridge.ends a σ H - ↑⌊a + σ * H⌋₊ ≤ ↑n
+@FiniteBridge.wall_steep : ∀ {L H c s : ℝ},
+  c ^ 2 + s ^ 2 = 1 → 0 < c → 0 < s → L * c + s = H → H ≤ L → 0 < H → 2 / H ≤ s / c
+FiniteBridge.strip_wins : ∃ a D t,
+  RoomCalculus.Fits (37 * 21) (TowerD.sector a (1 / 33) D t (D + TowerD.rise (1 / 33) t 21) (TowerD.turn (1 / 33) t)) ∧
+    FiniteBridge.upright a (1 / 33) (D + TowerD.rise (1 / 33) t 21) (TowerD.turn (1 / 33) t) -
+        FiniteBridge.upright a (1 / 33) D t <
+      37 * 21
+@TowerD.strip_fits : ∀ {a σ D t F : ℝ} {m N : ℕ},
+  0 < σ →
+    0 ≤ t →
+      σ * t < 1 →
+        0 ≤ F →
+          a + σ * D = (1 - σ * t) * (TowerD.co t * ↑m + TowerD.si t + F) →
+            ↑m * (1 - TowerD.co t) * (1 - σ * t) / σ + 1 ≤ ↑N →
+              RoomCalculus.Fits (m * N) (TowerD.sector a σ D t (D + TowerD.rise σ t N) (TowerD.turn σ t))
+@TowerD.Fan.fits : ∀ {a σ : ℝ} {B : ℕ} {t D : ℕ → ℝ} {m N : ℕ → ℕ},
+  TowerD.Fan a σ B t D m N →
+    RoomCalculus.Fits (∑ b ∈ Finset.range B, m b * N b) (TowerD.sector a σ (D 0) (t 0) (D B) (t B))
+@TowerD.volume_bound : ∀ {n : ℕ} {R : Set (ℝ × ℝ)}, RoomCalculus.Fits n R → ↑n ≤ MeasureTheory.volume R
+@StripsEnd.rational_two_angle_twenty : ∀ {k : ℕ},
+  1 ≤ k →
+    ∀ {β : ℝ},
+      0 ≤ β →
+        β ≤ 1 →
+          have h := StripsEnd.fareyHeading k;
+          ∃ n,
+            StripsEnd.Two h.1 h.2 n (RoomCalculus.box 0 0 (↑k + β) (↑k + β)) ∧
+              UnitSquarePacking.Conjectures.PacksWithAngles n (↑k + β) 2 ∧ (↑k + β) ^ 2 - 20 * ↑k ^ (2 / 3) ≤ ↑n
+StripsEnd.few_angles_do_not_waste_linearly : ¬UnitSquarePacking.Conjectures.FewAnglesWasteLinearly
+@StripsEnd.one_tilt_waste : ∀ {β : ℝ},
+  0 ≤ β →
+    β ≤ 1 →
+      ∀ {k : ℕ},
+        1 ≤ k → ∃ n, UnitSquarePacking.Conjectures.PacksWithAngles n (↑k + β) 2 ∧ (↑k + β) ^ 2 - 28 * ↑k ^ (2 / 3) ≤ ↑n
+@StripsEnd.nearly_full : ∀ {φ ε : ℝ},
+  0 ≤ φ →
+    φ ≤ 1 →
+      0 < ε →
+        ∃ c s C,
+          c ^ 2 + s ^ 2 = 1 ∧
+            0 ≤ s ∧
+              ∀ (k : ℕ),
+                ∃ n, StripsEnd.Two c s n (RoomCalculus.box 0 0 (↑k + φ) (↑k + φ)) ∧ (↑k + φ) ^ 2 - ε * (↑k + φ) - C ≤ ↑n
+@StripsEnd.packs_of_two : ∀ {c s S : ℝ} {n : ℕ},
+  c ^ 2 + s ^ 2 = 1 →
+    0 ≤ s → StripsEnd.Two c s n (RoomCalculus.box 0 0 S S) → UnitSquarePacking.Conjectures.PacksWithAngles n S 2
+@StripsEnd.closed_in : ∀ {x y θ S : ℝ},
+  RoomCalculus.sq (x, y, Real.cos θ, Real.sin θ) ⊆ RoomCalculus.box 0 0 S S →
+    UnitSquarePacking.unitSq (x, y) θ ⊆ UnitSquarePacking.container S
+StripsEnd.interior_eq : ∀ (x y θ : ℝ),
+  interior (UnitSquarePacking.unitSq (x, y) θ) = RoomCalculus.sq (x, y, Real.cos θ, Real.sin θ)
+BelowInteger.seventy_two : RoomCalculus.Fits 72 (RoomCalculus.box 0 0 8.9995628636 8.9995628636) ∧ 8.9995628636 < 9
+BelowInteger.first_board_308 : RoomCalculus.Fits 308 (RoomCalculus.box 0 0 17.9932489569 17.9932489569) ∧
+  17.9932489569 < 18
+@BelowInteger.delete_K : ∀ {K : ℕ}, 9 ≤ K → BelowInteger.Below (K ^ 2 - K) K
+@BelowInteger.delete_fewer : ∀ {K : ℕ}, 13 ≤ K → BelowInteger.Below (K ^ 2 - K + 1) K
+@BelowInteger.delete_two_fewer : ∀ {K : ℕ}, 18 ≤ K → BelowInteger.Below (K ^ 2 - K + 2) K
+@BelowInteger.Gain.add : ∀ {a b e e' : ℕ},
+  BelowInteger.Gain a e → BelowInteger.Gain b e' → BelowInteger.Gain (a + b + 1) (e + e')
+@BelowInteger.Below.to_atlas : ∀ {n K : ℕ},
+  BelowInteger.Below n K →
+    ∃ L < ↑K,
+      ∃ c θ,
+        (∀ (i : Fin n), UnitSquarePacking.unitSq (c i) (θ i) ⊆ UnitSquarePacking.container L) ∧
+          Pairwise fun i j =>
+            Disjoint (interior (UnitSquarePacking.unitSq (c i) (θ i))) (interior (UnitSquarePacking.unitSq (c j) (θ j)))
+BelowInteger.records1 : ∀ r ∈ BelowInteger.bank1, RoomCalculus.Room r.1 r.1 r.2.1 (↑r.2.2 / 10 ^ 10)
+BelowInteger.records2 : ∀ r ∈ BelowInteger.bank2, RoomCalculus.Room r.1 r.1 r.2.1 (↑r.2.2 / 10 ^ 10)
+BelowInteger.r72_ok : Records.ok 89995628636000 BelowInteger.r72 = true
+BelowInteger.r308_ok : Records.ok 179932489569000 BelowInteger.r308 = true
+@Records.fits_of_ok : ∀ {L n : ℕ} {l : List Records.Tile},
+  l.length = n → Records.ok L l = true → RoomCalculus.Fits n (RoomCalculus.box 0 0 (↑L / 10 ^ 13) (↑L / 10 ^ 13))
+@Records.room_of_ok : ∀ {a e L : ℕ} {f : ℝ} {l : List Records.Tile},
+  l.length = a * a + e → Records.ok L l = true → ↑L / 10 ^ 13 = ↑a + f → RoomCalculus.Room a a e f
+@RoomCalculus.Fits.to_atlas : ∀ {n : ℕ} {L : ℝ},
+  RoomCalculus.Fits n (RoomCalculus.box 0 0 L L) →
+    ∃ c θ,
+      (∀ (i : Fin n), UnitSquarePacking.unitSq (c i) (θ i) ⊆ UnitSquarePacking.container L) ∧
+        Pairwise fun i j =>
+          Disjoint (interior (UnitSquarePacking.unitSq (c i) (θ i))) (interior (UnitSquarePacking.unitSq (c j) (θ j)))
+@QuarterTurn.quarter_turn_count : ∀ {ι : Type u_1} [inst : Fintype ι] {L : ℝ} {S : ι → Set (ℝ × ℝ)},
+  (∀ (i : ι), Convex ℝ (S i)) →
+    (∀ (i : ι), (S i).Nonempty) →
+      (Pairwise fun i j => Disjoint (S i) (S j)) →
+        (∀ (i : ι), ∃ j, QuarterTurn.turn L '' S i = S j) →
+          Fintype.card ι % 4 = if ∃ i, (L / 2, L / 2) ∈ S i then 1 else 0
+@QuarterTurn.quarter_turn_squares : ∀ {n : ℕ} {L : ℝ} (q : Fin n → ℝ × ℝ × ℝ),
+  (Pairwise fun i j =>
+      Disjoint (CutRoomLaw144.openSq (q i).1 (q i).2.1 (q i).2.2) (CutRoomLaw144.openSq (q j).1 (q j).2.1 (q j).2.2)) →
+    (∀ (i : Fin n),
+        ∃ j,
+          QuarterTurn.turn L '' CutRoomLaw144.openSq (q i).1 (q i).2.1 (q i).2.2 =
+            CutRoomLaw144.openSq (q j).1 (q j).2.1 (q j).2.2) →
+      n % 4 ≤ 1
+@QuarterTurn.no_quarter_turn : ∀ {n : ℕ},
+  2 ≤ n % 4 →
+    ∀ {L : ℝ} (q : Fin n → ℝ × ℝ × ℝ),
+      (Pairwise fun i j =>
+          Disjoint (CutRoomLaw144.openSq (q i).1 (q i).2.1 (q i).2.2)
+            (CutRoomLaw144.openSq (q j).1 (q j).2.1 (q j).2.2)) →
+        ∃ i,
+          ∀ (j : Fin n),
+            QuarterTurn.turn L '' CutRoomLaw144.openSq (q i).1 (q i).2.1 (q i).2.2 ≠
+              CutRoomLaw144.openSq (q j).1 (q j).2.1 (q j).2.2
+@FiniteBridge.twelve_and_a_half : ∀ {x : ℝ},
+  (0 : ℝ) ≤ x →
+    ∃ n,
+      RoomCalculus.Fits n (RoomCalculus.box (0 : ℝ) (0 : ℝ) x x) ∧
+        x ^ (2 : ℕ) - (25 / 2 : ℝ) * x ^ (3 / 5 : ℝ) ≤ (↑n : ℝ)
+@FiniteBridge.side_bound : ∀ {n : ℕ},
+  (1 : ℕ) ≤ n →
+    RoomCalculus.Fits n
+      (RoomCalculus.box (0 : ℝ) (0 : ℝ) (√(↑n : ℝ) + (626 / 100 : ℝ) / (↑n : ℝ) ^ (1 / 5 : ℝ))
+        (√(↑n : ℝ) + (626 / 100 : ℝ) / (↑n : ℝ) ^ (1 / 5 : ℝ)))
+@FiniteBridge.no_fan_below_64 : ∀ {a L H c s : ℝ},
+  c ^ (2 : ℕ) + s ^ (2 : ℕ) = (1 : ℝ) →
+    (0 : ℝ) < c →
+      (0 : ℝ) < s →
+        L * c + s = H →
+          H ≤ L →
+            (0 : ℝ) < H →
+              H ≤ (64 : ℝ) →
+                (0 : ℝ) ≤ a →
+                  (∀ (B : ℕ) (t D : ℕ → ℝ) (m N : ℕ → ℕ) (J J' : ℕ) (y y' : ℕ → ℝ) (f f' : ℕ → ℕ),
+                      TowerD.Fan a (s / c) B t D m N →
+                        (0 : ℝ) ≤ D (0 : ℕ) →
+                          s / c * t B < (1 : ℝ) →
+                            D B + t B * TowerD.span a (s / c) (t B) (D B) ≤ H →
+                              FiniteBridge.Columns (TowerD.sector a (s / c) (0 : ℝ) (0 : ℝ) (D (0 : ℕ)) (t (0 : ℕ))) J y
+                                  f →
+                                FiniteBridge.Columns (TowerD.sector a (s / c) (D B) (t B) H (0 : ℝ)) J' y' f' →
+                                  (↑(∑ j ∈ Finset.range J, f j + ∑ b ∈ Finset.range B, m b * N b +
+                                          ∑ j ∈ Finset.range J', f' j) :
+                                      ℝ) ≤
+                                    FiniteBridge.ends a (s / c) H) ∧
+                    ∃ n,
+                      RoomCalculus.Fits n (TowerD.trap H (s / c) a) ∧
+                        FiniteBridge.ends a (s / c) H - (↑⌊a + s / c * H⌋₊ : ℝ) ≤ (↑n : ℝ)
+FiniteBridge.strip_wins : ∃ a D t,
+  RoomCalculus.Fits ((37 : ℕ) * (21 : ℕ))
+      (TowerD.sector a (1 / 33 : ℝ) D t (D + TowerD.rise (1 / 33 : ℝ) t (21 : ℕ)) (TowerD.turn (1 / 33 : ℝ) t)) ∧
+    FiniteBridge.upright a (1 / 33 : ℝ) (D + TowerD.rise (1 / 33 : ℝ) t (21 : ℕ)) (TowerD.turn (1 / 33 : ℝ) t) -
+        FiniteBridge.upright a (1 / 33 : ℝ) D t <
+      (37 : ℝ) * (21 : ℝ)
+@StripsEnd.rational_two_angle_twenty : ∀ {k : ℕ},
+  (1 : ℕ) ≤ k →
+    ∀ {β : ℝ},
+      (0 : ℝ) ≤ β →
+        β ≤ (1 : ℝ) →
+          have h := StripsEnd.fareyHeading k;
+          ∃ n,
+            StripsEnd.Two h.1 h.2 n (RoomCalculus.box (0 : ℝ) (0 : ℝ) ((↑k : ℝ) + β) ((↑k : ℝ) + β)) ∧
+              UnitSquarePacking.Conjectures.PacksWithAngles n ((↑k : ℝ) + β) (2 : ℕ) ∧
+                ((↑k : ℝ) + β) ^ (2 : ℕ) - (20 : ℝ) * (↑k : ℝ) ^ (2 / 3 : ℝ) ≤ (↑n : ℝ)
+StripsEnd.few_angles_do_not_waste_linearly : ¬UnitSquarePacking.Conjectures.FewAnglesWasteLinearly
+BelowInteger.seventy_two : RoomCalculus.Fits (72 : ℕ) (RoomCalculus.box (0 : ℝ) (0 : ℝ) 8.9995628636 8.9995628636) ∧
+  8.9995628636 < (9 : ℝ)
+BelowInteger.first_board_308 : RoomCalculus.Fits (308 : ℕ)
+    (RoomCalculus.box (0 : ℝ) (0 : ℝ) 17.9932489569 17.9932489569) ∧
+  17.9932489569 < (18 : ℝ)
+@BelowInteger.delete_K : ∀ {K : ℕ}, (9 : ℕ) ≤ K → BelowInteger.Below (K ^ (2 : ℕ) - K) K
+@BelowInteger.delete_fewer : ∀ {K : ℕ}, (13 : ℕ) ≤ K → BelowInteger.Below (K ^ (2 : ℕ) - K + (1 : ℕ)) K
+@BelowInteger.delete_two_fewer : ∀ {K : ℕ}, (18 : ℕ) ≤ K → BelowInteger.Below (K ^ (2 : ℕ) - K + (2 : ℕ)) K
+@Records.fits_of_ok : ∀ {L n : ℕ} {l : List Records.Tile},
+  l.length = n →
+    Records.ok L l = true →
+      RoomCalculus.Fits n
+        (RoomCalculus.box (0 : ℝ) (0 : ℝ) ((↑L : ℝ) / (10 : ℝ) ^ (13 : ℕ)) ((↑L : ℝ) / (10 : ℝ) ^ (13 : ℕ)))
+def SquarePacking.RoomCalculus.sq : ℝ × ℝ × ℝ × ℝ → Set (ℝ × ℝ) :=
+fun q =>
+  {p |
+    |(p.1 - q.1) * q.2.2.1 + (p.2 - q.2.1) * q.2.2.2| < (1 / 2 : ℝ) ∧
+      |(p.2 - q.2.1) * q.2.2.1 - (p.1 - q.1) * q.2.2.2| < (1 / 2 : ℝ)}
+def SquarePacking.RoomCalculus.Fits : ℕ → Set (ℝ × ℝ) → Prop :=
+fun n R =>
+  ∃ ι x q,
+    Fintype.card ι = n ∧
+      (∀ (i : ι), (q i).2.2.1 ^ (2 : ℕ) + (q i).2.2.2 ^ (2 : ℕ) = (1 : ℝ)) ∧
+        (∀ (i : ι), RoomCalculus.sq (q i) ⊆ R) ∧
+          Pairwise fun i j => Disjoint (RoomCalculus.sq (q i)) (RoomCalculus.sq (q j))
+def SquarePacking.RoomCalculus.box : ℝ → ℝ → ℝ → ℝ → Set (ℝ × ℝ) :=
+fun x y w h => {p | (x < p.1 ∧ p.1 < x + w) ∧ y < p.2 ∧ p.2 < y + h}
+def SquarePacking.RoomCalculus.Room : ℕ → ℕ → ℕ → ℝ → Prop :=
+fun a b e f => RoomCalculus.Fits (a * b + e) (RoomCalculus.box (0 : ℝ) (0 : ℝ) ((↑a : ℝ) + f) ((↑b : ℝ) + f))
+def SquarePacking.StripsEnd.Two : ℝ → ℝ → ℕ → Set (ℝ × ℝ) → Prop :=
+fun c s n R =>
+  ∃ ι x q,
+    Fintype.card ι = n ∧
+      (∀ (i : ι), (q i).2.2 = ((1 : ℝ), (0 : ℝ)) ∨ (q i).2.2 = (c, s)) ∧
+        (∀ (i : ι), RoomCalculus.sq (q i) ⊆ R) ∧
+          Pairwise fun i j => Disjoint (RoomCalculus.sq (q i)) (RoomCalculus.sq (q j))
+def SquarePacking.StripsEnd.fareyCos : ℕ → ℝ :=
+fun p => ((↑p : ℝ) ^ (2 : ℕ) - (1 : ℝ)) / ((↑p : ℝ) ^ (2 : ℕ) + (1 : ℝ))
+def SquarePacking.StripsEnd.fareySin : ℕ → ℝ :=
+fun p => (2 : ℝ) * (↑p : ℝ) / ((↑p : ℝ) ^ (2 : ℕ) + (1 : ℝ))
+def SquarePacking.StripsEnd.fareyHeading : ℕ → ℝ × ℝ :=
+fun k =>
+  if k < (64 : ℕ) then ((1 : ℝ), (0 : ℝ))
+  else (StripsEnd.fareyCos ⌊(↑k : ℝ) ^ (1 / 3 : ℝ)⌋₊, StripsEnd.fareySin ⌊(↑k : ℝ) ^ (1 / 3 : ℝ)⌋₊)
+def SquarePacking.StripsEnd.fareyLaneLen : ℕ → ℝ → ℕ :=
+fun p β => ⌈(↑p : ℝ) + ((1 : ℝ) - β) * ((↑p : ℝ) ^ (2 : ℕ) + (1 : ℝ)) / (2 : ℝ)⌉₊
+def UnitSquarePacking.rot : ℝ → ℝ × ℝ → ℝ × ℝ :=
+fun θ p => (Real.cos θ * p.1 - Real.sin θ * p.2, Real.sin θ * p.1 + Real.cos θ * p.2)
+def UnitSquarePacking.unitSq : ℝ × ℝ → ℝ → Set (ℝ × ℝ) :=
+fun c θ =>
+  (fun p => c + UnitSquarePacking.rot θ p) '' Set.Icc (-1 / 2 : ℝ) (1 / 2 : ℝ) ×ˢ Set.Icc (-1 / 2 : ℝ) (1 / 2 : ℝ)
+def UnitSquarePacking.container : ℝ → Set (ℝ × ℝ) :=
+fun s => Set.Icc (0 : ℝ) s ×ˢ Set.Icc (0 : ℝ) s
+def UnitSquarePacking.Conjectures.PacksWithAngles : ℕ → ℝ → ℕ → Prop :=
+fun n s m =>
+  ∃ c θ,
+    (∀ (i : Fin n), UnitSquarePacking.unitSq (c i) (θ i) ⊆ UnitSquarePacking.container s) ∧
+      (Pairwise fun i j =>
+          Disjoint (interior (UnitSquarePacking.unitSq (c i) (θ i)))
+            (interior (UnitSquarePacking.unitSq (c j) (θ j)))) ∧
+        (Set.range fun i => toIcoMod UnitSquarePacking.Conjectures.PacksWithAngles._proof_1 (0 : ℝ) (θ i)).ncard ≤ m
+def UnitSquarePacking.Conjectures.FewAnglesWasteLinearly : Prop :=
+∀ (m : ℕ) (β : ℝ),
+  (0 : ℝ) < β →
+    β < (1 : ℝ) →
+      ∃ c,
+        (0 : ℝ) < c ∧
+          ∀ (k n : ℕ),
+            (1 : ℕ) ≤ k →
+              UnitSquarePacking.Conjectures.PacksWithAngles n ((↑k : ℝ) + β) m →
+                (↑n : ℝ) ≤ ((↑k : ℝ) + β) ^ (2 : ℕ) - c * (↑k : ℝ)
+def SquarePacking.BelowInteger.Below : ℕ → ℕ → Prop :=
+fun n K => ∃ L < (↑K : ℝ), RoomCalculus.Fits n (RoomCalculus.box (0 : ℝ) (0 : ℝ) L L)
+def SquarePacking.BelowInteger.Gain : ℕ → ℕ → Prop :=
+fun k e => ∃ f, (0 : ℝ) ≤ f ∧ f < (1 : ℝ) ∧ RoomCalculus.Room k k e f
+def SquarePacking.BelowInteger.bank1 : List (ℕ × ℕ × ℕ) :=
+[((8 : ℕ), (8 : ℕ), (9995628636 : ℕ)), ((9 : ℕ), (9 : ℕ), (9940387666 : ℕ)), ((10 : ℕ), (10 : ℕ), (9945661276 : ℕ)),
+  ((11 : ℕ), (11 : ℕ), (9760483837 : ℕ)), ((12 : ℕ), (13 : ℕ), (9933026114 : ℕ)),
+  ((13 : ℕ), (14 : ℕ), (9995801788 : ℕ)), ((14 : ℕ), (15 : ℕ), (9932696845 : ℕ)),
+  ((15 : ℕ), (16 : ℕ), (9871170952 : ℕ)), ((16 : ℕ), (17 : ℕ), (9781193635 : ℕ)),
+  ((17 : ℕ), (18 : ℕ), (9792309605 : ℕ)), ((18 : ℕ), (19 : ℕ), (9733527424 : ℕ)),
+  ((19 : ℕ), (20 : ℕ), (9737635628 : ℕ)), ((20 : ℕ), (21 : ℕ), (9671540210 : ℕ)),
+  ((21 : ℕ), (22 : ℕ), (9659090116 : ℕ)), ((22 : ℕ), (23 : ℕ), (9597936863 : ℕ)),
+  ((23 : ℕ), (24 : ℕ), (9570962860 : ℕ)), ((24 : ℕ), (25 : ℕ), (9482332602 : ℕ))]
+def SquarePacking.BelowInteger.bank2 : List (ℕ × ℕ × ℕ) :=
+[((17 : ℕ), (19 : ℕ), (9932489569 : ℕ)), ((18 : ℕ), (20 : ℕ), (9907340345 : ℕ)), ((19 : ℕ), (21 : ℕ), (9832940428 : ℕ)),
+  ((20 : ℕ), (22 : ℕ), (9813950372 : ℕ)), ((21 : ℕ), (23 : ℕ), (9768008363 : ℕ)),
+  ((22 : ℕ), (24 : ℕ), (9770140759 : ℕ)), ((23 : ℕ), (25 : ℕ), (9710928509 : ℕ)),
+  ((24 : ℕ), (26 : ℕ), (9643243111 : ℕ)), ((25 : ℕ), (27 : ℕ), (9599969197 : ℕ)),
+  ((26 : ℕ), (28 : ℕ), (9547118743 : ℕ)), ((27 : ℕ), (29 : ℕ), (9457915418 : ℕ)),
+  ((28 : ℕ), (30 : ℕ), (9421513912 : ℕ)), ((29 : ℕ), (31 : ℕ), (9363064312 : ℕ))]
+structure SquarePacking.Records.Tile : Type
+number of parameters: 0
+fields:
+  SquarePacking.Records.Tile.x : ℕ
+  SquarePacking.Records.Tile.y : ℕ
+  SquarePacking.Records.Tile.p : ℤ
+constructor:
+  SquarePacking.Records.Tile.mk (x y : ℕ) (p : ℤ) : Records.Tile
+def SquarePacking.Records.Tile.c : Records.Tile → ℤ :=
+fun t => (100000000000000000000000000 : ℤ) - t.p * t.p
+def SquarePacking.Records.Tile.s : Records.Tile → ℤ :=
+fun t => (20000000000000 : ℤ) * t.p
+def SquarePacking.Records.Tile.d : Records.Tile → ℕ :=
+fun t => (100000000000000000000000000 : ℕ) + t.p.natAbs * t.p.natAbs
+def SquarePacking.Records.Tile.pose : Records.Tile → ℝ × ℝ × ℝ × ℝ :=
+fun t =>
+  ((↑t.x : ℝ) / (10 : ℝ) ^ (13 : ℕ), (↑t.y : ℝ) / (10 : ℝ) ^ (13 : ℕ), (↑t.c : ℝ) / (↑t.d : ℝ), (↑t.s : ℝ) / (↑t.d : ℝ))
+def SquarePacking.Records.sep : Records.Tile → Records.Tile → Bool :=
+fun a b =>
+  have x := (↑b.x : ℤ) - (↑a.x : ℤ);
+  have y := (↑b.y : ℤ) - (↑a.y : ℤ);
+  have need := (a.d * b.d + (a.c * b.c + a.s * b.s).natAbs + (a.c * b.s - a.s * b.c).natAbs) * (10000000000000 : ℕ);
+  need.ble ((2 : ℕ) * (a.c * x + a.s * y).natAbs * b.d) || need.ble ((2 : ℕ) * (a.c * y - a.s * x).natAbs * b.d)
+def SquarePacking.Records.clear : Records.Tile → Records.Tile → Bool :=
+fun a b =>
+  (a.y + (14143000000000 : ℕ)).ble b.y || (b.y + (14143000000000 : ℕ)).ble a.y || Records.sep a b || Records.sep b a
+def SquarePacking.Records.scan : Records.Tile → List Records.Tile → Bool :=
+fun a x => List.brecOn x (Records.scan._f a)
+def SquarePacking.Records.pairs : List Records.Tile → Bool :=
+fun x => List.brecOn x Records.pairs._f
+def SquarePacking.Records.sorted : List Records.Tile → Bool :=
+fun x => List.brecOn x Records.sorted._f
+def SquarePacking.Records.wall : ℕ → Records.Tile → Bool :=
+fun L a =>
+  have r := (a.c.natAbs + a.s.natAbs) * (10000000000000 : ℕ);
+  r.ble ((2 : ℕ) * a.x * a.d) && r.ble ((2 : ℕ) * a.y * a.d) && (r + (2 : ℕ) * a.x * a.d).ble ((2 : ℕ) * L * a.d) &&
+    (r + (2 : ℕ) * a.y * a.d).ble ((2 : ℕ) * L * a.d)
+def SquarePacking.Records.ok : ℕ → List Records.Tile → Bool :=
+fun L l => Records.sorted l && l.all (Records.wall L) && Records.pairs l
+def SquarePacking.TowerD.co : ℝ → ℝ :=
+fun t => (1 : ℝ) / √((1 : ℝ) + t ^ (2 : ℕ))
+def SquarePacking.TowerD.si : ℝ → ℝ :=
+fun t => t * TowerD.co t
+def SquarePacking.TowerD.turn : ℝ → ℝ → ℝ :=
+fun σ t => t + ((1 : ℝ) - TowerD.co t) ^ (2 : ℕ) * ((1 : ℝ) - σ * t) / σ
+def SquarePacking.TowerD.rise : ℝ → ℝ → ℕ → ℝ :=
+fun σ t N => (↑N : ℝ) + TowerD.turn σ t + ((1 : ℝ) - TowerD.co t) / TowerD.co t
+def SquarePacking.TowerD.sector : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Set (ℝ × ℝ) :=
+fun a σ D t D' t' => {p | ((0 : ℝ) < p.1 ∧ p.1 < a + σ * p.2) ∧ D + t * p.1 < p.2 ∧ p.2 < D' + t' * p.1}
+def SquarePacking.TowerD.span : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a σ t D => (a + σ * D) / ((1 : ℝ) - σ * t)
+def SquarePacking.TowerD.trap : ℝ → ℝ → ℝ → Set (ℝ × ℝ) :=
+fun H σ a => {p | ((0 : ℝ) < p.1 ∧ p.1 < H) ∧ (0 : ℝ) < p.2 ∧ p.2 < a + σ * p.1}
+structure SquarePacking.TowerD.Fan (a σ : ℝ) (B : ℕ) (t D : ℕ → ℝ) (m N : ℕ → ℕ) : Prop
+number of parameters: 7
+fields:
+  SquarePacking.TowerD.Fan.wall : (0 : ℝ) < σ
+  SquarePacking.TowerD.Fan.start : (0 : ℝ) ≤ t (0 : ℕ)
+  SquarePacking.TowerD.Fan.flat : ∀ b < B, σ * t b < (1 : ℝ)
+  SquarePacking.TowerD.Fan.seat : ∀ b < B,
+      ∃ F, (0 : ℝ) ≤ F ∧ a + σ * D b = ((1 : ℝ) - σ * t b) * (TowerD.co (t b) * (↑(m b) : ℝ) + TowerD.si (t b) + F)
+  SquarePacking.TowerD.Fan.tall : ∀ b < B,
+      (↑(m b) : ℝ) * ((1 : ℝ) - TowerD.co (t b)) * ((1 : ℝ) - σ * t b) / σ + (1 : ℝ) ≤ (↑(N b) : ℝ)
+  SquarePacking.TowerD.Fan.turns : ∀ b < B, t (b + (1 : ℕ)) = TowerD.turn σ (t b)
+  SquarePacking.TowerD.Fan.rises : ∀ b < B, D (b + (1 : ℕ)) = D b + TowerD.rise σ (t b) (N b)
+constructor:
+  SquarePacking.TowerD.Fan.mk {a σ : ℝ} {B : ℕ} {t D : ℕ → ℝ} {m N : ℕ → ℕ} (wall : (0 : ℝ) < σ)
+    (start : (0 : ℝ) ≤ t (0 : ℕ)) (flat : ∀ b < B, σ * t b < (1 : ℝ))
+    (seat :
+      ∀ b < B,
+        ∃ F, (0 : ℝ) ≤ F ∧ a + σ * D b = ((1 : ℝ) - σ * t b) * (TowerD.co (t b) * (↑(m b) : ℝ) + TowerD.si (t b) + F))
+    (tall : ∀ b < B, (↑(m b) : ℝ) * ((1 : ℝ) - TowerD.co (t b)) * ((1 : ℝ) - σ * t b) / σ + (1 : ℝ) ≤ (↑(N b) : ℝ))
+    (turns : ∀ b < B, t (b + (1 : ℕ)) = TowerD.turn σ (t b))
+    (rises : ∀ b < B, D (b + (1 : ℕ)) = D b + TowerD.rise σ (t b) (N b)) : TowerD.Fan a σ B t D m N
+def SquarePacking.FiniteBridge.Columns : Set (ℝ × ℝ) → ℕ → (ℕ → ℝ) → (ℕ → ℕ) → Prop :=
+fun R J y h => ∀ j < J, RoomCalculus.box (↑j : ℝ) (y j) (1 : ℝ) (↑(h j) : ℝ) ⊆ R
+def SquarePacking.FiniteBridge.ends : ℝ → ℝ → ℝ → ℝ :=
+fun a σ H => ∑ j ∈ Finset.range ⌊a + σ * H⌋₊, (H - max (0 : ℝ) (((↑j : ℝ) + (1 : ℝ) - a) / σ))
+def SquarePacking.FiniteBridge.stairs : ℝ → ℝ :=
+fun X => ∑ j ∈ Finset.range ⌊X⌋₊, (X - ((↑j : ℝ) + (1 : ℝ)))
+def SquarePacking.FiniteBridge.upright : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a σ D t => ((1 : ℝ) - σ * t) / σ * FiniteBridge.stairs (TowerD.span a σ t D)

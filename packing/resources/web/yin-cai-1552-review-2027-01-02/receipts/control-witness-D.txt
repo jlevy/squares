@@ -1,0 +1,4 @@
+$S/work/tmp.8TqzPqukb0/ctlD.lean:13:53: error: Tactic `decide` proved that the proposition
+  ok 89995628636000 r72.reverse = true
+is false
+1.554 wall_s 1.036 user_s 0.477 sys_s

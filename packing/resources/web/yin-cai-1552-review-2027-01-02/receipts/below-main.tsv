@@ -1,0 +1,357 @@
+n	tier	archive_side_ceil12	main_side_ceil12	main_minus_side	main_holder	least_queued_claim	decided_exactly_here_both_routes
+109	external_baseline	10.949289580944	10.949289580946	1.986366e-12	case record		not decided
+229	strictly_own	15.644747993923	15.649818082210	5.070088e-03	case record		yes
+237	external_baseline	15.893805580570	15.893805580573	3.346743e-12	case record		not decided
+238	strictly_own	15.923852494190	15.924106785322	2.542911e-04	case record		yes
+239	strictly_own	15.946326239088	15.948443327301	2.117088e-03	case record		yes
+264	strictly_own	16.768613097162	16.770288527716	1.675431e-03	case record		yes
+266	strictly_own	16.820400878351	16.823028750757	2.627872e-03	case record	16.822244266446 (issue 1553)	yes
+269	strictly_own	16.889711137408	16.889730073596	1.893619e-05	case record		yes
+270	strictly_own	16.926919633121	16.927314216352	3.945832e-04	case record		yes
+271	strictly_own	16.943123906801	16.945502780446	2.378874e-03	case record		yes
+272	strictly_own	16.964268022064	16.965501175831	1.233154e-03	case record		yes
+298	strictly_own	17.775197488062	17.776880389306	1.682901e-03	case record		yes
+303	strictly_own	17.895926158263	17.901789273154	5.863115e-03	case record	17.899304964225 (issue 1488)	yes
+305	strictly_own	17.942011312667	17.945755838742	3.744526e-03	case record		yes
+306	strictly_own	17.961020280368	17.962897893543	1.877613e-03	case record		yes
+327	strictly_own	18.580898765875	18.583291474398	2.392709e-03	T-601 (V3/C3)		yes
+329	external_baseline	18.647655654722	18.649198437513	1.542783e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+332	external_baseline	18.731707317074	18.739455512931	7.748196e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+333	external_baseline	18.760014152985	18.770984885152	1.097073e-02	partition witness (areebbb)		not decided
+336	external_baseline	18.823597868964	18.825362910268	1.765041e-03	partition witness (areebbb)		not decided
+337	external_baseline	18.853728981364	18.853728982257	8.928956e-10	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+338	strictly_own	18.873019805522	18.877615341344	4.595536e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+339	strictly_own	18.895130763836	18.898300102906	3.169339e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+340	external_baseline	18.916493774546	18.916493775447	9.004401e-10	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+342	strictly_own	18.962240682143	18.962240682144	1.554878e-12	T-571 (V3/C3)		yes
+344	external_baseline	18.990734034420	18.990734035767	1.346666e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+362	strictly_own	19.532890491046	19.533036155629	1.456646e-04	T-581 (V3/C3)		yes
+364	external_baseline	19.571428571429	19.571428575293	3.864224e-09	partition witness (aqibrazadev, Kaggle notebook "squares-in-squares-top-lb-blending-visualization" run 361516058; earlier construction credits in the notebook; earlier seed and construction credits retained in provenance)		not decided
+365	external_baseline	19.598824298885	19.599535465841	7.111670e-04	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+366	strictly_own	19.642136998641	19.643970812864	1.833814e-03	T-581 (V3/C3)	19.643730928464 (issue 1488)	yes
+367	external_baseline	19.667547420661	19.681510830929	1.396341e-02	partition witness (areebbb)		not decided
+370	strictly_own	19.750075710484	19.752844576020	2.768866e-03	T-566 (V3/C3)		yes
+371	strictly_own	19.767032594710	19.773882395792	6.849801e-03	T-565 (V3/C3)		yes
+372	strictly_own	19.788786524853	19.793370878787	4.584354e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+373	external_baseline	19.800019930720	19.800019930720	3.278756e-13	T-598 (V3/C3)		not decided
+375	strictly_own	19.855512787892	19.855620713437	1.079255e-04	T-601 (V3/C3)		yes
+376	external_baseline	19.870195078855	19.876005630235	5.810551e-03	partition witness (prvsiyan)		not decided
+377	strictly_own	19.894075238986	19.900890349912	6.815111e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+378	strictly_own	19.916359953516	19.919205982213	2.846029e-03	T-570 (V3/C3)		yes
+380	external_baseline	19.956281028678	19.961336629587	5.055601e-03	partition witness (avazaku)		not decided
+381	strictly_own	19.973763562686	19.974739818808	9.762561e-04	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+382	external_baseline	19.983294042767	19.986581714339	3.287672e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+401	strictly_own	20.526135333947	20.532985017748	6.849684e-03	partition witness (malyshevdanil)		yes
+403	external_baseline	20.564935730273	20.564935731275	1.001958e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+404	external_baseline	20.591378145498	20.591378149728	4.229848e-09	partition witness (Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits in its source notices; earlier seed and construction credits retained in provenance)		not decided
+405	strictly_own	20.630167900759	20.631306590447	1.138690e-03	T-566 (V3/C3)		yes
+406	external_baseline	20.656854249493	20.656854250299	8.059281e-10	partition witness (Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits in its source notices; earlier seed and construction credits retained in provenance)		not decided
+407	strictly_own	20.690182980916	20.691456508364	1.273527e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+410	strictly_own	20.757176940404	20.762898164464	5.721224e-03	partition witness (malyshevdanil)		yes
+411	strictly_own	20.773594992289	20.774170851754	5.758595e-04	T-565 (V3/C3)		yes
+412	strictly_own	20.790594816950	20.793111958969	2.517142e-03	T-572 (V3/C3)		yes
+413	strictly_own	20.813390558808	20.813406576193	1.601739e-05	T-570 (V3/C3)		yes
+414	strictly_own	20.831865428365	20.840664049100	8.798621e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+415	strictly_own	20.854604122272	20.858948096156	4.343974e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+416	strictly_own	20.870828227148	20.873978211109	3.149984e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+417	strictly_own	20.890084827737	20.893937590489	3.852763e-03	T-565 (V3/C3)		yes
+418	strictly_own	20.913922508419	20.920082122849	6.159614e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+419	strictly_own	20.931877509926	20.934128624684	2.251115e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+420	strictly_own	20.952975933051	20.956277868079	3.301935e-03	T-601 (V3/C3)		yes
+421	external_baseline	20.967154020948	20.967154020948	8.013101e-13	T-596 (V3/C3)		not decided
+422	strictly_own	20.981395037177	20.982567797553	1.172760e-03	partition witness (avazaku)		yes
+442	strictly_own	21.522922939621	21.525457573564	2.534634e-03	partition witness (areebbb)		yes
+444	external_baseline	21.564693167750	21.564693168782	1.032326e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+445	external_baseline	21.590016439231	21.590016439684	4.530165e-10	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+446	external_baseline	21.623065212061	21.623065213858	1.796773e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+447	external_baseline	21.646852358039	21.648365854529	1.513496e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+448	strictly_own	21.681077732199	21.683795337474	2.717605e-03	T-601 (V3/C3)		yes
+449	strictly_own	21.700524429628	21.707106781187	6.582352e-03	partition witness (Frits Göbel) (algebraic, read at its binary64 value)		yes
+450	external_baseline	21.724372709109	21.724372710150	1.041010e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+451	strictly_own	21.747460720651	21.750124755134	2.664034e-03	partition witness (malyshevdanil)		yes
+452	strictly_own	21.762661920179	21.763243563831	5.816437e-04	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+453	external_baseline	21.777981500812	21.777981500874	6.195107e-11	partition witness (areebbb)		not decided
+454	strictly_own	21.793495516100	21.793808079424	3.125633e-04	T-601 (V3/C3)		yes
+455	strictly_own	21.813047626481	21.816826531987	3.778906e-03	T-601 (V3/C3)		yes
+456	strictly_own	21.834217587187	21.834708528701	4.909415e-04	T-601 (V3/C3)		yes
+458	strictly_own	21.873522962733	21.876663522347	3.140560e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+459	strictly_own	21.892064064383	21.894997830805	2.933766e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+462	strictly_own	21.944431095564	21.945792127433	1.361032e-03	T-565 (V3/C3)		yes
+463	strictly_own	21.965909011487	21.967982466462	2.073455e-03	partition witness (areebbb)		yes
+465	strictly_own	21.990239952739	21.990520618452	2.806657e-04	T-601 (V3/C3)		yes
+485	strictly_own	22.522902514417	22.525338815107	2.436301e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+487	external_baseline	22.564657443516	22.564693168833	3.572532e-05	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+488	external_baseline	22.590016439231	22.590016439706	4.751636e-10	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+489	external_baseline	22.602285698154	22.604261920875	1.976223e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+490	strictly_own	22.636193653825	22.637029402836	8.357490e-04	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+491	external_baseline	22.661647867371	22.676803207927	1.515534e-02	partition witness (malyshevdanil)		not decided
+492	strictly_own	22.688589813101	22.692566222569	3.976409e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+494	strictly_own	22.730497567177	22.730791153783	2.935866e-04	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+495	strictly_own	22.752277710387	22.761514827090	9.237117e-03	partition witness (areebbb)		yes
+496	strictly_own	22.764429050076	22.764758414067	3.293640e-04	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+498	external_baseline	22.793863123706	22.799033590580	5.170467e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+499	strictly_own	22.816226263939	22.827001016911	1.077475e-02	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+500	strictly_own	22.834883246823	22.847039292779	1.215605e-02	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+501	strictly_own	22.854193746282	22.857664433714	3.470687e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+502	strictly_own	22.871341192444	22.877496055606	6.154863e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+503	strictly_own	22.892198416923	22.893532921479	1.334505e-03	partition witness (areebbb)		not decided
+504	strictly_own	22.908661975174	22.909737005079	1.075030e-03	partition witness (Sergio Fernández Rubio (GeiserX))		yes
+505	strictly_own	22.926212380820	22.928312297971	2.099917e-03	partition witness (avazaku)		not decided
+506	strictly_own	22.941936294411	22.948171740623	6.235446e-03	partition witness (areebbb)		yes
+507	strictly_own	22.959793686187	22.960231303452	4.376173e-04	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+508	strictly_own	22.977014075855	22.978385399192	1.371323e-03	partition witness (avazaku)		yes
+510	strictly_own	22.996363118526	22.997127694779	7.645763e-04	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+530	strictly_own	23.516087886262	23.518345773449	2.257887e-03	T-581 (V3/C3)		yes
+532	external_baseline	23.562384619606	23.562384620735	1.128342e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+534	external_baseline	23.596043116632	23.596043117768	1.135318e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+535	strictly_own	23.634070714732	23.634070720957	6.225422e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+536	external_baseline	23.656524965361	23.656854249521	3.292842e-04	partition witness (Francisco Couzo (square-packing live search); refines the packing of Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits retained; earlier seed and construction credits retained in provenance)		not decided
+537	strictly_own	23.682320985203	23.684143606360	1.822621e-03	T-601 (V3/C3)		yes
+538	strictly_own	23.704754934155	23.705882354082	1.127420e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+540	strictly_own	23.742715130803	23.750050148398	7.335018e-03	partition witness (malyshevdanil)		yes
+541	strictly_own	23.758400365683	23.761536402844	3.136037e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+542	strictly_own	23.772969675936	23.774567863014	1.598187e-03	T-581 (V3/C3)		yes
+543	strictly_own	23.787200140190	23.788429375430	1.229235e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+544	external_baseline	23.794129545300	23.794129545300	1.646290e-13	T-556 (V3/C3)		not decided
+545	external_baseline	23.812764109456	23.812764113869	4.413129e-09	partition witness (malyshevdanil)		not decided
+546	strictly_own	23.835362332128	23.839576650674	4.214319e-03	partition witness (avazaku)		yes
+547	strictly_own	23.854605715027	23.855274835657	6.691206e-04	T-570 (V3/C3)		not decided
+549	external_baseline	23.889507234608	23.889507234608	7.880726e-13	T-556 (V3/C3)		not decided
+550	external_baseline	23.904014381228	23.904014382378	1.149906e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+551	strictly_own	23.919074081923	23.921012756137	1.938674e-03	partition witness (avazaku)		yes
+552	strictly_own	23.936809727227	23.939867893133	3.058166e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+554	external_baseline	23.971092850836	23.971092852232	1.396172e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+555	strictly_own	23.983708471368	23.983800781355	9.230999e-05	T-601 (V3/C3)		yes
+577	strictly_own	24.516073987061	24.517854225903	1.780239e-03	T-581 (V3/C3)		not decided
+578	strictly_own	24.532976497297	24.533038239618	6.174232e-05	T-581 (V3/C3)		not decided
+579	external_baseline	24.562332010891	24.562332012074	1.182892e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+580	external_baseline	24.580898765875	24.580898767058	1.183766e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+581	external_baseline	24.593774881787	24.593774881787	4.275496e-13	T-556 (V3/C3)		not decided
+582	strictly_own	24.622150148454	24.626691599796	4.541451e-03	T-566 (V3/C3)		not decided
+583	strictly_own	24.646332659949	24.647667609335	1.334949e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+584	strictly_own	24.669908518751	24.676636298542	6.727780e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+585	strictly_own	24.688085273973	24.698090696684	1.000542e-02	partition witness (malyshevdanil)		not decided
+586	strictly_own	24.706565325915	24.707106781187	5.414553e-04	partition witness (Frits Göbel) (algebraic, read at its binary64 value)		not decided
+587	strictly_own	24.732288028760	24.737584407901	5.296379e-03	partition witness (areebbb)		not decided
+588	strictly_own	24.745177378979	24.750232924958	5.055546e-03	T-582 (V3/C3)		not decided
+589	strictly_own	24.763342453229	24.764756832970	1.414380e-03	T-601 (V3/C3)		not decided
+590	strictly_own	24.777095474905	24.781136522554	4.041048e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+594	strictly_own	24.840832409150	24.840872017816	3.960867e-05	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+595	strictly_own	24.855197882718	24.855201309101	3.426384e-06	partition witness (avazaku)		not decided
+596	strictly_own	24.869277361478	24.869689518680	4.121572e-04	partition witness (avazaku)		not decided
+597	strictly_own	24.889743298023	24.890234048498	4.907505e-04	partition witness (avazaku)		not decided
+598	external_baseline	24.900374350736	24.900374621848	2.711123e-07	partition witness (areebbb)		not decided
+599	strictly_own	24.916361775051	24.916673579577	3.118045e-04	partition witness (malyshevdanil)		not decided
+600	external_baseline	24.932170998425	24.932170999634	1.208416e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+601	strictly_own	24.948233260172	24.951055927620	2.822667e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+603	strictly_own	24.980623047209	24.981007542938	3.844957e-04	T-564 (V3/C3)		not decided
+604	strictly_own	24.990051198934	24.991476561093	1.425362e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+605	strictly_own	24.999125936656	24.999659985713	5.340491e-04	T-565 (V3/C3)		not decided
+626	strictly_own	25.511048764318	25.512390874152	1.342110e-03	partition witness (avazaku)		yes
+627	strictly_own	25.531061521089	25.533038239619	1.976719e-03	T-581 (V3/C3)	25.532098899412 (issue 1488)	not decided
+628	external_baseline	25.535533905933	25.535533911216	5.282178e-09	partition witness (Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits in its source notices; earlier seed and construction credits retained in provenance)		not decided
+629	external_baseline	25.566006354989	25.566006356247	1.257872e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+630	strictly_own	25.590249719819	25.591378146733	1.128427e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+631	strictly_own	25.605454204169	25.608712579682	3.258376e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+632	external_baseline	25.637036925537	25.637036925724	1.870849e-10	partition witness (areebbb)		not decided
+633	external_baseline	25.656854249493	25.656854253781	4.287699e-09	partition witness (Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits in its source notices; earlier seed and construction credits retained in provenance)		not decided
+634	strictly_own	25.680874908360	25.683795337474	2.920429e-03	T-601 (V3/C3)		not decided
+636	strictly_own	25.718958498468	25.727251868562	8.293370e-03	T-561 (V3/C3)		not decided
+637	strictly_own	25.736196018762	25.743467655212	7.271636e-03	partition witness (areebbb)		not decided
+638	strictly_own	25.749148583011	25.758391491536	9.242909e-03	partition witness (malyshevdanil)		not decided
+639	strictly_own	25.766568650707	25.770111572191	3.542921e-03	partition witness (areebbb)		not decided
+640	strictly_own	25.778152320172	25.780790716786	2.638397e-03	T-566 (V3/C3)		not decided
+641	strictly_own	25.793221145021	25.795649026852	2.427882e-03	partition witness (areebbb)		not decided
+642	strictly_own	25.806810837060	25.811961637179	5.150800e-03	partition witness (avazaku)		not decided
+643	strictly_own	25.823779171624	25.826270266611	2.491095e-03	T-566 (V3/C3)		not decided
+644	strictly_own	25.839971609258	25.840013067589	4.145833e-05	T-565 (V3/C3)		not decided
+645	strictly_own	25.855179013358	25.855644835043	4.658217e-04	partition witness (areebbb)		not decided
+646	external_baseline	25.868230322690	25.868230322695	5.358430e-12	partition witness (areebbb)		not decided
+647	strictly_own	25.886271249104	25.886283984467	1.273536e-05	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+649	external_baseline	25.910295917242	25.910295917247	5.284212e-12	partition witness (areebbb)		not decided
+650	strictly_own	25.926418419276	25.926736401966	3.179827e-04	T-601 (V3/C3)		not decided
+651	external_baseline	25.940987948548	25.940987948555	7.001144e-12	partition witness (prvsiyan)		not decided
+652	strictly_own	25.959996919639	25.960793178892	7.962593e-04	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+655	strictly_own	25.995214826673	25.997197817608	1.982991e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+677	strictly_own	26.509592049892	26.512390874153	2.798824e-03	partition witness (avazaku)		not decided
+679	external_baseline	26.535533905933	26.535533905939	5.368156e-12	partition witness (Francisco Couzo (square-packing live search); refines the packing of Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits retained; earlier seed and construction credits retained in provenance)		not decided
+680	external_baseline	26.565624194704	26.565624195788	1.084236e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+681	external_baseline	26.590016439231	26.591378145504	1.361706e-03	partition witness (Francisco Couzo (square-packing live search); refines the packing of Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits retained; earlier seed and construction credits retained in provenance)		not decided
+682	strictly_own	26.605454204171	26.608712579732	3.258376e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+683	strictly_own	26.631306584597	26.634827787054	3.521202e-03	partition witness (areebbb)		not decided
+684	strictly_own	26.640022846736	26.640137291651	1.144449e-04	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+685	strictly_own	26.671285465338	26.683795337474	1.250987e-02	T-601 (V3/C3)		not decided
+686	strictly_own	26.686002007499	26.686887619299	8.856118e-04	partition witness (avazaku)		not decided
+687	strictly_own	26.700935985145	26.709456025082	8.520040e-03	partition witness (areebbb)		not decided
+688	strictly_own	26.724924293704	26.727922061358	2.997768e-03	partition witness (Frits Göbel) (algebraic, read at its binary64 value)		not decided
+689	strictly_own	26.740682900108	26.743967986310	3.285086e-03	partition witness (areebbb)		not decided
+690	strictly_own	26.755367815497	26.761536402994	6.168587e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+691	strictly_own	26.773875983976	26.776085203913	2.209220e-03	partition witness (nilanjansaha123)		not decided
+692	strictly_own	26.780235501705	26.788248151184	8.012649e-03	partition witness (malyshevdanil)		not decided
+694	strictly_own	26.810819526695	26.815220113489	4.400587e-03	partition witness (avazaku)		not decided
+695	external_baseline	26.823784419417	26.823784419427	9.352213e-12	partition witness (malyshevdanil)		not decided
+696	strictly_own	26.838737638240	26.840852823021	2.115185e-03	T-582 (V3/C3)		not decided
+697	strictly_own	26.854429672045	26.858055873581	3.626202e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+698	strictly_own	26.867848080284	26.875204773628	7.356693e-03	partition witness (avazaku)		not decided
+699	strictly_own	26.884345919115	26.884386545879	4.062676e-05	partition witness (malyshevdanil)		not decided
+700	strictly_own	26.897052487310	26.897221285693	1.687984e-04	partition witness (prvsiyan)		not decided
+701	strictly_own	26.910417195080	26.911123825501	7.066304e-04	partition witness (avazaku)		not decided
+702	strictly_own	26.920314205059	26.920341697672	2.749261e-05	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+703	strictly_own	26.934432948697	26.940182559861	5.749611e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+704	strictly_own	26.954711874244	26.954730210327	1.833608e-05	T-569 (V3/C3)		not decided
+705	strictly_own	26.969250754291	26.970684973226	1.434219e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+706	strictly_own	26.983486130557	26.984800613335	1.314483e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+707	strictly_own	26.991223860653	26.991645109444	4.212488e-04	T-564 (V3/C3)		not decided
+730	strictly_own	27.498475949848	27.512390874153	1.391492e-02	partition witness (avazaku)	27.501241386187 (issue 1488)	not decided
+732	external_baseline	27.535533905933	27.535533905939	5.367681e-12	partition witness (Francisco Couzo (square-packing live search); refines the packing of Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits retained; earlier seed and construction credits retained in provenance)		not decided
+733	external_baseline	27.565624194704	27.565624196038	1.333539e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+734	external_baseline	27.590016439231	27.590016439816	5.853187e-10	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+738	strictly_own	27.656970072968	27.671404250907	1.443418e-02	T-601 (V3/C3)	27.668002546273 (issue 1422)	not decided
+739	strictly_own	27.678830640316	27.684143607700	5.312967e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+740	strictly_own	27.693804586533	27.699616083947	5.811497e-03	T-601 (V3/C3)		not decided
+741	strictly_own	27.705660861909	27.707215352535	1.554491e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+742	strictly_own	27.729829828969	27.731097788809	1.267960e-03	partition witness (areebbb)		not decided
+743	strictly_own	27.742476022852	27.750669547893	8.193525e-03	partition witness (areebbb)		not decided
+744	external_baseline	27.757483416238	27.757483417581	1.343307e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+745	strictly_own	27.775476705052	27.776085203917	6.084989e-04	partition witness (nilanjansaha123)		not decided
+747	strictly_own	27.793759656997	27.793899263269	1.396063e-04	T-601 (V3/C3)		not decided
+748	strictly_own	27.810879587177	27.822075253391	1.119567e-02	partition witness (malyshevdanil)		not decided
+749	strictly_own	27.825636320510	27.830403243174	4.766923e-03	partition witness (avazaku)		not decided
+750	strictly_own	27.837386444169	27.839530047926	2.143604e-03	partition witness (avazaku)		not decided
+751	strictly_own	27.853424541351	27.860374739462	6.950198e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+752	strictly_own	27.867710304599	27.874401835770	6.691531e-03	partition witness (malyshevdanil)		not decided
+753	strictly_own	27.883765254486	27.886219139082	2.453885e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+754	strictly_own	27.893990401953	27.900091455799	6.101054e-03	partition witness (avazaku)	27.898801969138 (issue 1488)	not decided
+756	strictly_own	27.921027213379	27.921027234737	2.135821e-08	partition witness (prvsiyan)		not decided
+758	strictly_own	27.945791541687	27.953419104906	7.627563e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+759	strictly_own	27.962342769011	27.964510886106	2.168117e-03	T-569 (V3/C3)		not decided
+760	external_baseline	27.976209803716	27.976209805070	1.354215e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+761	strictly_own	27.988410830253	27.989020776184	6.099459e-04	T-565 (V3/C3)		not decided
+762	strictly_own	27.995547022426	27.995594884205	4.786178e-05	T-564 (V3/C3)		not decided
+785	strictly_own	28.498472026187	28.509256673262	1.078465e-02	partition witness (prvsiyan)	28.501241386187 (issue 1488)	not decided
+786	strictly_own	28.517585394467	28.520824790727	3.239396e-03	T-581 (V3/C3)	28.520440978248 (issue 1488)	not decided
+787	external_baseline	28.535533905933	28.535533905939	5.364351e-12	partition witness (Francisco Couzo (square-packing live search); refines the packing of Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits retained; earlier seed and construction credits retained in provenance)		not decided
+788	external_baseline	28.563162499452	28.563162500059	6.064770e-10	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+790	strictly_own	28.593238899267	28.597257500073	4.018601e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+791	strictly_own	28.605884508845	28.608712579056	2.828070e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+792	external_baseline	28.636789314454	28.636789314688	2.342547e-10	partition witness (areebbb)		not decided
+793	strictly_own	28.644738366189	28.651960417339	7.222051e-03	partition witness (malyshevdanil)		not decided
+794	strictly_own	28.666776968164	28.669934866713	3.157899e-03	T-582 (V3/C3)		not decided
+795	strictly_own	28.684256530653	28.686933607283	2.677077e-03	T-581 (V3/C3)		not decided
+796	strictly_own	28.698980155867	28.705882354333	6.902198e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+797	strictly_own	28.716717137083	28.728120904173	1.140377e-02	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+798	strictly_own	28.733910895206	28.740329921048	6.419026e-03	partition witness (malyshevdanil)		not decided
+799	strictly_own	28.744477441615	28.753897829464	9.420388e-03	T-561 (V3/C3)		not decided
+800	strictly_own	28.768990207456	28.770032329979	1.042123e-03	partition witness (areebbb)		not decided
+801	strictly_own	28.777961339880	28.778968181870	1.006842e-03	T-561 (V3/C3)		not decided
+803	strictly_own	28.793943440169	28.796130877006	2.187437e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+804	strictly_own	28.810060585354	28.822075253392	1.201467e-02	partition witness (malyshevdanil)		not decided
+805	strictly_own	28.828932263845	28.829039919205	1.076554e-04	T-597 (V3/C3)		not decided
+806	strictly_own	28.840751509041	28.841212606012	4.610970e-04	T-561 (V3/C3)		not decided
+807	strictly_own	28.853425953821	28.858319967826	4.894014e-03	partition witness (avazaku)		not decided
+808	strictly_own	28.866755021583	28.871325082864	4.570061e-03	partition witness (areebbb)		not decided
+809	strictly_own	28.881201174396	28.883465437429	2.264263e-03	partition witness (avazaku)	28.882632721709 (issue 1488)	not decided
+810	external_baseline	28.891663647387	28.895495971463	3.832324e-03	partition witness (malyshevdanil)		not decided
+811	strictly_own	28.905548699282	28.907488491193	1.939792e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+812	external_baseline	28.917539686330	28.917539686330	6.164030e-13	T-561 (V3/C3)		not decided
+813	strictly_own	28.928744612314	28.928744614947	2.632871e-09	partition witness (prvsiyan)		not decided
+814	strictly_own	28.942151391082	28.943234136948	1.082746e-03	T-601 (V3/C3)		not decided
+815	strictly_own	28.956751815587	28.960502311161	3.750496e-03	partition witness (prvsiyan)		not decided
+816	strictly_own	28.972126035401	28.972357757341	2.317219e-04	T-581 (V3/C3)		not decided
+818	strictly_own	28.992184006824	28.995452477294	3.268470e-03	partition witness (Sergio Fernández Rubio (GeiserX))	28.993775260254 (issue 1488)	not decided
+819	strictly_own	28.999748388971	28.999827218612	7.882964e-05	T-564 (V3/C3)		not decided
+842	strictly_own	29.495340411117	29.502132933725	6.792523e-03	T-581 (V3/C3)	29.501241386187 (issue 1488)	not decided
+843	strictly_own	29.517585394466	29.519623708886	2.038314e-03	partition witness (avazaku)		not decided
+844	strictly_own	29.533061952221	29.535533905939	2.471954e-03	partition witness (Francisco Couzo (square-packing live search); refines the packing of Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits retained; earlier seed and construction credits retained in provenance)		not decided
+845	external_baseline	29.563086646634	29.563086648068	1.433996e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+846	strictly_own	29.580240946476	29.580898767309	6.578208e-04	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+848	strictly_own	29.605099956125	29.605884508508	7.845524e-04	partition witness (areebbb)		not decided
+849	strictly_own	29.623947548113	29.632110476827	8.162929e-03	partition witness (areebbb)		not decided
+850	strictly_own	29.635939739422	29.642569250209	6.629511e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+851	strictly_own	29.654185408328	29.663155012772	8.969604e-03	partition witness (malyshevdanil)	29.662829970581 (issue 1488)	not decided
+852	strictly_own	29.672625773393	29.677233672633	4.607899e-03	T-581 (V3/C3)		not decided
+853	strictly_own	29.687560325323	29.696918907649	9.358582e-03	T-601 (V3/C3)		not decided
+854	strictly_own	29.701464777390	29.705882352948	4.417576e-03	partition witness (areebbb)		not decided
+855	strictly_own	29.722573741467	29.729472628973	6.898888e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+856	strictly_own	29.734970137322	29.744187378274	9.217241e-03	partition witness (Sergio Fernández Rubio (GeiserX))	29.741580171976 (issue 1488)	not decided
+857	strictly_own	29.755869671748	29.755875681130	6.009382e-06	partition witness (malyshevdanil)		not decided
+858	strictly_own	29.765523469610	29.770226647058	4.703177e-03	partition witness (areebbb)		not decided
+859	strictly_own	29.778229108306	29.780018592921	1.789485e-03	T-581 (V3/C3)		not decided
+860	strictly_own	29.788368978753	29.788369482698	5.039457e-07	T-561 (V3/C3)		not decided
+863	strictly_own	29.829749838111	29.830333112866	5.832748e-04	T-601 (V3/C3)		not decided
+864	strictly_own	29.840967534768	29.849900953632	8.933419e-03	partition witness (malyshevdanil)		not decided
+865	strictly_own	29.854053752420	29.860375228035	6.321476e-03	partition witness (areebbb)		not decided
+866	strictly_own	29.865244830671	29.866004552863	7.597222e-04	T-561 (V3/C3)		not decided
+867	strictly_own	29.879335635417	29.881297108557	1.961473e-03	partition witness (avazaku)		not decided
+868	strictly_own	29.890756073436	29.890822455157	6.638172e-05	T-565 (V3/C3)		not decided
+869	strictly_own	29.903899753063	29.904341738198	4.419851e-04	partition witness (prvsiyan)		not decided
+870	strictly_own	29.914346323453	29.914380995974	3.467252e-05	partition witness (avazaku)		not decided
+871	strictly_own	29.925376080598	29.926991024347	1.614944e-03	partition witness (avazaku)		not decided
+872	external_baseline	29.936306431113	29.936306432567	1.454201e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+873	strictly_own	29.951282940857	29.951748165636	4.652248e-04	T-601 (V3/C3)		not decided
+874	strictly_own	29.965478706247	29.970818541908	5.339836e-03	partition witness (avazaku)	29.967930912789 (issue 1488)	not decided
+875	strictly_own	29.977556282380	29.983298142637	5.741860e-03	partition witness (malyshevdanil)		not decided
+877	strictly_own	29.997327002588	29.998865135044	1.538132e-03	T-601 (V3/C3)	29.998440803982 (issue 1488)	not decided
+901	strictly_own	30.493166095237	30.502132933725	8.966838e-03	T-581 (V3/C3)	30.501241388211 (issue 1488)	not decided
+903	strictly_own	30.529526851797	30.531702460814	2.175609e-03	T-565 (V3/C3)		not decided
+904	strictly_own	30.547130775325	30.550277584101	3.146809e-03	T-561 (V3/C3)		not decided
+905	external_baseline	30.566822490621	30.566822491284	6.626641e-10	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+906	strictly_own	30.586336236112	30.591378150840	5.041915e-03	partition witness (Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier construction credits in its source notices; earlier seed and construction credits retained in provenance)		not decided
+909	strictly_own	30.634523274323	30.636480958824	1.957685e-03	partition witness (areebbb)	30.634150925375 (issue 1488)	not decided
+910	strictly_own	30.645954233675	30.648373906368	2.419673e-03	partition witness (avazaku)		not decided
+911	strictly_own	30.660912561460	30.661172113762	2.595523e-04	T-561 (V3/C3)		not decided
+912	strictly_own	30.682361979257	30.687510516320	5.148537e-03	T-561 (V3/C3)		not decided
+913	strictly_own	30.694590607330	30.704863187689	1.027258e-02	partition witness (areebbb)		not decided
+914	strictly_own	30.721623275825	30.724353121914	2.729846e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+915	strictly_own	30.726517170208	30.738149013065	1.163184e-02	partition witness (areebbb)		not decided
+916	strictly_own	30.740048395856	30.747386633912	7.338238e-03	T-601 (V3/C3)		not decided
+917	strictly_own	30.751501503909	30.755872655711	4.371152e-03	partition witness (areebbb)	30.755097990626 (issue 1488)	not decided
+918	strictly_own	30.766383596880	30.771144338627	4.760742e-03	T-566 (V3/C3)		not decided
+919	strictly_own	30.780108663842	30.781260796035	1.152132e-03	T-581 (V3/C3)		not decided
+921	strictly_own	30.803800120640	30.809697384300	5.897264e-03	partition witness (avazaku)		not decided
+922	strictly_own	30.820431151817	30.821298236251	8.670844e-04	partition witness (areebbb)		not decided
+923	strictly_own	30.829071769487	30.829085339785	1.357030e-05	T-561 (V3/C3)		not decided
+924	strictly_own	30.841618468902	30.841618468929	2.789985e-11	T-558 (V3/C3)		not decided
+926	strictly_own	30.863312867449	30.869170371654	5.857504e-03	partition witness (malyshevdanil)		not decided
+927	strictly_own	30.877440202094	30.879899366130	2.459164e-03	partition witness (avazaku)		not decided
+928	strictly_own	30.889321856452	30.889984328906	6.624725e-04	partition witness (avazaku)		not decided
+930	strictly_own	30.912687513327	30.912694785167	7.271840e-06	partition witness (malyshevdanil)		not decided
+931	strictly_own	30.921103192136	30.921103305254	1.131183e-07	partition witness (prvsiyan)		not decided
+933	external_baseline	30.943757716329	30.943757717833	1.503602e-09	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+935	strictly_own	30.973358472237	30.977219986673	3.861514e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+936	strictly_own	30.985130022876	30.988798050573	3.668028e-03	partition witness (malyshevdanil)		not decided
+962	strictly_own	31.489328786787	31.491423560192	2.094773e-03	T-582 (V3/C3)	31.490969260588 (issue 1488)	not decided
+963	strictly_own	31.511764496280	31.516657818701	4.893322e-03	partition witness (malyshevdanil)		not decided
+964	strictly_own	31.522791189127	31.523460165109	6.689760e-04	partition witness (areebbb)		not decided
+965	strictly_own	31.543915360964	31.548187188256	4.271827e-03	partition witness (avazaku)		not decided
+966	strictly_own	31.561881089226	31.562661445573	7.803563e-04	T-569 (V3/C3)	31.562497134379 (issue 1488)	not decided
+967	strictly_own	31.585795840335	31.590219409297	4.423569e-03	T-601 (V3/C3)		not decided
+968	strictly_own	31.595374206138	31.598801627959	3.427422e-03	T-601 (V3/C3)		not decided
+969	strictly_own	31.605414200623	31.605884508526	4.703079e-04	partition witness (areebbb)		not decided
+970	strictly_own	31.633024125378	31.633769104357	7.449790e-04	T-581 (V3/C3)		not decided
+971	strictly_own	31.636789127071	31.636789314450	1.873798e-07	T-595 (V3/C3)		not decided
+972	strictly_own	31.651236352200	31.652010981537	7.746293e-04	partition witness (areebbb)		not decided
+973	strictly_own	31.666638209918	31.667837434728	1.199225e-03	partition witness (avazaku)		not decided
+974	strictly_own	31.686268850101	31.691891615914	5.622766e-03	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+975	strictly_own	31.699590437372	31.701723298754	2.132861e-03	T-566 (V3/C3)		not decided
+976	strictly_own	31.716107007648	31.727036154453	1.092915e-02	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+977	strictly_own	31.729583782851	31.741707964926	1.212418e-02	partition witness (areebbb)		not decided
+978	strictly_own	31.741452474315	31.748891296977	7.438823e-03	T-601 (V3/C3)		not decided
+979	strictly_own	31.764424929326	31.764663410805	2.384815e-04	partition witness (areebbb)		not decided
+980	strictly_own	31.769980457438	31.770534967040	5.545096e-04	T-597 (V3/C3)		not decided
+981	strictly_own	31.781014309977	31.781027351107	1.304113e-05	T-601 (V3/C3)		not decided
+983	strictly_own	31.806871587381	31.808875354578	2.003767e-03	partition witness (malyshevdanil)		not decided
+985	strictly_own	31.831454036023	31.834018287134	2.564251e-03	partition witness (malyshevdanil)		not decided
+986	strictly_own	31.841052864838	31.841110341743	5.747691e-05	T-561 (V3/C3)		not decided
+987	strictly_own	31.852988350182	31.854477989113	1.489639e-03	T-582 (V3/C3)		not decided
+988	strictly_own	31.863619291995	31.870984023115	7.364731e-03	partition witness (avazaku)		not decided
+989	strictly_own	31.872242866719	31.874982822594	2.739956e-03	T-565 (V3/C3)		not decided
+990	strictly_own	31.884488063504	31.888759544718	4.271481e-03	T-582 (V3/C3)	31.888642187194 (issue 1488)	not decided
+991	strictly_own	31.897944959998	31.898605156144	6.601961e-04	partition witness (avazaku)		not decided
+993	strictly_own	31.919167453289	31.919167479864	2.657597e-08	T-600 (V3/C3)		not decided
+994	strictly_own	31.928317497852	31.928349513811	3.201596e-05	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+995	strictly_own	31.940364281981	31.942133335126	1.769053e-03	partition witness (avazaku)		not decided
+996	strictly_own	31.952881587448	31.953322993505	4.414061e-04	partition witness (Sergio Fernández Rubio (GeiserX))		not decided
+997	strictly_own	31.963122429990	31.970163215048	7.040785e-03	partition witness (areebbb)		not decided
+998	strictly_own	31.980449802491	31.984841535211	4.391733e-03	partition witness (prvsiyan)		not decided
+999	strictly_own	31.991649656045	31.992688923495	1.039267e-03	T-565 (V3/C3)		not decided

@@ -1,0 +1,2 @@
+{"csv_bytes": 27164445, "csv_sha256": "e3c810ba6b9036d0203303640faf264fcdd29193ad6652af7beeba1485450ff1", "csv_lines": 500501, "provenance_bytes": 312870, "provenance_sha256": "e758381082852f5c2af6404ae69a1136cdcfab029bda40481c623887ee0bd844", "counts": [1, 1000]}
+64.196 wall_s 63.203 user_s 0.159 sys_s

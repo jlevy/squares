@@ -1,0 +1,2 @@
+$S/programs/r1552_control_sorry.lean:5:8: warning: declaration uses `sorry`
+'r1552_control' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

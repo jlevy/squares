@@ -1,0 +1,10 @@
+SquarePacking exit=0 seconds=5.022015907 replaying SquarePacking.FrozenCenters replaying SquarePacking.RationalAngles replaying SquarePacking.DualBlockingBound replaying SquarePacking.FiveSquareOptimum replaying SquarePacking.Core replaying 
+SquarePacking.Core exit=0 seconds=1.315354726 replaying SquarePacking.Core 
+SquarePacking.DualBlockingBound exit=0 seconds=.633974240 replaying SquarePacking.DualBlockingBound 
+SquarePacking.FiveSquareOptimum exit=0 seconds=1.160036015 replaying SquarePacking.FiveSquareOptimum 
+SquarePacking.FrozenCenters exit=0 seconds=.579032003 replaying SquarePacking.FrozenCenters 
+SquarePacking.PackingClearance exit=0 seconds=.936662317 replaying SquarePacking.PackingClearance 
+SquarePacking.RationalAngles exit=0 seconds=.769064332 replaying SquarePacking.RationalAngles 
+SquarePacking.SeparationBridge exit=0 seconds=.902169527 replaying SquarePacking.SeparationBridge 
+SquarePacking.SharpConstruction exit=0 seconds=1.598742957 replaying SquarePacking.SharpConstruction 
+SquarePacking.SpatialVerifier exit=0 seconds=1.358161445 replaying SquarePacking.SpatialVerifier 

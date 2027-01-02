@@ -1,0 +1,24 @@
+modules imported, Mathlib and the toolchain included: 2494
+project modules: 10
+constants: 1452, of which theorems: 1134
+  SquarePacking.PackingClearance: 214 constants, 137 theorems
+  SquarePacking.SeparationBridge: 144 constants, 123 theorems
+  SquarePacking.SpatialVerifier: 116 constants, 85 theorems
+  SquarePacking.SharpConstruction: 249 constants, 198 theorems
+  SquarePacking.RationalAngles: 115 constants, 106 theorems
+  SquarePacking.FiveSquareOptimum: 102 constants, 90 theorems
+  SquarePacking.FrozenCenters: 67 constants, 34 theorems
+  SquarePacking.DualBlockingBound: 114 constants, 76 theorems
+  SquarePacking.Core: 331 constants, 285 theorems
+  SquarePacking: 0 constants, 0 theorems
+axiom, opaque, unsafe or partial constants: 9
+  partial _private.SquarePacking.SeparationBridge.0.SquarePacking.SeparationBridge.rot._unsafe_rec
+  partial _private.SquarePacking.SharpConstruction.0.SquarePacking.SharpConstruction.reframe._unsafe_rec
+  partial _private.SquarePacking.SharpConstruction.0.SquarePacking.SharpConstruction.total._unsafe_rec
+  partial SquarePacking.FrozenCenters.endpoints._unsafe_rec
+  partial SquarePacking.DualBlockingBound.natR._unsafe_rec
+  partial SquarePacking.DualBlockingBound.finSum._unsafe_rec
+  partial SquarePacking.Core.powR._unsafe_rec
+  partial SquarePacking.Core.finNatSum._unsafe_rec
+  partial SquarePacking.Core.geomSum._unsafe_rec
+axioms used by any constant: [Quot.sound, Classical.choice, propext]
