@@ -1,0 +1,7 @@
+command: r1550_driver at shift-altered.dat 24 3.435451752694462 0.703427803909108 0.814209567824412
+r1550_driver search: side 7656/1024, 1323 rows, n 50, threshold 993634093/1000000000, mass below n times the threshold, depth 24
+110382 starting boxes, 1 of them tried, 25 boxes tested
+NOTE: only the starting boxes that hold the tile (3.435451752694, 0.703427803909, 0.814209567824); this run does not decide the table
+NOT PROVED: starting box 7608 is not certified to depth 24: slopes [0.799325943, 0.831298828], x chart (0.668359009 + 0.043 t, 3.738281250 + 0.000 t) part [0.8750, 1.0000], y chart (0.668359009 + 0.043 t, 3.738281250 + 0.000 t) part [0.0000, 0.1250]
+exit: 5
+wall seconds: 0.0

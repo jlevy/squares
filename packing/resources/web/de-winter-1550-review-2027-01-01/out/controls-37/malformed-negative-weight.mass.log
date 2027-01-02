@@ -1,0 +1,13 @@
+command: python3 -I r1550_mass.py malformed-negative-weight.dat
+n=37 side=6688/1024=6.5312500 rows=774 (no shift 191, shift 583, repeated 0) heights=47 pieces=47
+   M = 618683009/16777216 = 36.876380980015
+   theta = 996675022/1000000000; n theta = 36.876975814000
+   n theta - M = 19491520027/32768000000000 = 5.948e-04 (positive: the mass is below n theta)
+   M / theta = 36.999403182, below n by 5.968e-04; least theta the mass allows = M / n = 0.996658945406
+   critical coordinates (heights and piece ends) 49, least gap 16/1024; (heights only) 49, least gap 16/1024
+   greatest weight 145719820/67108864, greatest shift 194/128, heights 48/1024 to 3344/1024, heights equal piece ends: True
+   42011 bytes, sha256 5267c2eabaa82e15a843d48244cacf12752244ada750a12705750ebb0f93b533, CRLF 0 of 779 line ends
+   PROBLEMS: a row is out of range or has no positive weight
+1 tables, 1 with a mass not below n theta or a malformed shape
+exit: 1
+wall seconds: 0.0

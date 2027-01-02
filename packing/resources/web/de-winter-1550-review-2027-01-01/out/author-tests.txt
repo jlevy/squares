@@ -1,0 +1,68 @@
+== tests/boxes.cpp on tables/37.dat
+300000 random positions, 0 in none of the 54661 starting boxes: passed
+time: real 13.780 user 13.765 sys 0.004
+exit: 0
+== tests/boxes.cpp on tables/86.dat
+300000 random positions, 0 in none of the 99374 starting boxes: passed
+time: real 25.137 user 25.085 sys 0.016
+exit: 0
+== tests/random_tiles.py on tables/37.dat with 250 squares
+37 squares, side 6.53125: total weight 36.876965, 37 x threshold 36.876976, 250 random squares, least claim 0.998776, threshold 0.996675: passed
+time: real 102.272 user 102.220 sys 0.040
+exit: 0
+== tests/random_tiles.py on tables/39.dat with 25 squares
+39 squares, side 6.6796875: total weight 38.899028, 39 x threshold 38.899040, 25 random squares, least claim 1.000743, threshold 0.997411: passed
+time: real 8.890 user 8.952 sys 0.028
+exit: 0
+== tests/random_tiles.py on tables/50.dat with 25 squares
+50 squares, side 7.4765625: total weight 49.681690, 50 x threshold 49.681705, 25 random squares, least claim 1.000163, threshold 0.993634: passed
+time: real 12.451 user 12.532 sys 0.020
+exit: 0
+== tests/random_tiles.py on tables/51.dat with 25 squares
+51 squares, side 7.55859375: total weight 50.957491, 51 x threshold 50.966874, 25 random squares, least claim 1.000368, threshold 0.999350: passed
+time: real 16.807 user 16.899 sys 0.004
+exit: 0
+== tests/random_tiles.py on tables/65.dat with 25 squares
+65 squares, side 8.4453125: total weight 64.899504, 65 x threshold 64.899524, 25 random squares, least claim 1.000449, threshold 0.998454: passed
+time: real 13.482 user 13.566 sys 0.016
+exit: 0
+== tests/random_tiles.py on tables/66.dat with 25 squares
+66 squares, side 8.5078125: total weight 65.688063, 66 x threshold 65.688083, 25 random squares, least claim 1.000445, threshold 0.995274: passed
+time: real 15.914 user 15.992 sys 0.008
+exit: 0
+== tests/random_tiles.py on tables/67.dat with 25 squares
+67 squares, side 8.57421875: total weight 66.916218, 67 x threshold 66.916238, 25 random squares, least claim 1.000244, threshold 0.998750: passed
+time: real 13.529 user 13.605 sys 0.032
+exit: 0
+== tests/random_tiles.py on tables/68.dat with 25 squares
+68 squares, side 8.62890625: total weight 67.846192, 68 x threshold 67.846212, 25 random squares, least claim 1.000518, threshold 0.997738: passed
+time: real 13.862 user 13.953 sys 0.004
+exit: 0
+== tests/random_tiles.py on tables/69.dat with 25 squares
+69 squares, side 8.6953125: total weight 68.824661, 69 x threshold 68.824682, 25 random squares, least claim 1.000478, threshold 0.997459: passed
+time: real 18.791 user 18.879 sys 0.012
+exit: 0
+== tests/random_tiles.py on tables/70.dat with 25 squares
+70 squares, side 8.75: total weight 69.739320, 70 x threshold 69.739341, 25 random squares, least claim 0.999882, threshold 0.996276: passed
+time: real 16.854 user 16.947 sys 0.012
+exit: 0
+== tests/random_tiles.py on tables/82.dat with 25 squares
+82 squares, side 9.40625: total weight 81.824189, 82 x threshold 81.824213, 25 random squares, least claim 0.999027, threshold 0.997856: passed
+time: real 15.521 user 15.602 sys 0.016
+exit: 0
+== tests/random_tiles.py on tables/83.dat with 25 squares
+83 squares, side 9.47265625: total weight 82.790379, 83 x threshold 82.790404, 25 random squares, least claim 1.000816, threshold 0.997475: passed
+time: real 18.155 user 18.238 sys 0.012
+exit: 0
+== tests/random_tiles.py on tables/84.dat with 25 squares
+84 squares, side 9.5234375: total weight 83.870477, 84 x threshold 83.870503, 25 random squares, least claim 1.000046, threshold 0.998458: passed
+time: real 12.839 user 12.934 sys 0.008
+exit: 0
+== tests/random_tiles.py on tables/85.dat with 25 squares
+85 squares, side 9.578125: total weight 84.875508, 85 x threshold 84.875534, 25 random squares, least claim 0.998829, threshold 0.998536: passed
+time: real 20.846 user 20.929 sys 0.016
+exit: 0
+== tests/random_tiles.py on tables/86.dat with 25 squares
+86 squares, side 9.6328125: total weight 85.886904, 86 x threshold 85.886930, 25 random squares, least claim 1.000667, threshold 0.998685: passed
+time: real 22.838 user 22.926 sys 0.016
+exit: 0

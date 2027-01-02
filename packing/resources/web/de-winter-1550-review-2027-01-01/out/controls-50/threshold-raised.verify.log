@@ -1,0 +1,7 @@
+command: verify_gcc threshold-raised.dat 50.tree 1
+side 7656/1024 = 7.4765625, 1323 rows, total weight 49.681689713, threshold 0.996222674, quotient 49.870065207 is below 50
+110382 starting boxes, 902805 last boxes
+902805 boxes tested, 553484 more after halving, 1205 failed, 26 s
+NOT PROVED
+exit: 5
+wall seconds: 26.3

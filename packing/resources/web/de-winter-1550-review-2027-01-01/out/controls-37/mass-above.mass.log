@@ -1,0 +1,12 @@
+command: python3 -I r1550_mass.py mass-above.dat
+n=37 side=6688/1024=6.5312500 rows=774 (no shift 192, shift 582, repeated 0) heights=47 pieces=47
+   M = 39596351279/1073741824 = 36.876975818537
+   theta = 996675022/1000000000; n theta = 36.876975814000
+   n theta - M = -9515147/2097152000000000 = -4.537e-09 (NOT positive)
+   M / theta = 37.000000005, below n by -4.552e-09; least theta the mass allows = M / n = 0.996675022123
+   critical coordinates (heights and piece ends) 49, least gap 16/1024; (heights only) 49, least gap 16/1024
+   greatest weight 145719820/67108864, greatest shift 194/128, heights 48/1024 to 3344/1024, heights equal piece ends: True
+   42010 bytes, sha256 f2887c68dfc731b8ce0d4c64c13bab814e643bda75bdcad28cb45ca7fa813803, CRLF 0 of 779 line ends
+1 tables, 1 with a mass not below n theta or a malformed shape
+exit: 1
+wall seconds: 0.0

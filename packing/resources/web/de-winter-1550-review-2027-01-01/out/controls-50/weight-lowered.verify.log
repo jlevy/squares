@@ -1,0 +1,7 @@
+command: verify_gcc weight-lowered.dat 50.tree 1
+side 7656/1024 = 7.4765625, 1323 rows, total weight 49.660981068, threshold 0.993634093, quotient 49.979143648 is below 50
+110382 starting boxes, 902805 last boxes
+902805 boxes tested, 66864 more after halving, 158 failed, 17 s
+NOT PROVED
+exit: 5
+wall seconds: 17.0

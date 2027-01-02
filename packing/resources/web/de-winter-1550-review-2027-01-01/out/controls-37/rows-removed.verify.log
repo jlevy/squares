@@ -1,0 +1,7 @@
+command: verify_gcc rows-removed.dat 37.tree 1
+side 6688/1024 = 6.5312500, 773 rows, total weight 36.540336490, threshold 0.996675022, quotient 36.662237623 is below 37
+54661 starting boxes, 646667 last boxes
+646667 boxes tested, 1179965 more after halving, 75254 failed, 22 s
+NOT PROVED
+exit: 5
+wall seconds: 21.9

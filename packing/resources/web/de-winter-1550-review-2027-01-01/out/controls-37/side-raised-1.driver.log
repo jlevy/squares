@@ -1,0 +1,5 @@
+command: r1550_driver at side-raised-1.dat 24 3.161873520232803 0.667931390390549 0.4842499887892
+r1550_driver search: side 13378/2048, 774 rows, n 37, threshold 996675022/1000000000, mass below n times the threshold, depth 24
+the starting boxes cannot be made
+exit: 3
+wall seconds: 0.0

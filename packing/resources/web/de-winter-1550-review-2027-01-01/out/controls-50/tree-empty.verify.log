@@ -1,0 +1,5 @@
+command: verify_gcc tree-empty.dat tree-empty.tree 1
+side 7656/1024 = 7.4765625, 1323 rows, total weight 49.681689713, threshold 0.993634093, quotient 49.999984967 is below 50
+the tree is too short
+exit: 4
+wall seconds: 0.0

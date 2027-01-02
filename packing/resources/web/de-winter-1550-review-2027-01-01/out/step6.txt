@@ -1,0 +1,30 @@
+side 6688/1024: 97 near charts and 96 between charts in boxes with slopes from 0; 1363 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/128 = 0.007812: HOLDS
+side 6840/1024: 97 near charts and 96 between charts in boxes with slopes from 0; 1355 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/128 = 0.007812: HOLDS
+side 7656/1024: 107 near charts and 106 between charts in boxes with slopes from 0; 1385 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/256 = 0.003906: HOLDS
+side 7740/1024: 107 near charts and 106 between charts in boxes with slopes from 0; 1349 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/1024 = 0.000977: HOLDS
+side 8648/1024: 121 near charts and 120 between charts in boxes with slopes from 0; 1693 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/512 = 0.001953: HOLDS
+side 8712/1024: 125 near charts and 124 between charts in boxes with slopes from 0; 1731 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/256 = 0.003906: HOLDS
+side 8780/1024: 125 near charts and 124 between charts in boxes with slopes from 0; 1705 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/128 = 0.007812: HOLDS
+side 8836/1024: 127 near charts and 126 between charts in boxes with slopes from 0; 1773 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/512 = 0.001953: HOLDS
+side 8904/1024: 125 near charts and 124 between charts in boxes with slopes from 0; 1721 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/512 = 0.001953: HOLDS
+side 8960/1024: 121 near charts and 120 between charts in boxes with slopes from 0; 1625 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/64 = 0.015625: HOLDS
+side 9632/1024: 131 near charts and 130 between charts in boxes with slopes from 0; 1657 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 3/256 = 0.011719: HOLDS
+side 9700/1024: 135 near charts and 134 between charts in boxes with slopes from 0; 1749 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/128 = 0.007812: HOLDS
+side 9752/1024: 135 near charts and 134 between charts in boxes with slopes from 0; 1729 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/64 = 0.015625: HOLDS
+side 9808/1024: 137 near charts and 136 between charts in boxes with slopes from 0; 1797 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/256 = 0.003906: HOLDS
+side 9864/1024: 135 near charts and 134 between charts in boxes with slopes from 0; 1743 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/128 = 0.007812: HOLDS
+--- altered dumps, each of which must fail
+table for 51, slopes from 0 run eight times as far: side 7740/1024: 107 near charts and 106 between charts in boxes with slopes from 0; 1349 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = -3/512 = -0.005859: FAILS
+table for 51, slopes from 0 run eight times as far:     near chart 200 around 1679/512: line at 89/32 is up to 0.501953 from the coordinate at slope 0.001953
+table for 51, slopes from 0 run eight times as far:     between chart 201: it leaves [1679/512, 105/32] or is empty at slope 0.001953
+table for 51, slopes from 0 run eight times as far:     near chart 202 around 105/32: line at 1935/512 is up to 0.501953 from the coordinate at slope 0.001953
+table for 51, slopes from 0 run eight times as far:     between chart 205: it leaves [429/128, 859/256] or is empty at slope 0.001953
+table for 51, slopes from 0 run eight times as far:     between chart 211: it leaves [221/64, 885/256] or is empty at slope 0.001953
+table for 51, slopes from 0 run eight times as far:     near chart 2394 around 1679/512: line at 89/32 is up to 0.505859 from the coordinate at slope 0.003906
+table for 51, slopes from 0 run eight times as far:     between chart 2395: it leaves [1679/512, 105/32] or is empty at slope 0.003906
+table for 51, slopes from 0 run eight times as far:     near chart 2396 around 105/32: line at 1935/512 is up to 0.505859 from the coordinate at slope 0.003906
+table for 37, one between chart extended by 64/1024: side 6688/1024: 97 near charts and 96 between charts in boxes with slopes from 0; 1363 pairs of a near chart and a line treated as INSIDE; least margin 1/2 - |d| = 1/128 = 0.007812: FAILS
+table for 37, one between chart extended by 64/1024:     between chart 125 from 1/2 to 39/64: the line at 3/64 is at distance 1/2 from 35/64, strictly inside
+table for 37, one between chart extended by 64/1024:     between chart 125 from 1/2 to 39/64: the line at 13/128 is at distance 1/2 from 77/128, strictly inside
+table for 37, one between chart extended by 64/1024:     between chart 125 from 1/2 to 39/64: the line at 67/64 is at distance 1/2 from 35/64, strictly inside
+table for 37, one between chart extended by 64/1024:     between chart 125 from 1/2 to 39/64: the line at 141/128 is at distance 1/2 from 77/128, strictly inside

@@ -1,0 +1,14 @@
+    progress: root 3 of 64, evaluations 200001, certified 23852, depth 82, stack 27
+    progress: root 3 of 64, evaluations 400005, certified 47394, depth 82, stack 28
+    progress: root 3 of 64, evaluations 600009, certified 70857, depth 82, stack 26
+    progress: root 3 of 64, evaluations 800013, certified 94456, depth 82, stack 26
+    progress: root 3 of 64, evaluations 1000017, certified 118010, depth 82, stack 28
+    progress: root 3 of 64, evaluations 1200021, certified 141486, depth 82, stack 27
+    progress: root 3 of 64, evaluations 1400025, certified 165026, depth 82, stack 29
+    progress: root 3 of 64, evaluations 1600029, certified 188604, depth 82, stack 26
+    progress: root 3 of 64, evaluations 1800033, certified 212082, depth 82, stack 30
+    progress: root 3 of 64, evaluations 2000037, certified 235653, depth 82, stack 31
+    progress: root 3 of 64, evaluations 2200041, certified 259209, depth 82, stack 25
+    progress: root 3 of 64, evaluations 2400045, certified 282664, depth 82, stack 29
+    progress: root 3 of 64, evaluations 2600049, certified 306147, depth 82, stack 32
+    progress: root 3 of 64, evaluations 2800053, certified 329683, depth 82, stack 30

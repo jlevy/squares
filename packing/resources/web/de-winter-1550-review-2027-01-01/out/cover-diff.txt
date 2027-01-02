@@ -1,0 +1,39 @@
+1,2c1,14
+< // r1537_cover.cpp: a second decision of the two inequalities of a table of shifted directional
+< // selectors (stage 4 review of issue 1537): its mass, and its coverage.
+---
+> // r1550_cover.cpp: r1537_cover.cpp of the stage 4 review of issue 1537, with one rule of its search
+> // changed for the stage 4 review of issue 1550. The bound for a box (eval_box and everything it calls),
+> // the reader, the mass check, the root boxes and the rounding are the lines of r1537_cover.cpp, unchanged.
+> // What differs, all of it marked "r1550":
+> //   * on a box whose range of slope does not reach 0, rule 1 of the choice of axis is open only to an axis
+> //     at most ASPECT (1024) times thinner than the widest, so that a box is not halved in two axes for ever
+> //     while the third stays whole;
+> //   * the option --aspect, which sets ASPECT;
+> //   * the program's name in what it prints.
+> // The search does not bear on soundness: every leaf is certified by eval_box alone, and the two halves
+> // of a box contain it. The text below is that of r1537_cover.cpp.
+> //
+> // A second decision of the two inequalities of a table of shifted directional selectors: its mass, and
+> // its coverage.
+710a723
+> static double ASPECT = 1024.0;  // r1550: see rule 1 of the choice of axis; --aspect sets it
+812c825,830
+<         if (!(gain[ax] >= 0.1)) continue;
+---
+>         // r1550: on a box with t0 > 0, rule 1 is open only to an axis that is not more than ASPECT times
+>         // thinner than the widest. Without this a box can be halved in two axes for ever beside a set where
+>         // its bound, taken with the third axis left whole, equals the threshold (issue 1550, table for 37,
+>         // range [1/2, 1]). A box that reaches t = 0 is left to the rule of r1537_cover: its widths are
+>         // measured against t1, which its own halving drives to 0 (table for 39, range (0, 1/128]).
+>         if (!(gain[ax] >= 0.1) || (nd.b.t0 > 0.0 && !(wid[ax] >= wmax / ASPECT))) continue;
+966c984
+<   if (argc < 3) { fprintf(stderr, "usage: r1537_cover cover WITNESS.json [--slab K] [--root I] [--at X Y T] [--max-depth N] [--max-fail N] [--first] [--grid] [--progress]\n"); return 2; }
+---
+>   if (argc < 3) { fprintf(stderr, "usage: r1550_cover cover WITNESS.json [--slab K] [--root I] [--at X Y T] [--max-depth N] [--max-fail N] [--first] [--grid] [--progress] [--aspect A]\n"); return 2; }
+997a1016
+>     else if (!strcmp(argv[i], "--aspect") && i + 1 < argc) ASPECT = atof(argv[++i]);
+1004c1023
+<   printf("r1537_cover: n = %ld, side = %.17g, threshold (rounded up) = %.17g, rows = %zu\n", T.n, T.side.lo, T.thetaU, T.rows.size());
+---
+>   printf("r1550_cover: n = %ld, side = %.17g, threshold (rounded up) = %.17g, rows = %zu\n", T.n, T.side.lo, T.thetaU, T.rows.size());

@@ -1,0 +1,7 @@
+command: r1550_driver at side-raised-4.dat 24 3.104279056990890 3.027253378908426 0.661538374798556
+r1550_driver search: side 6692/1024, 774 rows, n 37, threshold 996675022/1000000000, mass below n times the threshold, depth 24
+171891 starting boxes, 1 of them tried, 73 boxes tested
+NOTE: only the starting boxes that hold the tile (3.104279056991, 3.027253378908, 0.661538374799); this run does not decide the table
+NOT PROVED: starting box 7295 is not certified to depth 24: slopes [0.656988144, 0.683267593], x chart (0.630288120 + 0.095 t, 3.267578125 + 0.000 t) part [0.8750, 1.0000], y chart (0.630288120 + 0.095 t, 3.267578125 + 0.000 t) part [0.8750, 1.0000]
+exit: 5
+wall seconds: 0.0

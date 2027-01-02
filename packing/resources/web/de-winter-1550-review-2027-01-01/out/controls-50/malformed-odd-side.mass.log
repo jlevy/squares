@@ -1,0 +1,13 @@
+command: python3 -I r1550_mass.py malformed-odd-side.dat
+n=50 side=7657/1024=7.4775391 rows=1323 (no shift 243, shift 1080, repeated 0) heights=52 pieces=52
+   M = 106690616263/2147483648 = 49.681689712685
+   theta = 993634093/1000000000; n theta = 49.681704650000
+   n theta - M = 2506065669/167772160000000 = 1.494e-05 (positive: the mass is below n theta)
+   M / theta = 49.999984967, below n by 1.503e-05; least theta the mass allows = M / n = 0.993633794254
+   critical coordinates (heights and piece ends) 55, least gap 1/1024; (heights only) 55, least gap 1/1024
+   greatest weight 135024593/67108864, greatest shift 180/128, heights 48/1024 to 3828/1024, heights equal piece ends: True
+   72750 bytes, sha256 85398aa47b809be498738a0237c61825cdd522dfc67950c3bd06efc3b611d8b8, CRLF 0 of 1328 line ends
+   PROBLEMS: SIDE is odd; the piece ends do not run from 0 to half the side
+1 tables, 1 with a mass not below n theta or a malformed shape
+exit: 1
+wall seconds: 0.0

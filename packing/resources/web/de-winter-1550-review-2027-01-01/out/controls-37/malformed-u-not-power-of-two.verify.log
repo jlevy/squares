@@ -1,0 +1,4 @@
+command: verify_gcc malformed-u-not-power-of-two.dat 37.tree 1
+the table cannot be read
+exit: 1
+wall seconds: 0.0
