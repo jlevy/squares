@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 434
+version: 435
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -236,7 +236,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-02T02:55:55.922Z
+updated_at: 2027-01-02T02:56:52.152Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -758,3 +758,16 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   1000 and 544 show the older figures). Page change is the owner's.
   think-sgy7 closed.
 - Running: think-fsvg (1549 review), think-0b7m (1550 review). PR 1519 still held as draft.
+
+## 2 Jan ~03:10Z
+
+- Sweeps 23:52Z to 01:52Z: nothing new. Sweep 02:52Z: two new issues. 1552 (Don-Yin; credit Don Yin and
+  Shengyuan Cai): four Lean 4 claims (W(x) <= 12.5 x^(3/5) for all x; two-angle W_2 <= 20 k^(2/3);
+  s(72) < 9, s(308) < 18 and s(K^2-K+j) < K families; 1,000 packings, 18 said below the atlas), pin
+  Don-Yin/squares-in-squares 4dac0f8 (v1.0.0), Zenodo DOI. 1553 (ctfleck; "C. Thomas Fleck and Instinct",
+  AI): s(266) <= 16.822244266446, exact certificate in the issue, design credited to avazaku and others.
+  Label intake added to both.
+- Launched: records lane think-1kag (lane-rec0102a); review lane think-i3gb (lane-r1553, 1 CPU-h).
+  Review bead think-ffk2 for 1552 created, NOT started: waits for a free core (lanes r1549 and r1550 still
+  computing their coverage checks, ~4 h in).
+- PR 1519 still held as draft.
