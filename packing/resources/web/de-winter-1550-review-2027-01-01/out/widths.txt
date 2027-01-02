@@ -1,0 +1,45 @@
+side 6688/1024: 646667 last boxes, 15967 of them with slopes from 0; deepest 37 halvings
+  slopes above 0   : least part in x 2^-18, in y 2^-19 of a chart; least range of slopes 1.097e-05
+  slopes from 0    : least part in x 2^-12, in y 2^-12 of a chart; least range of slopes 2.441e-04
+side 6840/1024: 784332 last boxes, 16636 of them with slopes from 0; deepest 35 halvings
+  slopes above 0   : least part in x 2^-20, in y 2^-19 of a chart; least range of slopes 2.444e-06
+  slopes from 0    : least part in x 2^-13, in y 2^-13 of a chart; least range of slopes 2.441e-04
+side 7656/1024: 902805 last boxes, 19755 of them with slopes from 0; deepest 30 halvings
+  slopes above 0   : least part in x 2^-19, in y 2^-18 of a chart; least range of slopes 1.013e-05
+  slopes from 0    : least part in x 2^-11, in y 2^-10 of a chart; least range of slopes 2.441e-04
+side 7740/1024: 1591469 last boxes, 22908 of them with slopes from 0; deepest 44 halvings
+  slopes above 0   : least part in x 2^-22, in y 2^-21 of a chart; least range of slopes 2.444e-06
+  slopes from 0    : least part in x 2^-14, in y 2^-10 of a chart; least range of slopes 1.221e-04
+side 8648/1024: 1916167 last boxes, 30555 of them with slopes from 0; deepest 34 halvings
+  slopes above 0   : least part in x 2^-21, in y 2^-21 of a chart; least range of slopes 2.444e-06
+  slopes from 0    : least part in x 2^-13, in y 2^-14 of a chart; least range of slopes 2.441e-04
+side 8712/1024: 1456162 last boxes, 28850 of them with slopes from 0; deepest 33 halvings
+  slopes above 0   : least part in x 2^-19, in y 2^-20 of a chart; least range of slopes 1.444e-06
+  slopes from 0    : least part in x 2^-13, in y 2^-13 of a chart; least range of slopes 2.441e-04
+side 8780/1024: 2033198 last boxes, 32786 of them with slopes from 0; deepest 38 halvings
+  slopes above 0   : least part in x 2^-21, in y 2^-22 of a chart; least range of slopes 2.444e-06
+  slopes from 0    : least part in x 2^-13, in y 2^-14 of a chart; least range of slopes 2.441e-04
+side 8836/1024: 1873486 last boxes, 32159 of them with slopes from 0; deepest 37 halvings
+  slopes above 0   : least part in x 2^-20, in y 2^-21 of a chart; least range of slopes 4.888e-06
+  slopes from 0    : least part in x 2^-13, in y 2^-14 of a chart; least range of slopes 2.441e-04
+side 8904/1024: 2094294 last boxes, 33194 of them with slopes from 0; deepest 36 halvings
+  slopes above 0   : least part in x 2^-19, in y 2^-22 of a chart; least range of slopes 3.763e-06
+  slopes from 0    : least part in x 2^-13, in y 2^-14 of a chart; least range of slopes 2.441e-04
+side 8960/1024: 1830110 last boxes, 35191 of them with slopes from 0; deepest 36 halvings
+  slopes above 0   : least part in x 2^-19, in y 2^-21 of a chart; least range of slopes 3.211e-06
+  slopes from 0    : least part in x 2^-12, in y 2^-12 of a chart; least range of slopes 2.441e-04
+side 9632/1024: 2046529 last boxes, 38351 of them with slopes from 0; deepest 38 halvings
+  slopes above 0   : least part in x 2^-21, in y 2^-20 of a chart; least range of slopes 1.444e-06
+  slopes from 0    : least part in x 2^-13, in y 2^-13 of a chart; least range of slopes 2.441e-04
+side 9700/1024: 2278463 last boxes, 42268 of them with slopes from 0; deepest 38 halvings
+  slopes above 0   : least part in x 2^-20, in y 2^-21 of a chart; least range of slopes 5.931e-06
+  slopes from 0    : least part in x 2^-13, in y 2^-13 of a chart; least range of slopes 2.441e-04
+side 9752/1024: 2453125 last boxes, 44810 of them with slopes from 0; deepest 44 halvings
+  slopes above 0   : least part in x 2^-22, in y 2^-21 of a chart; least range of slopes 1.673e-06
+  slopes from 0    : least part in x 2^-14, in y 2^-14 of a chart; least range of slopes 2.441e-04
+side 9808/1024: 2531761 last boxes, 45527 of them with slopes from 0; deepest 42 halvings
+  slopes above 0   : least part in x 2^-22, in y 2^-22 of a chart; least range of slopes 2.444e-06
+  slopes from 0    : least part in x 2^-14, in y 2^-15 of a chart; least range of slopes 2.441e-04
+side 9864/1024: 2434449 last boxes, 45940 of them with slopes from 0; deepest 39 halvings
+  slopes above 0   : least part in x 2^-21, in y 2^-22 of a chart; least range of slopes 1.222e-06
+  slopes from 0    : least part in x 2^-13, in y 2^-13 of a chart; least range of slopes 2.441e-04

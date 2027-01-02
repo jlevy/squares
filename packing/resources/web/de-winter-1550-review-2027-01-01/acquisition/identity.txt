@@ -1,0 +1,65 @@
+head of origin when last fetched: 1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa
+pin: 1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa
+pin date, author and subject: 2027-01-01T23:23:55+01:00 | Joost de Winter | Add a proof that s(188) = 14 and raised lower bounds for 15 counts
+tree: 3ff79d1d0042db267cbff388c4a1dc8c5178ea5a
+commits to the pin: 157  files: 9661
+commits after the pin at origin: 0
+files the pin's commit adds or changes: 48
+  status      47 A
+  status       1 M
+        1 README.md
+       37 lower_bounds_jan01
+       10 s188_proof
+tree lower_bounds_jan01: ca54ad142b1ab607fc5a2b8624ade043e7fb8da2
+tree lower_bounds_jan01/tables: 746b1258807ef50b780e3ed03a1f45eccbc033cf
+tree lower_bounds_jan01/tests: c37c8894bd6164f87a82a045babd25e38a074e86
+tree s58_proof: 0eee047dcb26a71e93202cc7046a06891eddbb9d
+tree s188_proof: ec7aaca95967d922c50bb6527546becfc72235c6
+blob lower_bounds_jan01/verify.cpp: 60456dc6010b81f10add935cd9bccf1d768dc531
+blob s58_proof/verify.cpp: 4784a0795a78e9160d8775834d1fcfce23246cd7
+blob LICENSE: 17e795f2a70c232c04633f4d7318191f7c198abe  blob lower_bounds_jan01/LICENSE: 17e795f2a70c232c04633f4d7318191f7c198abe
+s188_proof has a verify.cpp of its own: no
+lines of s188_proof/README.md that name a program:
+  35:g++ -O3 -march=native -std=c++17 ../s58_proof/verify.cpp -o verify -lpthread
+  36:./verify data188.txt tree188.bin 2
+  43:| verify.cpp, g++ 13 | Linux cloud machine | 2 | 17,058,870 | 0 | 317 s |
+  44:| verify.cpp, clang | Linux cloud machine | 2 | 17,058,870 | 0 | 302 s |
+diff of s58_proof/verify.cpp against lower_bounds_jan01/verify.cpp: 37 26 (lines added, removed)
+files of lower_bounds_jan01 (bytes, SHA-256, path):
+  8 705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da lower_bounds_jan01/.gitattributes
+  1072 324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a lower_bounds_jan01/LICENSE
+  3941 4c76fb4a29d89d309b1dc40838f864cc361566527d8e8bb34feca71f6d60a0c2 lower_bounds_jan01/README.md
+  2893 ac28a62bfdff0817e5ab42e2330452046911c9e88abdec284b4883e227cb9e91 lower_bounds_jan01/SHA256SUMS
+  42010 1da5a272903a4d99b03350bc2ca254297e7f2f0bb2d82d67425cc8f599cd3867 lower_bounds_jan01/tables/37.dat
+  309669 e9563c7742fd2797cd484b0ca2b1f1473f0ae03854b8ba113030bb5dd8c0e41d lower_bounds_jan01/tables/37.tree
+  41019 9baec7ba365fd28d70cb5382071161eaffac788980975d61b9d4b707e77d08b2 lower_bounds_jan01/tables/39.dat
+  369006 c2500ae9887b7ecb0a27f45217daceafd401a0db75a9429a355bdb8abc4911b0 lower_bounds_jan01/tables/39.tree
+  72750 a9c3d67154e4cd467ca4f3fc35d23fde4e6dbf02c9501eafdb1da3001872109b lower_bounds_jan01/tables/50.dat
+  423807 e42762618548b3bc756c10c9b21f632b6813423daa2c79e6eadf9d96850f80cf lower_bounds_jan01/tables/50.tree
+  107580 0ca8750fa822bd12f458d41d0b9ac5f7c398fd5e267bfb2640a55675f7b392ec lower_bounds_jan01/tables/51.dat
+  747659 7a848b4c822b2325ba5f0a25f659af1fb3c90d8692b6f0755152115c757ff323 lower_bounds_jan01/tables/51.tree
+  63431 4ad8b4b74b575f23a511bf171e19c27190a582b61dc962e47ff0e10279d68ead lower_bounds_jan01/tables/65.dat
+  910535 974a4ad4cf7cb0f482ff3328e6bad56fa6297a048b1be14d22c06080528968e7 lower_bounds_jan01/tables/65.tree
+  78036 afef5034bb9bf915b186a51087f2663067f26140ff54f8c9a062d63e95d1f585 lower_bounds_jan01/tables/66.dat
+  692222 d1f45ba9ba665add2e6216597fb050adf4e70b43fab88634c739aa68b7dd4c5f lower_bounds_jan01/tables/66.tree
+  79925 3ccb9e75c66faf0dab2fac3149f6771047e883b7f8b7f3ca8c83ea46e5c094dc lower_bounds_jan01/tables/67.dat
+  964511 d9e5e7fd764da88dfd554015c1f9e294bb6e7e47e52011f839e2f4e8bfda9a72 lower_bounds_jan01/tables/67.tree
+  83814 b45d5cc703ec3d18a41ea2d494ffed8adefc0dacef8fe6de1226ca6f99a87d24 lower_bounds_jan01/tables/68.dat
+  883523 785db0e59a93022a76f958f16c7c1e73cf8876017264ff6baa0d7c13d0e63e81 lower_bounds_jan01/tables/68.tree
+  121116 622ad934e9ce35b7ce963461cb91596f196e0b969dd7ee6a7f2d649b93eb2c60 lower_bounds_jan01/tables/69.dat
+  995918 cb1251130985af8c8ee6dcfc4751f957316636ec89176b05b81fef0640f12008 lower_bounds_jan01/tables/69.tree
+  108184 8b9ba21d6bd3b3824157a76a0d1e0ff4f70bfdae08236523572d4ebd974c622c lower_bounds_jan01/tables/70.dat
+  894166 d7fb03f37c7c9b7b9dcfede86bcd1ed947a8c76506724974bbf5a43bceda63da lower_bounds_jan01/tables/70.tree
+  97024 c7de536791e75b319ce1173ae2cb2f525e6c447f5a47fb27da0ff1c2088e48d5 lower_bounds_jan01/tables/82.dat
+  983758 fc772a85047cc531de7e96d2ac314843ad030840d84a73b003d3c199506d2e22 lower_bounds_jan01/tables/82.tree
+  111896 cf9a448e0f85613d4310eaa7deb443acc58775c9d79a06b6a01f3bbb7fad6f3d lower_bounds_jan01/tables/83.dat
+  1096235 0230df7ecde9a698519e9cea12215f6cb35fd7829253ab832aca34d14cfe4c53 lower_bounds_jan01/tables/83.tree
+  73035 d5c65ab3fc390aa6fd549949be128d5e3928f91fbc53e7b5f11995a17ec4b947 lower_bounds_jan01/tables/84.dat
+  1183763 2bbd2744681c852f36e93e8a34616eca5c55847a926312a52e0f4ea0927dcdec lower_bounds_jan01/tables/84.tree
+  134077 21a24f6afb7f5eac51219d018019d96485ba31c0b28e9736b2cb945c1748cbb7 lower_bounds_jan01/tables/85.dat
+  1222802 ea7ca7b9f6909956762becbf3aa7f411f95e68f12a9aff4dec94eb575751ada5 lower_bounds_jan01/tables/85.tree
+  153378 3ab6703540017b44be4a08784a888f5f9f4206f557b2e269ee6b01dd116ba0ee lower_bounds_jan01/tables/86.dat
+  1192381 ad80963ab98455a0f39bf42e3fceed198be16f443dd69d62d9c006bb9e0a5997 lower_bounds_jan01/tables/86.tree
+  2397 4898f9b7ca62281c296b19a499a5110a33383b9478724b961ba08f9b95167811 lower_bounds_jan01/tests/boxes.cpp
+  3896 f5be25223841900944c437e006c9b9c55e466e35451bf8f0001470698f7cf0e0 lower_bounds_jan01/tests/random_tiles.py
+  25137 1ade434ee7094eeb356c2d1767275f51382337f1a29ed5cd6c1c4eacb8851b03 lower_bounds_jan01/verify.cpp

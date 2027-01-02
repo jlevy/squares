@@ -1,0 +1,10 @@
+command: r1550_cover cover rows-reversed.json --slab 1
+r1550_cover: n = 51, side = 7.55859375, threshold (rounded up) = 0.99935046200054756, rows = 1995
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 218860758335/4294967296; n * threshold = 51 * 675426/675865; M is below it
+  [PASS] range 1  [1/128, 1/64] fans | roots 24964 | certified 39576 | outside the wall 0 | evaluations 112636 | depth 22 | uncovered 0 | 42.9 s
+total: certified 39576, outside the wall 0, evaluations 112636, depth 22, uncovered 0
+NOTE: one range of slope only (--slab 1); this run does not decide coverage of the whole domain
+VERDICT: this range is covered
+exit: 0
+wall seconds: 42.9

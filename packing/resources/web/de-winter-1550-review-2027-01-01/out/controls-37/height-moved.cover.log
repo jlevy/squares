@@ -1,0 +1,11 @@
+command: r1550_cover cover height-moved.json --at 3.161873520232803 0.667931390390189 0.4842499887892 --max-fail 1
+r1550_cover: n = 37, side = 6.53125, threshold (rounded up) = 0.99667502200353087, rows = 774
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 4949542423/134217728; n * threshold = 37 * 193641/194287; M is below it
+  UNCOVERED depth 90 bound 0.996675021984: t [0.47978660464286805, 0.47978660510852933] x lo (3.1608319463957742, 3.1608319463957742) hi (3.1608319467177353, 3.1608319467177353) y lo (0.66708639637272427, 0.66708639637272427) hi (0.66708639653370483, 0.66708639653370483)
+  [FAIL] range 6  [1/4, 1/2]    grid | roots 1 | certified 97 | outside the wall 19 | evaluations 949 | depth 90 | uncovered 1 | 0.1 s
+total: certified 97, outside the wall 19, evaluations 949, depth 90, uncovered 1
+NOTE: some root boxes only (--at or --root); this run does not decide coverage of the whole domain
+VERDICT: NOT PROVED: at least one box could not be certified
+exit: 1
+wall seconds: 0.1

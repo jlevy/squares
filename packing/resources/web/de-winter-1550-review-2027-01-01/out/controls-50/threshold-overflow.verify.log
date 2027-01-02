@@ -1,0 +1,7 @@
+command: verify_gcc threshold-overflow.dat 50.tree 1
+side 7656/1024 = 7.4765625, 1323 rows, total weight 49.681689713, threshold 274877906944.000000000, quotient 0.000000000 is below 1
+110382 starting boxes, 902805 last boxes
+902805 boxes tested, 0 more after halving, 0 failed, 16 s
+PROVED: 1 unit squares do not fit in a square of side below 7656/1024 = 7.4765625
+exit: 0
+wall seconds: 15.8

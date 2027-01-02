@@ -1,0 +1,5 @@
+command: python3 -I r1550_mass.py malformed-cut-short.dat
+REFUSED when read: malformed-cut-short.dat: not enough values to unpack (expected 3, got 0)
+0 tables, 1 with a mass not below n theta or a malformed shape
+exit: 1
+wall seconds: 0.0

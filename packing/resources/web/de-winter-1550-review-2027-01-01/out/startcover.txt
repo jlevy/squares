@@ -1,0 +1,59 @@
+side 6688/1024: 2240 charts, 54661 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 128, by an L and a full group 17: COVERED
+n=37 exit=0
+side 6840/1024: 2246 charts, 92643 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 132, by an L and a full group 13: COVERED
+n=39 exit=0
+side 7656/1024: 2463 charts, 110382 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 132, by an L and a full group 13: COVERED
+n=50 exit=0
+side 7740/1024: 2425 charts, 192304 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 140, by an L and a full group 5: COVERED
+n=51 exit=0
+side 8648/1024: 2744 charts, 190195 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 136, by an L and a full group 9: COVERED
+n=65 exit=0
+side 8712/1024: 2841 charts, 143436 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 132, by an L and a full group 13: COVERED
+n=66 exit=0
+side 8780/1024: 2855 charts, 208354 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 136, by an L and a full group 9: COVERED
+n=67 exit=0
+side 8836/1024: 2891 charts, 212882 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 136, by an L and a full group 9: COVERED
+n=68 exit=0
+side 8904/1024: 2841 charts, 204916 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 136, by an L and a full group 9: COVERED
+n=69 exit=0
+side 8960/1024: 2780 charts, 83557 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 128, by an L and a full group 17: COVERED
+n=70 exit=0
+side 9632/1024: 2977 charts, 158028 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 132, by an L and a full group 13: COVERED
+n=82 exit=0
+side 9700/1024: 3082 charts, 171987 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 132, by an L and a full group 13: COVERED
+n=83 exit=0
+side 9752/1024: 3079 charts, 171198 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 132, by an L and a full group 13: COVERED
+n=84 exit=0
+side 9808/1024: 3109 charts, 172314 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 132, by an L and a full group 13: COVERED
+n=85 exit=0
+side 9864/1024: 3079 charts, 99374 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 128, by an L and a full group 17: COVERED
+n=86 exit=0
+--- altered dumps of the table for 37, each of which must not be shown to be covered
+one box removed: side 6688/1024: 2240 charts, 54660 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 128, by an L and a full group 0: NOT SHOWN TO BE COVERED
+one box removed:     the boxes of the range (0, 4294967296) are neither every pair nor an L
+one box removed:     slopes [0, 268435456] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one box removed:     slopes [268435456, 318767104] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one box removed:     slopes [318767104, 379584512] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one box removed:     slopes [379584512, 451936256] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one box removed:     slopes [451936256, 536870912] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one box removed:     slopes [536870912, 638582784] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one box removed:     slopes [638582784, 759169024] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one box removed:     slopes [759169024, 902823936] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one box removed:     slopes [902823936, 1073741824] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one part in x removed on one range: side 6688/1024: 2240 charts, 54653 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 127, by an L and a full group 17: NOT SHOWN TO BE COVERED
+one part in x removed on one range:     slopes [8589934592, 8933867520] / 2^40: not shown to be covered (1 ranges of boxes contain it)
+a wall line raised by 1/1024 on the first range above 1/128: side 6688/1024: 2240 charts, 54661 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 127, by an L and a full group 17: NOT SHOWN TO BE COVERED
+a wall line raised by 1/1024 on the first range above 1/128:     slopes [8589934592, 8933867520] / 2^40: not shown to be covered (1 ranges of boxes contain it)
+one range of slopes removed: side 6688/1024: 2240 charts, 54597 starting boxes in 145 ranges of slopes; 145 pieces of (0, 1], covered by one full group 127, by an L and a full group 17: NOT SHOWN TO BE COVERED
+one range of slopes removed:     slopes [8933867520, 9290383360] / 2^40: not shown to be covered (0 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096: side 6688/1024: 2240 charts, 54661 starting boxes in 146 ranges of slopes; 145 pieces of (0, 1], covered by one full group 128, by an L and a full group 0: NOT SHOWN TO BE COVERED
+one chart of the one-piece range shortened by 1/4096:     slopes [0, 268435456] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096:     slopes [268435456, 318767104] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096:     slopes [318767104, 379584512] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096:     slopes [379584512, 451936256] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096:     slopes [451936256, 536870912] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096:     slopes [536870912, 638582784] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096:     slopes [638582784, 759169024] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096:     slopes [759169024, 902823936] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096:     slopes [902823936, 1073741824] / 2^40: not shown to be covered (2 ranges of boxes contain it)
+one chart of the one-piece range shortened by 1/4096:     slopes [1073741824, 1277165568] / 2^40: not shown to be covered (2 ranges of boxes contain it)

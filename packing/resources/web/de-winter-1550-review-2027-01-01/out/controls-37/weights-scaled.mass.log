@@ -1,0 +1,12 @@
+command: python3 -I r1550_mass.py weights-scaled.dat
+n=37 side=6688/1024=6.5312500 rows=774 (no shift 192, shift 582, repeated 0) heights=47 pieces=47
+   M = 19769096827/536870912 = 36.822812309489
+   theta = 996675022/1000000000; n theta = 36.876975814000
+   n theta - M = 56794550906489/1048576000000000 = 5.416e-02 (positive: the mass is below n theta)
+   M / theta = 36.945655802, below n by 5.434e-02; least theta the mass allows = M / n = 0.995211143500
+   critical coordinates (heights and piece ends) 49, least gap 16/1024; (heights only) 49, least gap 16/1024
+   greatest weight 145505846/67108864, greatest shift 194/128, heights 48/1024 to 3344/1024, heights equal piece ends: True
+   42010 bytes, sha256 8dcc7f703b3123392a3c4a416d65c3f1838d972087e9a328829094f864ecc740, CRLF 0 of 779 line ends
+1 tables, 0 with a mass not below n theta or a malformed shape
+exit: 0
+wall seconds: 0.0

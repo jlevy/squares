@@ -1,0 +1,4 @@
+command: verify_gcc mass-equal.dat 37.tree 1
+side 6688/1024 = 6.5312500, 774 rows, total weight 36.876993179, threshold 0.996675491, quotient 37.000000000 is NOT below 37
+exit: 2
+wall seconds: 0.0

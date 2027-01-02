@@ -1,0 +1,90 @@
+side 6688/1024 = 6.5312500, 774 rows, total weight 36.876964740, threshold 0.996675022, quotient 36.999988890 is below 37
+54661 starting boxes, 646667 last boxes
+646667 boxes tested, 38 more after halving, 0 failed, 5 s
+PROVED: 37 unit squares do not fit in a square of side below 6688/1024 = 6.5312500
+n=37 wall=4.921 user=9.753 sys=0.020
+n=37 exit=0
+side 6840/1024 = 6.6796875, 781 rows, total weight 38.899028258, threshold 0.997411281, quotient 38.999988269 is below 39
+92643 starting boxes, 784332 last boxes
+784332 boxes tested, 50 more after halving, 0 failed, 5 s
+PROVED: 39 unit squares do not fit in a square of side below 6840/1024 = 6.6796875
+n=39 wall=5.249 user=10.404 sys=0.020
+n=39 exit=0
+side 7656/1024 = 7.4765625, 1323 rows, total weight 49.681689713, threshold 0.993634093, quotient 49.999984967 is below 50
+110382 starting boxes, 902805 last boxes
+902805 boxes tested, 64 more after halving, 0 failed, 9 s
+PROVED: 50 unit squares do not fit in a square of side below 7656/1024 = 7.4765625
+n=50 wall=8.715 user=17.255 sys=0.028
+n=50 exit=0
+side 7740/1024 = 7.5585938, 1995 rows, total weight 50.957491234, threshold 0.999350462, quotient 50.990611574 is below 51
+192304 starting boxes, 1591469 last boxes
+1591469 boxes tested, 88 more after halving, 0 failed, 21 s
+PROVED: 51 unit squares do not fit in a square of side below 7740/1024 = 7.5585938
+n=51 wall=21.453 user=42.440 sys=0.084
+n=51 exit=0
+side 8648/1024 = 8.4453125, 1188 rows, total weight 64.899504259, threshold 0.998454212, quotient 64.999980449 is below 65
+190195 starting boxes, 1916167 last boxes
+1916167 boxes tested, 230 more after halving, 0 failed, 11 s
+PROVED: 65 unit squares do not fit in a square of side below 8648/1024 = 8.4453125
+n=65 wall=11.254 user=21.853 sys=0.092
+n=65 exit=0
+side 8712/1024 = 8.5078125, 1477 rows, total weight 65.688063440, threshold 0.995273988, quotient 65.999980138 is below 66
+143436 starting boxes, 1456162 last boxes
+1456162 boxes tested, 136 more after halving, 0 failed, 12 s
+PROVED: 66 unit squares do not fit in a square of side below 8712/1024 = 8.5078125
+n=66 wall=12.544 user=19.677 sys=0.147
+n=66 exit=0
+side 8780/1024 = 8.5742188, 1516 rows, total weight 66.916217779, threshold 0.998749819, quotient 66.999979880 is below 67
+208354 starting boxes, 2033198 last boxes
+2033198 boxes tested, 44 more after halving, 0 failed, 15 s
+PROVED: 67 unit squares do not fit in a square of side below 8780/1024 = 8.5742188
+n=67 wall=15.427 user=26.894 sys=0.091
+n=67 exit=0
+side 8836/1024 = 8.6289062, 1562 rows, total weight 67.846191521, threshold 0.997738410, quotient 67.999979595 is below 68
+212882 starting boxes, 1873486 last boxes
+1873486 boxes tested, 230 more after halving, 0 failed, 13 s
+PROVED: 68 unit squares do not fit in a square of side below 8836/1024 = 8.6289062
+n=68 wall=13.384 user=26.401 sys=0.080
+n=68 exit=0
+side 8904/1024 = 8.6953125, 2282 rows, total weight 68.824661382, threshold 0.997459160, quotient 68.999979290 is below 69
+204916 starting boxes, 2094294 last boxes
+2094294 boxes tested, 194 more after halving, 0 failed, 21 s
+PROVED: 69 unit squares do not fit in a square of side below 8904/1024 = 8.6953125
+n=69 wall=20.742 user=39.659 sys=0.163
+n=69 exit=0
+side 8960/1024 = 8.7500000, 1988 rows, total weight 69.739320385, threshold 0.996276305, quotient 69.999978957 is below 70
+83557 starting boxes, 1830110 last boxes
+1830110 boxes tested, 166 more after halving, 0 failed, 18 s
+PROVED: 70 unit squares do not fit in a square of side below 8960/1024 = 8.7500000
+n=70 wall=18.260 user=33.602 sys=0.305
+n=70 exit=0
+side 9632/1024 = 9.4062500, 1789 rows, total weight 81.824188692, threshold 0.997856260, quotient 81.999975320 is below 82
+158028 starting boxes, 2046529 last boxes
+2046529 boxes tested, 190 more after halving, 0 failed, 15 s
+PROVED: 82 unit squares do not fit in a square of side below 9632/1024 = 9.4062500
+n=82 wall=15.452 user=30.579 sys=0.072
+n=82 exit=0
+side 9700/1024 = 9.4726562, 2130 rows, total weight 82.790378594, threshold 0.997474741, quotient 82.999975028 is below 83
+171987 starting boxes, 2278463 last boxes
+2278463 boxes tested, 282 more after halving, 0 failed, 18 s
+PROVED: 83 unit squares do not fit in a square of side below 9700/1024 = 9.4726562
+n=83 wall=18.603 user=36.764 sys=0.120
+n=83 exit=0
+side 9752/1024 = 9.5234375, 1379 rows, total weight 83.870477399, threshold 0.998458364, quotient 83.999974784 is below 84
+171198 starting boxes, 2453125 last boxes
+2453125 boxes tested, 250 more after halving, 0 failed, 14 s
+PROVED: 84 unit squares do not fit in a square of side below 9752/1024 = 9.5234375
+n=84 wall=13.965 user=27.494 sys=0.100
+n=84 exit=0
+side 9808/1024 = 9.5781250, 2620 rows, total weight 84.875508333, threshold 0.998535692, quotient 84.999974475 is below 85
+172314 starting boxes, 2531761 last boxes
+2531761 boxes tested, 310 more after halving, 0 failed, 23 s
+PROVED: 85 unit squares do not fit in a square of side below 9808/1024 = 9.5781250
+n=85 wall=22.864 user=45.272 sys=0.104
+n=85 exit=0
+side 9864/1024 = 9.6328125, 2919 rows, total weight 85.886903794, threshold 0.998685228, quotient 85.999974152 is below 86
+99374 starting boxes, 2434449 last boxes
+2434449 boxes tested, 288 more after halving, 0 failed, 25 s
+PROVED: 86 unit squares do not fit in a square of side below 9864/1024 = 9.6328125
+n=86 wall=25.666 user=50.907 sys=0.116
+n=86 exit=0

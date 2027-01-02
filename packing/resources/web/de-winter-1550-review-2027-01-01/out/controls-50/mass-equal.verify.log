@@ -1,0 +1,4 @@
+command: verify_gcc mass-equal.dat 50.tree 1
+side 7656/1024 = 7.4765625, 1323 rows, total weight 49.681758881, threshold 0.993635178, quotient 50.000000000 is NOT below 50
+exit: 2
+wall seconds: 0.0

@@ -1,0 +1,22 @@
+weight-lowered | coverage | weights lowered: row 182 by 1049053/67108864 | claim 0.996575021, threshold minus claim 1.000e-04
+weights-scaled | coverage | every weight multiplied by 0.998531614 and rounded down | claim 0.996574955, threshold minus claim 1.001e-04
+rows-removed | coverage | rows removed: [182] | claim 0.913883468, threshold minus claim 8.279e-02
+threshold-raised | coverage | threshold 998140532/1000000000 in place of 996675022/1000000000 | claim 0.998040531, threshold minus claim 1.000e-04
+shift-altered | coverage | row 408: value 4 of its 14 changed by 128/128 | claim 0.962311810, threshold minus claim 3.436e-02
+height-moved | coverage | height 12 moved by 4/1024 | claim 0.996388150, threshold minus claim 2.869e-04
+side-raised-1 | coverage | side 13378/2048, raised by 1/1024; rows where they were, one piece without rows added | claim 0.996622153, threshold minus claim 5.287e-05
+side-raised-4 | coverage | side 6692/1024, raised by 1/256; rows where they were, one piece without rows added | claim 0.972440532, threshold minus claim 2.423e-02
+mass-above | mass | row 27 weight raised by 915/67108864: mass minus n times the threshold is 4.537e-09 | 
+mass-equal | mass | threshold 522545/524288 (stated plus 4.693e-07); rows 0 and 1 raised by 5 and 4358 over 67108864: the mass is exactly n times the threshold | 
+threshold-overflow | false statement | n = 1, threshold 2^38/1: the statement that one unit square does not fit is false | 
+malformed-negative-weight | malformed | the weight of row 3 negated | 
+malformed-piece-out-of-range | malformed | row 3 names a piece that does not exist | 
+malformed-heights-not-increasing | malformed | heights 5 and 6 exchanged | 
+malformed-odd-side | malformed | SIDE raised by 1 with nothing else changed: odd, and not twice the last piece end | 
+malformed-u-not-power-of-two | malformed | U = 1000 | 
+malformed-cut-short | malformed | the last line (n and the threshold) cut off | 
+malformed-not-an-integer | malformed | the weight of the first row written as 23591.5 | 
+malformed-trailing | strictness probe | three integers after the threshold | 
+rows-reversed | should be accepted | the rows in reverse order; the same table | 
+tree-done | tree | a tree of the same length that says done at every box | 
+tree-empty | tree | an empty tree | 

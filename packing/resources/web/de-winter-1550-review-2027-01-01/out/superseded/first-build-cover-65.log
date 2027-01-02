@@ -1,0 +1,13 @@
+r1550_cover: n = 65, side = 8.4453125, threshold (rounded up) = 0.99845421200091622, rows = 1188
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 4355332005/67108864; n * threshold = 65 * 919789/921213; M is below it
+  [PASS] range 1  [1/128, 1/64] fans | roots 24964 | certified 46463 | outside the wall 0 | evaluations 153958 | depth 21 | uncovered 0 | 30.4 s
+  [PASS] range 2  [1/64, 1/32]  fans | roots 24964 | certified 41038 | outside the wall 15 | evaluations 121498 | depth 26 | uncovered 0 | 19.8 s
+  [PASS] range 3  [1/32, 1/16]  fans | roots 24964 | certified 42718 | outside the wall 2 | evaluations 131500 | depth 29 | uncovered 0 | 24.9 s
+  [PASS] range 4  [1/16, 1/8]   fans | roots 24964 | certified 53523 | outside the wall 13 | evaluations 196396 | depth 26 | uncovered 0 | 43.4 s
+  [PASS] range 5  [1/8, 1/4]    grid | roots 64 | certified 34139 | outside the wall 3 | evaluations 204532 | depth 30 | uncovered 0 | 35.3 s
+  [PASS] range 6  [1/4, 1/2]    grid | roots 64 | certified 56754 | outside the wall 69 | evaluations 340618 | depth 30 | uncovered 0 | 61.4 s
+  [PASS] range 7  [1/2, 1]      grid | roots 64 | certified 122843 | outside the wall 41 | evaluations 736984 | depth 29 | uncovered 0 | 142.0 s
+Terminated
+time: real 434.201 user 433.847 sys 0.012
+exit: 143

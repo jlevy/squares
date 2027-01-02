@@ -1,0 +1,7 @@
+command: r1550_driver at 37.dat 45 3.161873520232803 0.667931390390189 0.4842499887892
+r1550_driver search: side 6688/1024, 774 rows, n 37, threshold 996675022/1000000000, mass below n times the threshold, depth 45
+54661 starting boxes, 1 of them tried, 981 boxes tested
+NOTE: only the starting boxes that hold the tile (3.161873520233, 0.667931390390, 0.484249988789); this run does not decide the table
+the starting boxes tried are certified
+exit: 0
+wall seconds: 0.2

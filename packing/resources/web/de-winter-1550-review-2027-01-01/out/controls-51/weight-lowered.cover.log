@@ -1,0 +1,11 @@
+command: r1550_cover cover weight-lowered.json --at 2.866577074412817 0.699775555272936 0.746525969838915 --max-fail 1
+r1550_cover: n = 51, side = 7.55859375, threshold (rounded up) = 0.99935046200054756, rows = 1995
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 218850409087/4294967296; n * threshold = 51 * 675426/675865; M is below it
+  UNCOVERED depth 90 bound 0.999350462000: t [0.72468926571309567, 0.72468926664441824] x lo (2.8105592726706732, 2.8105592726706732) hi (2.8105592727661133, 2.8105592727661133) y lo (0.69826631600244582, 0.69826631600244582) hi (0.69826631676596663, 0.69826631676596663)
+  [FAIL] range 7  [1/2, 1]      grid | roots 1 | certified 180 | outside the wall 18 | evaluations 1375 | depth 90 | uncovered 1 | 0.3 s
+total: certified 180, outside the wall 18, evaluations 1375, depth 90, uncovered 1
+NOTE: some root boxes only (--at or --root); this run does not decide coverage of the whole domain
+VERDICT: NOT PROVED: at least one box could not be certified
+exit: 1
+wall seconds: 0.3

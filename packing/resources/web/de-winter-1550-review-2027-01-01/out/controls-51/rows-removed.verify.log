@@ -1,0 +1,7 @@
+command: verify_gcc rows-removed.dat 51.tree 1
+side 7740/1024 = 7.5585938, 1994 rows, total weight 50.583940838, threshold 0.999350462, quotient 50.616818385 is below 51
+192304 starting boxes, 1591469 last boxes
+1591469 boxes tested, 2700644 more after halving, 158653 failed, 103 s
+NOT PROVED
+exit: 5
+wall seconds: 102.9

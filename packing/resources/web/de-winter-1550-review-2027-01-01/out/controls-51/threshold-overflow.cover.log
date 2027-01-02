@@ -1,0 +1,4 @@
+command: r1550_cover cover threshold-overflow.json --first --max-fail 1
+REFUSED: header out of range
+exit: 2
+wall seconds: 0.0

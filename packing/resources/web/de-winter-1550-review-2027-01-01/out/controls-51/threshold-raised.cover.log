@@ -1,0 +1,11 @@
+command: r1550_cover cover threshold-raised.json --at 2.866577074412817 0.699775555272936 0.746525969838915 --max-fail 1
+r1550_cover: n = 51, side = 7.55859375, threshold (rounded up) = 0.99965166504110359, rows = 1995
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 218860758335/4294967296; n * threshold = 51 * 14349/14354; M is below it
+  UNCOVERED depth 90 bound 0.999651665039: t [0.72468919493258, 0.72468919586390257] x lo (2.8105592725752331, 2.8105592725752331) hi (2.8105592727661133, 2.8105592727661133) y lo (0.69826631065780021, 0.69826631065780021) hi (0.69826631103956061, 0.69826631103956061)
+  [FAIL] range 7  [1/2, 1]      grid | roots 1 | certified 179 | outside the wall 18 | evaluations 1375 | depth 90 | uncovered 1 | 0.4 s
+total: certified 179, outside the wall 18, evaluations 1375, depth 90, uncovered 1
+NOTE: some root boxes only (--at or --root); this run does not decide coverage of the whole domain
+VERDICT: NOT PROVED: at least one box could not be certified
+exit: 1
+wall seconds: 0.3

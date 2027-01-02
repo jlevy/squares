@@ -1,0 +1,12 @@
+command: python3 -I r1550_mass.py rows-removed.dat
+n=50 side=7656/1024=7.4765625 rows=1322 (no shift 242, shift 1080, repeated 0) heights=52 pieces=52
+   M = 105720822641/2147483648 = 49.230094366241
+   theta = 993634093/1000000000; n theta = 49.681704650000
+   n theta - M = 75767632784419/167772160000000 = 4.516e-01 (positive: the mass is below n theta)
+   M / theta = 49.545496389, below n by 4.545e-01; least theta the mass allows = M / n = 0.984601887325
+   critical coordinates (heights and piece ends) 54, least gap 8/1024; (heights only) 54, least gap 8/1024
+   greatest weight 135024593/67108864, greatest shift 180/128, heights 48/1024 to 3828/1024, heights equal piece ends: True
+   72707 bytes, sha256 44ce6e084fbbbb01dc6e0fe78c1606cb203ac2ef8fade30b6f2df502339bc452, CRLF 0 of 1327 line ends
+1 tables, 0 with a mass not below n theta or a malformed shape
+exit: 0
+wall seconds: 0.0

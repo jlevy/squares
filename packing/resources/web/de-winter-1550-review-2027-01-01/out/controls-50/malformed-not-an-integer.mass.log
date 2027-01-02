@@ -1,0 +1,5 @@
+command: python3 -I r1550_mass.py malformed-not-an-integer.dat
+REFUSED when read: malformed-not-an-integer.dat: malformed-not-an-integer.dat: not an integer: '7036.5'
+0 tables, 1 with a mass not below n theta or a malformed shape
+exit: 1
+wall seconds: 0.0
