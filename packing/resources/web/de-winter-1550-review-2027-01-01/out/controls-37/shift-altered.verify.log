@@ -1,0 +1,7 @@
+command: verify_gcc shift-altered.dat 37.tree 1
+side 6688/1024 = 6.5312500, 774 rows, total weight 36.876964740, threshold 0.996675022, quotient 36.999988890 is below 37
+54661 starting boxes, 646667 last boxes
+646667 boxes tested, 540367 more after halving, 40168 failed, 14 s
+NOT PROVED
+exit: 5
+wall seconds: 14.0

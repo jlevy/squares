@@ -7316,3 +7316,115 @@ repositories:
       --count`, `git diff --shortstat`, `--name-status` and `--name-only` from a0fc8e9
       to a167c8d, a count of matching lines of that diff, and `git rev-parse` of the
       trees. Not imported, nothing retained, nothing run.
+  # The first records lane of 2 January 2027 (lane-rec0102a, think-1kag, under think-pinx),
+  # which entered issues 1552 and 1553 at triage pending: the reads of main through #1551
+  # and of Mira-Cult/math through three more commits of logic.
+  - url: https://github.com/jlevy/squares
+    read_through: 97e21b52f3db6fd44bf1d622ed26e6d36fb2f3db
+    read_on: '2027-01-02'
+    note: >-
+      Main through #1551: the five commits past the f2d21db0b5 read (four by Claude, one
+      by Joshua Levy), whose first-parent history is one merge. #1551 (97e21b52f3,
+      23:46:58Z on 1 January 2027) adds the entries of #1549 and #1550 to the requests
+      record at triage pending, moves read_through on the entry of #1278 to its author's
+      comment of 1 January with a note, adds watch reads of main through #1548, of
+      JoostdeWinter/square-packing at 1b8f600 and of Mira-Cult/math through a167c8d, and
+      its release record: 3 files, 788 lines added and 1 removed
+      (packing/campaign/result-requests.yaml 654 and 1,
+      packing/campaign/intake-watch.yaml 109 and none, and
+      packing/release-records/no-public-change/2027-01-01-lane-rec0101e-issues-1549-1550-and-1278-comment.yaml
+      25 and none). results.yaml, the frontier files, the case records, the evidence and
+      verifiers.yaml are unchanged, and none of the commits carries a report from
+      outside the project that the record lacks. Nothing to import. Read by `git log
+      --first-parent`, `git rev-list --count`, `git diff --shortstat` and `--numstat`
+      from f2d21db0b5 to 97e21b52f3.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 585965d071748bb2b472401203e72bc8a054d199
+    read_on: '2027-01-02'
+    bead: think-x05n
+    note: >-
+      Three commits past the a167c8d read, which is the parent of the first, all by
+      mira-aegis and none a merge: beefda8 (01:33:51Z on 2 January 2027, 17:33:51 on 1
+      January at −08:00, "Add verified ordinal analysis proof sources for the
+      prepublication edition"), 41c50d1 (01:37:00Z, "Prepare public ordinal analysis
+      edition and exact theorem-to-source companions") and the head 585965d (01:40:07Z,
+      "Publish revised finite-order arithmetic ordinal analysis edition and rendered
+      articles"). By `git diff --shortstat` they change 91 files, 12,398 lines added and
+      1,476 removed, 56 of them new and 35 modified: 60 under lean/ (40 in
+      ordinal-analysis-adapters, 7 in laver-ordinal-mathlib, 6 in typed-query-calculus,
+      4 in parameter-free-readers, 3 in ordinal-analysis) and 31 under
+      notes/logic/arithmetic-clock-calibration/ordinal-analysis-edition/, ten of those
+      PDFs: seven article manuscripts, a formalization supplement, a front matter and
+      the assembled edition, on ordinal analysis and arithmetic clock calibration by
+      their paths and titles. That is proof theory, with nothing for this record: no
+      changed path is under notes/geometry/, and no changed path's name matches "pack",
+      "cover", "square", "tiling" or "geometr". Outside the PDFs, the changed lines of
+      the diff hold "unit square", "squares", "tiling", "rectangle" and "covering"
+      nowhere; "packing" in 3, numerical induction "for packing" and the repacking of a
+      typed draw; "square" in 5, two of square-zero rows and three of omega-squared; and
+      "geometr" in 2, both the LaTeX geometry package. The PDFs' text was not read. The
+      trees of notes/geometry/ (cbd0229) and of notes/geometry/unit-square-packing-18/
+      (e312d2e) are as at the reads above, so the source of T-383 and of the seven-tilt
+      layout whose import think-x05n owns is unchanged. No bound changes. One read: the
+      repository pushes several times an hour, and a later head is left to the next
+      sweep. Read from a blobless clone made without a checkout, by `git ls-remote` at
+      03:03Z, `git log`, `git diff --shortstat`, `--name-status` and `--name-only` from
+      a167c8d to 585965d, a count of matching lines of that diff, and `git rev-parse` of
+      the trees. Not imported, nothing retained, nothing run.
+  # The second records lane of 2 January 2027 (lane-rec0102b, think-o1ae, under think-pinx),
+  # which recorded the review of issue 1550 and the comment of 03:37Z on issue 1552 on
+  # their entries: the read of main through #1556.
+  - url: https://github.com/jlevy/squares
+    read_through: 79ad2962000faac3124bc1cd4b29d87236164fda
+    read_on: '2027-01-02'
+    note: >-
+      Main through #1556: the nine commits past the 97e21b52f3 read (six by Claude, three
+      by Joshua Levy), whose first-parent history is three merges. #1554 (b7a92c756d,
+      03:48:49Z on 2 January 2027) adds the entries of #1552 and #1553 to the requests
+      record at triage pending, watch reads of main through #1551 and of Mira-Cult/math
+      through 585965d, and its release record: 3 files, 564 lines added and none removed
+      (packing/campaign/result-requests.yaml 486, packing/campaign/intake-watch.yaml 55,
+      and
+      packing/release-records/no-public-change/2027-01-02-lane-rec0102a-issues-1552-1553.yaml
+      23). #1555 (cbac03af9b, 03:56:00Z) adds the stage 4 review of #1550,
+      docs/project/reviews/review-2027-01-01-de-winter-1550-fifteen-lower-bounds.md (887
+      lines), and its packet, packing/resources/web/de-winter-1550-review-2027-01-01/
+      (327 files): 328 files, 25,585 lines added and none removed. The review changes no
+      register, evidence or verifier entry and no row of the requests record; the same
+      pull request that adds this read records it on the entry of #1550. Its finding F5,
+      that the checking program main retains for #1485 accepts a table edited to an
+      out-of-range threshold, which the registered tables do not state, concerns T-576
+      to T-578 and is a question for the owner in the review, not an import. #1556
+      (79ad296200, 04:20:38Z) adds the stage 4 review of #1553,
+      docs/project/reviews/review-2027-01-02-fleck-1553-s266-upper-bound.md (448 lines),
+      and its packet, packing/resources/web/fleck-1553-review-2027-01-02/ (16 files): 17
+      files, 2,090 lines added and none removed. It changes no row of the requests
+      record, and the entry of #1553 does not yet record it: that is owed by a records
+      lane and was reported to the coordinator, not done in this read. results.yaml, the frontier files, the case records, the evidence and
+      verifiers.yaml are unchanged, and none of the commits carries a report from
+      outside the project that the record lacks. Nothing to import. Read by `git log
+      --first-parent`, `git rev-list --count`, `git diff --shortstat` and `--numstat`
+      from 97e21b52f3 to 79ad296200.
+  # The third records lane of 2 January 2027 (lane-rec0102c), which recorded the review of
+  # issue 1553 on its entry and the review's interval check of the 266 file on the entry
+  # of issue 1552: the read of main through #1557.
+  - url: https://github.com/jlevy/squares
+    read_through: 8ca00986902330265d9dfab7600e041858102901
+    read_on: '2027-01-02'
+    note: >-
+      Main through #1557: the eight commits past the 79ad296200 read (seven by Claude,
+      one by Joshua Levy), whose first-parent history is one merge. #1557 (8ca0098690,
+      05:01:57Z on 2 January 2027) records the stage 4 review of #1550 on that issue's
+      entry of the requests record, in its summary, its 15 not-registered reasons and
+      its notes; reads the author's comment of 03:37:48Z on #1552 into that entry,
+      moving its read_through; adds the watch read of main through #1556; and adds its
+      release record: 3 files, 587 lines added and 76 removed
+      (packing/campaign/result-requests.yaml 527 and 76,
+      packing/campaign/intake-watch.yaml 34 and none, and
+      packing/release-records/no-public-change/2027-01-02-lane-rec0102b-review-1550-and-1552-comment.yaml
+      26 and none). results.yaml, the frontier files, the case records, the evidence and
+      verifiers.yaml are unchanged, and none of the commits carries a report from
+      outside the project that the record lacks. The review of #1553 that #1556 added is
+      recorded on the entry of #1553 by the same pull request that adds this read.
+      Nothing to import. Read by `git log --first-parent`, `git rev-list --count`, `git
+      diff --shortstat` and `--numstat` from 79ad296200 to 8ca0098690.

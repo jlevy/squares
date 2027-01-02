@@ -1,0 +1,7 @@
+command: r1550_driver at weight-lowered.dat 24 3.161873520232803 0.667931390390189 0.4842499887892
+r1550_driver search: side 6688/1024, 774 rows, n 37, threshold 996675022/1000000000, mass below n times the threshold, depth 24
+54661 starting boxes, 1 of them tried, 268 boxes tested
+NOTE: only the starting boxes that hold the tile (3.161873520233, 0.667931390390, 0.484249988789); this run does not decide the table
+NOT PROVED: starting box 6776 is not certified to depth 24: slopes [0.480054855, 0.500000000], x chart (0.578495130 + 0.185 t, 3.265625000 + 0.000 t) part [0.8750, 1.0000], y chart (0.578495130 + 0.185 t, 3.265625000 + 0.000 t) part [0.0000, 0.1250]
+exit: 5
+wall seconds: 0.0

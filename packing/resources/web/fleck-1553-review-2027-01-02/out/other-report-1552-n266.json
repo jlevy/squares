@@ -1,0 +1,19 @@
+{
+  "file_sha256": "2b8eee153e7bafa276a763a8b5fee473670e804dda6964e0c2e1cdc721b5ef1e",
+  "n": 266,
+  "rows": 266,
+  "stated_L": "16.820400878350473",
+  "pairs_within_reach": 829,
+  "pairs_not_shown_disjoint": 0,
+  "least_gap_lower_end": "2.0866125655851350575e-14",
+  "least_gap_pair_rows": [
+    70,
+    75
+  ],
+  "corner_min_lower_ends": [
+    "1.990384339154180124371412e-15",
+    "1.953495925512931047162629e-15"
+  ],
+  "extent_upper_end": "16.82040087835046977649165",
+  "extent_minus_stated_L": "-3.223508346e-15"
+}

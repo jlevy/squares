@@ -1,0 +1,11 @@
+command: r1550_cover cover shift-altered.json --at 2.866577074412817 0.699775555272936 0.746525969838915 --max-fail 1
+r1550_cover: n = 51, side = 7.55859375, threshold (rounded up) = 0.99935046200054756, rows = 1995
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 218860758335/4294967296; n * threshold = 51 * 675426/675865; M is below it
+  UNCOVERED depth 90 bound 0.999350461711: t [0.5, 0.50000000093132258] x lo (2.643293372444191, 2.643293372444191) hi (2.6432933726350712, 2.6432933726350712) y lo (0.67082039296451513, 0.67082039296451513) hi (0.67082039334627553, 0.67082039334627553)
+  [FAIL] range 7  [1/2, 1]      grid | roots 1 | certified 18 | outside the wall 18 | evaluations 559 | depth 90 | uncovered 1 | 0.2 s
+total: certified 18, outside the wall 18, evaluations 559, depth 90, uncovered 1
+NOTE: some root boxes only (--at or --root); this run does not decide coverage of the whole domain
+VERDICT: NOT PROVED: at least one box could not be certified
+exit: 1
+wall seconds: 0.1

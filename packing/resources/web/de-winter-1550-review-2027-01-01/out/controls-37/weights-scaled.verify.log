@@ -1,0 +1,7 @@
+command: verify_gcc weights-scaled.dat 37.tree 1
+side 6688/1024 = 6.5312500, 774 rows, total weight 36.822812309, threshold 0.996675022, quotient 36.945655802 is below 37
+54661 starting boxes, 646667 last boxes
+646667 boxes tested, 369179 more after halving, 1475 failed, 15 s
+NOT PROVED
+exit: 5
+wall seconds: 14.7

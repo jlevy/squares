@@ -1,0 +1,4 @@
+command: verify_gcc mass-above.dat 51.tree 1
+side 7740/1024 = 7.5585938, 1995 rows, total weight 50.966873570, threshold 0.999350462, quotient 51.000000008 is NOT below 51
+exit: 2
+wall seconds: 0.0

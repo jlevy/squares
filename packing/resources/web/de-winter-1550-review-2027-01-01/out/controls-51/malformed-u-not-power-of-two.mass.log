@@ -1,0 +1,13 @@
+command: python3 -I r1550_mass.py malformed-u-not-power-of-two.dat
+n=51 side=7740/1000=7.7400000 rows=1995 (no shift 452, shift 1543, repeated 0) heights=52 pieces=52
+   M = 43772151667/838860800 = 52.180471023321
+   theta = 999350462/1000000000; n theta = 50.966873562000
+   n theta - M = -79534323225143/65536000000000 = -1.214e+00 (NOT positive)
+   M / theta = 52.214386251, below n by -1.214e+00; least theta the mass allows = M / n = 1.023146490653
+   critical coordinates (heights and piece ends) 92, least gap 6/1000; (heights only) 92, least gap 6/1000
+   greatest weight 130157889/67108864, greatest shift 188/128, heights 48/1000 to 3870/1000, heights equal piece ends: True
+   107580 bytes, sha256 1869d96c1523f9000c520561a851ff3fd2a6b0b13649e6194360e76c87cbc010, CRLF 0 of 2000 line ends
+   PROBLEMS: U is not a power of two
+1 tables, 1 with a mass not below n theta or a malformed shape
+exit: 1
+wall seconds: 0.0

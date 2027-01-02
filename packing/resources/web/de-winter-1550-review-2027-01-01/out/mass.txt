@@ -1,0 +1,121 @@
+n=37 side=6688/1024=6.5312500 rows=774 (no shift 192, shift 582, repeated 0) heights=47 pieces=47
+   M = 4949542423/134217728 = 36.876964740455
+   theta = 996675022/1000000000; n theta = 36.876975814000
+   n theta - M = 2902863341/262144000000000 = 1.107e-05 (positive: the mass is below n theta)
+   M / theta = 36.999988890, below n by 1.111e-05; least theta the mass allows = M / n = 0.996674722715
+   critical coordinates (heights and piece ends) 49, least gap 16/1024; (heights only) 49, least gap 16/1024
+   greatest weight 145719820/67108864, greatest shift 194/128, heights 48/1024 to 3344/1024, heights equal piece ends: True
+   42010 bytes, sha256 1da5a272903a4d99b03350bc2ca254297e7f2f0bb2d82d67425cc8f599cd3867, CRLF 0 of 779 line ends
+n=39 side=6840/1024=6.6796875 rows=781 (no shift 273, shift 508, repeated 0) heights=48 pieces=48
+   M = 20883756777/536870912 = 38.899028258398
+   theta = 997411281/1000000000; n theta = 38.899039959000
+   n theta - M = 12268970259/1048576000000000 = 1.170e-05 (positive: the mass is below n theta)
+   M / theta = 38.999988269, below n by 1.173e-05; least theta the mass allows = M / n = 0.997410980985
+   critical coordinates (heights and piece ends) 49, least gap 12/1024; (heights only) 49, least gap 12/1024
+   greatest weight 142285349/67108864, greatest shift 178/128, heights 48/1024 to 3420/1024, heights equal piece ends: True
+   41019 bytes, sha256 9baec7ba365fd28d70cb5382071161eaffac788980975d61b9d4b707e77d08b2, CRLF 0 of 786 line ends
+n=50 side=7656/1024=7.4765625 rows=1323 (no shift 243, shift 1080, repeated 0) heights=52 pieces=52
+   M = 106690616263/2147483648 = 49.681689712685
+   theta = 993634093/1000000000; n theta = 49.681704650000
+   n theta - M = 2506065669/167772160000000 = 1.494e-05 (positive: the mass is below n theta)
+   M / theta = 49.999984967, below n by 1.503e-05; least theta the mass allows = M / n = 0.993633794254
+   critical coordinates (heights and piece ends) 54, least gap 8/1024; (heights only) 54, least gap 8/1024
+   greatest weight 135024593/67108864, greatest shift 180/128, heights 48/1024 to 3828/1024, heights equal piece ends: True
+   72750 bytes, sha256 a9c3d67154e4cd467ca4f3fc35d23fde4e6dbf02c9501eafdb1da3001872109b, CRLF 0 of 1328 line ends
+n=51 side=7740/1024=7.5585938 rows=1995 (no shift 452, shift 1543, repeated 0) heights=52 pieces=52
+   M = 218860758335/4294967296 = 50.957491233712
+   theta = 999350462/1000000000; n theta = 50.966873562000
+   n theta - M = 78704674134821/8388608000000000 = 9.382e-03 (positive: the mass is below n theta)
+   M / theta = 50.990611574, below n by 9.388e-03; least theta the mass allows = M / n = 0.999166494779
+   critical coordinates (heights and piece ends) 54, least gap 2/1024; (heights only) 54, least gap 2/1024
+   greatest weight 130157889/67108864, greatest shift 188/128, heights 48/1024 to 3870/1024, heights equal piece ends: True
+   107580 bytes, sha256 0ca8750fa822bd12f458d41d0b9ac5f7c398fd5e267bfb2640a55675f7b392ec, CRLF 0 of 2000 line ends
+n=65 side=8648/1024=8.4453125 rows=1188 (no shift 452, shift 736, repeated 0) heights=61 pieces=61
+   M = 4355332005/67108864 = 64.899504259229
+   theta = 998454212/1000000000; n theta = 64.899523780000
+   n theta - M = 511725307/26214400000000 = 1.952e-05 (positive: the mass is below n theta)
+   M / theta = 64.999980449, below n by 1.955e-05; least theta the mass allows = M / n = 0.998453911680
+   critical coordinates (heights and piece ends) 61, least gap 4/1024; (heights only) 61, least gap 4/1024
+   greatest weight 118453461/67108864, greatest shift 164/128, heights 48/1024 to 4324/1024, heights equal piece ends: True
+   63431 bytes, sha256 4ad8b4b74b575f23a511bf171e19c27190a582b61dc962e47ff0e10279d68ead, CRLF 1193 of 1193 line ends
+n=66 side=8712/1024=8.5078125 rows=1477 (no shift 594, shift 883, repeated 0) heights=61 pieces=61
+   M = 70532021053/1073741824 = 65.688063439913
+   theta = 995273988/1000000000; n theta = 65.688083208000
+   n theta - M = 41456682991/2097152000000000 = 1.977e-05 (positive: the mass is below n theta)
+   M / theta = 65.999980138, below n by 1.986e-05; least theta the mass allows = M / n = 0.995273688484
+   critical coordinates (heights and piece ends) 63, least gap 8/1024; (heights only) 63, least gap 8/1024
+   greatest weight 138808850/67108864, greatest shift 164/128, heights 48/1024 to 4356/1024, heights equal piece ends: True
+   78036 bytes, sha256 afef5034bb9bf915b186a51087f2663067f26140ff54f8c9a062d63e95d1f585, CRLF 1482 of 1482 line ends
+n=67 side=8780/1024=8.5742188 rows=1516 (no shift 646, shift 870, repeated 0) heights=61 pieces=61
+   M = 287402966931/4294967296 = 66.916217778577
+   theta = 998749819/1000000000; n theta = 66.916237873000
+   n theta - M = 168564241409/8388608000000000 = 2.009e-05 (positive: the mass is below n theta)
+   M / theta = 66.999979880, below n by 2.012e-05; least theta the mass allows = M / n = 0.998749519083
+   critical coordinates (heights and piece ends) 63, least gap 6/1024; (heights only) 63, least gap 6/1024
+   greatest weight 118256618/67108864, greatest shift 164/128, heights 48/1024 to 4390/1024, heights equal piece ends: True
+   79925 bytes, sha256 3ccb9e75c66faf0dab2fac3149f6771047e883b7f8b7f3ca8c83ea46e5c094dc, CRLF 1521 of 1521 line ends
+n=68 side=8836/1024=8.6289062 rows=1562 (no shift 554, shift 1008, repeated 0) heights=62 pieces=62
+   M = 145698586871/2147483648 = 67.846191521268
+   theta = 997738410/1000000000; n theta = 67.846211880000
+   n theta - M = 17078141929/838860800000000 = 2.036e-05 (positive: the mass is below n theta)
+   M / theta = 67.999979595, below n by 2.040e-05; least theta the mass allows = M / n = 0.997738110607
+   critical coordinates (heights and piece ends) 64, least gap 4/1024; (heights only) 64, least gap 4/1024
+   greatest weight 155049480/67108864, greatest shift 164/128, heights 48/1024 to 4418/1024, heights equal piece ends: True
+   83814 bytes, sha256 b45d5cc703ec3d18a41ea2d494ffed8adefc0dacef8fe6de1226ca6f99a87d24, CRLF 1567 of 1567 line ends
+n=69 side=8904/1024=8.6953125 rows=2282 (no shift 844, shift 1438, repeated 0) heights=62 pieces=62
+   M = 73899917449/1073741824 = 68.824661382474
+   theta = 997459160/1000000000; n theta = 68.824682040000
+   n theta - M = 8664394391/419430400000000 = 2.066e-05 (positive: the mass is below n theta)
+   M / theta = 68.999979290, below n by 2.071e-05; least theta the mass allows = M / n = 0.997458860616
+   critical coordinates (heights and piece ends) 63, least gap 4/1024; (heights only) 63, least gap 4/1024
+   greatest weight 149455530/67108864, greatest shift 166/128, heights 48/1024 to 4452/1024, heights equal piece ends: True
+   121116 bytes, sha256 622ad934e9ce35b7ce963461cb91596f196e0b969dd7ee6a7f2d649b93eb2c60, CRLF 2287 of 2287 line ends
+n=70 side=8960/1024=8.7500000 rows=1988 (no shift 628, shift 1360, repeated 0) heights=62 pieces=62
+   M = 74882025075/1073741824 = 69.739320385270
+   theta = 996276305/1000000000; n theta = 69.739341350000
+   n theta - M = 1758649033/83886080000000 = 2.096e-05 (positive: the mass is below n theta)
+   M / theta = 69.999978957, below n by 2.104e-05; least theta the mass allows = M / n = 0.996276005504
+   critical coordinates (heights and piece ends) 61, least gap 16/1024; (heights only) 61, least gap 16/1024
+   greatest weight 139063103/67108864, greatest shift 193/128, heights 48/1024 to 4480/1024, heights equal piece ends: True
+   108184 bytes, sha256 8b9ba21d6bd3b3824157a76a0d1e0ff4f70bfdae08236523572d4ebd974c622c, CRLF 1993 of 1993 line ends
+n=82 side=9632/1024=9.4062500 rows=1789 (no shift 578, shift 1211, repeated 0) heights=65 pieces=65
+   M = 43929026807/536870912 = 81.824188692495
+   theta = 997856260/1000000000; n theta = 81.824213320000
+   n theta - M = 5164762089/209715200000000 = 2.463e-05 (positive: the mass is below n theta)
+   M / theta = 81.999975320, below n by 2.468e-05; least theta the mass allows = M / n = 0.997855959665
+   critical coordinates (heights and piece ends) 66, least gap 8/1024; (heights only) 66, least gap 8/1024
+   greatest weight 156764663/67108864, greatest shift 164/128, heights 48/1024 to 4816/1024, heights equal piece ends: True
+   97024 bytes, sha256 c7de536791e75b319ce1173ae2cb2f525e6c447f5a47fb27da0ff1c2088e48d5, CRLF 1794 of 1794 line ends
+n=83 side=9700/1024=9.4726562 rows=2130 (no shift 894, shift 1236, repeated 0) heights=66 pieces=66
+   M = 355581968485/4294967296 = 82.790378594073
+   theta = 997474741/1000000000; n theta = 82.790403503000
+   n theta - M = 208951228199/8388608000000000 = 2.491e-05 (positive: the mass is below n theta)
+   M / theta = 82.999975028, below n by 2.497e-05; least theta the mass allows = M / n = 0.997474440892
+   critical coordinates (heights and piece ends) 68, least gap 12/1024; (heights only) 68, least gap 12/1024
+   greatest weight 141174064/67108864, greatest shift 171/128, heights 48/1024 to 4850/1024, heights equal piece ends: True
+   111896 bytes, sha256 cf9a448e0f85613d4310eaa7deb443acc58775c9d79a06b6a01f3bbb7fad6f3d, CRLF 2135 of 2135 line ends
+n=84 side=9752/1024=9.5234375 rows=1379 (no shift 596, shift 783, repeated 0) heights=66 pieces=66
+   M = 180110478765/2147483648 = 83.870477399323
+   theta = 998458364/1000000000; n theta = 83.870502576000
+   n theta - M = 105598636479/4194304000000000 = 2.518e-05 (positive: the mass is below n theta)
+   M / theta = 83.999974784, below n by 2.522e-05; least theta the mass allows = M / n = 0.998458064278
+   critical coordinates (heights and piece ends) 68, least gap 8/1024; (heights only) 68, least gap 8/1024
+   greatest weight 134098345/67108864, greatest shift 164/128, heights 48/1024 to 4876/1024, heights equal piece ends: True
+   73035 bytes, sha256 d5c65ab3fc390aa6fd549949be128d5e3928f91fbc53e7b5f11995a17ec4b947, CRLF 1384 of 1384 line ends
+n=85 side=9808/1024=9.5781250 rows=2620 (no shift 1294, shift 1326, repeated 0) heights=67 pieces=67
+   M = 45567191565/536870912 = 84.875508332625
+   theta = 998535692/1000000000; n theta = 84.875533820000
+   n theta - M = 5345089939/209715200000000 = 2.549e-05 (positive: the mass is below n theta)
+   M / theta = 84.999974475, below n by 2.552e-05; least theta the mass allows = M / n = 0.998535392149
+   critical coordinates (heights and piece ends) 69, least gap 8/1024; (heights only) 69, least gap 8/1024
+   greatest weight 137806470/67108864, greatest shift 187/128, heights 48/1024 to 4904/1024, heights equal piece ends: True
+   134077 bytes, sha256 21a24f6afb7f5eac51219d018019d96485ba31c0b28e9736b2cb945c1748cbb7, CRLF 2625 of 2625 line ends
+n=86 side=9864/1024=9.6328125 rows=2919 (no shift 1200, shift 1719, repeated 0) heights=67 pieces=67
+   M = 184440721475/2147483648 = 85.886903794017
+   theta = 998685228/1000000000; n theta = 85.886929608000
+   n theta - M = 108271693457/4194304000000000 = 2.581e-05 (positive: the mass is below n theta)
+   M / theta = 85.999974152, below n by 2.585e-05; least theta the mass allows = M / n = 0.998684927837
+   critical coordinates (heights and piece ends) 68, least gap 16/1024; (heights only) 68, least gap 16/1024
+   greatest weight 164124007/67108864, greatest shift 171/128, heights 48/1024 to 4932/1024, heights equal piece ends: True
+   153378 bytes, sha256 3ab6703540017b44be4a08784a888f5f9f4206f557b2e269ee6b01dd116ba0ee, CRLF 2924 of 2924 line ends
+15 tables, 0 with a mass not below n theta or a malformed shape

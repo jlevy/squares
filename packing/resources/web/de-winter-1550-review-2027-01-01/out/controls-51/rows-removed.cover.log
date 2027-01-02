@@ -1,0 +1,11 @@
+command: r1550_cover cover rows-removed.json --at 2.866577074412817 0.699775555272936 0.746525969838915 --max-fail 1
+r1550_cover: n = 51, side = 7.55859375, threshold (rounded up) = 0.99935046200054756, rows = 1994
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 217256371603/4294967296; n * threshold = 51 * 675426/675865; M is below it
+  UNCOVERED depth 90 bound 0.962019305548: t [0.5, 0.50000000046566129] x lo (2.549560546875, 2.549560546875) hi (2.5495605476385209, 2.5495605476385209) y lo (0.67082039315539533, 0.67082039315539533) hi (0.67082039334627553, 0.67082039334627553)
+  [FAIL] range 7  [1/2, 1]      grid | roots 1 | certified 0 | outside the wall 19 | evaluations 541 | depth 90 | uncovered 1 | 0.2 s
+total: certified 0, outside the wall 19, evaluations 541, depth 90, uncovered 1
+NOTE: some root boxes only (--at or --root); this run does not decide coverage of the whole domain
+VERDICT: NOT PROVED: at least one box could not be certified
+exit: 1
+wall seconds: 0.2

@@ -1,0 +1,5 @@
+command: verify_gcc height-moved.dat 51.tree 1
+side 7740/1024 = 7.5585938, 1995 rows, total weight 50.957491234, threshold 0.999350462, quotient 50.990611574 is below 51
+the tree is too short
+exit: 4
+wall seconds: 0.1

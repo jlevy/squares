@@ -1,0 +1,344 @@
+{
+  "certificate_sha256": "53eccb1d65628c9838c453c814bb08b829665732230c8855bce3efa1d07293b1",
+  "reporter_script_sha256": "7a48de607c288247b53d7e5d63088cc4a661ee1818b778102af895f9684b2104",
+  "claim": "16.822244266446",
+  "controls": {
+    "original": {
+      "sha256": "53eccb1d65628c9838c453c814bb08b829665732230c8855bce3efa1d07293b1",
+      "bytes": 12325,
+      "expected_accepted": true,
+      "alteration": {},
+      "accepted": {
+        "main": true,
+        "own": true,
+        "reporter": true
+      },
+      "as_expected": true,
+      "detail": {
+        "main": {
+          "side_at_most_claim": true
+        },
+        "own": {
+          "overlapping_pairs": 0,
+          "side_at_most_claim": true
+        },
+        "reporter": {
+          "exit": 0,
+          "stdout": "266 squares, 0 overlaps, side 16.82224426644506 True\n"
+        }
+      }
+    },
+    "pair-closed-short": {
+      "sha256": "310988c156e3897a8734fca51872b70c8f97405c855da46c7ff9993b28ba5ef4",
+      "bytes": 12355,
+      "expected_accepted": true,
+      "alteration": {
+        "lines": [
+          87,
+          251
+        ],
+        "steps_of_1e-14": 62
+      },
+      "accepted": {
+        "main": true,
+        "own": true,
+        "reporter": true
+      },
+      "as_expected": true,
+      "detail": {
+        "main": {
+          "side_at_most_claim": true
+        },
+        "own": {
+          "overlapping_pairs": 0,
+          "side_at_most_claim": true
+        },
+        "reporter": {
+          "exit": 0,
+          "stdout": "266 squares, 0 overlaps, side 16.82224426644506 True\n"
+        }
+      }
+    },
+    "pair-closed-past": {
+      "sha256": "84da2cc479dd0fdf9ca24774290ac3d59bac4c08984892db8d56d568b125f1d7",
+      "bytes": 12355,
+      "expected_accepted": false,
+      "alteration": {
+        "lines": [
+          87,
+          251
+        ],
+        "steps_of_1e-14": 63
+      },
+      "accepted": {
+        "main": false,
+        "own": false,
+        "reporter": false
+      },
+      "as_expected": true,
+      "detail": {
+        "main": [
+          [
+            "overlap",
+            "squares 86 and 250 overlap"
+          ],
+          "1 overlapping pairs; worst exact gap -5647703718354910952883455293277950215712379/1644812398609737915047856719951562500000000000000000000000"
+        ],
+        "own": {
+          "overlapping_pairs": 1,
+          "side_at_most_claim": true
+        },
+        "reporter": {
+          "exit": 0,
+          "stdout": "266 squares, 1 overlaps, side 16.82224426644506 True\n"
+        }
+      }
+    },
+    "wall-short": {
+      "sha256": "91c5d70b4a903868573feb14955855e9ad0c79bf24a1f4c6a698a30b7e7f2d29",
+      "bytes": 12340,
+      "expected_accepted": true,
+      "alteration": {
+        "line": 122,
+        "moved_right_by": "1/2500000000000"
+      },
+      "accepted": {
+        "main": true,
+        "own": true,
+        "reporter": true
+      },
+      "as_expected": true,
+      "detail": {
+        "main": {
+          "side_at_most_claim": true
+        },
+        "own": {
+          "overlapping_pairs": 0,
+          "side_at_most_claim": true
+        },
+        "reporter": {
+          "exit": 0,
+          "stdout": "266 squares, 0 overlaps, side 16.82224426644546 True\n"
+        }
+      }
+    },
+    "wall-past": {
+      "sha256": "2958f9fb3c5aee9ed0400114b0ae7f8f8532ba2177ef01e5a7167e08cfd447e1",
+      "bytes": 12340,
+      "expected_accepted": false,
+      "alteration": {
+        "line": 122,
+        "moved_right_by": "1/1000000000000"
+      },
+      "accepted": {
+        "main": false,
+        "own": false,
+        "reporter": false
+      },
+      "as_expected": true,
+      "detail": {
+        "main": [
+          [
+            "container",
+            "square 121 violates x<=s"
+          ],
+          [
+            "container",
+            "square 121 violates x<=s"
+          ]
+        ],
+        "own": {
+          "overlapping_pairs": 0,
+          "side_at_most_claim": false
+        },
+        "reporter": {
+          "exit": 0,
+          "stdout": "266 squares, 0 overlaps, side 16.82224426644606 False\n"
+        }
+      }
+    },
+    "duplicate-replacing": {
+      "sha256": "6c13b1b03836286e9ed1923cd94b54a0274e1d6d338a9dedba2564330b3c693c",
+      "bytes": 12325,
+      "expected_accepted": false,
+      "alteration": {
+        "line": 2,
+        "copy_of": 1
+      },
+      "accepted": {
+        "main": false,
+        "own": false,
+        "reporter": false
+      },
+      "as_expected": true,
+      "detail": {
+        "main": [
+          [
+            "overlap",
+            "squares 0 and 1 overlap"
+          ],
+          "1 overlapping pairs; worst exact gap -1"
+        ],
+        "own": "a pose is repeated",
+        "reporter": {
+          "exit": 0,
+          "stdout": "266 squares, 1 overlaps, side 16.82224426644506 True\n"
+        }
+      }
+    },
+    "duplicate-appended": {
+      "sha256": "af1e670fd554d990bb5be1bc308ab5892abd90cf5a48bf27c8ab88e3e1a0829e",
+      "bytes": 12363,
+      "expected_accepted": false,
+      "alteration": {
+        "lines": 267
+      },
+      "accepted": {
+        "main": false,
+        "own": false,
+        "reporter": false
+      },
+      "as_expected": true,
+      "detail": {
+        "main": "267 square rows for n = 266",
+        "own": "267 lines, not 266",
+        "reporter": {
+          "exit": 0,
+          "stdout": "267 squares, 1 overlaps, side 16.82224426644506 True\n"
+        }
+      }
+    },
+    "dropped": {
+      "sha256": "9cbe1e1e71f22200b7cd84f0e8c60075d6371351e56bb4a1cd47198e41e6e74b",
+      "bytes": 12285,
+      "expected_accepted": false,
+      "alteration": {
+        "lines": 265
+      },
+      "accepted": {
+        "main": false,
+        "own": false,
+        "reporter": false
+      },
+      "as_expected": true,
+      "detail": {
+        "main": "265 square rows for n = 266",
+        "own": "265 lines, not 266",
+        "reporter": {
+          "exit": 0,
+          "stdout": "265 squares, 0 overlaps, side 16.82224426644506 True\n"
+        }
+      }
+    },
+    "two-fields": {
+      "sha256": "3664ca62150dd4d23fb65619c788a4ee5762aa16a34dc38fcb91e5f9ec3cd27a",
+      "bytes": 12307,
+      "expected_accepted": false,
+      "alteration": {
+        "line": 5
+      },
+      "accepted": {
+        "main": false,
+        "own": false,
+        "reporter": false
+      },
+      "as_expected": true,
+      "detail": {
+        "main": "square 5: 2 fields, not `x y t`",
+        "own": "line 5 is not three plain decimals",
+        "reporter": {
+          "exit": 1,
+          "stdout": ""
+        }
+      }
+    },
+    "not-a-number": {
+      "sha256": "fcb54d0aaf885429f3c562ae4ac1b04ca3c49546c38d850669d98c3ecbd06493",
+      "bytes": 12311,
+      "expected_accepted": false,
+      "alteration": {
+        "line": 5
+      },
+      "accepted": {
+        "main": false,
+        "own": false,
+        "reporter": false
+      },
+      "as_expected": true,
+      "detail": {
+        "main": "square 5: 'nan' is not a rational literal",
+        "own": "line 5 is not three plain decimals",
+        "reporter": {
+          "exit": 1,
+          "stdout": ""
+        }
+      }
+    },
+    "rotated": {
+      "sha256": "fbf4b15ff3c5f8f62be6f79c8cc611cc8027de6e75eab8d3abd8fc0a6063aded",
+      "bytes": 12327,
+      "expected_accepted": false,
+      "alteration": {
+        "line": 146,
+        "t": "0.2"
+      },
+      "accepted": {
+        "main": false,
+        "own": false,
+        "reporter": false
+      },
+      "as_expected": true,
+      "detail": {
+        "main": [
+          [
+            "overlap",
+            "squares 137 and 145 overlap"
+          ],
+          [
+            "overlap",
+            "squares 144 and 145 overlap"
+          ]
+        ],
+        "own": {
+          "overlapping_pairs": 4,
+          "side_at_most_claim": true
+        },
+        "reporter": {
+          "exit": 0,
+          "stdout": "266 squares, 4 overlaps, side 16.82224426644506 True\n"
+        }
+      }
+    },
+    "claim-below-side": {
+      "sha256": "53eccb1d65628c9838c453c814bb08b829665732230c8855bce3efa1d07293b1",
+      "bytes": 12325,
+      "expected_accepted": false,
+      "alteration": {
+        "claim": "side - 1e-20"
+      },
+      "accepted": {
+        "main": false,
+        "own": false,
+        "reporter": null
+      },
+      "as_expected": true,
+      "detail": {
+        "main": [
+          [
+            "container",
+            "square 121 violates x<=s"
+          ],
+          [
+            "container",
+            "square 121 violates x<=s"
+          ]
+        ],
+        "own": {
+          "overlapping_pairs": 0,
+          "side_at_most_claim": false
+        }
+      }
+    }
+  },
+  "all_as_expected": true
+}

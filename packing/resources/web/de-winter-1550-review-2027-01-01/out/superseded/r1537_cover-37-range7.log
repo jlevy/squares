@@ -1,0 +1,3 @@
+r1537_cover: n = 37, side = 6.53125, threshold (rounded up) = 0.99667549133300782, rows = 774
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 4949542423/134217728; n * threshold = 37 * 522545/524288; M is below it

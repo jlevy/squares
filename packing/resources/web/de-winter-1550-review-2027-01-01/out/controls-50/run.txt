@@ -1,0 +1,22 @@
+weight-lowered | coverage | verify 5 | mass 0 | driver 5 | driver_unaltered 0 | cover 1 | cover_unaltered 0
+weights-scaled | coverage | verify 5 | mass 0 | driver 5 | driver_unaltered 0 | cover 1 | cover_unaltered 0
+rows-removed | coverage | verify 5 | mass 0 | driver 5 | driver_unaltered 0 | cover 1 | cover_unaltered 0
+threshold-raised | coverage | verify 5 | mass 0 | driver 5 | cover 1
+shift-altered | coverage | verify 5 | mass 0 | driver 5 | driver_unaltered 0 | cover 1 | cover_unaltered 0
+height-moved | coverage | verify 4 | mass 0 | driver 5 | driver_unaltered 0 | cover 1 | cover_unaltered 0
+side-raised-1 | probe | verify 3 | mass 0 | driver 3 | cover 0
+side-raised-4 | coverage | verify 4 | mass 0 | driver 5 | cover 1
+mass-above | mass | verify 2 | mass 1 | cover 1
+mass-equal | mass | verify 2 | mass 1 | cover 1
+threshold-overflow | false statement | verify 0 | mass 0 | cover 2
+malformed-negative-weight | malformed | verify 1 | mass 1 | cover not run
+malformed-piece-out-of-range | malformed | verify 1 | mass 1 | cover not run
+malformed-heights-not-increasing | malformed | verify 1 | mass 1 | cover not run
+malformed-odd-side | malformed | verify 1 | mass 1 | cover not run
+malformed-u-not-power-of-two | malformed | verify 1 | mass 1 | cover not run
+malformed-cut-short | malformed | verify 1 | mass 1 | cover not run
+malformed-not-an-integer | malformed | verify 1 | mass 1 | cover not run
+malformed-trailing | strictness probe | verify 0 | mass 1 | cover not run
+rows-reversed | should be accepted | verify 0 | mass 0 | cover 0
+tree-done | tree | verify 4
+tree-empty | tree | verify 4

@@ -1,0 +1,546 @@
+{
+ "weight-lowered": {
+  "kind": "coverage",
+  "why": "weights lowered: row 220 by 3176534/67108864",
+  "probe": false,
+  "verify": {
+   "exit": 5,
+   "last": "NOT PROVED",
+   "wall": 17.0
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "driver": {
+   "exit": 5,
+   "last": "NOT PROVED: starting box 4998 is not certified to depth 24: slopes [0.166490555, 0.173150063], x chart (0.509102911 + 0.398 t, 3.738281250 + 0.000 t) part [0.00",
+   "wall": 0.1
+  },
+  "driver_unaltered": {
+   "exit": 0,
+   "last": "the starting boxes tried are certified",
+   "wall": 0.4
+  },
+  "cover": {
+   "exit": 1,
+   "last": "VERDICT: NOT PROVED: at least one box could not be certified",
+   "wall": 0.2,
+   "partial": true
+  },
+  "cover_unaltered": {
+   "exit": 0,
+   "last": "VERDICT: the root boxes tried are covered",
+   "wall": 0.1
+  },
+  "deficient_tile_below_threshold": true
+ },
+ "weights-scaled": {
+  "kind": "coverage",
+  "why": "every weight multiplied by 0.997401344 and rounded down",
+  "probe": false,
+  "verify": {
+   "exit": 5,
+   "last": "NOT PROVED",
+   "wall": 24.6
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "driver": {
+   "exit": 5,
+   "last": "NOT PROVED: starting box 4998 is not certified to depth 24: slopes [0.166490555, 0.173150063], x chart (0.509102911 + 0.398 t, 3.738281250 + 0.000 t) part [0.00",
+   "wall": 0.1
+  },
+  "driver_unaltered": {
+   "exit": 0,
+   "last": "the starting boxes tried are certified",
+   "wall": 0.4
+  },
+  "cover": {
+   "exit": 1,
+   "last": "VERDICT: NOT PROVED: at least one box could not be certified",
+   "wall": 0.2,
+   "partial": true
+  },
+  "cover_unaltered": {
+   "exit": 0,
+   "last": "VERDICT: the root boxes tried are covered",
+   "wall": 0.1
+  },
+  "deficient_tile_below_threshold": true
+ },
+ "rows-removed": {
+  "kind": "coverage",
+  "why": "rows removed: [220]",
+  "probe": false,
+  "verify": {
+   "exit": 5,
+   "last": "NOT PROVED",
+   "wall": 49.2
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "driver": {
+   "exit": 5,
+   "last": "NOT PROVED: starting box 4998 is not certified to depth 24: slopes [0.166490555, 0.173150063], x chart (0.509102911 + 0.398 t, 3.738281250 + 0.000 t) part [0.00",
+   "wall": 0.0
+  },
+  "driver_unaltered": {
+   "exit": 0,
+   "last": "the starting boxes tried are certified",
+   "wall": 0.4
+  },
+  "cover": {
+   "exit": 1,
+   "last": "VERDICT: NOT PROVED: at least one box could not be certified",
+   "wall": 0.1,
+   "partial": true
+  },
+  "cover_unaltered": {
+   "exit": 0,
+   "last": "VERDICT: the root boxes tried are covered",
+   "wall": 0.1
+  },
+  "deficient_tile_below_threshold": true
+ },
+ "threshold-raised": {
+  "kind": "coverage",
+  "why": "threshold 996222674/1000000000 in place of 993634093/1000000000",
+  "probe": false,
+  "verify": {
+   "exit": 5,
+   "last": "NOT PROVED",
+   "wall": 26.3
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "driver": {
+   "exit": 5,
+   "last": "NOT PROVED: starting box 4998 is not certified to depth 24: slopes [0.166490555, 0.173150063], x chart (0.509102911 + 0.398 t, 3.738281250 + 0.000 t) part [0.00",
+   "wall": 0.1
+  },
+  "cover": {
+   "exit": 1,
+   "last": "VERDICT: NOT PROVED: at least one box could not be certified",
+   "wall": 0.2,
+   "partial": true
+  },
+  "deficient_tile_below_threshold": true
+ },
+ "shift-altered": {
+  "kind": "coverage",
+  "why": "row 777: value 3 of its 14 changed by -128/128",
+  "probe": false,
+  "verify": {
+   "exit": 5,
+   "last": "NOT PROVED",
+   "wall": 22.1
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "driver": {
+   "exit": 5,
+   "last": "NOT PROVED: starting box 7608 is not certified to depth 24: slopes [0.799325943, 0.831298828], x chart (0.668359009 + 0.043 t, 3.738281250 + 0.000 t) part [0.87",
+   "wall": 0.0
+  },
+  "driver_unaltered": {
+   "exit": 0,
+   "last": "the starting boxes tried are certified",
+   "wall": 0.1
+  },
+  "cover": {
+   "exit": 1,
+   "last": "VERDICT: NOT PROVED: at least one box could not be certified",
+   "wall": 0.1,
+   "partial": true
+  },
+  "cover_unaltered": {
+   "exit": 0,
+   "last": "VERDICT: the root boxes tried are covered",
+   "wall": 0.2
+  },
+  "deficient_tile_below_threshold": true
+ },
+ "height-moved": {
+  "kind": "coverage",
+  "why": "height 13 moved by 4/1024",
+  "probe": false,
+  "verify": {
+   "exit": 4,
+   "last": "the tree is too short",
+   "wall": 0.1
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "driver": {
+   "exit": 5,
+   "last": "NOT PROVED: starting box 4998 is not certified to depth 24: slopes [0.166490555, 0.173150063], x chart (0.509102911 + 0.398 t, 3.738281250 + 0.000 t) part [0.00",
+   "wall": 0.1
+  },
+  "driver_unaltered": {
+   "exit": 0,
+   "last": "the starting boxes tried are certified",
+   "wall": 0.4
+  },
+  "cover": {
+   "exit": 1,
+   "last": "VERDICT: NOT PROVED: at least one box could not be certified",
+   "wall": 0.2,
+   "partial": true
+  },
+  "cover_unaltered": {
+   "exit": 0,
+   "last": "VERDICT: the root boxes tried are covered",
+   "wall": 0.1
+  },
+  "deficient_tile_below_threshold": true
+ },
+ "side-raised-1": {
+  "kind": "probe",
+  "why": "side 15314/2048, raised by 1/1024; rows where they were; NO tile below the threshold was found (least exact claim found 0.995568368)",
+  "probe": true,
+  "verify": {
+   "exit": 3,
+   "last": "the starting boxes cannot be made",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "driver": {
+   "exit": 3,
+   "last": "the starting boxes cannot be made",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": 0,
+   "last": "VERDICT: the root boxes tried are covered",
+   "wall": 0.1,
+   "partial": true
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "side-raised-4": {
+  "kind": "coverage",
+  "why": "side 7660/1024, raised by 1/256; rows where they were, one piece without rows added",
+  "probe": false,
+  "verify": {
+   "exit": 4,
+   "last": "the tree is too short",
+   "wall": 0.1
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "driver": {
+   "exit": 5,
+   "last": "NOT PROVED: starting box 7608 is not certified to depth 24: slopes [0.799325943, 0.831298828], x chart (0.668359009 + 0.043 t, 3.740234375 + 0.000 t) part [0.87",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": 1,
+   "last": "VERDICT: NOT PROVED: at least one box could not be certified",
+   "wall": 0.2,
+   "partial": true
+  },
+  "deficient_tile_below_threshold": true
+ },
+ "mass-above": {
+  "kind": "mass",
+  "why": "row 21 weight raised by 1234/67108864: mass minus n times the threshold is 2.961e-09",
+  "probe": false,
+  "verify": {
+   "exit": 2,
+   "last": "side 7656/1024 = 7.4765625, 1323 rows, total weight 49.681704653, threshold 0.993634093, quotient 50.000000003 is NOT below 50",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 1,
+   "last": "1 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": 1,
+   "last": "VERDICT: REFUSED: the mass is not below n times the threshold",
+   "wall": 0.0,
+   "partial": false
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "mass-equal": {
+  "kind": "mass",
+  "why": "threshold 520951/524288 (stated plus 1.085e-06); rows 56 and 0 raised by 9 and 10604 over 67108864: the mass is exactly n times the threshold",
+  "probe": false,
+  "verify": {
+   "exit": 2,
+   "last": "side 7656/1024 = 7.4765625, 1323 rows, total weight 49.681758881, threshold 0.993635178, quotient 50.000000000 is NOT below 50",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 1,
+   "last": "1 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": 1,
+   "last": "VERDICT: REFUSED: the mass is not below n times the threshold",
+   "wall": 0.0,
+   "partial": false
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "threshold-overflow": {
+  "kind": "false statement",
+  "why": "n = 1, threshold 2^38/1: the statement that one unit square does not fit is false",
+  "probe": false,
+  "verify": {
+   "exit": 0,
+   "last": "PROVED: 1 unit squares do not fit in a square of side below 7656/1024 = 7.4765625",
+   "wall": 15.8
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": 2,
+   "last": "REFUSED: header out of range",
+   "wall": 0.0,
+   "partial": false
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "malformed-negative-weight": {
+  "kind": "malformed",
+  "why": "the weight of row 3 negated",
+  "probe": false,
+  "verify": {
+   "exit": 1,
+   "last": "the table cannot be read",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 1,
+   "last": "1 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": "not run",
+   "last": "refused by this lane's reader before r1550_cover: a row is out of range or has no positive weight",
+   "wall": 0
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "malformed-piece-out-of-range": {
+  "kind": "malformed",
+  "why": "row 3 names a piece that does not exist",
+  "probe": false,
+  "verify": {
+   "exit": 1,
+   "last": "the table cannot be read",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 1,
+   "last": "1 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": "not run",
+   "last": "refused by this lane's reader before r1550_cover: a row is out of range or has no positive weight",
+   "wall": 0
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "malformed-heights-not-increasing": {
+  "kind": "malformed",
+  "why": "heights 5 and 6 exchanged",
+  "probe": false,
+  "verify": {
+   "exit": 1,
+   "last": "the table cannot be read",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 1,
+   "last": "1 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": "not run",
+   "last": "refused by this lane's reader before r1550_cover: the heights are not increasing in (0, side/2]",
+   "wall": 0
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "malformed-odd-side": {
+  "kind": "malformed",
+  "why": "SIDE raised by 1 with nothing else changed: odd, and not twice the last piece end",
+  "probe": false,
+  "verify": {
+   "exit": 1,
+   "last": "the table cannot be read",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 1,
+   "last": "1 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": "not run",
+   "last": "refused by this lane's reader before r1550_cover: SIDE is odd; the piece ends do not run from 0 to half the side",
+   "wall": 0
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "malformed-u-not-power-of-two": {
+  "kind": "malformed",
+  "why": "U = 1000",
+  "probe": false,
+  "verify": {
+   "exit": 1,
+   "last": "the table cannot be read",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 1,
+   "last": "1 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": "not run",
+   "last": "refused by this lane's reader before r1550_cover: U is not a power of two",
+   "wall": 0
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "malformed-cut-short": {
+  "kind": "malformed",
+  "why": "the last line (n and the threshold) cut off",
+  "probe": false,
+  "verify": {
+   "exit": 1,
+   "last": "the table cannot be read",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 1,
+   "last": "0 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": "not run",
+   "last": "refused by this lane's reader before r1550_cover: not enough values to unpack (expected 3, got 0)",
+   "wall": 0
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "malformed-not-an-integer": {
+  "kind": "malformed",
+  "why": "the weight of the first row given a fractional part, .5",
+  "probe": false,
+  "verify": {
+   "exit": 1,
+   "last": "the table cannot be read",
+   "wall": 0.0
+  },
+  "mass": {
+   "exit": 1,
+   "last": "0 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": "not run",
+   "last": "refused by this lane's reader before r1550_cover: S/controls/50/malformed-not-an-integer.dat: not an integer: '7036.5'",
+   "wall": 0
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "malformed-trailing": {
+  "kind": "strictness probe",
+  "why": "three integers after the threshold",
+  "probe": true,
+  "verify": {
+   "exit": 0,
+   "last": "PROVED: 50 unit squares do not fit in a square of side below 7656/1024 = 7.4765625",
+   "wall": 15.9
+  },
+  "mass": {
+   "exit": 1,
+   "last": "0 tables, 1 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": "not run",
+   "last": "refused by this lane's reader before r1550_cover: S/controls/50/malformed-trailing.dat: 3 integers after the threshold",
+   "wall": 0
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "rows-reversed": {
+  "kind": "should be accepted",
+  "why": "the rows in reverse order; the same table",
+  "probe": true,
+  "verify": {
+   "exit": 0,
+   "last": "PROVED: 50 unit squares do not fit in a square of side below 7656/1024 = 7.4765625",
+   "wall": 15.8
+  },
+  "mass": {
+   "exit": 0,
+   "last": "1 tables, 0 with a mass not below n theta or a malformed shape",
+   "wall": 0.0
+  },
+  "cover": {
+   "exit": 0,
+   "last": "VERDICT: this range is covered",
+   "wall": 21.8,
+   "partial": true
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "tree-done": {
+  "kind": "tree",
+  "why": "a tree of the same length that says done at every box",
+  "probe": false,
+  "verify": {
+   "exit": 4,
+   "last": "the tree is too long",
+   "wall": 0.0
+  },
+  "deficient_tile_below_threshold": false
+ },
+ "tree-empty": {
+  "kind": "tree",
+  "why": "an empty tree",
+  "probe": false,
+  "verify": {
+   "exit": 4,
+   "last": "the tree is too short",
+   "wall": 0.0
+  },
+  "deficient_tile_below_threshold": false
+ }
+}

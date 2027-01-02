@@ -1,0 +1,334 @@
+{
+ "table": "51.dat",
+ "table_sha256": "0ca8750fa822bd12f458d41d0b9ac5f7c398fd5e267bfb2640a55675f7b392ec",
+ "least_tile_of_the_unaltered_table": {
+  "x": "3151834825233/1099511627776",
+  "y": "48088209991/68719476736",
+  "s": "91285996329/274877906944",
+  "at": [
+   "2.866577074412817",
+   "0.699775555272936",
+   "0.746525969838915"
+  ],
+  "claim": "248821567536065845649991678926906973544479347605072580840459162659/248933173193578543218791900541578261936636678907078922046338498560",
+  "claim_float": 0.999551664183279,
+  "threshold_minus_claim": -0.00020120218327898237,
+  "below_threshold": false
+ },
+ "controls": {
+  "weight-lowered": {
+   "why": "weights lowered: row 149 by 199024/67108864",
+   "kind": "coverage",
+   "dat_sha256": "a8bd0832f5325a2dea567aff996e757e9ee55f28d5940eca91159de2ac0f2871",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "deficient_tile": {
+    "x": "3151834825233/1099511627776",
+    "y": "48088209991/68719476736",
+    "s": "91285996329/274877906944",
+    "at": [
+     "2.866577074412817",
+     "0.699775555272936",
+     "0.746525969838915"
+    ],
+    "claim": "248746588177456798852745414294374829586560860660791965743086654499/248933173193578543218791900541578261936636678907078922046338498560",
+    "claim_float": 0.9992504614241323,
+    "threshold_minus_claim": 0.000100000575867708,
+    "below_threshold": true,
+    "claim_from_the_unaltered_table": 0.999551664183279
+   },
+   "json": "weight-lowered.json",
+   "json_threshold": "675426/675865"
+  },
+  "weights-scaled": {
+   "why": "every weight multiplied by 0.999698663 and rounded down",
+   "kind": "coverage",
+   "dat_sha256": "18c72fda278c64bc5fd431322163aeaf4481ce202394bb2eb2c2f3be2d6704ef",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "deficient_tile": {
+    "x": "3151834825233/1099511627776",
+    "y": "48088209991/68719476736",
+    "s": "91285996329/274877906944",
+    "at": [
+     "2.866577074412817",
+     "0.699775555272936",
+     "0.746525969838915"
+    ],
+    "claim": "35535222024552613492648434735466337285219069559449271549962817199/35561881884796934745541700077368323133805239843868417435191214080",
+    "claim_float": 0.9992503248188416,
+    "threshold_minus_claim": 0.00010013718115846995,
+    "below_threshold": true,
+    "claim_from_the_unaltered_table": 0.999551664183279
+   },
+   "json": "weights-scaled.json",
+   "json_threshold": "675426/675865"
+  },
+  "rows-removed": {
+   "why": "rows removed: [149]",
+   "kind": "coverage",
+   "dat_sha256": "9e7257c22d70d1e221c3082123fb5b3121dad5f4e14142eba84a27344f6f6e2a",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "deficient_tile": {
+    "x": "3151834825233/1099511627776",
+    "y": "48088209991/68719476736",
+    "s": "91285996329/274877906944",
+    "at": [
+     "2.866577074412817",
+     "0.699775555272936",
+     "0.746525969838915"
+    ],
+    "claim": "237197931874206679006289536220941542085267355495206999590175069219/248933173193578543218791900541578261936636678907078922046338498560",
+    "claim_float": 0.952857864748118,
+    "threshold_minus_claim": 0.046492597251882074,
+    "below_threshold": true,
+    "claim_from_the_unaltered_table": 0.999551664183279
+   },
+   "json": "rows-removed.json",
+   "json_threshold": "675426/675865"
+  },
+  "threshold-raised": {
+   "why": "threshold 999651665/1000000000 in place of 999350462/1000000000",
+   "kind": "coverage",
+   "dat_sha256": "806fe6a4df1064f2c9d4542ed3a02c750829b01f2c61f3bff48026b0d6b6b289",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "deficient_tile": {
+    "x": "3151834825233/1099511627776",
+    "y": "48088209991/68719476736",
+    "s": "91285996329/274877906944",
+    "at": [
+     "2.866577074412817",
+     "0.699775555272936",
+     "0.746525969838915"
+    ],
+    "claim": "248821567536065845649991678926906973544479347605072580840459162659/248933173193578543218791900541578261936636678907078922046338498560",
+    "claim_float": 0.999551664183279,
+    "threshold_minus_claim": 0.00010000081672101763,
+    "below_threshold": true,
+    "claim_from_the_unaltered_table": 0.999551664183279
+   },
+   "json": "threshold-raised.json",
+   "json_threshold": "14349/14354"
+  },
+  "shift-altered": {
+   "why": "row 1883: value 4 of its 14 changed by 128/128",
+   "kind": "coverage",
+   "dat_sha256": "698984d13c714335c65b0c9ef9db4909e8a0b5036c386812d3223d93e6870343",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "deficient_tile": {
+    "x": "3151834825233/1099511627776",
+    "y": "48088209991/68719476736",
+    "s": "91285996329/274877906944",
+    "at": [
+     "2.866577074412817",
+     "0.699775555272936",
+     "0.746525969838915"
+    ],
+    "claim": "238958058575410912351219436422424492199250059562793292997853533219/248933173193578543218791900541578261936636678907078922046338498560",
+    "claim_float": 0.9599285443149409,
+    "threshold_minus_claim": 0.03942191768505913,
+    "below_threshold": true,
+    "claim_from_the_unaltered_table": 0.999551664183279
+   },
+   "json": "shift-altered.json",
+   "json_threshold": "675426/675865"
+  },
+  "height-moved": {
+   "why": "height 11 moved by 4/1024",
+   "kind": "coverage",
+   "dat_sha256": "108343eb403000af323f55d7be1171ec54108b6b330b0d48faa76604a2337a12",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "deficient_tile": {
+    "x": "3151834825233/1099511627776",
+    "y": "48088209991/68719476736",
+    "s": "91285996329/274877906944",
+    "at": [
+     "2.866577074412817",
+     "0.699775555272936",
+     "0.746525969838915"
+    ],
+    "claim": "248751630776783710965704069197047720099053291497869653918341223459/248933173193578543218791900541578261936636678907078922046338498560",
+    "claim_float": 0.9992707182635974,
+    "threshold_minus_claim": 7.97437364026407e-05,
+    "below_threshold": true,
+    "claim_from_the_unaltered_table": 0.999551664183279
+   },
+   "json": "height-moved.json",
+   "json_threshold": "675426/675865"
+  },
+  "side-raised-1": {
+   "why": "side 15482/2048, raised by 1/1024; rows where they were, one piece without rows added",
+   "kind": "coverage",
+   "dat_sha256": "55f2170ae9605416c48991634741df037707ce1a4fb8dbd27ae2eeafc400ad6d",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "deficient_tile": {
+    "x": "939150655781/274877906944",
+    "y": "960154399667/274877906944",
+    "s": "343470422383/1099511627776",
+    "at": [
+     "3.416610182397562",
+     "3.493021357524412",
+     "0.692329395708547"
+    ],
+    "claim": "1675840028153956094644836623401771369434718506413009440859052224485320095523860503414545727/1680743712717380010865268536682728000327006576512099527768768781165397455590457186126397440",
+    "claim_float": 0.9970824317078684,
+    "threshold_minus_claim": 0.0022680302921316863,
+    "below_threshold": true
+   },
+   "json": "side-raised-1.json",
+   "json_threshold": "675426/675865"
+  },
+  "side-raised-4": {
+   "why": "side 7744/1024, raised by 1/256; rows where they were, one piece without rows added",
+   "kind": "coverage",
+   "dat_sha256": "2bcf9b0a2b81e1a89125835897b2d8edb01ec897cadab15feafc304c30b2c8bf",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "deficient_tile": {
+    "x": "952959074847/274877906944",
+    "y": "3910731114673/1099511627776",
+    "s": "93286168801/274877906944",
+    "at": [
+     "3.466844918319111",
+     "3.556789228853631",
+     "0.767095779641108"
+    ],
+    "claim": "501356359726962960190592393130376234697539438655402783103436447738461556089242890113033/507548271302532531198632489534968993612323160789498442916898528834117110340881030840320",
+    "claim_float": 0.9878003493940012,
+    "threshold_minus_claim": 0.011550112605998773,
+    "below_threshold": true
+   },
+   "json": "side-raised-4.json",
+   "json_threshold": "675426/675865"
+  },
+  "mass-above": {
+   "why": "row 5 weight raised by 774939/67108864: mass minus n times the threshold is 8.113e-09",
+   "kind": "mass",
+   "dat_sha256": "3c78cb00131ad66cb94f4d6ada95202733a9fd3bb5a6f335a3537d67adfe4abe",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": "mass-above.json",
+   "json_threshold": "675426/675865"
+  },
+  "mass-equal": {
+   "why": "threshold 130987/131072 (stated plus 1.039e-06); rows 2 and 28 raised by 31 and 1039067 over 67108864: the mass is exactly n times the threshold",
+   "kind": "mass",
+   "dat_sha256": "4d259ceba40c2cfe512a6a0cfe4299b750370cb462ba6dd738963be5a3891597",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": "mass-equal.json",
+   "json_threshold": "130987/131072"
+  },
+  "threshold-overflow": {
+   "why": "n = 1, threshold 2^38/1: the statement that one unit square does not fit is false",
+   "kind": "false statement",
+   "dat_sha256": "20f55f2be4bd19f27c7b2eadcf604ad21d408779b0d33afcb09454a0697b763c",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": "threshold-overflow.json",
+   "json_threshold": "274877906944/1"
+  },
+  "malformed-negative-weight": {
+   "why": "the weight of row 3 negated",
+   "kind": "malformed",
+   "dat_sha256": "34de75c6f796afa7f79a8185e6aa89f645ba5cf72f51acc958106f675525cec1",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": null,
+   "refused_by_this_lane_reader": "a row is out of range or has no positive weight"
+  },
+  "malformed-piece-out-of-range": {
+   "why": "row 3 names a piece that does not exist",
+   "kind": "malformed",
+   "dat_sha256": "7ef6219e5b483d6e4fdd89f916f82003725b4a035bda347c409e5ac8fbc03bc4",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": null,
+   "refused_by_this_lane_reader": "a row is out of range or has no positive weight"
+  },
+  "malformed-heights-not-increasing": {
+   "why": "heights 5 and 6 exchanged",
+   "kind": "malformed",
+   "dat_sha256": "1b2a9a4f1a9dc674a086c464c949ba15023e6a72c74604a636cd40da7f980ba6",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": null,
+   "refused_by_this_lane_reader": "the heights are not increasing in (0, side/2]"
+  },
+  "malformed-odd-side": {
+   "why": "SIDE raised by 1 with nothing else changed: odd, and not twice the last piece end",
+   "kind": "malformed",
+   "dat_sha256": "4a748c8ea8b5a700779f908f650695a60be424c6cb603036f1bd30f9a37a9cb8",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": null,
+   "refused_by_this_lane_reader": "SIDE is odd; the piece ends do not run from 0 to half the side"
+  },
+  "malformed-u-not-power-of-two": {
+   "why": "U = 1000",
+   "kind": "malformed",
+   "dat_sha256": "1869d96c1523f9000c520561a851ff3fd2a6b0b13649e6194360e76c87cbc010",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": null,
+   "refused_by_this_lane_reader": "U is not a power of two"
+  },
+  "malformed-cut-short": {
+   "why": "the last line (n and the threshold) cut off",
+   "kind": "malformed",
+   "dat_sha256": "3863ce6b4fcb94ae2e62b140cc95fc579511eda5da21e2c30cb3498dd8b948b2",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": null,
+   "refused_by_this_lane_reader": "not enough values to unpack (expected 3, got 0)"
+  },
+  "malformed-not-an-integer": {
+   "why": "the weight of the first row given a fractional part, .5",
+   "kind": "malformed",
+   "dat_sha256": "9129ff90f661ef2bebf4219494b39ce6cd5f4e53365be1feebb8f45ca06f76fb",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": false,
+   "json": null,
+   "refused_by_this_lane_reader": "S/controls/51/malformed-not-an-integer.dat: not an integer: '7881.5'"
+  },
+  "malformed-trailing": {
+   "why": "three integers after the threshold",
+   "kind": "strictness probe",
+   "dat_sha256": "bb11865b6116a592f358e3a6452510db6607aee8a72de582d91875ea6aa185c5",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": true,
+   "json": null,
+   "refused_by_this_lane_reader": "S/controls/51/malformed-trailing.dat: 3 integers after the threshold"
+  },
+  "rows-reversed": {
+   "why": "the rows in reverse order; the same table",
+   "kind": "should be accepted",
+   "dat_sha256": "06b3c9ad4f1a8e4163abec367700c0aa35b991f2725122fde1f252ebe12fd93a",
+   "tree": "S/src/pin/lower_bounds_jan01/tables/51.tree",
+   "probe": true,
+   "json": "rows-reversed.json",
+   "json_threshold": "675426/675865"
+  },
+  "tree-done": {
+   "why": "a tree of the same length that says done at every box",
+   "kind": "tree",
+   "dat_sha256": "0ca8750fa822bd12f458d41d0b9ac5f7c398fd5e267bfb2640a55675f7b392ec",
+   "tree": "S/controls/51/tree-done.tree",
+   "probe": false,
+   "json": null
+  },
+  "tree-empty": {
+   "why": "an empty tree",
+   "kind": "tree",
+   "dat_sha256": "0ca8750fa822bd12f458d41d0b9ac5f7c398fd5e267bfb2640a55675f7b392ec",
+   "tree": "S/controls/51/tree-empty.tree",
+   "probe": false,
+   "json": null
+  }
+ }
+}

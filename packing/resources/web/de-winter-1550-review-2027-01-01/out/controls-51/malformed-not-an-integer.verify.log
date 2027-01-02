@@ -1,0 +1,4 @@
+command: verify_gcc malformed-not-an-integer.dat 51.tree 1
+the table cannot be read
+exit: 1
+wall seconds: 0.0

@@ -1,0 +1,12 @@
+command: python3 -I r1550_mass.py rows-reversed.dat
+n=51 side=7740/1024=7.5585938 rows=1995 (no shift 452, shift 1543, repeated 0) heights=52 pieces=52
+   M = 218860758335/4294967296 = 50.957491233712
+   theta = 999350462/1000000000; n theta = 50.966873562000
+   n theta - M = 78704674134821/8388608000000000 = 9.382e-03 (positive: the mass is below n theta)
+   M / theta = 50.990611574, below n by 9.388e-03; least theta the mass allows = M / n = 0.999166494779
+   critical coordinates (heights and piece ends) 54, least gap 2/1024; (heights only) 54, least gap 2/1024
+   greatest weight 130157889/67108864, greatest shift 188/128, heights 48/1024 to 3870/1024, heights equal piece ends: True
+   107580 bytes, sha256 06b3c9ad4f1a8e4163abec367700c0aa35b991f2725122fde1f252ebe12fd93a, CRLF 0 of 2000 line ends
+1 tables, 0 with a mass not below n theta or a malformed shape
+exit: 0
+wall seconds: 0.0

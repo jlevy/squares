@@ -1,0 +1,12 @@
+command: python3 -I r1550_mass.py side-raised-4.dat
+n=37 side=6692/1024=6.5351562 rows=774 (no shift 192, shift 582, repeated 0) heights=47 pieces=48
+   M = 4949542423/134217728 = 36.876964740455
+   theta = 996675022/1000000000; n theta = 36.876975814000
+   n theta - M = 2902863341/262144000000000 = 1.107e-05 (positive: the mass is below n theta)
+   M / theta = 36.999988890, below n by 1.111e-05; least theta the mass allows = M / n = 0.996674722715
+   critical coordinates (heights and piece ends) 51, least gap 2/1024; (heights only) 50, least gap 4/1024
+   greatest weight 145719820/67108864, greatest shift 194/128, heights 48/1024 to 3344/1024, heights equal piece ends: False
+   42015 bytes, sha256 b57f304188a28f7a640861ef011dae4de9e92df0bf5881899aa8b8933dc68ab4, CRLF 0 of 779 line ends
+1 tables, 0 with a mass not below n theta or a malformed shape
+exit: 0
+wall seconds: 0.0
