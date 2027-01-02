@@ -1,0 +1,10 @@
+turn = 715/3721, rise = 4735081/223260
+span before = 2231/61, after = 4544971/122078
+upright after - before = 5781979/7442 = 776.938860521
+squares in the strip = 777; gain = 455/7442 = 0.061139479
+gain == 455/7442: True
+12.5 x^(3/5) can be below the upright grid's waste only from floor(x) = 97
+  (at floor(x) = k the grid wastes under 2k + 1, and 12.5 k^(3/5) >= 2k + 1 for k < 97)
+6.26 n^(-1/5) < 1 first at n = 9614 (6.26^5 = 9613.282)
+20 k^(2/3) < 2k + 1 first at k = 999
+5 (k+1)^(2/3) <= 20 k^(2/3) for every k >= 1: largest ratio at k = 1, cube of ratio 0.0625

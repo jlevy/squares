@@ -1,0 +1,6 @@
+control_witness_P_exit=0 (expected 0)
+control_witness_A_exit=1 (expected 1)
+control_witness_B_exit=1 (expected 1)
+control_witness_C_exit=1 (expected 1)
+control_witness_D_exit=1 (expected 1)
+least_side_accepted_for_r72=89995628635886 refused=89995628635885

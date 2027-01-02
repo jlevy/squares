@@ -1,0 +1,34 @@
+ℹ [3/23] Built SquarePacking.RationalAngles (2.2s)
+info: SquarePacking/RationalAngles.lean:250:0: 'SquarePacking.RationalAngles.approximate_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePacking/RationalAngles.lean:251:0: 'SquarePacking.RationalAngles.direction_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5/23] Built SquarePacking.FrozenCenters (594ms)
+info: SquarePacking/FrozenCenters.lean:112:0: 'SquarePacking.FrozenCenters.necessary_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7/23] Built SquarePacking.PackingClearance (3.1s)
+info: SquarePacking/PackingClearance.lean:401:0: 'SquarePacking.PackingClearance.dilate_clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePacking/PackingClearance.lean:402:0: 'SquarePacking.PackingClearance.perturb_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePacking/PackingClearance.lean:403:0: 'SquarePacking.PackingClearance.change_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9/23] Built SquarePacking.SeparationBridge (2.9s)
+info: SquarePacking/SeparationBridge.lean:377:0: 'SquarePacking.SeparationBridge.legal_iff_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11/23] Built SquarePacking.DualBlockingBound (1.2s)
+info: SquarePacking/DualBlockingBound.lean:268:0: 'SquarePacking.DualBlockingBound.sum_coveredWeight_le_total' depends on axioms: [propext, choice, Quot.sound]
+info: SquarePacking/DualBlockingBound.lean:269:0: 'SquarePacking.DualBlockingBound.subdomain_capacity_bound' depends on axioms: [propext, choice, Quot.sound]
+info: SquarePacking/DualBlockingBound.lean:270:0: 'SquarePacking.DualBlockingBound.no_packing_of_blocking_certificate' depends on axioms: [propext, choice, Quot.sound]
+info: SquarePacking/DualBlockingBound.lean:271:0: 'SquarePacking.DualBlockingBound.no_rect_packing_of_blocking_certificate' depends on axioms: [propext,
+ choice,
+ Quot.sound]
+info: SquarePacking/DualBlockingBound.lean:272:0: 'SquarePacking.DualBlockingBound.two_squares_blocked_below_two' depends on axioms: [propext, choice, Quot.sound]
+ℹ [12/23] Built SquarePacking.FiveSquareOptimum (3.1s)
+info: SquarePacking/FiveSquareOptimum.lean:156:0: 'SquarePacking.FiveSquareOptimum.exact_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [13/23] Built SquarePacking.SharpConstruction (15s)
+info: SquarePacking/SharpConstruction.lean:502:0: 'SquarePacking.SharpConstruction.box_center_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePacking/SharpConstruction.lean:503:0: 'SquarePacking.SharpConstruction.area_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePacking/SharpConstruction.lean:504:0: 'SquarePacking.SharpConstruction.construct_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePacking/SharpConstruction.lean:505:0: 'SquarePacking.SharpConstruction.grid_lt_side_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [17/23] Built SquarePacking.SpatialVerifier (17s)
+info: SquarePacking/SpatialVerifier.lean:377:0: 'SquarePacking.SpatialVerifier.verify_iff_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePacking/SpatialVerifier.lean:378:0: 'SquarePacking.SpatialVerifier.parallel_grid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePacking/SpatialVerifier.lean:379:0: 'SquarePacking.SpatialVerifier.pair_work_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePacking/SpatialVerifier.lean:380:0: 'SquarePacking.SpatialVerifier.grid_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [19/23] Built SquarePacking.Core (4.2s)
+✔ [21/23] Built SquarePacking (212ms)
+Build completed successfully (23 jobs).

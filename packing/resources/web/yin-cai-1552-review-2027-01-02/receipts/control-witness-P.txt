@@ -1,0 +1,1 @@
+1.738 wall_s 1.167 user_s 0.504 sys_s

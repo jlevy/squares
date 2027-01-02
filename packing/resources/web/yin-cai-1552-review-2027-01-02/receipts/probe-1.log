@@ -1,0 +1,12 @@
+1.799 wall_s 1.274 user_s 0.576 sys_s
+axioms_exit=0
+1.820 wall_s 1.319 user_s 0.497 sys_s
+all_axioms_exit=0
+2.078 wall_s 1.422 user_s 0.519 sys_s
+statements_exit=0
+1.933 wall_s 1.669 user_s 0.541 sys_s
+instances_exit=0
+control_sorry_exit=0 (a sorry warning; the print must name sorryAx)
+0.245 wall_s 0.159 user_s 0.086 sys_s
+all_axioms_core_exit=1
+replay_core_modules=10 replay_core_ok=10

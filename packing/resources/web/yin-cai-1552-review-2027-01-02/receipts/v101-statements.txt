@@ -1,0 +1,86 @@
+structure SquarePacking.FiniteBridge.FreeFan (a σ : ℝ) (B : ℕ) (t D : ℕ → ℝ) (m N : ℕ → ℕ) : Prop
+number of parameters: 7
+fields:
+  SquarePacking.FiniteBridge.FreeFan.wall : (0 : ℝ) < σ
+  SquarePacking.FiniteBridge.FreeFan.start : (0 : ℝ) ≤ t (0 : ℕ)
+  SquarePacking.FiniteBridge.FreeFan.flat : ∀ b < B, σ * t b < (1 : ℝ)
+  SquarePacking.FiniteBridge.FreeFan.seat : ∀ b < B,
+      ∃ F, (0 : ℝ) ≤ F ∧ a + σ * D b = ((1 : ℝ) - σ * t b) * (TowerD.co (t b) * ↑(m b) + TowerD.si (t b) + F)
+  SquarePacking.FiniteBridge.FreeFan.turns : ∀ b < B, t (b + (1 : ℕ)) = TowerD.turn σ (t b)
+  SquarePacking.FiniteBridge.FreeFan.rises : ∀ b < B, D (b + (1 : ℕ)) = D b + TowerD.rise σ (t b) (N b)
+constructor:
+  SquarePacking.FiniteBridge.FreeFan.mk {a σ : ℝ} {B : ℕ} {t D : ℕ → ℝ} {m N : ℕ → ℕ} (wall : (0 : ℝ) < σ)
+    (start : (0 : ℝ) ≤ t (0 : ℕ)) (flat : ∀ b < B, σ * t b < (1 : ℝ))
+    (seat :
+      ∀ b < B, ∃ F, (0 : ℝ) ≤ F ∧ a + σ * D b = ((1 : ℝ) - σ * t b) * (TowerD.co (t b) * ↑(m b) + TowerD.si (t b) + F))
+    (turns : ∀ b < B, t (b + (1 : ℕ)) = TowerD.turn σ (t b))
+    (rises : ∀ b < B, D (b + (1 : ℕ)) = D b + TowerD.rise σ (t b) (N b)) : FiniteBridge.FreeFan a σ B t D m N
+@FiniteBridge.FreeFan.ofFan : ∀ {a σ : ℝ} {B : ℕ} {t D : ℕ → ℝ} {m N : ℕ → ℕ},
+  TowerD.Fan a σ B t D m N → FiniteBridge.FreeFan a σ B t D m N
+@FiniteBridge.free_fan_le_upright : ∀ {a σ : ℝ} {B : ℕ} {t D : ℕ → ℝ} {m N : ℕ → ℕ},
+  FiniteBridge.FreeFan a σ B t D m N →
+    1 / 32 ≤ σ →
+      ↑(∑ b ∈ Finset.range B, m b * N b) ≤ FiniteBridge.upright a σ (D B) (t B) - FiniteBridge.upright a σ (D 0) (t 0)
+@FiniteBridge.free_end_le_upright : ∀ {a σ : ℝ} {B : ℕ} {t D : ℕ → ℝ} {m N : ℕ → ℕ},
+  FiniteBridge.FreeFan a σ B t D m N →
+    1 / 32 ≤ σ →
+      0 ≤ a →
+        ∀ {H : ℝ},
+          0 ≤ D 0 →
+            σ * t B < 1 →
+              D B + t B * TowerD.span a σ (t B) (D B) ≤ H →
+                ∀ {J J' : ℕ} {y y' : ℕ → ℝ} {f f' : ℕ → ℕ},
+                  FiniteBridge.Columns (TowerD.sector a σ 0 0 (D 0) (t 0)) J y f →
+                    FiniteBridge.Columns (TowerD.sector a σ (D B) (t B) H 0) J' y' f' →
+                      ↑(∑ j ∈ Finset.range J, f j + ∑ b ∈ Finset.range B, m b * N b + ∑ j ∈ Finset.range J', f' j) ≤
+                        FiniteBridge.ends a σ H
+@FiniteBridge.no_free_fan_below_64 : ∀ {a L H c s : ℝ},
+  c ^ 2 + s ^ 2 = 1 →
+    0 < c →
+      0 < s →
+        L * c + s = H →
+          H ≤ L →
+            0 < H →
+              H ≤ 64 →
+                0 ≤ a →
+                  (∀ (B : ℕ) (t D : ℕ → ℝ) (m N : ℕ → ℕ) (J J' : ℕ) (y y' : ℕ → ℝ) (f f' : ℕ → ℕ),
+                      FiniteBridge.FreeFan a (s / c) B t D m N →
+                        0 ≤ D 0 →
+                          s / c * t B < 1 →
+                            D B + t B * TowerD.span a (s / c) (t B) (D B) ≤ H →
+                              FiniteBridge.Columns (TowerD.sector a (s / c) 0 0 (D 0) (t 0)) J y f →
+                                FiniteBridge.Columns (TowerD.sector a (s / c) (D B) (t B) H 0) J' y' f' →
+                                  ↑(∑ j ∈ Finset.range J, f j + ∑ b ∈ Finset.range B, m b * N b +
+                                        ∑ j ∈ Finset.range J', f' j) ≤
+                                    FiniteBridge.ends a (s / c) H) ∧
+                    ∃ n,
+                      RoomCalculus.Fits n (TowerD.trap H (s / c) a) ∧
+                        FiniteBridge.ends a (s / c) H - ↑⌊a + s / c * H⌋₊ ≤ ↑n
+@FiniteBridge.no_fan_below_64 : ∀ {a L H c s : ℝ},
+  c ^ 2 + s ^ 2 = 1 →
+    0 < c →
+      0 < s →
+        L * c + s = H →
+          H ≤ L →
+            0 < H →
+              H ≤ 64 →
+                0 ≤ a →
+                  (∀ (B : ℕ) (t D : ℕ → ℝ) (m N : ℕ → ℕ) (J J' : ℕ) (y y' : ℕ → ℝ) (f f' : ℕ → ℕ),
+                      TowerD.Fan a (s / c) B t D m N →
+                        0 ≤ D 0 →
+                          s / c * t B < 1 →
+                            D B + t B * TowerD.span a (s / c) (t B) (D B) ≤ H →
+                              FiniteBridge.Columns (TowerD.sector a (s / c) 0 0 (D 0) (t 0)) J y f →
+                                FiniteBridge.Columns (TowerD.sector a (s / c) (D B) (t B) H 0) J' y' f' →
+                                  ↑(∑ j ∈ Finset.range J, f j + ∑ b ∈ Finset.range B, m b * N b +
+                                        ∑ j ∈ Finset.range J', f' j) ≤
+                                    FiniteBridge.ends a (s / c) H) ∧
+                    ∃ n,
+                      RoomCalculus.Fits n (TowerD.trap H (s / c) a) ∧
+                        FiniteBridge.ends a (s / c) H - ↑⌊a + s / c * H⌋₊ ≤ ↑n
+'SquarePacking.FiniteBridge.no_free_fan_below_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.FiniteBridge.free_end_le_upright' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.FiniteBridge.free_fan_le_upright' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.FiniteBridge.no_fan_below_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.FiniteBridge.twelve_and_a_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.FiniteBridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]

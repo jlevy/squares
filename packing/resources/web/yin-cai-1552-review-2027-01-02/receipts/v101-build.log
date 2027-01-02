@@ -1,0 +1,72 @@
+ℹ [6936/6988] Replayed SquarePackingAsymptotic.Corridor
+info: SquarePackingAsymptotic/Corridor.lean:238:0: 'SquarePacking.StripsEnd.full_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6940/6988] Replayed SquarePackingAsymptotic.FewAnglesRefutation
+info: SquarePackingAsymptotic/FewAnglesRefutation.lean:144:0: 'SquarePacking.StripsEnd.one_tilt_waste' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/FewAnglesRefutation.lean:145:0: 'SquarePacking.StripsEnd.few_angles_do_not_waste_linearly' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6942/6988] Replayed SquarePackingAsymptotic.RationalTwoAngle
+info: SquarePackingAsymptotic/RationalTwoAngle.lean:265:0: 'SquarePacking.StripsEnd.rational_two_angle_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6944/6988] Replayed SquarePackingAsymptotic.IntegerCertificate
+info: SquarePackingAsymptotic/IntegerCertificate.lean:388:0: 'SquarePacking.Records.fits_of_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/IntegerCertificate.lean:389:0: 'SquarePacking.Records.room_of_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [6952/6988] Replayed SquarePackingAsymptotic.SubIntegerFamilies
+info: SquarePackingAsymptotic/SubIntegerFamilies.lean:230:0: 'SquarePacking.BelowInteger.seventy_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/SubIntegerFamilies.lean:231:0: 'SquarePacking.BelowInteger.first_board_308' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/SubIntegerFamilies.lean:232:0: 'SquarePacking.BelowInteger.Gain.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/SubIntegerFamilies.lean:233:0: 'SquarePacking.BelowInteger.delete_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/SubIntegerFamilies.lean:234:0: 'SquarePacking.BelowInteger.delete_fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/SubIntegerFamilies.lean:235:0: 'SquarePacking.BelowInteger.delete_two_fewer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7201/7243] Replayed SquarePackingAsymptotic.PolygonStripCapacity
+info: SquarePackingAsymptotic/PolygonStripCapacity.lean:452:0: 'SquarePacking.TowerD.volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/PolygonStripCapacity.lean:453:0: 'SquarePacking.TowerD.strip_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/PolygonStripCapacity.lean:454:0: 'SquarePacking.TowerD.trapezoid_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/PolygonStripCapacity.lean:455:0: 'SquarePacking.TowerD.parallelogram_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/PolygonStripCapacity.lean:456:0: 'SquarePacking.TowerD.stepped_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/PolygonStripCapacity.lean:457:0: 'SquarePacking.TowerD.wide_trapezoid_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/PolygonStripCapacity.lean:458:0: 'SquarePacking.TowerD.triangle_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/PolygonStripCapacity.lean:459:0: 'SquarePacking.TowerD.bundle_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7203/7243] Replayed SquarePackingAsymptotic.CurvedStripGluing
+info: SquarePackingAsymptotic/CurvedStripGluing.lean:481:0: 'SquarePacking.TowerD.strip_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/CurvedStripGluing.lean:482:0: 'SquarePacking.TowerD.volume_under_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/CurvedStripGluing.lean:483:0: 'SquarePacking.TowerD.strip_waste' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/CurvedStripGluing.lean:484:0: 'SquarePacking.TowerD.Fan.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/CurvedStripGluing.lean:485:0: 'SquarePacking.TowerD.Fan.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/CurvedStripGluing.lean:486:0: 'SquarePacking.TowerD.Fan.waste' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/CurvedStripGluing.lean:487:0: 'SquarePacking.TowerD.curved_gluing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7207/7243] Replayed SquarePackingAsymptotic.ExplicitChungGraham
+info: SquarePackingAsymptotic/ExplicitChungGraham.lean:1486:0: 'SquarePacking.TowerD.board' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/ExplicitChungGraham.lean:1487:0: 'SquarePacking.TowerD.small_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/ExplicitChungGraham.lean:1488:0: 'SquarePacking.TowerD.waste_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/ExplicitChungGraham.lean:1489:0: 'SquarePacking.TowerD.fans_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/ExplicitChungGraham.lean:1490:0: 'SquarePacking.TowerD.fan_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/ExplicitChungGraham.lean:1491:0: 'SquarePacking.TowerD.large_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/ExplicitChungGraham.lean:1492:0: 'SquarePacking.TowerD.explicit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/ExplicitChungGraham.lean:1493:0: 'SquarePacking.TowerD.beats_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/ExplicitChungGraham.lean:1494:0: 'SquarePacking.TowerD.side_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7223/7243] Built SquarePackingAsymptotic.TwelveAndAHalf.Layer1_FanObstruction (12s)
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean:537:0: 'SquarePacking.FiniteBridge.strip_le_upright' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean:538:0: 'SquarePacking.FiniteBridge.free_fan_le_upright' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean:539:0: 'SquarePacking.FiniteBridge.fan_le_upright' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean:540:0: 'SquarePacking.FiniteBridge.free_end_le_upright' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean:541:0: 'SquarePacking.FiniteBridge.end_le_upright' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean:542:0: 'SquarePacking.FiniteBridge.columns_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean:543:0: 'SquarePacking.FiniteBridge.no_free_fan_below_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean:544:0: 'SquarePacking.FiniteBridge.no_fan_below_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean:545:0: 'SquarePacking.FiniteBridge.strip_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7225/7243] Built SquarePackingAsymptotic.TwelveAndAHalf.Layer4_RoundingLosses (8.2s)
+✔ [7227/7243] Built SquarePackingAsymptotic.TwelveAndAHalf.Layer8_Seams (6.2s)
+✔ [7229/7243] Built SquarePackingAsymptotic.TwelveAndAHalf.Layer9_NextSeam (27s)
+✔ [7231/7243] Built SquarePackingAsymptotic.TwelveAndAHalf.Layer10_Ceiling (12s)
+✔ [7233/7243] Built SquarePackingAsymptotic.TwelveAndAHalf.Layer11_Climb (1.6s)
+✔ [7235/7243] Built SquarePackingAsymptotic.TwelveAndAHalf.Layer12_FanEnd (10s)
+✔ [7237/7243] Built SquarePackingAsymptotic.TwelveAndAHalf.Layer15_FanBoard (18s)
+ℹ [7239/7243] Built SquarePackingAsymptotic.TwelveAndAHalf.Layer16_TwelveAndAHalf (4.4s)
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer16_TwelveAndAHalf.lean:143:0: 'SquarePacking.FiniteBridge.strip_le_upright' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer16_TwelveAndAHalf.lean:144:0: 'SquarePacking.FiniteBridge.Strip.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer16_TwelveAndAHalf.lean:145:0: 'SquarePacking.FiniteBridge.Seam.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer16_TwelveAndAHalf.lean:146:0: 'SquarePacking.FiniteBridge.fan_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer16_TwelveAndAHalf.lean:147:0: 'SquarePacking.FiniteBridge.fan_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer16_TwelveAndAHalf.lean:148:0: 'SquarePacking.FiniteBridge.twelve_and_a_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer16_TwelveAndAHalf.lean:149:0: 'SquarePacking.FiniteBridge.side_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquarePackingAsymptotic/TwelveAndAHalf/Layer16_TwelveAndAHalf.lean:150:0: 'SquarePacking.FiniteBridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [7241/7243] Built SquarePackingAsymptotic (1.2s)
+Build completed successfully (7243 jobs).
