@@ -1,0 +1,8 @@
+sha256 6adb9d5b3875a2e7a90a1011e7e10b686cd82d9ddee3f897791017e18ce0b826  bytes 8518502
+marks 34074008  used by 43733 trees: 34074007  left over: 1 (at most 3 allowed)
+last boxes 17058870  halvings along x, y, slope: [6956187, 6957388, 3101562]  total 17015137
+last boxes = halvings + trees: True
+trees: 43733  of one box: 23657  largest tree, in marks: 60679
+greatest depth among the 200 largest trees: 48
+stated last boxes 17058870 : True
+the marks are 43733 complete trees and nothing else: True

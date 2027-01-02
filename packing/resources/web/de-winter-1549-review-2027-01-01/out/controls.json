@@ -1,0 +1,389 @@
+{
+ "mass-above": {
+  "what": "the weight of row 1 raised by 4734/W, the least that brings M above n * threshold",
+  "expect": "refused at the mass check",
+  "sha256": "08b6aab48d3d0639e805933434c18d56f67fdb0c4c409e919919bdb6de9d6e93",
+  "bytes": 516033,
+  "mass": "6299272825/33554432",
+  "mass_float": 187.7329595386982,
+  "n_threshold_minus_mass": "-176829/65536000000000",
+  "mass_below": false
+ },
+ "threshold-equal": {
+  "what": "threshold set to M / n = 31496354657/31541166080 exactly, so that M = n * threshold",
+  "expect": "refused at the mass check: the inequality is strict",
+  "sha256": "90a7f231900fa7dc6a380e1fa8ea590810715d0dccd59bdd057ed622b421c086",
+  "bytes": 516036,
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "0",
+  "mass_below": false
+ },
+ "n-187": {
+  "what": "n lowered to 187, table unchanged",
+  "expect": "refused at the mass check",
+  "sha256": "938cf499b6d5acfb02042ca1d9ace8a9810424e066a06082463a08c68fce01ee",
+  "bytes": 516033,
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "-65439212569921/65536000000000",
+  "mass_below": false
+ },
+ "threshold-lowered": {
+  "what": "threshold 0.9985, table unchanged",
+  "expect": "refused at the mass check",
+  "sha256": "22c41939ca6fb58e6b9ef502c91a166422f0f053900d672fe7e116facf878e97",
+  "bytes": 516023,
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "-62508153/4194304000",
+  "mass_below": false
+ },
+ "row-removed": {
+  "what": "row 72 (counted from 1) removed; tile C",
+  "expect": "refused: coverage",
+  "sha256": "254cabdf073e89a89812238a2cf1e29996d3b8be002dcfd3913b3952e8d4f080",
+  "bytes": 515990,
+  "mass": "6293459761/33554432",
+  "mass_float": 187.5597167313099,
+  "n_threshold_minus_mass": "11353640448171/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "4719725772251/1099511627776",
+   "y": "4166716511857/1099511627776",
+   "s": "421459327643/1099511627776",
+   "t": 0.8986723461907512,
+   "claim": "95403403372147898591457840843984606904076881488328138844897291879945543105495879635633062941/97788107421522586606314353096065917479117490979941793378205994736818334922531235333931008000",
+   "claim_float": 0.9756135575965771,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.02296601440342286
+  }
+ },
+ "weight-lowered": {
+  "what": "the weight of row 58 lowered by 1943126/W, so that tile A claims about 1e-04 less than the threshold",
+  "expect": "refused: coverage",
+  "sha256": "b45d886c8f47e6df55b580ead96e0a879dd24c16eb0ed31fb41d8ee8cd4b132c",
+  "bytes": 516033,
+  "mass": "31494411531/167772160",
+  "mass_float": 187.72132117152213,
+  "n_threshold_minus_mass": "762731854421/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "839666104493/274877906944",
+   "y": "274877907239/549755813888",
+   "s": "295/549755813888",
+   "t": 1.0732037480920553e-09,
+   "claim": "3083094283992252019234738938566125186880468280838173177185260351210827038211713/3087789046328431877961892933565010875831189925336546073573044022721047911464960",
+   "claim_float": 0.9984795715426991,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.00010000045730093362
+  }
+ },
+ "weight-lowered-sharp": {
+  "what": "the weight of row 96 lowered by 3398993/W, so that tile B claims about 1e-06 less than the threshold",
+  "expect": "refused: coverage",
+  "sha256": "634d580e23ba5750dfb39185602c31ac1b04750dc9ffd136f25d719b3ad7395e",
+  "bytes": 516033,
+  "mass": "31489556671/167772160",
+  "mass_float": 187.6923839509487,
+  "n_threshold_minus_mass": "2659161541921/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "311309746343/68719476736",
+   "y": "982056221555/274877906944",
+   "s": "9950042621/274877906944",
+   "t": 0.072491073307287,
+   "claim": "359530177401307025722738397342886452781270538137663649583935676113797934145820708574639/360041951563780845026867027858899453951488834420745386653779589643087077684590883635200",
+   "claim_float": 0.998578570746406,
+   "below_threshold": true,
+   "threshold_minus_claim": 1.0012535939644389e-06
+  }
+ },
+ "weight-lowered-steep": {
+  "what": "the weight of row 72 lowered by 1833066/W, so that tile C claims about 1e-05 less than the threshold",
+  "expect": "refused: coverage",
+  "sha256": "4b8722b17f49486e27c359b5f8997beb7fcfbb2e016007d25b0941344a6f918d",
+  "bytes": 516033,
+  "mass": "6298537705/33554432",
+  "mass_float": 187.71105125546455,
+  "n_threshold_minus_mass": "1435781073171/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "4719725772251/1099511627776",
+   "y": "4166716511857/1099511627776",
+   "s": "421459327643/1099511627776",
+   "t": 0.8986723461907512,
+   "claim": "97648228475389365833817259438411026140912869726667769670863655900160572919891587964909138441/97788107421522586606314353096065917479117490979941793378205994736818334922531235333931008000",
+   "claim_float": 0.9985695709854546,
+   "below_threshold": true,
+   "threshold_minus_claim": 1.0001014545323331e-05
+  }
+ },
+ "shift-altered": {
+  "what": "row 1817: shift value 11 of 14 changed by 32/128; tile B",
+  "expect": "refused: coverage",
+  "sha256": "1a73867f2070f08f376afaccd3000d0ceb1784df649523124a863a807272acb1",
+  "bytes": 516034,
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "3698260671/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "311309746343/68719476736",
+   "y": "982056221555/274877906944",
+   "s": "9950042621/274877906944",
+   "t": 0.072491073307287,
+   "claim": "357259494776769985608420591135898566879457557080225406449421716070159952309871852131759/360041951563780845026867027858899453951488834420745386653779589643087077684590883635200",
+   "claim_float": 0.9922718539466701,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.0063077180533299875
+  }
+ },
+ "piece-moved": {
+  "what": "row 72 moved by -1 piece of the same length; the mass is the original's; tile C",
+  "expect": "refused: coverage",
+  "sha256": "2b7de239c58a62ff8fe0022f092a5736bc5222faa1e6518fdf4d45ffc4d07511",
+  "bytes": 516033,
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "3698260671/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "4719725772251/1099511627776",
+   "y": "4166716511857/1099511627776",
+   "s": "421459327643/1099511627776",
+   "t": 0.8986723461907512,
+   "claim": "97520349336692807212687260037427542460635737043180418654768409209979450765142375096530650141/97788107421522586606314353096065917479117490979941793378205994736818334922531235333931008000",
+   "claim_float": 0.9972618543104061,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.0013177176895938188
+  }
+ },
+ "height-moved": {
+  "what": "row 16 moved by 1 in the list of heights; the mass is the original's; tile A",
+  "expect": "refused: coverage",
+  "sha256": "ec51741cdc53299290f26192a14b269e4652b28d7cbd2cd9635580ed7aafee14",
+  "bytes": 516033,
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "3698260671/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "839666104493/274877906944",
+   "y": "274877907239/549755813888",
+   "s": "295/549755813888",
+   "t": 1.0732037480920553e-09,
+   "claim": "2993892589714529678464691370453396573806054840336398195602232230847782837173889/3087789046328431877961892933565010875831189925336546073573044022721047911464960",
+   "claim_float": 0.9695910390233585,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.02898853297664145
+  }
+ },
+ "chirality-all": {
+  "what": "the two lists of seven shift values exchanged in every row; the mass is the original's",
+  "expect": "refused: coverage",
+  "sha256": "bbc06957c562732ebeb277f72709c8a2e79b7665ce3ca911b0889d4d25148ed7",
+  "bytes": 516033,
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "3698260671/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "1455290479891/1099511627776",
+   "y": "2804110479311/1099511627776",
+   "s": "377728898335/1099511627776",
+   "t": 0.7790266854091522,
+   "claim": "182659922156393963786304875868394287056304817247939626482303473691879000623696569511416502749/220819400690123609735175238043992675090380631716265933714467994373481787714464172576289587200",
+   "claim_float": 0.8271914586559406,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.1713881133440594
+  }
+ },
+ "threshold-raised": {
+  "what": "threshold 1.001, table unchanged; tile A",
+  "expect": "refused: coverage",
+  "sha256": "44e456d94a4857812e6572ebf013fafbb0459d0a512067a829e4ca0b4d67750e",
+  "bytes": 516022,
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "1908814727/4194304000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "839666104493/274877906944",
+   "y": "274877907239/549755813888",
+   "s": "295/549755813888",
+   "t": 1.0732037480920553e-09,
+   "claim": "617512920983240654583615984207867897866640829899387791238610221299482345527629/617557809265686375592378586713002175166237985067309214714608804544209582292992",
+   "claim_float": 0.9999273132299968,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.0010726867700031125
+  }
+ },
+ "malformed-negative-weight": {
+  "what": "the weight of row 6 negated",
+  "expect": "refused when read",
+  "sha256": "863ff826d98123b1ea01a64970caa7892ae6f3a2b456e6bedc0bf47ef5e2a920",
+  "bytes": 516034
+ },
+ "malformed-zero-weight": {
+  "what": "the weight of row 6 set to 0",
+  "expect": "refused when read",
+  "sha256": "3a5353c76965b5172f27efae732298f742abcdc326156a452e210b7168638aa3",
+  "bytes": 516027
+ },
+ "malformed-piece-index": {
+  "what": "row 6 names piece 98, one past the last",
+  "expect": "refused when read",
+  "sha256": "4521cf7fd23fd0ebc477ec598e7e41ef144775b4dbd05101ef6a0ba256b6f956",
+  "bytes": 516033
+ },
+ "malformed-shift-large": {
+  "what": "row 301: a shift value of 257/128, above the format's limit of 2",
+  "expect": "refused when read",
+  "sha256": "cc37b9a2393e374a807debea494cb8f5e23ecbf19eed60ecdc249dd7b0780a9d",
+  "bytes": 516035
+ },
+ "malformed-zero-denominator": {
+  "what": "threshold denominator 0",
+  "expect": "refused when read",
+  "sha256": "15d02a6e63165262271427003dce5e2559568eb70cb4d348618ab20109b51f29",
+  "bytes": 516024
+ },
+ "malformed-side-13": {
+  "what": "K = 13 in the header, pieces still ending at 7",
+  "expect": "refused when read",
+  "sha256": "59e4a9a4dc1f03dc304a9d8ece0e2eddcaabe4df4506938a0d42533f7b075896",
+  "bytes": 516033
+ },
+ "malformed-side-15": {
+  "what": "K = 15 in the header, pieces still ending at 7",
+  "expect": "refused when read",
+  "sha256": "cf29c13a2256b96fc3daa0faecb6660fbe1741dc427d86790782fe4f996486e6",
+  "bytes": 516033
+ },
+ "malformed-truncated": {
+  "what": "the file cut in the middle of row 4,000",
+  "expect": "refused when read",
+  "sha256": "44daa5c909a33b30db1d0cad3fd83fad43611b49df3e485aa8a6888537b25d9c",
+  "bytes": 226616
+ },
+ "malformed-fraction": {
+  "what": "the weight of row 6 written with a decimal point",
+  "expect": "refused when read",
+  "sha256": "deddf88cf1b8df9dd14a14a62fe8e72451015a78e3c8c95c86866d0f9e43ea77",
+  "bytes": 516035
+ },
+ "side-1401": {
+  "what": "side 1401/100 in place of 14, table unchanged (the source's format cannot state it)",
+  "expect": "refused: coverage",
+  "sha256": "aec1f3f66473cf6bceaeedb04d8598d97fdccd0e3dd6b50121940e68a934864d",
+  "bytes": 516033,
+  "side": "1401/100",
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "3698260671/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "1401/200",
+   "y": "1859684579823/274877906944",
+   "s": "5881528461/17179869184",
+   "t": 0.77560349828358,
+   "claim": "7817920002406207864714769608481501123038069078211950652021309825053004846214547969/8007041502359448383555870751763612174617268376421678816261765584227143845412864000",
+   "claim_float": 0.9763806020116779,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.022198969988322124
+  }
+ },
+ "side-15": {
+  "what": "side 15 in place of 14, table unchanged (the source's format cannot state it)",
+  "expect": "refused: coverage",
+  "sha256": "aec1f3f66473cf6bceaeedb04d8598d97fdccd0e3dd6b50121940e68a934864d",
+  "bytes": 516033,
+  "side": "15",
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "3698260671/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "15/2",
+   "y": "4046998988701/549755813888",
+   "s": "300160284135/1099511627776",
+   "t": 0.5899552812831019,
+   "claim": "0",
+   "claim_float": 0.0,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.998579572
+  }
+ },
+ "chirality": {
+  "what": "row 1947: the two lists of seven shift values exchanged; the mass is the original's; tile A",
+  "expect": "refused: coverage",
+  "sha256": "915be0121a756865ad6bbce0f54d525b9c47e8333daba94fec53195e73f62c00",
+  "bytes": 516033,
+  "mass": "31496354657/167772160",
+  "mass_float": 187.7329031050205,
+  "n_threshold_minus_mass": "3698260671/65536000000000",
+  "mass_below": true,
+  "deficient_tile": {
+   "x": "839666104493/274877906944",
+   "y": "274877907239/549755813888",
+   "s": "295/549755813888",
+   "t": 1.0732037480920553e-09,
+   "claim": "612885641654433639991573551780906685359996153102914031647113653971519756313911/617557809265686375592378586713002175166237985067309214714608804544209582292992",
+   "claim_float": 0.992434444935919,
+   "below_threshold": true,
+   "threshold_minus_claim": 0.006145127064080925
+  }
+ },
+ "mass-row-added": {
+  "what": "row 1 written twice",
+  "expect": "refused at the mass check",
+  "sha256": "af39360f71df7ed89802eff54cfd24104a62e8ab12067e9ec9198ace135863db",
+  "bytes": 516075,
+  "mass": "31593728113/167772160",
+  "mass_float": 188.31329413056375,
+  "n_threshold_minus_mass": "-38032807989329/65536000000000",
+  "mass_below": false
+ },
+ "mass-weights-raised": {
+  "what": "every weight raised by one part in 10,000, rounded up",
+  "expect": "refused at the mass check",
+  "sha256": "b7d0c6dcd8dd7415b9a64de7583f58df48b2d6fa552aa7bb498fbb4d46395819",
+  "bytes": 516034,
+  "mass": "1968719393/10485760",
+  "mass_float": 187.75171213150026,
+  "n_threshold_minus_mass": "-76810631169/4096000000000",
+  "mass_below": false
+ },
+ "malformed-heights-unordered": {
+  "what": "two neighbouring heights exchanged in the list of heights",
+  "expect": "refused when read",
+  "sha256": "b0b6b49e3a097a8c82d7299392d6cd3ddc9e429967a3f79293df590d6d5542d1",
+  "bytes": 516033
+ },
+ "malformed-row-count": {
+  "what": "the number of rows given as one more than there are",
+  "expect": "refused when read",
+  "sha256": "3f2b3d7ca1a69297fec48ebe1f26fb54c60efef5e5093e4c36da152e61067fd2",
+  "bytes": 516033
+ },
+ "malformed-odd-unit": {
+  "what": "U = 21 in the header, the positions unchanged",
+  "expect": "refused when read",
+  "sha256": "0194be44f523e3221c2c5304ffa8bf58716354d3fd084dc506059bd5e6b5aed4",
+  "bytes": 516033
+ },
+ "side-1399": {
+  "what": "side 1399/100 in place of 14, table unchanged (the source's format cannot state it)",
+  "expect": "none: not shown to be a non-certificate",
+  "side": "1399/100",
+  "tiles_sampled": 2000,
+  "least_claim_float": 1.0010517524317826,
+  "least_at": {
+   "x": 6.053001911995404,
+   "y": 6.010777178112632,
+   "t": 0.61099433010873
+  },
+  "below_threshold_found": false
+ }
+}

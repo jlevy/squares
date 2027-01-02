@@ -1,0 +1,2 @@
+REFUSED: the pieces do not run from 0 to K/2
+runstat: exit 2, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 4572 KiB

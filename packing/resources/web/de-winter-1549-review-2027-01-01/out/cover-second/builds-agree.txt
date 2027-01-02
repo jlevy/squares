@@ -1,0 +1,161 @@
+== slab 0 roots 20000 20060 build r1549_cover
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 0  (0, 1/128]    fans | roots 61 | certified 171 | outside the wall 0 | evaluations 397 | depth 11 | uncovered 0
+total: certified 171, outside the wall 0, evaluations 397, depth 11, uncovered 0
+NOTE: one range of slope only (--slab 0); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 0 roots 20000 20060 build r1549_cover_o3
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 0  (0, 1/128]    fans | roots 61 | certified 171 | outside the wall 0 | evaluations 397 | depth 11 | uncovered 0
+total: certified 171, outside the wall 0, evaluations 397, depth 11, uncovered 0
+NOTE: one range of slope only (--slab 0); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 1 roots 20000 20060 build r1549_cover
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 1  [1/128, 1/64] fans | roots 61 | certified 121 | outside the wall 0 | evaluations 325 | depth 9 | uncovered 0
+total: certified 121, outside the wall 0, evaluations 325, depth 9, uncovered 0
+NOTE: one range of slope only (--slab 1); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 1 roots 20000 20060 build r1549_cover_o3
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 1  [1/128, 1/64] fans | roots 61 | certified 121 | outside the wall 0 | evaluations 325 | depth 9 | uncovered 0
+total: certified 121, outside the wall 0, evaluations 325, depth 9, uncovered 0
+NOTE: one range of slope only (--slab 1); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 2 roots 20000 20060 build r1549_cover
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 2  [1/64, 1/32]  fans | roots 61 | certified 119 | outside the wall 0 | evaluations 299 | depth 7 | uncovered 0
+total: certified 119, outside the wall 0, evaluations 299, depth 7, uncovered 0
+NOTE: one range of slope only (--slab 2); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 2 roots 20000 20060 build r1549_cover_o3
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 2  [1/64, 1/32]  fans | roots 61 | certified 119 | outside the wall 0 | evaluations 299 | depth 7 | uncovered 0
+total: certified 119, outside the wall 0, evaluations 299, depth 7, uncovered 0
+NOTE: one range of slope only (--slab 2); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 3 roots 20000 20060 build r1549_cover
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 3  [1/32, 1/16]  fans | roots 61 | certified 197 | outside the wall 0 | evaluations 615 | depth 13 | uncovered 0
+total: certified 197, outside the wall 0, evaluations 615, depth 13, uncovered 0
+NOTE: one range of slope only (--slab 3); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 3 roots 20000 20060 build r1549_cover_o3
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 3  [1/32, 1/16]  fans | roots 61 | certified 197 | outside the wall 0 | evaluations 615 | depth 13 | uncovered 0
+total: certified 197, outside the wall 0, evaluations 615, depth 13, uncovered 0
+NOTE: one range of slope only (--slab 3); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 4 roots 20000 20060 build r1549_cover
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 4  [1/16, 1/8]   fans | roots 61 | certified 662 | outside the wall 0 | evaluations 2079 | depth 15 | uncovered 0
+total: certified 662, outside the wall 0, evaluations 2079, depth 15, uncovered 0
+NOTE: one range of slope only (--slab 4); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 4 roots 20000 20060 build r1549_cover_o3
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 4  [1/16, 1/8]   fans | roots 61 | certified 662 | outside the wall 0 | evaluations 2079 | depth 15 | uncovered 0
+total: certified 662, outside the wall 0, evaluations 2079, depth 15, uncovered 0
+NOTE: one range of slope only (--slab 4); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 5 roots 118 121 build r1549_cover
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 5  [1/8, 1/4]    grid | roots 4 | certified 40406 | outside the wall 0 | evaluations 126498 | depth 30 | uncovered 0
+total: certified 40406, outside the wall 0, evaluations 126498, depth 30, uncovered 0
+NOTE: one range of slope only (--slab 5); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 5 roots 118 121 build r1549_cover_o3
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 5  [1/8, 1/4]    grid | roots 4 | certified 40406 | outside the wall 0 | evaluations 126498 | depth 30 | uncovered 0
+total: certified 40406, outside the wall 0, evaluations 126498, depth 30, uncovered 0
+NOTE: one range of slope only (--slab 5); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 6 roots 118 121 build r1549_cover
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 6  [1/4, 1/2]    grid | roots 4 | certified 33450 | outside the wall 0 | evaluations 103038 | depth 27 | uncovered 0
+total: certified 33450, outside the wall 0, evaluations 103038, depth 27, uncovered 0
+NOTE: one range of slope only (--slab 6); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 6 roots 118 121 build r1549_cover_o3
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 6  [1/4, 1/2]    grid | roots 4 | certified 33450 | outside the wall 0 | evaluations 103038 | depth 27 | uncovered 0
+total: certified 33450, outside the wall 0, evaluations 103038, depth 27, uncovered 0
+NOTE: one range of slope only (--slab 6); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 7 roots 118 121 build r1549_cover
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 7  [1/2, 1]      grid | roots 4 | certified 20008 | outside the wall 0 | evaluations 64052 | depth 25 | uncovered 0
+total: certified 20008, outside the wall 0, evaluations 64052, depth 25, uncovered 0
+NOTE: one range of slope only (--slab 7); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+== slab 7 roots 118 121 build r1549_cover_o3
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 7  [1/2, 1]      grid | roots 4 | certified 20008 | outside the wall 0 | evaluations 64052 | depth 25 | uncovered 0
+total: certified 20008, outside the wall 0, evaluations 64052, depth 25, uncovered 0
+NOTE: one range of slope only (--slab 7); this run does not decide coverage of the whole domain
+NOTE: some root boxes only (--at, --root or --roots); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+runstat: exit 0, wall 249.2 s, user 248.7 s, system 0.2 s, peak resident 26340 KiB

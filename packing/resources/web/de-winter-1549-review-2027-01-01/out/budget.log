@@ -1,0 +1,7 @@
+before range 5: 20298 CPU-seconds used
+before range 2: 21924 CPU-seconds used
+before range 1: 22360 CPU-seconds used
+before range 3: 22949 CPU-seconds used
+before range 4: 24272 CPU-seconds used
+ranges 7, 6 and 0 not started with the third build: the lane stopped its queue after range 4, on its coordinator's note that the budget was spent; each of the three has a complete run by an earlier build
+at the end: 26556 CPU-seconds used

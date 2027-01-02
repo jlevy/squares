@@ -1,0 +1,5 @@
+side 14, 8995 rows, total weight 187.732903105, threshold 0.998579572, quotient 187.999943489 is below 188
+43733 starting boxes, 17058870 last boxes
+17058870 boxes tested, 8710 more after halving, 0 failed, 659 s
+PROVED: 188 unit squares do not fit in a square of side below 14
+runstat: exit 0, wall 661.1 s, user 658.6 s, system 0.7 s, peak resident 1913916 KiB

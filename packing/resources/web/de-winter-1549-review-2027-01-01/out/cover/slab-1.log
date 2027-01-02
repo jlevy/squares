@@ -1,0 +1,10 @@
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+  [PASS] range 1  [1/128, 1/64] fans | roots 68644 | certified 572024 | outside the wall 32 | evaluations 2199026 | depth 35 | uncovered 0 | 589.4 s
+total: certified 572024, outside the wall 32, evaluations 2199026, depth 35, uncovered 0
+NOTE: one range of slope only (--slab 1); this run does not decide coverage of the whole domain
+VERDICT: this range is covered
+runstat: exit 0, wall 590.8 s, user 589.1 s, system 0.2 s, peak resident 26208 KiB
+exit: 0

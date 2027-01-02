@@ -1,0 +1,20 @@
+x in a fan, y anywhere: 10000 tiles, least claim 1.000030913, below 1: 0, below 1.001: 59, median 1.028503
+both in fans: 10000 tiles, least claim 1.000001977, below 1: 0, below 1.001: 116, median 1.023813
+the 8 lowest (claim, x, y, t; critical numbers in units of 1/20 and offsets in slopes):
+    1.000001977  x 0.500002474 y 0.500001149 t 7.043e-07  x: c 10 eta 3.013  y: c 10 eta 1.131
+    1.000002214  x 0.500000152 y 1.500000093 t 6.125e-08  x: c 10 eta -1.989  y: c 30 eta 1.516
+    1.000002701  x 1.500036791 y 0.500094849 t 2.322e-05  x: c 30 eta 1.584  y: c 10 eta -3.585
+    1.000003377  x 0.500047400 y 0.500115038 t 2.830e-05  x: c 10 eta -1.175  y: c 10 eta -3.565
+    1.000023801  x 0.500000577 y 5.500000334 t 1.285e-07  x: c 10 eta 3.988  y: c 110 eta 2.598
+    1.000024592  x 0.500048532 y 5.500012785 t 1.316e-05  x: c 10 eta -3.187  y: c 110 eta 0.971
+    1.000030913  x 0.500004430 y 6.496231384 t 2.384e-06  x: c 10 eta -1.359  y: anywhere
+    1.000040179  x 6.499982495 y 0.500025988 t 6.853e-06  x: c 130 eta -2.554  y: c 10 eta -3.292
+exact claims at the 16 lowest (tiles on the 2^-40 grid, inside the domain):
+    claim 1.000001976630  x 0.500002474494 y 0.500001148633 t 7.043e-07  (binary64 gave 1.000001976630)
+    claim 1.000002214172  x 0.500000152450 y 1.500000092868 t 6.125e-08  (binary64 gave 1.000002214172)
+    claim 1.000002700976  x 1.500036790817 y 0.500094848588 t 2.322e-05  (binary64 gave 1.000002700976)
+    claim 1.000003376591  x 0.500047399597 y 0.500115037935 t 2.830e-05  (binary64 gave 1.000003376591)
+    claim 1.000023800638  x 0.500000576779 y 5.500000333827 t 1.285e-07  (binary64 gave 1.000023800638)
+    claim 1.000024591813  x 0.500048531989 y 5.500012785193 t 1.316e-05  (binary64 gave 1.000024591813)
+least exact claim 1.000001976630; exact claims below the threshold 0.998579572: 0; binary64 claims below it among all 20000 tiles: 0
+runstat: exit 0, wall 301.7 s, user 150.6 s, system 0.1 s, peak resident 62112 KiB

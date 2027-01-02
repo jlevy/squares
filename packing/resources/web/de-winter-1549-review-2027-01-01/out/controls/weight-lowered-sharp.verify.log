@@ -1,0 +1,5 @@
+side 14, 8995 rows, total weight 187.692383951, threshold 0.998579572, quotient 187.959366698 is below 188
+43733 starting boxes, 17058870 last boxes
+17058870 boxes tested, 12885487 more after halving, 298750 failed, 2069 s
+NOT PROVED
+runstat: exit 5, wall 2073.2 s, user 1397.6 s, system 1.5 s, peak resident 1913956 KiB

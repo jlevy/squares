@@ -1,0 +1,9 @@
+rect 0.01: boxes 100, least (claim - bound) 4.560e-07, greatest 1.801e-01, within 1e-6: 4, bound >= threshold: 96
+rect 0.001: boxes 100, least (claim - bound) 1.451e-10, greatest 2.421e-03, within 1e-6: 84, bound >= threshold: 100
+rect 1e-05: boxes 100, least (claim - bound) 1.374e-12, greatest 2.418e-07, within 1e-6: 100, bound >= threshold: 100
+rect 1e-08: boxes 100, least (claim - bound) 0.000e+00, greatest 1.732e-14, within 1e-6: 100, bound >= threshold: 100
+slant from 0: boxes 100, least (claim - bound) 4.560e-09, greatest 6.186e-02, within 1e-6: 24, bound >= threshold: 82
+slant, t0 > 0: boxes 100, least (claim - bound) 4.682e-09, greatest 1.603e-02, within 1e-6: 64, bound >= threshold: 100
+tiles evaluated exactly, near t = 0: 400
+bounds above a sampled claim: 0
+runstat: exit 0, wall 362.3 s, user 336.4 s, system 1.6 s, peak resident 54976 KiB

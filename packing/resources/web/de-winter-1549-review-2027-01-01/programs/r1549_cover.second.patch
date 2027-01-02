@@ -1,0 +1,67 @@
+--- r1549_cover.cpp
++++ r1549_cover.second.cpp
+@@ -9,7 +9,7 @@
+ // Exit 0 only if both are proved. Exit 1: not proved. Exit 2 or 3: the input or the build is refused.
+ //
+ // This is r1537_cover.cpp, the coverage checker written for the stage 4 review of issue 1537
+-// (packing/resources/web/goregaokar-1537-review-2026-12-31/programs/), with eight changes, and its
++// (packing/resources/web/goregaokar-1537-review-2026-12-31/programs/), with seven changes, and its
+ // derivation is the one in that packet's README, "The Second Checker".
+ //   1. The reader. It reads the text format of the source's tables with a parser of its own: integers
+ //      K U nh ns W; nh heights and ns + 1 piece ends in units of 1/U; the number of rows; for every row a
+@@ -39,17 +39,10 @@
+ //      an axis where the box has a width at slope 0 it made the box look wider the smaller t1 became, so
+ //      that the fan beside it was never halved and one root box of this table took millions of boxes
+ //      without end. Such a width is now taken as it is.
+-//   7. A half beyond the wall is cut away first. If one half of a box along x or y looks as if it holds
+-//      no tile of the domain, the box is halved there before the axes are compared, and both halves go
+-//      back to eval_box, which alone decides that a box holds no tile of the domain. r1537_cover compares
+-//      the axes by what one halving gains; a halving that only cuts away the part beyond the wall gains
+-//      nothing, so a box wide across the wall was halved along its other two sides without end (one root
+-//      box of this table on the range [1/8, 1/4]).
+-//   8. Options: --side NUM DEN replaces the side (for controls; the side is then an interval),
++//   7. Options: --side NUM DEN replaces the side (for controls; the side is then an interval),
+ //      --roots A B runs a range of root boxes, --grid-n N sets the grid above slope 1/8 (16 by default).
+-// Changes 1 to 3 touch what is computed. Changes 4 to 7 bear only on the amount of work: every box that
+-// counts is certified by eval_box alone, every box left out is left out by eval_box alone, and the two
+-// halves of a box contain it.
++// Changes 1 to 3 touch what is computed. Changes 4 to 6 bear only on the amount of work: every box that
++// counts is certified by eval_box alone, and the two halves of a box contain it.
+ //
+ // It shares no code with the source's verify.cpp. Its author had read the source's PROOF.md and
+ // verify.cpp, so it is not clean-room. What it shares with them is mathematics: the reduction of a
+@@ -774,13 +767,6 @@
+   return true;
+ }
+ 
+-// Whether a box looks as if it lies beyond the wall. Used only to choose where to halve: the search never
+-// leaves a box out on this answer, it hands both halves to eval_box.
+-static bool looks_outside(const Table& T, const Box& b) {
+-  const double w0 = T.sc * Rdown(b.t0), w1 = T.sc * Rdown(b.t1);
+-  return (b.x[1][0] < w0 && b.x[1][1] < w1) || (b.y[1][0] < w0 && b.y[1][1] < w1);
+-}
+-
+ static void print_box(const Box& b) {
+   printf("t [%.17g, %.17g] x lo (%.17g, %.17g) hi (%.17g, %.17g) y lo (%.17g, %.17g) hi (%.17g, %.17g)", b.t0, b.t1,
+          b.x[0][0], b.x[0][1], b.x[1][0], b.x[1][1], b.y[0][0], b.y[0][1], b.y[1][0], b.y[1][1]);
+@@ -812,20 +798,6 @@
+         if (st.failed >= maxfail) return false;
+         continue;
+       }
+-      // A half beyond the wall is cut away first (change 7 in the head of this file). Both halves are
+-      // evaluated when they are taken from the stack.
+-      {
+-        bool cut = false;
+-        for (int ax = 0; ax < 2 && !cut; ax++) {
+-          Box ha, hb;
+-          if (!split(nd.b, ax, ha, hb)) continue;
+-          if (looks_outside(T, ha) == looks_outside(T, hb)) continue;
+-          stack.push_back({hb, nd.depth + 1, 0.0, false, 0});
+-          stack.push_back({ha, nd.depth + 1, 0.0, false, 0});
+-          cut = true;
+-        }
+-        if (cut) continue;
+-      }
+       // Try the three axes and choose one by the rule below. None of this bears on soundness: every leaf is
+       // certified by eval_box alone, and the two halves of a box contain it.
+       Box ca[3], cb[3];

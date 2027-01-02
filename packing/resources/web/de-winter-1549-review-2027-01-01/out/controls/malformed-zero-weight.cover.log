@@ -1,0 +1,2 @@
+REFUSED: a weight is not positive, or too large
+runstat: exit 2, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 4624 KiB

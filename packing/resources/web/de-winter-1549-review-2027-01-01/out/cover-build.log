@@ -1,0 +1,6 @@
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+source: 9fcb168e42f0e288bd0db25679f2e5811e80fe4e5d777a2c0b8c1eac889289a8  r1549_cover.cpp
+r1549_cover: b36a8ed7170f27659a286e57d22a138951fb2774cb4c8c8b912ebede72d92598
+rounding self-test passed
+r1549_cover_o3: 403b09715f6f96cb67667ced7fccea2ba956ff3a315ab58ad38cec455861358b
+rounding self-test passed
