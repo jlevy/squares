@@ -1,0 +1,63 @@
+{
+  "file_sha256": "53eccb1d65628c9838c453c814bb08b829665732230c8855bce3efa1d07293b1",
+  "n": 266,
+  "claim": "16.822244266446",
+  "accepted": true,
+  "as_posted": {
+    "exact_verify": {
+      "verification_passed": true,
+      "n": 266,
+      "side": "8411122133223/500000000000",
+      "pairs_tested": 35245,
+      "minimum_containment_clearance": "11/25000000000000",
+      "minimum_best_pair_gap": "657914460027463644999696327297121/1052679935110232265630628300769000000000000000",
+      "failures": []
+    },
+    "independent": {
+      "verification_passed": true,
+      "n": 266,
+      "side": "8411122133223/500000000000",
+      "pairs_tested": 35245,
+      "minimum_containment_clearance": "11/25000000000000",
+      "minimum_best_pair_gap": "657914460027463644999696327297121/1052679935110232265630628300769000000000000000",
+      "failures": []
+    },
+    "both_pass": true
+  },
+  "exact_side": {
+    "exact_verify": {
+      "verification_passed": true,
+      "n": 266,
+      "side": "841112213322253/50000000000000",
+      "pairs_tested": 35245,
+      "minimum_containment_clearance": "0",
+      "minimum_best_pair_gap": "657914460027463644999696327297121/1052679935110232265630628300769000000000000000",
+      "failures": []
+    },
+    "independent": {
+      "verification_passed": true,
+      "n": 266,
+      "side": "841112213322253/50000000000000",
+      "pairs_tested": 35245,
+      "minimum_containment_clearance": "0",
+      "minimum_best_pair_gap": "657914460027463644999696327297121/1052679935110232265630628300769000000000000000",
+      "failures": []
+    },
+    "both_pass": true
+  },
+  "shift": [
+    "1/2000000000000",
+    "1/2000000000000"
+  ],
+  "side": "841112213322253/50000000000000",
+  "side_decimal": "16.82224426644506",
+  "side_ceiling_15": "16.822244266445060",
+  "side_at_most_claim": true,
+  "claim_less_side": "47/50000000000000",
+  "tightest_pair_lines": [
+    87,
+    251
+  ],
+  "tightest_pair_gap": "657914460027463644999696327297121/1052679935110232265630628300769000000000000000",
+  "tightest_pair_gap_float": 6.249900260125786e-13
+}
