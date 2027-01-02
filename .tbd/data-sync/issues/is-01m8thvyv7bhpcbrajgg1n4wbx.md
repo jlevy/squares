@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 439
+version: 440
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -239,7 +239,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-02T03:56:10.931Z
+updated_at: 2027-01-02T03:56:49.529Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -793,3 +793,21 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   in its text): report-order question for the owner. Certificate block SHA-256 53eccb1d...93b1, 266 lines.
   think-1kag closed.
 - Running: think-fsvg (1549), think-0b7m (1550), think-i3gb (1553). think-ffk2 (1552 review) not started.
+
+## 2 Jan ~04:30Z
+
+- PR 1555 merged (review of issue 1550, lane-r1550, head 9a84c0ec, 15 success / 44 skipped, packing-required
+  success, clean; 328 files, all the review document or its packet). Verdict: all 15 checks reproduce (g++,
+  clang, identical counts); exact mass strict on all 15; second checker r1550_cover (adapted from
+  r1537_cover, one author, no second reader) HOLDS on all 15, 9,494,359 boxes, 0 uncovered; 66 controls.
+  Defects: F5 author's verify.cpp accepts a table with n = 1, theta = 2^38 through 64-bit overflow (not
+  triggered by the 15 tables; the SAME line is in s58_proof/verify.cpp that main retains for T-576 to
+  T-578, entries of the other session, think-x5cg: owner question, not edited); Step 6 of PROOF.md false as
+  written for non-integer tables, no proof text in the folder; F8 r1537_cover does not terminate on
+  table 37 unchanged; F13 table 50 holds at 7657/1024 by the lane's checker alone. 7.4 CPU-h.
+  Every claim between main's lower and upper bounds. 9 owner questions. think-0b7m closed.
+- Comment on issue 1552 (03:37Z): release v1.0.1 at 00a0cf4 (obstruction theorem with a hypothesis
+  removed; archive said unchanged). lane-r1552 told to diff it; pin stays 4dac0f8.
+- Launched records lane think-o1ae (lane-rec0102b): review notes on 1550, comment on 1552.
+- Draft PR 1556 (1553 review) is open; its lane has not handed back. Running: think-fsvg (1549),
+  think-i3gb (1553), think-ffk2 (1552), think-o1ae. PR 1519 still held as draft.
