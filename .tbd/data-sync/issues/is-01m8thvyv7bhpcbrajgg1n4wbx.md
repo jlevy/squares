@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 441
+version: 442
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -239,7 +239,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-02T04:22:05.808Z
+updated_at: 2027-01-02T05:02:09.958Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -827,3 +827,15 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   packet keeps the issue JSON as read (certificate has no stated licence): owner question.
   Reporter's script has no count check and exits 0 on a dropped line. 6 owner questions. think-i3gb closed.
 - Running: think-fsvg (1549), think-ffk2 (1552), think-o1ae (records).
+
+## 2 Jan ~05:50Z
+
+- Sweep 04:52Z: nothing new.
+- PR 1557 merged (records, lane-rec0102b, head 28c6f9f9, 16 success / 43 skipped, packing-required success,
+  clean, three files; I parsed both versions: only summary, notes, not_registered, read_through differ):
+  review notes on 1550; 1552 comment read (00a0cf4 = tag v1.0.1, two commits past the pin, 11 files,
+  data/ tree identical f6c56e45; obstruction theorems keep their statements, new FreeFan versions drop
+  the `tall` field; README now credits Li for a concurrent 15 x^(3/5) Lean bound and Bailey for s(72) < 9).
+  think-o1ae closed.
+- Owed next records pass: review notes on the entry of 1553 (review merged in PR 1556).
+- Running: think-fsvg (1549), think-ffk2 (1552). PR 1519 still held as draft.
