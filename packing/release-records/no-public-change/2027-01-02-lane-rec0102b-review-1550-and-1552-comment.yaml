@@ -16,7 +16,7 @@ reason: >-
   request 1555, which reaches no paper. No register entry, evidence entry, asymptotic row,
   general theorem, open question, rung, triage state, ask, case record, house, drawing,
   verified lane, reply or n = 11 bound changes, and no paper's methods, citations or
-  layout change. Measured at 2c7a4f41a1, the head of the records, against origin/main
+  layout change. Measured at e2520a00cb, the head of the records, against origin/main
   cbac03af9b: devtools.compare_paper_renders rendered each paper into empty site
   directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
   this tree and once with main's copies of the two changed files swapped in. All four
