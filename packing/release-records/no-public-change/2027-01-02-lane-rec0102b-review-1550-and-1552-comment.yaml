@@ -13,11 +13,11 @@ reason: >-
   reasons that the review made untrue; reads the author's comment of 2 January on issue
   1552 into that entry, moving read_through, with a note and one not-registered reason;
   and adds one watch read to packing/campaign/intake-watch.yaml, of main through pull
-  request 1555, which reaches no paper. No register entry, evidence entry, asymptotic row,
+  request 1556, which reaches no paper. No register entry, evidence entry, asymptotic row,
   general theorem, open question, rung, triage state, ask, case record, house, drawing,
   verified lane, reply or n = 11 bound changes, and no paper's methods, citations or
-  layout change. Measured at e2520a00cb, the head of the records, against origin/main
-  cbac03af9b: devtools.compare_paper_renders rendered each paper into empty site
+  layout change. Measured at 57f6cf9850, the head of the records, against origin/main
+  79ad296200: devtools.compare_paper_renders rendered each paper into empty site
   directories, the math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from
   this tree and once with main's copies of the two changed files swapped in. All four
   papers are byte-identical across the three renders, the explainer's 55 files and 43 for
