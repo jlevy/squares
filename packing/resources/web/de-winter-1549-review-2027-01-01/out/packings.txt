@@ -1,0 +1,13 @@
+side 14, threshold 0.998579572, total weight M 187.732903105
+n 171: side 13.571429, 171 squares (139 parallel to the board, turned to slope 1e-05); least gap 3.16e-02, least distance to the wall 1.58e-02; least claim 1.000273623, sum of claims 174.191973, M minus the sum 13.540930: as it must be
+n 172: side 13.614690, 172 squares (123 parallel to the board, turned to slope 1e-05); least gap 2.83e-02, least distance to the wall 1.41e-02; least claim 1.000245424, sum of claims 175.368656, M minus the sum 12.364247: as it must be
+n 175: side 13.764050, 175 squares (127 parallel to the board, turned to slope 1e-05); least gap 1.71e-02, least distance to the wall 8.57e-03; least claim 1.000149430, sum of claims 177.114508, M minus the sum 10.618395: as it must be
+n 176: side 13.795872, 176 squares (111 parallel to the board, turned to slope 1e-05); least gap 1.48e-02, least distance to the wall 7.39e-03; least claim 1.000129246, sum of claims 178.013704, M minus the sum 9.719199: as it must be
+n 177: side 13.822980, 177 squares (147 parallel to the board, turned to slope 1e-05); least gap 1.28e-02, least distance to the wall 6.40e-03; least claim 1.000112126, sum of claims 179.061272, M minus the sum 8.671631: as it must be
+n 178: side 13.846667, 178 squares (146 parallel to the board, turned to slope 1e-05); least gap 1.11e-02, least distance to the wall 5.53e-03; least claim 1.000097221, sum of claims 180.009210, M minus the sum 7.723693: as it must be
+n 179: the record writes its numbers in a number field, which this program does not read; skipped
+n 180: side 13.915619, 180 squares (140 parallel to the board, turned to slope 1e-05); least gap 6.05e-03, least distance to the wall 3.03e-03; least claim 1.000054122, sum of claims 181.571997, M minus the sum 6.160906: as it must be
+n 181: side 13.950820, 181 squares (123 parallel to the board, turned to slope 1e-05); least gap 3.52e-03, least distance to the wall 1.76e-03; least claim 1.000031231, sum of claims 182.200936, M minus the sum 5.531967: as it must be
+n 182: side 13.970916, 182 squares (114 parallel to the board, turned to slope 1e-05); least gap 2.08e-03, least distance to the wall 1.04e-03; least claim 1.000019035, sum of claims 183.255147, M minus the sum 4.477756: as it must be
+n 183: side 13.999580, 183 squares (110 parallel to the board, turned to slope 1e-05); least gap 2.59e-05, least distance to the wall 9.99e-06; least claim 1.000002215, sum of claims 183.930053, M minus the sum 3.802850: as it must be
+packings not as they must be: 0

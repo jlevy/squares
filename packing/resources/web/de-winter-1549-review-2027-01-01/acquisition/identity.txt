@@ -1,0 +1,94 @@
+source: https://github.com/JoostdeWinter/square-packing, cloned without a checkout; then s188_proof, s58_proof, LICENSE and README.md checked out at the pin
+read at: 2027-01-02T00:03Z
+head of origin: 1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa
+pin: 1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa
+pin date, author and subject: 2027-01-01T23:23:55+01:00 Joost de Winter: Add a proof that s(188) = 14 and raised lower bounds for 15 counts
+pin trailers:  
+root tree: 3ff79d1d0042db267cbff388c4a1dc8c5178ea5a
+parent: e7e96c629d8cb00b464ecf2eef4ef53c67607e1c 2026-12-31T13:28:25+01:00 Check the table for 58 squares with the program of Manish Goregaokar
+commits to the pin: 157   commits after the pin at origin: 0
+tags at origin: s20-proof-v2.1 
+paths the pin's commit changes, by top folder:
+      1 README.md
+     37 lower_bounds_jan01
+     10 s188_proof
+tree s188_proof at the pin: ec7aaca95967d922c50bb6527546becfc72235c6
+tree s58_proof at the pin: 0eee047dcb26a71e93202cc7046a06891eddbb9d
+tree s93_s217_proof at the pin: ca4643680c479f61080f1edd0d42479dc7cbaeb1
+tree s58_proof at c1e86ec, the pin of the packet main retains: 38b48a8fac6a14f36e4375c7a54aa08632695c61
+files of s58_proof that differ between c1e86ec and the pin:
+  M	s58_proof/README.md
+  M	s58_proof/SHA256SUMS
+  A	s58_proof/second_check/.gitignore
+  A	s58_proof/second_check/LICENSE-Goregaokar-Apache-2.0.txt
+  A	s58_proof/second_check/README.md
+  A	s58_proof/second_check/chart-preflight.cjs
+  A	s58_proof/second_check/control58.log
+  A	s58_proof/second_check/convert.cjs
+  A	s58_proof/second_check/probes.cjs
+  A	s58_proof/second_check/replay.sh
+  A	s58_proof/second_check/run57.log
+  A	s58_proof/second_check/run58.log
+  A	s58_proof/second_check/tight-wall.patch
+blob s58_proof/verify.cpp at the pin: 4784a0795a78e9160d8775834d1fcfce23246cd7
+blob s58_proof/PROOF.md at the pin: 97359c510b9f35561c7f91dc37290e07c03c36d7
+blob s188_proof/LICENSE at the pin: 17e795f2a70c232c04633f4d7318191f7c198abe
+blob LICENSE at the pin: 17e795f2a70c232c04633f4d7318191f7c198abe
+blob s58_proof/verify.cpp at c1e86ec: 4784a0795a78e9160d8775834d1fcfce23246cd7
+commits that touched s58_proof/verify.cpp up to the pin:
+  ce10ef4 2026-12-28T07:41:26+01:00 Add proofs of s(58) = 8, s(93) = 10 and s(217) = 15
+commits that touched s58_proof/PROOF.md up to the pin:
+  3b869ec 2026-12-28T09:15:10+01:00 Correct Step 5 and clarify Steps 4, 6 and 7 of the proof of s(58) = 8
+  ce10ef4 2026-12-28T07:41:26+01:00 Add proofs of s(58) = 8, s(93) = 10 and s(217) = 15
+commits that touched s188_proof up to the pin:
+  1b8f600 2027-01-01T23:23:55+01:00 Add a proof that s(188) = 14 and raised lower bounds for 15 counts
+files of s188_proof at the pin (mode, type, blob, bytes, path):
+  100644 blob fa1385d99a319b43c06f5309d1aae9fdd3adea46       8	s188_proof/.gitattributes
+  100644 blob 17e795f2a70c232c04633f4d7318191f7c198abe    1072	s188_proof/LICENSE
+  100644 blob e914f12f0cd5e731ec132aa87caad8b8d9e17893    4494	s188_proof/README.md
+  100644 blob d924f14d389fd7e1598e22ce2ce751cc9f721587     747	s188_proof/SHA256SUMS
+  100644 blob 8e720a699d80c4835065af9596c1258dbf3e6b85  516033	s188_proof/data188.txt
+  100644 blob 84fb879f09f6671fbaa1816fcf8ba46b6c4683c2    1359	s188_proof/search/README.md
+  100644 blob 4c4f8d9408e7808f8fba364f52ceadb9d68384ba   17951	s188_proof/search/find_tree.cpp
+  100644 blob 9587527eebdb345ff5734fb7e742b448cc025c81   64074	s188_proof/search/find_weights.cpp
+  100644 blob a3f0863f41d072b69cc928ab2be9b17445dec580    1198	s188_proof/tests/packings_from_squaremath.py
+  100644 blob 6fff7a1a1fa9a7609d5a4bf055b5d9c96fd1bdec 8518502	s188_proof/tree188.bin
+SHA-256 of the files of s188_proof and of the program and proof text it names:
+  705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da  s188_proof/.gitattributes
+  324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a  s188_proof/LICENSE
+  7ab072d1395a4b07bf8bfc7354cd09f22a2d6b13c72c13c5507ce5bb7ad4e16e  s188_proof/README.md
+  7303e953d9414c3e4fc0cbb7bea19f8a50c1193ba886f72193e75f3634328a4f  s188_proof/SHA256SUMS
+  aec1f3f66473cf6bceaeedb04d8598d97fdccd0e3dd6b50121940e68a934864d  s188_proof/data188.txt
+  f47ddb4ad19cc3c8fc8778e4a410c9b04dafc195c375746e2e49dba5bc8bf7ef  s188_proof/search/README.md
+  c8fbf9f97eec318d59ddfe7faa1886006a8a741003eaacc76f8e16f9c43db0b3  s188_proof/search/find_tree.cpp
+  ea73e5c230ebb9e61223bfe0066a423848ebf4944fbf30a1420ebc56d3a920d6  s188_proof/search/find_weights.cpp
+  f975714fe9dd320b877f293980da0f0657bf247575a03ec9a30a2fb1bb449414  s188_proof/tests/packings_from_squaremath.py
+  6adb9d5b3875a2e7a90a1011e7e10b686cd82d9ddee3f897791017e18ce0b826  s188_proof/tree188.bin
+  e35ae52f2bd22bb95aab02b8be57f9b313d037b364e8d4fe10a65e81399eba18  s58_proof/verify.cpp
+  cf87cddd8e35e647447e760449e8e1d94f9109a451e0f7816ae9191cf9aed515  s58_proof/PROOF.md
+  9d1ae4c21d5690ad022e357260c1c9876a03812eb27ca359750644df9cdf1382  s58_proof/README.md
+  99a1fcf91bd98b45fed3d743f4c0c2b16a59c00076e075082318cdd6af7d41ec  s58_proof/SHA256SUMS
+  324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a  LICENSE
+the source's own list, sha256sum -c s188_proof/SHA256SUMS:
+  .gitattributes: OK
+  LICENSE: OK
+  README.md: OK
+  data188.txt: OK
+  search/README.md: OK
+  search/find_tree.cpp: OK
+  search/find_weights.cpp: OK
+  tests/packings_from_squaremath.py: OK
+  tree188.bin: OK
+lines of s58_proof/verify.cpp: 360   of s58_proof/PROOF.md: 178
+line ends of s188_proof/data188.txt: LF 9000, CR 0
+against the copies main retains in de-winter-s58-s93-s217-selectors-2026-12-28:
+  s58_proof/verify.cpp: the same bytes
+  s58_proof/PROOF.md: the same bytes
+  s58_proof/LICENSE: the same bytes
+  s58_proof/data58.txt: the same bytes
+licence, s188_proof/LICENSE, first lines:
+  MIT License
+  
+  Copyright (c) 2026 Joost de Winter
+Git's view of the working tree (empty means clean):
+(end)

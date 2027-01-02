@@ -1,0 +1,13 @@
+compiler: Ubuntu clang version 18.1.3 (1ubuntu1)
+source: e35ae52f2bd22bb95aab02b8be57f9b313d037b364e8d4fe10a65e81399eba18  verify.cpp
+table:  aec1f3f66473cf6bceaeedb04d8598d97fdccd0e3dd6b50121940e68a934864d  data188.txt
+tree:   6adb9d5b3875a2e7a90a1011e7e10b686cd82d9ddee3f897791017e18ce0b826  tree188.bin
+build: clang++ -O3 -march=native -std=c++17 verify.cpp -o verify -lpthread
+binary: b5a435f65a3e831dd6e0b92df0761df36a3b791e4ee72555f323a0e92a392e15
+run: unshare -n env -i PATH=/usr/bin:/bin verify TABLE TREE 1
+side 14, 8995 rows, total weight 187.732903105, threshold 0.998579572, quotient 187.999943489 is below 188
+43733 starting boxes, 17058870 last boxes
+17058870 boxes tested, 8710 more after halving, 0 failed, 1048 s
+PROVED: 188 unit squares do not fit in a square of side below 14
+runstat: exit 0, wall 1050.0 s, user 622.7 s, system 1.4 s, peak resident 1913928 KiB
+exit: 0

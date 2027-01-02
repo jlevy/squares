@@ -1,0 +1,17 @@
+range 0, roots 20000 20060: the second receipt's two builds agree: True; its -O3 build gives what the first receipt's did: False
+    [PASS] range 0  (0, 1/128]    fans | roots 61 | certified 171 | outside the wall 0 | evaluations 397 | depth 11 | uncovered 0
+range 1, roots 20000 20060: the second receipt's two builds agree: True; its -O3 build gives what the first receipt's did: True
+    [PASS] range 1  [1/128, 1/64] fans | roots 61 | certified 121 | outside the wall 0 | evaluations 325 | depth 9 | uncovered 0
+range 2, roots 20000 20060: the second receipt's two builds agree: True; its -O3 build gives what the first receipt's did: True
+    [PASS] range 2  [1/64, 1/32]  fans | roots 61 | certified 119 | outside the wall 0 | evaluations 299 | depth 7 | uncovered 0
+range 3, roots 20000 20060: the second receipt's two builds agree: True; its -O3 build gives what the first receipt's did: True
+    [PASS] range 3  [1/32, 1/16]  fans | roots 61 | certified 197 | outside the wall 0 | evaluations 615 | depth 13 | uncovered 0
+range 4, roots 20000 20060: the second receipt's two builds agree: True; its -O3 build gives what the first receipt's did: True
+    [PASS] range 4  [1/16, 1/8]   fans | roots 61 | certified 662 | outside the wall 0 | evaluations 2079 | depth 15 | uncovered 0
+range 5, roots 118 121: the second receipt's two builds agree: True; its -O3 build gives what the first receipt's did: True
+    [PASS] range 5  [1/8, 1/4]    grid | roots 4 | certified 40406 | outside the wall 0 | evaluations 126498 | depth 30 | uncovered 0
+range 6, roots 118 121: the second receipt's two builds agree: True; its -O3 build gives what the first receipt's did: True
+    [PASS] range 6  [1/4, 1/2]    grid | roots 4 | certified 33450 | outside the wall 0 | evaluations 103038 | depth 27 | uncovered 0
+range 7, roots 118 121: the second receipt's two builds agree: True; its -O3 build gives what the first receipt's did: True
+    [PASS] range 7  [1/2, 1]      grid | roots 4 | certified 20008 | outside the wall 0 | evaluations 64052 | depth 25 | uncovered 0
+ranges on which the second receipt's two builds differ: 0

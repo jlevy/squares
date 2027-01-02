@@ -1,0 +1,15 @@
+{
+ "read": "2027-01-01T23:48Z, GitHub REST, repos/jlevy/squares/issues/1549 and its comments",
+ "number": 1549,
+ "title": "s(188) = 14, so s(k² − 8) = k for every k ≥ 14",
+ "state": "open",
+ "author": "JoostdeWinter",
+ "created_at": "2027-01-01T22:24:40Z",
+ "updated_at": "2027-01-01T22:55:41Z",
+ "labels": [
+  "intake"
+ ],
+ "comments": [],
+ "body_sha256_utf8": "81d31a37b36cc7b54bde4f1e4281c5bf2ceb9531650d7e99d078aea218ffeb0c",
+ "body": "188 unit squares do not fit in a square with a side below 14. The 14 × 14 grid with eight cells left empty holds 188 unit squares, so s(188) = 14. The earlier lower bound was 13.96228 (#1461).\n\nProof, table and checking program: https://github.com/JoostdeWinter/square-packing/tree/1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa/s188_proof\n\nThe argument and the program are the same as for s(58) = 8, s(93) = 10 and s(217) = 15 in the same repository. A table puts weight on directional selectors. Two unit squares that are apart never claim the same selector. Every tilted unit square in the 14 × 14 board claims at least 0.998579572, so 188 squares would claim at least 187.732959. The whole table weighs less than 187.732904.\n\nThe check uses whole numbers, tests 17,058,870 boxes and takes about 10 minutes on one processor core. It passed with g++ and with clang. There is no Lean proof, and no person has reviewed the argument yet.\n\nWith this case, s(k² − 8) = k holds for every k ≥ 14. The other cases are 217 (same repository), 248 (Poojan Vachharajani, #1444), 281 and 316 (Hakan Karakuş, #1447), 353, 392 and 433 (Hakan Karakuş, #1424), 476 (#1416), 521 (Tessera, #1405) and all k ≥ 24 (asa.jp, #1399).\n\nThe work was done by Claude Opus 5.6. Directional selectors were developed further by Hakan Karakuş (#1333) and Poojan Vachharajani (#1444), and the README credits them."
+}

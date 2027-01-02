@@ -1,0 +1,33 @@
+sha256 aec1f3f66473cf6bceaeedb04d8598d97fdccd0e3dd6b50121940e68a934864d
+bytes 516033 CR bytes 0 LF bytes 9000
+side K 14  position unit 1/U, U = 20  heights 98  pieces 98  weight unit 1/W, W = 67108864 = 2^26
+n 188  threshold 998579572/1000000000 = 249644893/250000000
+heights strictly increasing True  first 1/20  last 7  K/2 = 7
+piece ends strictly increasing True  first 0  last 7
+piece lengths in units 1/U: [1, 2]
+heights modulo U: [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 17, 18, 19]  piece ends modulo U: [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 17, 18, 19]
+rows 8995
+all indices in range True  all weights > 0 True
+rows with all 14 shift values 0: 233  with a shift: 8762
+largest |shift value|: 196 / 128  largest weight: 176099907 / W = 2.6240931004285812
+distinct (height, piece, shift): 8991  repeated: 2
+distinct (height, shift) classes: 8791  distinct shifts: 8758
+heights used by rows: 85  pieces used by rows: 98
+sum of weight * length, in units 1/(U W): 31496354657
+M = 8 * that / (U W) = 31496354657/167772160 = 187.732903105021
+M as an exact decimal expansion to 15 places, rounded down: 187.732903105020523  rounded up: 187.732903105020524
+M rounded up to 6 places: 187.732904  to 9 places: 187.732903106
+mass of the rows with no shift, eight images: 24.073054492
+n * threshold = 11733309971/62500000 = 187.732959536 (exact to 9 places: True )
+n * threshold rounded down to 6 places: 187.732959
+M < n * threshold (strict): True  the integer form 8 * sum * td < n * tn * U * W: True
+n * threshold - M = 3698260671/65536000000000 = 5.64309794769e-05
+M / threshold = 187.999943489  n - M / threshold = 5.65112496382e-05
+(n - 1) * threshold < M: True  so the table proves nothing for 187 squares
+least threshold at which the mass check would still pass, M / n = 0.998579271835  threshold - M / n = 3.00165e-07
+critical numbers in [1/2, K/2]: 92  least gap 1/20  greatest 1/10  (Step 6 needs at least 1/32)
+starting boxes, recounted: 46 ranges of slope above 1/128 with 64 boxes each, 21 ranges with 365 boxes beside a wall, and 33124 others: 43733
+stated: M below 23466613/125000 : True  and M rounded up to 6 places equals it: True
+stated: n * threshold at least 187732959/1000000 : True  and rounded down to 6 places equals it: True
+stated threshold 249644893/250000000 equals the table's: True
+the chain M < 23466613/125000 < 187732959/1000000 <= n * threshold: True

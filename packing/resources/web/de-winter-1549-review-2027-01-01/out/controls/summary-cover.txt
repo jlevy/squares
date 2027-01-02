@@ -1,0 +1,18 @@
+malformed-fraction | exit 2 | REFUSED: the table cannot be read (weight)
+malformed-heights-unordered | exit 2 | REFUSED: the heights are not increasing in (0, K/2]
+malformed-negative-weight | exit 2 | REFUSED: a weight is not positive, or too large
+malformed-odd-unit | exit 2 | REFUSED: the pieces do not run from 0 to K/2
+malformed-piece-index | exit 2 | REFUSED: a row names a height or a piece that is not there
+malformed-row-count | exit 2 | REFUSED: the table cannot be read (shift value)
+malformed-shift-large | exit 2 | REFUSED: a shift value is above 2 in absolute value
+malformed-side-13 | exit 2 | REFUSED: the heights are not increasing in (0, K/2]
+malformed-side-15 | exit 2 | REFUSED: the pieces do not run from 0 to K/2
+malformed-truncated | exit 2 | REFUSED: the table cannot be read (weight)
+malformed-zero-denominator | exit 2 | REFUSED: n or the threshold out of range
+malformed-zero-weight | exit 2 | REFUSED: a weight is not positive, or too large
+mass-above | exit 1 | VERDICT: REFUSED: the mass is not below n times the threshold
+mass-row-added | exit 1 | VERDICT: REFUSED: the mass is not below n times the threshold
+mass-weights-raised | exit 1 | VERDICT: REFUSED: the mass is not below n times the threshold
+n-187 | exit 1 | VERDICT: REFUSED: the mass is not below n times the threshold
+threshold-equal | exit 1 | VERDICT: REFUSED: the mass is not below n times the threshold
+threshold-lowered | exit 1 | VERDICT: REFUSED: the mass is not below n times the threshold

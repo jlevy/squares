@@ -1,0 +1,5 @@
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 998579572/1000000000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9928978600000003
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 998579572/1000000000; M is below it
+    progress: root 15 of 256, evaluations 4800035, certified 824877, depth 83, stack 48

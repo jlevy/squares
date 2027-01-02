@@ -1,0 +1,6 @@
+r1549_cover: n = 188, side = [70, 70] / 5, threshold = 9985/10000, rows = 8995, layers = 8991
+lengths are held as S = 5 times the claim's, so that every position of the table is a binary64 number; S * threshold (rounded up) = 4.9925000000000007
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 31496354657/167772160; n * threshold = 188 * 9985/10000; M IS NOT BELOW IT
+VERDICT: REFUSED: the mass is not below n times the threshold
+runstat: exit 1, wall 0.1 s, user 0.0 s, system 0.0 s, peak resident 19428 KiB

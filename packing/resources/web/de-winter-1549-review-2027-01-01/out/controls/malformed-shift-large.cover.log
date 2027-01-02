@@ -1,0 +1,2 @@
+REFUSED: a shift value is above 2 in absolute value
+runstat: exit 2, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 4472 KiB

@@ -1,0 +1,35 @@
+tile A: x 3.054687493 y 0.500000001 t 0.000000001, exact claim 0.999927313230 (threshold 0.998579572); rows claimed 188, largest shares [(58, 0.131205), (57, 0.058065), (885, 0.036479), (16, 0.030336)]
+tile B: x 4.530153039 y 3.572699721 t 0.072491073, exact claim 1.003643465005 (threshold 0.998579572); rows claimed 530, largest shares [(96, 0.023441), (95, 0.021443), (402, 0.015501), (1536, 0.013874)]
+tile C: x 4.292565584 y 3.789606591 t 0.898672346, exact claim 1.001884289512 (threshold 0.998579572); rows claimed 483, largest shares [(72, 0.026271), (71, 0.019371), (726, 0.014955), (1536, 0.013874)]
+mass-above                   the weight of row 1 raised by 4734/W, the least that brings M above n * threshold | M 187.732959539, below n * threshold: False
+threshold-equal              threshold set to M / n = 31496354657/31541166080 exactly, so that M = n * threshold | M 187.732903105, below n * threshold: False
+n-187                        n lowered to 187, table unchanged | M 187.732903105, below n * threshold: False
+threshold-lowered            threshold 0.9985, table unchanged | M 187.732903105, below n * threshold: False
+row-removed                  row 72 (counted from 1) removed; tile C | tile claims 0.975613558 | M 187.559716731, below n * threshold: True
+weight-lowered               the weight of row 58 lowered by 1943126/W, so that tile A claims about 1e-04 less than the threshold | tile claims 0.998479572 | M 187.721321172, below n * threshold: True
+weight-lowered-sharp         the weight of row 96 lowered by 3398993/W, so that tile B claims about 1e-06 less than the threshold | tile claims 0.998578571 | M 187.692383951, below n * threshold: True
+weight-lowered-steep         the weight of row 72 lowered by 1833066/W, so that tile C claims about 1e-05 less than the threshold | tile claims 0.998569571 | M 187.711051255, below n * threshold: True
+shift-altered                row 1817: shift value 11 of 14 changed by 32/128; tile B | tile claims 0.992271854 | M 187.732903105, below n * threshold: True
+piece-moved                  row 72 moved by -1 piece of the same length; the mass is the original's; tile C | tile claims 0.997261854 | M 187.732903105, below n * threshold: True
+height-moved                 row 16 moved by 1 in the list of heights; the mass is the original's; tile A | tile claims 0.969591039 | M 187.732903105, below n * threshold: True
+chirality-all                the two lists of seven shift values exchanged in every row; the mass is the original's | tile claims 0.827191459 | M 187.732903105, below n * threshold: True
+threshold-raised             threshold 1.001, table unchanged; tile A | tile claims 0.999927313 | M 187.732903105, below n * threshold: True
+malformed-negative-weight    the weight of row 6 negated
+malformed-zero-weight        the weight of row 6 set to 0
+malformed-piece-index        row 6 names piece 98, one past the last
+malformed-shift-large        row 301: a shift value of 257/128, above the format's limit of 2
+malformed-zero-denominator   threshold denominator 0
+malformed-side-13            K = 13 in the header, pieces still ending at 7
+malformed-side-15            K = 15 in the header, pieces still ending at 7
+malformed-truncated          the file cut in the middle of row 4,000
+malformed-fraction           the weight of row 6 written with a decimal point
+side-1401                    side 1401/100 in place of 14, table unchanged (the source's format cannot state it) | tile claims 0.976380602 | M 187.732903105, below n * threshold: True
+side-15                      side 15 in place of 14, table unchanged (the source's format cannot state it) | tile claims 0.000000000 | M 187.732903105, below n * threshold: True
+chirality                    row 1947: the two lists of seven shift values exchanged; the mass is the original's; tile A | tile claims 0.992434445 | M 187.732903105, below n * threshold: True
+mass-row-added               row 1 written twice | M 188.313294131, below n * threshold: False
+mass-weights-raised          every weight raised by one part in 10,000, rounded up | M 187.751712132, below n * threshold: False
+malformed-heights-unordered  two neighbouring heights exchanged in the list of heights
+malformed-row-count          the number of rows given as one more than there are
+malformed-odd-unit           U = 21 in the header, the positions unchanged
+side-1399                    side 1399/100: least claim of 2000 sampled tiles 1.001051752 at x 6.053002 y 6.010777 t 0.610994; below the threshold: False
+controls written: 31

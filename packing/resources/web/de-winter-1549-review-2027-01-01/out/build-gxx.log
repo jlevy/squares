@@ -1,0 +1,8 @@
+compiler: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+source: e35ae52f2bd22bb95aab02b8be57f9b313d037b364e8d4fe10a65e81399eba18  verify.cpp
+build: g++ -O3 -march=native -std=c++17 verify.cpp -o verify -lpthread
+binary, built again: 66ff1a9aff3998bd3c6ecd916de5c001345ee0fe72464646995cd87e168172b7
+binary that made replay-gxx.log: 66ff1a9aff3998bd3c6ecd916de5c001345ee0fe72464646995cd87e168172b7
+run: unshare -n env -i PATH=/usr/bin:/bin verify data188.txt tree188.bin 1, under r1549_runstat
+processor: Intel(R) Xeon(R) Processor @ 2.60GHz, 4 cores, 15.7 GiB
+kernel: Linux 6.18.44-fc-v5796

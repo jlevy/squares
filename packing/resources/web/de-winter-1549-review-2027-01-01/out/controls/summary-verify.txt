@@ -1,0 +1,21 @@
+chirality | exit 5 | NOT PROVED | 17058870 boxes tested, 164818 more after halving, 4078 failed, 797 s | runstat: exit 5, wall 799.8 s, user 749.6 s, system 0.9 s, peak resident 1913740 KiB
+malformed-fraction | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 3784 KiB
+malformed-heights-unordered | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 3696 KiB
+malformed-negative-weight | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 3696 KiB
+malformed-odd-unit | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 3692 KiB
+malformed-piece-index | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 3812 KiB
+malformed-row-count | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 14136 KiB
+malformed-shift-large | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 4068 KiB
+malformed-side-13 | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 3808 KiB
+malformed-side-15 | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 3784 KiB
+malformed-truncated | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 8168 KiB
+malformed-zero-denominator | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.1 s, user 0.0 s, system 0.0 s, peak resident 14108 KiB
+malformed-zero-weight | exit 1 | the table cannot be read |  | runstat: exit 1, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 3848 KiB
+mass-above | exit 2 | side 14, 8995 rows, total weight 187.732959539, threshold 0.998579572, quotient 188.000000003 is NOT below 188 |  | runstat: exit 2, wall 0.1 s, user 0.0 s, system 0.0 s, peak resident 14148 KiB
+mass-row-added | exit 2 | side 14, 8996 rows, total weight 188.313294131, threshold 0.998579572, quotient 188.581160091 is NOT below 188 |  | runstat: exit 2, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 14040 KiB
+mass-weights-raised | exit 2 | side 14, 8995 rows, total weight 187.751712132, threshold 0.998579572, quotient 188.018779270 is NOT below 188 |  | runstat: exit 2, wall 0.0 s, user 0.0 s, system 0.0 s, peak resident 14096 KiB
+n-187 | exit 2 | side 14, 8995 rows, total weight 187.732903105, threshold 0.998579572, quotient 187.999943489 is NOT below 187 |  | runstat: exit 2, wall 0.1 s, user 0.0 s, system 0.0 s, peak resident 14176 KiB
+row-removed | exit 5 | NOT PROVED | 17058870 boxes tested, 11906850 more after halving, 780373 failed, 2336 s | runstat: exit 5, wall 2341.2 s, user 1521.4 s, system 1.5 s, peak resident 1913832 KiB
+threshold-equal | exit 2 | side 14, 8995 rows, total weight 187.732903105, threshold 0.998579272, quotient 188.000000000 is NOT below 188 |  | runstat: exit 2, wall 0.1 s, user 0.0 s, system 0.0 s, peak resident 14048 KiB
+threshold-lowered | exit 2 | side 14, 8995 rows, total weight 187.732903105, threshold 0.998500000, quotient 188.014925493 is NOT below 188 |  | runstat: exit 2, wall 0.1 s, user 0.0 s, system 0.0 s, peak resident 14168 KiB
+weight-lowered-sharp | exit 5 | NOT PROVED | 17058870 boxes tested, 12885487 more after halving, 298750 failed, 2069 s | runstat: exit 5, wall 2073.2 s, user 1397.6 s, system 1.5 s, peak resident 1913956 KiB
