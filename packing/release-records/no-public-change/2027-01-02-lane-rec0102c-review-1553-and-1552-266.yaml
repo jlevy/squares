@@ -1,0 +1,26 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records lane rec0102c of 2 January 2027 (lane-rec0102c, think-a2yt): records on the
+  entry of issue 1553 in packing/campaign/result-requests.yaml that its stage 4 review
+  returned (pull request 1556), summarised by evidential status with its findings, limits
+  and owner questions, and rewords the summary and the one not-registered reason that the
+  review made untrue; adds to one not-registered reason of the entry of issue 1552 the
+  sentence that the review interval-checked the archive's file at 266; and adds one watch
+  read to packing/campaign/intake-watch.yaml, of main through pull request 1557, which
+  reaches no paper. No register entry, evidence entry, asymptotic row, general theorem,
+  open question, rung, triage state, ask, case record, house, drawing, verified lane,
+  reply or n = 11 bound changes, and no paper's methods, citations or layout change.
+  Measured at e7fb49a0f5, the head of the records, against origin/main 8ca0098690:
+  devtools.compare_paper_renders rendered each paper into empty site directories, the
+  math passes in /usr/bin/google-chrome (SQPACK_CHROMIUM), twice from this tree and once
+  with main's copies of the two changed files swapped in. All four papers are
+  byte-identical across the three renders, the explainer's 55 files and 43 for each of
+  the others; release impact names only the survey, through the requests record. The site
+  deploys continuously from main and needs no disposition (think-wdqo). No PDF is printed,
+  and every paper keeps its version.
