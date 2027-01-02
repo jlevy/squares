@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 444
+version: 446
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -237,10 +237,11 @@ child_order_hints:
   - is-01mba5rkq7n6h8xsscfxdfkqe0
   - is-01mba8mtsky42qf924vj3sj0r1
   - is-01mbaffntbm39c2hw7d46t29b4
+  - is-01mban2977vrz48qvyd2y1tbn6
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-02T06:29:40.317Z
+updated_at: 2027-01-02T07:33:16.178Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -849,3 +850,21 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   1553; one sentence on 1552's archive key about the 266 file. think-a2yt closed.
 - Running: think-fsvg (1549, ~8 h wall), think-ffk2 (1552, draft PR 1558 open, not handed back).
   PR 1519 still held as draft.
+
+## 2 Jan ~07:40Z
+
+- Sweep 06:52Z: nothing new.
+- PR 1560 merged (review of issue 1549, lane-r1549, head b5ac311c, 15 success / 44 skipped,
+  packing-required success, clean; 103 files: review + packet). Verdict: author's unmodified checker
+  PROVED under g++ and clang (17,058,870 boxes, matches the issue; 1.9 GiB peak); M = 187.7329031 < 188
+  theta = 187.732959536 strict, margin 5.6e-5; s188_proof has no program or proof text of its own, uses
+  s58_proof/verify.cpp and PROOF.md, byte-identical to main's copies. Second checker r1549_cover (adapted
+  from r1537_cover, one author, no reader): whole domain as EIGHT runs over THREE builds (search rule
+  changed twice after non-termination; evaluator unchanged), 11,757,903 boxes, 0 uncovered, g++ only.
+  30 controls; 7 coverage controls not put to the author's checker for cost. Argument audit: no failing
+  step at side 14; most lemmas proved in text only, no Lean, no human reader. The lane's own audit missed
+  the :328 overflow (cited from the 1550 review; does not affect 188). Family: 7 of 9 counts below
+  k = 24 at V0/C0. 7.4 CPU-h. 8 owner questions. think-fsvg closed.
+  Three variants of the cover checker now exist (r1537, r1550, r1549), not compared: owner question.
+- Launched records lane think-wtwo (lane-rec0102d): review notes on 1549.
+- Running: think-ffk2 (1552, draft PR 1558). PR 1519 still held as draft.
