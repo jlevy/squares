@@ -70970,8 +70970,18 @@ issues:
     both lower lanes at all 15 counts; each claim exceeds it, by 0.01582561408 at 39 to
     0.03896698552 at 50, and is below the verified upper bound. #1513's s(50) > 7.45,
     queued, is the one other open report at any of the counts, and is below this issue's
-    7.4765625. Triage is pending: nothing is retained or registered, and everything here
-    is stated and not checked.
+    7.4765625. Triage is pending: nothing is retained or registered. The stage 4 review
+    merged in pull request 1555 replayed all 15 checks with the author's program under
+    two compilers, recomputed the mass inequality exactly and found it strict in every
+    table, checked exactly on the 15 tables the two facts the changed step of the
+    program needs, and decided coverage a second time on all 15 with r1550_cover, a
+    checker adapted for the review that shares no code with the author's. That second
+    program has one author family and no second reader, and both follow one method; Step
+    6 of the proof text is false as written for these tables and the folder has no proof
+    text of its own; the author's program accepts a table edited to n = 1 and a
+    threshold of 2^38, which none of the 15 tables states; and the author of the work,
+    the reviewer and the second checker's author are of one model family, with no human
+    reader of any of it.
   read_through: '2027-01-01T22:24:58Z'
   results:
   - key: n37-lower-bound-6688-over-1024
@@ -70985,10 +70995,22 @@ issues:
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 6688/1024 = 209/32 exceeds the lower bound in both lower
       lanes of main's case record at 37, 32501586173/5000000000 = 6.5003172346, strict
-      (T-440, V3/C3), by 154663827/5000000000 = 0.0309327654, and is below the
-      verified upper bound, 6.59861960924437. No other open entry of this file states
-      a bound at this count. The stage 4 review is think-0b7m's, run separately.
-      Registration, the class, the rung and the credit are the owner's.
+      (T-440, V3/C3), by 154663827/5000000000 = 0.0309327654, and is below the verified
+      upper bound, 6.59861960924437. No other open entry of this file states a bound at
+      this count. The stage 4 review (think-0b7m, pull request 1555) replayed the
+      author's program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with
+      646,667 last boxes and none failed and the same counts under both; recomputed the
+      mass exactly, n θ − M = 1.107e-05, strictly positive; checked exactly that the
+      starting boxes cover the domain and that the lines Step 6 takes to meet the tile
+      do, with a least margin of 1/128; and decided coverage a second time with
+      r1550_cover, which shares no code with the author's program: it holds, with
+      235,209 boxes certified, 2,872 outside the wall and none uncovered, in 226
+      CPU-seconds. So for this table the mass is verified there, and coverage is
+      replayed there and verified there by a second program, by one AI reviewer of the
+      model family the issue says did the work; the second program has one author family
+      and no second reader, and Step 6 of the proof text does not hold as written for a
+      table on a grid of 1/1024 (its F4). Registration, the class, the rung and the
+      credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n39-lower-bound-6840-over-1024
@@ -71001,11 +71023,23 @@ issues:
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 6840/1024 = 855/128 exceeds the lower bound in both lower
-      lanes of main's case record at 39, 41649136787/6250000000 = 6.66386188592,
-      strict (T-440, V3/C3), by 12363761/781250000 = 0.01582561408, and is below the
-      verified upper bound, 6.81072208306865. No other open entry of this file states
-      a bound at this count. The stage 4 review is think-0b7m's, run separately.
-      Registration, the class, the rung and the credit are the owner's.
+      lanes of main's case record at 39, 41649136787/6250000000 = 6.66386188592, strict
+      (T-440, V3/C3), by 12363761/781250000 = 0.01582561408, and is below the verified
+      upper bound, 6.81072208306865. No other open entry of this file states a bound at
+      this count. The stage 4 review (think-0b7m, pull request 1555) replayed the
+      author's program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with
+      784,332 last boxes and none failed and the same counts under both; recomputed the
+      mass exactly, n θ − M = 1.170e-05, strictly positive; checked exactly that the
+      starting boxes cover the domain and that the lines Step 6 takes to meet the tile
+      do, with a least margin of 1/128; and decided coverage a second time with
+      r1550_cover, which shares no code with the author's program: it holds, with
+      256,589 boxes certified, 2,529 outside the wall and none uncovered, in 227
+      CPU-seconds. So for this table the mass is verified there, and coverage is
+      replayed there and verified there by a second program, by one AI reviewer of the
+      model family the issue says did the work; the second program has one author family
+      and no second reader, and Step 6 of the proof text does not hold as written for a
+      table on a grid of 1/1024 (its F4). Registration, the class, the rung and the
+      credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n50-lower-bound-7656-over-1024
@@ -71018,13 +71052,29 @@ issues:
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 7656/1024 = 957/128 exceeds the lower bound in both lower
-      lanes of main's case record at 50, 92969943931/12500000000 = 7.43759551448,
-      strict (T-440, V3/C3), by 487087319/12500000000 = 0.03896698552, and is below
-      the verified upper bound, 7.57142857142858. One other open report states a bound
-      at 50: #1513's s(50) > 7.45, reported on 30 December 2026, queued on think-ss8o
-      and not registered, which this claim exceeds by 17/640 = 0.0265625; how report
-      order treats the two is the owner's. The stage 4 review is think-0b7m's, run
-      separately. Registration, the class, the rung and the credit are the owner's.
+      lanes of main's case record at 50, 92969943931/12500000000 = 7.43759551448, strict
+      (T-440, V3/C3), by 487087319/12500000000 = 0.03896698552, and is below the
+      verified upper bound, 7.57142857142858. One other open report states a bound at
+      50: #1513's s(50) > 7.45, reported on 30 December 2026, queued on think-ss8o and
+      not registered, which this claim exceeds by 17/640 = 0.0265625; how report order
+      treats the two is the owner's. The stage 4 review (think-0b7m, pull request 1555)
+      replayed the author's program on this table under g++ 13.3.0 and clang++ 18.1.3,
+      `PROVED` with 902,805 last boxes and none failed and the same counts under both;
+      recomputed the mass exactly, n θ − M = 1.494e-05, strictly positive; checked
+      exactly that the starting boxes cover the domain and that the lines Step 6 takes
+      to meet the tile do, with a least margin of 1/256; and decided coverage a second
+      time with r1550_cover, which shares no code with the author's program: it holds,
+      with 283,576 boxes certified, 155 outside the wall and none uncovered, in 391
+      CPU-seconds. So for this table the mass is verified there, and coverage is
+      replayed there and verified there by a second program, by one AI reviewer of the
+      model family the issue says did the work; the second program has one author family
+      and no second reader, and Step 6 of the proof text does not hold as written for a
+      table on a grid of 1/1024 (its F4). By r1550_cover alone this table, with its rows
+      where they are, also holds on a board of side 7657/1024, which is 1/1024 above the
+      claim, with 292,271 boxes certified and none uncovered: nobody has claimed that
+      bound, the author's program cannot decide that side, and the review records it as
+      a fact about the table and proposes it as nothing (its F13). Registration, the
+      class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n51-lower-bound-7740-over-1024
@@ -71038,11 +71088,22 @@ issues:
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 7740/1024 = 1935/256 exceeds the lower bound in both lower
       lanes of main's case record at 51, 188216004477/25000000000 = 7.52864017908,
-      strict (T-440, V3/C3), by 748839273/25000000000 = 0.02995357092, and is below
-      the verified upper bound, (16 + 5√2)/3 = 7.6903559372884918. No other open entry
-      of this file states a bound at this count. The stage 4 review is think-0b7m's,
-      run separately. Registration, the class, the rung and the credit are the
-      owner's.
+      strict (T-440, V3/C3), by 748839273/25000000000 = 0.02995357092, and is below the
+      verified upper bound, (16 + 5√2)/3 = 7.6903559372884918. No other open entry of
+      this file states a bound at this count. The stage 4 review (think-0b7m, pull
+      request 1555) replayed the author's program on this table under g++ 13.3.0 and
+      clang++ 18.1.3, `PROVED` with 1,591,469 last boxes and none failed and the same
+      counts under both; recomputed the mass exactly, n θ − M = 9.382e-03, strictly
+      positive; checked exactly that the starting boxes cover the domain and that the
+      lines Step 6 takes to meet the tile do, with a least margin of 1/1024; and decided
+      coverage a second time with r1550_cover, which shares no code with the author's
+      program: it holds, with 408,984 boxes certified, 3,112 outside the wall and none
+      uncovered, in 972 CPU-seconds. So for this table the mass is verified there, and
+      coverage is replayed there and verified there by a second program, by one AI
+      reviewer of the model family the issue says did the work; the second program has
+      one author family and no second reader, and Step 6 of the proof text does not hold
+      as written for a table on a grid of 1/1024 (its F4). Registration, the class, the
+      rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n65-lower-bound-8648-over-1024
@@ -71056,10 +71117,22 @@ issues:
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 8648/1024 = 1081/128 exceeds the lower bound in both lower
       lanes of main's case record at 65, 842350067/100000000 = 8.42350067, strict
-      (T-440, V3/C3), by 2181183/100000000 = 0.02181183, and is below the verified
-      upper bound, 5 + (5/2)√2 = 8.53553390593273. No other open entry of this file
-      states a bound at this count. The stage 4 review is think-0b7m's, run
-      separately. Registration, the class, the rung and the credit are the owner's.
+      (T-440, V3/C3), by 2181183/100000000 = 0.02181183, and is below the verified upper
+      bound, 5 + (5/2)√2 = 8.53553390593273. No other open entry of this file states a
+      bound at this count. The stage 4 review (think-0b7m, pull request 1555) replayed
+      the author's program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED`
+      with 1,916,167 last boxes and none failed and the same counts under both;
+      recomputed the mass exactly, n θ − M = 1.952e-05, strictly positive; checked
+      exactly that the starting boxes cover the domain and that the lines Step 6 takes
+      to meet the tile do, with a least margin of 1/512; and decided coverage a second
+      time with r1550_cover, which shares no code with the author's program: it holds,
+      with 540,805 boxes certified, 143 outside the wall and none uncovered, in 521
+      CPU-seconds. So for this table the mass is verified there, and coverage is
+      replayed there and verified there by a second program, by one AI reviewer of the
+      model family the issue says did the work; the second program has one author family
+      and no second reader, and Step 6 of the proof text does not hold as written for a
+      table on a grid of 1/1024 (its F4). Registration, the class, the rung and the
+      credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n66-lower-bound-8712-over-1024
@@ -71073,10 +71146,21 @@ issues:
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 8712/1024 = 1089/128 exceeds the lower bound in both lower
       lanes of main's case record at 66, 26521431/3125000 = 8.48685792, strict (T-440,
-      V3/C3), by 1047729/50000000 = 0.02095458, and is below the verified upper bound,
-      3 + 4√2 = 8.65685424949238. No other open entry of this file states a bound at
-      this count. The stage 4 review is think-0b7m's, run separately. Registration,
-      the class, the rung and the credit are the owner's.
+      V3/C3), by 1047729/50000000 = 0.02095458, and is below the verified upper bound, 3
+      + 4√2 = 8.65685424949238. No other open entry of this file states a bound at this
+      count. The stage 4 review (think-0b7m, pull request 1555) replayed the author's
+      program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with 1,456,162
+      last boxes and none failed and the same counts under both; recomputed the mass
+      exactly, n θ − M = 1.977e-05, strictly positive; checked exactly that the starting
+      boxes cover the domain and that the lines Step 6 takes to meet the tile do, with a
+      least margin of 1/256; and decided coverage a second time with r1550_cover, which
+      shares no code with the author's program: it holds, with 510,048 boxes certified,
+      1,092 outside the wall and none uncovered, in 482 CPU-seconds. So for this table
+      the mass is verified there, and coverage is replayed there and verified there by a
+      second program, by one AI reviewer of the model family the issue says did the
+      work; the second program has one author family and no second reader, and Step 6 of
+      the proof text does not hold as written for a table on a grid of 1/1024 (its F4).
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n67-lower-bound-8780-over-1024
@@ -71089,11 +71173,23 @@ issues:
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 8780/1024 = 2195/256 exceeds the lower bound in both lower
-      lanes of main's case record at 67, 213672509/25000000 = 8.54690036, strict
-      (T-440, V3/C3), by 2731839/100000000 = 0.02731839, and is below the verified
-      upper bound, 8 + (1/2)√2 = 8.70710678118654. No other open entry of this file
-      states a bound at this count. The stage 4 review is think-0b7m's, run
-      separately. Registration, the class, the rung and the credit are the owner's.
+      lanes of main's case record at 67, 213672509/25000000 = 8.54690036, strict (T-440,
+      V3/C3), by 2731839/100000000 = 0.02731839, and is below the verified upper bound,
+      8 + (1/2)√2 = 8.70710678118654. No other open entry of this file states a bound at
+      this count. The stage 4 review (think-0b7m, pull request 1555) replayed the
+      author's program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with
+      2,033,198 last boxes and none failed and the same counts under both; recomputed
+      the mass exactly, n θ − M = 2.009e-05, strictly positive; checked exactly that the
+      starting boxes cover the domain and that the lines Step 6 takes to meet the tile
+      do, with a least margin of 1/128; and decided coverage a second time with
+      r1550_cover, which shares no code with the author's program: it holds, with
+      758,450 boxes certified, 3,651 outside the wall and none uncovered, in 957
+      CPU-seconds. So for this table the mass is verified there, and coverage is
+      replayed there and verified there by a second program, by one AI reviewer of the
+      model family the issue says did the work; the second program has one author family
+      and no second reader, and Step 6 of the proof text does not hold as written for a
+      table on a grid of 1/1024 (its F4). Registration, the class, the rung and the
+      credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n68-lower-bound-8836-over-1024
@@ -71106,11 +71202,22 @@ issues:
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 8836/1024 = 2209/256 exceeds the lower bound in both lower
-      lanes of main's case record at 68, 430410809/50000000 = 8.60821618, strict
-      (T-440, V3/C3), by 2069007/100000000 = 0.02069007, and is below the verified
-      upper bound, 8.79879523721828. No other open entry of this file states a bound
-      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
-      the class, the rung and the credit are the owner's.
+      lanes of main's case record at 68, 430410809/50000000 = 8.60821618, strict (T-440,
+      V3/C3), by 2069007/100000000 = 0.02069007, and is below the verified upper bound,
+      8.79879523721828. No other open entry of this file states a bound at this count.
+      The stage 4 review (think-0b7m, pull request 1555) replayed the author's program
+      on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with 1,873,486 last
+      boxes and none failed and the same counts under both; recomputed the mass exactly,
+      n θ − M = 2.036e-05, strictly positive; checked exactly that the starting boxes
+      cover the domain and that the lines Step 6 takes to meet the tile do, with a least
+      margin of 1/512; and decided coverage a second time with r1550_cover, which shares
+      no code with the author's program: it holds, with 646,237 boxes certified, 3,381
+      outside the wall and none uncovered, in 767 CPU-seconds. So for this table the
+      mass is verified there, and coverage is replayed there and verified there by a
+      second program, by one AI reviewer of the model family the issue says did the
+      work; the second program has one author family and no second reader, and Step 6 of
+      the proof text does not hold as written for a table on a grid of 1/1024 (its F4).
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n69-lower-bound-8904-over-1024
@@ -71123,11 +71230,22 @@ issues:
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 8904/1024 = 1113/128 exceeds the lower bound in both lower
-      lanes of main's case record at 69, 173274349/20000000 = 8.66371745, strict
-      (T-440, V3/C3), by 631901/20000000 = 0.03159505, and is below the verified upper
-      bound, 8.82719465572974. No other open entry of this file states a bound at this
-      count. The stage 4 review is think-0b7m's, run separately. Registration, the
-      class, the rung and the credit are the owner's.
+      lanes of main's case record at 69, 173274349/20000000 = 8.66371745, strict (T-440,
+      V3/C3), by 631901/20000000 = 0.03159505, and is below the verified upper bound,
+      8.82719465572974. No other open entry of this file states a bound at this count.
+      The stage 4 review (think-0b7m, pull request 1555) replayed the author's program
+      on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with 2,094,294 last
+      boxes and none failed and the same counts under both; recomputed the mass exactly,
+      n θ − M = 2.066e-05, strictly positive; checked exactly that the starting boxes
+      cover the domain and that the lines Step 6 takes to meet the tile do, with a least
+      margin of 1/512; and decided coverage a second time with r1550_cover, which shares
+      no code with the author's program: it holds, with 761,511 boxes certified, 3,622
+      outside the wall and none uncovered, in 1528 CPU-seconds. So for this table the
+      mass is verified there, and coverage is replayed there and verified there by a
+      second program, by one AI reviewer of the model family the issue says did the
+      work; the second program has one author family and no second reader, and Step 6 of
+      the proof text does not hold as written for a table on a grid of 1/1024 (its F4).
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n70-lower-bound-8960-over-1024
@@ -71139,12 +71257,23 @@ issues:
     source: body
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
-      retained. As stated, 8960/1024 = 35/4 exceeds the lower bound in both lower
-      lanes of main's case record at 70, 218010349/25000000 = 8.72041396, strict
-      (T-440, V3/C3), by 739651/25000000 = 0.02958604, and is below the verified upper
-      bound, 8.880960371555579595. No other open entry of this file states a bound at
-      this count. The stage 4 review is think-0b7m's, run separately. Registration,
-      the class, the rung and the credit are the owner's.
+      retained. As stated, 8960/1024 = 35/4 exceeds the lower bound in both lower lanes
+      of main's case record at 70, 218010349/25000000 = 8.72041396, strict (T-440,
+      V3/C3), by 739651/25000000 = 0.02958604, and is below the verified upper bound,
+      8.880960371555579595. No other open entry of this file states a bound at this
+      count. The stage 4 review (think-0b7m, pull request 1555) replayed the author's
+      program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with 1,830,110
+      last boxes and none failed and the same counts under both; recomputed the mass
+      exactly, n θ − M = 2.096e-05, strictly positive; checked exactly that the starting
+      boxes cover the domain and that the lines Step 6 takes to meet the tile do, with a
+      least margin of 1/64; and decided coverage a second time with r1550_cover, which
+      shares no code with the author's program: it holds, with 719,343 boxes certified,
+      3,376 outside the wall and none uncovered, in 1042 CPU-seconds. So for this table
+      the mass is verified there, and coverage is replayed there and verified there by a
+      second program, by one AI reviewer of the model family the issue says did the
+      work; the second program has one author family and no second reader, and Step 6 of
+      the proof text does not hold as written for a table on a grid of 1/1024 (its F4).
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n82-lower-bound-9632-over-1024
@@ -71157,11 +71286,23 @@ issues:
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 9632/1024 = 301/32 exceeds the lower bound in both lower
-      lanes of main's case record at 82, 469377247/50000000 = 9.38754494, strict
-      (T-440, V3/C3), by 935253/50000000 = 0.01870506, and is below the verified upper
-      bound, 6 + (5/2)√2 = 9.53553390593273. No other open entry of this file states a
-      bound at this count. The stage 4 review is think-0b7m's, run separately.
-      Registration, the class, the rung and the credit are the owner's.
+      lanes of main's case record at 82, 469377247/50000000 = 9.38754494, strict (T-440,
+      V3/C3), by 935253/50000000 = 0.01870506, and is below the verified upper bound, 6
+      + (5/2)√2 = 9.53553390593273. No other open entry of this file states a bound at
+      this count. The stage 4 review (think-0b7m, pull request 1555) replayed the
+      author's program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with
+      2,046,529 last boxes and none failed and the same counts under both; recomputed
+      the mass exactly, n θ − M = 2.463e-05, strictly positive; checked exactly that the
+      starting boxes cover the domain and that the lines Step 6 takes to meet the tile
+      do, with a least margin of 3/256; and decided coverage a second time with
+      r1550_cover, which shares no code with the author's program: it holds, with
+      648,093 boxes certified, 3,195 outside the wall and none uncovered, in 961
+      CPU-seconds. So for this table the mass is verified there, and coverage is
+      replayed there and verified there by a second program, by one AI reviewer of the
+      model family the issue says did the work; the second program has one author family
+      and no second reader, and Step 6 of the proof text does not hold as written for a
+      table on a grid of 1/1024 (its F4). Registration, the class, the rung and the
+      credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n83-lower-bound-9700-over-1024
@@ -71174,11 +71315,22 @@ issues:
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 9700/1024 = 2425/256 exceeds the lower bound in both lower
-      lanes of main's case record at 83, 236016419/25000000 = 9.44065676, strict
-      (T-440, V3/C3), by 3199949/100000000 = 0.03199949, and is below the verified
-      upper bound, 9.63475764863109. No other open entry of this file states a bound
-      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
-      the class, the rung and the credit are the owner's.
+      lanes of main's case record at 83, 236016419/25000000 = 9.44065676, strict (T-440,
+      V3/C3), by 3199949/100000000 = 0.03199949, and is below the verified upper bound,
+      9.63475764863109. No other open entry of this file states a bound at this count.
+      The stage 4 review (think-0b7m, pull request 1555) replayed the author's program
+      on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with 2,278,463 last
+      boxes and none failed and the same counts under both; recomputed the mass exactly,
+      n θ − M = 2.491e-05, strictly positive; checked exactly that the starting boxes
+      cover the domain and that the lines Step 6 takes to meet the tile do, with a least
+      margin of 1/128; and decided coverage a second time with r1550_cover, which shares
+      no code with the author's program: it holds, with 969,973 boxes certified, 3,667
+      outside the wall and none uncovered, in 1559 CPU-seconds. So for this table the
+      mass is verified there, and coverage is replayed there and verified there by a
+      second program, by one AI reviewer of the model family the issue says did the
+      work; the second program has one author family and no second reader, and Step 6 of
+      the proof text does not hold as written for a table on a grid of 1/1024 (its F4).
+      Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n84-lower-bound-9752-over-1024
@@ -71191,10 +71343,21 @@ issues:
     not_registered: >-
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 9752/1024 = 1219/128 exceeds the lower bound in both lower
-      lanes of main's case record at 84, 118704391/12500000 = 9.49635128, strict
-      (T-440, V3/C3), by 1354311/50000000 = 0.02708622, and is below the verified
-      upper bound, 9.69793479901492131. No other open entry of this file states a
-      bound at this count. The stage 4 review is think-0b7m's, run separately.
+      lanes of main's case record at 84, 118704391/12500000 = 9.49635128, strict (T-440,
+      V3/C3), by 1354311/50000000 = 0.02708622, and is below the verified upper bound,
+      9.69793479901492131. No other open entry of this file states a bound at this
+      count. The stage 4 review (think-0b7m, pull request 1555) replayed the author's
+      program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with 2,453,125
+      last boxes and none failed and the same counts under both; recomputed the mass
+      exactly, n θ − M = 2.518e-05, strictly positive; checked exactly that the starting
+      boxes cover the domain and that the lines Step 6 takes to meet the tile do, with a
+      least margin of 1/64; and decided coverage a second time with r1550_cover, which
+      shares no code with the author's program: it holds, with 817,686 boxes certified,
+      3,505 outside the wall and none uncovered, in 828 CPU-seconds. So for this table
+      the mass is verified there, and coverage is replayed there and verified there by a
+      second program, by one AI reviewer of the model family the issue says did the
+      work; the second program has one author family and no second reader, and Step 6 of
+      the proof text does not hold as written for a table on a grid of 1/1024 (its F4).
       Registration, the class, the rung and the credit are the owner's.
     queued: true
     bead: think-ac54
@@ -71211,8 +71374,20 @@ issues:
       lanes of main's case record at 85, 59673547/6250000 = 9.54776752, strict (T-440,
       V3/C3), by 758937/25000000 = 0.03035748, and is below the verified upper bound,
       (11/2) + 3√2 = 9.74264068711928. No other open entry of this file states a bound
-      at this count. The stage 4 review is think-0b7m's, run separately. Registration,
-      the class, the rung and the credit are the owner's.
+      at this count. The stage 4 review (think-0b7m, pull request 1555) replayed the
+      author's program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with
+      2,531,761 last boxes and none failed and the same counts under both; recomputed
+      the mass exactly, n θ − M = 2.549e-05, strictly positive; checked exactly that the
+      starting boxes cover the domain and that the lines Step 6 takes to meet the tile
+      do, with a least margin of 1/256; and decided coverage a second time with
+      r1550_cover, which shares no code with the author's program: it holds, with
+      917,847 boxes certified, 4,126 outside the wall and none uncovered, in 1872
+      CPU-seconds. So for this table the mass is verified there, and coverage is
+      replayed there and verified there by a second program, by one AI reviewer of the
+      model family the issue says did the work; the second program has one author family
+      and no second reader, and Step 6 of the proof text does not hold as written for a
+      table on a grid of 1/1024 (its F4). Registration, the class, the rung and the
+      credit are the owner's.
     queued: true
     bead: think-ac54
   - key: n86-lower-bound-9864-over-1024
@@ -71226,10 +71401,22 @@ issues:
       Triage is pending (think-ac54): the source is pinned by the issue and not
       retained. As stated, 9864/1024 = 1233/128 exceeds the lower bound in both lower
       lanes of main's case record at 86, 960269059/100000000 = 9.60269059, strict
-      (T-440, V3/C3), by 3012191/100000000 = 0.03012191, and is below the verified
-      upper bound, 9.82053540749674221. No other open entry of this file states a
-      bound at this count. The stage 4 review is think-0b7m's, run separately.
-      Registration, the class, the rung and the credit are the owner's.
+      (T-440, V3/C3), by 3012191/100000000 = 0.03012191, and is below the verified upper
+      bound, 9.82053540749674221. No other open entry of this file states a bound at
+      this count. The stage 4 review (think-0b7m, pull request 1555) replayed the
+      author's program on this table under g++ 13.3.0 and clang++ 18.1.3, `PROVED` with
+      2,434,449 last boxes and none failed and the same counts under both; recomputed
+      the mass exactly, n θ − M = 2.581e-05, strictly positive; checked exactly that the
+      starting boxes cover the domain and that the lines Step 6 takes to meet the tile
+      do, with a least margin of 1/128; and decided coverage a second time with
+      r1550_cover, which shares no code with the author's program: it holds, with
+      1,020,008 boxes certified, 4,017 outside the wall and none uncovered, in 2277
+      CPU-seconds. So for this table the mass is verified there, and coverage is
+      replayed there and verified there by a second program, by one AI reviewer of the
+      model family the issue says did the work; the second program has one author family
+      and no second reader, and Step 6 of the proof text does not hold as written for a
+      table on a grid of 1/1024 (its F4). Registration, the class, the rung and the
+      credit are the owner's.
     queued: true
     bead: think-ac54
   beads:
@@ -71362,7 +71549,183 @@ issues:
     the work, after Karakuş and Vachharajani for the selectors and with Goregaokar named
     for tables on sides that are not whole numbers. The stage 4 review is think-0b7m's
     (lane-r1550), started at the same time and run separately; this lane reviewed
-    nothing.
+    nothing. It had not returned when this entry was written; it returned on 2 January
+    2027 and is recorded in the last eight paragraphs of these notes.
+
+    The stage 4 review is on main, recorded here on 2 January 2027 (think-o1ae,
+    lane-rec0102b):
+    docs/project/reviews/review-2027-01-01-de-winter-1550-fifteen-lower-bounds.md
+    (lane-r1550, think-0b7m, closed; programs, digests and receipts in
+    packing/resources/web/de-winter-1550-review-2027-01-01/), merged in pull request
+    1555 (cbac03af9b, 03:56:00Z on 2 January 2027), reviewed at main f2d21db0b5 and
+    merged with main at 97e21b52f3 before its last push, on the source at
+    1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa, tree
+    3ff79d1d0042db267cbff388c4a1dc8c5178ea5a, whose folder lower_bounds_jan01/ is tree
+    ca54ad142b1ab607fc5a2b8624ade043e7fb8da2, 37 files, for 26,514 CPU-seconds, about
+    7.4 CPU-hours, by its own table, and about 0.65 CPU-hours more for the local
+    validation tiers. It is by one AI reviewer, of the model family the issue says did
+    the work (its F12), and it says of itself that it is not a human oversight record.
+    It changes no frontier case, no register, evidence or verifier entry and no row of
+    this file, assigns no evidence class, proposes no rung and decides no question of
+    credit, order or novelty. This lane read the review and ran nothing of it; every
+    figure below is the review's. This record changes no triage state, rung, credit, ask
+    or bead of this entry and registers nothing.
+
+    What the review reproduced, by the status it gives each. Replayed there: the
+    author's program, built from the pinned source as its README says and run with no
+    network, an empty environment and two threads, printed `PROVED` for each of the 15
+    tables with no box failed, under g++ 13.3.0 and again under clang++ 18.1.3 with the
+    same counts in every line; the 15 runs took 228.5 s of wall time and 440.5
+    CPU-seconds with g++ and 212.4 s and 420.2 CPU-seconds with clang++, 4.9 s to 25.7 s
+    each, where the README says about 3 minutes on two cores. The author's two tests
+    were read and run: tests/boxes.cpp found 0 of 300,000 random positions outside the
+    starting boxes, for 37 and for 86, and tests/random_tiles.py passed on all 15, the
+    closest it came to a threshold being 0.998829 against 0.998536, at 85. Verified
+    there, by a program of the review that reads only the table (r1550_mass.py, exact
+    rationals): in every table the mass M with all eight images is below n θ, strictly;
+    n θ − M is between 1.1 × 10^-5 and 2.6 × 10^-5 for 14 tables and 9.4 × 10^-3 for 51,
+    no row is repeated and no table has a shape problem. Each claim is the side its
+    table certifies and is s(n) ≥ N/1024, not a strict bound; every one is above what
+    both lower lanes of main hold, by 0.0158 at 39 to 0.0390 at 50, and below the
+    verified upper bound by at least 0.067. Identity (its F1): the source is the stated
+    commit, `sha256sum -c` of the folder's SHA256SUMS passes 36 of 36, the licence is
+    MIT, and the head had not moved when fetched again on 2 January 2027.
+
+    The program and Step 6 (its F2, F3, F4). lower_bounds_jan01/verify.cpp (371 lines,
+    SHA-256 1ade434e…1b03) differs from s58_proof/verify.cpp (360 lines, SHA-256
+    e35ae52f…ba18, byte for byte the copy main retains for #1485) in 37 lines added and
+    26 removed, in 10 places, and the README's three changes account for all of them.
+    The side is the exact integer N · 2^30 in units of 2^-40, no rounding enters through
+    it, and every inequality is still decided in integers. "No change was found that
+    weakens a check" (F3): one reader's finding on 63 changed lines, the 300 unchanged
+    lines read for what the changes touch and not audited. F2: the folder of #1549
+    builds the unchanged s58_proof/verify.cpp and the folder of this issue a changed
+    copy, so a review of one program is not a review of the other. F4: the folder of
+    this issue has no proof text of its own, and Step 6 of s58_proof/PROOF.md, as
+    written, is false for these tables: it rests on "Two critical numbers differ by at
+    least 1/32" and "all positions are multiples of 1/20", and here positions are
+    multiples of 1/1024 and critical numbers lie as close as 2/1024 (at 51). The program
+    replaces those constants with numbers it computes from the table (`gap` and
+    `least`), in code only, and no text says why that is enough; the derivation the
+    review gives is the reviewer's own. What a program checked, in exact rationals, on
+    each of the 15 tables, by programs that share no code with the author's: that the
+    starting boxes his program builds cover every position and every slope
+    (r1550_startcover.py), and that every line his bound treats as meeting the tile at
+    all slopes of a range does meet it (r1550_step6.py), with a least margin of 1/1024
+    at 51 and at least 1/512 elsewhere, and with altered inputs refused. Both are checks
+    of these 15 tables and not a proof for every table the program accepts; a PROOF.md
+    for this folder, or a revised Step 6 that states `gap` and `least` and proves the
+    two facts, would close the finding.
+
+    The second coverage check (its F8). r1550_cover is r1537_cover, the checker the
+    review of #1537 added (1,054 lines of C++ in binary64 with every operation rounded
+    outward), with one rule of its search changed. The unchanged r1537_cover does not
+    terminate on the table for 37: it certifies six ranges of slope and then, in the
+    range [1/2, 1], halves one box in y and in the slope to depth 82 and beyond while
+    its x range stays whole; the review calls it a stall of the search and not a gap in
+    the table, a defect of the checker found by running it on a table it had not seen,
+    and says the complete run the review of #1537 reports on its own table stands. The
+    change is to rule 1 of the choice of axis, on boxes whose slopes do not reach 0; the
+    whole difference is 36 lines of `diff`, and the bound for a box, the reader, the
+    mass check, the root boxes and the rounding are unchanged. Scope: it bounds the
+    claim on boxes that tile the whole domain [R(t), S/2]^2 × (0, 1], reads no tree and
+    uses no chart of the author's, and checks a threshold a little higher than the
+    stated one, the least fraction at or above θ with a denominator below 2^20, which
+    exceeds θ by less than 5 × 10^-12 in each table. Run whole on each of the 15 tables,
+    all eight ranges of slope, one thread, it holds on all 15: 9,494,359 boxes
+    certified, 42,443 outside the wall and none uncovered, in 14,608 CPU-seconds, 226
+    (for 37) to 2,277 (for 86) each, about 4.1 CPU-hours. Its limits, as the review
+    states them: it shares no code with the author's program and shares the method, both
+    bounding a concave function at the corners of a box; r1537_cover was written by the
+    lane that reviewed #1537, of this reviewer's family, and has had no second reader,
+    and the change made here is in its search and not in its bound; so the second
+    decision has one author family and no reader. A first build of the changed rule,
+    applied to every box, held on 37 and left eight boxes uncovered on 39; the rule was
+    then confined to boxes whose slopes do not reach 0, every run reported is of that
+    final program, and the earlier logs are kept in the packet (855 CPU-seconds).
+
+    Altered tables and the author's checker (its F5, F6, F7). From the tables for 37, 50
+    and 51 the review made 22 copies of each, 66 in all: 59 that must be refused, 3 that
+    are the same table with its rows in reverse order, which were accepted, and 4 probes
+    of which nothing is required. Every copy that damages coverage was refused by the
+    author's program, by his bound run without a tree or by his program declining to
+    build boxes, and by r1550_cover; every copy that damages the mass by the three
+    programs that check it; every malformed copy when read. The one exception is a
+    defect of the author's program and not of the 15 tables (F5): a copy with its last
+    line changed to n = 1 and θ = 2^38 is accepted for 37, 50 and 51, and the program
+    prints `PROVED: 1 unit squares do not fit in a square of side below 6688/1024`. The
+    line `need = (Int)divUp((Big)W * tn, td) << 24` puts W θ · 2^24 in a 64-bit integer;
+    with W = 2^26 it overflows for θ ≥ 2^13, and here the threshold becomes 0, so every
+    box passes, while the mass inequality holds trivially. The reader bounds `SIDE`,
+    `U`, `W`, the shifts and the mass, and does not bound `n`, `tn` or `td`. The 15
+    tables state θ between 0.9936 and 0.9994 and are not affected. r1550_cover refuses
+    the copy when it reads it. The review's words for what follows: the program "decides
+    the tables it was written for, and it is not safe against a hostile table". The same
+    line, with a shift of 26, is in s58_proof/verify.cpp, the program main retains: run
+    by the review on a copy of data58.txt with its last line so changed, it printed
+    `PROVED: 1 unit squares do not fit in a square of side below 8`. The review says
+    T-576, T-577 and T-578 rest on that retained program, that the tables registered
+    there state thresholds below 1, and that those entries are not put in doubt by it.
+    Those are the entries of #1485 and #1486, which another session holds (think-x5cg):
+    this lane edited neither and reported the finding to its coordinator. F6: the reader
+    now admits sides up to 32 and `U` up to 4096, where the 15 tables use sides below
+    9.64 and `U = 1024`; the argument in PROOF.md that no sum overflows was written for
+    sides up to 16 and was not re-derived for sides up to 32; numbers after the
+    threshold are ignored; and rows that repeat a line, a piece and a shift are added
+    together, none of the 15 tables having one. F7: the program's head comment is the
+    old one, and nothing depends on it.
+
+    Room in the tables (its F13, F9, F10, F11). The 15 sides are multiples of 4/1024.
+    With the side raised by 4/1024 and every row where it was, a tile below the
+    threshold was found for every one of the 15 tables, by 6.0 × 10^-3 at the least
+    (85), so on the author's grid no table gives more than is claimed. With the side
+    raised by 1/1024 one was found for 10 tables and none for 50, 65, 68, 83 and 84;
+    finding none proves nothing, and the author's program cannot decide a side with an
+    odd numerator. r1550_cover, run whole on the table for 50 at side 7657/1024, holds,
+    with 292,271 boxes certified and none uncovered in 380 CPU-seconds: by the review's
+    checker alone, the table for 50 also certifies s(50) ≥ 7657/1024, which is 1/1024
+    above the claim. Nobody has claimed that bound, the author's program cannot confirm
+    it, it rests on the one checker that has had no second reader, and the review
+    records it as a fact about the table and proposes it as nothing (F13); the other
+    four were not run at the raised side. F9: for 14 tables the mass is within 2.6 ×
+    10^-5 of n θ, the threshold having been set just above what the mass needs, and
+    these are exact inequalities with small margins, not approximations. F10: four
+    tables (37, 39, 50 and 51) have LF line ends and eleven CRLF, and the digests are of
+    the bytes as committed. F11: the README's "about 3 minutes" on two cores was 3.8 and
+    3.5 minutes there with the two compilers.
+
+    What the review says it does not give: a proof that the changed Step 6 is sound for
+    every table the program accepts; a reading of the unchanged 300 lines of the program
+    beyond what the changes touch, which no review on main has yet given either
+    (think-x5cg is open); a second decision of coverage by a different method or a
+    different family; a Lean proof; any human reader. Not checked there: the soundness
+    of the author's bound beyond the lines the changes touch; the soundness of
+    r1550_cover beyond its author's derivation, the tests of the review of #1537 and the
+    controls; overflow in the author's program by an instrumented build; how the tables
+    and trees were found; the folder s188_proof and #1549, which another lane reviews;
+    any machine but the reviewer's. The review lists five questions for the reporter,
+    not put to him here: whether there is a text for Step 6 with `gap` and `least` in
+    place of 1/32 and 1/128; whether the version "that stops at any overflow", which
+    PROOF.md mentions for 58, was run on these 15 tables with the changed program;
+    whether the threshold's size is meant to be bounded by the reader; why the unit of
+    the sums was changed when the 15 tables weigh at most 86, below the 256 the old unit
+    allowed; and whether sides off the grid of 1/256 were tried.
+
+    Open for the owner, as the review puts them, none decided there or here. (1)
+    Registration and rung: nothing is registered for this issue, with the review's facts
+    for and against as recorded above. (2) Whether F5 bears on what main already holds:
+    whether the description of the retained program in the record should say it is not
+    safe against a hostile table. (3) Whether r1550_cover is registered in
+    verifiers.yaml, beside or in place of r1537_cover, and what must happen to it first.
+    (4) Whether the method-level review (think-x5cg) comes before any of the 15
+    registers above V0, a question asked under #1526 and #1537 and not answered. (5)
+    Supersession at the 15 counts, where T-440 holds both lower lanes, and #1513 at 50,
+    whose s(50) > 7.45 is earlier and weaker than this claim's 7.4765625, by the same
+    author. (6) One entry or fifteen. (7) Retention: the folder is MIT-licensed, the 15
+    tables are 1.4 MB and the trees 12.9 MB, and the review's packet retains none of
+    them and records each by digest. (8) Credit and the AI disclosure. (9) Whether the
+    reporter is sent the review and its questions. With them stays what this entry
+    already left open in think-ac54.
 - number: 1552
   title: 'Explicit 12.5 x^(3/5) waste bound, rational two-angle 20 k^(2/3) bound, and 1,000-packing Lean 4 archive: registration request'
   author: Don-Yin
@@ -71387,7 +71750,7 @@ issues:
     archive's side is below main's at 303, 269, 305 and 626 and above it at 295 and 304.
     Triage is pending: nothing is retained or registered, and everything here is stated
     and not checked.
-  read_through: '2027-01-02T01:54:36Z'
+  read_through: '2027-01-02T03:37:48Z'
   results:
   - key: waste-three-fifths-explicit-twelve-and-a-half
     claim: >-
@@ -71430,8 +71793,11 @@ issues:
       chained wall fillers after Bui, not an obstruction. The head of the source, two
       commits past the pin, changes the file that states it (Layer1_FanObstruction.lean,
       "Add arbitrary-height fan obstruction"); the issue pins the earlier commit. The
-      stage 4 review is think-ffk2's, run separately. Registration, the class, the rung
-      and the credit are the owner's.
+      author's comment of 2 January 2027 announces that head as release v1.0.1 and says
+      it adds no_free_fan_below_64, a form without one hypothesis of the fan, beside
+      no_fan_below_64: stated and not checked, and this key stays the issue's claim at
+      the pin (notes). The stage 4 review is think-ffk2's, run separately. Registration,
+      the class, the rung and the credit are the owner's.
     queued: true
     bead: think-8dwh
   - key: two-orientation-rational-tilt-twenty-two-thirds
@@ -71712,6 +72078,91 @@ issues:
     credit, Yin and Cai jointly with AI assistance disclosed and unnamed. The stage 4
     review is think-ffk2's, created and not yet started when this was written; this lane
     reviewed nothing.
+
+    The author's comment of 2 January 2027 (03:37:48Z, issuecomment-8297982908), read on
+    2 January 2027 (lane-rec0102b, think-o1ae); read_through moves to it. It reads in
+    full: "Update for intake/review: we published release `v1.0.1` at commit
+    `00a0cf44a210dfdc50a3e62af7d01a21b3e70642`
+    (https://github.com/Don-Yin/squares-in-squares/releases/tag/v1.0.1). Changes from
+    `v1.0.0` (`4dac0f8`): - Added `FreeFan`, `free_fan_le_upright`,
+    `free_end_le_upright`, and `no_free_fan_below_64` in
+    `lean-asymptotic/SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean`
+    (removing the completed-tilt hypothesis on `N b : ℕ`). - Added `lean-asymptotic/` to
+    GitHub Actions CI (passing run:
+    https://github.com/Don-Yin/squares-in-squares/actions/runs/53237326817). - Updated
+    the Zenodo deposit to `v1.0.1` (version DOI `10.5281/zenodo.25888154`; concept DOI
+    `10.5281/zenodo.25873519`). The packing archive (`packings/`) and summary table are
+    unchanged from `v1.0.0`." It reports no bound on W or on any s(n) and no packing
+    that the issue does not: it announces a later release of the same source, and of
+    this entry's seven keys it bears on one, chained-strip-width-64-obstruction, whose
+    file it changes. This entry's pin stays 4dac0f8, the commit the issue names and the
+    one the stage 4 review (think-ffk2, lane-r1552) was reading when the comment came;
+    the release is recorded here as stated and not checked, as the head that moved past
+    the pin of #1537 is in that entry. No key, claim, triage state, rung, credit, ask,
+    bead or reply changes, and nothing is registered or retained. Whether the review or
+    a packet moves to v1.0.1, and whether the four new declarations are a claim of this
+    entry, is the review's and then the owner's.
+
+    The comment's facts, as far as a clone shows them: read as data, nothing built or
+    run. From a blobless clone made without a checkout at 04:00Z on 2 January 2027, by
+    `git ls-remote`, `git log`, `git cat-file`, `git for-each-ref`, `git rev-parse` of
+    trees, `git diff --numstat`, `--name-status` and the text of the diff. The commit
+    00a0cf44a210dfdc50a3e62af7d01a21b3e70642 exists, is the head of main, the same head
+    these notes gave at 03:03Z, and is the target of the annotated tag v1.0.1 (tag
+    object e523b0c2, tagger Don Yin, 03:23:17Z on 2 January 2027, "v1.0.1:
+    arbitrary-height width-64 fan obstruction and full Lean 4 CI (Zenodo
+    10.5281/zenodo.25888154)"): the commit is of 02:41:44Z, the tag 41 minutes later and
+    the comment 14 minutes after the tag. It is two commits past the pin, d12c1aa and
+    then 00a0cf4, and 4dac0f8 is its ancestor; v1.0.0 still points at 4dac0f8. From
+    4dac0f8 to 00a0cf4, 11 files change, 137 lines added and 24 removed, and the tree
+    goes from 1,081 files to 1,084: .github/workflows/verify.yml (26 added, 2 removed),
+    .zenodo.json (2, 2), CITATION.cff (1, 1), README.md (30, 4),
+    lean-asymptotic/README.md (3, 3),
+    lean-asymptotic/SquarePackingAsymptotic/TwelveAndAHalf/Layer1_FanObstruction.lean
+    (73, 11; 485 lines to 547), lean-asymptotic/audit.sh (1, 0), lean/README.md (1, 1)
+    and three new binary files, assets/finite-atlas-showcase.gif,
+    assets/gluing-and-verifier.gif and assets/hero-two-tilts-to-strips.gif, which with
+    26 of README.md's added lines came in d12c1aa. The archive is unchanged, as the
+    comment says: the tree of data/ is f6c56e45c1aa629209c12c630580b25e86d0c283 at both
+    commits, and so within it data/packings/ (tree c410a6d9, 1,000 files),
+    data/PROVENANCE.csv (blob 4ac3a8e9) and data/packings_1_to_1000.csv (blob 68425a88);
+    the comment's `packings/` is data/packings/ in the tree. The tree of verifier/ is
+    unchanged too (fdbbff92); lean/ changes only in its README. Which table the
+    comment's "summary table" is it does not say: the README's "Verified Release
+    Summary" changes in one row, the Lean asymptotic package's, from 1,050 kernel
+    constants to 1,066 with no_free_fan_below_64 named, and in no row about the
+    packings.
+
+    The Lean change, as read in the diff and checked by no build here. The file gains a
+    structure FreeFan with the fields wall, start, flat, seat, turns and rises, which
+    are the fields of Fan (CurvedStripGluing.lean, unchanged) without `tall`, the field
+    that bounds N b from below; FreeFan.ofFan, FreeFan.slope_nonneg and FreeFan.seams;
+    and free_fan_le_upright, free_end_le_upright and no_free_fan_below_64, which carry
+    the former proofs with FreeFan in place of Fan. fan_le_upright, end_le_upright and
+    no_fan_below_64 keep their statements and are now derived from the new three through
+    FreeFan.ofFan; strip_wins is untouched. Three `#print axioms` lines are added to the
+    file and one, for no_free_fan_below_64, to audit.sh. So the theorems the key
+    chained-strip-width-64-obstruction names are at the new commit with the same
+    statements, beside a form with one hypothesis fewer; whether the new form says what
+    the comment says of it is not read here. The workflow gains a job,
+    lean4-asymptotic-proofs, which builds lean-asymptotic/ through
+    leanprover/lean-action@v1 with `--wfail` and the Mathlib cache and then runs
+    audit.sh, and README.md no longer says to run that script separately. .zenodo.json,
+    CITATION.cff and README.md change the title from "Where Slight Tilts Suffice and
+    Turning Strips Wait in Packing Unit Squares in a Square" to "Explicit 12.5 x^(3/5)
+    Waste Bounds, Turning-Strip Obstructions, and Two-Orientation Packings of Unit
+    Squares", the commit's "updated title metadata". The README's acknowledgments gain,
+    after Evan Daniel's atlas and conjecture specifications, "and Lean 4 proof of Fang's
+    family (`T-236`); Xingchen Li (`lixc21/square-packing`, Dec. 30, 2026) for his
+    concurrent Lean 4 `15 x^(3/5)` bound and three-phase waste law; Ender Bailey
+    (`T-532`) for his Dec. 26 certificate and Lean 4 proof of `s(72) < 9`", a statement
+    of lineage the issue does not make and this lane did not set against main. Stated
+    and not checked: the passing run and the release page, since the GitHub API does not
+    serve that repository to this session; and the Zenodo deposit, whose version DOI
+    10.5281/zenodo.25888154 the tag's message also gives and whose concept DOI is the
+    comment's alone, not requested because this session's network refuses Zenodo. At
+    00a0cf4 the README's badge and table still give 10.5281/zenodo.25873520, the DOI of
+    v1.0.0.
 - number: 1553
   title: 's(266) <= 16.822244266446: registration request'
   author: ctfleck

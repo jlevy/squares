@@ -7371,3 +7371,32 @@ repositories:
       03:03Z, `git log`, `git diff --shortstat`, `--name-status` and `--name-only` from
       a167c8d to 585965d, a count of matching lines of that diff, and `git rev-parse` of
       the trees. Not imported, nothing retained, nothing run.
+  # The second records lane of 2 January 2027 (lane-rec0102b, think-o1ae, under think-pinx),
+  # which recorded the review of issue 1550 and the comment of 03:37Z on issue 1552 on
+  # their entries: the read of main through #1555.
+  - url: https://github.com/jlevy/squares
+    read_through: cbac03af9b8042a7cbffc9475c2c2e29a23780fe
+    read_on: '2027-01-02'
+    note: >-
+      Main through #1555: the five commits past the 97e21b52f3 read (three by Claude, two
+      by Joshua Levy), whose first-parent history is two merges. #1554 (b7a92c756d,
+      03:48:49Z on 2 January 2027) adds the entries of #1552 and #1553 to the requests
+      record at triage pending, watch reads of main through #1551 and of Mira-Cult/math
+      through 585965d, and its release record: 3 files, 564 lines added and none removed
+      (packing/campaign/result-requests.yaml 486, packing/campaign/intake-watch.yaml 55,
+      and
+      packing/release-records/no-public-change/2027-01-02-lane-rec0102a-issues-1552-1553.yaml
+      23). #1555 (cbac03af9b, 03:56:00Z) adds the stage 4 review of #1550,
+      docs/project/reviews/review-2027-01-01-de-winter-1550-fifteen-lower-bounds.md (887
+      lines), and its packet, packing/resources/web/de-winter-1550-review-2027-01-01/
+      (327 files): 328 files, 25,585 lines added and none removed. The review changes no
+      register, evidence or verifier entry and no row of the requests record; the same
+      pull request that adds this read records it on the entry of #1550. Its finding F5,
+      that the checking program main retains for #1485 accepts a table edited to an
+      out-of-range threshold, which the registered tables do not state, concerns T-576
+      to T-578 and is a question for the owner in the review, not an import.
+      results.yaml, the frontier files, the case records, the evidence and
+      verifiers.yaml are unchanged, and none of the commits carries a report from
+      outside the project that the record lacks. Nothing to import. Read by `git log
+      --first-parent`, `git rev-list --count`, `git diff --shortstat` and `--numstat`
+      from 97e21b52f3 to cbac03af9b.
