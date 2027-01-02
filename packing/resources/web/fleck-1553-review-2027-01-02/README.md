@@ -41,7 +41,7 @@ return and the 266 lines are distinct.
 
 ## Programs
 
-All four were written by the review lane, and each states its method in its docstring.
+All five were written by the review lane, and each states its method in its docstring.
 They run under the project interpreter (CPython 3.14.7; `gmpy2` 2.3.1 for the repository
 routes) with `-I`.
 
@@ -51,6 +51,7 @@ routes) with `-I`.
 | `programs/r1553_main_routes.py` | `073e4e4751e51d6f25eb6ef3c6993ecf780296434ac7a98af3a984ec008f452b` | Gives the certificate to this repository’s reader and its two exact routes, in the claimed box as posted and in the least box | The certificate; `devtools.evand_exact_certificates`, `devtools.evand_arrangement_reports` | Validity and the exact side, by repository code alone |
 | `programs/r1553_sat.py` | `2e08bc7bf7a055c2a8b2068a51c8b01f1da1c5734e5e838f02535be112e9d85a` | A separating-edge check on corners in `Fraction`, standard library only | The certificate | Validity and the exact side, independently |
 | `programs/r1553_controls.py` | `bc4588ef73a9ccd8e9c63b298afa560415b35dc4a0f7281af8af23ffe1d08ebf` | Builds twelve altered inputs and runs the three checkers on each | The certificate and the reporter’s script | Nothing about the claim; it tests the checkers |
+| `programs/r1553_other266.py` | `2b93e14b6900bd8aa2bb6ed949b268b71611448f06d36cbaee41a1e8adb7a696` | An interval look at the packing at 266 of issue #1552’s archive, with `mpmath.iv` at 80 digits | `data/packings/0266.json` of Don-Yin/squares-in-squares at `4dac0f86` | Nothing about this issue’s claim; for report order only |
 
 `r1553_sat.py` was written after the issue’s description of the format was read and
 before the reporter’s script was run.
@@ -70,6 +71,7 @@ edges by cross products, where the reporter’s script compares projected half-w
 | `out/identity-vs-main.json` | `f4972b31a3d9a0889e47d44a63c21958312619f84f941ef64ee44138913bf506` | `devtools.measure_identity` against `packing/witnesses/known-best/n-266.yaml` |
 | `out/identity-vs-register-v373.json` | `c581a9155eb07760f927b25768f761d05439318fc69ec3c82de31abe121d482a` | The same against the register’s 266 rows |
 | `out/contraction-register-v373.json` | `5cbca8b224168ca68f91c63af80d561a1020933452b02e4062bf6963a8458e0d` | `devtools.contraction_margin` on the register’s 266 rows, against the issue’s certificate |
+| `out/other-report-1552-n266.json` | `0f3c418264d5b8fc2e25503ca0930e9ab74a6bbb8315c8de5a55e54bc3795316` | The interval look at issue #1552’s 266: 829 pairs within reach, all disjoint, least gap at least 2.0866e-14, extent at most 16.82040087835046978 |
 
 ## The Register’s Files
 
@@ -85,6 +87,20 @@ updated 2027-01-01T23:35:43Z, “Attribution 4.0 International (CC BY 4.0)”.
 
 The third row is what the two identity receipts name `n266.csv`; it is
 `awk -F, 'NR==1 || $2==266' submission.csv`.
+
+## The Other Report’s File
+
+Issue #1552’s source, [Don-Yin/squares-in-squares](https://github.com/Don-Yin/squares-in-squares),
+was cloned without checkout on 2027-01-02 at about 04:00Z and four files were read at
+commit `4dac0f862c094fe36a9da6ce227bb060007c2956`; none is retained.
+Its data are CC BY 4.0 by `LICENSE-DATA`; the fourth file read was `data/packings_1_to_1000.csv`.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `data/packings/0266.json` | 16,016 | `2b8eee153e7bafa276a763a8b5fee473670e804dda6964e0c2e1cdc721b5ef1e` |
+| `data/PROVENANCE.csv` | | `e758381082852f5c2af6404ae69a1136cdcfab029bda40481c623887ee0bd844` |
+
+`$PY -I $P/programs/r1553_other266.py 0266.json` repeats the look; it takes one second.
 
 ## To Repeat
 

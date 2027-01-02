@@ -25,7 +25,11 @@ an edit in the nineteen minutes before that cannot be excluded.
 | Reporter’s checker, the first fenced block | 12 lines, 688 bytes, SHA-256 `7a48de607c288247b53d7e5d63088cc4a661ee1818b778102af895f9684b2104` |
 
 **Reviewed at:** `main` at `97e21b52f3`, merged with the head of `main` before the last
-push. The issue had no row in `result-requests.yaml` and no earlier review when read.
+push, `cbac03af9b`. The issue had no row in `result-requests.yaml` when the review ran.
+That merge brings its row, at triage pending under bead `think-71mg` with nothing
+retained or registered, and no earlier review of it.
+The row names a second open report at 266, issue #1552, which this review then read
+(F10).
 
 **Reviewer:** Claude, at the tier and reasoning setting its coordinator assigned, run as
 the stage 4 review lane `lane-r1553` (bead `think-i3gb`). The issue says “The search,
@@ -77,8 +81,15 @@ Things for the reporter to know:
   count in the first word is the only sign.
   That does not affect this certificate.
 - **The issue states no licence for the certificate (F9).**
+- **Another open report states a smaller side at 266, and it reached this repository 41
+  minutes before yours (F10).** Issue #1552 points to an archive whose packing at 266
+  has side 16.8204008783504726, which is 0.00184 below your claim.
+  An interval computation here finds that packing free of overlap.
+  Whether your bound is recorded beside it is the owner’s decision under the
+  report-order rule; it does not change the verdict on your certificate.
 
-Nine findings, all notes; none blocking.
+Ten findings, all notes; none blocks the verdict.
+F10 bears on whether the bound is recorded.
 
 ## Claims by Status
 
@@ -102,6 +113,7 @@ padding and nothing about validity.
 | The design originates with Sargis Khachatryan (avazaku), with later work by sigmaborov, Emanuele Miranda and goodpjw2008’s hopper | stated by the issue and by the dataset’s `per_n.csv`; not checked against any earlier file |
 | The search used “random slight shifts and leans, followed by a linear-programming re-squeeze” | stated, not checked |
 | The work was done by Instinct at C. Thomas Fleck’s request | stated, not checked |
+| Issue #1552’s packing at 266 has no overlap and fits a square of side 16.82040087835047 | interval-certified here by a program of this lane at 80 digits; not decided exactly and not by a maintained route |
 | Optimality, or any local-optimum property | not claimed by the issue |
 
 ## The Certificate and Its Conversion
@@ -216,8 +228,39 @@ one degree and the posted packing has 106
 ([`out/identity-vs-main.json`](../../../packing/resources/web/fleck-1553-review-2027-01-02/out/identity-vs-main.json)).
 So `main` does not hold the design the issue credits to others, at this count.
 
-**Other reports at 266.** None is open that the report-order rule would set beside this
-one.
+**Other reports at 266.** One open report states a smaller side, and it came first.
+
+- **Issue #1552** (Don Yin and Shengyuan Cai, opened 2027-01-02T01:54:36Z, 41 minutes
+  before this issue) reports an archive of 1,000 packings in
+  [Don-Yin/squares-in-squares](https://github.com/Don-Yin/squares-in-squares/tree/4dac0f862c094fe36a9da6ce227bb060007c2956)
+  at commit `4dac0f862c094fe36a9da6ce227bb060007c2956` (2027-01-02T01:30:18Z; data under
+  CC BY 4.0 by `LICENSE-DATA`). The issue text does not name 266. The archive’s
+  `data/PROVENANCE.csv` lists it as `strictly_own` with `L_bound` 16.8204008783504726,
+  credited “Don Yin & Shengyuan Cai (independent discovery)”, and
+  `data/packings/0266.json` (16,016 bytes, SHA-256
+  `2b8eee153e7bafa276a763a8b5fee473670e804dda6964e0c2e1cdc721b5ef1e`) holds 266 rows of
+  binary64 centres and angles in radians.
+  That side is below this issue’s claim by 0.0018433880955 and below `main` by
+  0.0026279.
+- **That packing is free of overlap, by an interval computation.** `r1553_other266.py`
+  reads each number as the rational its decimal names and encloses the sines and cosines
+  with `mpmath.iv` at 80 digits.
+  All 829 pairs within reach are shown disjoint, with a least gap of at least
+  $2.0866 \times 10^{-14}$ (rows 70 and 75), which is the figure the archive’s own
+  `min_sat_gap_dec` column gives.
+  The layout’s extent is at most 16.82040087835046978, below the stated side
+  ([`out/other-report-1552-n266.json`](../../../packing/resources/web/fleck-1553-review-2027-01-02/out/other-report-1552-n266.json)).
+  This is not an exact decision and not one of the maintained routes; the stage 4 review
+  of #1552 is another lane’s (`think-ffk2`). It has 95 squares turned by more than one
+  degree, against 106 here; the two were not compared square by square.
+- **What the rule says.** Under
+  [Several Reports at One Count](../../../packing/campaign/result-import.md#several-reports-at-one-count),
+  a weaker report that follows a stronger one is not recorded “unless there’s some key
+  reason it should be recorded”.
+  Whether an archive’s count that its issue does not name is a report at that count, and
+  from when, is the owner’s to say; `main`’s row for #1552 asks the same.
+
+The others do not bear on it.
 
 - Issue #399 is the source of T-119 and is closed.
 - Issue #593 (Mykhailo Polkovskyi, open) lists 266 at 16.8230287507564746 and names Evan
@@ -275,36 +318,50 @@ Whether it is the predecessor is an owner question, since `main` does not hold i
 
 ## Findings
 
-All nine are notes.
+All ten are notes.
 
 - **F1. The certificate proves the claim.** Three exact decisions agree on 266 squares,
   no overlap, and the side `841112213322253/50000000000000`. The claim rounds that side
   up at twelve places with $9.4 \times 10^{-13}$ to spare.
+
 - **F2. The reporter’s script does not check the count and returns no status.** It
   prints whatever count it read and exits 0 on any input it can parse, including one
   with overlaps or a side above the claim.
   A reader must check the printed line.
   With a line dropped it prints a line that differs from a pass only in `265`.
+
 - **F3. The arrangement is the register’s at 266.** Measured, as above.
+
 - **F4. The issue’s credit statement matches the dataset’s row.** Both name Sargis
   Khachatryan (avazaku) as origin, and sigmaborov, Emanuele Miranda and the register’s
   hopper after. Nothing here checks who had the layout first.
+
 - **F5. The gain over the register, $2.88 \times 10^{-7}$, is not padding.** Measured,
   as above. The register’s rows were decided as a packing on both routes under one
   reading of Kaggle’s angle column; that reading is the tool’s.
+
 - **F6. The issue’s “SquareMath frontier table” figure, 16.823028750756, is the standing
   side on `main` cut at twelve places.** It is below the exact standing side by
   $4.8 \times 10^{-13}$. The site itself was not read.
+
 - **F7. A smaller side at 266 is listed and cannot be checked.** `L_lb` is
   16.822223196328615 for the team “Cats and boxes”, $2.107 \times 10^{-5}$ below the
   claim. The dataset describes that column as the per-puzzle leaderboard side.
   No coordinates for it are in the files read.
   The claim is the smallest side at 266 for which this repository has checked a packing.
+
 - **F8. The producer’s system is not named.** The issue says an AI assistant called
   Instinct did the search, the checking and the write-up.
   Whether it shares a family with this reviewer is unknown.
+
 - **F9. The issue states no licence for the certificate.** The only licence it mentions
   is the register’s, CC BY 4.0, whose packing the certificate is derived from.
+
+- **F10. An earlier open report holds a smaller packing at 266.** Issue #1552’s archive
+  states 16.8204008783504726 at 266, 41 minutes earlier and 0.00184 lower, and an
+  interval computation here finds its packing free of overlap.
+  If that count stands as a report, the report-order rule leaves this issue’s bound
+  unrecorded. The certificate reviewed here is valid either way.
 
 ## Credit and Lineage Facts
 
@@ -321,6 +378,7 @@ The facts a records lane would need:
 - The register’s 266 at version 373 was public at 2027-01-01T23:35:43Z; the issue
   reached this repository at 2027-01-02T02:36:03Z.
 - `main` credits Evan Daniel at 266 for a different arrangement.
+- Issue #1552’s archive credits its smaller 266 to Don Yin and Shengyuan Cai.
 
 ## What Was Not Checked
 
@@ -334,20 +392,26 @@ The facts a records lane would need:
 - No test was added to the repository for the altered certificates; they are rebuilt by
   `r1553_controls.py` and not retained.
 - The squaremath.org page.
+- Issue #1552 beyond its 266: nothing else of that archive was read, and its 266 was not
+  decided exactly or compared with this packing square by square.
 
 ## Open Questions for the Owner
 
-1. **Is the register’s own 266 the predecessor?** It is a valid packing under the
+1. **Report order against issue #1552 (F10).** Is the archive’s 266, which its issue
+   does not name, a report at 266 from 01:54:36Z? If so this issue’s bound is the weaker
+   and later one. Is the refinement of the register’s design a “key reason” to record it
+   anyway, or does it become a note?
+2. **Is the register’s own 266 the predecessor?** It is a valid packing under the
    repository’s reading, public three hours before the issue, CC BY 4.0, and not on
    `main`. Recording it first would make this report a refinement of it, credited after
    its finders. Recording only this report would leave the design’s credit to a note.
-2. **Does option D apply against a predecessor that `main` does not hold?** Measured
+3. **Does option D apply against a predecessor that `main` does not hold?** Measured
    against the register’s rows the report is not within margin.
-3. **The credit name.** The issue names a person and an AI assistant together.
-4. **The licence.** The issue states none for the certificate.
+4. **The credit name.** The issue names a person and an AI assistant together.
+5. **The licence.** The issue states none for the certificate.
    Is the presumption for submitted material enough here, given that the certificate
    derives from a CC BY 4.0 packing by others, or should the reporter be asked?
-5. **The Kaggle reading.** This lane read a public dataset that the lane’s instructions
+6. **The Kaggle reading.** This lane read a public dataset that the lane’s instructions
    described as unreachable.
    If the owner prefers that such data not be read, the two receipts that name the
    register can be dropped without changing the verdict.
@@ -361,13 +425,15 @@ The facts a records lane would need:
 | Controls: twelve inputs on three checkers, run twice | 108 s |
 | `measure_identity`, twice | 12 s |
 | `contraction_margin` on the register’s rows | 118 s |
+| The interval look at issue #1552’s 266 | 1 s |
 | **Total** | **about 250 s, 0.07 CPU-hours** |
 
 The lane’s budget was one CPU-hour.
 The two local validation tiers are not in the table: `packing-validate --records` passed
 its 54 steps, and `--edit` passed every step but the type floor, which ran into its 900
 s deadline on a host other lanes were loading and is left to hosted CI. Scratch files,
-the Kaggle downloads and the worktree’s environment were removed afterwards.
+the Kaggle downloads, the clone of issue #1552’s source and the worktree’s environment
+were removed afterwards.
 
 ## Relation to the Import
 
