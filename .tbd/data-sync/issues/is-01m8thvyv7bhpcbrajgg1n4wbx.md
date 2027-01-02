@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 443
+version: 444
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -240,7 +240,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-02T05:55:42.026Z
+updated_at: 2027-01-02T06:29:40.317Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -840,3 +840,12 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   think-o1ae closed.
 - Owed next records pass: review notes on the entry of 1553 (review merged in PR 1556).
 - Running: think-fsvg (1549), think-ffk2 (1552). PR 1519 still held as draft.
+
+## 2 Jan ~06:35Z
+
+- Sweep 05:52Z: nothing new.
+- PR 1559 merged (records, lane-rec0102c, head 219de038, 16 success / 43 skipped, packing-required success,
+  clean, three files; my own parse: 4 fields differ, all summary / notes / not_registered): review notes on
+  1553; one sentence on 1552's archive key about the 266 file. think-a2yt closed.
+- Running: think-fsvg (1549, ~8 h wall), think-ffk2 (1552, draft PR 1558 open, not handed back).
+  PR 1519 still held as draft.
