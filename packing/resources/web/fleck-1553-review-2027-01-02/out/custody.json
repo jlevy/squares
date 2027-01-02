@@ -1,0 +1,46 @@
+{
+  "issue": "jlevy/squares#1553",
+  "title": "s(266) <= 16.822244266446: registration request",
+  "account": "ctfleck",
+  "created_at": "2027-01-02T02:36:03Z",
+  "updated_at": "2027-01-02T02:55:45Z",
+  "comments": 0,
+  "author_association": "NONE",
+  "issue_json_sha256": "1d554035afcae908e4f1844a81d9685ba3d77699ffc2e5c837f0f30c3c79ed69",
+  "body_bytes": 15041,
+  "body_sha256": "aa32c19f9053fdfb5a61bf490649c85441162f957dde818a3441e0a57abd13cb",
+  "body_has_carriage_return": false,
+  "files": {
+    "check266.py": {
+      "bytes": 688,
+      "lines": 12,
+      "sha256": "7a48de607c288247b53d7e5d63088cc4a661ee1818b778102af895f9684b2104",
+      "ascii": true
+    },
+    "cert266.txt": {
+      "bytes": 12325,
+      "lines": 266,
+      "sha256": "53eccb1d65628c9838c453c814bb08b829665732230c8855bce3efa1d07293b1",
+      "ascii": true
+    }
+  },
+  "certificate": {
+    "lines": 266,
+    "expected_lines": 266,
+    "lines_not_three_plain_decimals": [],
+    "decimal_places": {
+      "x": [
+        15
+      ],
+      "y": [
+        15
+      ],
+      "t": [
+        0,
+        15
+      ]
+    },
+    "distinct_lines": 266
+  },
+  "form_holds": true
+}
