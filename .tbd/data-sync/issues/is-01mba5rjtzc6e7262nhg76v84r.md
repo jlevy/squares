@@ -1,0 +1,23 @@
+---
+type: is
+id: is-01mba5rjtzc6e7262nhg76v84r
+title: "Import Don Yin and Shengyuan Cai: W(x) <= 12.5 x^(3/5) and W_2(k + beta) <= 20 k^(2/3) in Lean 4, s(72) < 9, s(308) < 18 and s(K^2 - K + j) < K families, and a 1,000-packing archive, Don-Yin/squares-in-squares 4dac0f8 (#1552)"
+kind: task
+status: open
+priority: 2
+version: 1
+labels:
+  - intake
+  - result-import
+dependencies: []
+parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+created_at: 2027-01-02T03:05:48.127Z
+updated_at: 2027-01-02T03:05:48.127Z
+---
+Don Yin and Shengyuan Cai's registration request (issue account Don-Yin), "equal contribution": four Lean 4 theorems and an archive of 1,000 packings for 1 <= n <= 1000. As the issue numbers them: (1) W(x) <= 12.5 x^(3/5) for every real x >= 0 and s(n) <= sqrt(n) + 6.26 n^(-1/5) for all n >= 1, plus a width obstruction for chained quadrilateral strips flanked by upright columns at H <= 64; (2) two orientations, W_2(k + beta) <= 20 k^(2/3) for all k >= 1 and beta in [0, 1], a negative answer to Daniel's FewAnglesWasteLinearly at m = 2; (3) kernel-checked s(72) < 9 (L <= 8.9995628636), s(308) < 18, and s(K^2 - K + j) < K for j = 0, 1, 2 and K >= 9, 13, 18, from 30 rational-tangent witnesses; (4) 1,000 packings checked numerically at 60-digit precision, 328 of them the authors' own, "18 below the current Square Packing Atlas index.json such as n = 303, 295, 269, 304, 626, 305".
+
+Issue: https://github.com/jlevy/squares/issues/1552, opened 01:54:36Z on 2 January 2027. Source, as the issue pins it: https://github.com/Don-Yin/squares-in-squares at commit 4dac0f862c094fe36a9da6ce227bb060007c2956 (annotated tag v1.0.0; Apache-2.0 code and Lean, CC BY 4.0 data by the repository's licence files; the issue states no licence); the head by git ls-remote at 03:03Z was 00a0cf4, two commits later. Zenodo DOI 10.5281/zenodo.25873520 as stated, not read (one request answered HTTP 429; not retried). arXiv identifier pending by the issue. Read from a blobless clone without a checkout; nothing built or run, everything stated and not checked.
+
+Main at 97e21b52f3, as facts. Waste exponent: Q-005 is open; A-048 (Karakus, issue 1492, review-audited, V3/C1) holds W(L) <= W_3(L) <= 1800 L^(3/5) for L >= 2000^5 and W_2(L) <= 5 L^(2/3) for all L >= 0, and A-053 (Li, issue 1506) W(x) <= 10^6 x^(3/5) for x >= 1 in manuscript. Few angles: Q-021 is partially_resolved, m >= 2 answered negatively on main since 26 December 2026; Karakus's two-orientation bound was first read on 23 December (36 L^(2/3), watch read of 6e51f3b) and reported in issue 1492 on 28 December (5 L^(2/3)), so it precedes this issue's 20 k^(2/3) and has the smaller constant. s(72) < 9: T-532 (Bailey, V3/C3), verified upper bound 8.99956286358001. s(308) < 18: verified upper bound 17.993248956823999. s(K^2 - K) < K: on main for every K >= 9 (T-532, n-090, T-460, T-517). s(K^2 - K + 1) < K: K = 13 (T-293), 14 (T-220), every K >= 15 (T-163, Kevin Fang's Theorem 1, V3/C1). s(K^2 - K + 2) < K: 308 at K = 18 and T-163's Theorem 2 from K = 31; K = 19 to 30 not looked up count by count. The archive against main's verified upper bounds, from data/PROVENANCE.csv at the pin: below main at 303 (17.8959261582626787 against 17.9017892731530087), 269 (16.8897111374074491 against 16.8897300735956367) and 305 (17.9420113126663736 against 17.94575583874158868); above main at 295 (17.6923881564230570 against (17 + 13 sqrt 2)/2 = 17.6923881554251179) and 304 (17.9180054728300036 against 17.9180054728258520); at 626, 25.5110487643174935 against the beyond-horizon row 25.535533905933. In all, at n <= 324 the table's side is below main's verified upper bound at 13 counts the table marks strictly_own: 229, 238, 239, 264, 266, 269, 270, 271, 272, 298, 303, 305 and 306. At 266 the table states 16.8204008783504726, below the 16.822244266446 that issue 1553 reported 41 minutes later.
+
+Stage 1 owed (packing/campaign/result-import.md, Stage 1: Triage): the list of every claim the release makes (the release also states a quarter-turn exclusion, s(5) in Lean, a <= 12n rational verifier and 54 counts below a "v106" snapshot), the claim map, the priced validation, the acknowledgement; then stages 2 and 3. Entered in result-requests.yaml at triage pending by a records lane, read-only. The stage 4 review runs separately. Open for the owner, not decided here: what is registered and as what (new entries, formalization entries, or sentences on existing ones); how report order treats the archive's counts against earlier open reports and against issue 1553 at 266; whether Don-Yin/squares-in-squares joins the watch list; the class, the rung and the credit.
