@@ -1,0 +1,23 @@
+r1550_cover: n = 39, side = 6.6796875, threshold (rounded up) = 0.99741128100060228, rows = 781
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 20883756777/536870912; n * threshold = 39 * 144099/144473; M is below it
+  [PASS] range 1  [1/128, 1/64] fans | roots 20449 | certified 29439 | outside the wall 0 | evaluations 74389 | depth 20 | uncovered 0 | 13.5 s
+  [PASS] range 2  [1/64, 1/32]  fans | roots 20449 | certified 26498 | outside the wall 1 | evaluations 56749 | depth 24 | uncovered 0 | 10.7 s
+  [PASS] range 3  [1/32, 1/16]  fans | roots 20449 | certified 32596 | outside the wall 941 | evaluations 98977 | depth 24 | uncovered 0 | 17.6 s
+  [PASS] range 4  [1/16, 1/8]   fans | roots 20449 | certified 38111 | outside the wall 1194 | evaluations 133585 | depth 17 | uncovered 0 | 25.1 s
+  [PASS] range 5  [1/8, 1/4]    grid | roots 64 | certified 15205 | outside the wall 41 | evaluations 91156 | depth 24 | uncovered 0 | 19.6 s
+  [PASS] range 6  [1/4, 1/2]    grid | roots 64 | certified 25013 | outside the wall 6 | evaluations 149794 | depth 21 | uncovered 0 | 32.8 s
+  [PASS] range 7  [1/2, 1]      grid | roots 64 | certified 49318 | outside the wall 346 | evaluations 297664 | depth 30 | uncovered 0 | 63.5 s
+  UNCOVERED depth 90 bound 0.994985723679: t [0, 3.552713678800501e-15] x lo (1.375, 1.375) hi (1.3750000223517418, 1.3750000223517418) y lo (2.5, 2.5000000000000014) hi (2.5, 2.5000000000000018)
+  UNCOVERED depth 90 bound 0.994985750051: t [0, 3.552713678800501e-15] x lo (1.3750000223517418, 1.3750000223517418) hi (1.3750000447034836, 1.3750000447034836) y lo (2.5, 2.5000000000000014) hi (2.5, 2.5000000000000018)
+  UNCOVERED depth 90 bound 0.994985776424: t [0, 3.552713678800501e-15] x lo (1.3750000447034836, 1.3750000447034836) hi (1.3750000670552254, 1.3750000670552254) y lo (2.5, 2.5000000000000014) hi (2.5, 2.5000000000000018)
+  UNCOVERED depth 90 bound 0.994985802796: t [0, 3.552713678800501e-15] x lo (1.3750000670552254, 1.3750000670552254) hi (1.3750000894069672, 1.3750000894069672) y lo (2.5, 2.5000000000000014) hi (2.5, 2.5000000000000018)
+  UNCOVERED depth 90 bound 0.994985829168: t [0, 3.552713678800501e-15] x lo (1.3750000894069672, 1.3750000894069672) hi (1.375000111758709, 1.375000111758709) y lo (2.5, 2.5000000000000014) hi (2.5, 2.5000000000000018)
+  UNCOVERED depth 90 bound 0.994985855540: t [0, 3.552713678800501e-15] x lo (1.375000111758709, 1.375000111758709) hi (1.3750001341104508, 1.3750001341104508) y lo (2.5, 2.5000000000000014) hi (2.5, 2.5000000000000018)
+  UNCOVERED depth 90 bound 0.994985881912: t [0, 3.552713678800501e-15] x lo (1.3750001341104508, 1.3750001341104508) hi (1.3750001564621926, 1.3750001564621926) y lo (2.5, 2.5000000000000014) hi (2.5, 2.5000000000000018)
+  UNCOVERED depth 90 bound 0.994985908284: t [0, 3.552713678800501e-15] x lo (1.3750001564621926, 1.3750001564621926) hi (1.3750001788139344, 1.3750001788139344) y lo (2.5, 2.5000000000000014) hi (2.5, 2.5000000000000018)
+  [FAIL] range 0  (0, 1/128]    fans | roots 5090 | certified 6741 | outside the wall 0 | evaluations 15554 | depth 90 | uncovered 8 | 1.9 s
+total: certified 222921, outside the wall 2529, evaluations 917868, depth 90, uncovered 8
+VERDICT: NOT PROVED: at least one box could not be certified
+time: real 184.346 user 184.289 sys 0.000
+exit: 1

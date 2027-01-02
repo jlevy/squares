@@ -1,0 +1,150 @@
+# diff -u s58_proof/verify.cpp lower_bounds_jan01/verify.cpp, both at JoostdeWinter/square-packing 1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa
+# The lines below are from those two files: Copyright (c) 2026 Joost de Winter, MIT licence (the text is in this packet's README).
+# from: SHA-256 e35ae52f2bd22bb95aab02b8be57f9b313d037b364e8d4fe10a65e81399eba18 (360 lines)
+# to:   SHA-256 1ade434ee7094eeb356c2d1767275f51382337f1a29ed5cd6c1c4eacb8851b03 (371 lines)
+@@ -41,9 +41,9 @@
+     Int first, last;           // all pieces lie in [first,last]
+ };
+ struct Line { int number; Int height; vector<Shift> shifts; };
+-static int K, U;               // side of the board, positions in the table are multiples of 1/U
++static int SIDE, U;            // the board has side SIDE/U, all positions in the table are multiples of 1/U, and U is a power of 2
+ static vector<int> pieceEnd;   // ends of the pieces, in units 1/U
+-static vector<Int> endAt;      // the same in units 2^-40, rounded down
++static vector<Int> endAt;      // the same in units 2^-40
+ static vector<Line> lines;
+ static Int need;               // the threshold
+ 
+@@ -129,7 +129,7 @@
+     }
+ 
+     Eight total = each(0, 0);
+-    const Int side = K * ONE, middle = side / 2, reach = max(Ru[0], Ru[1]) + 8, FAR = 1LL << 56;
++    const Int side = SIDE * (ONE / U), middle = side / 2, reach = max(Ru[0], Ru[1]) + 8, FAR = 1LL << 56;
+     for (int g = 0; g < 8; g++) {  // the eight images of the tile
+         const bool swapped = g & 4, flipped = g & 2;
+         const Chart& cv = swapped ? cx : cy;
+@@ -141,7 +141,7 @@
+         const Int uMin = least(u), uMax = most(u), vMin = least(v), vMax = most(v), v0Min = least(v0), v0Max = most(v0);
+         if (vMin - reach > middle || uMin - reach > middle) continue;
+         const Int flatLoss = (Int)divUp(delta2 * (ONE / 2 + 2 * (Big)max(abs(cv.b0), abs(cv.b1))), (Big)8 * ONE) + 20;
+-        const int critical = cv.near ? (flipped ? K * U - cv.critical : cv.critical) : 0;
++        const int critical = cv.near ? (flipped ? SIDE - cv.critical : cv.critical) : 0;
+         Eight vOver = each(0, 0);  // v/t
+         if (!small) for (int p = 0; p < 8; p++) vOver[p] = (Int)unit((Big)v[p] * inverse[p >> 2]);
+ 
+@@ -205,7 +205,7 @@
+                     Eight l = smaller(hi, each(c.to, c.to)) - larger(lo, each(c.from, c.from)) - 2;
+                     if (!s.zero && !crosses) l = smaller(l, cap);
+                     if (sum(l) <= 0) continue;  // 0 is used for the whole box
+-                    for (int p = 0; p < 8; p++) total[p] += (l[p] >> 14) * c.w;  // no overflow: see Step 7
++                    for (int p = 0; p < 8; p++) total[p] += (l[p] >> 16) * c.w;  // no overflow: see Step 7
+                 }
+             }
+         }
+@@ -232,14 +232,14 @@
+ // ---------------------------------------------------------------- reading the table
+ static bool readTable(const char* name, int& n, Int& tn, Int& td, Int& W, Big& mass, int& rows) {
+     FILE* in = fopen(name, "r"); int nh, ns;
+-    if (!in || fscanf(in, "%d %d %d %d %lld", &K, &U, &nh, &ns, &W) != 5 || U % 2 || K < 2 || K > 16 || W <= 0 || W > 1 << 26) return false;
++    if (!in || fscanf(in, "%d %d %d %d %lld", &SIDE, &U, &nh, &ns, &W) != 5 || U < 2 || U > 4096 || (U & (U - 1)) || SIDE % 2 || SIDE < 2 * U || SIDE > 32 * U || W <= 0 || W > 1 << 26) return false;
+     vector<int> heights(nh); for (int& v : heights) if (fscanf(in, "%d", &v) != 1) return false;
+     pieceEnd.resize(ns + 1); for (int& v : pieceEnd) if (fscanf(in, "%d", &v) != 1) return false;
+-    if (pieceEnd[0] != 0 || 2 * pieceEnd[ns] != K * U) return false;
++    if (pieceEnd[0] != 0 || 2 * pieceEnd[ns] != SIDE) return false;
+     for (int i = 0; i < ns; i++) if (pieceEnd[i] >= pieceEnd[i + 1]) return false;
+-    for (int i = 0; i < nh; i++) if (heights[i] <= 0 || 2 * heights[i] > K * U || (i && heights[i] <= heights[i - 1])) return false;
+-    for (int v : pieceEnd) endAt.push_back((Int)((Big)v * ONE / U));
+-    for (int v : heights) lines.push_back({v, (Int)((Big)v * ONE / U), {}});
++    for (int i = 0; i < nh; i++) if (heights[i] <= 0 || 2 * heights[i] > SIDE || (i && heights[i] <= heights[i - 1])) return false;
++    for (int v : pieceEnd) endAt.push_back(v * (ONE / U));
++    for (int v : heights) lines.push_back({v, v * (ONE / U), {}});
+     if (fscanf(in, "%d", &rows) != 1) return false;
+     mass = 0;
+     for (int i = 0; i < rows; i++) {
+@@ -255,7 +255,7 @@
+         if (!at) { lines[line].shifts.push_back(s); at = &lines[line].shifts.back(); }
+         at->weight[piece] += w;
+     }
+-    if (fscanf(in, "%d %lld %lld", &n, &tn, &td) != 3 || tn <= 0 || td <= 0 || mass >= (Big)256 * W * U) return false;
++    if (fscanf(in, "%d %lld %lld", &n, &tn, &td) != 3 || tn <= 0 || td <= 0 || mass >= (Big)1024 * W * U) return false;
+     fclose(in);
+     for (Line& l : lines) for (Shift& s : l.shifts) {  // write the weight as a sum of constants on intervals
+         vector<Int> w = s.weight;
+@@ -282,8 +282,8 @@
+     return a + divUp((Big)b * t0, ONE) <= r0 && a + divUp((Big)b * t1, ONE) <= r1;
+ }
+ static bool makeStart() {
+-    const Int tau = ONE / 128, middle = (Int)K * ONE / 2;
+-    vector<Int> t; for (double s = 1. / 128; s < 1 - 1e-12; s *= 1.12) t.push_back(slope20(s));
++    const Int tau = ONE / 128, middle = (Int)SIDE * (ONE / U) / 2;
++    vector<Int> t; for (double s = 1. / 128; s < 1 - 1e-12; s *= 1.04) t.push_back(slope20(s));
+     const Int marks[4] = {ONE / 8, ONE / 4, ONE / 2, ONE};
+     for (Int m : marks) t.push_back(m);
+     sort(t.begin(), t.end());
+@@ -298,25 +298,36 @@
+         chart.push_back({a, b, middle, 0, false, 0}); const int c = chart.size() - 1;
+         for (Int u = 0; u < 8; u++) for (Int v = 0; v < 8; v++) start.push_back({c, c, u * (ONE / 8), (u + 1) * (ONE / 8), v * (ONE / 8), (v + 1) * (ONE / 8), cut[i], cut[i + 1]});
+     }
+-    vector<int> crit = {U / 2, K * U / 2};  // critical numbers
+-    auto add = [&](int v) { for (int s : {-1, 1}) for (int c : {v + s * U / 2, K * U - v - s * U / 2}) if (2 * c >= U && 2 * c <= K * U) crit.push_back(c); };
++    vector<int> crit = {U / 2, SIDE / 2};  // critical numbers
++    auto add = [&](int v) { for (int s : {-1, 1}) for (int c : {v + s * U / 2, SIDE - v - s * U / 2}) if (2 * c >= U && 2 * c <= SIDE) crit.push_back(c); };
+     for (const Line& l : lines) add(l.number);
+     for (int v : pieceEnd) add(v);
+     sort(crit.begin(), crit.end()); crit.erase(unique(crit.begin(), crit.end()), crit.end());
+-    vector<Int> small = {0, ONE / 4096};
+-    for (int i = 1; i <= 20; i++) small.push_back(i == 20 ? tau : slope20(exp(log(1. / 4096) + (log(1. / 128) - log(1. / 4096)) * i / 20)));
++    Int gap = ONE; for (size_t i = 0; i + 1 < crit.size(); i++) gap = min(gap, (crit[i + 1] - crit[i]) * (ONE / U));
++    Int least = tau; while (4 * least > gap) least /= 2;  // for slopes up to this one, critical numbers are at least four slopes apart
++    vector<Int> small = {0};
++    for (int i = 0; i <= 20; i++) small.push_back(i % 4 == 0 ? (ONE / 4096) << (i / 4) : slope20(exp(log(1. / 4096) + log(32.) * i / 20)));
++    if (find(small.begin(), small.end(), least) == small.end()) return false;
+     for (size_t i = 0; i + 1 < small.size(); i++) if (small[i] >= small[i + 1]) return false;
+-    for (size_t q = 0; q < small.size(); q++) {  // next to the wall in short ranges of slopes, elsewhere (0,1/128] in one piece
+-        const bool whole = q + 1 == small.size(); const Int t0 = whole ? 0 : small[q], t1 = whole ? tau : small[q + 1];
++    // next to the wall the slopes up to 1/128 are cut into short ranges, elsewhere (0,least] is one piece and the rest is cut
++    for (size_t q = 0; q < small.size(); q++) {
++        const bool whole = q + 1 == small.size(); const Int t0 = whole ? 0 : small[q], t1 = whole ? least : small[q + 1];
++        const bool all = !whole && t0 >= least;
+         Int a, b; if (!wall(t0, t1, a, b)) return false;
+         const int first = chart.size();
+         for (size_t i = 0; i < crit.size(); i++) {
+-            const Int c = (Int)((Big)crit[i] * ONE / U); const bool w = 2 * crit[i] == U;
+-            chart.push_back({w ? a : c, w ? b : -2 * ONE, c, 2 * crit[i] == K * U ? 0 : 2 * ONE, true, crit[i]});
+-            if (i + 1 < crit.size()) { const Int d = (Int)((Big)crit[i + 1] * ONE / U); if (d - c < 4 * tau) return false; chart.push_back({c, 2 * ONE, d, -2 * ONE, false, 0}); }
++            const Int c = crit[i] * (ONE / U); const bool mid = 2 * crit[i] == SIDE;
++            // around c: from c-2t to c+2t, or from the wall if that is higher
++            const bool w = 2 * crit[i] == U || (all && (c - 2 * t0 < a + (Int)unit((Big)b * t0) || c - 2 * t1 < a + (Int)unit((Big)b * t1)));
++            chart.push_back({w ? a : c, w ? b : -2 * ONE, c, mid ? 0 : 2 * ONE, true, crit[i]});
++            if (i + 1 == crit.size()) continue;
++            const Int d = crit[i + 1] * (ONE / U);
++            if (d - c >= 4 * t1) chart.push_back({c, 2 * ONE, d, -2 * ONE, false, 0});
++            else if (!all) { if (q + 2 < small.size() && t1 > least) return false; if (whole) return false; }
++            else if (d - c > 4 * t0) chart.push_back({c + 2 * t0, 0, d - 2 * t0, 0, false, 0});
+         }
+         const int last = chart.size();
+-        for (int p = first; p < last; p++) for (int r = first; r < last; r++) if ((p == first || r == first) != whole) start.push_back({p, r, 0, ONE, 0, ONE, t0, t1});
++        for (int p = first; p < last; p++) for (int r = first; r < last; r++) if (all || (p == first || r == first) != whole) start.push_back({p, r, 0, ONE, 0, ONE, t0, t1});
+     }
+     return true;
+ }
+@@ -325,9 +336,9 @@
+     if (argc < 4) { printf("verify table tree threads\n"); return 1; }
+     int n, rows; Int tn, td, W; Big mass;
+     if (!readTable(argv[1], n, tn, td, W, mass, rows)) { printf("the table cannot be read\n"); return 1; }
+-    need = (Int)divUp((Big)W * tn, td) << 26;
++    need = (Int)divUp((Big)W * tn, td) << 24;
+     const bool below = mass * td < (Big)n * W * tn * U;
+-    printf("side %d, %d rows, total weight %.9f, threshold %.9f, quotient %.9f is %s %d\n", K, rows, (double)mass / U / W, (double)tn / td, (double)mass / U / W * td / tn, below ? "below" : "NOT below", n);
++    printf("side %d/%d = %.7f, %d rows, total weight %.9f, threshold %.9f, quotient %.9f is %s %d\n", SIDE, U, (double)SIDE / U, rows, (double)mass / U / W, (double)tn / td, (double)mass / U / W * td / tn, below ? "below" : "NOT below", n);
+     if (!below) return 2;
+     if (!makeStart()) { printf("the starting boxes cannot be made\n"); return 3; }
+ 
+@@ -355,6 +366,6 @@
+     for (thread& t : pool) t.join();
+     printf("%zu boxes tested, %zu more after halving, %zu failed, %.0f s\n", N, (size_t)more, (size_t)failed, chrono::duration<double>(chrono::steady_clock::now() - begin).count());
+     if (failed) { printf("NOT PROVED\n"); return 5; }
+-    printf("PROVED: %d unit squares do not fit in a square of side below %d\n", n, K);
++    printf("PROVED: %d unit squares do not fit in a square of side below %d/%d = %.7f\n", n, SIDE, U, (double)SIDE / U);
+     return 0;
+ }

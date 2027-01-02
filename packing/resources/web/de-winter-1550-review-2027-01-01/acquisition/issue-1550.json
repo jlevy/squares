@@ -1,0 +1,15 @@
+{
+ "number": 1550,
+ "title": "Raised lower bounds for 15 counts between 37 and 86",
+ "state": "open",
+ "created_at": "2027-01-01T22:24:58Z",
+ "updated_at": "2027-01-01T22:55:42Z",
+ "comments": 0,
+ "body": "65 unit squares do not fit in a square with a side below 8.4453125. The lower bound listed on 1 January 2027 was 8.4235007.\n\nThe new lower bounds, each an exact fraction with denominator 1024:\n\ns(37) ≥ 6688/1024 = 6.53125\ns(39) ≥ 6840/1024 = 6.6796875\ns(50) ≥ 7656/1024 = 7.4765625\ns(51) ≥ 7740/1024 = 7.55859375\ns(65) ≥ 8648/1024 = 8.4453125\ns(66) ≥ 8712/1024 = 8.5078125\ns(67) ≥ 8780/1024 = 8.57421875\ns(68) ≥ 8836/1024 = 8.62890625\ns(69) ≥ 8904/1024 = 8.6953125\ns(70) ≥ 8960/1024 = 8.75\ns(82) ≥ 9632/1024 = 9.40625\ns(83) ≥ 9700/1024 = 9.47265625\ns(84) ≥ 9752/1024 = 9.5234375\ns(85) ≥ 9808/1024 = 9.578125\ns(86) ≥ 9864/1024 = 9.6328125\n\nTables and checking program: https://github.com/JoostdeWinter/square-packing/tree/1b8f6002500fa2dbfe03d319553c1c65a6a3a7fa/lower_bounds_jan01\n\nThe argument is that of s(58) = 8 in the same repository, for boards whose side is not a whole number. The README lists the three changes in the program. The check uses whole numbers, and all 15 checks together take about 3 minutes on two cores. There is no Lean proof, and no person has reviewed the argument or the changed program yet.\n\nThe work was done by Claude Opus 5.6. Manish Goregaokar used tables of this kind for sides that are not whole numbers, for 55 and 57 squares (#1526, #1537).",
+ "html_url": "https://github.com/jlevy/squares/issues/1550",
+ "author_association": "NONE",
+ "user": "JoostdeWinter",
+ "labels": [
+  "intake"
+ ]
+}

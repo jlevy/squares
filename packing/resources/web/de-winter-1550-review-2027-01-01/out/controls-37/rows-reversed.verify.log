@@ -1,0 +1,7 @@
+command: verify_gcc rows-reversed.dat 37.tree 1
+side 6688/1024 = 6.5312500, 774 rows, total weight 36.876964740, threshold 0.996675022, quotient 36.999988890 is below 37
+54661 starting boxes, 646667 last boxes
+646667 boxes tested, 38 more after halving, 0 failed, 10 s
+PROVED: 37 unit squares do not fit in a square of side below 6688/1024 = 6.5312500
+exit: 0
+wall seconds: 9.7

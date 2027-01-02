@@ -1,0 +1,15 @@
+r1550_cover: n = 37, side = 6.53125, threshold (rounded up) = 0.99667502200353087, rows = 774
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 4949542423/134217728; n * threshold = 37 * 193641/194287; M is below it
+  [PASS] range 1  [1/128, 1/64] fans | roots 19600 | certified 26776 | outside the wall 0 | evaluations 62656 | depth 24 | uncovered 0 | 12.5 s
+  [PASS] range 2  [1/64, 1/32]  fans | roots 19600 | certified 24586 | outside the wall 0 | evaluations 49516 | depth 19 | uncovered 0 | 10.2 s
+  [PASS] range 3  [1/32, 1/16]  fans | roots 19600 | certified 28716 | outside the wall 901 | evaluations 79702 | depth 23 | uncovered 0 | 15.6 s
+  [PASS] range 4  [1/16, 1/8]   fans | roots 19600 | certified 32255 | outside the wall 1157 | evaluations 102472 | depth 17 | uncovered 0 | 21.4 s
+  [PASS] range 5  [1/8, 1/4]    grid | roots 64 | certified 13586 | outside the wall 1 | evaluations 81202 | depth 26 | uncovered 0 | 20.0 s
+  [PASS] range 6  [1/4, 1/2]    grid | roots 64 | certified 24359 | outside the wall 14 | evaluations 145918 | depth 35 | uncovered 0 | 38.9 s
+  [PASS] range 7  [1/2, 1]      grid | roots 64 | certified 53324 | outside the wall 799 | evaluations 324418 | depth 27 | uncovered 0 | 89.1 s
+  [PASS] range 0  (0, 1/128]    fans | roots 19600 | certified 31607 | outside the wall 0 | evaluations 91642 | depth 27 | uncovered 0 | 18.4 s
+total: certified 235209, outside the wall 2872, evaluations 937526, depth 35, uncovered 0
+VERDICT: HOLDS: the mass is below n times the threshold, and every tile of the domain claims at least the threshold
+time: real 226.318 user 225.578 sys 0.008
+exit: 0

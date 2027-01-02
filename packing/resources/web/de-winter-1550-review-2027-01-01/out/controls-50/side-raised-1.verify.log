@@ -1,0 +1,5 @@
+command: verify_gcc side-raised-1.dat 50.tree 1
+side 15314/2048 = 7.4775391, 1323 rows, total weight 49.681689713, threshold 0.993634093, quotient 49.999984967 is below 50
+the starting boxes cannot be made
+exit: 3
+wall seconds: 0.0

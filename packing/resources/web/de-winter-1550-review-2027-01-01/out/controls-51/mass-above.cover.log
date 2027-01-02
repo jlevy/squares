@@ -1,0 +1,7 @@
+command: r1550_cover cover mass-above.json --first --max-fail 1
+r1550_cover: n = 51, side = 7.55859375, threshold (rounded up) = 0.99935046200054756, rows = 1995
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 218901055163/4294967296; n * threshold = 51 * 675426/675865; M IS NOT BELOW IT
+VERDICT: REFUSED: the mass is not below n times the threshold
+exit: 1
+wall seconds: 0.0

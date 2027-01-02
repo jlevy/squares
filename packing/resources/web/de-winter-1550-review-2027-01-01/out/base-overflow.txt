@@ -1,0 +1,9 @@
+e35ae52f2bd22bb95aab02b8be57f9b313d037b364e8d4fe10a65e81399eba18
+last line of the original: 58 998015276 1000000000
+last line of the copy:     1 274877906944 1
+side 8, 843 rows, total weight 57.876429343, threshold 274877906944.000000000, quotient 0.000000000 is below 1
+8453 starting boxes, 1959237 last boxes
+1959237 boxes tested, 0 more after halving, 0 failed, 21 s
+PROVED: 1 unit squares do not fit in a square of side below 8
+time: real 21.003 user 20.962 sys 0.036
+exit: 0

@@ -1,0 +1,10 @@
+command: r1550_cover cover 37.json --at 3.161873520232803 0.667931390390189 0.4842499887892 --max-fail 1
+r1550_cover: n = 37, side = 6.53125, threshold (rounded up) = 0.99667502200353087, rows = 774
+domain: centre in [R(t), side/2]^2, slope t in (0, 1]; binary64, every operation rounded outward
+mass: eight images of the rows weigh M = 4949542423/134217728; n * threshold = 37 * 193641/194287; M is below it
+  [PASS] range 6  [1/4, 1/2]    grid | roots 1 | certified 96 | outside the wall 0 | evaluations 571 | depth 10 | uncovered 0 | 0.1 s
+total: certified 96, outside the wall 0, evaluations 571, depth 10, uncovered 0
+NOTE: some root boxes only (--at or --root); this run does not decide coverage of the whole domain
+VERDICT: the root boxes tried are covered
+exit: 0
+wall seconds: 0.1

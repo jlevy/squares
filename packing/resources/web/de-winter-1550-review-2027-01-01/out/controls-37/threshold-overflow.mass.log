@@ -1,0 +1,12 @@
+command: python3 -I r1550_mass.py threshold-overflow.dat
+n=1 side=6688/1024=6.5312500 rows=774 (no shift 192, shift 582, repeated 0) heights=47 pieces=47
+   M = 4949542423/134217728 = 36.876964740455
+   theta = 274877906944/1; n theta = 274877906944.000000000000
+   n theta - M = 36893488142469560809/134217728 = 2.749e+11 (positive: the mass is below n theta)
+   M / theta = 0.000000000, below n by 1.000e+00; least theta the mass allows = M / n = 36.876964740455
+   critical coordinates (heights and piece ends) 49, least gap 16/1024; (heights only) 49, least gap 16/1024
+   greatest weight 145719820/67108864, greatest shift 194/128, heights 48/1024 to 3344/1024, heights equal piece ends: True
+   42003 bytes, sha256 e3f64408a9b9496c6648e0f3dabf477bd6c93a7393ee10f2ff9b4383609f7d07, CRLF 0 of 779 line ends
+1 tables, 0 with a mass not below n theta or a malformed shape
+exit: 0
+wall seconds: 0.0
