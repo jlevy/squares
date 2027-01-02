@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 440
+version: 441
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -239,7 +239,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-02T03:56:49.529Z
+updated_at: 2027-01-02T04:22:05.808Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -811,3 +811,19 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
 - Launched records lane think-o1ae (lane-rec0102b): review notes on 1550, comment on 1552.
 - Draft PR 1556 (1553 review) is open; its lane has not handed back. Running: think-fsvg (1549),
   think-i3gb (1553), think-ffk2 (1552), think-o1ae. PR 1519 still held as draft.
+
+## 2 Jan ~05:05Z
+
+- PR 1556 merged (review of issue 1553, lane-r1553, head 9019d30a, 15 success / 44 skipped,
+  packing-required success, clean, 17 new files: review + packet). Verdict: certificate valid; exact side
+  841112213322253/5e13 = 16.82224426644506 <= claim; passes sqpack.witness.exact_verify and
+  check_rational_witness_independent (35,245 pairs) and the lane's own checker; least gap 6.25e-13; 12
+  controls. Gain over main (T-119, Daniel) 0.000784; a different arrangement from main's witness; same
+  design as goodpjw2008's register row (v373, side 16.8222445545..., itself a valid packing, not on main);
+  gain over that row 2.88e-07, not within margin. Register lists a leaderboard side 16.8222231963 ("Cats
+  and boxes"), below the claim, no coordinates. Issue 1552's archive at 266: 16.8204008783, interval-
+  checked by the lane at 80 digits (not exact, not a maintained route), 0.00184 below this claim.
+  NOTE: Kaggle answered 200 without credentials (one try, as the rule allows); only digests kept. The
+  packet keeps the issue JSON as read (certificate has no stated licence): owner question.
+  Reporter's script has no count check and exits 0 on a dropped line. 6 owner questions. think-i3gb closed.
+- Running: think-fsvg (1549), think-ffk2 (1552), think-o1ae (records).
