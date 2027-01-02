@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 437
+version: 438
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -238,7 +238,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2027-01-02T03:05:49.031Z
+updated_at: 2027-01-02T03:49:00.688Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -773,3 +773,22 @@ Notes before 30 Dec 05:20Z trimmed for the 50,000 character limit (second trim; 
   Review bead think-ffk2 for 1552 created, NOT started: waits for a free core (lanes r1549 and r1550 still
   computing their coverage checks, ~4 h in).
 - PR 1519 still held as draft.
+
+## 2 Jan ~04:00Z
+
+- PR 1554 merged (records, lane-rec0102a, head 978c182d, 16 success / 43 skipped, packing-required success,
+  clean, three files, no line removed; only state fields are triage pending, state open, queued true).
+  1552: 7 keys on think-8dwh. Facts: 12.5 x^(3/5) would be the smallest constant on main (A-048 has 1800,
+  A-053 10^6); two-angle bound: Karakus first (36 L^(2/3) 22 Dec, 5 L^(2/3) 28 Dec), this 20 k^(2/3) on
+  2 Jan, new part is one beta-independent rational tilt; s(72) < 9 and s(308) < 18 already on main at
+  smaller sides (T-532; Daniel/de Winter); families j = 0, 1 on main, j = 2 from K >= 31 (K 19 to 30 not
+  looked up); archive below main at 13 own counts up to 324 (229, 238, 239, 264, 266, 269, 270, 271, 272,
+  298, 303, 305, 306) and at 626; ABOVE main at 295 and 304, which the issue names as improvements (its
+  comparison is Daniel's index.json, unread). Source: pin is the repo's first commit, head moved after the
+  issue; toolchain Lean 4.37.0-rc1; 308 lineage mismatch (issue: Daniel; table: de Winter). Zenodo 429,
+  not retried. Repository not added to the watch list (owner question).
+  1553: 1 key on think-71mg. Main at 266: 16.823028750756... (T-119, Daniel, V3/C3); claim is 0.000784
+  below. 1552's archive, opened 41 min earlier, states 16.8204008783 at 266 (numeric check only, not named
+  in its text): report-order question for the owner. Certificate block SHA-256 53eccb1d...93b1, 266 lines.
+  think-1kag closed.
+- Running: think-fsvg (1549), think-0b7m (1550), think-i3gb (1553). think-ffk2 (1552 review) not started.
